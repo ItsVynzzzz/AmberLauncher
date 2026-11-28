@@ -44,6 +44,10 @@ object GamepadRouter {
         }
     })
 
+    // Pemetaan tombol yang terakhir dipasang, dibandingkan referensinya supaya tidak ada kerja per frame.
+    private var gameMapSeen: Map<String, String>? = null
+    private var menuMapSeen: Map<String, String>? = null
+
     private var emulating = false
     private var lastOwner = ""
     private var ticking = false
@@ -219,6 +223,11 @@ object GamepadRouter {
         val s = SettingsManager.settings.value
         emulator.lookScale = s.captureSensitivity / 100f
         emulator.cursorScale = s.cursorSensitivity / 100f
+        if (s.gamepadGameMap !== gameMapSeen || s.gamepadMenuMap !== menuMapSeen) {
+            gameMapSeen = s.gamepadGameMap
+            menuMapSeen = s.gamepadMenuMap
+            emulator.setMapping(gameMapSeen, menuMapSeen)
+        }
     }
 
     private fun ensureTicking() {

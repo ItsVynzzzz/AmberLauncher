@@ -170,5 +170,10 @@ data class LauncherSettings(
 
     // Gelombang penyederhanaan bawaan yang sudah diterapkan ke berkas pengaturan ini (0 = belum
     // pernah). Dipakai SettingsManager supaya perubahan bawaan hanya diterapkan sekali.
-    val perfRev: Int = 0
+    val perfRev: Int = 0,
+
+    // Ubahan tombol controller (mode terjemahan ke keyboard/mouse) untuk saat bermain dan di menu:
+    // nama tombol -> isi, lihat GamepadMapping. Hanya yang diubah yang disimpan; kosong = bawaan semua.
+    val gamepadGameMap: Map<String, String> = emptyMap(),
+    val gamepadMenuMap: Map<String, String> = emptyMap()
 )

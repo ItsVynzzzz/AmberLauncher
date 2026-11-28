@@ -67,16 +67,21 @@ private fun List<List<KeyCap>>.hasCurrent(isCurrent: (KeyOption) -> Boolean): Bo
  *
  * @param comboMode true = memilih tombol kedua untuk kombinasi (tanpa mouse/scroll).
  * @param isCurrent menandai pilihan yang sedang dipakai tombol; halamannya dibuka lebih dulu.
+ * @param mouseOptions isi halaman mouse bila berbeda dari daftar bawaan (mis. scroll naik dan turun terpisah).
+ * @param title judul dialog bila perlu disebut untuk tombol apa.
  */
 @Composable
 fun NuxKeyPickerDialog(
     comboMode: Boolean,
     onPick: (KeyOption) -> Unit,
     onDismiss: () -> Unit,
-    isCurrent: (KeyOption) -> Boolean = { false }
+    isCurrent: (KeyOption) -> Boolean = { false },
+    mouseOptions: List<KeyOption>? = null,
+    title: String? = null
 ) {
-    val mouseKeys = remember(comboMode) {
-        if (comboMode) emptyList() else KeycodeCatalog.ALL_KEYS.filter { it.isMouseButton || it.isScroll }
+    val mouseKeys = remember(comboMode, mouseOptions) {
+        if (comboMode) emptyList()
+        else mouseOptions ?: KeycodeCatalog.ALL_KEYS.filter { it.isMouseButton || it.isScroll }
     }
     val tabTitles = remember(comboMode) {
         if (comboMode) listOf("Utama", "Navigasi & Numpad") else listOf("Utama", "Navigasi & Numpad", "Mouse")
@@ -108,7 +113,7 @@ fun NuxKeyPickerDialog(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = if (comboMode) "Tombol kedua" else "Pilih tombol",
+                        text = title ?: if (comboMode) "Tombol kedua" else "Pilih tombol",
                         color = NuxColors.DarkGray,
                         fontWeight = FontWeight.Black,
                         fontSize = 16.sp,
@@ -285,7 +290,9 @@ private fun MousePage(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        for (row in keys.chunked(3)) {
+        // Lebih dari enam pilihan dibagi empat kolom supaya tetap dua baris di layar yang pendek.
+        val columns = if (keys.size > 6) 4 else 3
+        for (row in keys.chunked(columns)) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -302,7 +309,7 @@ private fun MousePage(
                             .fillMaxHeight()
                     )
                 }
-                repeat(3 - row.size) {
+                repeat(columns - row.size) {
                     Spacer(modifier = Modifier.weight(1f))
                 }
             }

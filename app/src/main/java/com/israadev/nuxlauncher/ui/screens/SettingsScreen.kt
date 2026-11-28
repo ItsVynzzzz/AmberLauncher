@@ -71,6 +71,7 @@ import com.israadev.nuxlauncher.ui.dialogs.AmberHelpDialog
 import com.israadev.nuxlauncher.ui.dialogs.NuxAboutDialog
 import com.israadev.nuxlauncher.ui.dialogs.NuxImportLayoutDialog
 import com.israadev.nuxlauncher.ui.dialogs.NuxControlPresetsDialog
+import com.israadev.nuxlauncher.ui.dialogs.NuxGamepadMapDialog
 import com.israadev.nuxlauncher.ui.dialogs.StreamerManagerDialog
 import com.israadev.nuxlauncher.core.streamer.StreamerImages
 import com.israadev.nuxlauncher.core.streamer.StreamerLogic
@@ -95,6 +96,7 @@ fun SettingsScreen(
     val currentSettings by SettingsManager.settings.collectAsState()
 
     var showAboutDialog by remember { mutableStateOf(false) }
+    var showGamepadMap by remember { mutableStateOf(false) }
     var showHelpDialog by remember { mutableStateOf(false) }
     var showControlPresets by remember { mutableStateOf(false) }
     var showStreamerDialog by remember { mutableStateOf(false) }
@@ -1105,6 +1107,13 @@ fun SettingsScreen(
                                     )
                                 }
                             }
+                            SettingDivider()
+                            SettingActionRow(
+                                title = "Tombol controller",
+                                desc = "Pilih tombol keyboard atau mouse untuk tiap tombol controller.",
+                                actionLabel = "Atur",
+                                onClick = { showGamepadMap = true }
+                            )
                         }
                     }
 
@@ -1882,6 +1891,10 @@ fun SettingsScreen(
 
     if (showHelpDialog) {
         AmberHelpDialog(onDismiss = { showHelpDialog = false })
+    }
+
+    if (showGamepadMap) {
+        NuxGamepadMapDialog(onDismiss = { showGamepadMap = false })
     }
 
     if (showAboutDialog) {

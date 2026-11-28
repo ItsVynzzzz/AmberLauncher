@@ -1,0 +1,25 @@
+# judul: Tombol controller bisa diatur sendiri
+[id]
++ Pengaturan > Kontrol > Tombol controller: tiap tombol (A, B, X, Y, L1/R1, L2/R2, L3/R3, Start, Select, D-pad) bisa diisi tombol keyboard, klik mouse, scroll, atau kombinasi sampai 3 tombol, terpisah untuk saat bermain dan di menu.
+~ Dua tombol controller yang berisi tombol sama tidak lagi saling melepas saat salah satunya diangkat.
+[en]
++ Settings > Controls > Controller buttons: set every button (A, B, X, Y, L1/R1, L2/R2, L3/R3, Start, Select, D-pad) to a keyboard key, mouse click, scroll, or a combo of up to 3, separately for playing and for menus.
+~ Two controller buttons sharing the same key no longer release each other when only one of them is let go.
+[es]
++ Ajustes > Controles > Botones del mando: asigna a cada botón (A, B, X, Y, L1/R1, L2/R2, L3/R3, Start, Select, cruceta) una tecla, un clic del ratón, la rueda o una combinación de hasta 3, por separado para jugar y para los menús.
+~ Dos botones del mando con la misma tecla ya no se sueltan entre sí cuando solo levantas uno.
+[fil]
++ Settings > Controls > Mga button ng controller: bawat button (A, B, X, Y, L1/R1, L2/R2, L3/R3, Start, Select, D-pad) ay puwedeng gawing key ng keyboard, click ng mouse, scroll, o kombinasyon na hanggang 3, magkahiwalay para sa paglalaro at sa mga menu.
+~ Hindi na nagbibitawan ang dalawang button ng controller na iisa ang key kapag isa lang ang binitawan.
+[pt]
++ Configurações > Controles > Botões do controle: defina cada botão (A, B, X, Y, L1/R1, L2/R2, L3/R3, Start, Select, direcional) como tecla, clique do mouse, rolagem ou uma combinação de até 3, separadamente para o jogo e para os menus.
+~ Dois botões do controle com a mesma tecla não soltam mais um ao outro quando só um deles é solto.
+[th]
++ การตั้งค่า > การควบคุม > ปุ่มจอยควบคุม: กำหนดทุกปุ่ม (A, B, X, Y, L1/R1, L2/R2, L3/R3, Start, Select, D-pad) เป็นปุ่มคีย์บอร์ด คลิกเมาส์ การเลื่อน หรือกดพร้อมกันได้สูงสุด 3 ปุ่ม แยกกันระหว่างตอนเล่นและในเมนู
+~ ปุ่มจอยสองปุ่มที่ตั้งเป็นปุ่มเดียวกันจะไม่ปล่อยกันเองเมื่อยกนิ้วเพียงปุ่มเดียว
+[vi]
++ Cài đặt > Điều khiển > Nút tay cầm: gán cho từng nút (A, B, X, Y, L1/R1, L2/R2, L3/R3, Start, Select, D-pad) một phím, cú nhấp chuột, cuộn chuột hoặc tổ hợp tối đa 3 phím, tách riêng cho lúc chơi và trong menu.
+~ Hai nút tay cầm dùng cùng một phím không còn nhả lẫn nhau khi bạn chỉ thả một nút.
+[zh]
++ 设置 > 控制 > 手柄按键：每个按键（A、B、X、Y、L1/R1、L2/R2、L3/R3、Start、Select、方向键）都可设为键盘按键、鼠标点击、滚轮或最多 3 键的组合，游戏中和菜单中分别设置。
+~ 两个设为相同按键的手柄按键，只松开其中一个时不再把另一个也松开。

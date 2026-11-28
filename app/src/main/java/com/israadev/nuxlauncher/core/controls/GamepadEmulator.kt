@@ -62,7 +62,8 @@ interface GamepadOutput {
 
 /**
  * Menerjemahkan controller menjadi keyboard + mouse supaya Minecraft biasa (tanpa mod controller)
- * langsung bisa dimainkan. Dua mode, dipilih dari keadaan kursor game:
+ * langsung bisa dimainkan. Isi tiap tombol bisa diubah pengguna (lihat [GamepadMapping] dan [setMapping]);
+ * stick tetap. Dua mode, dipilih dari keadaan kursor game, dengan bawaan:
  * - bermain (kursor terkunci): stick kiri = WASD, stick kanan = kamera, A lompat, B jongkok,
  *   RT pukul, LT pasang/pakai, LB/RB ganti slot, Y inventaris, X tukar tangan, Start = Esc.
  * - menu (kursor bebas): stick menggeser kursor, A/RT klik kiri, X/LT klik kanan,
@@ -80,10 +81,20 @@ class GamepadEmulator(private val out: GamepadOutput) {
     var grabbed = true
         private set
 
+    private var gameMap = GamepadMapping.resolve(menu = false, overrides = null)
+    private var menuMap = GamepadMapping.resolve(menu = true, overrides = null)
+
     private val keyDown = BooleanArray(Pad.COUNT)
     private val axisDown = BooleanArray(Pad.COUNT)
     private val active = BooleanArray(Pad.COUNT)
-    private val issued = IntArray(Pad.COUNT)
+
+    /** Masukan yang sedang dipegang tiap tombol controller, supaya yang dilepas selalu sama dengan yang ditekan. */
+    private val issued = arrayOfNulls<IntArray>(Pad.COUNT)
+
+    // Jumlah pemegang tiap tombol keyboard/mouse. Beberapa tombol controller (atau stick) boleh berisi masukan
+    // yang sama; tombolnya baru dilepas setelah pemegang terakhir melepasnya.
+    private val keyHolds = IntArray(LwjglGlfwKeycode.GLFW_KEY_LAST + 1)
+    private val mouseHolds = IntArray(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LAST + 1)
 
     private var lx = 0f
     private var ly = 0f
@@ -100,6 +111,20 @@ class GamepadEmulator(private val out: GamepadOutput) {
         if (value == grabbed) return
         releaseAll()
         grabbed = value
+        updateMove()
+    }
+
+    /**
+     * Pasang ubahan tombol dari pengaturan (null/kosong = bawaan). Bila isinya berbeda dari yang berlaku,
+     * semua yang sedang ditahan dilepas dulu supaya tidak ada yang macet.
+     */
+    fun setMapping(gameOverrides: Map<String, String>?, menuOverrides: Map<String, String>?) {
+        val game = GamepadMapping.resolve(menu = false, overrides = gameOverrides)
+        val menu = GamepadMapping.resolve(menu = true, overrides = menuOverrides)
+        if (game.contentDeepEquals(gameMap) && menu.contentDeepEquals(menuMap)) return
+        releaseAll()
+        gameMap = game
+        menuMap = menu
         updateMove()
     }
 
@@ -168,11 +193,9 @@ class GamepadEmulator(private val out: GamepadOutput) {
     /** Lepas semua yang sedang ditahan emulator (tombol fisik tetap dicatat). */
     fun releaseAll() {
         for (b in 0 until Pad.COUNT) {
-            val a = issued[b]
-            if (a != 0) {
-                issued[b] = 0
-                perform(a, false)
-            }
+            val action = issued[b] ?: continue
+            issued[b] = null
+            release(action)
         }
         setMove(up = false, down = false, left = false, right = false)
     }
@@ -194,13 +217,14 @@ class GamepadEmulator(private val out: GamepadOutput) {
         if (now == active[pad]) return
         active[pad] = now
         if (now) {
-            val a = if (grabbed) gameAction(pad) else menuAction(pad)
-            issued[pad] = a
-            if (a != 0) perform(a, true)
+            val action = if (grabbed) gameMap[pad] else menuMap[pad]
+            issued[pad] = action
+            // Kombinasi ditekan sesuai urutan, jadi "Shift + klik" mengirim Shift lebih dulu.
+            for (input in action) hold(input, true)
         } else {
-            val a = issued[pad]
-            issued[pad] = 0
-            if (a != 0) perform(a, false)
+            val action = issued[pad] ?: return
+            issued[pad] = null
+            release(action)
         }
     }
 
@@ -218,75 +242,38 @@ class GamepadEmulator(private val out: GamepadOutput) {
     }
 
     private fun setMove(up: Boolean, down: Boolean, left: Boolean, right: Boolean) {
-        if (up != moveUp) { moveUp = up; out.key(LwjglGlfwKeycode.GLFW_KEY_W, up) }
-        if (down != moveDown) { moveDown = down; out.key(LwjglGlfwKeycode.GLFW_KEY_S, down) }
-        if (left != moveLeft) { moveLeft = left; out.key(LwjglGlfwKeycode.GLFW_KEY_A, left) }
-        if (right != moveRight) { moveRight = right; out.key(LwjglGlfwKeycode.GLFW_KEY_D, right) }
+        if (up != moveUp) { moveUp = up; hold(PadInput.key(LwjglGlfwKeycode.GLFW_KEY_W), up) }
+        if (down != moveDown) { moveDown = down; hold(PadInput.key(LwjglGlfwKeycode.GLFW_KEY_S), down) }
+        if (left != moveLeft) { moveLeft = left; hold(PadInput.key(LwjglGlfwKeycode.GLFW_KEY_A), left) }
+        if (right != moveRight) { moveRight = right; hold(PadInput.key(LwjglGlfwKeycode.GLFW_KEY_D), right) }
     }
 
-    private fun perform(action: Int, down: Boolean) {
-        val arg = action and 0xFFFF
-        when (action ushr 16) {
-            KIND_KEY -> out.key(arg, down)
-            KIND_MOUSE -> out.mouse(arg, down)
-            KIND_SHIFT_CLICK -> if (down) {
-                out.key(LwjglGlfwKeycode.GLFW_KEY_LEFT_SHIFT, true)
-                out.mouse(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT, true)
-            } else {
-                out.mouse(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT, false)
-                out.key(LwjglGlfwKeycode.GLFW_KEY_LEFT_SHIFT, false)
-            }
-            KIND_SCROLL -> if (down) out.scroll(if (arg == SCROLL_PREV) 1.0 else -1.0)
+    /** Lepas satu kombinasi, urutannya kebalikan dari saat ditekan. */
+    private fun release(action: IntArray) {
+        for (i in action.indices.reversed()) hold(action[i], false)
+    }
+
+    private fun hold(input: Int, down: Boolean) {
+        val code = PadInput.code(input)
+        when (PadInput.kind(input)) {
+            PadInput.KEY -> if (changes(keyHolds, code, down)) out.key(code, down)
+            PadInput.MOUSE -> if (changes(mouseHolds, code, down)) out.mouse(code, down)
+            // Scroll hanya sekali saat ditekan. Naik (+1) = slot sebelumnya.
+            PadInput.SCROLL -> if (down) out.scroll(if (code == PadInput.SCROLL_UP) 1.0 else -1.0)
         }
     }
 
-    private fun gameAction(pad: Int): Int = when (pad) {
-        Pad.A -> key(LwjglGlfwKeycode.GLFW_KEY_SPACE)
-        Pad.B -> key(LwjglGlfwKeycode.GLFW_KEY_LEFT_SHIFT)
-        Pad.X -> key(LwjglGlfwKeycode.GLFW_KEY_F)
-        Pad.Y -> key(LwjglGlfwKeycode.GLFW_KEY_E)
-        Pad.L1, Pad.LEFT -> scroll(SCROLL_PREV)
-        Pad.R1, Pad.RIGHT -> scroll(SCROLL_NEXT)
-        Pad.L2 -> mouse(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT)
-        Pad.R2 -> mouse(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT)
-        Pad.L3 -> key(LwjglGlfwKeycode.GLFW_KEY_LEFT_CONTROL)
-        Pad.R3 -> mouse(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE)
-        Pad.START -> key(LwjglGlfwKeycode.GLFW_KEY_ESCAPE)
-        Pad.SELECT -> key(LwjglGlfwKeycode.GLFW_KEY_TAB)
-        Pad.UP -> key(LwjglGlfwKeycode.GLFW_KEY_F5)
-        Pad.DOWN -> key(LwjglGlfwKeycode.GLFW_KEY_Q)
-        else -> 0
+    /** Catat pemegang baru atau yang melepas; true bila keadaan tombolnya benar-benar berubah. */
+    private fun changes(holds: IntArray, code: Int, down: Boolean): Boolean {
+        if (down) return holds[code]++ == 0
+        if (holds[code] == 0) return false
+        return --holds[code] == 0
     }
-
-    private fun menuAction(pad: Int): Int = when (pad) {
-        Pad.A, Pad.R2 -> mouse(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT)
-        Pad.X, Pad.L2 -> mouse(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT)
-        Pad.Y -> (KIND_SHIFT_CLICK shl 16)
-        Pad.B, Pad.START -> key(LwjglGlfwKeycode.GLFW_KEY_ESCAPE)
-        Pad.L1 -> scroll(SCROLL_PREV)
-        Pad.R1 -> scroll(SCROLL_NEXT)
-        Pad.UP -> key(LwjglGlfwKeycode.GLFW_KEY_UP)
-        Pad.DOWN -> key(LwjglGlfwKeycode.GLFW_KEY_DOWN)
-        Pad.LEFT -> key(LwjglGlfwKeycode.GLFW_KEY_LEFT)
-        Pad.RIGHT -> key(LwjglGlfwKeycode.GLFW_KEY_RIGHT)
-        else -> 0
-    }
-
-    private fun key(code: Int) = (KIND_KEY shl 16) or code
-    private fun mouse(button: Int) = (KIND_MOUSE shl 16) or button
-    private fun scroll(direction: Int) = (KIND_SCROLL shl 16) or direction
 
     private fun hysteresis(wasOn: Boolean, value: Float, on: Float, off: Float): Boolean =
         if (wasOn) value > off else value > on
 
     companion object {
-        private const val KIND_KEY = 1
-        private const val KIND_MOUSE = 2
-        private const val KIND_SHIFT_CLICK = 3
-        private const val KIND_SCROLL = 4
-        private const val SCROLL_PREV = 1
-        private const val SCROLL_NEXT = 2
-
         const val DEAD_ZONE = 0.18f
         private const val MOVE_ON = 0.45f
         private const val MOVE_OFF = 0.30f

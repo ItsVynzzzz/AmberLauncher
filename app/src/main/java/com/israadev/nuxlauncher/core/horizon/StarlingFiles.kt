@@ -132,7 +132,7 @@ object StarlingFiles {
     /** Folder berkas resmi milik mesin (tata letak launcher resmi). */
     internal fun root(context: Context): File = File(StarlingEngine.engineHome(context), "minecraft")
 
-    /** True bila berkasnya sudah lengkap (penanda ada), oleh launcher ini atau oleh mesin. */
+    /** True bila tidak perlu unduhan: berkasnya lengkap, atau game sudah disiapkan (lihat [StarlingEngine.gameInstalled]). */
     fun installed(context: Context): Boolean = StarlingEngine.gameInstalled(context)
 
     /** True bila launcher harus mengunduh berkas resmi dulu sebelum Starling dibuka. */

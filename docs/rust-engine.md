@@ -9,6 +9,7 @@ Status: **eksperimental, belum diuji di perangkat.**
 - Android 9 ke atas. arm64; APK 32-bit memakai mesin armeabi-v7a bila berhasil dibangun (eksperimental, tanpa mod native dan driver GPU custom).
 - Akun offline dan Microsoft diambil dari launcher. PLAY menulis `accounts/accounts.json`, `horizon-args.txt`, dan `launcher-play` di `files/starling`, jadi game langsung terbuka.
 - Berkas resmi Minecraft (sekitar 500 MiB) diunduh launcher lewat UNDUH (patokan: `assets/starling-pins.json`).
+- Setelah game disiapkan ke `files/starling/resources`, mesin menghapus unduhan itu (`files/starling/minecraft`). Jadi "terpasang" = penanda unduhan ada **atau** `resources/assets/minecraft/sounds.json` ada. Periksa ulang syarat ini tiap memperbarui mesin.
 - Pengaturan > Rust ditulis ke `android-launcher.json` dan `horizon-graphics.txt`. "Kontrol Amber" ditulis ke `horizon-touch.json`.
 - Data Horizon lama (`files/horizon`) disalin sekali ke Starling dan tidak dihapus (`HorizonImport.kt`).
 

@@ -142,11 +142,19 @@ object StarlingEngine {
     internal fun engineHome(context: Context): File = File(context.filesDir, HOME_DIR)
 
     /**
-     * True bila berkas game resmi sudah lengkap (diunduh launcher atau mesin; penandanya sama). Bila belum, launcher
-     * mengunduhnya lewat tombol UNDUH ([StarlingFiles]); tanpa patokan, PLAY pertama menampilkan layar unduhan Starling.
+     * True bila game tidak perlu diunduh: berkas resminya lengkap (penanda unduhan, sama antara launcher dan mesin),
+     * ATAU game sudah selesai disiapkan dari berkas itu. Setelah menyiapkan, mesin sengaja menghapus berkas resmi beserta
+     * penandanya untuk menghemat ruang (accounts::drop_files), hanya bila [PREPARED_FILE] sudah ada. Memeriksa penanda
+     * saja membuat launcher meminta UNDUH lagi setiap keluar game. Bila belum terpasang, launcher mengunduhnya lewat
+     * tombol UNDUH ([StarlingFiles]); tanpa patokan, PLAY pertama menampilkan layar unduhan Starling.
      */
-    fun gameInstalled(context: Context): Boolean =
-        File(engineHome(context), "minecraft/starling-files.json").isFile
+    fun gameInstalled(context: Context): Boolean {
+        val home = engineHome(context)
+        return File(home, "minecraft/starling-files.json").isFile || File(home, PREPARED_FILE).isFile
+    }
+
+    /** Berkas hasil olahan yang dipakai mesin sebagai syarat sebelum membuang unduhannya (preparer::drop_downloads). */
+    private const val PREPARED_FILE = "resources/assets/minecraft/sounds.json"
 
     /** Akhiran nama proses mesin (AndroidManifest: android:process=":starling"). */
     const val PROCESS_SUFFIX = ":starling"

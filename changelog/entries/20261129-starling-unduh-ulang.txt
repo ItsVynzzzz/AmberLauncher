@@ -1,0 +1,5 @@
+# judul: Starling tidak lagi minta unduh ulang setiap keluar game
+[id]
+! Memperbaiki Starling yang meminta UNDUH lagi (sekitar 500 MiB) setelah keluar dari game, padahal game sudah terpasang.
+[en]
+! Fixed Starling asking to download again (about 500 MiB) after leaving the game even though it was already set up.

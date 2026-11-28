@@ -1,0 +1,65 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt
+index a7fe730eae9259d6786744573dc42df1c9eab435..36a2e7685da15c36e48141eae70de75bef20e81a 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt
+@@ -142,11 +142,19 @@ object StarlingEngine {
+     internal fun engineHome(context: Context): File = File(context.filesDir, HOME_DIR)
+ 
+     /**
+-     * True bila berkas game resmi sudah lengkap (diunduh launcher atau mesin; penandanya sama). Bila belum, launcher
+-     * mengunduhnya lewat tombol UNDUH ([StarlingFiles]); tanpa patokan, PLAY pertama menampilkan layar unduhan Starling.
++     * True bila game tidak perlu diunduh: berkas resminya lengkap (penanda unduhan, sama antara launcher dan mesin),
++     * ATAU game sudah selesai disiapkan dari berkas itu. Setelah menyiapkan, mesin sengaja menghapus berkas resmi beserta
++     * penandanya untuk menghemat ruang (accounts::drop_files), hanya bila [PREPARED_FILE] sudah ada. Memeriksa penanda
++     * saja membuat launcher meminta UNDUH lagi setiap keluar game. Bila belum terpasang, launcher mengunduhnya lewat
++     * tombol UNDUH ([StarlingFiles]); tanpa patokan, PLAY pertama menampilkan layar unduhan Starling.
+      */
+-    fun gameInstalled(context: Context): Boolean =
+-        File(engineHome(context), "minecraft/starling-files.json").isFile
++    fun gameInstalled(context: Context): Boolean {
++        val home = engineHome(context)
++        return File(home, "minecraft/starling-files.json").isFile || File(home, PREPARED_FILE).isFile
++    }
++
++    /** Berkas hasil olahan yang dipakai mesin sebagai syarat sebelum membuang unduhannya (preparer::drop_downloads). */
++    private const val PREPARED_FILE = "resources/assets/minecraft/sounds.json"
+ 
+     /** Akhiran nama proses mesin (AndroidManifest: android:process=":starling"). */
+     const val PROCESS_SUFFIX = ":starling"
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingFiles.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingFiles.kt
+index 1ed95d25e383936abeb36d6b9d555d8f5d16dcca..48e0feec6bd2c340ccaa5b61f6d99c93760236d5 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingFiles.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingFiles.kt
+@@ -132,7 +132,7 @@ object StarlingFiles {
+     /** Folder berkas resmi milik mesin (tata letak launcher resmi). */
+     internal fun root(context: Context): File = File(StarlingEngine.engineHome(context), "minecraft")
+ 
+-    /** True bila berkasnya sudah lengkap (penanda ada), oleh launcher ini atau oleh mesin. */
++    /** True bila tidak perlu unduhan: berkasnya lengkap, atau game sudah disiapkan (lihat [StarlingEngine.gameInstalled]). */
+     fun installed(context: Context): Boolean = StarlingEngine.gameInstalled(context)
+ 
+     /** True bila launcher harus mengunduh berkas resmi dulu sebelum Starling dibuka. */
+diff --git a/changelog/entries/20261129-starling-unduh-ulang.txt b/changelog/entries/20261129-starling-unduh-ulang.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..5cd3c2a918ffe5d97b7f1f1608b13e17ab0944bf
+--- /dev/null
++++ b/changelog/entries/20261129-starling-unduh-ulang.txt
+@@ -0,0 +1,5 @@
++# judul: Starling tidak lagi minta unduh ulang setiap keluar game
++[id]
++! Memperbaiki Starling yang meminta UNDUH lagi (sekitar 500 MiB) setelah keluar dari game, padahal game sudah terpasang.
++[en]
++! Fixed Starling asking to download again (about 500 MiB) after leaving the game even though it was already set up.
+diff --git a/docs/rust-engine.md b/docs/rust-engine.md
+index 8d8e07de6318c3b029af253516f3e59ffd18e998..e7914cbf6b25568058eb30c2a90df4729bceafb5 100644
+--- a/docs/rust-engine.md
++++ b/docs/rust-engine.md
+@@ -9,6 +9,7 @@ Status: **eksperimental, belum diuji di perangkat.**
+ - Android 9 ke atas. arm64; APK 32-bit memakai mesin armeabi-v7a bila berhasil dibangun (eksperimental, tanpa mod native dan driver GPU custom).
+ - Akun offline dan Microsoft diambil dari launcher. PLAY menulis `accounts/accounts.json`, `horizon-args.txt`, dan `launcher-play` di `files/starling`, jadi game langsung terbuka.
+ - Berkas resmi Minecraft (sekitar 500 MiB) diunduh launcher lewat UNDUH (patokan: `assets/starling-pins.json`).
++- Setelah game disiapkan ke `files/starling/resources`, mesin menghapus unduhan itu (`files/starling/minecraft`). Jadi "terpasang" = penanda unduhan ada **atau** `resources/assets/minecraft/sounds.json` ada. Periksa ulang syarat ini tiap memperbarui mesin.
+ - Pengaturan > Rust ditulis ke `android-launcher.json` dan `horizon-graphics.txt`. "Kontrol Amber" ditulis ke `horizon-touch.json`.
+ - Data Horizon lama (`files/horizon`) disalin sekali ke Starling dan tidak dihapus (`HorizonImport.kt`).
+ 
+# FIN part=1/1 files=4

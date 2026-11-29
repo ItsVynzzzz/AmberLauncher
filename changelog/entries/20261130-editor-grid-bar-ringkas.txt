@@ -1,0 +1,25 @@
+# judul: Mode grid dan bar editor kontrol yang lebih ringkas
+[id]
++ Editor kontrol punya mode grid: ketuk ikon kotak-kotak di samping tombol "UI" (kanan bawah), lalu tombol yang digeser menempel rapi ke garis, tepi layar, atau tengah layar.
+~ Bar atas editor jadi jauh lebih ringkas (hanya ikon: tombol baru, joystick, reset, simpan) dan bisa dipindah dengan menggeser titik tiga di sisi kirinya.
+[en]
++ The control editor has a grid mode: tap the grid icon next to the "UI" button (bottom right), and dragged buttons snap neatly to the lines, the screen edges, or the screen center.
+~ The editor top bar is now much more compact (icons only: new button, joystick, reset, save) and can be moved by dragging the three dots on its left side.
+[es]
++ El editor de controles tiene un modo cuadrícula: toca el icono de cuadrícula junto al botón "UI" (abajo a la derecha) y los botones que arrastres se ajustan a las líneas, a los bordes o al centro de la pantalla.
+~ La barra superior del editor ahora es mucho más compacta (solo iconos: botón nuevo, joystick, restablecer, guardar) y se puede mover arrastrando los tres puntos de su lado izquierdo.
+[fil]
++ May grid mode na ang control editor: i-tap ang grid icon sa tabi ng "UI" button (kanang ibaba), at ang mga hinihilang button ay didikit nang maayos sa mga linya, sa gilid, o sa gitna ng screen.
+~ Mas maliit na ang itaas na bar ng editor (icon na lang: bagong button, joystick, reset, save) at maililipat ito sa paghila ng tatlong tuldok sa kaliwang bahagi.
+[pt]
++ O editor de controles ganhou um modo grade: toque no ícone de grade ao lado do botão "UI" (canto inferior direito) e os botões arrastados se encaixam nas linhas, nas bordas ou no centro da tela.
+~ A barra superior do editor ficou bem mais compacta (apenas ícones: novo botão, joystick, redefinir, salvar) e pode ser movida arrastando os três pontos no lado esquerdo.
+[th]
++ หน้าแก้ไขปุ่มควบคุมมีโหมดตารางแล้ว: แตะไอคอนตารางข้างปุ่ม "UI" (มุมขวาล่าง) แล้วปุ่มที่ลากจะยึดติดกับเส้น ขอบจอ หรือกลางจออย่างเป็นระเบียบ
+~ แถบด้านบนของหน้าแก้ไขกะทัดรัดขึ้นมาก (เหลือแค่ไอคอน: ปุ่มใหม่ จอยสติ๊ก รีเซ็ต บันทึก) และย้ายได้โดยลากจุดสามจุดทางด้านซ้าย
+[vi]
++ Trình chỉnh sửa điều khiển có chế độ lưới: chạm biểu tượng lưới cạnh nút "UI" (góc dưới bên phải), nút được kéo sẽ bám gọn vào đường kẻ, mép màn hình hoặc giữa màn hình.
+~ Thanh trên cùng của trình chỉnh sửa gọn hơn nhiều (chỉ còn biểu tượng: nút mới, joystick, đặt lại, lưu) và có thể di chuyển bằng cách kéo dấu ba chấm ở bên trái.
+[zh]
++ 控制按钮编辑器新增网格模式：点按右下角“UI”按钮旁的网格图标，拖动的按钮就会整齐地吸附到网格线、屏幕边缘或屏幕中央。
+~ 编辑器顶部工具栏大幅精简（只保留图标：新按钮、摇杆、重置、保存），拖动左侧的三个点即可移动它。

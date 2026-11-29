@@ -1,0 +1,1032 @@
+diff --git a/app/src/main/assets/lang/en/zz-dialog-tombol-awam.tsv b/app/src/main/assets/lang/en/zz-dialog-tombol-awam.tsv
+new file mode 100644
+index 0000000..85a040a
+--- /dev/null
++++ b/app/src/main/assets/lang/en/zz-dialog-tombol-awam.tsv
+@@ -0,0 +1,78 @@
++# Dialog pengaturan tombol: teks yang lebih mudah dimengerti pemula
++# Memuat file ini paling akhir (awalan zz-) supaya terjemahan di sini menang bila ada kunci yang sama.
++Nama tombol dan kapan tombol ini muncul di layar.	The button's name and when it shows up on screen.
++Atur seberapa besar tombol dan di mana letaknya di layar.	Set how big the button is and where it sits on the screen.
++Atur tampilan tombol: seberapa jelas terlihat dan seberapa bulat sudutnya.	Set how the button looks: how visible it is and how round its corners are.
++Tentukan apa yang terjadi saat tombol ini ditekan.	Choose what happens when this button is pressed.
++Satu tombol bisa menjalankan beberapa langkah sekaligus. Fitur lanjutan, boleh dilewati.	One button can run several steps at once. This is an advanced feature, feel free to skip it.
++Nama di tombol:	Name on the button:
++Ketik nama, misalnya Lompat	Type a name, for example Jump
++Fungsi tombol:	Button function:
++\ud83d\udd12 Tombol bawaan launcher: fungsinya tetap dan tidak bisa dihapus.	\ud83d\udd12 Built-in launcher button: its function is fixed and it can't be deleted.
++Kapan tombol ini muncul?	When should this button show up?
++Selalu terlihat, baik saat bermain maupun saat inventori atau chat terbuka.	Always visible, both while playing and while the inventory or chat is open.
++Hanya terlihat saat bermain. Tombol hilang ketika inventori, chat, atau menu game terbuka.	Only visible while playing. It hides when the inventory, chat, or a game menu is open.
++Hanya terlihat saat inventori, chat, atau menu game terbuka.	Only visible when the inventory, chat, or a game menu is open.
++Ukuran joystick:	Joystick size:
++Lebar tombol:	Button width:
++Tinggi tombol:	Button height:
++Ukuran tombol menu:	Menu button size:
++Kecil	Small
++Besar	Large
++Posisi kiri-kanan:	Left-right position:
++Posisi atas-bawah:	Up-down position:
++Kiri	Left
++Kanan	Right
++Atas	Top
++Bawah	Bottom
++Tidak bisa digeser ke arah ini karena tombol sudah memenuhi layar.	Can't be moved this way because the button already fills the screen.
++\ud83d\udca1 Tips: saat kamu menggeser, jendela ini otomatis memudar supaya perubahan di tombol terlihat jelas.	\ud83d\udca1 Tip: while you drag, this window fades out automatically so you can see the button change.
++Kejelasan tombol:	Button visibility:
++Samar	Faint
++Jelas	Clear
++Makin kecil, tombol makin tembus pandang. 100% = terlihat penuh.	The lower it is, the more see-through the button gets. 100% = fully visible.
++Bentuk sudut:	Corner shape:
++Kotak	Square
++Bulat	Round
++Geser ke kiri untuk sudut tajam, ke kanan untuk sudut membulat.	Slide left for sharp corners, right for rounded corners.
++Joystick selalu berbentuk bulat.	The joystick is always round.
++Jenis tombol:	Button type:
++\ud83d\udd79 Joystick untuk berjalan	\ud83d\udd79 Joystick for walking
++Geser ke segala arah untuk berjalan. Menggantikan tombol W, A, S, D.	Drag in any direction to walk. Replaces the W, A, S, D keys.
++Otomatis berlari:	Auto-run:
++Dorong joystick sampai ke tepi lingkaran untuk berlari. Matikan jika ingin berlari memakai tombol CTRL sendiri.	Push the joystick to the edge of the circle to run. Turn this off if you want to run with your own CTRL button.
++Ganti >	Change >
++Ketuk kotak di atas untuk memilih tombol keyboard atau klik mouse.	Tap the box above to pick a keyboard key or a mouse click.
++Tahan otomatis:	Hold automatically:
++Nyala: ketuk sekali, tombol tetap tertahan sampai diketuk lagi. Mati: tombol hanya aktif selama jarimu menekannya.	On: tap once and the button stays held until you tap it again. Off: the button is only active while your finger presses it.
++Scroll mouse (geser naik/turun untuk ganti item)	Mouse scroll (slide up/down to switch items)
++Klik kiri mouse (serang/hancurkan)	Left mouse click (attack/break)
++Klik kanan mouse (pakai/pasang)	Right mouse click (use/place)
++Klik tengah mouse (ambil blok)	Middle mouse click (pick block)
++Tampilkan atau sembunyikan angka FPS (ukuran kelancaran game)	Show or hide the FPS number (how smooth the game runs)
++Buka atau tutup keyboard layar	Open or close the on-screen keyboard
++Sembunyikan atau tampilkan semua tombol layar	Hide or show all on-screen buttons
++Tombol menu: ikon gerigi membuka menu, ikon mata menyembunyikan atau menampilkan tombol layar	Menu button: the gear icon opens the menu, the eye icon hides or shows the on-screen buttons
++Aksi bawaan launcher	Built-in launcher action
++\u26a1 Mode Makro	\u26a1 Macro Mode
++Satu ketukan menjalankan beberapa langkah otomatis. Fitur lanjutan.	One tap runs several steps automatically. Advanced feature.
++Pilih jenis makro:	Choose a macro type:
++\u2328 Ketik chat	\u2328 Type chat
++\u26a1 Klik cepat	\u26a1 Fast click
++Membuka chat game, mengetik teks di bawah, lalu mengirimnya.	Opens the game chat, types the text below, then sends it.
++Menekan beberapa tombol keyboard satu per satu, berurutan.	Presses several keyboard keys one after another, in order.
++Mengklik terus-menerus dengan sangat cepat selama tombol ditahan.	Clicks over and over, very fast, while the button is held.
++Susun sendiri langkahnya: tekan tombol, klik, tunggu, atau ketik teks.	Build the steps yourself: press a key, click, wait, or type text.
++Teks yang akan diketik:	Text to type:
++Contoh: /home atau Halo semua!	Example: /home or Hello everyone!
++Pilih cepat:	Quick pick:
++Diawali / untuk perintah game. Teks biasa dikirim sebagai pesan chat.	Starting with / makes it a game command. Plain text is sent as a chat message.
++Tombol yang ditekan (berurutan):	Keys to press (in order):
++Belum ada tombol. Tambahkan lewat tombol di bawah.	No keys yet. Add some with the button below.
++Tambah tombol	Add key
++Dijalankan berurutan dari atas (#1) ke bawah setiap kali tombol ini ditekan.	Runs in order from the top (#1) to the bottom each time this button is pressed.
++Jeda antar klik:	Delay between clicks:
++Cepat	Fast
++Lambat	Slow
++Makin kecil angkanya, klik makin cepat.	The lower the number, the faster the clicks.
++{0} ms (~{1} klik/detik)	{0} ms (~{1} clicks/sec)
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxComponents.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxComponents.kt
+index ef97d94..522166e 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxComponents.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxComponents.kt
+@@ -16,6 +16,8 @@ import androidx.compose.runtime.remember
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.clip
++import androidx.compose.ui.draw.drawBehind
++import androidx.compose.ui.graphics.graphicsLayer
+ import androidx.compose.ui.draw.drawWithContent
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
+@@ -266,6 +268,9 @@ fun NuxDialog(
+     modifier: Modifier = Modifier,
+     fillMaxHeight: Boolean = false,
+     compact: Boolean = false,
++    scrimAlpha: (() -> Float)? = null,
++    cardAlpha: (() -> Float)? = null,
++    overlay: @Composable BoxScope.() -> Unit = {},
+     content: @Composable () -> Unit
+ ) {
+     val inScaledScreen = LocalNuxScaled.current
+@@ -297,7 +302,13 @@ fun NuxDialog(
+                 modifier = Modifier
+                     .fillMaxSize()
+                     .launcherPointer()
+-                    .background(Color.Black.copy(alpha = 0.62f))
++                    .then(
++                        if (scrimAlpha != null) {
++                            Modifier.drawBehind { drawRect(Color.Black.copy(alpha = scrimAlpha().coerceIn(0f, 1f))) }
++                        } else {
++                            Modifier.background(Color.Black.copy(alpha = 0.62f))
++                        }
++                    )
+                     .padding(horizontal = (12.dp).resp(), vertical = (8.dp).resp()),
+                 contentAlignment = Alignment.Center
+             ) {
+@@ -306,8 +317,14 @@ fun NuxDialog(
+                 } else {
+                     modifier.fillMaxWidth(defaultWidthFraction).wrapContentHeight()
+                 }
++                // Dialog yang perlu sementara "menghilang" (mis. saat slider digeser) memberi cardAlpha.
++                val shownModifier = if (cardAlpha != null) {
++                    dialogModifier.graphicsLayer { alpha = cardAlpha().coerceIn(0f, 1f) }
++                } else {
++                    dialogModifier
++                }
+                 NuxCard(
+-                    modifier = dialogModifier,
++                    modifier = shownModifier,
+                     backgroundColor = NuxColors.Panel,
+                     borderBrush = dialogEdge,
+                     cornerRadius = (24.dp).resp(),
+@@ -315,6 +332,7 @@ fun NuxDialog(
+                 ) {
+                     content()
+                 }
++                overlay()
+             }
+         }
+     }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt
+index 9fa5b6e..485d783 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt
+@@ -1,7 +1,16 @@
+ package com.israadev.nuxlauncher.ui.screens
+ 
++import androidx.compose.animation.AnimatedVisibility
++import androidx.compose.animation.core.animateFloatAsState
++import androidx.compose.animation.core.tween
++import androidx.compose.animation.fadeIn
++import androidx.compose.animation.fadeOut
++import androidx.compose.foundation.LocalIndication
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.border
++import androidx.compose.foundation.interaction.MutableInteractionSource
++import androidx.compose.foundation.interaction.collectIsDraggedAsState
++import androidx.compose.foundation.interaction.collectIsPressedAsState
+ import com.israadev.nuxlauncher.ui.components.clickable
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.Box
+@@ -42,6 +51,16 @@ import androidx.compose.material3.SliderDefaults
+ import androidx.compose.material3.Switch
+ import androidx.compose.material3.SwitchDefaults
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.CompositionLocalProvider
++import androidx.compose.runtime.DisposableEffect
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.SideEffect
++import androidx.compose.runtime.Stable
++import androidx.compose.runtime.compositionLocalOf
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableIntStateOf
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.setValue
+ import androidx.compose.runtime.key
+ import androidx.compose.runtime.remember
+ import androidx.compose.ui.Alignment
+@@ -65,6 +84,7 @@ import com.israadev.nuxlauncher.ui.control.isMenuPill
+ import com.israadev.nuxlauncher.ui.i18n.Text
+ import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
+ import kotlin.math.roundToInt
++import kotlinx.coroutines.delay
+ 
+ // Warna editor tombol (gaya gelap-kuning, sama dengan bar atas editor dan bagian makro).
+ private val Gold = Color(0xFFFFD60A)
+@@ -81,6 +101,29 @@ private val DangerText = Color(0xFFFF8A80)
+ private val CardShape = RoundedCornerShape(10.dp)
+ private val FieldShape = RoundedCornerShape(8.dp)
+ 
++/** Dialog memudar sampai segini saat slider disentuh; latar gelap di belakangnya hilang seluruhnya. */
++private const val FADED_CARD_ALPHA = 0.12f
++
++/** Sama dengan gelap bawaan NuxDialog. */
++private const val DIALOG_SCRIM_ALPHA = 0.62f
++
++/** Setelah jari lepas, dialog menunggu sebentar sebelum muncul lagi (supaya hasilnya sempat dilihat). */
++private const val REVEAL_DELAY_MS = 450L
++
++/**
++ * Mencatat slider atau tombol -/+ yang sedang disentuh. Selama ada yang disentuh, dialog memudar dan
++ * kapsul kecil menampilkan nama serta nilainya, jadi perubahan pada tombol di kanvas tidak tertutup dialog.
++ */
++@Stable
++private class AdjustTracker {
++    var touching by mutableIntStateOf(0)
++    var label by mutableStateOf("")
++    var value by mutableStateOf("")
++    val active: Boolean get() = touching > 0
++}
++
++private val LocalAdjustTracker = compositionLocalOf<AdjustTracker?> { null }
++
+ /** Tab di dialog pengaturan satu tombol kontrol. */
+ internal enum class ControlButtonTab(val label: String, val icon: ImageVector) {
+     INFO("Umum", Icons.Outlined.Info),
+@@ -129,102 +172,140 @@ internal fun ControlButtonDialog(
+     val tabs = tabsFor(button)
+     val active = if (tab in tabs) tab else ControlButtonTab.INFO
+ 
++    // Saat slider atau tombol -/+ disentuh, dialog memudar supaya perubahan di tombol terlihat.
++    val tracker = remember { AdjustTracker() }
++    var seeThrough by remember { mutableStateOf(false) }
++    LaunchedEffect(tracker.active) {
++        if (tracker.active) {
++            seeThrough = true
++        } else if (seeThrough) {
++            delay(REVEAL_DELAY_MS)
++            seeThrough = false
++        }
++    }
++    val fadeCard = animateFloatAsState(
++        targetValue = if (seeThrough) FADED_CARD_ALPHA else 1f,
++        animationSpec = tween(durationMillis = if (seeThrough) 90 else 220),
++        label = "dialogFade"
++    )
++    val fadeScrim = animateFloatAsState(
++        targetValue = if (seeThrough) 0f else DIALOG_SCRIM_ALPHA,
++        animationSpec = tween(durationMillis = if (seeThrough) 90 else 220),
++        label = "dialogScrim"
++    )
++
+     NuxDialog(
+         onDismissRequest = onDismiss,
+         modifier = Modifier
+             .imePadding()
+             .widthIn(max = 620.dp)
+             .heightIn(max = 440.dp),
+-        fillMaxHeight = true
+-    ) {
+-        Column(modifier = Modifier.fillMaxSize()) {
+-            Row(
+-                modifier = Modifier
+-                    .weight(1f)
+-                    .fillMaxWidth()
++        fillMaxHeight = true,
++        scrimAlpha = { fadeScrim.value },
++        cardAlpha = { fadeCard.value },
++        overlay = {
++            // Nama dan nilai yang sedang diatur; di sisi layar yang jauh dari tombolnya.
++            AnimatedVisibility(
++                visible = seeThrough,
++                modifier = Modifier.align(if (button.yPercent >= 50f) Alignment.TopCenter else Alignment.BottomCenter),
++                enter = fadeIn(tween(90)),
++                exit = fadeOut(tween(200))
+             ) {
+-                // Daftar tab
+-                Column(
++                AdjustHud(tracker.label, tracker.value)
++            }
++        }
++    ) {
++        CompositionLocalProvider(LocalAdjustTracker provides tracker) {
++            Column(modifier = Modifier.fillMaxSize()) {
++                Row(
+                     modifier = Modifier
+-                        .width(80.dp)
+-                        .fillMaxHeight()
+-                        .background(RailDark)
+-                        .verticalScroll(rememberScrollState())
+-                        .padding(6.dp),
+-                    verticalArrangement = Arrangement.spacedBy(4.dp)
++                        .weight(1f)
++                        .fillMaxWidth()
+                 ) {
+-                    tabs.forEach { item ->
+-                        RailTab(
+-                            tab = item,
+-                            selected = item == active,
+-                            marked = item == ControlButtonTab.MACRO && button.isMacro,
+-                            onClick = { onTabChange(item) }
+-                        )
+-                    }
+-                }
+-
+-                // Isi tab; tiap tab mulai dari atas.
+-                key(active) {
++                    // Daftar tab
+                     Column(
+                         modifier = Modifier
+-                            .weight(1f)
++                            .width(80.dp)
+                             .fillMaxHeight()
++                            .background(RailDark)
+                             .verticalScroll(rememberScrollState())
+-                            .padding(10.dp),
+-                        verticalArrangement = Arrangement.spacedBy(8.dp)
++                            .padding(6.dp),
++                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                     ) {
+-                        when (active) {
+-                            ControlButtonTab.INFO -> InfoTab(button, onUpdate, onShowModeChange)
+-                            ControlButtonTab.SIZE -> SizeTab(button, xRange, yRange, onUpdate)
+-                            ControlButtonTab.STYLE -> StyleTab(button, onUpdate)
+-                            ControlButtonTab.ACTION -> ActionTab(button, onUpdate, onPickKey)
+-                            ControlButtonTab.MACRO -> MacroTab(button, onUpdate, onPickKey, onOpenMacroBuilder)
++                        tabs.forEach { item ->
++                            RailTab(
++                                tab = item,
++                                selected = item == active,
++                                marked = item == ControlButtonTab.MACRO && button.isMacro,
++                                onClick = { onTabChange(item) }
++                            )
++                        }
++                    }
++
++                    // Isi tab; tiap tab mulai dari atas.
++                    key(active) {
++                        Column(
++                            modifier = Modifier
++                                .weight(1f)
++                                .fillMaxHeight()
++                                .verticalScroll(rememberScrollState())
++                                .padding(10.dp),
++                            verticalArrangement = Arrangement.spacedBy(8.dp)
++                        ) {
++                            TabIntro(introFor(active))
++                            when (active) {
++                                ControlButtonTab.INFO -> InfoTab(button, onUpdate, onShowModeChange)
++                                ControlButtonTab.SIZE -> SizeTab(button, xRange, yRange, onUpdate)
++                                ControlButtonTab.STYLE -> StyleTab(button, onUpdate)
++                                ControlButtonTab.ACTION -> ActionTab(button, onUpdate, onPickKey)
++                                ControlButtonTab.MACRO -> MacroTab(button, onUpdate, onPickKey, onOpenMacroBuilder)
++                            }
+                         }
+                     }
+                 }
+-            }
+ 
+-            Divider()
++                Divider()
+ 
+-            // Baris aksi: selalu terlihat di tab mana pun.
+-            Row(
+-                modifier = Modifier
+-                    .fillMaxWidth()
+-                    .padding(horizontal = 8.dp, vertical = 7.dp),
+-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+-            ) {
+-                BarButton(
+-                    text = "Pratinjau",
+-                    icon = Icons.Outlined.Visibility,
+-                    onClick = onPreview,
+-                    modifier = Modifier.weight(1f)
+-                )
+-                if (!button.isSystem) {
++                // Baris aksi: selalu terlihat di tab mana pun.
++                Row(
++                    modifier = Modifier
++                        .fillMaxWidth()
++                        .padding(horizontal = 8.dp, vertical = 7.dp),
++                    horizontalArrangement = Arrangement.spacedBy(8.dp)
++                ) {
+                     BarButton(
+-                        text = "Hapus",
+-                        icon = Icons.Outlined.Delete,
+-                        onClick = onDelete,
+-                        modifier = Modifier.weight(1f),
+-                        fill = DangerDark,
+-                        edge = DangerDark,
+-                        tint = DangerText
++                        text = "Pratinjau",
++                        icon = Icons.Outlined.Visibility,
++                        onClick = onPreview,
++                        modifier = Modifier.weight(1f)
+                     )
++                    if (!button.isSystem) {
++                        BarButton(
++                            text = "Hapus",
++                            icon = Icons.Outlined.Delete,
++                            onClick = onDelete,
++                            modifier = Modifier.weight(1f),
++                            fill = DangerDark,
++                            edge = DangerDark,
++                            tint = DangerText
++                        )
++                        BarButton(
++                            text = "Duplikat",
++                            icon = Icons.Outlined.ContentCopy,
++                            onClick = onDuplicate,
++                            modifier = Modifier.weight(1f)
++                        )
++                    }
+                     BarButton(
+-                        text = "Duplikat",
+-                        icon = Icons.Outlined.ContentCopy,
+-                        onClick = onDuplicate,
+-                        modifier = Modifier.weight(1f)
++                        text = "Tutup",
++                        icon = Icons.Outlined.Check,
++                        onClick = onDismiss,
++                        modifier = Modifier.weight(1f),
++                        fill = Gold,
++                        edge = GoldSoft,
++                        tint = Ink
+                     )
+                 }
+-                BarButton(
+-                    text = "Tutup",
+-                    icon = Icons.Outlined.Check,
+-                    onClick = onDismiss,
+-                    modifier = Modifier.weight(1f),
+-                    fill = Gold,
+-                    edge = GoldSoft,
+-                    tint = Ink
+-                )
+             }
+         }
+     }
+@@ -241,7 +322,7 @@ private fun InfoTab(
+     onShowModeChange: (String) -> Unit
+ ) {
+     SettingCard {
+-        SectionTitle("Label Teks Tombol:")
++        SectionTitle("Nama di tombol:")
+         if (button.isSystem) {
+             Row(
+                 modifier = Modifier
+@@ -264,7 +345,7 @@ private fun InfoTab(
+                     .padding(horizontal = 12.dp, vertical = 10.dp)
+             ) {
+                 if (button.name.isEmpty()) {
+-                    Text("Label tombol...", color = Color(0xFF8C8774), fontSize = 13.sp)
++                    Text("Ketik nama, misalnya Lompat", color = Color(0xFF8C8774), fontSize = 13.sp)
+                 }
+                 BasicTextField(
+                     value = button.name,
+@@ -281,15 +362,15 @@ private fun InfoTab(
+     if (button.isSystem) {
+         // Tombol sistem: fungsinya tetap, hanya dijelaskan.
+         SettingCard {
+-            SectionTitle("Tombol / Aksi Input:")
++            SectionTitle("Fungsi tombol:")
+             Text(systemActionText(button.systemAction), color = GoldSoft, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+-            Note("🔒 Tombol sistem tidak dapat dihapus")
++            Note("🔒 Tombol bawaan launcher: fungsinya tetap dan tidak bisa dihapus.")
+         }
+     } else {
+         // Kapan tombol tampil: selalu / saat main / saat menu (tombol sistem selalu tampil).
+         SettingCard {
+             val current = if (ControlShowMode.isValid(button.showMode)) button.showMode else ControlShowMode.ALWAYS
+-            SectionTitle("Tampil saat:")
++            SectionTitle("Kapan tombol ini muncul?")
+             Row(
+                 modifier = Modifier.fillMaxWidth(),
+                 horizontalArrangement = Arrangement.spacedBy(6.dp)
+@@ -307,7 +388,13 @@ private fun InfoTab(
+                     )
+                 }
+             }
+-            Note("Menu = inventori, chat, dan layar lain di dalam game.")
++            Note(
++                when (current) {
++                    ControlShowMode.GAME -> "Hanya terlihat saat bermain. Tombol hilang ketika inventori, chat, atau menu game terbuka."
++                    ControlShowMode.MENU -> "Hanya terlihat saat inventori, chat, atau menu game terbuka."
++                    else -> "Selalu terlihat, baik saat bermain maupun saat inventori atau chat terbuka."
++                }
++            )
+         }
+     }
+ }
+@@ -322,7 +409,9 @@ private fun SizeTab(
+     SettingCard {
+         if (button.isJoystick) {
+             StepSlider(
+-                label = "Ukuran Joystick (Diameter):",
++                label = "Ukuran joystick:",
++                startLabel = "Kecil",
++                endLabel = "Besar",
+                 valueText = "${button.widthDp} dp",
+                 value = button.widthDp.toFloat(),
+                 range = ControlLimits.MIN_JOYSTICK_DP.toFloat()..ControlLimits.MAX_JOYSTICK_DP.toFloat(),
+@@ -335,7 +424,9 @@ private fun SizeTab(
+             // Pil menu: lebarnya selalu dua kali tinggi, jadi cukup satu slider ukuran.
+             if (!button.isMenuPill()) {
+                 StepSlider(
+-                    label = "Lebar (Width):",
++                    label = "Lebar tombol:",
++                    startLabel = "Kecil",
++                    endLabel = "Besar",
+                     valueText = "${button.widthDp} dp",
+                     value = button.widthDp.toFloat(),
+                     range = ControlLimits.MIN_SIZE_DP.toFloat()..ControlLimits.MAX_WIDTH_DP.toFloat(),
+@@ -343,7 +434,9 @@ private fun SizeTab(
+                 ) { v -> onUpdate { it.copy(widthDp = v.roundToInt()) } }
+             }
+             StepSlider(
+-                label = if (button.isMenuPill()) "Ukuran pil (tinggi):" else "Tinggi (Height):",
++                label = if (button.isMenuPill()) "Ukuran tombol menu:" else "Tinggi tombol:",
++                startLabel = "Kecil",
++                endLabel = "Besar",
+                 valueText = "${button.heightDp} dp",
+                 value = button.heightDp.toFloat(),
+                 range = ControlLimits.MIN_SIZE_DP.toFloat()..ControlLimits.MAX_HEIGHT_DP.toFloat(),
+@@ -353,14 +446,17 @@ private fun SizeTab(
+     }
+ 
+     SettingCard {
+-        PositionSlider("Posisi horizontal (X):", button.xPercent, xRange) { x -> onUpdate { it.copy(xPercent = x) } }
+-        PositionSlider("Posisi vertikal (Y):", button.yPercent, yRange) { y -> onUpdate { it.copy(yPercent = y) } }
++        PositionSlider("Posisi kiri-kanan:", "Kiri", "Kanan", button.xPercent, xRange) { x -> onUpdate { it.copy(xPercent = x) } }
++        PositionSlider("Posisi atas-bawah:", "Atas", "Bawah", button.yPercent, yRange) { y -> onUpdate { it.copy(yPercent = y) } }
+     }
++    SeeThroughTip()
+ }
+ 
+ @Composable
+ private fun PositionSlider(
+     label: String,
++    startLabel: String,
++    endLabel: String,
+     percent: Float,
+     range: ClosedFloatingPointRange<Float>,
+     onChange: (Float) -> Unit
+@@ -374,6 +470,9 @@ private fun PositionSlider(
+         range = if (movable) range else 0f..100f,
+         step = 1f,
+         enabled = movable,
++        startLabel = startLabel,
++        endLabel = endLabel,
++        hint = if (movable) null else "Tidak bisa digeser ke arah ini karena tombol sudah memenuhi layar.",
+         onChange = onChange
+     )
+ }
+@@ -382,24 +481,33 @@ private fun PositionSlider(
+ private fun StyleTab(button: CustomControlButton, onUpdate: ButtonUpdate) {
+     SettingCard {
+         StepSlider(
+-            label = "Transparansi (Opacity):",
++            label = "Kejelasan tombol:",
+             valueText = "${(button.opacity * 100).roundToInt()}%",
+             value = button.opacity,
+             range = 0.15f..1.0f,
+-            step = 0.05f
++            step = 0.05f,
++            startLabel = "Samar",
++            endLabel = "Jelas",
++            hint = "Makin kecil, tombol makin tembus pandang. 100% = terlihat penuh."
+         ) { v -> onUpdate { it.copy(opacity = (v * 100).roundToInt() / 100f) } }
+ 
+         // Joystick selalu bulat.
+         if (!button.isJoystick) {
+             StepSlider(
+-                label = "Kebulatan Sudut:",
++                label = "Bentuk sudut:",
+                 valueText = "${button.cornerRadiusDp} dp",
+                 value = button.cornerRadiusDp.toFloat(),
+                 range = 0f..ControlLimits.MAX_CORNER_DP.toFloat(),
+-                step = 1f
++                step = 1f,
++                startLabel = "Kotak",
++                endLabel = "Bulat",
++                hint = "Geser ke kiri untuk sudut tajam, ke kanan untuk sudut membulat."
+             ) { v -> onUpdate { it.copy(cornerRadiusDp = v.roundToInt()) } }
++        } else {
++            Note("Joystick selalu berbentuk bulat.")
+         }
+     }
++    SeeThroughTip()
+ }
+ 
+ @Composable
+@@ -410,20 +518,20 @@ private fun ActionTab(
+ ) {
+     if (button.isJoystick) {
+         SettingCard {
+-            SectionTitle("Tipe Kontrol:")
+-            Text("🕹 Virtual Analog Joystick (WASD)", color = GoldSoft, fontWeight = FontWeight.Black, fontSize = 11.sp)
+-            Note("Analog 8-arah halus menggerakkan karakter menggantikan tombol W, A, S, D.")
++            SectionTitle("Jenis tombol:")
++            Text("🕹 Joystick untuk berjalan", color = GoldSoft, fontWeight = FontWeight.Black, fontSize = 11.sp)
++            Note("Geser ke segala arah untuk berjalan. Menggantikan tombol W, A, S, D.")
+         }
+         SettingCard {
+             SwitchRow(
+-                title = "Lari otomatis:",
+-                note = "Dorong sampai tepi lingkaran untuk berlari. Matikan bila ingin berlari lewat tombol CTRL sendiri.",
++                title = "Otomatis berlari:",
++                note = "Dorong joystick sampai ke tepi lingkaran untuk berlari. Matikan jika ingin berlari memakai tombol CTRL sendiri.",
+                 checked = button.autoSprint
+             ) { on -> onUpdate { it.copy(autoSprint = on) } }
+         }
+     } else {
+         SettingCard {
+-            SectionTitle("Tombol / Aksi Input:")
++            SectionTitle("Fungsi tombol:")
+             val mappedName = remember(button) { mappedKeyName(button) }
+             Row(
+                 modifier = Modifier
+@@ -437,13 +545,14 @@ private fun ActionTab(
+             ) {
+                 Text(mappedName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                 Spacer(modifier = Modifier.width(8.dp))
+-                Text("Ubah >", color = GoldSoft, fontWeight = FontWeight.Black, fontSize = 11.sp)
++                Text("Ganti >", color = GoldSoft, fontWeight = FontWeight.Black, fontSize = 11.sp)
+             }
++            Note("Ketuk kotak di atas untuk memilih tombol keyboard atau klik mouse.")
+         }
+         SettingCard {
+             SwitchRow(
+-                title = "Mode Toggle:",
+-                note = "Sekali tap untuk kunci",
++                title = "Tahan otomatis:",
++                note = "Nyala: ketuk sekali, tombol tetap tertahan sampai diketuk lagi. Mati: tombol hanya aktif selama jarimu menekannya.",
+                 checked = button.isToggle
+             ) { on -> onUpdate { it.copy(isToggle = on) } }
+         }
+@@ -464,7 +573,7 @@ private fun MacroTab(
+         ) {
+             Column(modifier = Modifier.weight(1f)) {
+                 Row(verticalAlignment = Alignment.CenterVertically) {
+-                    Text("⚡ FITUR MAKRO", fontSize = 11.sp, fontWeight = FontWeight.Black, color = if (button.isMacro) GoldSoft else Color.White)
++                    Text("⚡ Mode Makro", fontSize = 11.sp, fontWeight = FontWeight.Black, color = if (button.isMacro) GoldSoft else Color.White)
+                     if (button.isMacro) {
+                         Spacer(modifier = Modifier.width(6.dp))
+                         Box(
+@@ -476,7 +585,7 @@ private fun MacroTab(
+                         }
+                     }
+                 }
+-                Note("Jadikan tombol ini sebagai makro otomatis")
++                Note("Satu ketukan menjalankan beberapa langkah otomatis. Fitur lanjutan.")
+             }
+             Spacer(modifier = Modifier.width(8.dp))
+             GoldSwitch(button.isMacro) { on -> onUpdate { it.copy(isMacro = on) } }
+@@ -486,13 +595,13 @@ private fun MacroTab(
+     if (!button.isMacro) return
+ 
+     SettingCard {
+-        SectionTitle("Pilih Mode Makro:")
++        SectionTitle("Pilih jenis makro:")
+         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+-            MacroTypeChip("⌨ Chat/Perintah", button.macroType == "COMMAND", { onUpdate { it.copy(macroType = "COMMAND") } }, Modifier.weight(1f))
++            MacroTypeChip("⌨ Ketik chat", button.macroType == "COMMAND", { onUpdate { it.copy(macroType = "COMMAND") } }, Modifier.weight(1f))
+             MacroTypeChip("🔗 Kombinasi", button.macroType == "COMBO", { onUpdate { it.copy(macroType = "COMBO") } }, Modifier.weight(1f))
+         }
+         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+-            MacroTypeChip("⚡ Turbo Click", button.macroType == "TURBO", { onUpdate { it.copy(macroType = "TURBO") } }, Modifier.weight(1f))
++            MacroTypeChip("⚡ Klik cepat", button.macroType == "TURBO", { onUpdate { it.copy(macroType = "TURBO") } }, Modifier.weight(1f))
+             // Urutan Aksi: beberapa key/klik/jeda/ketik dalam satu tombol.
+             MacroTypeChip(
+                 label = "🎬 Urutan Aksi",
+@@ -505,6 +614,7 @@ private fun MacroTab(
+                 modifier = Modifier.weight(1f)
+             )
+         }
++        macroTypeSummary(button.macroType).takeIf { it.isNotEmpty() }?.let { Note(it) }
+     }
+ 
+     when (button.macroType) {
+@@ -512,7 +622,6 @@ private fun MacroTab(
+         "COMBO" -> SettingCard { ComboMacro(button, onUpdate, onPickKey) }
+         "TURBO" -> SettingCard { TurboMacro(button, onUpdate) }
+         "SEQUENCE" -> SettingCard {
+-            Note("Beberapa key, klik, jeda, dan ketik dalam satu tombol.")
+             MacroSequenceSummary(button = button, onOpen = onOpenMacroBuilder)
+         }
+     }
+@@ -521,7 +630,7 @@ private fun MacroTab(
+ /** Makro "Chat/Perintah": teks yang diketik otomatis. */
+ @Composable
+ private fun CommandMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
+-    SectionTitle("Teks / Perintah yang diketik otomatis:")
++    SectionTitle("Teks yang akan diketik:")
+     BasicTextField(
+         value = button.macroCommand,
+         onValueChange = { command -> onUpdate { it.copy(macroCommand = command) } },
+@@ -535,7 +644,7 @@ private fun CommandMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
+         decorationBox = { innerTextField ->
+             if (button.macroCommand.isEmpty()) {
+                 Text(
+-                    text = "Misal: /gamemode creative atau /home",
++                    text = "Contoh: /home atau Halo semua!",
+                     color = Color(0xFF8C8774),
+                     fontSize = 11.sp
+                 )
+@@ -544,7 +653,7 @@ private fun CommandMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
+         }
+     )
+ 
+-    Note("Template Cepat:")
++    Note("Pilih cepat:")
+     Row(
+         modifier = Modifier.fillMaxWidth(),
+         horizontalArrangement = Arrangement.spacedBy(6.dp)
+@@ -553,6 +662,7 @@ private fun CommandMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
+             QuickChip(sample) { onUpdate { it.copy(macroCommand = sample) } }
+         }
+     }
++    Note("Diawali / untuk perintah game. Teks biasa dikirim sebagai pesan chat.")
+ }
+ 
+ /** Makro "Kombinasi": beberapa key yang dijalankan berurutan dari atas ke bawah. */
+@@ -582,7 +692,7 @@ private fun ComboMacro(
+         horizontalArrangement = Arrangement.SpaceBetween,
+         verticalAlignment = Alignment.CenterVertically
+     ) {
+-        SectionTitle("Urutan Key Kombinasi:")
++        SectionTitle("Tombol yang ditekan (berurutan):")
+         if (keys.isNotEmpty()) {
+             Text(
+                 text = "Hapus Semua",
+@@ -606,7 +716,7 @@ private fun ComboMacro(
+             contentAlignment = Alignment.Center
+         ) {
+             Text(
+-                text = "Belum ada key kombinasi. Tambahkan key di bawah.",
++                text = "Belum ada tombol. Tambahkan lewat tombol di bawah.",
+                 color = GoldSoft,
+                 fontSize = 10.sp
+             )
+@@ -667,7 +777,7 @@ private fun ComboMacro(
+         Row(verticalAlignment = Alignment.CenterVertically) {
+             Text("+", fontSize = 12.sp, color = GoldSoft, fontWeight = FontWeight.Black)
+             Spacer(modifier = Modifier.width(4.dp))
+-            Text("Tambah Key ke Kombinasi", fontSize = 11.sp, color = Color.White, fontWeight = FontWeight.Bold)
++            Text("Tambah tombol", fontSize = 11.sp, color = Color.White, fontWeight = FontWeight.Bold)
+         }
+     }
+ 
+@@ -687,30 +797,86 @@ private fun ComboMacro(
+             QuickChip("+ $label") { setKeys(keys + code) }
+         }
+     }
+-    Note("Dieksekusi berurutan dari atas (#1) ke bawah saat ditekan.")
++    Note("Dijalankan berurutan dari atas (#1) ke bawah setiap kali tombol ini ditekan.")
+ }
+ 
+-/** Makro "Turbo Click": tekan-lepas berulang selama ditahan. */
++/** Makro "Klik cepat": tekan-lepas berulang selama ditahan. */
+ @Composable
+ private fun TurboMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
+     val cps = (1000f / button.macroTurboIntervalMs.coerceAtLeast(1L)).roundToInt()
+     StepSlider(
+-        label = "Interval Auto-Click:",
+-        valueText = "${button.macroTurboIntervalMs} ms (~$cps CPS)",
++        label = "Jeda antar klik:",
++        valueText = "${button.macroTurboIntervalMs} ms (~$cps klik/detik)",
+         value = button.macroTurboIntervalMs.toFloat(),
+         range = 40f..500f,
+-        step = 5f
++        step = 5f,
++        startLabel = "Cepat",
++        endLabel = "Lambat",
++        hint = "Makin kecil angkanya, klik makin cepat.",
++        seeThrough = false
+     ) { v -> onUpdate { it.copy(macroTurboIntervalMs = v.toLong()) } }
+     MacroJitterSlider(button.macroJitterPercent) { percent ->
+         onUpdate { it.copy(macroJitterPercent = percent) }
+     }
+-    Note("Tombol akan menekan & melepas berulang-ulang sangat cepat secara otomatis saat ditekan.")
+ }
+ 
+ // =============================================================================
+ // BAGIAN KECIL
+ // =============================================================================
+ 
++/** Satu kalimat pembuka di atas isi tiap tab, supaya pengguna baru langsung paham fungsinya. */
++private fun introFor(tab: ControlButtonTab): String = when (tab) {
++    ControlButtonTab.INFO -> "Nama tombol dan kapan tombol ini muncul di layar."
++    ControlButtonTab.SIZE -> "Atur seberapa besar tombol dan di mana letaknya di layar."
++    ControlButtonTab.STYLE -> "Atur tampilan tombol: seberapa jelas terlihat dan seberapa bulat sudutnya."
++    ControlButtonTab.ACTION -> "Tentukan apa yang terjadi saat tombol ini ditekan."
++    ControlButtonTab.MACRO -> "Satu tombol bisa menjalankan beberapa langkah sekaligus. Fitur lanjutan, boleh dilewati."
++}
++
++/** Penjelasan singkat jenis makro yang sedang dipilih. */
++private fun macroTypeSummary(type: String): String = when (type) {
++    "COMMAND" -> "Membuka chat game, mengetik teks di bawah, lalu mengirimnya."
++    "COMBO" -> "Menekan beberapa tombol keyboard satu per satu, berurutan."
++    "TURBO" -> "Mengklik terus-menerus dengan sangat cepat selama tombol ditahan."
++    "SEQUENCE" -> "Susun sendiri langkahnya: tekan tombol, klik, tunggu, atau ketik teks."
++    else -> ""
++}
++
++@Composable
++private fun TabIntro(text: String) {
++    Text(
++        text = text,
++        fontSize = 11.sp,
++        lineHeight = 15.sp,
++        fontWeight = FontWeight.Medium,
++        color = GoldSoft,
++        modifier = Modifier.padding(horizontal = 2.dp)
++    )
++}
++
++/** Petunjuk bahwa dialog memudar sendiri saat slider digeser. */
++@Composable
++private fun SeeThroughTip() {
++    Note("💡 Tips: saat kamu menggeser, jendela ini otomatis memudar supaya perubahan di tombol terlihat jelas.")
++}
++
++/** Kapsul kecil berisi nama dan nilai yang sedang diatur, tetap jelas saat dialog memudar. */
++@Composable
++private fun AdjustHud(label: String, value: String) {
++    val shape = RoundedCornerShape(50)
++    Row(
++        modifier = Modifier
++            .background(Color(0xE6121212), shape)
++            .border(1.dp, Gold, shape)
++            .padding(horizontal = 14.dp, vertical = 7.dp),
++        horizontalArrangement = Arrangement.spacedBy(10.dp),
++        verticalAlignment = Alignment.CenterVertically
++    ) {
++        Text(label, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Cream, maxLines = 1)
++        Text(value, fontSize = 14.sp, fontWeight = FontWeight.Black, color = Gold, maxLines = 1)
++    }
++}
++
+ @Composable
+ private fun RailTab(
+     tab: ControlButtonTab,
+@@ -736,7 +902,7 @@ private fun RailTab(
+             Text(
+                 text = tab.label,
+                 color = tint,
+-                fontSize = 9.sp,
++                fontSize = 10.sp,
+                 fontWeight = if (selected) FontWeight.Black else FontWeight.Bold,
+                 maxLines = 1,
+                 overflow = TextOverflow.Ellipsis
+@@ -817,15 +983,20 @@ private fun Divider() {
+ 
+ @Composable
+ private fun SectionTitle(text: String) {
+-    Text(text, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Cream)
++    Text(text, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Cream)
+ }
+ 
+ @Composable
+ private fun Note(text: String) {
+-    Text(text, fontSize = 9.sp, color = Cream)
++    Text(text, fontSize = 10.sp, lineHeight = 13.sp, color = Color(0xFFC4BEA6))
+ }
+ 
+-/** Slider dengan tombol - dan + di kiri-kanan untuk mengatur sedikit demi sedikit. */
++/**
++ * Slider dengan tombol - dan + di kiri-kanan untuk mengatur sedikit demi sedikit.
++ * [startLabel] dan [endLabel] = arti ujung kiri dan kanan slider, [hint] = penjelasan singkat di bawahnya.
++ * Selama disentuh dialog memudar (lihat [AdjustTracker]), kecuali [seeThrough] = false untuk pengaturan
++ * yang tidak mengubah tampilan tombol.
++ */
+ @Composable
+ private fun StepSlider(
+     label: String,
+@@ -834,8 +1005,31 @@ private fun StepSlider(
+     range: ClosedFloatingPointRange<Float>,
+     step: Float,
+     enabled: Boolean = true,
++    startLabel: String? = null,
++    endLabel: String? = null,
++    hint: String? = null,
++    seeThrough: Boolean = true,
+     onChange: (Float) -> Unit
+ ) {
++    val tracker = LocalAdjustTracker.current
++    val sliderSource = remember { MutableInteractionSource() }
++    val dragging by sliderSource.collectIsDraggedAsState()
++    val pressing by sliderSource.collectIsPressedAsState()
++    var stepHeld by remember { mutableStateOf(false) }
++    val touching = seeThrough && enabled && (dragging || pressing || stepHeld)
++    if (tracker != null) {
++        DisposableEffect(touching) {
++            if (touching) tracker.touching += 1
++            onDispose { if (touching) tracker.touching -= 1 }
++        }
++        if (touching) {
++            SideEffect {
++                tracker.label = label
++                tracker.value = valueText
++            }
++        }
++    }
++
+     Column {
+         Row(
+             modifier = Modifier.fillMaxWidth(),
+@@ -843,14 +1037,18 @@ private fun StepSlider(
+             verticalAlignment = Alignment.CenterVertically
+         ) {
+             SectionTitle(label)
+-            Text(valueText, fontSize = 11.sp, fontWeight = FontWeight.Black, color = GoldSoft)
++            Text(valueText, fontSize = 12.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+         }
+         Row(
+             modifier = Modifier.fillMaxWidth(),
+             horizontalArrangement = Arrangement.spacedBy(8.dp),
+             verticalAlignment = Alignment.CenterVertically
+         ) {
+-            StepButton(Icons.Outlined.Remove, enabled && value > range.start) {
++            StepButton(
++                icon = Icons.Outlined.Remove,
++                enabled = enabled && value > range.start,
++                onHold = { stepHeld = it }
++            ) {
+                 onChange((value - step).coerceIn(range.start, range.endInclusive))
+             }
+             Slider(
+@@ -858,6 +1056,7 @@ private fun StepSlider(
+                 onValueChange = onChange,
+                 valueRange = range,
+                 enabled = enabled,
++                interactionSource = sliderSource,
+                 modifier = Modifier.weight(1f),
+                 colors = SliderDefaults.colors(
+                     thumbColor = Gold,
+@@ -865,23 +1064,50 @@ private fun StepSlider(
+                     inactiveTrackColor = Color(0xFF2E2E2E)
+                 )
+             )
+-            StepButton(Icons.Outlined.Add, enabled && value < range.endInclusive) {
++            StepButton(
++                icon = Icons.Outlined.Add,
++                enabled = enabled && value < range.endInclusive,
++                onHold = { stepHeld = it }
++            ) {
+                 onChange((value + step).coerceIn(range.start, range.endInclusive))
+             }
+         }
++        if (startLabel != null && endLabel != null) {
++            // Sejajar dengan slider: lebar tombol (32 dp) + jarak (8 dp) di kiri dan kanan.
++            Row(
++                modifier = Modifier
++                    .fillMaxWidth()
++                    .padding(horizontal = 40.dp),
++                horizontalArrangement = Arrangement.SpaceBetween
++            ) {
++                Note(startLabel)
++                Note(endLabel)
++            }
++        }
++        if (hint != null) {
++            Note(hint)
++        }
+     }
+ }
+ 
+ @Composable
+-private fun StepButton(icon: ImageVector, enabled: Boolean, onClick: () -> Unit) {
++private fun StepButton(
++    icon: ImageVector,
++    enabled: Boolean,
++    onHold: (Boolean) -> Unit = {},
++    onClick: () -> Unit
++) {
++    val source = remember { MutableInteractionSource() }
++    val held by source.collectIsPressedAsState()
++    LaunchedEffect(held, enabled) { onHold(held && enabled) }
+     Box(
+         modifier = Modifier
+             .alpha(if (enabled) 1f else 0.35f)
+             .size(32.dp)
+             .clip(FieldShape)
+-            .background(FieldDark, FieldShape)
++            .background(if (held) Color(0xFF343434) else FieldDark, FieldShape)
+             .border(1.dp, LineDark, FieldShape)
+-            .clickable(enabled = enabled) { onClick() },
++            .clickable(interactionSource = source, indication = LocalIndication.current, enabled = enabled) { onClick() },
+         contentAlignment = Alignment.Center
+     ) {
+         Icon(imageVector = icon, contentDescription = null, tint = GoldSoft, modifier = Modifier.size(16.dp))
+@@ -936,20 +1162,20 @@ private fun QuickChip(label: String, onClick: () -> Unit) {
+ }
+ 
+ private fun systemActionText(action: String): String = when (action) {
+-    "FPS" -> "Indikator FPS In-Game"
+-    "KEYBOARD" -> "Toggle Keyboard Layar"
+-    "HIDE_GUI" -> "Sembunyikan/Tampilkan GUI"
+-    "MENU", "CLOSE" -> "Pil menu: gerigi membuka menu, mata menyembunyikan/menampilkan UI"
+-    else -> "Aksi Sistem Launcher"
++    "FPS" -> "Tampilkan atau sembunyikan angka FPS (ukuran kelancaran game)"
++    "KEYBOARD" -> "Buka atau tutup keyboard layar"
++    "HIDE_GUI" -> "Sembunyikan atau tampilkan semua tombol layar"
++    "MENU", "CLOSE" -> "Tombol menu: ikon gerigi membuka menu, ikon mata menyembunyikan atau menampilkan tombol layar"
++    else -> "Aksi bawaan launcher"
+ }
+ 
+ /** Nama fungsi yang terpasang pada tombol biasa. */
+ private fun mappedKeyName(b: CustomControlButton): String = when {
+-    b.isScroll -> "Scroll Wheel (Slide Naik/Turun)"
++    b.isScroll -> "Scroll mouse (geser naik/turun untuk ganti item)"
+     b.isMouseButton -> when (b.mouseButton) {
+-        LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT -> "Mouse Kiri (Attack)"
+-        LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT -> "Mouse Kanan (Use)"
+-        LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE -> "Mouse Tengah (Pick)"
++        LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT -> "Klik kiri mouse (serang/hancurkan)"
++        LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT -> "Klik kanan mouse (pakai/pasang)"
++        LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE -> "Klik tengah mouse (ambil blok)"
+         else -> "Mouse Btn ${b.mouseButton}"
+     }
+     else -> KeycodeCatalog.ALL_KEYS.firstOrNull { it.keyCode == b.keyCode }?.displayName
+diff --git a/changelog/entries/20261129-dialog-tombol-mudah-dimengerti.txt b/changelog/entries/20261129-dialog-tombol-mudah-dimengerti.txt
+new file mode 100644
+index 0000000..9b34c0c
+--- /dev/null
++++ b/changelog/entries/20261129-dialog-tombol-mudah-dimengerti.txt
+@@ -0,0 +1,7 @@
++# judul: Dialog pengaturan tombol lebih mudah dimengerti dan memudar saat slider digeser
++[id]
++~ Teks dialog pengaturan tombol kontrol ditulis ulang dengan bahasa sehari-hari: tiap tab punya penjelasan singkat, slider punya keterangan ujung (misalnya Kotak sampai Bulat), dan istilah teknis seperti Opacity, Toggle, dan Turbo Click diganti kata yang mudah dipahami.
+++ Saat menggeser slider atau menekan tombol - dan +, dialog otomatis memudar dan menampilkan nilainya di kapsul kecil, jadi perubahan pada tombol di layar terlihat jelas dan tidak tertutup dialog.
++[en]
++~ The control button settings dialog was rewritten in everyday language: every tab has a short explanation, sliders show what each end means (for example Square to Round), and technical terms like Opacity, Toggle, and Turbo Click were replaced with plain words.
+++ While you drag a slider or tap - and +, the dialog now fades out and shows the value in a small pill, so changes to the button on screen stay visible and are not hidden behind the dialog.
+# FIN part=1/1 files=4

@@ -561,34 +561,81 @@ fun DashboardScreen() {
             when (currentTab) {
                 // Home: layar penuh tanpa sidebar dan kartu; navigasinya ada di bar bawah.
                 "home" -> NuxReadable {
-                    val effectiveRenderer = selectedInstance?.overrideRenderer?.takeIf { it.isNotBlank() } ?: launcherSettings.selectedRenderer
-                    val rendererLabel = remember(effectiveRenderer) {
-                        val info = NuxRendererRegistry.findRendererById(effectiveRenderer)
-                        HomeInfo.rendererLabel(info.id, info.displayName)
+                    if (launcherSettings.desktopMode) {
+                        // Mode Desktop (dinyalakan manual di Pengaturan > Tampilan): layar bergaya PC sebagai ganti Home.
+                        // Semua aksinya memakai dialog dan alur yang sama dengan Home biasa.
+                        DesktopScreen(
+                            instances = instances,
+                            account = currentAccount,
+                            startInset = leftInset,
+                            endInset = rightInset,
+                            onPlay = { inst -> startInstance(inst) },
+                            onEdit = { inst ->
+                                InstanceManager.selectInstance(inst)
+                                showEditInstanceDialog = true
+                            },
+                            onManageContent = { inst ->
+                                InstanceManager.selectInstance(inst)
+                                currentTab = "instance_content"
+                            },
+                            onOpenFolder = { inst ->
+                                Toast.makeText(context, "Membuka folder instance...", Toast.LENGTH_SHORT).show()
+                                InstanceManager.openInstanceFolder(context, inst)
+                            },
+                            onDelete = { inst -> instanceToDelete = inst },
+                            onCreateInstance = { currentTab = "create_instance" },
+                            onChangeWallpaper = { showBgDialog = true },
+                            onNavigate = { tab ->
+                                if (tab == "mods") {
+                                    modsInitialType = "mods"
+                                    modsBackTab = "home"
+                                }
+                                currentTab = tab
+                            },
+                            onOpenAbout = { showAboutDialog = true },
+                            onExitDesktop = {
+                                SettingsManager.updateSettings(
+                                    context,
+                                    SettingsManager.settings.value.copy(desktopMode = false)
+                                )
+                                Toast.makeText(
+                                    context,
+                                    "Mode Desktop dimatikan. Nyalakan lagi di Pengaturan > Tampilan.",
+                                    Toast.LENGTH_LONG
+                                ).show()
+                            },
+                            modifier = Modifier.fillMaxSize()
+                        )
+                    } else {
+                        val effectiveRenderer = selectedInstance?.overrideRenderer?.takeIf { it.isNotBlank() } ?: launcherSettings.selectedRenderer
+                        val rendererLabel = remember(effectiveRenderer) {
+                            val info = NuxRendererRegistry.findRendererById(effectiveRenderer)
+                            HomeInfo.rendererLabel(info.id, info.displayName)
+                        }
+                        HomeScene(
+                            instance = selectedInstance,
+                            isReady = isInstanceReady,
+                            account = currentAccount,
+                            showSkin = launcherSettings.homeSkinPreview,
+                            skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
+                            rendererLabel = rendererLabel,
+                            onOpenAbout = { showAboutDialog = true },
+                            onPickInstance = { showInstancePicker = true },
+                            onPlay = { selectedInstance?.let { startInstance(it) } },
+                            onCreateInstance = { currentTab = "create_instance" },
+                            onEditInstance = { showEditInstanceDialog = true },
+                            onNavigate = { tab ->
+                                if (tab == "mods") {
+                                    modsInitialType = "mods"
+                                    modsBackTab = "home"
+                                }
+                                currentTab = tab
+                            },
+                            startInset = leftInset,
+                            endInset = rightInset,
+                            modifier = Modifier.fillMaxSize()
+                        )
                     }
-                    HomeScene(
-                        instance = selectedInstance,
-                        isReady = isInstanceReady,
-                        account = currentAccount,
-                        showSkin = launcherSettings.homeSkinPreview,
-                        skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
-                        rendererLabel = rendererLabel,
-                        onOpenAbout = { showAboutDialog = true },
-                        onPickInstance = { showInstancePicker = true },
-                        onPlay = { selectedInstance?.let { startInstance(it) } },
-                        onCreateInstance = { currentTab = "create_instance" },
-                        onEditInstance = { showEditInstanceDialog = true },
-                        onNavigate = { tab ->
-                            if (tab == "mods") {
-                                modsInitialType = "mods"
-                                modsBackTab = "home"
-                            }
-                            currentTab = tab
-                        },
-                        startInset = leftInset,
-                        endInset = rightInset,
-                        modifier = Modifier.fillMaxSize()
-                    )
                 }
 
                 // Mod, kelola konten, Buat Instance, Akun, dan Pengaturan: layar penuh dengan pil navigasi yang sama

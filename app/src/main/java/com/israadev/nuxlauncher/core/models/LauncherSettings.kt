@@ -172,6 +172,11 @@ data class LauncherSettings(
     val uiScalePercent: Int = 100,
     val homeSkinScalePercent: Int = 100,
 
+    // Mode Desktop: Home diganti layar bergaya PC (ikon instance di desktop, klik 2x untuk main, klik kanan untuk
+    // menu, taskbar di bawah). Hanya dinyalakan manual di Pengaturan > Tampilan; bawaan mati dan tidak pernah
+    // aktif sendiri, jadi pengguna yang tidak memakainya tidak terpengaruh sama sekali.
+    val desktopMode: Boolean = false,
+
     // Mode streamer: overlay (teks, gambar, link dengan kode QR, timer, overlay web) di atas game, dinyalakan dan
     // dimatikan lewat panel kiri di menu dalam game. Bawaan mati. Daftar overlay diatur di Pengaturan > Game > Mode streamer.
     val streamerMode: Boolean = false,

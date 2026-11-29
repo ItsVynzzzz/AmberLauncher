@@ -220,6 +220,7 @@ fun SettingsScreen(
     var homeEffect by remember(currentSettings.homeEffect) { mutableStateOf(normalizeHomeEffect(currentSettings.homeEffect)) }
     var snowAmount by remember(currentSettings.snowAmount) { mutableIntStateOf(currentSettings.snowAmount.coerceIn(10, 100)) }
     var homeSkinOn by remember(currentSettings.homeSkinPreview) { mutableStateOf(currentSettings.homeSkinPreview) }
+    var desktopOn by remember(currentSettings.desktopMode) { mutableStateOf(currentSettings.desktopMode) }
     // Dua ukuran terpisah. Nilai sementara selama menggeser; baru disimpan saat jari diangkat, supaya
     // seluruh layar tidak berubah ukuran di bawah jari yang sedang menggeser penggeser UI.
     var uiScalePct by remember(currentSettings.uiScalePercent) { mutableIntStateOf(currentSettings.uiScalePercent.coerceIn(70, 130)) }
@@ -297,6 +298,7 @@ fun SettingsScreen(
             homeEffect = homeEffect,
             snowAmount = snowAmount,
             homeSkinPreview = homeSkinOn,
+            desktopMode = desktopOn,
             uiScalePercent = uiScalePct,
             homeSkinScalePercent = homeSkinScale
         )
@@ -1387,6 +1389,18 @@ fun SettingsScreen(
                         }
                         }
 
+                        SettingsGroup("Mode Desktop") {
+                            SettingSwitchRow(
+                                title = "Mode Desktop",
+                                desc = "Ganti Home dengan tampilan seperti PC: ikon instance di desktop (klik 2x untuk main, klik kanan untuk menu) dan taskbar di bawah. Cocok untuk mouse dan keyboard fisik, juga layar besar seperti tablet. Bawaan mati.",
+                                checked = desktopOn,
+                                onCheckedChange = {
+                                    desktopOn = it
+                                    commitSettings()
+                                }
+                            )
+                        }
+
                         SettingsGroup("Efek") {
                             SettingSwitchRow(
                                 title = "Pratinjau skin di Home",
@@ -1595,6 +1609,7 @@ fun SettingsScreen(
                     homeEffect = normalizeHomeEffect(reset.homeEffect)
                     snowAmount = reset.snowAmount
                     homeSkinOn = reset.homeSkinPreview
+                    desktopOn = reset.desktopMode
                     uiScalePct = reset.uiScalePercent
                     homeSkinScale = reset.homeSkinScalePercent
                     AmberUi.applySettings(reset)

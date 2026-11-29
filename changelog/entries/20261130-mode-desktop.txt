@@ -1,0 +1,33 @@
+# judul: Mode Desktop: layar bergaya PC dengan ikon instance, klik kanan, taskbar, dan menu Mulai
+[id]
++ Mode Desktop (opsional): ganti Home dengan layar seperti PC. Instance tampil sebagai ikon di desktop: klik sekali untuk memilih, klik dua kali untuk main, klik kanan (atau tahan jari) untuk menu Edit, Kelola mod, Buka folder, Gandakan, Sematkan, dan Hapus. Geser di area kosong untuk memilih beberapa ikon sekaligus.
++ Taskbar di bawah dengan tombol Mulai (cari instance, langsung ketik bila ada keyboard fisik), pintasan Mod, Akun, dan Pengaturan, sisa RAM, baterai, serta jam dan tanggal. Tanpa izin tambahan.
++ Mode Desktop mati secara bawaan dan tidak pernah menyala sendiri. Nyalakan di Pengaturan > Tampilan > Mode Desktop, matikan lewat menu klik kanan di desktop (Tampilan biasa) atau di Pengaturan. Cocok untuk mouse dan keyboard fisik, juga layar besar seperti tablet.
+[en]
++ Desktop mode (optional): replaces Home with a PC-style screen. Instances appear as desktop icons: click once to select, double-click to play, right-click (or press and hold) for a menu with Edit, Manage mods, Open folder, Duplicate, Pin and Delete. Drag on an empty area to select several icons at once.
++ A taskbar at the bottom with a Start button (search instances, and just type if you have a physical keyboard), shortcuts to Mods, Accounts and Settings, free RAM, battery, and the time and date. No extra permissions.
++ Desktop mode is off by default and never turns on by itself. Turn it on in Settings > Display > Desktop mode, and turn it off from the desktop right-click menu (Standard view) or in Settings. Great for a physical mouse and keyboard, and for large screens like tablets.
+[es]
++ Modo escritorio (opcional): reemplaza la pantalla de inicio por una pantalla estilo PC. Las instancias aparecen como iconos en el escritorio: un clic para seleccionar, doble clic para jugar, clic derecho (o mantener pulsado) para un menú con Editar, Gestionar mods, Abrir carpeta, Duplicar, Fijar y Eliminar. Arrastra en una zona vacía para seleccionar varios iconos a la vez.
++ Una barra de tareas abajo con botón de Inicio (busca instancias y escribe directamente si tienes teclado físico), accesos a Mods, Cuentas y Ajustes, RAM libre, batería, y la hora y la fecha. Sin permisos adicionales.
++ El modo escritorio viene desactivado y nunca se activa solo. Actívalo en Ajustes > Apariencia > Modo escritorio y desactívalo desde el menú de clic derecho del escritorio (Vista normal) o en Ajustes. Ideal para ratón y teclado físicos y para pantallas grandes como las tablets.
+[fil]
++ Desktop mode (opsyonal): pinapalitan ang Home ng screen na parang PC. Lumalabas ang mga instance bilang icon sa desktop: isang click para pumili, double-click para maglaro, right-click (o pindutin nang matagal) para sa menu na may I-edit, Pamahalaan ang mga mod, Buksan ang folder, I-duplicate, I-pin, at Burahin. Mag-drag sa walang laman na bahagi para pumili ng maraming icon nang sabay.
++ Taskbar sa ibaba na may Start button (maghanap ng instance, at mag-type agad kung may pisikal na keyboard), mga shortcut sa Mga Mod, Mga Account, at Mga Setting, libreng RAM, baterya, at oras at petsa. Walang dagdag na permiso.
++ Naka-off bilang default ang desktop mode at hindi kusang nag-o-on. I-on ito sa Mga Setting > Display > Desktop mode, at i-off mula sa right-click menu ng desktop (Karaniwang view) o sa Mga Setting. Bagay sa pisikal na mouse at keyboard, pati sa malalaking screen tulad ng tablet.
+[pt]
++ Modo desktop (opcional): substitui a tela inicial por uma tela estilo PC. As instâncias aparecem como ícones na área de trabalho: um clique para selecionar, clique duplo para jogar, clique direito (ou manter pressionado) para um menu com Editar, Gerenciar mods, Abrir pasta, Duplicar, Fixar e Excluir. Arraste numa área vazia para selecionar vários ícones de uma vez.
++ Uma barra de tarefas embaixo com botão Iniciar (busque instâncias e digite direto se tiver teclado físico), atalhos para Mods, Contas e Configurações, RAM livre, bateria, e hora e data. Sem permissões extras.
++ O modo desktop vem desativado e nunca liga sozinho. Ative em Configurações > Aparência > Modo desktop e desative pelo menu de clique direito da área de trabalho (Visualização normal) ou em Configurações. Ótimo para mouse e teclado físicos e para telas grandes, como tablets.
+[th]
++ โหมดเดสก์ท็อป (ตัวเลือก): แทนที่หน้า Home ด้วยหน้าจอสไตล์พีซี instance แสดงเป็นไอคอนบนเดสก์ท็อป คลิกครั้งเดียวเพื่อเลือก ดับเบิลคลิกเพื่อเล่น คลิกขวา (หรือกดค้าง) เพื่อเปิดเมนู แก้ไข จัดการ Mod เปิดโฟลเดอร์ ทำสำเนา ปักหมุด และลบ ลากบนพื้นที่ว่างเพื่อเลือกหลายไอคอนพร้อมกัน
++ แถบงานด้านล่างมีปุ่มเริ่ม (ค้นหา instance และพิมพ์ได้ทันทีถ้ามีคีย์บอร์ดจริง) ทางลัดไปที่ Mod บัญชี และการตั้งค่า รวมถึง RAM ที่ว่าง แบตเตอรี่ และเวลากับวันที่ โดยไม่ขอสิทธิ์เพิ่ม
++ โหมดเดสก์ท็อปปิดไว้เป็นค่าเริ่มต้นและไม่เปิดเอง เปิดได้ที่ การตั้งค่า > การแสดงผล > โหมดเดสก์ท็อป และปิดได้จากเมนูคลิกขวาบนเดสก์ท็อป (มุมมองปกติ) หรือในการตั้งค่า เหมาะกับเมาส์และคีย์บอร์ดจริง รวมถึงหน้าจอใหญ่อย่างแท็บเล็ต
+[vi]
++ Chế độ máy tính để bàn (tùy chọn): thay màn hình Home bằng giao diện kiểu máy tính. Instance hiện thành biểu tượng trên desktop: nhấp một lần để chọn, nhấp đúp để chơi, nhấp chuột phải (hoặc nhấn giữ) để mở menu Sửa, Quản lý mod, Mở thư mục, Nhân bản, Ghim và Xóa. Kéo trên vùng trống để chọn nhiều biểu tượng cùng lúc.
++ Thanh tác vụ ở dưới có nút Start (tìm instance, và gõ ngay nếu có bàn phím rời), lối tắt tới Mod, Tài khoản và Cài đặt, RAM trống, pin, cùng giờ và ngày. Không cần thêm quyền.
++ Chế độ máy tính để bàn mặc định tắt và không bao giờ tự bật. Bật ở Cài đặt > Giao diện > Chế độ máy tính để bàn, và tắt từ menu chuột phải trên desktop (Giao diện thường) hoặc trong Cài đặt. Phù hợp với chuột và bàn phím rời, cũng như màn hình lớn như máy tính bảng.
+[zh]
++ 桌面模式（可选）：用类似电脑的界面替换主页。实例显示为桌面图标：单击选中，双击启动，右键（或长按）打开菜单，包含编辑、管理模组、打开文件夹、复制、固定和删除。在空白处拖动可一次选中多个图标。
++ 底部任务栏包含开始按钮（可搜索实例，有实体键盘时可直接输入）、模组/账号/设置快捷入口、剩余内存、电量以及时间和日期。无需额外权限。
++ 桌面模式默认关闭，也不会自动开启。请在“设置 > 显示 > 桌面模式”中开启，可通过桌面右键菜单（普通视图）或在设置中关闭。适合实体鼠标和键盘，也适合平板等大屏幕。

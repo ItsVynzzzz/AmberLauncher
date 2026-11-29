@@ -1,0 +1,728 @@
+diff --git a/app/src/main/assets/lang/en/editor-grid.tsv b/app/src/main/assets/lang/en/editor-grid.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..ed410f2fa308093399e9e613d7c32c146eb53aea
+--- /dev/null
++++ b/app/src/main/assets/lang/en/editor-grid.tsv
+@@ -0,0 +1,7 @@
++# Editor kontrol: mode grid dan bar atas ringkas
++Mode grid	Grid mode
++Geser panel	Move panel
++Tambah tombol baru	Add new button
++Tambah joystick	Add joystick
++Mode grid aktif: tombol menempel ke garis	Grid mode on: buttons snap to the lines
++Mode grid mati	Grid mode off
+diff --git a/app/src/main/assets/lang/es/editor-grid.tsv b/app/src/main/assets/lang/es/editor-grid.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..828a802d418d020943b0b40dfa7b5c80e8303959
+--- /dev/null
++++ b/app/src/main/assets/lang/es/editor-grid.tsv
+@@ -0,0 +1,7 @@
++# Editor kontrol: mode grid dan bar atas ringkas
++Mode grid	Modo cuadrícula
++Geser panel	Mover panel
++Tambah tombol baru	Añadir botón nuevo
++Tambah joystick	Añadir joystick
++Mode grid aktif: tombol menempel ke garis	Modo cuadrícula activado: los botones se ajustan a las líneas
++Mode grid mati	Modo cuadrícula desactivado
+diff --git a/app/src/main/assets/lang/fil/editor-grid.tsv b/app/src/main/assets/lang/fil/editor-grid.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..58a3fcfc38e7b6e3f5d773d750da1353cca9e408
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/editor-grid.tsv
+@@ -0,0 +1,7 @@
++# Editor kontrol: mode grid dan bar atas ringkas
++Mode grid	Grid mode
++Geser panel	Igalaw ang panel
++Tambah tombol baru	Magdagdag ng bagong button
++Tambah joystick	Magdagdag ng joystick
++Mode grid aktif: tombol menempel ke garis	Naka-on ang grid mode: dumidikit ang mga button sa linya
++Mode grid mati	Naka-off ang grid mode
+diff --git a/app/src/main/assets/lang/pt/editor-grid.tsv b/app/src/main/assets/lang/pt/editor-grid.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..eb0e8f6013de8bd028935ad07ac7d515425682df
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/editor-grid.tsv
+@@ -0,0 +1,7 @@
++# Editor kontrol: mode grid dan bar atas ringkas
++Mode grid	Modo grade
++Geser panel	Mover painel
++Tambah tombol baru	Adicionar novo botão
++Tambah joystick	Adicionar joystick
++Mode grid aktif: tombol menempel ke garis	Modo grade ativado: os botões se encaixam nas linhas
++Mode grid mati	Modo grade desativado
+diff --git a/app/src/main/assets/lang/th/editor-grid.tsv b/app/src/main/assets/lang/th/editor-grid.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..f9375efb0691f1f6a4e47ff9e08365b850ca0b78
+--- /dev/null
++++ b/app/src/main/assets/lang/th/editor-grid.tsv
+@@ -0,0 +1,7 @@
++# Editor kontrol: mode grid dan bar atas ringkas
++Mode grid	โหมดตาราง
++Geser panel	ย้ายแผง
++Tambah tombol baru	เพิ่มปุ่มใหม่
++Tambah joystick	เพิ่มจอยสติ๊ก
++Mode grid aktif: tombol menempel ke garis	เปิดโหมดตารางแล้ว ปุ่มจะยึดติดกับเส้น
++Mode grid mati	ปิดโหมดตารางแล้ว
+diff --git a/app/src/main/assets/lang/vi/editor-grid.tsv b/app/src/main/assets/lang/vi/editor-grid.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..8644166d48ffece20a80ccd20a9c50de6509e06b
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/editor-grid.tsv
+@@ -0,0 +1,7 @@
++# Editor kontrol: mode grid dan bar atas ringkas
++Mode grid	Chế độ lưới
++Geser panel	Di chuyển bảng
++Tambah tombol baru	Thêm nút mới
++Tambah joystick	Thêm joystick
++Mode grid aktif: tombol menempel ke garis	Đã bật chế độ lưới: nút bám vào đường kẻ
++Mode grid mati	Đã tắt chế độ lưới
+diff --git a/app/src/main/assets/lang/zh/editor-grid.tsv b/app/src/main/assets/lang/zh/editor-grid.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..7d68c0a883c72eca59b940011a013e2f01ba72a0
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/editor-grid.tsv
+@@ -0,0 +1,7 @@
++# Editor kontrol: mode grid dan bar atas ringkas
++Mode grid	网格模式
++Geser panel	移动面板
++Tambah tombol baru	添加新按钮
++Tambah joystick	添加摇杆
++Mode grid aktif: tombol menempel ke garis	网格模式已开启：按钮会吸附到网格线
++Mode grid mati	网格模式已关闭
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/EditorGrid.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/EditorGrid.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..de688a7cb13c2e510b42891d635504f9a26bb85d
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/EditorGrid.kt
+@@ -0,0 +1,34 @@
++package com.israadev.nuxlauncher.core.controls
++
++import kotlin.math.abs
++import kotlin.math.roundToInt
++
++/** Mode grid di editor tata letak: tombol yang digeser menempel ke garis. */
++object EditorGrid {
++    /** Jarak antar garis grid. */
++    const val CELL_DP = 16
++
++    /** Garis grid pertama. Grid berpatokan pada garis tengah layar supaya tata letak kiri-kanan bisa simetris. */
++    fun firstLine(screen: Float, cell: Float): Float = (screen / 2f) % cell
++
++    /**
++     * Posisi tepi kiri (atau atas) tombol setelah ditempelkan, pada satu sumbu. Dipilih yang paling dekat dari:
++     * salah satu tepi tombol tepat di garis grid, tombol mepet ke tepi layar, atau tombol di tengah layar.
++     * Tombol yang tidak muat di layar dipusatkan.
++     */
++    fun snap(start: Float, size: Float, screen: Float, cell: Float): Float {
++        val max = screen - size
++        if (max <= 0f) return max / 2f
++        val inside = start.coerceIn(0f, max)
++        if (cell <= 0f) return inside
++
++        val first = firstLine(screen, cell)
++        fun nearestLine(p: Float): Float = first + ((p - first) / cell).roundToInt() * cell
++
++        var best = 0f
++        for (candidate in floatArrayOf(max, max / 2f, nearestLine(inside), nearestLine(inside + size) - size)) {
++            if (candidate in 0f..max && abs(candidate - inside) < abs(best - inside)) best = candidate
++        }
++        return best
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlEditorToolbar.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlEditorToolbar.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..f1b0f0901a64b9d6f4f19c574e621c9646c66d91
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlEditorToolbar.kt
+@@ -0,0 +1,198 @@
++package com.israadev.nuxlauncher.ui.screens
++
++import android.content.Context
++import androidx.compose.foundation.background
++import androidx.compose.foundation.border
++import com.israadev.nuxlauncher.ui.components.clickable
++import androidx.compose.foundation.gestures.detectDragGestures
++import androidx.compose.foundation.gestures.detectTapGestures
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.material.icons.Icons
++import androidx.compose.material.icons.outlined.Add
++import androidx.compose.material.icons.outlined.Gamepad
++import androidx.compose.material.icons.outlined.GridOn
++import androidx.compose.material.icons.outlined.MoreVert
++import androidx.compose.material.icons.outlined.RestartAlt
++import androidx.compose.material.icons.outlined.Save
++import androidx.compose.material3.Icon
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.rememberUpdatedState
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.vector.ImageVector
++import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import com.israadev.nuxlauncher.ui.i18n.Text
++import com.israadev.nuxlauncher.ui.i18n.Tr
++
++/** Pilihan kecil editor tata letak yang diingat: mode grid dan tempat bar atas setelah digeser. */
++internal object ControlEditorPrefs {
++    private const val NAME = "AmberControlEditor"
++    private const val KEY_GRID = "grid"
++    private const val KEY_BAR_X = "bar_x"
++    private const val KEY_BAR_Y = "bar_y"
++
++    private fun prefs(context: Context) = context.getSharedPreferences(NAME, Context.MODE_PRIVATE)
++
++    fun grid(context: Context): Boolean = prefs(context).getBoolean(KEY_GRID, false)
++
++    fun saveGrid(context: Context, on: Boolean) {
++        prefs(context).edit().putBoolean(KEY_GRID, on).apply()
++    }
++
++    /** Posisi bar sebagai bagian 0..1 dari ruang kosong layar, atau null bila belum pernah digeser. */
++    fun barPosition(context: Context): Offset? {
++        val saved = prefs(context)
++        val x = saved.getFloat(KEY_BAR_X, -1f)
++        val y = saved.getFloat(KEY_BAR_Y, -1f)
++        return if (x in 0f..1f && y in 0f..1f) Offset(x, y) else null
++    }
++
++    fun saveBarPosition(context: Context, position: Offset) {
++        prefs(context).edit().putFloat(KEY_BAR_X, position.x).putFloat(KEY_BAR_Y, position.y).apply()
++    }
++}
++
++private val Gold = Color(0xFFFFD60A)
++private val Ink = Color(0xFF111111)
++private val BarDark = Color(0xE6171717)
++private val BarLine = Color(0xFF2E2E2E)
++private val ButtonDark = Color(0xFF2E2E2E)
++// Sudut tombol 10dp = sama dengan bingkai sorotan controller (drawGamepadFocusRing), jadi bingkainya tidak terpotong.
++private val ButtonShape = RoundedCornerShape(10.dp)
++private val BarShape = RoundedCornerShape(14.dp)
++
++/**
++ * Bar atas editor yang ringkas: pegangan titik tiga (geser untuk memindahkan bar), lalu tombol baru, joystick baru,
++ * reset, dan simpan sebagai ikon.
++ *
++ * [onDrag] menerima geseran dalam piksel; tempat bar diatur pemanggil lewat [modifier].
++ */
++@Composable
++internal fun ControlEditorToolbar(
++    onDrag: (Offset) -> Unit,
++    onDragEnd: () -> Unit,
++    onAddButton: () -> Unit,
++    onAddJoystick: () -> Unit,
++    onReset: () -> Unit,
++    onSave: () -> Unit,
++    modifier: Modifier = Modifier
++) {
++    // Gestur di bawah hidup terus; yang dipanggil harus selalu versi terbaru.
++    val currentOnDrag by rememberUpdatedState(onDrag)
++    val currentOnDragEnd by rememberUpdatedState(onDragEnd)
++
++    EditorBar(modifier, line = BarLine) {
++        Box(
++            modifier = Modifier
++                .size(width = 28.dp, height = 34.dp)
++                .pointerInput(Unit) {
++                    detectDragGestures(
++                        onDragEnd = { currentOnDragEnd() },
++                        onDragCancel = { currentOnDragEnd() },
++                        onDrag = { change, dragAmount ->
++                            change.consume()
++                            currentOnDrag(dragAmount)
++                        }
++                    )
++                },
++            contentAlignment = Alignment.Center
++        ) {
++            Icon(
++                imageVector = Icons.Outlined.MoreVert,
++                contentDescription = Tr.t("Geser panel"),
++                tint = Color(0xFFB8B3A0),
++                modifier = Modifier.size(20.dp)
++            )
++        }
++        BarIcon(Icons.Outlined.Add, Tr.t("Tambah tombol baru"), ButtonDark, Color.White, onClick = onAddButton)
++        BarIcon(Icons.Outlined.Gamepad, Tr.t("Tambah joystick"), ButtonDark, Gold, onClick = onAddJoystick)
++        BarIcon(Icons.Outlined.RestartAlt, Tr.t("Reset"), Color(0xFF381C1C), Color(0xFFFF8A80), onClick = onReset)
++        BarIcon(Icons.Outlined.Save, Tr.t("Simpan"), Gold, Ink, onClick = onSave)
++    }
++}
++
++/** Panel kecil di sudut kanan bawah: mode grid dan tombol "UI" (sembunyikan / tampilkan panel editor). */
++@Composable
++internal fun ControlEditorCornerBar(
++    gridOn: Boolean,
++    uiHidden: Boolean,
++    onToggleGrid: () -> Unit,
++    onToggleUi: () -> Unit,
++    modifier: Modifier = Modifier
++) {
++    EditorBar(modifier, line = Gold.copy(alpha = 0.55f)) {
++        // Saat UI disembunyikan tinggal tombol "UI", supaya sudut layar sebersih mungkin.
++        if (!uiHidden) {
++            BarIcon(
++                icon = Icons.Outlined.GridOn,
++                description = Tr.t("Mode grid"),
++                fill = if (gridOn) Gold else ButtonDark,
++                tint = if (gridOn) Ink else Gold,
++                onClick = onToggleGrid
++            )
++        }
++        BarButton(fill = if (uiHidden) Gold else ButtonDark, onClick = onToggleUi) {
++            Text(
++                "UI",
++                color = if (uiHidden) Ink else Gold,
++                fontWeight = FontWeight.Black,
++                fontSize = 12.sp
++            )
++        }
++    }
++}
++
++@Composable
++private fun EditorBar(modifier: Modifier, line: Color, content: @Composable () -> Unit) {
++    Row(
++        modifier = modifier
++            .background(BarDark, BarShape)
++            .border(1.dp, line, BarShape)
++            // Ketukan di sela tombol tidak boleh tembus ke tombol kontrol di belakang panel.
++            .pointerInput(Unit) { detectTapGestures { } }
++            .padding(4.dp),
++        horizontalArrangement = Arrangement.spacedBy(4.dp),
++        verticalAlignment = Alignment.CenterVertically
++    ) {
++        content()
++    }
++}
++
++@Composable
++private fun BarIcon(
++    icon: ImageVector,
++    description: String,
++    fill: Color,
++    tint: Color,
++    onClick: () -> Unit
++) {
++    BarButton(fill = fill, onClick = onClick) {
++        Icon(imageVector = icon, contentDescription = description, tint = tint, modifier = Modifier.size(18.dp))
++    }
++}
++
++@Composable
++private fun BarButton(fill: Color, onClick: () -> Unit, content: @Composable () -> Unit) {
++    Box(
++        modifier = Modifier
++            .size(34.dp)
++            .clip(ButtonShape)
++            .background(fill, ButtonShape)
++            .clickable { onClick() },
++        contentAlignment = Alignment.Center
++    ) {
++        content()
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CustomGuiEditorScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CustomGuiEditorScreen.kt
+index 98239133da1dffb1ed96f86a0994db37a82adb0d..38c21feaa94636a3da504c2749eecb7ccb74cb89 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CustomGuiEditorScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CustomGuiEditorScreen.kt
+@@ -18,6 +18,7 @@ import androidx.compose.material3.*
+ import com.israadev.nuxlauncher.ui.i18n.Text
+ import androidx.compose.runtime.*
+ import androidx.compose.ui.Alignment
++import androidx.compose.ui.BiasAbsoluteAlignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.drawBehind
+ import com.israadev.nuxlauncher.ui.control.drawControlButton
+@@ -31,13 +32,16 @@ import androidx.compose.ui.draw.alpha
+ import androidx.compose.ui.geometry.Offset
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.layout.onSizeChanged
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.platform.LocalDensity
+ import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.unit.IntSize
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import androidx.compose.ui.window.Dialog
+ import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
++import com.israadev.nuxlauncher.core.controls.EditorGrid
+ import com.israadev.nuxlauncher.core.controls.MacroScript
+ import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+@@ -60,6 +64,9 @@ private fun centerRange(sizePx: Float, screenPx: Float): ClosedFloatingPointRang
+     return if (half < 50f) half..(100f - half) else 50f..50f
+ }
+ 
++/** Jarak bar atas dari tepi layar selama belum pernah digeser. */
++private val TOOLBAR_TOP = 12.dp
++
+ /** Pilihan "lihat" di editor: semua tombol, atau hanya yang tampil saat main / saat menu. */
+ private const val VIEW_ALL = "ALL"
+ 
+@@ -99,6 +106,11 @@ fun CustomGuiEditorScreen(
+     var viewMode by remember { mutableStateOf(VIEW_ALL) }
+     // Tombol "UI": menyembunyikan panel atas dan bawah supaya tombol kontrol mudah digeser.
+     var uiHidden by remember { mutableStateOf(false) }
++    // Mode grid: tombol yang digeser menempel ke garis.
++    var gridMode by remember { mutableStateOf(ControlEditorPrefs.grid(context)) }
++    // Tempat bar atas sebagai bagian 0..1 dari ruang kosong layar (null = tengah atas), dan ukurannya.
++    var barPosition by remember { mutableStateOf(ControlEditorPrefs.barPosition(context)) }
++    var barSize by remember { mutableStateOf(IntSize.Zero) }
+ 
+     LaunchedEffect(Unit) {
+         ControlLayoutManager.init(context)
+@@ -126,19 +138,37 @@ fun CustomGuiEditorScreen(
+         val screenHeightPx = constraints.maxHeight.toFloat()
+         val density = LocalDensity.current
+ 
+-        // 1. Blueprint Dot Grid Canvas (Subtle in-game so live game is visible, Tactical Dark in launcher)
++        // 1. Latar editor: garis grid saat mode grid aktif, selain itu titik-titik.
++        val showGrid = gridMode && !previewing
+         Canvas(modifier = Modifier.fillMaxSize()) {
+-            val step = 32.dp.toPx()
+             val dotColor = if (isIngame) Color.White.copy(alpha = 0.20f) else Color(0xFF242424)
+-            val guideLineColor = if (isIngame) Color.White.copy(alpha = 0.15f) else Color(0xFF242424).copy(alpha = 0.6f)
+-            var x = step
+-            while (x < size.width) {
+-                var y = step
+-                while (y < size.height) {
+-                    drawCircle(dotColor, radius = 1.5.dp.toPx(), center = Offset(x, y))
+-                    y += step
++            var guideLineColor = if (isIngame) Color.White.copy(alpha = 0.15f) else Color(0xFF242424).copy(alpha = 0.6f)
++            if (showGrid) {
++                // Garisnya sama persis dengan yang dipakai saat tombol ditempelkan (EditorGrid).
++                val cell = EditorGrid.CELL_DP.dp.toPx()
++                val lineColor = Color.White.copy(alpha = if (isIngame) 0.12f else 0.08f)
++                var x = EditorGrid.firstLine(size.width, cell)
++                while (x <= size.width) {
++                    drawLine(lineColor, start = Offset(x, 0f), end = Offset(x, size.height), strokeWidth = 1f)
++                    x += cell
++                }
++                var y = EditorGrid.firstLine(size.height, cell)
++                while (y <= size.height) {
++                    drawLine(lineColor, start = Offset(0f, y), end = Offset(size.width, y), strokeWidth = 1f)
++                    y += cell
++                }
++                guideLineColor = Color(0xFFFFD60A).copy(alpha = 0.35f)
++            } else {
++                val step = 32.dp.toPx()
++                var x = step
++                while (x < size.width) {
++                    var y = step
++                    while (y < size.height) {
++                        drawCircle(dotColor, radius = 1.5.dp.toPx(), center = Offset(x, y))
++                        y += step
++                    }
++                    x += step
+                 }
+-                x += step
+             }
+ 
+             // Center guide lines
+@@ -196,24 +226,45 @@ fun CustomGuiEditorScreen(
+                         }
+                     }
+                     .pointerInput(btn.id, screenWidthPx, screenHeightPx) {
++                        // Pusat tombol menurut jari, sebelum ditempelkan ke grid. Disimpan terpisah supaya
++                        // geseran kecil tidak hilang saat tombol masih menempel di satu garis.
++                        var finger = Offset.Zero
+                         detectDragGestures(
+                             // Menggeser hanya memindahkan tombol, tidak membuka dialog.
+-                            onDragStart = { selectedButtonId = btn.id },
++                            onDragStart = {
++                                selectedButtonId = btn.id
++                                buttonsList.firstOrNull { it.id == btn.id }?.let { start ->
++                                    finger = Offset(
++                                        screenWidthPx * (start.xPercent / 100f),
++                                        screenHeightPx * (start.yPercent / 100f)
++                                    )
++                                }
++                            },
+                             onDragEnd = { if (!previewing) selectedButtonId = null },
+                             onDragCancel = { if (!previewing) selectedButtonId = null },
+                             onDrag = { change, dragAmount ->
+                                 change.consume()
+                                 val currentBtn = buttonsList.firstOrNull { it.id == btn.id } ?: return@detectDragGestures
+-                                val curCenterX = screenWidthPx * (currentBtn.xPercent / 100f)
+-                                val curCenterY = screenHeightPx * (currentBtn.yPercent / 100f)
+ 
+                                 // Ukuran dibaca dari tombol saat ini (bukan yang ditangkap saat composition),
+                                 // supaya batas geser ikut berubah setelah slider ukuran digeser. Tombol yang
+                                 // lebih besar dari layar dipusatkan dan tidak membuat galat.
+-                                val halfW = with(density) { currentBtn.shownWidthDp().dp.toPx() } / 2f
+-                                val halfH = with(density) { currentBtn.heightDp.dp.toPx() } / 2f
+-                                val newCenterX = (curCenterX + dragAmount.x).clampCenter(halfW, screenWidthPx - halfW)
+-                                val newCenterY = (curCenterY + dragAmount.y).clampCenter(halfH, screenHeightPx - halfH)
++                                val widthPx = with(density) { currentBtn.shownWidthDp().dp.toPx() }
++                                val heightPx = with(density) { currentBtn.heightDp.dp.toPx() }
++                                val halfW = widthPx / 2f
++                                val halfH = heightPx / 2f
++                                finger = Offset(
++                                    (finger.x + dragAmount.x).clampCenter(halfW, screenWidthPx - halfW),
++                                    (finger.y + dragAmount.y).clampCenter(halfH, screenHeightPx - halfH)
++                                )
++
++                                var newCenterX = finger.x
++                                var newCenterY = finger.y
++                                if (gridMode) {
++                                    val cell = with(density) { EditorGrid.CELL_DP.dp.toPx() }
++                                    newCenterX = EditorGrid.snap(finger.x - halfW, widthPx, screenWidthPx, cell) + halfW
++                                    newCenterY = EditorGrid.snap(finger.y - halfH, heightPx, screenHeightPx, cell) + halfH
++                                }
+ 
+                                 val newXPercent = (newCenterX / screenWidthPx) * 100f
+                                 val newYPercent = (newCenterY / screenHeightPx) * 100f
+@@ -263,99 +314,6 @@ fun CustomGuiEditorScreen(
+                 }
+             }
+ 
+-            // Top-Center: Compact Floating Action Pill (+ Tambah, Reset, Simpan)
+-            Row(
+-                modifier = Modifier
+-                    .align(Alignment.TopCenter)
+-                    .padding(top = 16.dp)
+-                    .background(Color(0xFF171717), RoundedCornerShape(10.dp))
+-                    .border(1.5.dp, Color(0xFF2E2E2E), RoundedCornerShape(10.dp))
+-                    .padding(horizontal = 8.dp, vertical = 5.dp),
+-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+-                verticalAlignment = Alignment.CenterVertically
+-            ) {
+-                // + TAMBAH
+-                Box(
+-                    modifier = Modifier
+-                        .background(Color(0xFF3A3A3A), RoundedCornerShape(6.dp))
+-                        .clickable {
+-                            val newBtn = CustomControlButton(
+-                                id = "btn_" + UUID.randomUUID().toString().take(6),
+-                                name = "NEW",
+-                                keyCode = LwjglGlfwKeycode.GLFW_KEY_SPACE,
+-                                xPercent = 50f,
+-                                yPercent = 50f,
+-                                widthDp = 52,
+-                                heightDp = 48,
+-                                showMode = if (viewMode == VIEW_ALL) ControlShowMode.ALWAYS else viewMode
+-                            )
+-                            buttonsList = buttonsList + newBtn
+-                            selectedButtonId = newBtn.id
+-                            // Langsung pilih fungsinya, tidak perlu cari tombol "Ubah" dulu.
+-                            keyPickerTargetMode = "MAIN"
+-                            showKeyPickerForButtonId = newBtn.id
+-                            Toast.makeText(context, "Tombol baru ditambahkan di tengah layar!", Toast.LENGTH_SHORT).show()
+-                        }
+-                        .padding(horizontal = 12.dp, vertical = 6.dp),
+-                    contentAlignment = Alignment.Center
+-                ) {
+-                    Text("+ TOMBOL", fontWeight = FontWeight.Black, fontSize = 11.sp, color = Color.White)
+-                }
+-
+-                // + JOYSTICK
+-                Box(
+-                    modifier = Modifier
+-                        .background(Color(0xFF262626).copy(alpha = 0.85f), RoundedCornerShape(6.dp))
+-                        .border(1.dp, Color(0xFFFFD60A), RoundedCornerShape(6.dp))
+-                        .clickable {
+-                            val newJoy = CustomControlButton(
+-                                id = "joy_" + UUID.randomUUID().toString().take(6),
+-                                name = "JOYSTICK",
+-                                isJoystick = true,
+-                                xPercent = 20f,
+-                                yPercent = 70f,
+-                                widthDp = 130,
+-                                heightDp = 130,
+-                                cornerRadiusDp = 65,
+-                                opacity = 0.85f,
+-                                showMode = if (viewMode == VIEW_ALL) ControlShowMode.ALWAYS else viewMode
+-                            )
+-                            buttonsList = buttonsList + newJoy
+-                            selectedButtonId = newJoy.id
+-                            Toast.makeText(context, "Joystick WASD ditambahkan!", Toast.LENGTH_SHORT).show()
+-                        }
+-                        .padding(horizontal = 10.dp, vertical = 6.dp),
+-                    contentAlignment = Alignment.Center
+-                ) {
+-                    Text("🕹 + JOYSTICK", fontWeight = FontWeight.Black, fontSize = 11.sp, color = Color(0xFFFFE566))
+-                }
+-
+-                // RESET
+-                Box(
+-                    modifier = Modifier
+-                        .background(Color(0xFF381C1C), RoundedCornerShape(6.dp))
+-                        .clickable { showResetConfirmDialog = true }
+-                        .padding(horizontal = 12.dp, vertical = 6.dp),
+-                    contentAlignment = Alignment.Center
+-                ) {
+-                    Text("RESET", color = Color(0xFFFF8A80), fontWeight = FontWeight.Black, fontSize = 11.sp)
+-                }
+-
+-                // SIMPAN
+-                Box(
+-                    modifier = Modifier
+-                        .background(Color(0xFFFFD60A), RoundedCornerShape(6.dp))
+-                        .clickable {
+-                            ControlLayoutManager.saveButtons(context, buttonsList)
+-                            Toast.makeText(context, "✓ Layout GUI berhasil disimpan!", Toast.LENGTH_SHORT).show()
+-                        }
+-                        .padding(horizontal = 14.dp, vertical = 6.dp),
+-                    contentAlignment = Alignment.Center
+-                ) {
+-                    Text("SIMPAN", color = Color(0xFF111111), fontWeight = FontWeight.Black, fontSize = 11.sp)
+-                }
+-            }
+-
+             // 3b. Pilih tampilan: semua tombol, hanya yang tampil saat main, atau hanya saat menu (inventori, chat, jeda).
+             Row(
+                 modifier = Modifier
+@@ -395,6 +353,67 @@ fun CustomGuiEditorScreen(
+                     }
+                 }
+             }
++
++            // 3c. Bar atas ringkas (tombol baru, joystick, reset, simpan). Bisa dipindah lewat pegangan titik tiga;
++            //     digambar setelah panel lain supaya pegangannya tidak tertutup.
++            ControlEditorToolbar(
++                onDrag = { drag ->
++                    val freeX = (screenWidthPx - barSize.width).coerceAtLeast(1f)
++                    val freeY = (screenHeightPx - barSize.height).coerceAtLeast(1f)
++                    val from = barPosition
++                        ?: Offset(0.5f, (with(density) { TOOLBAR_TOP.toPx() } / freeY).coerceIn(0f, 1f))
++                    barPosition = Offset(
++                        (from.x + drag.x / freeX).coerceIn(0f, 1f),
++                        (from.y + drag.y / freeY).coerceIn(0f, 1f)
++                    )
++                },
++                onDragEnd = { barPosition?.let { ControlEditorPrefs.saveBarPosition(context, it) } },
++                onAddButton = {
++                    val newBtn = CustomControlButton(
++                        id = "btn_" + UUID.randomUUID().toString().take(6),
++                        name = "NEW",
++                        keyCode = LwjglGlfwKeycode.GLFW_KEY_SPACE,
++                        xPercent = 50f,
++                        yPercent = 50f,
++                        widthDp = 52,
++                        heightDp = 48,
++                        showMode = if (viewMode == VIEW_ALL) ControlShowMode.ALWAYS else viewMode
++                    )
++                    buttonsList = buttonsList + newBtn
++                    selectedButtonId = newBtn.id
++                    // Langsung pilih fungsinya, tidak perlu cari tombol "Ubah" dulu.
++                    keyPickerTargetMode = "MAIN"
++                    showKeyPickerForButtonId = newBtn.id
++                    Toast.makeText(context, "Tombol baru ditambahkan di tengah layar!", Toast.LENGTH_SHORT).show()
++                },
++                onAddJoystick = {
++                    val newJoy = CustomControlButton(
++                        id = "joy_" + UUID.randomUUID().toString().take(6),
++                        name = "JOYSTICK",
++                        isJoystick = true,
++                        xPercent = 20f,
++                        yPercent = 70f,
++                        widthDp = 130,
++                        heightDp = 130,
++                        cornerRadiusDp = 65,
++                        opacity = 0.85f,
++                        showMode = if (viewMode == VIEW_ALL) ControlShowMode.ALWAYS else viewMode
++                    )
++                    buttonsList = buttonsList + newJoy
++                    selectedButtonId = newJoy.id
++                    Toast.makeText(context, "Joystick WASD ditambahkan!", Toast.LENGTH_SHORT).show()
++                },
++                onReset = { showResetConfirmDialog = true },
++                onSave = {
++                    ControlLayoutManager.saveButtons(context, buttonsList)
++                    Toast.makeText(context, "✓ Layout GUI berhasil disimpan!", Toast.LENGTH_SHORT).show()
++                },
++                modifier = barPosition.let { position ->
++                    if (position == null) Modifier.align(Alignment.TopCenter).padding(top = TOOLBAR_TOP)
++                    // Alignment "absolute": tidak dicerminkan pada bahasa kanan-ke-kiri, sama seperti arah geseran.
++                    else Modifier.align(BiasAbsoluteAlignment(position.x * 2f - 1f, position.y * 2f - 1f))
++                }.onSizeChanged { barSize = it }
++            )
+         }
+ 
+         // 4. Dialog pengaturan tombol (bertab), dibuka dengan mengetuk tombol.
+@@ -516,26 +535,24 @@ fun CustomGuiEditorScreen(
+             }
+         }
+ 
+-        // 6. Tombol "UI" (terlihat kecuali saat pratinjau): sembunyikan / tampilkan Kembali, bar atas, dan pilihan
+-        //    tampilan, supaya tombol kontrol di belakangnya bisa digeser tanpa tertutup.
++        // 6. Panel sudut kanan bawah (terlihat kecuali saat pratinjau): mode grid, dan tombol "UI" yang
++        //    menyembunyikan / menampilkan Kembali, bar atas, dan pilihan tampilan supaya tombol kontrol di
++        //    belakangnya bisa digeser tanpa tertutup. Saat UI disembunyikan, panel ini tinggal tombol "UI".
+         if (!previewing) {
+-            Box(
++            ControlEditorCornerBar(
++                gridOn = gridMode,
++                uiHidden = uiHidden,
++                onToggleGrid = {
++                    gridMode = !gridMode
++                    ControlEditorPrefs.saveGrid(context, gridMode)
++                    val message = if (gridMode) "Mode grid aktif: tombol menempel ke garis" else "Mode grid mati"
++                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
++                },
++                onToggleUi = { uiHidden = !uiHidden },
+                 modifier = Modifier
+                     .align(Alignment.BottomEnd)
+                     .padding(end = 6.dp, bottom = 6.dp)
+-                    .size(36.dp)
+-                    .background(if (uiHidden) Color(0xFFFFD60A) else Color(0xE6111111), CircleShape)
+-                    .border(1.2.dp, Color(0xFFFFD60A), CircleShape)
+-                    .clickable { uiHidden = !uiHidden },
+-                contentAlignment = Alignment.Center
+-            ) {
+-                Text(
+-                    "UI",
+-                    color = if (uiHidden) Color(0xFF111111) else Color(0xFFFFD60A),
+-                    fontWeight = FontWeight.Black,
+-                    fontSize = 13.sp
+-                )
+-            }
++            )
+         }
+     }
+ 
+diff --git a/changelog/entries/20261130-editor-grid-bar-ringkas.txt b/changelog/entries/20261130-editor-grid-bar-ringkas.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..8f13f0fa4f03ee15657f38c8b50ee1da6b7ba20d
+--- /dev/null
++++ b/changelog/entries/20261130-editor-grid-bar-ringkas.txt
+@@ -0,0 +1,25 @@
++# judul: Mode grid dan bar editor kontrol yang lebih ringkas
++[id]
+++ Editor kontrol punya mode grid: ketuk ikon kotak-kotak di samping tombol "UI" (kanan bawah), lalu tombol yang digeser menempel rapi ke garis, tepi layar, atau tengah layar.
++~ Bar atas editor jadi jauh lebih ringkas (hanya ikon: tombol baru, joystick, reset, simpan) dan bisa dipindah dengan menggeser titik tiga di sisi kirinya.
++[en]
+++ The control editor has a grid mode: tap the grid icon next to the "UI" button (bottom right), and dragged buttons snap neatly to the lines, the screen edges, or the screen center.
++~ The editor top bar is now much more compact (icons only: new button, joystick, reset, save) and can be moved by dragging the three dots on its left side.
++[es]
+++ El editor de controles tiene un modo cuadrícula: toca el icono de cuadrícula junto al botón "UI" (abajo a la derecha) y los botones que arrastres se ajustan a las líneas, a los bordes o al centro de la pantalla.
++~ La barra superior del editor ahora es mucho más compacta (solo iconos: botón nuevo, joystick, restablecer, guardar) y se puede mover arrastrando los tres puntos de su lado izquierdo.
++[fil]
+++ May grid mode na ang control editor: i-tap ang grid icon sa tabi ng "UI" button (kanang ibaba), at ang mga hinihilang button ay didikit nang maayos sa mga linya, sa gilid, o sa gitna ng screen.
++~ Mas maliit na ang itaas na bar ng editor (icon na lang: bagong button, joystick, reset, save) at maililipat ito sa paghila ng tatlong tuldok sa kaliwang bahagi.
++[pt]
+++ O editor de controles ganhou um modo grade: toque no ícone de grade ao lado do botão "UI" (canto inferior direito) e os botões arrastados se encaixam nas linhas, nas bordas ou no centro da tela.
++~ A barra superior do editor ficou bem mais compacta (apenas ícones: novo botão, joystick, redefinir, salvar) e pode ser movida arrastando os três pontos no lado esquerdo.
++[th]
+++ หน้าแก้ไขปุ่มควบคุมมีโหมดตารางแล้ว: แตะไอคอนตารางข้างปุ่ม "UI" (มุมขวาล่าง) แล้วปุ่มที่ลากจะยึดติดกับเส้น ขอบจอ หรือกลางจออย่างเป็นระเบียบ
++~ แถบด้านบนของหน้าแก้ไขกะทัดรัดขึ้นมาก (เหลือแค่ไอคอน: ปุ่มใหม่ จอยสติ๊ก รีเซ็ต บันทึก) และย้ายได้โดยลากจุดสามจุดทางด้านซ้าย
++[vi]
+++ Trình chỉnh sửa điều khiển có chế độ lưới: chạm biểu tượng lưới cạnh nút "UI" (góc dưới bên phải), nút được kéo sẽ bám gọn vào đường kẻ, mép màn hình hoặc giữa màn hình.
++~ Thanh trên cùng của trình chỉnh sửa gọn hơn nhiều (chỉ còn biểu tượng: nút mới, joystick, đặt lại, lưu) và có thể di chuyển bằng cách kéo dấu ba chấm ở bên trái.
++[zh]
+++ 控制按钮编辑器新增网格模式：点按右下角“UI”按钮旁的网格图标，拖动的按钮就会整齐地吸附到网格线、屏幕边缘或屏幕中央。
++~ 编辑器顶部工具栏大幅精简（只保留图标：新按钮、摇杆、重置、保存），拖动左侧的三个点即可移动它。
+# FIN part=1/1 files=11

@@ -174,6 +174,38 @@ object CrashRecovery {
         return if (found.size in 1..MAX_SUSPECT_MODS) found.toList() else emptyList()
     }
 
+    /**
+     * Pola crash yang diketahui terjadi bersama mod tertentu, padahal stack trace-nya murni kode Minecraft sehingga log
+     * tidak menyebut modnya (jadi [findSuspectMods] tidak bisa menemukannya). [markers]: semua harus ada di log.
+     * [modPrefixes]: awalan nama dasar berkas mod yang dicurigai. Setiap aturan berasal dari laporan nyata.
+     */
+    private class KnownConflict(val markers: List<String>, val modPrefixes: List<String>)
+
+    private val KNOWN_CONFLICTS = listOf(
+        // Minecraft 26.3: render frame meminta kamera sebelum kamera diberi level (NullPointerException di
+        // Camera.extractRenderState). Laporan pengguna: hilang bila Vitrail (shader) dinonaktifkan, dan jalan normal
+        // dengan Vitrail di launcher lain, jadi penyebab pastinya belum diketahui; ini hanya jalan keluar cepat.
+        KnownConflict(
+            markers = listOf("NullPointerException", "Camera.extractRenderState", "\"this.level\" is null"),
+            modPrefixes = listOf("vitrail")
+        )
+    )
+
+    /** Mod aktif yang dikenal bermasalah untuk pola crash di [log] (lihat [KNOWN_CONFLICTS]); kosong bila tidak ada. */
+    fun findKnownConflictMods(log: String, installedMods: List<String>): List<String> {
+        if (log.isBlank()) return emptyList()
+        val enabled = installedMods.filter { it.endsWith(".jar", ignoreCase = true) }
+        val found = LinkedHashSet<String>()
+        for (rule in KNOWN_CONFLICTS) {
+            if (!rule.markers.all { log.contains(it) }) continue
+            for (name in enabled) {
+                val base = modBaseName(name)
+                if (rule.modPrefixes.any { base.startsWith(it) }) found.add(name)
+            }
+        }
+        return found.toList()
+    }
+
     private fun isProtectedJar(base: String): Boolean {
         return base.startsWith("fabric-api") || base == "fabricapi" || base.startsWith("forgified-fabric-api") ||
             base.startsWith("quilted-fabric-api") || base == "fabric-language-kotlin"
@@ -242,15 +274,21 @@ object CrashRecovery {
                 )
             }
 
-            // 4. Mod yang disebut di log
+            // 4. Mod yang disebut di log, ditambah mod yang dikenal bermasalah untuk pola crash ini
             if (gameDir != null) {
-                val suspects = findSuspectMods(log, info.installedMods).filter { File(File(gameDir, "mods"), it).isFile }
+                val modsDir = File(gameDir, "mods")
+                val known = findKnownConflictMods(log, info.installedMods).filter { File(modsDir, it).isFile }
+                val suspects = (findSuspectMods(log, info.installedMods) + known).distinct().filter { File(modsDir, it).isFile }
                 if (suspects.isNotEmpty()) {
                     options.add(
                         RecoveryOption(
                             RecoveryAction.DISABLE_MODS,
                             "Nonaktifkan mod tersangka",
-                            "Mod yang disebut di log: ${suspects.joinToString(", ")}. Bisa diaktifkan lagi di menu Mod.",
+                            if (known.isNotEmpty()) {
+                                "Crash seperti ini dikenal terjadi bersama mod: ${suspects.joinToString(", ")}. Bisa diaktifkan lagi di menu Mod."
+                            } else {
+                                "Mod yang disebut di log: ${suspects.joinToString(", ")}. Bisa diaktifkan lagi di menu Mod."
+                            },
                             suspects.joinToString("|")
                         )
                     )

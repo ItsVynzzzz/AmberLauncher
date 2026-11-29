@@ -1,0 +1,5 @@
+# judul: Panel crash menawarkan menonaktifkan Vitrail untuk crash kamera Minecraft 26.3
+[id]
++ Crash Minecraft 26.x yang berupa NullPointerException di Camera.extractRenderState ("this.level" is null) kini dikenali. Panel crash menawarkan sekali ketuk "Nonaktifkan mod tersangka" untuk Vitrail bila terpasang, karena stack trace-nya murni kode Minecraft sehingga sebelumnya tidak ada mod yang disebut. Mod hanya diberi akhiran .disabled dan bisa diaktifkan lagi di menu Mod. Ini jalan keluar cepat; penyebab pasti di launcher masih diselidiki.
+[en]
++ A Minecraft 26.x crash that is a NullPointerException in Camera.extractRenderState ("this.level" is null) is now recognised. The crash panel offers a one-tap "Disable suspect mods" for Vitrail when it is installed, since the stack trace is pure Minecraft code and previously no mod was named. The mod only gets a .disabled suffix and can be enabled again in the Mods menu. This is a quick workaround; the exact cause on the launcher side is still being investigated.

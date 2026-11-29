@@ -1,0 +1,1915 @@
+diff --git a/app/src/main/assets/lang/en/warna-ui.tsv b/app/src/main/assets/lang/en/warna-ui.tsv
+new file mode 100644
+index 0000000..2548779
+--- /dev/null
++++ b/app/src/main/assets/lang/en/warna-ui.tsv
+@@ -0,0 +1,20 @@
++# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
++Warna sendiri	Custom color
++Gradient sendiri	Custom gradient
++Awal	Start
++Akhir	End
++Pilih	Select
++Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	Color of buttons and selected markers across the launcher. Tap + to pick your own color.
++Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	Default uses AmberLauncher's own theme. Liquid Glass blurs the background behind panels and buttons.
++Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	Liquid Glass needs Android 12 or newer, so this phone uses Default automatically.
++Tepi dan panel	Outlines and panels
++Tepi panel	Panel outline
++Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	A thin line around panels, cards, and buttons. Turn it off for a plainer look.
++Kekuatan tepi	Outline strength
++Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	How visible the outline is. 100% is the default.
++Tepi ikut warna aksen	Outline follows accent color
++Garis tepi memakai warna aksen, bukan putih tipis.	The outline uses the accent color instead of faint white.
++Kepekatan panel	Panel opacity
++Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	How solid the background of panels and cards is. 100% is the default; lower it to show more of the wallpaper.
++Hitam	Black
++Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	Color of panels, outlines, and cards. Black is the default look; tap + to pick your own color.
+diff --git a/app/src/main/assets/lang/es/warna-ui.tsv b/app/src/main/assets/lang/es/warna-ui.tsv
+new file mode 100644
+index 0000000..1571f21
+--- /dev/null
++++ b/app/src/main/assets/lang/es/warna-ui.tsv
+@@ -0,0 +1,20 @@
++# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
++Warna sendiri	Color propio
++Gradient sendiri	Degradado propio
++Awal	Inicio
++Akhir	Fin
++Pilih	Elegir
++Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	Color de los botones y de los marcadores seleccionados en todo el launcher. Toca + para elegir tu propio color.
++Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	Default usa el tema propio de AmberLauncher. Liquid Glass desenfoca el fondo detrás de los paneles y los botones.
++Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	Liquid Glass requiere Android 12 o superior, así que este teléfono usa Default automáticamente.
++Tepi dan panel	Bordes y paneles
++Tepi panel	Borde de los paneles
++Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	Una línea fina alrededor de paneles, tarjetas y botones. Desactívala para un aspecto más limpio.
++Kekuatan tepi	Intensidad del borde
++Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	Qué tan visible es el borde. 100% es el valor predeterminado.
++Tepi ikut warna aksen	El borde sigue el color de acento
++Garis tepi memakai warna aksen, bukan putih tipis.	El borde usa el color de acento en lugar de un blanco tenue.
++Kepekatan panel	Opacidad de los paneles
++Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	Qué tan opacos son el fondo de los paneles y las tarjetas. 100% es el valor predeterminado; bájalo para ver más el fondo de pantalla.
++Hitam	Negro
++Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	Color de los paneles, los bordes y las tarjetas. Negro es el aspecto predeterminado; toca + para elegir tu propio color.
+diff --git a/app/src/main/assets/lang/fil/warna-ui.tsv b/app/src/main/assets/lang/fil/warna-ui.tsv
+new file mode 100644
+index 0000000..a873e57
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/warna-ui.tsv
+@@ -0,0 +1,20 @@
++# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
++Warna sendiri	Sariling kulay
++Gradient sendiri	Sariling gradient
++Awal	Simula
++Akhir	Wakas
++Pilih	Piliin
++Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	Kulay ng mga button at ng mga napiling marker sa buong launcher. I-tap ang + para pumili ng sarili mong kulay.
++Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	Gumagamit ang Default ng sariling tema ng AmberLauncher. Nilalabo ng Liquid Glass ang background sa likod ng mga panel at button.
++Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	Kailangan ng Liquid Glass ang Android 12 pataas, kaya awtomatikong Default ang gamit ng teleponong ito.
++Tepi dan panel	Outline at mga panel
++Tepi panel	Outline ng panel
++Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	Manipis na linya sa paligid ng mga panel, card, at button. I-off para sa mas simpleng itsura.
++Kekuatan tepi	Lakas ng outline
++Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	Gaano kalinaw ang outline. Ang 100% ang default.
++Tepi ikut warna aksen	Sumusunod ang outline sa accent color
++Garis tepi memakai warna aksen, bukan putih tipis.	Accent color ang gamit ng outline sa halip na manipis na puti.
++Kepekatan panel	Opacity ng panel
++Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	Gaano ka-solid ang background ng mga panel at card. Ang 100% ang default; ibaba ito para mas makita ang wallpaper.
++Hitam	Itim
++Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	Kulay ng mga panel, outline, at card. Itim ang default na itsura; i-tap ang + para pumili ng sarili mong kulay.
+diff --git a/app/src/main/assets/lang/pt/warna-ui.tsv b/app/src/main/assets/lang/pt/warna-ui.tsv
+new file mode 100644
+index 0000000..5e8f766
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/warna-ui.tsv
+@@ -0,0 +1,20 @@
++# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
++Warna sendiri	Cor própria
++Gradient sendiri	Gradiente próprio
++Awal	Início
++Akhir	Fim
++Pilih	Escolher
++Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	Cor dos botões e dos marcadores selecionados em todo o launcher. Toque em + para escolher sua própria cor.
++Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	O Default usa o tema próprio do AmberLauncher. O Liquid Glass desfoca o fundo atrás dos painéis e dos botões.
++Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	O Liquid Glass exige Android 12 ou superior, então este celular usa o Default automaticamente.
++Tepi dan panel	Bordas e painéis
++Tepi panel	Borda dos painéis
++Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	Uma linha fina ao redor de painéis, cartões e botões. Desative para um visual mais limpo.
++Kekuatan tepi	Intensidade da borda
++Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	Quão visível é a borda. 100% é o padrão.
++Tepi ikut warna aksen	Borda segue a cor de destaque
++Garis tepi memakai warna aksen, bukan putih tipis.	A borda usa a cor de destaque em vez de branco suave.
++Kepekatan panel	Opacidade dos painéis
++Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	Quão opacos são o fundo dos painéis e dos cartões. 100% é o padrão; diminua para ver mais do plano de fundo.
++Hitam	Preto
++Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	Cor dos painéis, das bordas e dos cartões. Preto é o visual padrão; toque em + para escolher sua própria cor.
+diff --git a/app/src/main/assets/lang/th/warna-ui.tsv b/app/src/main/assets/lang/th/warna-ui.tsv
+new file mode 100644
+index 0000000..3e50c99
+--- /dev/null
++++ b/app/src/main/assets/lang/th/warna-ui.tsv
+@@ -0,0 +1,20 @@
++# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
++Warna sendiri	สีของคุณเอง
++Gradient sendiri	ไล่สีของคุณเอง
++Awal	จุดเริ่มต้น
++Akhir	จุดสิ้นสุด
++Pilih	เลือก
++Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	สีของปุ่มและเครื่องหมายที่เลือกทั่วทั้งตัวเปิดเกม แตะ + เพื่อเลือกสีของคุณเอง
++Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	Default ใช้ธีมของ AmberLauncher เอง Liquid Glass จะเบลอพื้นหลังที่อยู่หลังแผงและปุ่ม
++Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	Liquid Glass ต้องใช้ Android 12 ขึ้นไป โทรศัพท์เครื่องนี้จึงใช้ Default โดยอัตโนมัติ
++Tepi dan panel	ขอบและแผง
++Tepi panel	ขอบของแผง
++Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	เส้นบางรอบแผง การ์ด และปุ่ม ปิดไว้เพื่อให้ดูเรียบขึ้น
++Kekuatan tepi	ความเข้มของขอบ
++Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	ขอบมองเห็นชัดแค่ไหน 100% คือค่าเริ่มต้น
++Tepi ikut warna aksen	ขอบใช้สีเน้น
++Garis tepi memakai warna aksen, bukan putih tipis.	ขอบใช้สีเน้นแทนสีขาวจาง
++Kepekatan panel	ความทึบของแผง
++Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	พื้นหลังของแผงและการ์ดทึบแค่ไหน 100% คือค่าเริ่มต้น ลดลงเพื่อให้เห็นวอลเปเปอร์มากขึ้น
++Hitam	ดำ
++Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	สีของแผง ขอบ และการ์ด สีดำคือหน้าตาเริ่มต้น แตะ + เพื่อเลือกสีของคุณเอง
+diff --git a/app/src/main/assets/lang/vi/warna-ui.tsv b/app/src/main/assets/lang/vi/warna-ui.tsv
+new file mode 100644
+index 0000000..e988896
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/warna-ui.tsv
+@@ -0,0 +1,20 @@
++# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
++Warna sendiri	Màu riêng
++Gradient sendiri	Gradient riêng
++Awal	Bắt đầu
++Akhir	Kết thúc
++Pilih	Chọn
++Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	Màu của các nút và dấu đánh dấu được chọn trên toàn launcher. Nhấn + để chọn màu riêng.
++Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	Default dùng giao diện riêng của AmberLauncher. Liquid Glass làm mờ hình nền phía sau các bảng và nút.
++Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	Liquid Glass cần Android 12 trở lên, nên điện thoại này tự động dùng Default.
++Tepi dan panel	Viền và bảng
++Tepi panel	Viền bảng
++Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	Một đường mảnh quanh các bảng, thẻ và nút. Tắt đi để giao diện gọn hơn.
++Kekuatan tepi	Độ đậm của viền
++Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	Viền hiện rõ đến mức nào. 100% là mặc định.
++Tepi ikut warna aksen	Viền theo màu nhấn
++Garis tepi memakai warna aksen, bukan putih tipis.	Viền dùng màu nhấn thay vì màu trắng nhạt.
++Kepekatan panel	Độ đặc của bảng
++Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	Nền của bảng và thẻ đặc đến mức nào. 100% là mặc định; giảm xuống để thấy rõ hình nền hơn.
++Hitam	Đen
++Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	Màu của các bảng, viền và thẻ. Đen là giao diện mặc định; nhấn + để chọn màu riêng.
+diff --git a/app/src/main/assets/lang/zh/warna-ui.tsv b/app/src/main/assets/lang/zh/warna-ui.tsv
+new file mode 100644
+index 0000000..4c6c35c
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/warna-ui.tsv
+@@ -0,0 +1,20 @@
++# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
++Warna sendiri	自定义颜色
++Gradient sendiri	自定义渐变
++Awal	起点
++Akhir	终点
++Pilih	选择
++Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	启动器中按钮和选中标记的颜色。点按 + 可选择自己的颜色。
++Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	Default 使用 AmberLauncher 自带的主题。Liquid Glass 会模糊面板和按钮后面的背景。
++Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	Liquid Glass 需要 Android 12 或更高版本，因此这台手机会自动使用 Default。
++Tepi dan panel	边框与面板
++Tepi panel	面板边框
++Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	面板、卡片和按钮周围的细线。关闭后界面更简洁。
++Kekuatan tepi	边框强度
++Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	边框的清晰程度。100% 为默认值。
++Tepi ikut warna aksen	边框跟随强调色
++Garis tepi memakai warna aksen, bukan putih tipis.	边框使用强调色，而不是淡白色。
++Kepekatan panel	面板不透明度
++Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	面板和卡片背景的实心程度。100% 为默认值；调低可以更多地显示壁纸。
++Hitam	黑色
++Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	面板、边框和卡片的颜色。黑色是默认外观；点按 + 可选择自己的颜色。
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index 0991836..0ff9b15 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -572,10 +572,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+         // GameActivity jalan di proses :game, terpisah dari MainActivity: warna aksen dan gaya pilihan pemain
+         // harus diterapkan di sini juga, kalau tidak sidebar dan layar loading selalu memakai aksen bawaan.
+         SettingsManager.settings.value.let {
+-            com.israadev.nuxlauncher.ui.theme.AmberUi.setAccent(it.accentColor)
+-            com.israadev.nuxlauncher.ui.theme.AmberUi.setStyle(it.uiStyle)
+-            com.israadev.nuxlauncher.ui.theme.AmberUi.setSimpleTint(it.simpleHue, it.simpleTone)
+-            com.israadev.nuxlauncher.ui.theme.AmberUi.applyDim(it.bgDim / 100f)
++            com.israadev.nuxlauncher.ui.theme.AmberUi.applySettings(it)
+         }
+         ControlLayoutManager.init(this)
+         // Preset kontrol milik instance (bila ada) dipakai untuk sesi ini; null memastikan layout global dipakai.
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt
+index 3544b66..84739aa 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt
+@@ -105,10 +105,7 @@ class MainActivity : ComponentActivity() {
+         SettingsManager.enableDeferredWrites()
+         // Terapkan warna aksen dan gaya tampilan tersimpan sebelum layar pertama digambar
+         SettingsManager.settings.value.let {
+-            com.israadev.nuxlauncher.ui.theme.AmberUi.setAccent(it.accentColor)
+-            com.israadev.nuxlauncher.ui.theme.AmberUi.setStyle(it.uiStyle)
+-            com.israadev.nuxlauncher.ui.theme.AmberUi.setSimpleTint(it.simpleHue, it.simpleTone)
+-            com.israadev.nuxlauncher.ui.theme.AmberUi.applyDim(it.bgDim / 100f)
++            com.israadev.nuxlauncher.ui.theme.AmberUi.applySettings(it)
+         }
+         com.israadev.nuxlauncher.core.device.PhysicalMouseChecker.initChecker(this)
+         com.israadev.nuxlauncher.core.controls.ControlLayoutManager.init(this)
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTheme.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTheme.kt
+index 812a1f1..46317cb 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTheme.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTheme.kt
+@@ -1,7 +1,7 @@
+ package com.israadev.nuxlauncher.core.horizon
+ 
+ import androidx.compose.ui.graphics.toArgb
+-import com.israadev.nuxlauncher.ui.theme.AMBER_ACCENTS
++import com.israadev.nuxlauncher.ui.theme.amberAccentFromId
+ import com.israadev.nuxlauncher.ui.theme.AmberAccent
+ import org.json.JSONObject
+ 
+@@ -21,7 +21,7 @@ internal object RustTheme {
+ 
+     /** Nilai kunci `theme`. Semua enum memakai ejaan mesin (huruf kecil); mesin juga membersihkan hex yang salah. */
+     fun json(accentId: String?): JSONObject {
+-        val accent = AMBER_ACCENTS.firstOrNull { it.id == accentId } ?: AMBER_ACCENTS.first()
++        val accent = amberAccentFromId(accentId)
+         return JSONObject()
+             .put("preset", "custom")
+             .put("appearance", "dark")
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+index 5a0a322..8b22d02 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+@@ -137,15 +137,24 @@ data class LauncherSettings(
+     // Pembaruan aplikasi
+     val autoCheckUpdates: Boolean = true, // cek rilis baru di GitHub setiap launcher dibuka
+ 
+-    // Tampilan: warna aksen ("navy", "green", "purple", "teal"), gaya ("default", "liquid", atau "simple"),
++    // Tampilan: warna aksen (id pilihan seperti "navy", atau warna sendiri "c:RRGGBB" / "g:RRGGBB:RRGGBB"),
++    // gaya ("default" atau "liquid"; "simple" dari versi lama dipindah ke Default oleh SettingsManager),
+     // dan seberapa gelap latar di layar selain Home (0 - 100)
+     val accentColor: String = "navy",
+     val uiStyle: String = "default",
+     val bgDim: Int = 50,
+-    // Warna gaya Simple (hanya dipakai saat uiStyle = "simple"): rona 0 - 359 dan kepekatan warna 0 - 100
+-    // (0 = abu-abu netral). Gaya lain memakai accentColor.
++    // Warna UI (pengganti gaya Simple): bila uiTintOn nyala, panel, tepi, dan kartu diwarnai tipis dari satu warna,
++    // yaitu rona 0 - 359 (simpleHue) dan kepekatan 0 - 100 (simpleTone, 0 = abu-abu netral). Nama kolom lama
++    // dipertahankan supaya pengaturan pengguna lama tetap terbaca.
++    val uiTintOn: Boolean = false,
+     val simpleHue: Int = 215,
+     val simpleTone: Int = 55,
++    // Tepi (outline) panel, kartu, dan tombol: nyala/mati, kekuatan 30 - 200 (100 = bawaan), dan apakah warnanya
++    // ikut aksen. Kepekatan panel dan kartu 60 - 140 (100 = bawaan).
++    val outlineOn: Boolean = true,
++    val outlineStrength: Int = 100,
++    val outlineFollowAccent: Boolean = false,
++    val panelOpacityPct: Int = 100,
+ 
+     // Efek salju (suasana Natal): bawaan mati. Di Beranda lebat; di layar lain lebih sedikit dan redup
+     // seperti di dalam ruangan. Bisa dinyalakan di Pengaturan > Tampilan.
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/settings/SettingsManager.kt b/app/src/main/java/com/israadev/nuxlauncher/core/settings/SettingsManager.kt
+index 30e6772..84f804a 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/settings/SettingsManager.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/settings/SettingsManager.kt
+@@ -4,6 +4,7 @@ import android.app.ActivityManager
+ import android.content.Context
+ import com.google.gson.Gson
+ import com.israadev.nuxlauncher.core.models.LauncherSettings
++import com.israadev.nuxlauncher.ui.theme.legacySimpleAccentId
+ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.StateFlow
+ import kotlinx.coroutines.flow.asStateFlow
+@@ -119,7 +120,7 @@ object SettingsManager {
+                 val json = file.readText()
+                 val loaded = gson.fromJson(json, LauncherSettings::class.java)
+                 if (loaded != null) {
+-                    val migrated = applyPerfDefaults(loaded)
++                    val migrated = migrateTheme(applyPerfDefaults(loaded))
+                     _settings.value = migrated
+                     initialized = true
+                     if (migrated !== loaded) save(context)
+@@ -152,7 +153,7 @@ object SettingsManager {
+             synchronized(writeLock) {
+                 if (json == lastWrittenJson) return
+                 val loaded = gson.fromJson(json, LauncherSettings::class.java) ?: return
+-                _settings.value = applyPerfDefaults(loaded)
++                _settings.value = migrateTheme(applyPerfDefaults(loaded))
+                 lastWrittenJson = json
+             }
+         } catch (e: Exception) {
+@@ -180,6 +181,20 @@ object SettingsManager {
+         return s.copy(homeBgAnimate = false, homeAmbientEnabled = false, perfRev = PERF_REV)
+     }
+ 
++    /**
++     * Gaya Simple sudah digabung ke Default. Pengguna yang masih memakainya dipindah ke Default dengan Warna UI
++     * menyala (rona dan kepekatan yang sama) dan aksen warna sendiri yang sama dengan tampilannya dulu, jadi
++     * launcher terlihat persis seperti sebelumnya. Mengembalikan objek yang sama bila tidak ada yang berubah.
++     */
++    private fun migrateTheme(s: LauncherSettings): LauncherSettings {
++        if (s.uiStyle != "simple") return s
++        return s.copy(
++            uiStyle = "default",
++            uiTintOn = true,
++            accentColor = legacySimpleAccentId(s.simpleHue, s.simpleTone)
++        )
++    }
++
+     /**
+      * Pengaturan awal untuk HP ini: RAM game dan skala resolusi menyesuaikan spek HP. Hanya dipakai
+      * saat pertama kali dibuka dan saat reset; pengaturan yang sudah tersimpan tidak diubah, selain
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberColorPicker.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberColorPicker.kt
+new file mode 100644
+index 0000000..e21eb65
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberColorPicker.kt
+@@ -0,0 +1,504 @@
++package com.israadev.nuxlauncher.ui.components
++
++import androidx.compose.foundation.background
++import androidx.compose.foundation.border
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.layout.width
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.shape.CircleShape
++import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.foundation.verticalScroll
++import androidx.compose.material.icons.Icons
++import androidx.compose.material.icons.outlined.Add
++import androidx.compose.material.icons.outlined.Check
++import androidx.compose.material3.Icon
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableFloatStateOf
++import androidx.compose.runtime.mutableIntStateOf
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberUpdatedState
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.draw.drawBehind
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.graphics.Brush
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.SolidColor
++import androidx.compose.ui.graphics.drawscope.Stroke
++import androidx.compose.ui.graphics.toArgb
++import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.layout.onSizeChanged
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.unit.IntSize
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import kotlin.math.roundToInt
++import com.israadev.nuxlauncher.ui.i18n.Text
++import com.israadev.nuxlauncher.ui.theme.AmberAccent
++import com.israadev.nuxlauncher.ui.theme.AmberUi
++import com.israadev.nuxlauncher.ui.theme.amberAccentFromId
++import com.israadev.nuxlauncher.ui.theme.customAccentId
++import com.israadev.nuxlauncher.ui.theme.customGradientId
++
++private val RainbowBrush = Brush.sweepGradient(
++    listOf(Color.Red, Color.Yellow, Color.Green, Color.Cyan, Color.Blue, Color.Magenta, Color.Red)
++)
++
++private fun hexOfColor(color: Color): String = "%06X".format(color.toArgb() and 0xFFFFFF)
++
++private fun hsvOfColor(color: Color): FloatArray =
++    FloatArray(3).also { android.graphics.Color.colorToHSV(color.toArgb(), it) }
++
++/**
++ * Satu baris pilihan aksen: beberapa pilihan cepat, lalu tombol + untuk memilih warna sendiri.
++ * [gradient] = false untuk aksen polos (satu warna), true untuk gradient halus (dua warna).
++ * Bila aksen yang sedang dipakai bukan salah satu pilihan cepat (warna sendiri, atau pilihan lama yang sudah
++ * tidak ditampilkan), tombol + berubah menjadi lingkaran berwarna itu dan ditandai terpilih.
++ */
++@Composable
++fun AccentSwatchRow(
++    accents: List<AmberAccent>,
++    selectedId: String,
++    gradient: Boolean,
++    onPick: (String) -> Unit
++) {
++    var picking by remember { mutableStateOf(false) }
++    val current = amberAccentFromId(selectedId)
++    val customSelected = (current.end != null) == gradient && accents.none { it.id == selectedId }
++
++    Row(
++        horizontalArrangement = Arrangement.spacedBy(10.dp),
++        verticalAlignment = Alignment.CenterVertically,
++        modifier = Modifier.padding(bottom = 10.dp)
++    ) {
++        accents.forEach { accent ->
++            SwatchCircle(
++                brush = accent.brush,
++                selected = accent.id == selectedId,
++                label = accent.label,
++                onClick = { onPick(accent.id) }
++            )
++        }
++        SwatchCircle(
++            brush = if (customSelected) current.brush else RainbowBrush,
++            selected = customSelected,
++            showPlus = !customSelected,
++            label = if (gradient) "Gradient sendiri" else "Warna sendiri",
++            onClick = { picking = true }
++        )
++    }
++
++    if (picking) {
++        val start: List<Color> = when {
++            gradient && current.end != null -> listOf(current.base, current.end)
++            gradient -> {
++                val first = accents.firstOrNull()
++                listOf(first?.base ?: current.base, first?.end ?: current.soft)
++            }
++            current.end == null -> listOf(current.base)
++            else -> listOf(accents.firstOrNull()?.base ?: current.base)
++        }
++        AmberColorPickerDialog(
++            title = if (gradient) "Gradient sendiri" else "Warna sendiri",
++            initial = start,
++            onDismiss = { picking = false },
++            onConfirm = { picked ->
++                picking = false
++                if (gradient && picked.size >= 2) {
++                    onPick(customGradientId(picked[0], picked[1]))
++                } else if (picked.isNotEmpty()) {
++                    onPick(customAccentId(picked[0]))
++                }
++            }
++        )
++    }
++}
++
++@Composable
++private fun SwatchCircle(
++    brush: Brush,
++    selected: Boolean,
++    label: String,
++    showPlus: Boolean = false,
++    onClick: () -> Unit
++) {
++    Box(
++        modifier = Modifier
++            .size(44.dp)
++            .clip(CircleShape)
++            .background(brush, CircleShape)
++            .border(
++                if (selected) 2.5.dp else 1.dp,
++                if (selected) Color.White else AmberUi.BorderStrong,
++                CircleShape
++            )
++            .clickable { onClick() },
++        contentAlignment = Alignment.Center
++    ) {
++        if (selected) {
++            Icon(
++                imageVector = Icons.Outlined.Check,
++                contentDescription = label,
++                tint = Color.White,
++                modifier = Modifier.size(22.dp)
++            )
++        } else if (showPlus) {
++            Icon(
++                imageVector = Icons.Outlined.Add,
++                contentDescription = label,
++                tint = Color.White,
++                modifier = Modifier.size(22.dp)
++            )
++        }
++    }
++}
++
++/** Pilihan cepat Warna UI: rona 0 - 359 dan kepekatan 0 - 100 (0 = abu-abu netral). */
++data class UiTintPreset(val name: String, val hue: Int, val tone: Int)
++
++/** Hitam bukan salah satu di sini: itu tampilan bawaan (Warna UI mati) dan selalu jadi pilihan pertama. */
++val UI_TINT_PRESETS = listOf(
++    UiTintPreset("Abu-abu", 0, 0),
++    UiTintPreset("Biru", 215, 55),
++    UiTintPreset("Hijau", 150, 55),
++    UiTintPreset("Ungu", 275, 55)
++)
++
++/** Abu-abu dikenali dari kepekatan 0; pilihan berwarna dikenali dari ronanya (kepekatan boleh diubah slider). */
++fun UiTintPreset.isSelected(tintOn: Boolean, hue: Int, tone: Int): Boolean =
++    tintOn && if (this.tone == 0) tone == 0 else tone > 0 && this.hue == hue
++
++fun uiTintLabel(presets: List<UiTintPreset>, tintOn: Boolean, hue: Int, tone: Int): String =
++    if (!tintOn) "Hitam" else presets.firstOrNull { it.isSelected(true, hue, tone) }?.name ?: "Warna sendiri"
++
++/** Warna contoh untuk lingkaran: panelnya sendiri sangat gelap, jadi dibuat sedikit lebih terang agar rona terlihat. */
++private fun tintPreview(hue: Int, tone: Int): Color =
++    Color.hsv(hue.coerceIn(0, 359).toFloat(), 0.80f * tone.coerceIn(0, 100) / 100f, 0.34f)
++
++/**
++ * Baris pilihan Warna UI: Hitam (tampilan bawaan sekarang), beberapa warna cepat, lalu tombol + untuk
++ * warna sendiri. Warna yang dipilih lewat pemilih diubah jadi rona dan kepekatan; kecerahan panel tetap gelap.
++ */
++@Composable
++fun UiTintSwatchRow(
++    presets: List<UiTintPreset>,
++    tintOn: Boolean,
++    hue: Int,
++    tone: Int,
++    onBlack: () -> Unit,
++    onPick: (hue: Int, tone: Int) -> Unit
++) {
++    var picking by remember { mutableStateOf(false) }
++    val customSelected = tintOn && presets.none { it.isSelected(true, hue, tone) }
++
++    Row(
++        horizontalArrangement = Arrangement.spacedBy(10.dp),
++        verticalAlignment = Alignment.CenterVertically,
++        modifier = Modifier.padding(bottom = 10.dp)
++    ) {
++        SwatchCircle(
++            brush = SolidColor(Color.Black),
++            selected = !tintOn,
++            label = "Hitam",
++            onClick = onBlack
++        )
++        presets.forEach { preset ->
++            SwatchCircle(
++                brush = SolidColor(tintPreview(preset.hue, preset.tone)),
++                selected = preset.isSelected(tintOn, hue, tone),
++                label = preset.name,
++                onClick = { onPick(preset.hue, preset.tone) }
++            )
++        }
++        SwatchCircle(
++            brush = if (customSelected) SolidColor(tintPreview(hue, tone)) else RainbowBrush,
++            selected = customSelected,
++            showPlus = !customSelected,
++            label = "Warna sendiri",
++            onClick = { picking = true }
++        )
++    }
++
++    if (picking) {
++        val start = if (tintOn) {
++            Color.hsv(hue.coerceIn(0, 359).toFloat(), (tone / 100f).coerceIn(0f, 1f), 0.9f)
++        } else {
++            Color.hsv(215f, 0.55f, 0.9f)
++        }
++        AmberColorPickerDialog(
++            title = "Warna sendiri",
++            initial = listOf(start),
++            onDismiss = { picking = false },
++            onConfirm = { picked ->
++                picking = false
++                picked.firstOrNull()?.let { color ->
++                    val hsv = hsvOfColor(color)
++                    onPick(
++                        hsv[0].roundToInt().coerceIn(0, 359),
++                        (hsv[1] * 100f).roundToInt().coerceIn(0, 100)
++                    )
++                }
++            }
++        )
++    }
++}
++
++/**
++ * Dialog pemilih warna. [initial] berisi satu warna (polos) atau dua warna (gradient kiri ke kanan).
++ * Kotak besar memilih kepekatan dan kecerahan, batang di bawahnya memilih rona, dan kolom di kanan menerima
++ * kode warna enam angka (RRGGBB). Untuk gradient, ketuk lingkaran Awal atau Akhir untuk memilih warna yang diubah.
++ */
++@Composable
++fun AmberColorPickerDialog(
++    title: String,
++    initial: List<Color>,
++    onDismiss: () -> Unit,
++    onConfirm: (List<Color>) -> Unit
++) {
++    val gradient = initial.size >= 2
++    var colors by remember { mutableStateOf(if (gradient) initial.take(2) else initial.take(1)) }
++    var active by remember { mutableIntStateOf(0) }
++    val startHsv = remember { hsvOfColor(colors.first()) }
++    var hue by remember { mutableFloatStateOf(startHsv[0]) }
++    var sat by remember { mutableFloatStateOf(startHsv[1]) }
++    var value by remember { mutableFloatStateOf(startHsv[2]) }
++    var hexText by remember { mutableStateOf(hexOfColor(colors.first())) }
++
++    fun setActive(color: Color) {
++        colors = colors.toMutableList().also { it[active] = color }
++    }
++
++    fun applyHsv() {
++        val color = Color.hsv(hue.coerceIn(0f, 359.9f), sat.coerceIn(0f, 1f), value.coerceIn(0f, 1f))
++        setActive(color)
++        hexText = hexOfColor(color)
++    }
++
++    fun select(index: Int) {
++        active = index
++        val hsv = hsvOfColor(colors[index])
++        hue = hsv[0]
++        sat = hsv[1]
++        value = hsv[2]
++        hexText = hexOfColor(colors[index])
++    }
++
++    val preview: Brush = if (colors.size >= 2) {
++        Brush.horizontalGradient(colors)
++    } else {
++        SolidColor(colors.first())
++    }
++
++    NuxDialog(
++        onDismissRequest = onDismiss,
++        modifier = Modifier.fillMaxWidth(0.72f),
++        compact = true
++    ) {
++        Column(
++            modifier = Modifier
++                .fillMaxWidth()
++                .verticalScroll(rememberScrollState())
++                .padding(horizontal = 20.dp, vertical = 14.dp)
++        ) {
++            Text(
++                text = title,
++                fontWeight = FontWeight.Black,
++                fontSize = 16.sp,
++                color = AmberUi.Text
++            )
++            Spacer(modifier = Modifier.height(12.dp))
++            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
++                Column(modifier = Modifier.weight(1.3f)) {
++                    SaturationValueBox(
++                        hue = hue,
++                        sat = sat,
++                        value = value,
++                        onChange = { s, v ->
++                            sat = s
++                            value = v
++                            applyHsv()
++                        },
++                        modifier = Modifier
++                            .fillMaxWidth()
++                            .height(130.dp)
++                    )
++                    Spacer(modifier = Modifier.height(10.dp))
++                    PickerHueBar(
++                        hue = hue,
++                        onChange = {
++                            hue = it
++                            applyHsv()
++                        },
++                        modifier = Modifier
++                            .fillMaxWidth()
++                            .height(28.dp)
++                    )
++                }
++                Column(
++                    modifier = Modifier.weight(1f),
++                    verticalArrangement = Arrangement.spacedBy(10.dp)
++                ) {
++                    Box(
++                        modifier = Modifier
++                            .fillMaxWidth()
++                            .height(40.dp)
++                            .clip(RoundedCornerShape(20.dp))
++                            .background(preview, RoundedCornerShape(20.dp))
++                            .border(1.dp, AmberUi.BorderStrong, RoundedCornerShape(20.dp))
++                    )
++                    if (gradient) {
++                        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
++                            listOf("Awal", "Akhir").forEachIndexed { index, name ->
++                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
++                                    Box(
++                                        modifier = Modifier
++                                            .size(34.dp)
++                                            .clip(CircleShape)
++                                            .background(colors[index], CircleShape)
++                                            .border(
++                                                if (active == index) 2.5.dp else 1.dp,
++                                                if (active == index) Color.White else AmberUi.BorderStrong,
++                                                CircleShape
++                                            )
++                                            .clickable { select(index) }
++                                    )
++                                    Text(
++                                        text = name,
++                                        color = AmberUi.TextDim,
++                                        fontSize = 11.sp,
++                                        modifier = Modifier.padding(top = 4.dp)
++                                    )
++                                }
++                            }
++                        }
++                    }
++                    AmberField(
++                        value = hexText,
++                        onValueChange = { typed ->
++                            val clean = typed
++                                .removePrefix("#")
++                                .uppercase()
++                                .filter { it in "0123456789ABCDEF" }
++                                .take(6)
++                            hexText = clean
++                            if (clean.length == 6) {
++                                val rgb = clean.toLong(16).toInt()
++                                val color = Color(0xFF000000.toInt() or rgb)
++                                setActive(color)
++                                val hsv = hsvOfColor(color)
++                                hue = hsv[0]
++                                sat = hsv[1]
++                                value = hsv[2]
++                            }
++                        },
++                        placeholder = "RRGGBB"
++                    )
++                }
++            }
++            Spacer(modifier = Modifier.height(14.dp))
++            Row(
++                modifier = Modifier.fillMaxWidth(),
++                horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End)
++            ) {
++                AmberActionButton(text = "Batal", onClick = onDismiss, filled = false)
++                AmberActionButton(text = "Pilih", onClick = { onConfirm(colors) })
++            }
++        }
++    }
++}
++
++/** Kotak kepekatan (kiri ke kanan) dan kecerahan (bawah ke atas) untuk satu rona. */
++@Composable
++private fun SaturationValueBox(
++    hue: Float,
++    sat: Float,
++    value: Float,
++    onChange: (Float, Float) -> Unit,
++    modifier: Modifier = Modifier
++) {
++    val change by rememberUpdatedState(onChange)
++    var boxSize by remember { mutableStateOf(IntSize.Zero) }
++    Box(
++        modifier = modifier
++            .clip(RoundedCornerShape(12.dp))
++            .onSizeChanged { boxSize = it }
++            .pointerInput(Unit) {
++                awaitPointerEventScope {
++                    while (true) {
++                        val pointer = awaitPointerEvent().changes.firstOrNull() ?: continue
++                        if (pointer.pressed && boxSize.width > 0 && boxSize.height > 0) {
++                            val s = (pointer.position.x / boxSize.width).coerceIn(0f, 1f)
++                            val v = 1f - (pointer.position.y / boxSize.height).coerceIn(0f, 1f)
++                            change(s, v)
++                            pointer.consume()
++                        }
++                    }
++                }
++            }
++            .drawBehind {
++                drawRect(
++                    Brush.horizontalGradient(
++                        listOf(Color.White, Color.hsv(hue.coerceIn(0f, 359.9f), 1f, 1f))
++                    )
++                )
++                drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black)))
++                val center = Offset(sat * size.width, (1f - value) * size.height)
++                drawCircle(Color.White, radius = 9.dp.toPx(), center = center, style = Stroke(2.dp.toPx()))
++                drawCircle(
++                    Color.Black.copy(alpha = 0.35f),
++                    radius = 10.5.dp.toPx(),
++                    center = center,
++                    style = Stroke(1.dp.toPx())
++                )
++            }
++    )
++}
++
++/** Batang rona (0 - 359) dengan penanda bulat. */
++@Composable
++private fun PickerHueBar(hue: Float, onChange: (Float) -> Unit, modifier: Modifier = Modifier) {
++    val rainbow = remember {
++        Brush.horizontalGradient(List(7) { i -> Color.hsv((i * 60f).coerceAtMost(359.9f), 1f, 1f) })
++    }
++    val change by rememberUpdatedState(onChange)
++    var barWidth by remember { mutableIntStateOf(0) }
++    Box(
++        modifier = modifier
++            .clip(CircleShape)
++            .onSizeChanged { barWidth = it.width }
++            .pointerInput(Unit) {
++                awaitPointerEventScope {
++                    while (true) {
++                        val pointer = awaitPointerEvent().changes.firstOrNull() ?: continue
++                        if (pointer.pressed && barWidth > 0) {
++                            change((pointer.position.x / barWidth).coerceIn(0f, 1f) * 359.9f)
++                            pointer.consume()
++                        }
++                    }
++                }
++            }
++            .drawBehind {
++                drawRect(rainbow)
++                val r = size.height / 2f
++                val x = r + (hue.coerceIn(0f, 359.9f) / 359.9f) * (size.width - 2f * r)
++                drawCircle(Color.White, radius = r - 1.dp.toPx(), center = Offset(x, r))
++                drawCircle(
++                    Color.hsv(hue.coerceIn(0f, 359.9f), 1f, 1f),
++                    radius = r - 5.dp.toPx(),
++                    center = Offset(x, r)
++                )
++            }
++    )
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberPage.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberPage.kt
+index b1435e9..cac5862 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberPage.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberPage.kt
+@@ -223,7 +223,7 @@ private fun AmberPageBar(
+                         .height(40.dp)
+                         .clip(CircleShape)
+                         .background(AmberUi.SurfaceRaised, CircleShape)
+-                        .border(1.dp, AmberUi.BorderStrong, CircleShape)
++                        .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                         .padding(horizontal = 14.dp),
+                     verticalAlignment = Alignment.CenterVertically
+                 ) {
+@@ -612,7 +612,7 @@ fun AmberActionButton(
+             .background(if (filled) AmberUi.AccentBrush else SolidColor(Color.Transparent), CircleShape)
+             .border(
+                 1.dp,
+-                if (filled) AmberUi.AccentEdge else AmberUi.BorderStrong,
++                if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong,
+                 CircleShape
+             )
+             .clickable(enabled = enabled && !loading) { onClick() }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxSettingParts.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxSettingParts.kt
+index b08aa81..21ed578 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxSettingParts.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxSettingParts.kt
+@@ -142,7 +142,7 @@ fun SettingChip(
+             .background(if (selected) AmberUi.AccentBrush else SolidColor(Color.Transparent), shape)
+             .border(
+                 1.dp,
+-                if (selected) AmberUi.AccentEdge else AmberUi.BorderStrong,
++                if (selected) AmberUi.AccentEdge else AmberUi.OutlineStrong,
+                 shape
+             )
+             .clickable { onClick() }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt
+index 4e9070c..7ef1aab 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt
+@@ -205,7 +205,7 @@ fun GameMenuSheet(
+                     .fillMaxWidth()
+                     .clip(panelShape)
+                     .background(AmberUi.MenuCard)
+-                    .border(1.dp, AmberUi.Border, panelShape)
++                    .border(1.dp, AmberUi.Outline, panelShape)
+                     // Menelan ketukan di area kosong supaya tidak menutup menu.
+                     // Hanya menghindari poni layar; bar sistem sudah disembunyikan (ImmersiveWindowHook),
+                     // jadi menu menempel penuh ke tepi tanpa mengalah.
+@@ -581,7 +581,7 @@ private fun RightPanelHandle(onShow: () -> Unit) {
+                 .size(width = 20.dp, height = 60.dp)
+                 .clip(shape)
+                 .background(AmberUi.MenuCard)
+-                .border(1.dp, AmberUi.Border, shape),
++                .border(1.dp, AmberUi.Outline, shape),
+             contentAlignment = Alignment.Center
+         ) {
+             AmberIcon(
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxDownloadProgressDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxDownloadProgressDialog.kt
+index 5be75fe..c58d1a4 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxDownloadProgressDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxDownloadProgressDialog.kt
+@@ -122,7 +122,7 @@ fun NuxDownloadProgressDialog(
+                     }
+                     .clip(ProgressCardShape)
+                     .background(ProgressCardFill, ProgressCardShape)
+-                    .border(1.dp, AmberUi.BorderStrong, ProgressCardShape)
++                    .border(1.dp, AmberUi.OutlineStrong, ProgressCardShape)
+                     .padding(if (compact) 14.dp else 20.dp)
+             ) {
+                 if (stacked) {
+@@ -212,7 +212,7 @@ private fun DownloadInfo(
+                 .fillMaxWidth()
+                 .clip(insetShape)
+                 .background(Color.White.copy(alpha = 0.05f), insetShape)
+-                .border(1.dp, AmberUi.Border, insetShape)
++                .border(1.dp, AmberUi.Outline, insetShape)
+                 .padding(horizontal = 12.dp, vertical = 10.dp),
+             verticalAlignment = Alignment.CenterVertically
+         ) {
+@@ -339,7 +339,7 @@ private fun LiquidTank(
+                         soft = accentSoft
+                     )
+                 }
+-                .border(1.dp, AmberUi.Border, CircleShape),
++                .border(1.dp, AmberUi.Outline, CircleShape),
+             contentAlignment = Alignment.Center
+         ) {
+             Text(
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxWardrobeDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxWardrobeDialog.kt
+index 70f6e70..530101d 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxWardrobeDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxWardrobeDialog.kt
+@@ -306,7 +306,7 @@ fun NuxWardrobeDialog(
+             modifier = vpModifier
+                 .clip(vpShape)
+                 .background(AmberUi.SurfaceRaised, vpShape)
+-                .border(1.dp, AmberUi.BorderStrong, vpShape)
++                .border(1.dp, AmberUi.OutlineStrong, vpShape)
+         ) {
+             AndroidView(
+                 factory = { ctx ->
+@@ -340,7 +340,7 @@ fun NuxWardrobeDialog(
+                         .widthIn(max = 150.dp)
+                         .clip(CircleShape)
+                         .background(Color.Black.copy(alpha = 0.55f), CircleShape)
+-                        .border(1.dp, AmberUi.Border, CircleShape)
++                        .border(1.dp, AmberUi.Outline, CircleShape)
+                         .padding(horizontal = 12.dp, vertical = 6.dp)
+                 ) {
+                     Text(
+@@ -378,7 +378,7 @@ fun NuxWardrobeDialog(
+                     .padding(10.dp)
+                     .clip(CircleShape)
+                     .background(Color.Black.copy(alpha = 0.55f), CircleShape)
+-                    .border(1.dp, AmberUi.Border, CircleShape)
++                    .border(1.dp, AmberUi.Outline, CircleShape)
+                     .padding(4.dp),
+                 horizontalArrangement = Arrangement.spacedBy(4.dp)
+             ) {
+@@ -810,7 +810,7 @@ private fun ViewportButton(
+             .size(36.dp)
+             .clip(CircleShape)
+             .background(if (active) AmberUi.AccentBrush else SolidColor(Color.Black.copy(alpha = 0.55f)), CircleShape)
+-            .border(1.dp, if (active) AmberUi.AccentEdge else AmberUi.Border, CircleShape)
++            .border(1.dp, if (active) AmberUi.AccentEdge else AmberUi.Outline, CircleShape)
+             .clickable { onClick() },
+         contentAlignment = Alignment.Center
+     ) {
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt
+index f900122..fbaf9de 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt
+@@ -300,7 +300,7 @@ private fun AccountListCard(
+                 if (isCurrent) {
+                     Modifier
+                         .background(AmberUi.SurfaceRaised, shape)
+-                        .border(1.5.dp, AmberUi.BorderStrong, shape)
++                        .border(1.5.dp, AmberUi.OutlineStrong, shape)
+                 } else {
+                     Modifier.amberGlass(shape)
+                 }
+@@ -1124,7 +1124,7 @@ internal fun AddAccountModal(
+                                 .size(48.dp)
+                                 .clip(CircleShape)
+                                 .background(AmberUi.SurfaceRaised, CircleShape)
+-                                .border(1.dp, AmberUi.Border, CircleShape),
++                                .border(1.dp, AmberUi.Outline, CircleShape),
+                             contentAlignment = Alignment.Center
+                         ) {
+                             // Pratinjau hanya untuk nama yang valid, supaya tiap ketikan tidak memicu unduhan gambar.
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt
+index de4d346..c34c1a7 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt
+@@ -105,7 +105,7 @@ internal fun AmberNavPill(
+                         .height(40.dp)
+                         .clip(CircleShape)
+                         .background(AmberUi.SurfaceRaised, CircleShape)
+-                        .border(1.dp, AmberUi.BorderStrong, CircleShape)
++                        .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                         .padding(horizontal = 14.dp),
+                     verticalAlignment = Alignment.CenterVertically
+                 ) {
+@@ -347,7 +347,7 @@ internal fun AmberPillButton(
+             .height(40.dp)
+             .clip(CircleShape)
+             .background(if (filled) AmberUi.AccentBrush else SolidColor(Color.Transparent), CircleShape)
+-            .border(1.dp, if (danger) AmberUi.Danger.copy(alpha = 0.6f) else if (filled) AmberUi.AccentEdge else AmberUi.BorderStrong, CircleShape)
++            .border(1.dp, if (danger) AmberUi.Danger.copy(alpha = 0.6f) else if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong, CircleShape)
+             .clickable(enabled = enabled) { onClick() }
+             .padding(horizontal = 18.dp),
+         horizontalArrangement = Arrangement.Center,
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CreateInstanceScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CreateInstanceScreen.kt
+index 7b05d3b..1c212ec 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CreateInstanceScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CreateInstanceScreen.kt
+@@ -732,7 +732,7 @@ private fun CiNavPill(onBack: () -> Unit) {
+                 .height(40.dp)
+                 .clip(CircleShape)
+                 .background(AmberUi.SurfaceRaised, CircleShape)
+-                .border(1.dp, AmberUi.BorderStrong, CircleShape)
++                .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                 .padding(horizontal = 14.dp),
+             verticalAlignment = Alignment.CenterVertically
+         ) {
+@@ -1029,7 +1029,7 @@ private fun CiVersionCard(
+                     .size(52.dp)
+                     .clip(iconShape)
+                     .background(if (selected) AmberUi.AccentBrush else SolidColor(AmberUi.SurfaceRaised), iconShape)
+-                    .border(1.dp, AmberUi.Border, iconShape),
++                    .border(1.dp, AmberUi.Outline, iconShape),
+                 contentAlignment = Alignment.Center
+             ) {
+                 Icon(
+@@ -1171,7 +1171,7 @@ private fun CiLoaderRow(choice: CiChoice, picked: Boolean, onClick: () -> Unit)
+             .height(40.dp)
+             .clip(shape)
+             .background(if (picked) AmberUi.AccentBrush else SolidColor(AmberUi.SurfaceRaised), shape)
+-            .border(1.dp, if (picked) AmberUi.AccentEdge else AmberUi.Border, shape)
++            .border(1.dp, if (picked) AmberUi.AccentEdge else AmberUi.Outline, shape)
+             .clickable { onClick() }
+             .padding(horizontal = 14.dp),
+         verticalAlignment = Alignment.CenterVertically
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/HomeAccountMenu.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/HomeAccountMenu.kt
+index 53eefe8..a6e6a9b 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/HomeAccountMenu.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/HomeAccountMenu.kt
+@@ -150,5 +150,5 @@ private fun Modifier.glassOrCard(shape: androidx.compose.ui.graphics.Shape): Mod
+     } else {
+         this
+             .background(AmberUi.MenuCard, shape)
+-            .border(1.dp, AmberUi.Border, shape)
++            .border(1.dp, AmberUi.Outline, shape)
+     }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/MacroBuilderDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/MacroBuilderDialog.kt
+index 8f5fa8d..8110140 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/MacroBuilderDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/MacroBuilderDialog.kt
+@@ -638,7 +638,7 @@ private fun MbStepCard(
+             .fillMaxWidth()
+             .clip(shape)
+             .background(AmberUi.SurfaceRaised, shape)
+-            .border(1.dp, AmberUi.Border, shape)
++            .border(1.dp, AmberUi.Outline, shape)
+             .padding(start = 12.dp, end = 6.dp, top = 8.dp, bottom = 10.dp),
+         verticalArrangement = Arrangement.spacedBy(8.dp)
+     ) {
+@@ -1059,7 +1059,7 @@ private fun MbRunCard(
+                 } else {
+                     Modifier
+                         .background(AmberUi.SurfaceRaised, shape)
+-                        .border(1.dp, AmberUi.Border, shape)
++                        .border(1.dp, AmberUi.Outline, shape)
+                 }
+             )
+             .clickable { onClick() }
+@@ -1220,7 +1220,7 @@ private fun MbExampleCard(
+                 modifier = Modifier
+                     .size(44.dp)
+                     .background(AmberUi.SurfaceRaised, CircleShape)
+-                    .border(1.dp, AmberUi.Border, CircleShape),
++                    .border(1.dp, AmberUi.Outline, CircleShape),
+                 contentAlignment = Alignment.Center
+             ) {
+                 Text(text = template.emoji, fontSize = 22.sp)
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModDetailPopup.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModDetailPopup.kt
+index 910846e..bf01600 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModDetailPopup.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModDetailPopup.kt
+@@ -144,7 +144,7 @@ internal fun ModDetailDialog(
+                 .fillMaxHeight(0.94f)
+                 .clip(PopupShape)
+                 .background(PopupFill, PopupShape)
+-                .border(1.dp, AmberUi.BorderStrong, PopupShape)
++                .border(1.dp, AmberUi.OutlineStrong, PopupShape)
+                 // Ketukan di dalam kartu tidak ikut menutup pop up
+                 .pointerInput(Unit) { detectTapGestures { } }
+         ) {
+@@ -298,7 +298,7 @@ private fun ModIconBox(hit: ModrinthSearchHit, size: Dp, radius: Dp) {
+         contentDescription = hit.title,
+         modifier = Modifier
+             .size(size)
+-            .border(1.dp, AmberUi.BorderStrong, shape),
++            .border(1.dp, AmberUi.OutlineStrong, shape),
+         fallbackInitials = hit.title.take(2).uppercase(),
+         shape = shape,
+         maxSidePx = 256
+@@ -645,7 +645,7 @@ private fun ScreenshotThumb(shot: ModrinthGalleryItem, onClick: () -> Unit) {
+             .height(96.dp)
+             .aspectRatio(16f / 9f)
+             .clip(shape)
+-            .border(1.dp, AmberUi.BorderStrong, shape)
++            .border(1.dp, AmberUi.OutlineStrong, shape)
+             .clickable { onClick() }
+     ) {
+         NuxNetworkImage(
+@@ -680,7 +680,7 @@ private fun LoaderChip(text: String) {
+     Box(
+         modifier = Modifier
+             .height(26.dp)
+-            .border(1.dp, AmberUi.Border, CircleShape)
++            .border(1.dp, AmberUi.Outline, CircleShape)
+             .padding(horizontal = 12.dp),
+         contentAlignment = Alignment.Center
+     ) {
+@@ -828,7 +828,7 @@ internal fun ModGalleryViewer(
+                 .widthIn(max = 280.dp)
+                 .clip(CircleShape)
+                 .background(Color.Black.copy(alpha = 0.55f), CircleShape)
+-                .border(1.dp, AmberUi.Border, CircleShape)
++                .border(1.dp, AmberUi.Outline, CircleShape)
+                 .padding(horizontal = 14.dp),
+             verticalAlignment = Alignment.CenterVertically
+         ) {
+@@ -859,7 +859,7 @@ internal fun ModGalleryViewer(
+                 .size(40.dp)
+                 .clip(CircleShape)
+                 .background(Color.Black.copy(alpha = 0.55f), CircleShape)
+-                .border(1.dp, AmberUi.Border, CircleShape)
++                .border(1.dp, AmberUi.Outline, CircleShape)
+                 .clickable { onClose() },
+             contentAlignment = Alignment.Center
+         ) {
+@@ -906,7 +906,7 @@ private fun GalleryArrow(
+             .alpha(if (enabled) 1f else 0.3f)
+             .clip(CircleShape)
+             .background(Color.Black.copy(alpha = 0.55f), CircleShape)
+-            .border(1.dp, AmberUi.Border, CircleShape)
++            .border(1.dp, AmberUi.Outline, CircleShape)
+             .clickable(enabled = enabled) { onClick() },
+         contentAlignment = Alignment.Center
+     ) {
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModUpdateBar.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModUpdateBar.kt
+index 5b9b9f5..7f7be6a 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModUpdateBar.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModUpdateBar.kt
+@@ -251,7 +251,7 @@ internal fun ModUpdateBar(
+             .heightIn(min = 40.dp)
+             .clip(shape)
+             .background(AmberUi.SurfaceRaised, shape)
+-            .border(1.dp, AmberUi.Border, shape)
++            .border(1.dp, AmberUi.Outline, shape)
+             .padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+         horizontalArrangement = Arrangement.spacedBy(8.dp),
+         verticalAlignment = Alignment.CenterVertically
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
+index 1047c4e..bcff6fe 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
+@@ -1727,7 +1727,7 @@ private fun ModsSourceChip(
+                 if (selected) {
+                     Modifier
+                         .background(AmberUi.SurfaceRaised, CircleShape)
+-                        .border(1.dp, AmberUi.BorderStrong, CircleShape)
++                        .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                 } else {
+                     Modifier
+                 }
+@@ -1865,7 +1865,7 @@ private fun ModsTagChip(text: String) {
+     Box(
+         modifier = Modifier
+             .height(22.dp)
+-            .border(1.dp, AmberUi.Border, CircleShape)
++            .border(1.dp, AmberUi.Outline, CircleShape)
+             .padding(horizontal = 10.dp),
+         contentAlignment = Alignment.Center
+     ) {
+@@ -1888,7 +1888,7 @@ private fun RustNotice(type: String, horizon: Boolean, starling: Boolean = false
+             .padding(bottom = 10.dp)
+             .clip(shape)
+             .background(AmberUi.Surface, shape)
+-            .border(1.dp, AmberUi.Border, shape)
++            .border(1.dp, AmberUi.Outline, shape)
+             .padding(horizontal = 14.dp, vertical = 10.dp)
+     ) {
+         Text(
+@@ -2042,7 +2042,7 @@ private fun InstalledItemRow(
+             .fillMaxWidth()
+             .clip(shape)
+             .background(if (item.isEnabled) AmberUi.Surface else AmberUi.Surface.copy(alpha = 0.3f), shape)
+-            .border(1.dp, AmberUi.Border, shape)
++            .border(1.dp, AmberUi.Outline, shape)
+             .padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
+         verticalAlignment = Alignment.CenterVertically
+     ) {
+@@ -2147,7 +2147,7 @@ private fun ModrinthHitRow(
+             contentDescription = hit.title,
+             modifier = Modifier
+                 .size(52.dp)
+-                .border(1.dp, AmberUi.Border, iconShape),
++                .border(1.dp, AmberUi.Outline, iconShape),
+             fallbackInitials = hit.title.take(2).uppercase(),
+             shape = iconShape,
+             maxSidePx = 192
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index 4b05b6e..ab41e77 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+@@ -3,6 +3,9 @@ package com.israadev.nuxlauncher.ui.screens
+ import com.israadev.nuxlauncher.ui.theme.AmberUi
+ import com.israadev.nuxlauncher.ui.theme.AmberStyle
+ import com.israadev.nuxlauncher.ui.theme.AMBER_ACCENTS
++import com.israadev.nuxlauncher.ui.theme.AMBER_QUICK_GRADIENT_IDS
++import com.israadev.nuxlauncher.ui.theme.AMBER_QUICK_SOLID_IDS
++import com.israadev.nuxlauncher.ui.theme.amberAccentFromId
+ import com.israadev.nuxlauncher.core.background.HomeVideo
+ import androidx.compose.ui.graphics.asImageBitmap
+ import androidx.compose.ui.graphics.ImageBitmap
+@@ -207,6 +210,11 @@ fun SettingsScreen(
+     var uiStyleId by remember(currentSettings.uiStyle) { mutableStateOf(currentSettings.uiStyle) }
+     var simpleHue by remember(currentSettings.simpleHue) { mutableIntStateOf(currentSettings.simpleHue) }
+     var simpleTone by remember(currentSettings.simpleTone) { mutableIntStateOf(currentSettings.simpleTone) }
++    var uiTintOn by remember(currentSettings.uiTintOn) { mutableStateOf(currentSettings.uiTintOn) }
++    var outlineOn by remember(currentSettings.outlineOn) { mutableStateOf(currentSettings.outlineOn) }
++    var outlineStrength by remember(currentSettings.outlineStrength) { mutableIntStateOf(currentSettings.outlineStrength) }
++    var outlineFollowAccent by remember(currentSettings.outlineFollowAccent) { mutableStateOf(currentSettings.outlineFollowAccent) }
++    var panelOpacityPct by remember(currentSettings.panelOpacityPct) { mutableIntStateOf(currentSettings.panelOpacityPct) }
+     var bgDim by remember(currentSettings.bgDim) { mutableIntStateOf(currentSettings.bgDim) }
+     var snowOn by remember(currentSettings.snowEnabled) { mutableStateOf(currentSettings.snowEnabled) }
+     var homeEffect by remember(currentSettings.homeEffect) { mutableStateOf(normalizeHomeEffect(currentSettings.homeEffect)) }
+@@ -279,6 +287,11 @@ fun SettingsScreen(
+             uiStyle = uiStyleId,
+             simpleHue = simpleHue,
+             simpleTone = simpleTone,
++            uiTintOn = uiTintOn,
++            outlineOn = outlineOn,
++            outlineStrength = outlineStrength,
++            outlineFollowAccent = outlineFollowAccent,
++            panelOpacityPct = panelOpacityPct,
+             bgDim = bgDim,
+             snowEnabled = snowOn,
+             homeEffect = homeEffect,
+@@ -1129,105 +1142,106 @@ fun SettingsScreen(
+                         }
+ 
+                         SettingsGroup("Tema") {
+-                            // Gaya Simple punya pemilih warnanya sendiri (di bawah pilihan gaya); aksen bawaan dipakai gaya lain
+-                            if (uiStyleId != AmberStyle.SIMPLE.id) {
+-                                SettingFrame("Aksen warna", "Warna tombol dan penanda terpilih di seluruh launcher.") {
+-                                    Column(
+-                                        modifier = Modifier
+-                                            .fillMaxWidth()
+-                                            .padding(vertical = 10.dp)
+-                                    ) {
+-                                        SettingRowText(
+-                                            title = "Aksen warna",
+-                                            desc = "Warna tombol dan penanda terpilih di seluruh launcher."
+-                                        )
+-                                        Spacer(modifier = Modifier.height(12.dp))
+-                                        val solidAccents = AMBER_ACCENTS.filter { it.end == null }
+-                                        val gradientAccents = AMBER_ACCENTS.filter { it.end != null }
+-                                        listOf(solidAccents, gradientAccents).forEachIndexed { groupIndex, group ->
+-                                            if (groupIndex == 1) {
+-                                                Text(
+-                                                    text = "Gradient halus",
+-                                                    color = AmberUi.TextDim,
+-                                                    fontSize = 12.sp,
+-                                                    modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
+-                                                )
+-                                            }
+-                                            group.chunked(6).forEach { rowAccents ->
+-                                                Row(
+-                                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+-                                                    verticalAlignment = Alignment.CenterVertically,
+-                                                    modifier = Modifier.padding(bottom = 10.dp)
+-                                                ) {
+-                                                    rowAccents.forEach { accent ->
+-                                                        val picked = accent.id == accentId
+-                                                        Box(
+-                                                            modifier = Modifier
+-                                                                .size(44.dp)
+-                                                                .clip(CircleShape)
+-                                                                .background(accent.brush, CircleShape)
+-                                                                .border(
+-                                                                    if (picked) 2.5.dp else 1.dp,
+-                                                                    if (picked) Color.White else AmberUi.BorderStrong,
+-                                                                    CircleShape
+-                                                                )
+-                                                                .clickable {
+-                                                                    accentId = accent.id
+-                                                                    AmberUi.setAccent(accent.id)
+-                                                                    commitSettings()
+-                                                                },
+-                                                            contentAlignment = Alignment.Center
+-                                                        ) {
+-                                                            if (picked) {
+-                                                                Icon(
+-                                                                    imageVector = Icons.Outlined.Check,
+-                                                                    contentDescription = accent.label,
+-                                                                    tint = Color.White,
+-                                                                    modifier = Modifier.size(22.dp)
+-                                                                )
+-                                                            }
+-                                                        }
+-                                                    }
+-                                                }
+-                                            }
++                            SettingFrame("Aksen warna", "Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.") {
++                                Column(
++                                    modifier = Modifier
++                                        .fillMaxWidth()
++                                        .padding(vertical = 10.dp)
++                                ) {
++                                    SettingRowText(
++                                        title = "Aksen warna",
++                                        desc = "Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri."
++                                    )
++                                    Spacer(modifier = Modifier.height(12.dp))
++                                    AccentSwatchRow(
++                                        accents = AMBER_ACCENTS.filter { it.id in AMBER_QUICK_SOLID_IDS },
++                                        selectedId = accentId,
++                                        gradient = false,
++                                        onPick = { id ->
++                                            accentId = id
++                                            AmberUi.setAccent(id)
++                                            commitSettings()
+                                         }
+-                                        Text(
+-                                            text = AMBER_ACCENTS.firstOrNull { it.id == accentId }?.label ?: "",
+-                                            color = AmberUi.TextDim,
+-                                            fontSize = 12.sp,
+-                                            modifier = Modifier.padding(top = 6.dp)
+-                                        )
+-                                    }
++                                    )
++                                    Text(
++                                        text = "Gradient halus",
++                                        color = AmberUi.TextDim,
++                                        fontSize = 12.sp,
++                                        modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
++                                    )
++                                    AccentSwatchRow(
++                                        accents = AMBER_ACCENTS.filter { it.id in AMBER_QUICK_GRADIENT_IDS },
++                                        selectedId = accentId,
++                                        gradient = true,
++                                        onPick = { id ->
++                                            accentId = id
++                                            AmberUi.setAccent(id)
++                                            commitSettings()
++                                        }
++                                    )
++                                    Text(
++                                        text = amberAccentFromId(accentId).label,
++                                        color = AmberUi.TextDim,
++                                        fontSize = 12.sp,
++                                        modifier = Modifier.padding(top = 6.dp)
++                                    )
+                                 }
+-                                SettingDivider()
+                             }
++                            SettingDivider()
+                             SettingChoiceRow(
+                                 title = "Gaya tampilan",
+                                 desc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+-                                    "Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol. Simple memakai panel tipis tembus pandang dengan satu warna pilihanmu."
++                                    "Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol."
+                                 } else {
+-                                    "Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default. Simple bisa dipakai di semua HP: panel tipis tembus pandang dengan satu warna pilihanmu."
++                                    "Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default."
+                                 },
+                                 options = AmberStyle.entries.map { it.id to it.label },
+-                                selected = uiStyleId,
++                                selected = AmberStyle.fromId(uiStyleId).id,
+                                 onSelect = {
+                                     uiStyleId = it
+                                     AmberUi.setStyle(it)
+                                     commitSettings()
+                                 }
+                             )
+-                            if (uiStyleId == AmberStyle.SIMPLE.id) {
+-                                SettingDivider()
+-                                SettingHueRow(
+-                                    title = "Warna UI",
+-                                    desc = "Pilih satu warna untuk seluruh launcher: panel, tepi, dan tombol ikut berwarna. Berlaku saat jari diangkat.",
+-                                    hue = simpleHue,
+-                                    onChange = { simpleHue = it },
+-                                    onFinish = {
+-                                        AmberUi.setSimpleTint(simpleHue, simpleTone)
+-                                        commitSettings()
+-                                    }
+-                                )
++                            SettingDivider()
++                            SettingFrame("Warna UI", "Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.") {
++                                Column(
++                                    modifier = Modifier
++                                        .fillMaxWidth()
++                                        .padding(vertical = 10.dp)
++                                ) {
++                                    SettingRowText(
++                                        title = "Warna UI",
++                                        desc = "Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri."
++                                    )
++                                    Spacer(modifier = Modifier.height(12.dp))
++                                    UiTintSwatchRow(
++                                        presets = UI_TINT_PRESETS,
++                                        tintOn = uiTintOn,
++                                        hue = simpleHue,
++                                        tone = simpleTone,
++                                        onBlack = {
++                                            uiTintOn = false
++                                            AmberUi.setTint(false, simpleHue, simpleTone)
++                                            commitSettings()
++                                        },
++                                        onPick = { h, t ->
++                                            uiTintOn = true
++                                            simpleHue = h
++                                            simpleTone = t
++                                            AmberUi.setTint(true, h, t)
++                                            commitSettings()
++                                        }
++                                    )
++                                    Text(
++                                        text = uiTintLabel(UI_TINT_PRESETS, uiTintOn, simpleHue, simpleTone),
++                                        color = AmberUi.TextDim,
++                                        fontSize = 12.sp,
++                                        modifier = Modifier.padding(top = 6.dp)
++                                    )
++                                }
++                            }
++                            if (uiTintOn) {
+                                 SettingDivider()
+                                 SettingSliderRow(
+                                     title = "Kepekatan warna",
+@@ -1238,11 +1252,65 @@ fun SettingsScreen(
+                                     steps = 19,
+                                     onValueChange = { simpleTone = ((it / 5f).roundToInt() * 5).coerceIn(0, 100) },
+                                     onValueChangeFinished = {
+-                                        AmberUi.setSimpleTint(simpleHue, simpleTone)
++                                        AmberUi.setTint(uiTintOn, simpleHue, simpleTone)
++                                        commitSettings()
++                                    }
++                                )
++                            }
++                        }
++
++                        SettingsGroup("Tepi dan panel") {
++                            SettingSwitchRow(
++                                title = "Tepi panel",
++                                desc = "Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.",
++                                checked = outlineOn,
++                                onCheckedChange = {
++                                    outlineOn = it
++                                    AmberUi.setOutline(outlineOn, outlineStrength, outlineFollowAccent)
++                                    commitSettings()
++                                }
++                            )
++                            if (outlineOn) {
++                                SettingDivider()
++                                SettingSliderRow(
++                                    title = "Kekuatan tepi",
++                                    desc = "Seberapa jelas garis tepi terlihat. 100% adalah bawaan.",
++                                    valueText = "$outlineStrength%",
++                                    value = outlineStrength.toFloat(),
++                                    valueRange = 30f..200f,
++                                    steps = 16,
++                                    onValueChange = { outlineStrength = ((it / 10f).roundToInt() * 10).coerceIn(30, 200) },
++                                    onValueChangeFinished = {
++                                        AmberUi.setOutline(outlineOn, outlineStrength, outlineFollowAccent)
++                                        commitSettings()
++                                    }
++                                )
++                                SettingDivider()
++                                SettingSwitchRow(
++                                    title = "Tepi ikut warna aksen",
++                                    desc = "Garis tepi memakai warna aksen, bukan putih tipis.",
++                                    checked = outlineFollowAccent,
++                                    onCheckedChange = {
++                                        outlineFollowAccent = it
++                                        AmberUi.setOutline(outlineOn, outlineStrength, outlineFollowAccent)
+                                         commitSettings()
+                                     }
+                                 )
+                             }
++                            SettingDivider()
++                            SettingSliderRow(
++                                title = "Kepekatan panel",
++                                desc = "Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.",
++                                valueText = "$panelOpacityPct%",
++                                value = panelOpacityPct.toFloat(),
++                                valueRange = 60f..140f,
++                                steps = 7,
++                                onValueChange = { panelOpacityPct = ((it / 10f).roundToInt() * 10).coerceIn(60, 140) },
++                                onValueChangeFinished = {
++                                    AmberUi.setPanelOpacity(panelOpacityPct)
++                                    commitSettings()
++                                }
++                            )
+                         }
+ 
+                         SettingsGroup("Ukuran") {
+@@ -1517,6 +1585,11 @@ fun SettingsScreen(
+                     uiStyleId = reset.uiStyle
+                     simpleHue = reset.simpleHue
+                     simpleTone = reset.simpleTone
++                    uiTintOn = reset.uiTintOn
++                    outlineOn = reset.outlineOn
++                    outlineStrength = reset.outlineStrength
++                    outlineFollowAccent = reset.outlineFollowAccent
++                    panelOpacityPct = reset.panelOpacityPct
+                     bgDim = reset.bgDim
+                     snowOn = reset.snowEnabled
+                     homeEffect = normalizeHomeEffect(reset.homeEffect)
+@@ -1524,9 +1597,7 @@ fun SettingsScreen(
+                     homeSkinOn = reset.homeSkinPreview
+                     uiScalePct = reset.uiScalePercent
+                     homeSkinScale = reset.homeSkinScalePercent
+-                    AmberUi.setAccent(reset.accentColor)
+-                    AmberUi.setStyle(reset.uiStyle)
+-                    AmberUi.setSimpleTint(reset.simpleHue, reset.simpleTone)
++                    AmberUi.applySettings(reset)
+                     Toast.makeText(context, "Pengaturan di-reset ke default!", Toast.LENGTH_SHORT).show()
+                                 }
+                             )
+@@ -1962,7 +2033,7 @@ private fun SettingBackgroundRow(onChange: () -> Unit) {
+                     .width(132.dp)
+                     .height(80.dp)
+                     .clip(shape)
+-                    .border(1.dp, AmberUi.BorderStrong, shape)
++                    .border(1.dp, AmberUi.OutlineStrong, shape)
+             ) {
+                 if (thumb != null) {
+                     Image(
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerEditor.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerEditor.kt
+index e9dc413..421ec8c 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerEditor.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerEditor.kt
+@@ -269,7 +269,7 @@ private fun TopBar(canAdd: Boolean, onAdd: (String) -> Unit, onDone: () -> Unit)
+                 .align(Alignment.TopCenter)
+                 .clip(BarShape)
+                 .background(AmberUi.MenuCard)
+-                .border(1.dp, AmberUi.Border, BarShape)
++                .border(1.dp, AmberUi.Outline, BarShape)
+                 .padding(4.dp),
+             horizontalArrangement = Arrangement.spacedBy(4.dp),
+             verticalAlignment = Alignment.CenterVertically
+@@ -500,7 +500,7 @@ private fun Inspector(
+             .fractionWidthCapped(0.30f, INSPECTOR_MAX_WIDTH_DP.dp)
+             .clip(shape)
+             .background(AmberUi.MenuCard)
+-            .border(1.dp, AmberUi.Border, shape)
++            .border(1.dp, AmberUi.Outline, shape)
+             // Menelan ketukan di area kosong panel supaya pilihan tidak terlepas.
+             .pointerInput(Unit) { detectTapGestures { } }
+             .imePadding()
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerOverlay.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerOverlay.kt
+index 5c8d240..b5335c0 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerOverlay.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerOverlay.kt
+@@ -635,7 +635,7 @@ private fun PanelThumb(name: String) {
+             .size(40.dp)
+             .clip(shape)
+             .background(AmberUi.SurfaceRaised)
+-            .border(1.dp, AmberUi.Border, shape),
++            .border(1.dp, AmberUi.Outline, shape),
+         contentAlignment = Alignment.Center
+     ) {
+         if (bmp != null) {
+@@ -687,7 +687,7 @@ private fun PillButton(label: String, primary: Boolean, onClick: () -> Unit, mod
+                 if (primary) Modifier.background(AmberUi.AccentBrush, shape)
+                 else Modifier.background(AmberUi.SurfaceRaised, shape)
+             )
+-            .border(1.dp, if (primary) AmberUi.AccentEdge else AmberUi.BorderStrong, shape)
++            .border(1.dp, if (primary) AmberUi.AccentEdge else AmberUi.OutlineStrong, shape)
+             .amberTap(onClick)
+             .padding(horizontal = 8.dp),
+         contentAlignment = Alignment.Center
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerSidePanel.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerSidePanel.kt
+index 7164c39..6b86b09 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerSidePanel.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/streamer/StreamerSidePanel.kt
+@@ -50,7 +50,7 @@ fun StreamerSidePanel(
+             .fractionWidthCapped(PANEL_WIDTH_FRACTION, PANEL_MAX_WIDTH_DP.dp)
+             .clip(shape)
+             .background(AmberUi.MenuCard)
+-            .border(1.dp, AmberUi.Border, shape)
++            .border(1.dp, AmberUi.Outline, shape)
+             // Menelan ketukan di area kosong supaya tidak menutup menu.
+             .pointerInput(Unit) { detectTapGestures { } }
+             .windowInsetsPadding(
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberGlass.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberGlass.kt
+index 2a9193c..bd6f34f 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberGlass.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberGlass.kt
+@@ -61,10 +61,12 @@ fun Modifier.amberGlass(shape: Shape, kind: AmberGlassKind = AmberGlassKind.Pane
+             0.5f to Color.White.copy(alpha = 0.03f),
+             1f to Color.Transparent
+         )
++        // Tepi kilau ikut saklar dan kekuatan tepi di Pengaturan > Tampilan.
++        val strength = AmberUi.outlineStrength
+         val rim = Brush.linearGradient(
+-            0f to Color.White.copy(alpha = 0.60f),
+-            0.5f to Color.White.copy(alpha = 0.08f),
+-            1f to Color.White.copy(alpha = 0.30f)
++            0f to Color.White.copy(alpha = (0.60f * strength).coerceIn(0f, 1f)),
++            0.5f to Color.White.copy(alpha = (0.08f * strength).coerceIn(0f, 1f)),
++            1f to Color.White.copy(alpha = (0.30f * strength).coerceIn(0f, 1f))
+         )
+         this
+             .onGloballyPositioned { origin = it.positionInRoot() }
+@@ -74,10 +76,10 @@ fun Modifier.amberGlass(shape: Shape, kind: AmberGlassKind = AmberGlassKind.Pane
+                 drawRect(Color.Black.copy(alpha = shade))
+                 drawRect(glow)
+             }
+-            .border(0.8.dp, rim, shape)
++            .then(if (AmberUi.outlineOn) Modifier.border(0.8.dp, rim, shape) else Modifier)
+     } else {
+         val fill = if (kind == AmberGlassKind.Home) AmberUi.HomeGlass else AmberUi.Surface
+-        val edge = if (kind == AmberGlassKind.Home) AmberUi.HomeGlassEdge else AmberUi.Border
++        val edge = if (kind == AmberGlassKind.Home) AmberUi.HomeGlassEdge else AmberUi.Outline
+         this
+             .background(fill, shape)
+             .border(1.dp, edge, shape)
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt
+index 06dcba9..9a13e9d 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt
+@@ -8,6 +8,8 @@ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.SolidColor
+ import androidx.compose.ui.graphics.lerp
++import androidx.compose.ui.graphics.toArgb
++import com.israadev.nuxlauncher.core.models.LauncherSettings
+ 
+ /**
+  * Satu pilihan warna aksen. [base] isian tombol, [edge] tepi, [soft] teks/ikon terang, [deep] bayangan keras.
+@@ -69,13 +71,68 @@ val AMBER_ACCENTS = listOf(
+ )
+ 
+ /**
+- * Gaya tampilan: DEFAULT = tema AmberLauncher sendiri, LIQUID = kaca buram (blur) ala liquid glass,
+- * SIMPLE = panel tipis tembus pandang yang berwarna sesuai satu warna pilihan pengguna (tanpa blur).
++ * Pilihan cepat yang tampil di Pengaturan > Tampilan. Aksen lain di [AMBER_ACCENTS] tetap dikenali
++ * (pengguna lama yang sudah memilihnya tidak berubah), dan warna apa pun bisa dipilih lewat tombol +.
++ */
++val AMBER_QUICK_SOLID_IDS = listOf("navy", "green", "purple", "red", "amber")
++val AMBER_QUICK_GRADIENT_IDS = listOf("dusk", "dawn", "ocean", "aurora")
++
++private const val CUSTOM_SOLID_PREFIX = "c:"
++private const val CUSTOM_GRADIENT_PREFIX = "g:"
++
++private fun hexOf(color: Color): String = "%06X".format(color.toArgb() and 0xFFFFFF)
++
++private fun colorOfHex(hex: String): Color? {
++    if (hex.length != 6) return null
++    val v = hex.toLongOrNull(16) ?: return null
++    return Color((0xFF000000L or v).toInt())
++}
++
++/** Id aksen warna sendiri (polos), mis. "c:1F3380". */
++fun customAccentId(color: Color): String = CUSTOM_SOLID_PREFIX + hexOf(color)
++
++/** Id aksen gradient sendiri dari dua warna (kiri ke kanan), mis. "g:6B4BD1:C04B9C". */
++fun customGradientId(from: Color, to: Color): String =
++    CUSTOM_GRADIENT_PREFIX + hexOf(from) + ":" + hexOf(to)
++
++private fun parseCustomAccent(id: String?): AmberAccent? {
++    if (id == null) return null
++    if (id.startsWith(CUSTOM_SOLID_PREFIX)) {
++        val c = colorOfHex(id.removePrefix(CUSTOM_SOLID_PREFIX)) ?: return null
++        return accentOf(id, "Warna sendiri", c)
++    }
++    if (id.startsWith(CUSTOM_GRADIENT_PREFIX)) {
++        val parts = id.removePrefix(CUSTOM_GRADIENT_PREFIX).split(":")
++        if (parts.size != 2) return null
++        val a = colorOfHex(parts[0]) ?: return null
++        val b = colorOfHex(parts[1]) ?: return null
++        return accentOf(id, "Gradient sendiri", a, b)
++    }
++    return null
++}
++
++/** Aksen untuk sebuah id: warna sendiri ("c:..." atau "g:..."), pilihan di [AMBER_ACCENTS], atau bawaan bila tidak dikenal. */
++fun amberAccentFromId(id: String?): AmberAccent =
++    parseCustomAccent(id) ?: AMBER_ACCENTS.firstOrNull { it.id == id } ?: AMBER_ACCENTS.first()
++
++/**
++ * Aksen yang dulu dipakai gaya Simple untuk rona dan kepekatan tertentu, sebagai id warna sendiri.
++ * Dipakai sekali untuk memindahkan pengguna gaya Simple ke Default tanpa mengubah warna tombolnya.
++ */
++fun legacySimpleAccentId(hue: Int, tone: Int): String {
++    val h = hue.coerceIn(0, 359).toFloat()
++    val t = tone.coerceIn(0, 100) / 100f
++    return customAccentId(Color.hsv(h, 0.80f * t, 0.50f + 0.10f * t))
++}
++
++/**
++ * Gaya tampilan: DEFAULT = tema AmberLauncher sendiri, LIQUID = kaca buram (blur) ala liquid glass.
++ * Gaya Simple yang dulu ada sudah digabung ke Default sebagai pilihan "Warna UI" (lihat [AmberUi.setTint]);
++ * id "simple" di berkas lama dibaca sebagai Default.
+  */
+ enum class AmberStyle(val id: String, val label: String) {
+     DEFAULT("default", "Default"),
+-    LIQUID("liquid", "Liquid Glass"),
+-    SIMPLE("simple", "Simple");
++    LIQUID("liquid", "Liquid Glass");
+ 
+     companion object {
+         fun fromId(id: String?): AmberStyle = entries.firstOrNull { it.id == id } ?: DEFAULT
+@@ -83,11 +140,11 @@ enum class AmberStyle(val id: String, val label: String) {
+ }
+ 
+ /**
+- * Warna gaya Simple, diturunkan dari satu warna pilihan: [hue] 0 - 359 dan [tone] 0 - 100 (kepekatan warna,
+- * 0 = abu-abu netral). Panel gelap tembus pandang yang diwarnai tipis, tepi tipis yang ikut berwarna, dan
+- * aksen dari warna yang sama, jadi seluruh launcher terlihat satu warna yang serasi dengan wallpaper pilihan.
++ * Warna UI, diturunkan dari satu warna pilihan: [hue] 0 - 359 dan [tone] 0 - 100 (kepekatan warna,
++ * 0 = abu-abu netral). Panel gelap tembus pandang yang diwarnai tipis dan tepi tipis yang ikut berwarna,
++ * jadi seluruh launcher terlihat satu warna yang serasi dengan wallpaper pilihan.
+  */
+-private class SimplePalette(hue: Int, tone: Int) {
++private class TintPalette(hue: Int, tone: Int) {
+     private val h = hue.coerceIn(0, 359).toFloat()
+     private val t = tone.coerceIn(0, 100) / 100f
+ 
+@@ -98,23 +155,32 @@ private class SimplePalette(hue: Int, tone: Int) {
+     val homeGlass = Color.hsv(h, 0.70f * t, 0.16f, 0.64f)
+     val homeGlassEdge = Color.hsv(h, 0.30f * t, 1f, 0.34f)
+     val menuCard = Color.hsv(h, 0.55f * t, 0.11f, 0.94f)
+-    val accent = accentOf("simple", "Simple", Color.hsv(h, 0.80f * t, 0.50f + 0.10f * t))
+ }
+ 
+ /**
+  * Warna tampilan baru: kaca gelap dengan aksen. Dipakai Home, Mod, Akun, Pengaturan.
+- * Aksen dan gaya bisa diganti pengguna; karena disimpan sebagai state Compose, semua layar
+- * langsung ikut berubah tanpa memulai ulang.
++ * Aksen, gaya, Warna UI, tepi, dan kepekatan panel bisa diganti pengguna; karena disimpan sebagai state
++ * Compose, semua layar langsung ikut berubah tanpa memulai ulang.
+  */
+ object AmberUi {
+     private var accentPreset by mutableStateOf(AMBER_ACCENTS.first())
+-    private var simpleHue by mutableStateOf(215)
+-    private var simpleTone by mutableStateOf(55)
+-    private val simple by derivedStateOf { SimplePalette(simpleHue, simpleTone) }
++    private var tintOn by mutableStateOf(false)
++    private var tintHue by mutableStateOf(215)
++    private var tintTone by mutableStateOf(55)
++    private val tint by derivedStateOf { TintPalette(tintHue, tintTone) }
+ 
+-    /** Aksen yang berlaku: turunan warna pilihan untuk gaya Simple, selain itu pilihan aksen biasa. */
+-    private val activeAccent: AmberAccent
+-        get() = if (style == AmberStyle.SIMPLE) simple.accent else accentPreset
++    /** Tepi (outline) panel, kartu, dan tombol: nyala atau mati. */
++    var outlineOn by mutableStateOf(true)
++        private set
++
++    /** Kekuatan tepi, 1f = bawaan. */
++    var outlineStrength by mutableStateOf(1f)
++        private set
++
++    private var outlineFollowAccent by mutableStateOf(false)
++
++    /** Kepekatan panel dan kartu, 1f = bawaan. */
++    private var panelOpacity by mutableStateOf(1f)
+ 
+     /** Gaya tampilan aktif. */
+     var style by mutableStateOf(AmberStyle.DEFAULT)
+@@ -128,46 +194,90 @@ object AmberUi {
+         dim = value.coerceIn(0f, 1f)
+     }
+ 
++    /** [id] boleh id pilihan di [AMBER_ACCENTS] atau warna sendiri ("c:RRGGBB", "g:RRGGBB:RRGGBB"). */
+     fun setAccent(id: String?) {
+-        accentPreset = AMBER_ACCENTS.firstOrNull { it.id == id } ?: AMBER_ACCENTS.first()
++        accentPreset = amberAccentFromId(id)
+     }
+ 
+     fun setStyle(id: String?) {
+         style = AmberStyle.fromId(id)
+     }
+ 
+-    /** Warna gaya Simple (rona 0 - 359, kepekatan 0 - 100). Tidak berpengaruh pada gaya lain. */
+-    fun setSimpleTint(hue: Int, tone: Int) {
+-        simpleHue = hue.coerceIn(0, 359)
+-        simpleTone = tone.coerceIn(0, 100)
++    /** Warna UI (rona 0 - 359, kepekatan 0 - 100). Bila [on] mati, panel memakai warna bawaan. */
++    fun setTint(on: Boolean, hue: Int, tone: Int) {
++        tintOn = on
++        tintHue = hue.coerceIn(0, 359)
++        tintTone = tone.coerceIn(0, 100)
++    }
++
++    /** Tepi: [strengthPct] 30 - 200 (100 = bawaan); [followAccent] = tepi memakai warna aksen. */
++    fun setOutline(on: Boolean, strengthPct: Int, followAccent: Boolean) {
++        outlineOn = on
++        outlineStrength = strengthPct.coerceIn(30, 200) / 100f
++        outlineFollowAccent = followAccent
++    }
++
++    /** Kepekatan panel dan kartu, 60 - 140 (100 = bawaan). */
++    fun setPanelOpacity(pct: Int) {
++        panelOpacity = pct.coerceIn(60, 140) / 100f
++    }
++
++    /** Menerapkan semua setelan tampilan sekaligus (dipakai saat launcher dan game dibuka). */
++    fun applySettings(s: LauncherSettings) {
++        setAccent(s.accentColor)
++        setStyle(s.uiStyle)
++        setTint(s.uiTintOn, s.simpleHue, s.simpleTone)
++        setOutline(s.outlineOn, s.outlineStrength, s.outlineFollowAccent)
++        setPanelOpacity(s.panelOpacityPct)
++        applyDim(s.bgDim / 100f)
+     }
+ 
+-    val Accent: Color get() = activeAccent.base
++    val Accent: Color get() = accentPreset.base
+ 
+     /** Isian aksen untuk tombol dan penanda terpilih. Polos untuk aksen biasa, gradient halus untuk aksen gradient. */
+-    val AccentBrush: Brush get() = activeAccent.brush
+-    val AccentEdge: Color get() = activeAccent.edge
+-    val AccentSoft: Color get() = activeAccent.soft
+-    val AccentDeep: Color get() = activeAccent.deep
+-
+-    // Permukaan: tetap sama di Default dan Liquid Glass, ikut warna pilihan di gaya Simple.
+-    val Surface: Color get() = if (style == AmberStyle.SIMPLE) simple.surface else Color(0x85000000)
+-    val SurfaceRaised: Color get() = if (style == AmberStyle.SIMPLE) simple.surfaceRaised else Color(0x14FFFFFF)
+-    val Border: Color get() = if (style == AmberStyle.SIMPLE) simple.border else Color(0x24FFFFFF)
+-    val BorderStrong: Color get() = if (style == AmberStyle.SIMPLE) simple.borderStrong else Color(0x40FFFFFF)
++    val AccentBrush: Brush get() = accentPreset.brush
++    val AccentEdge: Color get() = accentPreset.edge
++    val AccentSoft: Color get() = accentPreset.soft
++    val AccentDeep: Color get() = accentPreset.deep
++
++    // Permukaan: tetap sama di Default dan Liquid Glass, ikut Warna UI bila dinyalakan.
++    val Surface: Color get() = panelAlpha(if (tintOn) tint.surface else Color(0x85000000))
++    val SurfaceRaised: Color get() = if (tintOn) tint.surfaceRaised else Color(0x14FFFFFF)
++
++    /** Garis pembatas, jalur slider, dan lingkaran penanda: selalu terlihat, tidak ikut saklar tepi. */
++    val Border: Color get() = if (tintOn) tint.border else Color(0x24FFFFFF)
++    val BorderStrong: Color get() = if (tintOn) tint.borderStrong else Color(0x40FFFFFF)
++
++    /** Tepi panel, kartu, dan tombol: ikut saklar, kekuatan, dan warna tepi di Pengaturan > Tampilan. */
++    val Outline: Color get() = outlineOf(Border)
++    val OutlineStrong: Color get() = outlineOf(BorderStrong)
++
+     val Text = Color(0xFFF4F3EE)
+     val TextDim = Color(0xFFB9B5BC)
+     val ModrinthGreen = Color(0xFF2FDC7A)
+ 
+     /** Kaca gelap untuk tombol/pil di atas foto latar yang terang (Home). */
+-    val HomeGlass: Color get() = if (style == AmberStyle.SIMPLE) simple.homeGlass else Color(0xD11B1720)
+-    val HomeGlassEdge: Color get() = if (style == AmberStyle.SIMPLE) simple.homeGlassEdge else Color(0x3DFFFFFF)
++    val HomeGlass: Color get() = panelAlpha(if (tintOn) tint.homeGlass else Color(0xD11B1720))
++    val HomeGlassEdge: Color get() = outlineOf(if (tintOn) tint.homeGlassEdge else Color(0x3DFFFFFF))
+ 
+     /** Kartu menu akun cepat di Home. */
+-    val MenuCard: Color get() = if (style == AmberStyle.SIMPLE) simple.menuCard else Color(0xF2121217)
++    val MenuCard: Color get() = panelAlpha(if (tintOn) tint.menuCard else Color(0xF2121217))
+ 
+     /** Merah untuk aksi hapus. */
+     val Danger = Color(0xFFE5575A)
++
++    private fun panelAlpha(base: Color): Color =
++        base.copy(alpha = (base.alpha * panelOpacity).coerceIn(0.05f, 0.98f))
++
++    private fun outlineOf(base: Color): Color {
++        if (!outlineOn) return Color.Transparent
++        val alpha = (base.alpha * outlineStrength).coerceIn(0f, 1f)
++        return if (outlineFollowAccent) {
++            accentPreset.soft.copy(alpha = (alpha * 1.8f).coerceAtMost(1f))
++        } else {
++            base.copy(alpha = alpha)
++        }
++    }
+ }
+ 
+ /**
+diff --git a/changelog/entries/20261129-warna-sendiri-warnai-ui-tepi.txt b/changelog/entries/20261129-warna-sendiri-warnai-ui-tepi.txt
+new file mode 100644
+index 0000000..4888937
+--- /dev/null
++++ b/changelog/entries/20261129-warna-sendiri-warnai-ui-tepi.txt
+@@ -0,0 +1,33 @@
++# judul: Pilih warna sendiri, preset Hitam di Warna UI, dan tepi panel yang bisa dimatikan
++[id]
+++ Aksen warna dan gradient punya tombol + untuk memilih warna sendiri lewat pemilih warna. Pilihan cepat dikurangi supaya ringkas, dan warna yang sudah kamu pilih sebelumnya tetap dipakai.
+++ Warna UI kini ada di gaya Default: pilih Hitam (tampilan bawaan), Abu-abu, Biru, Hijau, Ungu, atau warna sendiri lewat tombol +, lalu atur kepekatannya. Gaya Simple digabung ke sini; pengguna Simple dipindahkan otomatis dan tampilannya tetap sama.
+++ Grup baru Tepi dan panel: tepi panel bisa dimatikan, kekuatannya diatur, boleh mengikuti warna aksen, dan kepekatan panel bisa diubah.
++[en]
+++ Accent color and gradient now have a + button for picking your own color with a color picker. The quick choices were trimmed to keep things tidy, and the color you picked before keeps working.
+++ Interface color now works in the Default style: choose Black (the default look), Gray, Blue, Green, Purple, or your own color with the + button, then adjust its intensity. The Simple style was merged into it, and Simple users are moved over automatically with the same look.
+++ New Outlines and panels group: panel outlines can be turned off, their strength adjusted, set to follow the accent color, and panel opacity can be changed.
++[es]
+++ El color de acento y el degradado ahora tienen un botón + para elegir tu propio color con un selector. Se redujeron las opciones rápidas para mayor claridad, y el color que ya habías elegido sigue funcionando.
+++ El color de la interfaz ahora funciona en el estilo Default: elige Negro (el aspecto predeterminado), Gris, Azul, Verde, Morado o un color propio con el botón +, y ajusta su intensidad. El estilo Simple se integró aquí y quienes lo usaban pasan automáticamente con el mismo aspecto.
+++ Nuevo grupo Bordes y paneles: los bordes de los paneles se pueden desactivar, ajustar su intensidad, hacer que sigan el color de acento y cambiar la opacidad de los paneles.
++[fil]
+++ Ang accent color at gradient ay may + button na para pumili ng sarili mong kulay gamit ang color picker. Binawasan ang mabilis na mga pagpipilian para mas maayos, at gumagana pa rin ang kulay na pinili mo noon.
+++ Magagamit na ang kulay ng interface sa istilong Default: pumili ng Itim (ang default na itsura), Gray, Blue, Green, Purple, o sarili mong kulay gamit ang + button, tapos isaayos ang tindi nito. Isinama dito ang istilong Simple, at awtomatikong inilipat ang mga gumagamit nito nang pareho ang itsura.
+++ Bagong grupong Outline at mga panel: maaaring i-off ang outline ng panel, isaayos ang lakas, ipasunod sa accent color, at baguhin ang opacity ng panel.
++[pt]
+++ A cor de destaque e o gradiente agora têm um botão + para escolher sua própria cor com um seletor. As opções rápidas foram reduzidas para ficar mais organizado, e a cor que você já tinha escolhido continua valendo.
+++ A cor da interface agora funciona no estilo Default: escolha Preto (o visual padrão), Cinza, Azul, Verde, Roxo ou uma cor própria com o botão +, e ajuste a intensidade. O estilo Simple foi incorporado e quem o usava é migrado automaticamente com o mesmo visual.
+++ Novo grupo Bordas e painéis: as bordas dos painéis podem ser desativadas, ter a intensidade ajustada, seguir a cor de destaque, e a opacidade dos painéis pode ser alterada.
++[th]
+++ สีเน้นและการไล่สีมีปุ่ม + สำหรับเลือกสีของคุณเองด้วยตัวเลือกสี ตัวเลือกด่วนถูกลดลงให้กระชับขึ้น และสีที่คุณเคยเลือกไว้ยังใช้ได้เหมือนเดิม
+++ สีของ UI ใช้ได้ในสไตล์ Default แล้ว: เลือก ดำ (หน้าตาเริ่มต้น) เทา น้ำเงิน เขียว ม่วง หรือสีของคุณเองด้วยปุ่ม + แล้วปรับความเข้มได้ สไตล์ Simple ถูกรวมเข้ามาที่นี่ และผู้ใช้ Simple จะถูกย้ายให้อัตโนมัติโดยหน้าตาเหมือนเดิม
+++ กลุ่มใหม่ ขอบและแผง: ปิดขอบของแผงได้ ปรับความเข้มได้ ให้ใช้สีเน้นได้ และปรับความทึบของแผงได้
++[vi]
+++ Màu nhấn và gradient giờ có nút + để chọn màu riêng bằng bộ chọn màu. Các lựa chọn nhanh được rút gọn cho gọn gàng, và màu bạn đã chọn trước đây vẫn dùng bình thường.
+++ Màu giao diện giờ dùng được ở kiểu Default: chọn Đen (giao diện mặc định), Xám, Xanh dương, Xanh lá, Tím hoặc màu riêng bằng nút +, rồi chỉnh độ đậm. Kiểu Simple đã được gộp vào đây, và người dùng Simple được chuyển sang tự động với diện mạo như cũ.
+++ Nhóm mới Viền và bảng: có thể tắt viền bảng, chỉnh độ đậm, cho viền theo màu nhấn, và chỉnh độ đặc của bảng.
++[zh]
+++ 强调色和渐变新增了 + 按钮，可用取色器选择自己的颜色。快捷选项做了精简，之前选过的颜色仍然有效。
+++ 界面颜色现在可用于 Default 风格：可选择黑色（默认外观）、灰色、蓝色、绿色、紫色，或用 + 按钮选择自己的颜色，并调节浓度。Simple 风格已并入此处，原 Simple 用户会自动迁移，外观保持不变。
+++ 新增“边框与面板”分组：可关闭面板边框、调节强度、让边框跟随强调色，还能调整面板不透明度。
+# FIN part=1/1 files=33

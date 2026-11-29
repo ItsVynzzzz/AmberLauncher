@@ -1,0 +1,33 @@
+# judul: Pengaturan tombol kontrol jadi dialog bertab
+[id]
+~ Editor tata letak kontrol: panel samping diganti dialog bertab (Umum, Ukuran, Gaya, Aksi, Makro). Ketuk tombol untuk membukanya; menggeser hanya memindahkan.
++ Pratinjau untuk melihat hasil ubahan, dan Duplikat untuk menyalin tombol.
++ Posisi tombol bisa diatur lewat slider, dan slider ukuran, posisi, serta tampilan punya tombol - dan + untuk menyetel halus.
+[en]
+~ Control layout editor: the side panel is now a tabbed dialog (General, Size, Style, Actions, Macro). Tap a button to open it; dragging only moves it.
++ Preview to check your changes, and Duplicate to copy a button.
++ Button position can be set with sliders, and the size, position and style sliders have - and + buttons for fine tuning.
+[es]
+~ Editor de controles: el panel lateral ahora es un diálogo con pestañas (General, Tamaño, Estilo, Acciones, Macro). Toca un botón para abrirlo; arrastrar solo lo mueve.
++ Vista previa para comprobar los cambios y Duplicar para copiar un botón.
++ La posición del botón se puede ajustar con deslizadores, y los de tamaño, posición y estilo tienen botones - y + para ajustes finos.
+[fil]
+~ Editor ng control layout: dialog na may mga tab na ang kapalit ng side panel (Pangkalahatan, Laki, Estilo, Mga Aksyon, Macro). I-tap ang button para buksan; ang pag-drag ay paglipat lang.
++ Preview para makita ang mga binago, at I-duplicate para kopyahin ang button.
++ Puwede nang itakda ang posisyon ng button gamit ang slider, at may - at + ang mga slider ng laki, posisyon, at estilo para sa pinong pag-aayos.
+[pt]
+~ Editor de controles: o painel lateral virou um diálogo com abas (Geral, Tamanho, Estilo, Ação, Macro). Toque em um botão para abri-lo; arrastar só o move.
++ Prévia para conferir as mudanças e Duplicar para copiar um botão.
++ A posição do botão pode ser ajustada por controles deslizantes, e os de tamanho, posição e estilo têm botões - e + para ajuste fino.
+[th]
+~ ตัวแก้ไขเลย์เอาต์ปุ่มควบคุม: เปลี่ยนแผงด้านข้างเป็นกล่องแบบแท็บ (ทั่วไป ขนาด รูปแบบ การกระทำ มาโคร) แตะปุ่มเพื่อเปิด ส่วนการลากใช้ย้ายตำแหน่งเท่านั้น
++ มีดูตัวอย่างไว้ตรวจผลการปรับ และทำสำเนาไว้คัดลอกปุ่ม
++ ปรับตำแหน่งปุ่มด้วยแถบเลื่อนได้ และแถบเลื่อนขนาด ตำแหน่ง และรูปแบบมีปุ่ม - กับ + ไว้ปรับละเอียด
+[vi]
+~ Trình chỉnh bố cục điều khiển: bảng bên được thay bằng hộp thoại chia thẻ (Chung, Kích thước, Kiểu dáng, Hành động, Macro). Chạm vào nút để mở; kéo chỉ di chuyển nút.
++ Xem trước để kiểm tra thay đổi, và Nhân bản để sao chép nút.
++ Chỉnh được vị trí nút bằng thanh trượt, và các thanh trượt kích thước, vị trí, kiểu dáng có nút - và + để tinh chỉnh.
+[zh]
+~ 控制布局编辑器：侧边面板改为分页对话框（通用、大小、样式、动作、宏）。点按按钮打开，拖动只移动位置。
++ 可用“预览”查看改动效果，用“复制”复制按钮。
++ 按钮位置可用滑块调节；大小、位置和样式滑块带有 - 和 + 按钮用于微调。

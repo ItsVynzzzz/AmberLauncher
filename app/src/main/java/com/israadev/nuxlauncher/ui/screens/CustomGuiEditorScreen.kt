@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import androidx.activity.compose.BackHandler
 import com.israadev.nuxlauncher.ui.i18n.Toast
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -8,13 +9,8 @@ import com.israadev.nuxlauncher.ui.components.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.*
@@ -32,35 +28,24 @@ import com.israadev.nuxlauncher.ui.control.drawControlJoystick
 import com.israadev.nuxlauncher.ui.control.drawControlScroll
 import com.israadev.nuxlauncher.ui.control.skinSpecFor
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
-import com.israadev.nuxlauncher.core.controls.ControlLimits
-import com.israadev.nuxlauncher.core.controls.KeycodeCatalog
 import com.israadev.nuxlauncher.core.controls.MacroScript
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
-import com.israadev.nuxlauncher.ui.components.NuxBadge
 import com.israadev.nuxlauncher.ui.components.NuxButton
 import com.israadev.nuxlauncher.ui.components.NuxCard
-import com.israadev.nuxlauncher.ui.components.NuxTextField
 import com.israadev.nuxlauncher.ui.dialogs.NuxKeyPickerDialog
-import com.israadev.nuxlauncher.ui.theme.NuxColors
-import com.israadev.nuxlauncher.ui.theme.NuxSizes
 import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
 import java.util.UUID
-import kotlin.math.roundToInt
 
 /**
  * Seperti coerceIn, tapi tidak melempar galat bila rentangnya terbalik (tombol lebih besar dari
@@ -68,6 +53,12 @@ import kotlin.math.roundToInt
  */
 private fun Float.clampCenter(lo: Float, hi: Float): Float =
     if (lo > hi) (lo + hi) / 2f else coerceIn(lo, hi)
+
+/** Batas posisi pusat tombol dalam persen layar supaya seluruh tombol tetap di layar (sama dengan saat digeser). */
+private fun centerRange(sizePx: Float, screenPx: Float): ClosedFloatingPointRange<Float> {
+    val half = if (screenPx > 0f) sizePx / 2f / screenPx * 100f else 0f
+    return if (half < 50f) half..(100f - half) else 50f..50f
+}
 
 /** Pilihan "lihat" di editor: semua tombol, atau hanya yang tampil saat main / saat menu. */
 private const val VIEW_ALL = "ALL"
@@ -99,7 +90,11 @@ fun CustomGuiEditorScreen(
     // Tombol yang sedang disusun makro "Urutan Aksi"-nya di layar Pembuat Makro (null = tertutup).
     var showMacroBuilderForId by remember { mutableStateOf<String?>(null) }
     var showResetConfirmDialog by remember { mutableStateOf(false) }
-    var manualFlipSide by remember { mutableStateOf<Boolean?>(null) }
+    // Dialog pengaturan tombol terpilih, tab yang terakhir dibuka, dan mode pratinjau (dialog disingkirkan
+    // sementara supaya hasil ubahan terlihat).
+    var showSettings by remember { mutableStateOf(false) }
+    var settingsTab by remember { mutableStateOf(ControlButtonTab.INFO) }
+    var previewing by remember { mutableStateOf(false) }
     // Tampilan editor: VIEW_ALL, GAME, atau MENU (sama dengan nilai ControlShowMode).
     var viewMode by remember { mutableStateOf(VIEW_ALL) }
     // Tombol "UI": menyembunyikan panel atas dan bawah supaya tombol kontrol mudah digeser.
@@ -164,7 +159,8 @@ fun CustomGuiEditorScreen(
         // 2. Interactive Draggable Buttons on Screen
         val hasPill = buttonsList.any { it.isMenuPill() }
         buttonsList.filter { editorShows(it, viewMode) && !editorHides(it, hasPill) }.forEach { btn ->
-            val isSelected = btn.id == selectedButtonId
+            // Saat pratinjau, sorotan dimatikan supaya tampilan aslinya yang terlihat.
+            val isSelected = btn.id == selectedButtonId && !previewing
             val btnWidthPx = with(density) { btn.shownWidthDp().dp.toPx() }
             val btnHeightPx = with(density) { btn.heightDp.dp.toPx() }
 
@@ -194,16 +190,17 @@ fun CustomGuiEditorScreen(
                     }
                     .pointerInput(btn.id) {
                         detectTapGestures {
-                            manualFlipSide = null
-                            selectedButtonId = if (selectedButtonId == btn.id) null else btn.id
+                            selectedButtonId = btn.id
+                            previewing = false
+                            showSettings = true
                         }
                     }
                     .pointerInput(btn.id, screenWidthPx, screenHeightPx) {
                         detectDragGestures(
-                            onDragStart = {
-                                manualFlipSide = null
-                                selectedButtonId = btn.id
-                            },
+                            // Menggeser hanya memindahkan tombol, tidak membuka dialog.
+                            onDragStart = { selectedButtonId = btn.id },
+                            onDragEnd = { if (!previewing) selectedButtonId = null },
+                            onDragCancel = { if (!previewing) selectedButtonId = null },
                             onDrag = { change, dragAmount ->
                                 change.consume()
                                 val currentBtn = buttonsList.firstOrNull { it.id == btn.id } ?: return@detectDragGestures
@@ -231,7 +228,7 @@ fun CustomGuiEditorScreen(
         }
 
         // Panel Kembali, bar atas, dan pilihan tampilan: disembunyikan oleh tombol UI.
-        if (!uiHidden) {
+        if (!uiHidden && !previewing) {
             // 3. TOP ACTION BAR (Clean & Un-clipped Floating Header)
             // Top-Left: Kembali / Selesai In-Game Button
             Box(
@@ -294,7 +291,6 @@ fun CustomGuiEditorScreen(
                             )
                             buttonsList = buttonsList + newBtn
                             selectedButtonId = newBtn.id
-                            manualFlipSide = null
                             // Langsung pilih fungsinya, tidak perlu cari tombol "Ubah" dulu.
                             keyPickerTargetMode = "MAIN"
                             showKeyPickerForButtonId = newBtn.id
@@ -326,7 +322,6 @@ fun CustomGuiEditorScreen(
                             )
                             buttonsList = buttonsList + newJoy
                             selectedButtonId = newJoy.id
-                            manualFlipSide = null
                             Toast.makeText(context, "Joystick WASD ditambahkan!", Toast.LENGTH_SHORT).show()
                         }
                         .padding(horizontal = 10.dp, vertical = 6.dp),
@@ -402,828 +397,100 @@ fun CustomGuiEditorScreen(
             }
         }
 
-        // 4. SMART AUTO-DOCKING INSPECTOR PANEL (NEVER COVERS THE SELECTED BUTTON!)
-        if (selectedButton != null) {
-            // If the selected button is on the right half, auto-dock panel on the LEFT side.
-            // If the button is on the left half, auto-dock panel on the RIGHT side.
-            val shouldDockLeft = manualFlipSide ?: (selectedButton.xPercent > 48f)
+        // 4. Dialog pengaturan tombol (bertab), dibuka dengan mengetuk tombol.
+        if (showSettings && selectedButton != null) {
+            val targetId = selectedButton.id
 
-            val panelAlignment = if (shouldDockLeft) Alignment.CenterStart else Alignment.CenterEnd
-            val panelPadding = if (shouldDockLeft) PaddingValues(start = 16.dp) else PaddingValues(end = 16.dp)
+            fun update(transform: (CustomControlButton) -> CustomControlButton) {
+                buttonsList = buttonsList.map { if (it.id == targetId) transform(it) else it }
+            }
 
-            Box(
-                modifier = Modifier
-                    .align(panelAlignment)
-                    .padding(panelPadding)
-            ) {
-                NuxCard(
-                    modifier = Modifier
-                        .width(280.dp)
-                        .fillMaxHeight(0.85f),
-                    backgroundColor = Color(0xFF171717),
-                    shadowOffset = 4.dp,
-                    cornerRadius = 14.dp,
-                    fillMaxHeight = true
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(14.dp)
-                            .verticalScroll(rememberScrollState()),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        // Inspector Header with Flip-Side & Close
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Column {
-                                Text(
-                                    text = "PENGATURAN TOMBOL",
-                                    fontWeight = FontWeight.Black,
-                                    fontSize = 13.sp,
-                                    color = Color.White
-                                )
-                                Text(
-                                    text = "Posisi: ${selectedButton.xPercent.roundToInt()}% x ${selectedButton.yPercent.roundToInt()}%",
-                                    fontSize = 9.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color(0xFFFFE566)
-                                )
-                            }
+            fun close() {
+                showSettings = false
+                selectedButtonId = null
+            }
 
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                                // Flip Side Button (allows user to move panel to other side manually)
-                                Box(
-                                    modifier = Modifier
-                                        .size(28.dp)
-                                        .background(Color(0xFF242424), CircleShape)
-                                        .border(1.dp, Color(0xFF3D3D3D), CircleShape)
-                                        .clickable { manualFlipSide = !shouldDockLeft },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text("⇄", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFFFFE566))
-                                }
-
-                                // Close Button
-                                Box(
-                                    modifier = Modifier
-                                        .size(28.dp)
-                                        .background(Color(0xFF3B1E22), CircleShape)
-                                        .border(1.dp, Color(0xFF5E2D32), CircleShape)
-                                        .clickable { selectedButtonId = null },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text("✕", fontSize = 11.sp, fontWeight = FontWeight.Black, color = Color(0xFFFF8A80))
-                                }
-                            }
-                        }
-
-                        HorizontalDivider(color = Color(0xFF2E2E2E), thickness = 1.dp)
-
-                        // 1. Label Name Field
-                        Text("Label Teks Tombol:", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                        if (selectedButton.isSystem) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(Color(0xFF202020).copy(alpha = 0.6f), RoundedCornerShape(8.dp))
-                                    .border(1.dp, Color(0xFF2E2E2E), RoundedCornerShape(8.dp))
-                                    .padding(horizontal = 12.dp, vertical = 10.dp)
-                            ) {
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Text(selectedButton.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                                    Text("🔒 Tetap", color = Color(0xFFFFE566), fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                                }
-                            }
-                        } else {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(Color(0xFF202020), RoundedCornerShape(8.dp))
-                                    .border(1.dp, Color(0xFF3D3D3D), RoundedCornerShape(8.dp))
-                                    .padding(horizontal = 12.dp, vertical = 10.dp)
-                            ) {
-                                if (selectedButton.name.isEmpty()) {
-                                    Text("Label tombol...", color = Color(0xFF8C8774), fontSize = 13.sp)
-                                }
-                                BasicTextField(
-                                    value = selectedButton.name,
-                                    onValueChange = { newName ->
-                                        buttonsList = buttonsList.map { if (it.id == selectedButton.id) it.copy(name = newName) else it }
-                                    },
-                                    textStyle = TextStyle(color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold),
-                                    cursorBrush = SolidColor(Color(0xFFFFD60A)),
-                                    singleLine = true,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            }
-                        }
-
-                        if (selectedButton.isJoystick) {
-                            Text("Tipe Kontrol:", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(Color(0xFF181818), RoundedCornerShape(8.dp))
-                                    .border(1.dp, Color(0xFF3A3A3A), RoundedCornerShape(8.dp))
-                                    .padding(horizontal = 12.dp, vertical = 8.dp)
-                            ) {
-                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text("🕹 Virtual Analog Joystick (WASD)", color = Color(0xFFFFE566), fontWeight = FontWeight.Black, fontSize = 11.sp)
-                                    Text("Analog 8-arah halus menggerakkan karakter menggantikan tombol W, A, S, D.", color = Color(0xFFE9E4CC), fontSize = 9.sp)
-                                }
-                            }
-
-                            // Diameter Slider
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("Ukuran Joystick (Diameter):", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                                Text("${selectedButton.widthDp} dp", fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE566))
-                            }
-                            Slider(
-                                value = selectedButton.widthDp.toFloat(),
-                                onValueChange = { newD ->
-                                    val d = newD.roundToInt()
-                                    buttonsList = buttonsList.map {
-                                        if (it.id == selectedButton.id) it.copy(widthDp = d, heightDp = d, cornerRadiusDp = d / 2) else it
-                                    }
-                                },
-                                valueRange = ControlLimits.MIN_JOYSTICK_DP.toFloat()..ControlLimits.MAX_JOYSTICK_DP.toFloat(),
-                                colors = SliderDefaults.colors(
-                                    thumbColor = Color(0xFFFFD60A),
-                                    activeTrackColor = Color(0xFFFFD60A),
-                                    inactiveTrackColor = Color(0xFF2E2E2E)
-                                )
-                            )
-
-                            // Opacity Slider
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("Transparansi (Opacity):", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                                Text("${(selectedButton.opacity * 100).roundToInt()}%", fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE566))
-                            }
-                            Slider(
-                                value = selectedButton.opacity,
-                                onValueChange = { newOp ->
-                                    buttonsList = buttonsList.map { if (it.id == selectedButton.id) it.copy(opacity = (newOp * 100).roundToInt() / 100f) else it }
-                                },
-                                valueRange = 0.15f..1.0f,
-                                colors = SliderDefaults.colors(
-                                    thumbColor = Color(0xFFFFD60A),
-                                    activeTrackColor = Color(0xFFFFD60A),
-                                    inactiveTrackColor = Color(0xFF2E2E2E)
-                                )
-                            )
-
-                            // Lari otomatis (khusus joystick)
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text("Lari otomatis:", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                                    Text("Dorong sampai tepi lingkaran untuk berlari. Matikan bila ingin berlari lewat tombol CTRL sendiri.", fontSize = 8.sp, color = Color(0xFFE9E4CC))
-                                }
-                                Switch(
-                                    checked = selectedButton.autoSprint,
-                                    onCheckedChange = { on ->
-                                        buttonsList = buttonsList.map { if (it.id == selectedButton.id) it.copy(autoSprint = on) else it }
-                                    },
-                                    colors = SwitchDefaults.colors(
-                                        checkedThumbColor = Color(0xFF111111),
-                                        checkedTrackColor = Color(0xFFFFD60A),
-                                        uncheckedThumbColor = Color(0xFF757575),
-                                        uncheckedTrackColor = Color(0xFF2E2E2E)
-                                    )
-                                )
-                            }
-                        } else {
-                            // 2. Mapped Keycode / Input
-                            Text("Tombol / Aksi Input:", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                            if (selectedButton.isSystem) {
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .background(Color(0xFF202020).copy(alpha = 0.6f), RoundedCornerShape(8.dp))
-                                        .border(1.dp, Color(0xFF2E2E2E), RoundedCornerShape(8.dp))
-                                        .padding(horizontal = 12.dp, vertical = 10.dp)
-                                ) {
-                                    val actionDesc = when (selectedButton.systemAction) {
-                                        "FPS" -> "Indikator FPS In-Game"
-                                        "KEYBOARD" -> "Toggle Keyboard Layar"
-                                        "HIDE_GUI" -> "Sembunyikan/Tampilkan GUI"
-                                        "MENU", "CLOSE" -> "Pil menu: gerigi membuka menu, mata menyembunyikan/menampilkan UI"
-                                        else -> "Aksi Sistem Launcher"
-                                    }
-                                    Text(actionDesc, color = Color(0xFFFFE566), fontWeight = FontWeight.Bold, fontSize = 11.sp)
-                                }
-                            } else {
-                                val mappedKeyName = remember(selectedButton) {
-                                    if (selectedButton.isScroll) {
-                                        "Scroll Wheel (Slide Naik/Turun)"
-                                    } else if (selectedButton.isMouseButton) {
-                                        when (selectedButton.mouseButton) {
-                                            LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT -> "Mouse Kiri (Attack)"
-                                            LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT -> "Mouse Kanan (Use)"
-                                            LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE -> "Mouse Tengah (Pick)"
-                                            else -> "Mouse Btn ${selectedButton.mouseButton}"
-                                        }
-                                    } else {
-                                        KeycodeCatalog.ALL_KEYS.firstOrNull { it.keyCode == selectedButton.keyCode }?.displayName
-                                            ?: "Key Code ${selectedButton.keyCode}"
-                                    }
-                                }
-
-                                Box(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .background(Color(0xFF202020), RoundedCornerShape(8.dp))
-                                        .border(1.dp, Color(0xFF3D3D3D), RoundedCornerShape(8.dp))
-                                        .clickable {
-                                            keyPickerTargetMode = "MAIN"
-                                            showKeyPickerForButtonId = selectedButton.id
-                                        }
-                                        .padding(horizontal = 12.dp, vertical = 10.dp)
-                                ) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Text(mappedKeyName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-                                        Spacer(modifier = Modifier.width(4.dp))
-                                        Text("Ubah >", color = Color(0xFFFFE566), fontWeight = FontWeight.Black, fontSize = 10.sp)
-                                    }
-                                }
-                            }
-
-                            // 3. Width Slider (pil menu: lebarnya selalu dua kali tinggi, jadi cukup satu slider ukuran)
-                            if (!selectedButton.isMenuPill()) {
-                                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                    Text("Lebar (Width):", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                                    Text("${selectedButton.widthDp} dp", fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE566))
-                                }
-                                Slider(
-                                    value = selectedButton.widthDp.toFloat(),
-                                    onValueChange = { newW ->
-                                        buttonsList = buttonsList.map { if (it.id == selectedButton.id) it.copy(widthDp = newW.roundToInt()) else it }
-                                    },
-                                    valueRange = ControlLimits.MIN_SIZE_DP.toFloat()..ControlLimits.MAX_WIDTH_DP.toFloat(),
-                                    colors = SliderDefaults.colors(
-                                        thumbColor = Color(0xFFFFD60A),
-                                        activeTrackColor = Color(0xFFFFD60A),
-                                        inactiveTrackColor = Color(0xFF2E2E2E)
-                                    )
-                                )
-                            }
-
-                            // 4. Height Slider
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text(if (selectedButton.isMenuPill()) "Ukuran pil (tinggi):" else "Tinggi (Height):", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                                Text("${selectedButton.heightDp} dp", fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE566))
-                            }
-                            Slider(
-                                value = selectedButton.heightDp.toFloat(),
-                                onValueChange = { newH ->
-                                    buttonsList = buttonsList.map { if (it.id == selectedButton.id) it.copy(heightDp = newH.roundToInt()) else it }
-                                },
-                                valueRange = ControlLimits.MIN_SIZE_DP.toFloat()..ControlLimits.MAX_HEIGHT_DP.toFloat(),
-                                colors = SliderDefaults.colors(
-                                    thumbColor = Color(0xFFFFD60A),
-                                    activeTrackColor = Color(0xFFFFD60A),
-                                    inactiveTrackColor = Color(0xFF2E2E2E)
-                                )
-                            )
-
-                            // 5. Opacity Slider
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("Transparansi (Opacity):", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                                Text("${(selectedButton.opacity * 100).roundToInt()}%", fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE566))
-                            }
-                            Slider(
-                                value = selectedButton.opacity,
-                                onValueChange = { newOp ->
-                                    buttonsList = buttonsList.map { if (it.id == selectedButton.id) it.copy(opacity = (newOp * 100).roundToInt() / 100f) else it }
-                                },
-                                valueRange = 0.15f..1.0f,
-                                colors = SliderDefaults.colors(
-                                    thumbColor = Color(0xFFFFD60A),
-                                    activeTrackColor = Color(0xFFFFD60A),
-                                    inactiveTrackColor = Color(0xFF2E2E2E)
-                                )
-                            )
-
-                            // 6. Corner Radius Slider
-                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text("Kebulatan Sudut:", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                                Text("${selectedButton.cornerRadiusDp} dp", fontSize = 10.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE566))
-                            }
-                            Slider(
-                                value = selectedButton.cornerRadiusDp.toFloat(),
-                                onValueChange = { newR ->
-                                    buttonsList = buttonsList.map { if (it.id == selectedButton.id) it.copy(cornerRadiusDp = newR.roundToInt()) else it }
-                                },
-                                valueRange = 0f..ControlLimits.MAX_CORNER_DP.toFloat(),
-                                colors = SliderDefaults.colors(
-                                    thumbColor = Color(0xFFFFD60A),
-                                    activeTrackColor = Color(0xFFFFD60A),
-                                    inactiveTrackColor = Color(0xFF2E2E2E)
-                                )
-                            )
-                        }
-
-                        // 6b. Kapan tombol tampil: selalu / saat main / saat menu (tombol sistem selalu tampil).
-                        if (!selectedButton.isSystem) {
-                            val currentShow = if (ControlShowMode.isValid(selectedButton.showMode)) selectedButton.showMode else ControlShowMode.ALWAYS
-                            Text("Tampil saat:", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                listOf(
-                                    ControlShowMode.ALWAYS to "Selalu",
-                                    ControlShowMode.GAME to "Saat main",
-                                    ControlShowMode.MENU to "Saat menu"
-                                ).forEach { (modeKey, modeLabel) ->
-                                    val isChosen = currentShow == modeKey
-                                    Box(
-                                        modifier = Modifier
-                                            .weight(1f)
-                                            .background(
-                                                if (isChosen) Color(0xFFFFD60A) else Color(0xFF202020),
-                                                RoundedCornerShape(6.dp)
-                                            )
-                                            .border(
-                                                1.dp,
-                                                if (isChosen) Color(0xFFFFE566) else Color(0xFF313131),
-                                                RoundedCornerShape(6.dp)
-                                            )
-                                            .clickable {
-                                                buttonsList = buttonsList.map {
-                                                    if (it.id == selectedButton.id) it.copy(showMode = modeKey) else it
-                                                }
-                                                // Ikuti tombolnya: kalau tidak lagi tampil di tampilan ini, pindah ke tampilan barunya.
-                                                if (viewMode != VIEW_ALL && !ControlShowMode.visible(modeKey, viewMode == ControlShowMode.MENU)) {
-                                                    viewMode = modeKey
-                                                }
-                                            }
-                                            .padding(vertical = 6.dp),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Text(
-                                            text = modeLabel,
-                                            fontSize = 9.sp,
-                                            fontWeight = if (isChosen) FontWeight.Black else FontWeight.Bold,
-                                            color = if (isChosen) Color(0xFF111111) else Color.White,
-                                            maxLines = 1
-                                        )
-                                    }
-                                }
-                            }
-                            Text("Menu = inventori, chat, dan layar lain di dalam game.", fontSize = 8.sp, color = Color(0xFFE9E4CC))
-                        }
-
-                        // 7. Toggle Mode Switch (Only for normal key buttons)
-                        if (!selectedButton.isSystem && !selectedButton.isJoystick) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text("Mode Toggle:", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                                    Text("Sekali tap untuk kunci", fontSize = 8.sp, color = Color(0xFFE9E4CC))
-                                }
-                                Switch(
-                                    checked = selectedButton.isToggle,
-                                    onCheckedChange = { isToggled ->
-                                        buttonsList = buttonsList.map { if (it.id == selectedButton.id) it.copy(isToggle = isToggled) else it }
-                                    },
-                                    colors = SwitchDefaults.colors(
-                                        checkedThumbColor = Color(0xFF111111),
-                                        checkedTrackColor = Color(0xFFFFD60A),
-                                        uncheckedThumbColor = Color(0xFF757575),
-                                        uncheckedTrackColor = Color(0xFF2E2E2E)
-                                    )
-                                )
-                            }
-                        }
-
-                        // 8. Fitur Makro (Macro Settings)
-                        if (!selectedButton.isSystem && !selectedButton.isScroll && !selectedButton.isJoystick) {
-                            Spacer(modifier = Modifier.height(2.dp))
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(Color(0xFF181818), RoundedCornerShape(10.dp))
-                                    .border(1.dp, if (selectedButton.isMacro) Color(0xFFFFD60A) else Color(0xFF2E2E2E), RoundedCornerShape(10.dp))
-                                    .padding(10.dp),
-                                verticalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                // Macro Header & Toggle
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            Text("⚡ FITUR MAKRO", fontSize = 11.sp, fontWeight = FontWeight.Black, color = if (selectedButton.isMacro) Color(0xFFFFE566) else Color.White)
-                                            if (selectedButton.isMacro) {
-                                                Spacer(modifier = Modifier.width(6.dp))
-                                                Box(
-                                                    modifier = Modifier
-                                                        .background(Color(0x33FFD60A), RoundedCornerShape(4.dp))
-                                                        .padding(horizontal = 5.dp, vertical = 2.dp)
-                                                ) {
-                                                    Text("AKTIF", fontSize = 8.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE566))
-                                                }
-                                            }
-                                        }
-                                        Text("Jadikan tombol ini sebagai makro otomatis", fontSize = 8.sp, color = Color(0xFFE9E4CC))
-                                    }
-                                    Switch(
-                                        checked = selectedButton.isMacro,
-                                        onCheckedChange = { isMacroEnabled ->
-                                            buttonsList = buttonsList.map {
-                                                if (it.id == selectedButton.id) it.copy(isMacro = isMacroEnabled) else it
-                                            }
-                                        },
-                                        colors = SwitchDefaults.colors(
-                                            checkedThumbColor = Color(0xFF111111),
-                                            checkedTrackColor = Color(0xFFFFD60A),
-                                            uncheckedThumbColor = Color(0xFF757575),
-                                            uncheckedTrackColor = Color(0xFF2E2E2E)
-                                        )
-                                    )
-                                }
-
-                                if (selectedButton.isMacro) {
-                                    HorizontalDivider(color = Color(0xFF252525), thickness = 1.dp)
-
-                                    // Macro Mode Selector
-                                    Text("Pilih Mode Makro:", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                    ) {
-                                        val types = listOf(
-                                            Triple("COMMAND", "⌨ Chat/Perintah", "Ketik otomatis"),
-                                            Triple("COMBO", "🔗 Kombinasi", "Multi-Key"),
-                                            Triple("TURBO", "⚡ Turbo Click", "Auto-clicker")
-                                        )
-                                        types.forEach { (typeKey, typeLabel, _) ->
-                                            val isChosen = selectedButton.macroType == typeKey
-                                            Box(
-                                                modifier = Modifier
-                                                    .weight(1f)
-                                                    .background(
-                                                        if (isChosen) Color(0xFFFFD60A) else Color(0xFF202020),
-                                                        RoundedCornerShape(6.dp)
-                                                    )
-                                                    .border(
-                                                        1.dp,
-                                                        if (isChosen) Color(0xFFFFE566) else Color(0xFF313131),
-                                                        RoundedCornerShape(6.dp)
-                                                    )
-                                                    .clickable {
-                                                        buttonsList = buttonsList.map {
-                                                            if (it.id == selectedButton.id) it.copy(macroType = typeKey) else it
-                                                        }
-                                                    }
-                                                    .padding(vertical = 6.dp),
-                                                contentAlignment = Alignment.Center
-                                            ) {
-                                                Text(
-                                                    text = typeLabel,
-                                                    fontSize = 8.sp,
-                                                    fontWeight = if (isChosen) FontWeight.Black else FontWeight.Bold,
-                                                    color = if (isChosen) Color(0xFF111111) else Color.White,
-                                                    maxLines = 1
-                                                )
-                                            }
-                                        }
-                                    }
-
-                                    // Jenis keempat: Urutan Aksi (beberapa key/klik/jeda/ketik dalam satu tombol)
-                                    MacroTypeChip(
-                                        label = "🎬 Urutan Aksi",
-                                        chosen = selectedButton.macroType == "SEQUENCE",
-                                        onClick = {
-                                            buttonsList = buttonsList.map {
-                                                if (it.id == selectedButton.id) it.copy(macroType = "SEQUENCE") else it
-                                            }
-                                            // Belum ada aksi: langsung buka Pembuat Makro supaya tidak bingung mulai dari mana.
-                                            if (selectedButton.macroSteps.isEmpty()) {
-                                                showMacroBuilderForId = selectedButton.id
-                                            }
-                                        },
-                                        modifier = Modifier.fillMaxWidth()
-                                    )
-
-                                    // Mode 1: COMMAND
-                                    if (selectedButton.macroType == "COMMAND") {
-                                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                            Text("Teks / Perintah yang diketik otomatis:", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                                            BasicTextField(
-                                                value = selectedButton.macroCommand,
-                                                onValueChange = { newCmd ->
-                                                    buttonsList = buttonsList.map {
-                                                        if (it.id == selectedButton.id) it.copy(macroCommand = newCmd) else it
-                                                    }
-                                                },
-                                                textStyle = TextStyle(color = Color.White, fontSize = 11.sp, fontWeight = FontWeight.SemiBold),
-                                                cursorBrush = SolidColor(Color(0xFFFFE566)),
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .background(Color(0xFF121212), RoundedCornerShape(6.dp))
-                                                    .border(1.dp, Color(0xFF313131), RoundedCornerShape(6.dp))
-                                                    .padding(horizontal = 10.dp, vertical = 8.dp),
-                                                decorationBox = { innerTextField ->
-                                                    if (selectedButton.macroCommand.isEmpty()) {
-                                                        Text(
-                                                            text = "Misal: /gamemode creative atau /home",
-                                                            color = Color(0xFF8C8774),
-                                                            fontSize = 10.sp
-                                                        )
-                                                    }
-                                                    innerTextField()
-                                                }
-                                            )
-
-                                            // Quick Chips
-                                            Text("Template Cepat:", fontSize = 8.sp, color = Color(0xFFE9E4CC))
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                            ) {
-                                                listOf("/gamemode c", "/gamemode s", "/spawn", "/home").forEach { sample ->
-                                                    Box(
-                                                        modifier = Modifier
-                                                            .background(Color(0xFF1D1D1D), RoundedCornerShape(4.dp))
-                                                            .border(0.5.dp, Color(0xFF2E2E2E), RoundedCornerShape(4.dp))
-                                                            .clickable {
-                                                                buttonsList = buttonsList.map {
-                                                                    if (it.id == selectedButton.id) it.copy(macroCommand = sample) else it
-                                                                }
-                                                            }
-                                                            .padding(horizontal = 6.dp, vertical = 3.dp)
-                                                    ) {
-                                                        Text(sample, fontSize = 8.sp, color = Color(0xFFFFE566), fontWeight = FontWeight.Bold)
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-
-                                    // Mode 2: COMBO (Multi-key sequence executed top to bottom)
-                                    if (selectedButton.macroType == "COMBO") {
-                                        val comboKeysList = remember(selectedButton.macroComboKeys, selectedButton.macroComboKey) {
-                                            if (selectedButton.macroComboKeys.isNotEmpty()) {
-                                                selectedButton.macroComboKeys
-                                            } else if (selectedButton.macroComboKey != 0) {
-                                                listOf(selectedButton.macroComboKey)
-                                            } else {
-                                                emptyList()
-                                            }
-                                        }
-
-                                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.SpaceBetween,
-                                                verticalAlignment = Alignment.CenterVertically
-                                            ) {
-                                                Text("Urutan Key Kombinasi:", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                                                if (comboKeysList.isNotEmpty()) {
-                                                    Text(
-                                                        text = "Hapus Semua",
-                                                        fontSize = 8.sp,
-                                                        color = Color(0xFFFF8A80),
-                                                        fontWeight = FontWeight.Bold,
-                                                        modifier = Modifier.clickable {
-                                                            buttonsList = buttonsList.map {
-                                                                if (it.id == selectedButton.id) it.copy(macroComboKeys = emptyList(), macroComboKey = 0) else it
-                                                            }
-                                                        }
-                                                    )
-                                                }
-                                            }
-
-                                            if (comboKeysList.isEmpty()) {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .background(Color(0xFF121212), RoundedCornerShape(6.dp))
-                                                        .border(1.dp, Color(0xFF2E2E2E), RoundedCornerShape(6.dp))
-                                                        .padding(vertical = 10.dp, horizontal = 12.dp),
-                                                    contentAlignment = Alignment.Center
-                                                ) {
-                                                    Text(
-                                                        text = "Belum ada key kombinasi. Tambahkan key di bawah.",
-                                                        color = Color(0xFFFFE566),
-                                                        fontSize = 9.sp
-                                                    )
-                                                }
-                                            } else {
-                                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                                    comboKeysList.forEachIndexed { index, keyCode ->
-                                                        Row(
-                                                            modifier = Modifier
-                                                                .fillMaxWidth()
-                                                                .background(Color(0xFF121212), RoundedCornerShape(6.dp))
-                                                                .border(1.dp, Color(0xFF313131), RoundedCornerShape(6.dp))
-                                                                .padding(horizontal = 8.dp, vertical = 6.dp),
-                                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                                            verticalAlignment = Alignment.CenterVertically
-                                                        ) {
-                                                            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
-                                                                Box(
-                                                                    modifier = Modifier
-                                                                        .background(Color(0x33FFD60A), RoundedCornerShape(4.dp))
-                                                                        .padding(horizontal = 5.dp, vertical = 2.dp)
-                                                                ) {
-                                                                    Text("#${index + 1}", fontSize = 8.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE566))
-                                                                }
-                                                                Spacer(modifier = Modifier.width(6.dp))
-                                                                Text(
-                                                                    text = KeycodeCatalog.getKeyName(keyCode),
-                                                                    color = Color.White,
-                                                                    fontWeight = FontWeight.Bold,
-                                                                    fontSize = 10.sp,
-                                                                    maxLines = 1
-                                                                )
-                                                            }
-                                                            Box(
-                                                                modifier = Modifier
-                                                                    .size(20.dp)
-                                                                    .background(Color(0xFF3B1E22), CircleShape)
-                                                                    .clickable {
-                                                                        val updated = comboKeysList.toMutableList().apply { removeAt(index) }
-                                                                        buttonsList = buttonsList.map {
-                                                                            if (it.id == selectedButton.id) {
-                                                                                it.copy(macroComboKeys = updated, macroComboKey = updated.firstOrNull() ?: 0)
-                                                                            } else it
-                                                                        }
-                                                                    },
-                                                                contentAlignment = Alignment.Center
-                                                            ) {
-                                                                Text("✕", fontSize = 9.sp, color = Color(0xFFFF8A80), fontWeight = FontWeight.Black)
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-
-                                            // Add Key Button
-                                            Box(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .background(Color(0xFF202020), RoundedCornerShape(6.dp))
-                                                    .border(1.dp, Color(0xFF3D3D3D), RoundedCornerShape(6.dp))
-                                                    .clickable {
-                                                        keyPickerTargetMode = "COMBO"
-                                                        showKeyPickerForButtonId = selectedButton.id
-                                                    }
-                                                    .padding(vertical = 8.dp),
-                                                contentAlignment = Alignment.Center
-                                            ) {
-                                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                                    Text("+", fontSize = 12.sp, color = Color(0xFFFFE566), fontWeight = FontWeight.Black)
-                                                    Spacer(modifier = Modifier.width(4.dp))
-                                                    Text("Tambah Key ke Kombinasi", fontSize = 10.sp, color = Color.White, fontWeight = FontWeight.Bold)
-                                                }
-                                            }
-
-                                            // Quick Combo Chips
-                                            Text("Tambah Cepat:", fontSize = 8.sp, color = Color(0xFFE9E4CC))
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                                            ) {
-                                                listOf(
-                                                    "F3" to LwjglGlfwKeycode.GLFW_KEY_F3,
-                                                    "B" to LwjglGlfwKeycode.GLFW_KEY_B,
-                                                    "SHIFT" to LwjglGlfwKeycode.GLFW_KEY_LEFT_SHIFT,
-                                                    "CTRL" to LwjglGlfwKeycode.GLFW_KEY_LEFT_CONTROL,
-                                                    "ALT" to LwjglGlfwKeycode.GLFW_KEY_LEFT_ALT,
-                                                    "Q" to LwjglGlfwKeycode.GLFW_KEY_Q
-                                                ).forEach { (label, code) ->
-                                                    Box(
-                                                        modifier = Modifier
-                                                            .background(Color(0xFF1D1D1D), RoundedCornerShape(4.dp))
-                                                            .border(0.5.dp, Color(0xFF2E2E2E), RoundedCornerShape(4.dp))
-                                                            .clickable {
-                                                                val updated = comboKeysList + code
-                                                                buttonsList = buttonsList.map {
-                                                                    if (it.id == selectedButton.id) {
-                                                                        it.copy(macroComboKeys = updated, macroComboKey = updated.firstOrNull() ?: 0)
-                                                                    } else it
-                                                                }
-                                                            }
-                                                            .padding(horizontal = 6.dp, vertical = 3.dp)
-                                                    ) {
-                                                        Text("+ $label", fontSize = 8.sp, color = Color(0xFFFFE566), fontWeight = FontWeight.Bold)
-                                                    }
-                                                }
-                                            }
-                                            Text("Dieksekusi berurutan dari atas (#1) ke bawah saat ditekan.", fontSize = 8.sp, color = Color(0xFFE9E4CC))
-                                        }
-                                    }
-
-                                    // Mode 3: TURBO
-                                    if (selectedButton.macroType == "TURBO") {
-                                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                            Row(
-                                                modifier = Modifier.fillMaxWidth(),
-                                                horizontalArrangement = Arrangement.SpaceBetween
-                                            ) {
-                                                Text("Interval Auto-Click:", fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Color.White)
-                                                val cps = (1000f / selectedButton.macroTurboIntervalMs.coerceAtLeast(1L)).roundToInt()
-                                                Text("${selectedButton.macroTurboIntervalMs} ms (~$cps CPS)", fontSize = 9.sp, fontWeight = FontWeight.Black, color = Color(0xFFFFE566))
-                                            }
-                                            Slider(
-                                                value = selectedButton.macroTurboIntervalMs.toFloat(),
-                                                onValueChange = { newInterval ->
-                                                    buttonsList = buttonsList.map {
-                                                        if (it.id == selectedButton.id) it.copy(macroTurboIntervalMs = newInterval.toLong()) else it
-                                                    }
-                                                },
-                                                valueRange = 40f..500f,
-                                                colors = SliderDefaults.colors(
-                                                    thumbColor = Color(0xFFFFD60A),
-                                                    activeTrackColor = Color(0xFFFFD60A),
-                                                    inactiveTrackColor = Color(0xFF2E2E2E)
-                                                )
-                                            )
-                                            MacroJitterSlider(selectedButton.macroJitterPercent) { percent ->
-                                                buttonsList = buttonsList.map {
-                                                    if (it.id == selectedButton.id) it.copy(macroJitterPercent = percent) else it
-                                                }
-                                            }
-                                            Text("Tombol akan menekan & melepas berulang-ulang sangat cepat secara otomatis saat ditekan.", fontSize = 8.sp, color = Color(0xFFE9E4CC))
-                                        }
-                                    }
-
-                                    // Mode 4: SEQUENCE (urutan aksi)
-                                    if (selectedButton.macroType == "SEQUENCE") {
-                                        Text("Beberapa key, klik, jeda, dan ketik dalam satu tombol.", fontSize = 8.sp, color = Color(0xFFE9E4CC))
-                                        MacroSequenceSummary(
-                                            button = selectedButton,
-                                            onOpen = { showMacroBuilderForId = selectedButton.id }
-                                        )
-                                    }
-                                }
-                            }
-                        }
-
-                        Spacer(modifier = Modifier.height(2.dp))
-
-                        // 8. Delete Button (or System locked notice)
-                        if (!selectedButton.isSystem) {
-                            NuxButton(
-                                onClick = {
-                                    buttonsList = buttonsList.filter { it.id != selectedButton.id }
-                                    selectedButtonId = null
-                                    Toast.makeText(context, "Tombol dihapus", Toast.LENGTH_SHORT).show()
-                                },
-                                modifier = Modifier.fillMaxWidth().height(38.dp),
-                                backgroundColor = Color(0xFF3E181B),
-                                contentColor = Color(0xFFFF8A80),
-                                shadowOffset = 2.dp,
-                                cornerRadius = 8.dp
-                            ) {
-                                Text("HAPUS TOMBOL", color = Color(0xFFFF8A80), fontWeight = FontWeight.Black, fontSize = 11.sp)
-                            }
-                        } else {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(Color(0xFF232323), RoundedCornerShape(8.dp))
-                                    .border(1.dp, Color(0xFF2E2E2E), RoundedCornerShape(8.dp))
-                                    .padding(vertical = 10.dp, horizontal = 12.dp),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "🔒 Tombol sistem tidak dapat dihapus",
-                                    color = Color(0xFFE9E4CC),
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 10.sp
-                                )
-                            }
-                        }
+            ControlButtonDialog(
+                button = selectedButton,
+                tab = settingsTab,
+                onTabChange = { settingsTab = it },
+                xRange = with(density) { centerRange(selectedButton.shownWidthDp().dp.toPx(), screenWidthPx) },
+                yRange = with(density) { centerRange(selectedButton.heightDp.dp.toPx(), screenHeightPx) },
+                onUpdate = { update(it) },
+                onShowModeChange = { mode ->
+                    update { it.copy(showMode = mode) }
+                    // Ikuti tombolnya: kalau tidak lagi tampil di tampilan ini, pindah ke tampilan barunya.
+                    if (viewMode != VIEW_ALL && !ControlShowMode.visible(mode, viewMode == ControlShowMode.MENU)) {
+                        viewMode = mode
                     }
-                }
+                },
+                onPickKey = { mode ->
+                    keyPickerTargetMode = mode
+                    showKeyPickerForButtonId = targetId
+                },
+                onOpenMacroBuilder = { showMacroBuilderForId = targetId },
+                onPreview = {
+                    showSettings = false
+                    previewing = true
+                },
+                onDuplicate = {
+                    // Salinan digeser sedikit ke arah tengah layar supaya tidak menumpuk persis.
+                    val source = selectedButton
+                    val copy = source.copy(
+                        id = (if (source.isJoystick) "joy_" else "btn_") + UUID.randomUUID().toString().take(6),
+                        xPercent = source.xPercent + if (source.xPercent <= 50f) 8f else -8f,
+                        yPercent = source.yPercent + if (source.yPercent <= 50f) 8f else -8f
+                    )
+                    buttonsList = buttonsList + copy
+                    showSettings = false
+                    selectedButtonId = copy.id
+                    Toast.makeText(context, "Tombol diduplikat", Toast.LENGTH_SHORT).show()
+                },
+                onDelete = {
+                    buttonsList = buttonsList.filter { it.id != targetId }
+                    close()
+                    Toast.makeText(context, "Tombol dihapus", Toast.LENGTH_SHORT).show()
+                },
+                onDismiss = { close() }
+            )
+        }
+
+        // 4b. Pratinjau: hanya tombol kontrol dan satu jalan pulang ke dialog.
+        if (previewing && selectedButton != null) {
+            fun backToSettings() {
+                previewing = false
+                showSettings = true
+            }
+            BackHandler { backToSettings() }
+            Row(
+                modifier = Modifier
+                    // Tombol yang sedang diatur berada di atas layar: jalan pulangnya pindah ke bawah.
+                    .align(if (selectedButton.yPercent < 30f) Alignment.BottomCenter else Alignment.TopCenter)
+                    .padding(vertical = 16.dp)
+                    .background(Color(0xE6111111), RoundedCornerShape(20.dp))
+                    .border(1.2.dp, Color(0xFFFFD60A), RoundedCornerShape(20.dp))
+                    .clickable { backToSettings() }
+                    .padding(horizontal = 16.dp, vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                    contentDescription = null,
+                    tint = Color(0xFFFFE566),
+                    modifier = Modifier.size(14.dp)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = "Kembali ke pengaturan",
+                    color = Color(0xFFFFE566),
+                    fontWeight = FontWeight.Black,
+                    fontSize = 11.sp
+                )
             }
         }
 
         // 5. In-Game Mode Floating Status Badge
-        if (isIngame && !uiHidden) {
+        if (isIngame && !uiHidden && !previewing) {
             Box(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
@@ -1249,24 +516,26 @@ fun CustomGuiEditorScreen(
             }
         }
 
-        // 6. Tombol "UI" (selalu terlihat): sembunyikan / tampilkan Kembali, bar atas, dan pilihan
+        // 6. Tombol "UI" (terlihat kecuali saat pratinjau): sembunyikan / tampilkan Kembali, bar atas, dan pilihan
         //    tampilan, supaya tombol kontrol di belakangnya bisa digeser tanpa tertutup.
-        Box(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 6.dp, bottom = 6.dp)
-                .size(36.dp)
-                .background(if (uiHidden) Color(0xFFFFD60A) else Color(0xE6111111), CircleShape)
-                .border(1.2.dp, Color(0xFFFFD60A), CircleShape)
-                .clickable { uiHidden = !uiHidden },
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                "UI",
-                color = if (uiHidden) Color(0xFF111111) else Color(0xFFFFD60A),
-                fontWeight = FontWeight.Black,
-                fontSize = 13.sp
-            )
+        if (!previewing) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 6.dp, bottom = 6.dp)
+                    .size(36.dp)
+                    .background(if (uiHidden) Color(0xFFFFD60A) else Color(0xE6111111), CircleShape)
+                    .border(1.2.dp, Color(0xFFFFD60A), CircleShape)
+                    .clickable { uiHidden = !uiHidden },
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    "UI",
+                    color = if (uiHidden) Color(0xFF111111) else Color(0xFFFFD60A),
+                    fontWeight = FontWeight.Black,
+                    fontSize = 13.sp
+                )
+            }
         }
     }
 

@@ -27,14 +27,14 @@ import com.israadev.nuxlauncher.ui.i18n.Text
 import java.util.Locale
 import kotlin.math.roundToInt
 
-// Warna editor tombol (gaya gelap-kuning yang sama dengan bagian makro lain di CustomGuiEditorScreen).
+// Warna editor tombol (gaya gelap-kuning yang sama dengan dialog pengaturan tombol, ControlButtonDialog).
 private val Gold = Color(0xFFFFD60A)
 private val GoldSoft = Color(0xFFFFE566)
 private val Cream = Color(0xFFE9E4CC)
 private val PanelDark = Color(0xFF121212)
 private val LineDark = Color(0xFF313131)
 
-/** Pilihan jenis makro (kotak kecil terisi kuning bila dipilih). */
+/** Pilihan berbentuk kotak (terisi kuning bila dipilih): jenis makro dan waktu tombol tampil. */
 @Composable
 internal fun MacroTypeChip(
     label: String,
@@ -48,12 +48,12 @@ internal fun MacroTypeChip(
             .background(if (chosen) Gold else Color(0xFF202020), shape)
             .border(1.dp, if (chosen) GoldSoft else LineDark, shape)
             .clickable { onClick() }
-            .padding(vertical = 6.dp),
+            .padding(vertical = 9.dp, horizontal = 4.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = label,
-            fontSize = 8.sp,
+            fontSize = 10.sp,
             fontWeight = if (chosen) FontWeight.Black else FontWeight.Bold,
             color = if (chosen) Color(0xFF111111) else Color.White,
             maxLines = 1
@@ -92,7 +92,7 @@ internal fun macroRunSentence(mode: String, repeat: Int): String = when (mode) {
 }
 
 /**
- * Kartu ringkas "Urutan Aksi" di panel editor tombol: berapa aksi, kira-kira berapa lama, kapan
+ * Kartu ringkas "Urutan Aksi" di dialog pengaturan tombol: berapa aksi, kira-kira berapa lama, kapan
  * berjalan, dan satu tombol besar yang membuka [MacroBuilderDialog] (tempat menyusun aksinya).
  */
 @Composable
@@ -121,13 +121,13 @@ fun MacroSequenceSummary(
                 } else {
                     "${tokens.size} aksi \u00b7 sekitar ${macroSeconds(estimateMs.toInt())} detik per putaran"
                 },
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 fontWeight = FontWeight.Black,
                 color = GoldSoft
             )
             Text(
                 text = macroRunSentence(mode, repeat),
-                fontSize = 8.sp,
+                fontSize = 9.sp,
                 color = Cream
             )
         }
@@ -149,7 +149,7 @@ fun MacroSequenceSummary(
         }
         Text(
             text = "Catatan: sebagian server melarang makro. Gunakan dengan bijak.",
-            fontSize = 8.sp,
+            fontSize = 9.sp,
             color = Cream
         )
     }
@@ -168,8 +168,8 @@ private fun MacroSlider(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(label, fontSize = 9.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text(valueText, fontSize = 9.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+            Text(label, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(valueText, fontSize = 11.sp, fontWeight = FontWeight.Black, color = GoldSoft)
         }
         Slider(
             value = value.coerceIn(range.start, range.endInclusive),

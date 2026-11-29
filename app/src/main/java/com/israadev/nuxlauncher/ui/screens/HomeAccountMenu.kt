@@ -150,5 +150,5 @@ private fun Modifier.glassOrCard(shape: androidx.compose.ui.graphics.Shape): Mod
     } else {
         this
             .background(AmberUi.MenuCard, shape)
-            .border(1.dp, AmberUi.Border, shape)
+            .border(1.dp, AmberUi.Outline, shape)
     }

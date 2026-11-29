@@ -223,7 +223,7 @@ private fun AmberPageBar(
                         .height(40.dp)
                         .clip(CircleShape)
                         .background(AmberUi.SurfaceRaised, CircleShape)
-                        .border(1.dp, AmberUi.BorderStrong, CircleShape)
+                        .border(1.dp, AmberUi.OutlineStrong, CircleShape)
                         .padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -612,7 +612,7 @@ fun AmberActionButton(
             .background(if (filled) AmberUi.AccentBrush else SolidColor(Color.Transparent), CircleShape)
             .border(
                 1.dp,
-                if (filled) AmberUi.AccentEdge else AmberUi.BorderStrong,
+                if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong,
                 CircleShape
             )
             .clickable(enabled = enabled && !loading) { onClick() }

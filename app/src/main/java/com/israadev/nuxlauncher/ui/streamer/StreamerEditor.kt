@@ -269,7 +269,7 @@ private fun TopBar(canAdd: Boolean, onAdd: (String) -> Unit, onDone: () -> Unit)
                 .align(Alignment.TopCenter)
                 .clip(BarShape)
                 .background(AmberUi.MenuCard)
-                .border(1.dp, AmberUi.Border, BarShape)
+                .border(1.dp, AmberUi.Outline, BarShape)
                 .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -500,7 +500,7 @@ private fun Inspector(
             .fractionWidthCapped(0.30f, INSPECTOR_MAX_WIDTH_DP.dp)
             .clip(shape)
             .background(AmberUi.MenuCard)
-            .border(1.dp, AmberUi.Border, shape)
+            .border(1.dp, AmberUi.Outline, shape)
             // Menelan ketukan di area kosong panel supaya pilihan tidak terlepas.
             .pointerInput(Unit) { detectTapGestures { } }
             .imePadding()

@@ -105,10 +105,7 @@ class MainActivity : ComponentActivity() {
         SettingsManager.enableDeferredWrites()
         // Terapkan warna aksen dan gaya tampilan tersimpan sebelum layar pertama digambar
         SettingsManager.settings.value.let {
-            com.israadev.nuxlauncher.ui.theme.AmberUi.setAccent(it.accentColor)
-            com.israadev.nuxlauncher.ui.theme.AmberUi.setStyle(it.uiStyle)
-            com.israadev.nuxlauncher.ui.theme.AmberUi.setSimpleTint(it.simpleHue, it.simpleTone)
-            com.israadev.nuxlauncher.ui.theme.AmberUi.applyDim(it.bgDim / 100f)
+            com.israadev.nuxlauncher.ui.theme.AmberUi.applySettings(it)
         }
         com.israadev.nuxlauncher.core.device.PhysicalMouseChecker.initChecker(this)
         com.israadev.nuxlauncher.core.controls.ControlLayoutManager.init(this)

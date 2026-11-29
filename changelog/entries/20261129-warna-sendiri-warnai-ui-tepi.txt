@@ -1,0 +1,33 @@
+# judul: Pilih warna sendiri, preset Hitam di Warna UI, dan tepi panel yang bisa dimatikan
+[id]
++ Aksen warna dan gradient punya tombol + untuk memilih warna sendiri lewat pemilih warna. Pilihan cepat dikurangi supaya ringkas, dan warna yang sudah kamu pilih sebelumnya tetap dipakai.
++ Warna UI kini ada di gaya Default: pilih Hitam (tampilan bawaan), Abu-abu, Biru, Hijau, Ungu, atau warna sendiri lewat tombol +, lalu atur kepekatannya. Gaya Simple digabung ke sini; pengguna Simple dipindahkan otomatis dan tampilannya tetap sama.
++ Grup baru Tepi dan panel: tepi panel bisa dimatikan, kekuatannya diatur, boleh mengikuti warna aksen, dan kepekatan panel bisa diubah.
+[en]
++ Accent color and gradient now have a + button for picking your own color with a color picker. The quick choices were trimmed to keep things tidy, and the color you picked before keeps working.
++ Interface color now works in the Default style: choose Black (the default look), Gray, Blue, Green, Purple, or your own color with the + button, then adjust its intensity. The Simple style was merged into it, and Simple users are moved over automatically with the same look.
++ New Outlines and panels group: panel outlines can be turned off, their strength adjusted, set to follow the accent color, and panel opacity can be changed.
+[es]
++ El color de acento y el degradado ahora tienen un botón + para elegir tu propio color con un selector. Se redujeron las opciones rápidas para mayor claridad, y el color que ya habías elegido sigue funcionando.
++ El color de la interfaz ahora funciona en el estilo Default: elige Negro (el aspecto predeterminado), Gris, Azul, Verde, Morado o un color propio con el botón +, y ajusta su intensidad. El estilo Simple se integró aquí y quienes lo usaban pasan automáticamente con el mismo aspecto.
++ Nuevo grupo Bordes y paneles: los bordes de los paneles se pueden desactivar, ajustar su intensidad, hacer que sigan el color de acento y cambiar la opacidad de los paneles.
+[fil]
++ Ang accent color at gradient ay may + button na para pumili ng sarili mong kulay gamit ang color picker. Binawasan ang mabilis na mga pagpipilian para mas maayos, at gumagana pa rin ang kulay na pinili mo noon.
++ Magagamit na ang kulay ng interface sa istilong Default: pumili ng Itim (ang default na itsura), Gray, Blue, Green, Purple, o sarili mong kulay gamit ang + button, tapos isaayos ang tindi nito. Isinama dito ang istilong Simple, at awtomatikong inilipat ang mga gumagamit nito nang pareho ang itsura.
++ Bagong grupong Outline at mga panel: maaaring i-off ang outline ng panel, isaayos ang lakas, ipasunod sa accent color, at baguhin ang opacity ng panel.
+[pt]
++ A cor de destaque e o gradiente agora têm um botão + para escolher sua própria cor com um seletor. As opções rápidas foram reduzidas para ficar mais organizado, e a cor que você já tinha escolhido continua valendo.
++ A cor da interface agora funciona no estilo Default: escolha Preto (o visual padrão), Cinza, Azul, Verde, Roxo ou uma cor própria com o botão +, e ajuste a intensidade. O estilo Simple foi incorporado e quem o usava é migrado automaticamente com o mesmo visual.
++ Novo grupo Bordas e painéis: as bordas dos painéis podem ser desativadas, ter a intensidade ajustada, seguir a cor de destaque, e a opacidade dos painéis pode ser alterada.
+[th]
++ สีเน้นและการไล่สีมีปุ่ม + สำหรับเลือกสีของคุณเองด้วยตัวเลือกสี ตัวเลือกด่วนถูกลดลงให้กระชับขึ้น และสีที่คุณเคยเลือกไว้ยังใช้ได้เหมือนเดิม
++ สีของ UI ใช้ได้ในสไตล์ Default แล้ว: เลือก ดำ (หน้าตาเริ่มต้น) เทา น้ำเงิน เขียว ม่วง หรือสีของคุณเองด้วยปุ่ม + แล้วปรับความเข้มได้ สไตล์ Simple ถูกรวมเข้ามาที่นี่ และผู้ใช้ Simple จะถูกย้ายให้อัตโนมัติโดยหน้าตาเหมือนเดิม
++ กลุ่มใหม่ ขอบและแผง: ปิดขอบของแผงได้ ปรับความเข้มได้ ให้ใช้สีเน้นได้ และปรับความทึบของแผงได้
+[vi]
++ Màu nhấn và gradient giờ có nút + để chọn màu riêng bằng bộ chọn màu. Các lựa chọn nhanh được rút gọn cho gọn gàng, và màu bạn đã chọn trước đây vẫn dùng bình thường.
++ Màu giao diện giờ dùng được ở kiểu Default: chọn Đen (giao diện mặc định), Xám, Xanh dương, Xanh lá, Tím hoặc màu riêng bằng nút +, rồi chỉnh độ đậm. Kiểu Simple đã được gộp vào đây, và người dùng Simple được chuyển sang tự động với diện mạo như cũ.
++ Nhóm mới Viền và bảng: có thể tắt viền bảng, chỉnh độ đậm, cho viền theo màu nhấn, và chỉnh độ đặc của bảng.
+[zh]
++ 强调色和渐变新增了 + 按钮，可用取色器选择自己的颜色。快捷选项做了精简，之前选过的颜色仍然有效。
++ 界面颜色现在可用于 Default 风格：可选择黑色（默认外观）、灰色、蓝色、绿色、紫色，或用 + 按钮选择自己的颜色，并调节浓度。Simple 风格已并入此处，原 Simple 用户会自动迁移，外观保持不变。
++ 新增“边框与面板”分组：可关闭面板边框、调节强度、让边框跟随强调色，还能调整面板不透明度。

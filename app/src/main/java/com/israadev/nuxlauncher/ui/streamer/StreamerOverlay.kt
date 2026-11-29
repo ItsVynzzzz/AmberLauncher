@@ -635,7 +635,7 @@ private fun PanelThumb(name: String) {
             .size(40.dp)
             .clip(shape)
             .background(AmberUi.SurfaceRaised)
-            .border(1.dp, AmberUi.Border, shape),
+            .border(1.dp, AmberUi.Outline, shape),
         contentAlignment = Alignment.Center
     ) {
         if (bmp != null) {
@@ -687,7 +687,7 @@ private fun PillButton(label: String, primary: Boolean, onClick: () -> Unit, mod
                 if (primary) Modifier.background(AmberUi.AccentBrush, shape)
                 else Modifier.background(AmberUi.SurfaceRaised, shape)
             )
-            .border(1.dp, if (primary) AmberUi.AccentEdge else AmberUi.BorderStrong, shape)
+            .border(1.dp, if (primary) AmberUi.AccentEdge else AmberUi.OutlineStrong, shape)
             .amberTap(onClick)
             .padding(horizontal = 8.dp),
         contentAlignment = Alignment.Center

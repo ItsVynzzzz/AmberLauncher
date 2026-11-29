@@ -3,6 +3,9 @@ package com.israadev.nuxlauncher.ui.screens
 import com.israadev.nuxlauncher.ui.theme.AmberUi
 import com.israadev.nuxlauncher.ui.theme.AmberStyle
 import com.israadev.nuxlauncher.ui.theme.AMBER_ACCENTS
+import com.israadev.nuxlauncher.ui.theme.AMBER_QUICK_GRADIENT_IDS
+import com.israadev.nuxlauncher.ui.theme.AMBER_QUICK_SOLID_IDS
+import com.israadev.nuxlauncher.ui.theme.amberAccentFromId
 import com.israadev.nuxlauncher.core.background.HomeVideo
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.ImageBitmap
@@ -207,6 +210,11 @@ fun SettingsScreen(
     var uiStyleId by remember(currentSettings.uiStyle) { mutableStateOf(currentSettings.uiStyle) }
     var simpleHue by remember(currentSettings.simpleHue) { mutableIntStateOf(currentSettings.simpleHue) }
     var simpleTone by remember(currentSettings.simpleTone) { mutableIntStateOf(currentSettings.simpleTone) }
+    var uiTintOn by remember(currentSettings.uiTintOn) { mutableStateOf(currentSettings.uiTintOn) }
+    var outlineOn by remember(currentSettings.outlineOn) { mutableStateOf(currentSettings.outlineOn) }
+    var outlineStrength by remember(currentSettings.outlineStrength) { mutableIntStateOf(currentSettings.outlineStrength) }
+    var outlineFollowAccent by remember(currentSettings.outlineFollowAccent) { mutableStateOf(currentSettings.outlineFollowAccent) }
+    var panelOpacityPct by remember(currentSettings.panelOpacityPct) { mutableIntStateOf(currentSettings.panelOpacityPct) }
     var bgDim by remember(currentSettings.bgDim) { mutableIntStateOf(currentSettings.bgDim) }
     var snowOn by remember(currentSettings.snowEnabled) { mutableStateOf(currentSettings.snowEnabled) }
     var homeEffect by remember(currentSettings.homeEffect) { mutableStateOf(normalizeHomeEffect(currentSettings.homeEffect)) }
@@ -279,6 +287,11 @@ fun SettingsScreen(
             uiStyle = uiStyleId,
             simpleHue = simpleHue,
             simpleTone = simpleTone,
+            uiTintOn = uiTintOn,
+            outlineOn = outlineOn,
+            outlineStrength = outlineStrength,
+            outlineFollowAccent = outlineFollowAccent,
+            panelOpacityPct = panelOpacityPct,
             bgDim = bgDim,
             snowEnabled = snowOn,
             homeEffect = homeEffect,
@@ -1129,105 +1142,106 @@ fun SettingsScreen(
                         }
 
                         SettingsGroup("Tema") {
-                            // Gaya Simple punya pemilih warnanya sendiri (di bawah pilihan gaya); aksen bawaan dipakai gaya lain
-                            if (uiStyleId != AmberStyle.SIMPLE.id) {
-                                SettingFrame("Aksen warna", "Warna tombol dan penanda terpilih di seluruh launcher.") {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(vertical = 10.dp)
-                                    ) {
-                                        SettingRowText(
-                                            title = "Aksen warna",
-                                            desc = "Warna tombol dan penanda terpilih di seluruh launcher."
-                                        )
-                                        Spacer(modifier = Modifier.height(12.dp))
-                                        val solidAccents = AMBER_ACCENTS.filter { it.end == null }
-                                        val gradientAccents = AMBER_ACCENTS.filter { it.end != null }
-                                        listOf(solidAccents, gradientAccents).forEachIndexed { groupIndex, group ->
-                                            if (groupIndex == 1) {
-                                                Text(
-                                                    text = "Gradient halus",
-                                                    color = AmberUi.TextDim,
-                                                    fontSize = 12.sp,
-                                                    modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
-                                                )
-                                            }
-                                            group.chunked(6).forEach { rowAccents ->
-                                                Row(
-                                                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                                                    verticalAlignment = Alignment.CenterVertically,
-                                                    modifier = Modifier.padding(bottom = 10.dp)
-                                                ) {
-                                                    rowAccents.forEach { accent ->
-                                                        val picked = accent.id == accentId
-                                                        Box(
-                                                            modifier = Modifier
-                                                                .size(44.dp)
-                                                                .clip(CircleShape)
-                                                                .background(accent.brush, CircleShape)
-                                                                .border(
-                                                                    if (picked) 2.5.dp else 1.dp,
-                                                                    if (picked) Color.White else AmberUi.BorderStrong,
-                                                                    CircleShape
-                                                                )
-                                                                .clickable {
-                                                                    accentId = accent.id
-                                                                    AmberUi.setAccent(accent.id)
-                                                                    commitSettings()
-                                                                },
-                                                            contentAlignment = Alignment.Center
-                                                        ) {
-                                                            if (picked) {
-                                                                Icon(
-                                                                    imageVector = Icons.Outlined.Check,
-                                                                    contentDescription = accent.label,
-                                                                    tint = Color.White,
-                                                                    modifier = Modifier.size(22.dp)
-                                                                )
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
+                            SettingFrame("Aksen warna", "Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.") {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 10.dp)
+                                ) {
+                                    SettingRowText(
+                                        title = "Aksen warna",
+                                        desc = "Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri."
+                                    )
+                                    Spacer(modifier = Modifier.height(12.dp))
+                                    AccentSwatchRow(
+                                        accents = AMBER_ACCENTS.filter { it.id in AMBER_QUICK_SOLID_IDS },
+                                        selectedId = accentId,
+                                        gradient = false,
+                                        onPick = { id ->
+                                            accentId = id
+                                            AmberUi.setAccent(id)
+                                            commitSettings()
                                         }
-                                        Text(
-                                            text = AMBER_ACCENTS.firstOrNull { it.id == accentId }?.label ?: "",
-                                            color = AmberUi.TextDim,
-                                            fontSize = 12.sp,
-                                            modifier = Modifier.padding(top = 6.dp)
-                                        )
-                                    }
+                                    )
+                                    Text(
+                                        text = "Gradient halus",
+                                        color = AmberUi.TextDim,
+                                        fontSize = 12.sp,
+                                        modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
+                                    )
+                                    AccentSwatchRow(
+                                        accents = AMBER_ACCENTS.filter { it.id in AMBER_QUICK_GRADIENT_IDS },
+                                        selectedId = accentId,
+                                        gradient = true,
+                                        onPick = { id ->
+                                            accentId = id
+                                            AmberUi.setAccent(id)
+                                            commitSettings()
+                                        }
+                                    )
+                                    Text(
+                                        text = amberAccentFromId(accentId).label,
+                                        color = AmberUi.TextDim,
+                                        fontSize = 12.sp,
+                                        modifier = Modifier.padding(top = 6.dp)
+                                    )
                                 }
-                                SettingDivider()
                             }
+                            SettingDivider()
                             SettingChoiceRow(
                                 title = "Gaya tampilan",
                                 desc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                                    "Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol. Simple memakai panel tipis tembus pandang dengan satu warna pilihanmu."
+                                    "Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol."
                                 } else {
-                                    "Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default. Simple bisa dipakai di semua HP: panel tipis tembus pandang dengan satu warna pilihanmu."
+                                    "Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default."
                                 },
                                 options = AmberStyle.entries.map { it.id to it.label },
-                                selected = uiStyleId,
+                                selected = AmberStyle.fromId(uiStyleId).id,
                                 onSelect = {
                                     uiStyleId = it
                                     AmberUi.setStyle(it)
                                     commitSettings()
                                 }
                             )
-                            if (uiStyleId == AmberStyle.SIMPLE.id) {
-                                SettingDivider()
-                                SettingHueRow(
-                                    title = "Warna UI",
-                                    desc = "Pilih satu warna untuk seluruh launcher: panel, tepi, dan tombol ikut berwarna. Berlaku saat jari diangkat.",
-                                    hue = simpleHue,
-                                    onChange = { simpleHue = it },
-                                    onFinish = {
-                                        AmberUi.setSimpleTint(simpleHue, simpleTone)
-                                        commitSettings()
-                                    }
-                                )
+                            SettingDivider()
+                            SettingFrame("Warna UI", "Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.") {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(vertical = 10.dp)
+                                ) {
+                                    SettingRowText(
+                                        title = "Warna UI",
+                                        desc = "Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri."
+                                    )
+                                    Spacer(modifier = Modifier.height(12.dp))
+                                    UiTintSwatchRow(
+                                        presets = UI_TINT_PRESETS,
+                                        tintOn = uiTintOn,
+                                        hue = simpleHue,
+                                        tone = simpleTone,
+                                        onBlack = {
+                                            uiTintOn = false
+                                            AmberUi.setTint(false, simpleHue, simpleTone)
+                                            commitSettings()
+                                        },
+                                        onPick = { h, t ->
+                                            uiTintOn = true
+                                            simpleHue = h
+                                            simpleTone = t
+                                            AmberUi.setTint(true, h, t)
+                                            commitSettings()
+                                        }
+                                    )
+                                    Text(
+                                        text = uiTintLabel(UI_TINT_PRESETS, uiTintOn, simpleHue, simpleTone),
+                                        color = AmberUi.TextDim,
+                                        fontSize = 12.sp,
+                                        modifier = Modifier.padding(top = 6.dp)
+                                    )
+                                }
+                            }
+                            if (uiTintOn) {
                                 SettingDivider()
                                 SettingSliderRow(
                                     title = "Kepekatan warna",
@@ -1238,11 +1252,65 @@ fun SettingsScreen(
                                     steps = 19,
                                     onValueChange = { simpleTone = ((it / 5f).roundToInt() * 5).coerceIn(0, 100) },
                                     onValueChangeFinished = {
-                                        AmberUi.setSimpleTint(simpleHue, simpleTone)
+                                        AmberUi.setTint(uiTintOn, simpleHue, simpleTone)
                                         commitSettings()
                                     }
                                 )
                             }
+                        }
+
+                        SettingsGroup("Tepi dan panel") {
+                            SettingSwitchRow(
+                                title = "Tepi panel",
+                                desc = "Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.",
+                                checked = outlineOn,
+                                onCheckedChange = {
+                                    outlineOn = it
+                                    AmberUi.setOutline(outlineOn, outlineStrength, outlineFollowAccent)
+                                    commitSettings()
+                                }
+                            )
+                            if (outlineOn) {
+                                SettingDivider()
+                                SettingSliderRow(
+                                    title = "Kekuatan tepi",
+                                    desc = "Seberapa jelas garis tepi terlihat. 100% adalah bawaan.",
+                                    valueText = "$outlineStrength%",
+                                    value = outlineStrength.toFloat(),
+                                    valueRange = 30f..200f,
+                                    steps = 16,
+                                    onValueChange = { outlineStrength = ((it / 10f).roundToInt() * 10).coerceIn(30, 200) },
+                                    onValueChangeFinished = {
+                                        AmberUi.setOutline(outlineOn, outlineStrength, outlineFollowAccent)
+                                        commitSettings()
+                                    }
+                                )
+                                SettingDivider()
+                                SettingSwitchRow(
+                                    title = "Tepi ikut warna aksen",
+                                    desc = "Garis tepi memakai warna aksen, bukan putih tipis.",
+                                    checked = outlineFollowAccent,
+                                    onCheckedChange = {
+                                        outlineFollowAccent = it
+                                        AmberUi.setOutline(outlineOn, outlineStrength, outlineFollowAccent)
+                                        commitSettings()
+                                    }
+                                )
+                            }
+                            SettingDivider()
+                            SettingSliderRow(
+                                title = "Kepekatan panel",
+                                desc = "Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.",
+                                valueText = "$panelOpacityPct%",
+                                value = panelOpacityPct.toFloat(),
+                                valueRange = 60f..140f,
+                                steps = 7,
+                                onValueChange = { panelOpacityPct = ((it / 10f).roundToInt() * 10).coerceIn(60, 140) },
+                                onValueChangeFinished = {
+                                    AmberUi.setPanelOpacity(panelOpacityPct)
+                                    commitSettings()
+                                }
+                            )
                         }
 
                         SettingsGroup("Ukuran") {
@@ -1517,6 +1585,11 @@ fun SettingsScreen(
                     uiStyleId = reset.uiStyle
                     simpleHue = reset.simpleHue
                     simpleTone = reset.simpleTone
+                    uiTintOn = reset.uiTintOn
+                    outlineOn = reset.outlineOn
+                    outlineStrength = reset.outlineStrength
+                    outlineFollowAccent = reset.outlineFollowAccent
+                    panelOpacityPct = reset.panelOpacityPct
                     bgDim = reset.bgDim
                     snowOn = reset.snowEnabled
                     homeEffect = normalizeHomeEffect(reset.homeEffect)
@@ -1524,9 +1597,7 @@ fun SettingsScreen(
                     homeSkinOn = reset.homeSkinPreview
                     uiScalePct = reset.uiScalePercent
                     homeSkinScale = reset.homeSkinScalePercent
-                    AmberUi.setAccent(reset.accentColor)
-                    AmberUi.setStyle(reset.uiStyle)
-                    AmberUi.setSimpleTint(reset.simpleHue, reset.simpleTone)
+                    AmberUi.applySettings(reset)
                     Toast.makeText(context, "Pengaturan di-reset ke default!", Toast.LENGTH_SHORT).show()
                                 }
                             )
@@ -1962,7 +2033,7 @@ private fun SettingBackgroundRow(onChange: () -> Unit) {
                     .width(132.dp)
                     .height(80.dp)
                     .clip(shape)
-                    .border(1.dp, AmberUi.BorderStrong, shape)
+                    .border(1.dp, AmberUi.OutlineStrong, shape)
             ) {
                 if (thumb != null) {
                     Image(

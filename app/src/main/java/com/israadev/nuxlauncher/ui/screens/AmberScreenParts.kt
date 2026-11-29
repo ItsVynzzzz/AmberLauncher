@@ -105,7 +105,7 @@ internal fun AmberNavPill(
                         .height(40.dp)
                         .clip(CircleShape)
                         .background(AmberUi.SurfaceRaised, CircleShape)
-                        .border(1.dp, AmberUi.BorderStrong, CircleShape)
+                        .border(1.dp, AmberUi.OutlineStrong, CircleShape)
                         .padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -347,7 +347,7 @@ internal fun AmberPillButton(
             .height(40.dp)
             .clip(CircleShape)
             .background(if (filled) AmberUi.AccentBrush else SolidColor(Color.Transparent), CircleShape)
-            .border(1.dp, if (danger) AmberUi.Danger.copy(alpha = 0.6f) else if (filled) AmberUi.AccentEdge else AmberUi.BorderStrong, CircleShape)
+            .border(1.dp, if (danger) AmberUi.Danger.copy(alpha = 0.6f) else if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong, CircleShape)
             .clickable(enabled = enabled) { onClick() }
             .padding(horizontal = 18.dp),
         horizontalArrangement = Arrangement.Center,

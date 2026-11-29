@@ -306,7 +306,7 @@ fun NuxWardrobeDialog(
             modifier = vpModifier
                 .clip(vpShape)
                 .background(AmberUi.SurfaceRaised, vpShape)
-                .border(1.dp, AmberUi.BorderStrong, vpShape)
+                .border(1.dp, AmberUi.OutlineStrong, vpShape)
         ) {
             AndroidView(
                 factory = { ctx ->
@@ -340,7 +340,7 @@ fun NuxWardrobeDialog(
                         .widthIn(max = 150.dp)
                         .clip(CircleShape)
                         .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-                        .border(1.dp, AmberUi.Border, CircleShape)
+                        .border(1.dp, AmberUi.Outline, CircleShape)
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
                     Text(
@@ -378,7 +378,7 @@ fun NuxWardrobeDialog(
                     .padding(10.dp)
                     .clip(CircleShape)
                     .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-                    .border(1.dp, AmberUi.Border, CircleShape)
+                    .border(1.dp, AmberUi.Outline, CircleShape)
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
@@ -810,7 +810,7 @@ private fun ViewportButton(
             .size(36.dp)
             .clip(CircleShape)
             .background(if (active) AmberUi.AccentBrush else SolidColor(Color.Black.copy(alpha = 0.55f)), CircleShape)
-            .border(1.dp, if (active) AmberUi.AccentEdge else AmberUi.Border, CircleShape)
+            .border(1.dp, if (active) AmberUi.AccentEdge else AmberUi.Outline, CircleShape)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {

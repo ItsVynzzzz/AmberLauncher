@@ -251,7 +251,7 @@ internal fun ModUpdateBar(
             .heightIn(min = 40.dp)
             .clip(shape)
             .background(AmberUi.SurfaceRaised, shape)
-            .border(1.dp, AmberUi.Border, shape)
+            .border(1.dp, AmberUi.Outline, shape)
             .padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically

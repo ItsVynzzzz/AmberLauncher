@@ -1,0 +1,20 @@
+# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
+Warna sendiri	Màu riêng
+Gradient sendiri	Gradient riêng
+Awal	Bắt đầu
+Akhir	Kết thúc
+Pilih	Chọn
+Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	Màu của các nút và dấu đánh dấu được chọn trên toàn launcher. Nhấn + để chọn màu riêng.
+Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	Default dùng giao diện riêng của AmberLauncher. Liquid Glass làm mờ hình nền phía sau các bảng và nút.
+Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	Liquid Glass cần Android 12 trở lên, nên điện thoại này tự động dùng Default.
+Tepi dan panel	Viền và bảng
+Tepi panel	Viền bảng
+Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	Một đường mảnh quanh các bảng, thẻ và nút. Tắt đi để giao diện gọn hơn.
+Kekuatan tepi	Độ đậm của viền
+Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	Viền hiện rõ đến mức nào. 100% là mặc định.
+Tepi ikut warna aksen	Viền theo màu nhấn
+Garis tepi memakai warna aksen, bukan putih tipis.	Viền dùng màu nhấn thay vì màu trắng nhạt.
+Kepekatan panel	Độ đặc của bảng
+Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	Nền của bảng và thẻ đặc đến mức nào. 100% là mặc định; giảm xuống để thấy rõ hình nền hơn.
+Hitam	Đen
+Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	Màu của các bảng, viền và thẻ. Đen là giao diện mặc định; nhấn + để chọn màu riêng.

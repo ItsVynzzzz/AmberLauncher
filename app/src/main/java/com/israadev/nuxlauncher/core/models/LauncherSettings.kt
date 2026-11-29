@@ -137,15 +137,24 @@ data class LauncherSettings(
     // Pembaruan aplikasi
     val autoCheckUpdates: Boolean = true, // cek rilis baru di GitHub setiap launcher dibuka
 
-    // Tampilan: warna aksen ("navy", "green", "purple", "teal"), gaya ("default", "liquid", atau "simple"),
+    // Tampilan: warna aksen (id pilihan seperti "navy", atau warna sendiri "c:RRGGBB" / "g:RRGGBB:RRGGBB"),
+    // gaya ("default" atau "liquid"; "simple" dari versi lama dipindah ke Default oleh SettingsManager),
     // dan seberapa gelap latar di layar selain Home (0 - 100)
     val accentColor: String = "navy",
     val uiStyle: String = "default",
     val bgDim: Int = 50,
-    // Warna gaya Simple (hanya dipakai saat uiStyle = "simple"): rona 0 - 359 dan kepekatan warna 0 - 100
-    // (0 = abu-abu netral). Gaya lain memakai accentColor.
+    // Warna UI (pengganti gaya Simple): bila uiTintOn nyala, panel, tepi, dan kartu diwarnai tipis dari satu warna,
+    // yaitu rona 0 - 359 (simpleHue) dan kepekatan 0 - 100 (simpleTone, 0 = abu-abu netral). Nama kolom lama
+    // dipertahankan supaya pengaturan pengguna lama tetap terbaca.
+    val uiTintOn: Boolean = false,
     val simpleHue: Int = 215,
     val simpleTone: Int = 55,
+    // Tepi (outline) panel, kartu, dan tombol: nyala/mati, kekuatan 30 - 200 (100 = bawaan), dan apakah warnanya
+    // ikut aksen. Kepekatan panel dan kartu 60 - 140 (100 = bawaan).
+    val outlineOn: Boolean = true,
+    val outlineStrength: Int = 100,
+    val outlineFollowAccent: Boolean = false,
+    val panelOpacityPct: Int = 100,
 
     // Efek salju (suasana Natal): bawaan mati. Di Beranda lebat; di layar lain lebih sedikit dan redup
     // seperti di dalam ruangan. Bisa dinyalakan di Pengaturan > Tampilan.

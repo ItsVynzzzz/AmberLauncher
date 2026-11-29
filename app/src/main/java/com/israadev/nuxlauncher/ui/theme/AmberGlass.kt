@@ -61,10 +61,12 @@ fun Modifier.amberGlass(shape: Shape, kind: AmberGlassKind = AmberGlassKind.Pane
             0.5f to Color.White.copy(alpha = 0.03f),
             1f to Color.Transparent
         )
+        // Tepi kilau ikut saklar dan kekuatan tepi di Pengaturan > Tampilan.
+        val strength = AmberUi.outlineStrength
         val rim = Brush.linearGradient(
-            0f to Color.White.copy(alpha = 0.60f),
-            0.5f to Color.White.copy(alpha = 0.08f),
-            1f to Color.White.copy(alpha = 0.30f)
+            0f to Color.White.copy(alpha = (0.60f * strength).coerceIn(0f, 1f)),
+            0.5f to Color.White.copy(alpha = (0.08f * strength).coerceIn(0f, 1f)),
+            1f to Color.White.copy(alpha = (0.30f * strength).coerceIn(0f, 1f))
         )
         this
             .onGloballyPositioned { origin = it.positionInRoot() }
@@ -74,10 +76,10 @@ fun Modifier.amberGlass(shape: Shape, kind: AmberGlassKind = AmberGlassKind.Pane
                 drawRect(Color.Black.copy(alpha = shade))
                 drawRect(glow)
             }
-            .border(0.8.dp, rim, shape)
+            .then(if (AmberUi.outlineOn) Modifier.border(0.8.dp, rim, shape) else Modifier)
     } else {
         val fill = if (kind == AmberGlassKind.Home) AmberUi.HomeGlass else AmberUi.Surface
-        val edge = if (kind == AmberGlassKind.Home) AmberUi.HomeGlassEdge else AmberUi.Border
+        val edge = if (kind == AmberGlassKind.Home) AmberUi.HomeGlassEdge else AmberUi.Outline
         this
             .background(fill, shape)
             .border(1.dp, edge, shape)

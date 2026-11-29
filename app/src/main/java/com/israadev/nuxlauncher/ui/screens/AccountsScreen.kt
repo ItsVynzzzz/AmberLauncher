@@ -300,7 +300,7 @@ private fun AccountListCard(
                 if (isCurrent) {
                     Modifier
                         .background(AmberUi.SurfaceRaised, shape)
-                        .border(1.5.dp, AmberUi.BorderStrong, shape)
+                        .border(1.5.dp, AmberUi.OutlineStrong, shape)
                 } else {
                     Modifier.amberGlass(shape)
                 }
@@ -1124,7 +1124,7 @@ internal fun AddAccountModal(
                                 .size(48.dp)
                                 .clip(CircleShape)
                                 .background(AmberUi.SurfaceRaised, CircleShape)
-                                .border(1.dp, AmberUi.Border, CircleShape),
+                                .border(1.dp, AmberUi.Outline, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             // Pratinjau hanya untuk nama yang valid, supaya tiap ketikan tidak memicu unduhan gambar.

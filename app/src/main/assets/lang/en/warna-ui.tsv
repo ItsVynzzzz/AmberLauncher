@@ -1,0 +1,20 @@
+# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
+Warna sendiri	Custom color
+Gradient sendiri	Custom gradient
+Awal	Start
+Akhir	End
+Pilih	Select
+Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	Color of buttons and selected markers across the launcher. Tap + to pick your own color.
+Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	Default uses AmberLauncher's own theme. Liquid Glass blurs the background behind panels and buttons.
+Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	Liquid Glass needs Android 12 or newer, so this phone uses Default automatically.
+Tepi dan panel	Outlines and panels
+Tepi panel	Panel outline
+Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	A thin line around panels, cards, and buttons. Turn it off for a plainer look.
+Kekuatan tepi	Outline strength
+Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	How visible the outline is. 100% is the default.
+Tepi ikut warna aksen	Outline follows accent color
+Garis tepi memakai warna aksen, bukan putih tipis.	The outline uses the accent color instead of faint white.
+Kepekatan panel	Panel opacity
+Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	How solid the background of panels and cards is. 100% is the default; lower it to show more of the wallpaper.
+Hitam	Black
+Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	Color of panels, outlines, and cards. Black is the default look; tap + to pick your own color.

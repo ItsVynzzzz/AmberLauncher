@@ -572,10 +572,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         // GameActivity jalan di proses :game, terpisah dari MainActivity: warna aksen dan gaya pilihan pemain
         // harus diterapkan di sini juga, kalau tidak sidebar dan layar loading selalu memakai aksen bawaan.
         SettingsManager.settings.value.let {
-            com.israadev.nuxlauncher.ui.theme.AmberUi.setAccent(it.accentColor)
-            com.israadev.nuxlauncher.ui.theme.AmberUi.setStyle(it.uiStyle)
-            com.israadev.nuxlauncher.ui.theme.AmberUi.setSimpleTint(it.simpleHue, it.simpleTone)
-            com.israadev.nuxlauncher.ui.theme.AmberUi.applyDim(it.bgDim / 100f)
+            com.israadev.nuxlauncher.ui.theme.AmberUi.applySettings(it)
         }
         ControlLayoutManager.init(this)
         // Preset kontrol milik instance (bila ada) dipakai untuk sesi ini; null memastikan layout global dipakai.

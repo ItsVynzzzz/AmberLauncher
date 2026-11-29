@@ -205,7 +205,7 @@ fun GameMenuSheet(
                     .fillMaxWidth()
                     .clip(panelShape)
                     .background(AmberUi.MenuCard)
-                    .border(1.dp, AmberUi.Border, panelShape)
+                    .border(1.dp, AmberUi.Outline, panelShape)
                     // Menelan ketukan di area kosong supaya tidak menutup menu.
                     // Hanya menghindari poni layar; bar sistem sudah disembunyikan (ImmersiveWindowHook),
                     // jadi menu menempel penuh ke tepi tanpa mengalah.
@@ -581,7 +581,7 @@ private fun RightPanelHandle(onShow: () -> Unit) {
                 .size(width = 20.dp, height = 60.dp)
                 .clip(shape)
                 .background(AmberUi.MenuCard)
-                .border(1.dp, AmberUi.Border, shape),
+                .border(1.dp, AmberUi.Outline, shape),
             contentAlignment = Alignment.Center
         ) {
             AmberIcon(

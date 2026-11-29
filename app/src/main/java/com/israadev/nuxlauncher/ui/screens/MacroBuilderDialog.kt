@@ -638,7 +638,7 @@ private fun MbStepCard(
             .fillMaxWidth()
             .clip(shape)
             .background(AmberUi.SurfaceRaised, shape)
-            .border(1.dp, AmberUi.Border, shape)
+            .border(1.dp, AmberUi.Outline, shape)
             .padding(start = 12.dp, end = 6.dp, top = 8.dp, bottom = 10.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -1059,7 +1059,7 @@ private fun MbRunCard(
                 } else {
                     Modifier
                         .background(AmberUi.SurfaceRaised, shape)
-                        .border(1.dp, AmberUi.Border, shape)
+                        .border(1.dp, AmberUi.Outline, shape)
                 }
             )
             .clickable { onClick() }
@@ -1220,7 +1220,7 @@ private fun MbExampleCard(
                 modifier = Modifier
                     .size(44.dp)
                     .background(AmberUi.SurfaceRaised, CircleShape)
-                    .border(1.dp, AmberUi.Border, CircleShape),
+                    .border(1.dp, AmberUi.Outline, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Text(text = template.emoji, fontSize = 22.sp)

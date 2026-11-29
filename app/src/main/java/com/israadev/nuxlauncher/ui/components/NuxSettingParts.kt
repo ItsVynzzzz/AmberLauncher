@@ -142,7 +142,7 @@ fun SettingChip(
             .background(if (selected) AmberUi.AccentBrush else SolidColor(Color.Transparent), shape)
             .border(
                 1.dp,
-                if (selected) AmberUi.AccentEdge else AmberUi.BorderStrong,
+                if (selected) AmberUi.AccentEdge else AmberUi.OutlineStrong,
                 shape
             )
             .clickable { onClick() }

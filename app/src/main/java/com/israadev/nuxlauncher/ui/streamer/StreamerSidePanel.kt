@@ -50,7 +50,7 @@ fun StreamerSidePanel(
             .fractionWidthCapped(PANEL_WIDTH_FRACTION, PANEL_MAX_WIDTH_DP.dp)
             .clip(shape)
             .background(AmberUi.MenuCard)
-            .border(1.dp, AmberUi.Border, shape)
+            .border(1.dp, AmberUi.Outline, shape)
             // Menelan ketukan di area kosong supaya tidak menutup menu.
             .pointerInput(Unit) { detectTapGestures { } }
             .windowInsetsPadding(

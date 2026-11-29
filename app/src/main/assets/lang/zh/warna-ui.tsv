@@ -1,0 +1,20 @@
+# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
+Warna sendiri	自定义颜色
+Gradient sendiri	自定义渐变
+Awal	起点
+Akhir	终点
+Pilih	选择
+Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	启动器中按钮和选中标记的颜色。点按 + 可选择自己的颜色。
+Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	Default 使用 AmberLauncher 自带的主题。Liquid Glass 会模糊面板和按钮后面的背景。
+Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	Liquid Glass 需要 Android 12 或更高版本，因此这台手机会自动使用 Default。
+Tepi dan panel	边框与面板
+Tepi panel	面板边框
+Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	面板、卡片和按钮周围的细线。关闭后界面更简洁。
+Kekuatan tepi	边框强度
+Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	边框的清晰程度。100% 为默认值。
+Tepi ikut warna aksen	边框跟随强调色
+Garis tepi memakai warna aksen, bukan putih tipis.	边框使用强调色，而不是淡白色。
+Kepekatan panel	面板不透明度
+Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	面板和卡片背景的实心程度。100% 为默认值；调低可以更多地显示壁纸。
+Hitam	黑色
+Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	面板、边框和卡片的颜色。黑色是默认外观；点按 + 可选择自己的颜色。

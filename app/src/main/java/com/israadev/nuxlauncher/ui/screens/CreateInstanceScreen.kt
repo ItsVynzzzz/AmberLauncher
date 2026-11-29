@@ -732,7 +732,7 @@ private fun CiNavPill(onBack: () -> Unit) {
                 .height(40.dp)
                 .clip(CircleShape)
                 .background(AmberUi.SurfaceRaised, CircleShape)
-                .border(1.dp, AmberUi.BorderStrong, CircleShape)
+                .border(1.dp, AmberUi.OutlineStrong, CircleShape)
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1029,7 +1029,7 @@ private fun CiVersionCard(
                     .size(52.dp)
                     .clip(iconShape)
                     .background(if (selected) AmberUi.AccentBrush else SolidColor(AmberUi.SurfaceRaised), iconShape)
-                    .border(1.dp, AmberUi.Border, iconShape),
+                    .border(1.dp, AmberUi.Outline, iconShape),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -1171,7 +1171,7 @@ private fun CiLoaderRow(choice: CiChoice, picked: Boolean, onClick: () -> Unit) 
             .height(40.dp)
             .clip(shape)
             .background(if (picked) AmberUi.AccentBrush else SolidColor(AmberUi.SurfaceRaised), shape)
-            .border(1.dp, if (picked) AmberUi.AccentEdge else AmberUi.Border, shape)
+            .border(1.dp, if (picked) AmberUi.AccentEdge else AmberUi.Outline, shape)
             .clickable { onClick() }
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically

@@ -122,7 +122,7 @@ fun NuxDownloadProgressDialog(
                     }
                     .clip(ProgressCardShape)
                     .background(ProgressCardFill, ProgressCardShape)
-                    .border(1.dp, AmberUi.BorderStrong, ProgressCardShape)
+                    .border(1.dp, AmberUi.OutlineStrong, ProgressCardShape)
                     .padding(if (compact) 14.dp else 20.dp)
             ) {
                 if (stacked) {
@@ -212,7 +212,7 @@ private fun DownloadInfo(
                 .fillMaxWidth()
                 .clip(insetShape)
                 .background(Color.White.copy(alpha = 0.05f), insetShape)
-                .border(1.dp, AmberUi.Border, insetShape)
+                .border(1.dp, AmberUi.Outline, insetShape)
                 .padding(horizontal = 12.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -339,7 +339,7 @@ private fun LiquidTank(
                         soft = accentSoft
                     )
                 }
-                .border(1.dp, AmberUi.Border, CircleShape),
+                .border(1.dp, AmberUi.Outline, CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Text(

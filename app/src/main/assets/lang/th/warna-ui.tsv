@@ -1,0 +1,20 @@
+# Warna sendiri, Warna UI di gaya Default, tepi panel, dan kepekatan panel (Pengaturan > Tampilan)
+Warna sendiri	สีของคุณเอง
+Gradient sendiri	ไล่สีของคุณเอง
+Awal	จุดเริ่มต้น
+Akhir	จุดสิ้นสุด
+Pilih	เลือก
+Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.	สีของปุ่มและเครื่องหมายที่เลือกทั่วทั้งตัวเปิดเกม แตะ + เพื่อเลือกสีของคุณเอง
+Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol.	Default ใช้ธีมของ AmberLauncher เอง Liquid Glass จะเบลอพื้นหลังที่อยู่หลังแผงและปุ่ม
+Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default.	Liquid Glass ต้องใช้ Android 12 ขึ้นไป โทรศัพท์เครื่องนี้จึงใช้ Default โดยอัตโนมัติ
+Tepi dan panel	ขอบและแผง
+Tepi panel	ขอบของแผง
+Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.	เส้นบางรอบแผง การ์ด และปุ่ม ปิดไว้เพื่อให้ดูเรียบขึ้น
+Kekuatan tepi	ความเข้มของขอบ
+Seberapa jelas garis tepi terlihat. 100% adalah bawaan.	ขอบมองเห็นชัดแค่ไหน 100% คือค่าเริ่มต้น
+Tepi ikut warna aksen	ขอบใช้สีเน้น
+Garis tepi memakai warna aksen, bukan putih tipis.	ขอบใช้สีเน้นแทนสีขาวจาง
+Kepekatan panel	ความทึบของแผง
+Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.	พื้นหลังของแผงและการ์ดทึบแค่ไหน 100% คือค่าเริ่มต้น ลดลงเพื่อให้เห็นวอลเปเปอร์มากขึ้น
+Hitam	ดำ
+Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.	สีของแผง ขอบ และการ์ด สีดำคือหน้าตาเริ่มต้น แตะ + เพื่อเลือกสีของคุณเอง

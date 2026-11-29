@@ -4,6 +4,7 @@ import android.app.ActivityManager
 import android.content.Context
 import com.google.gson.Gson
 import com.israadev.nuxlauncher.core.models.LauncherSettings
+import com.israadev.nuxlauncher.ui.theme.legacySimpleAccentId
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -119,7 +120,7 @@ object SettingsManager {
                 val json = file.readText()
                 val loaded = gson.fromJson(json, LauncherSettings::class.java)
                 if (loaded != null) {
-                    val migrated = applyPerfDefaults(loaded)
+                    val migrated = migrateTheme(applyPerfDefaults(loaded))
                     _settings.value = migrated
                     initialized = true
                     if (migrated !== loaded) save(context)
@@ -152,7 +153,7 @@ object SettingsManager {
             synchronized(writeLock) {
                 if (json == lastWrittenJson) return
                 val loaded = gson.fromJson(json, LauncherSettings::class.java) ?: return
-                _settings.value = applyPerfDefaults(loaded)
+                _settings.value = migrateTheme(applyPerfDefaults(loaded))
                 lastWrittenJson = json
             }
         } catch (e: Exception) {
@@ -178,6 +179,20 @@ object SettingsManager {
     private fun applyPerfDefaults(s: LauncherSettings): LauncherSettings {
         if (s.perfRev >= PERF_REV) return s
         return s.copy(homeBgAnimate = false, homeAmbientEnabled = false, perfRev = PERF_REV)
+    }
+
+    /**
+     * Gaya Simple sudah digabung ke Default. Pengguna yang masih memakainya dipindah ke Default dengan Warna UI
+     * menyala (rona dan kepekatan yang sama) dan aksen warna sendiri yang sama dengan tampilannya dulu, jadi
+     * launcher terlihat persis seperti sebelumnya. Mengembalikan objek yang sama bila tidak ada yang berubah.
+     */
+    private fun migrateTheme(s: LauncherSettings): LauncherSettings {
+        if (s.uiStyle != "simple") return s
+        return s.copy(
+            uiStyle = "default",
+            uiTintOn = true,
+            accentColor = legacySimpleAccentId(s.simpleHue, s.simpleTone)
+        )
     }
 
     /**

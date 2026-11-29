@@ -8,6 +8,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.toArgb
+import com.israadev.nuxlauncher.core.models.LauncherSettings
 
 /**
  * Satu pilihan warna aksen. [base] isian tombol, [edge] tepi, [soft] teks/ikon terang, [deep] bayangan keras.
@@ -69,13 +71,68 @@ val AMBER_ACCENTS = listOf(
 )
 
 /**
- * Gaya tampilan: DEFAULT = tema AmberLauncher sendiri, LIQUID = kaca buram (blur) ala liquid glass,
- * SIMPLE = panel tipis tembus pandang yang berwarna sesuai satu warna pilihan pengguna (tanpa blur).
+ * Pilihan cepat yang tampil di Pengaturan > Tampilan. Aksen lain di [AMBER_ACCENTS] tetap dikenali
+ * (pengguna lama yang sudah memilihnya tidak berubah), dan warna apa pun bisa dipilih lewat tombol +.
+ */
+val AMBER_QUICK_SOLID_IDS = listOf("navy", "green", "purple", "red", "amber")
+val AMBER_QUICK_GRADIENT_IDS = listOf("dusk", "dawn", "ocean", "aurora")
+
+private const val CUSTOM_SOLID_PREFIX = "c:"
+private const val CUSTOM_GRADIENT_PREFIX = "g:"
+
+private fun hexOf(color: Color): String = "%06X".format(color.toArgb() and 0xFFFFFF)
+
+private fun colorOfHex(hex: String): Color? {
+    if (hex.length != 6) return null
+    val v = hex.toLongOrNull(16) ?: return null
+    return Color((0xFF000000L or v).toInt())
+}
+
+/** Id aksen warna sendiri (polos), mis. "c:1F3380". */
+fun customAccentId(color: Color): String = CUSTOM_SOLID_PREFIX + hexOf(color)
+
+/** Id aksen gradient sendiri dari dua warna (kiri ke kanan), mis. "g:6B4BD1:C04B9C". */
+fun customGradientId(from: Color, to: Color): String =
+    CUSTOM_GRADIENT_PREFIX + hexOf(from) + ":" + hexOf(to)
+
+private fun parseCustomAccent(id: String?): AmberAccent? {
+    if (id == null) return null
+    if (id.startsWith(CUSTOM_SOLID_PREFIX)) {
+        val c = colorOfHex(id.removePrefix(CUSTOM_SOLID_PREFIX)) ?: return null
+        return accentOf(id, "Warna sendiri", c)
+    }
+    if (id.startsWith(CUSTOM_GRADIENT_PREFIX)) {
+        val parts = id.removePrefix(CUSTOM_GRADIENT_PREFIX).split(":")
+        if (parts.size != 2) return null
+        val a = colorOfHex(parts[0]) ?: return null
+        val b = colorOfHex(parts[1]) ?: return null
+        return accentOf(id, "Gradient sendiri", a, b)
+    }
+    return null
+}
+
+/** Aksen untuk sebuah id: warna sendiri ("c:..." atau "g:..."), pilihan di [AMBER_ACCENTS], atau bawaan bila tidak dikenal. */
+fun amberAccentFromId(id: String?): AmberAccent =
+    parseCustomAccent(id) ?: AMBER_ACCENTS.firstOrNull { it.id == id } ?: AMBER_ACCENTS.first()
+
+/**
+ * Aksen yang dulu dipakai gaya Simple untuk rona dan kepekatan tertentu, sebagai id warna sendiri.
+ * Dipakai sekali untuk memindahkan pengguna gaya Simple ke Default tanpa mengubah warna tombolnya.
+ */
+fun legacySimpleAccentId(hue: Int, tone: Int): String {
+    val h = hue.coerceIn(0, 359).toFloat()
+    val t = tone.coerceIn(0, 100) / 100f
+    return customAccentId(Color.hsv(h, 0.80f * t, 0.50f + 0.10f * t))
+}
+
+/**
+ * Gaya tampilan: DEFAULT = tema AmberLauncher sendiri, LIQUID = kaca buram (blur) ala liquid glass.
+ * Gaya Simple yang dulu ada sudah digabung ke Default sebagai pilihan "Warna UI" (lihat [AmberUi.setTint]);
+ * id "simple" di berkas lama dibaca sebagai Default.
  */
 enum class AmberStyle(val id: String, val label: String) {
     DEFAULT("default", "Default"),
-    LIQUID("liquid", "Liquid Glass"),
-    SIMPLE("simple", "Simple");
+    LIQUID("liquid", "Liquid Glass");
 
     companion object {
         fun fromId(id: String?): AmberStyle = entries.firstOrNull { it.id == id } ?: DEFAULT
@@ -83,11 +140,11 @@ enum class AmberStyle(val id: String, val label: String) {
 }
 
 /**
- * Warna gaya Simple, diturunkan dari satu warna pilihan: [hue] 0 - 359 dan [tone] 0 - 100 (kepekatan warna,
- * 0 = abu-abu netral). Panel gelap tembus pandang yang diwarnai tipis, tepi tipis yang ikut berwarna, dan
- * aksen dari warna yang sama, jadi seluruh launcher terlihat satu warna yang serasi dengan wallpaper pilihan.
+ * Warna UI, diturunkan dari satu warna pilihan: [hue] 0 - 359 dan [tone] 0 - 100 (kepekatan warna,
+ * 0 = abu-abu netral). Panel gelap tembus pandang yang diwarnai tipis dan tepi tipis yang ikut berwarna,
+ * jadi seluruh launcher terlihat satu warna yang serasi dengan wallpaper pilihan.
  */
-private class SimplePalette(hue: Int, tone: Int) {
+private class TintPalette(hue: Int, tone: Int) {
     private val h = hue.coerceIn(0, 359).toFloat()
     private val t = tone.coerceIn(0, 100) / 100f
 
@@ -98,23 +155,32 @@ private class SimplePalette(hue: Int, tone: Int) {
     val homeGlass = Color.hsv(h, 0.70f * t, 0.16f, 0.64f)
     val homeGlassEdge = Color.hsv(h, 0.30f * t, 1f, 0.34f)
     val menuCard = Color.hsv(h, 0.55f * t, 0.11f, 0.94f)
-    val accent = accentOf("simple", "Simple", Color.hsv(h, 0.80f * t, 0.50f + 0.10f * t))
 }
 
 /**
  * Warna tampilan baru: kaca gelap dengan aksen. Dipakai Home, Mod, Akun, Pengaturan.
- * Aksen dan gaya bisa diganti pengguna; karena disimpan sebagai state Compose, semua layar
- * langsung ikut berubah tanpa memulai ulang.
+ * Aksen, gaya, Warna UI, tepi, dan kepekatan panel bisa diganti pengguna; karena disimpan sebagai state
+ * Compose, semua layar langsung ikut berubah tanpa memulai ulang.
  */
 object AmberUi {
     private var accentPreset by mutableStateOf(AMBER_ACCENTS.first())
-    private var simpleHue by mutableStateOf(215)
-    private var simpleTone by mutableStateOf(55)
-    private val simple by derivedStateOf { SimplePalette(simpleHue, simpleTone) }
+    private var tintOn by mutableStateOf(false)
+    private var tintHue by mutableStateOf(215)
+    private var tintTone by mutableStateOf(55)
+    private val tint by derivedStateOf { TintPalette(tintHue, tintTone) }
 
-    /** Aksen yang berlaku: turunan warna pilihan untuk gaya Simple, selain itu pilihan aksen biasa. */
-    private val activeAccent: AmberAccent
-        get() = if (style == AmberStyle.SIMPLE) simple.accent else accentPreset
+    /** Tepi (outline) panel, kartu, dan tombol: nyala atau mati. */
+    var outlineOn by mutableStateOf(true)
+        private set
+
+    /** Kekuatan tepi, 1f = bawaan. */
+    var outlineStrength by mutableStateOf(1f)
+        private set
+
+    private var outlineFollowAccent by mutableStateOf(false)
+
+    /** Kepekatan panel dan kartu, 1f = bawaan. */
+    private var panelOpacity by mutableStateOf(1f)
 
     /** Gaya tampilan aktif. */
     var style by mutableStateOf(AmberStyle.DEFAULT)
@@ -128,46 +194,90 @@ object AmberUi {
         dim = value.coerceIn(0f, 1f)
     }
 
+    /** [id] boleh id pilihan di [AMBER_ACCENTS] atau warna sendiri ("c:RRGGBB", "g:RRGGBB:RRGGBB"). */
     fun setAccent(id: String?) {
-        accentPreset = AMBER_ACCENTS.firstOrNull { it.id == id } ?: AMBER_ACCENTS.first()
+        accentPreset = amberAccentFromId(id)
     }
 
     fun setStyle(id: String?) {
         style = AmberStyle.fromId(id)
     }
 
-    /** Warna gaya Simple (rona 0 - 359, kepekatan 0 - 100). Tidak berpengaruh pada gaya lain. */
-    fun setSimpleTint(hue: Int, tone: Int) {
-        simpleHue = hue.coerceIn(0, 359)
-        simpleTone = tone.coerceIn(0, 100)
+    /** Warna UI (rona 0 - 359, kepekatan 0 - 100). Bila [on] mati, panel memakai warna bawaan. */
+    fun setTint(on: Boolean, hue: Int, tone: Int) {
+        tintOn = on
+        tintHue = hue.coerceIn(0, 359)
+        tintTone = tone.coerceIn(0, 100)
     }
 
-    val Accent: Color get() = activeAccent.base
+    /** Tepi: [strengthPct] 30 - 200 (100 = bawaan); [followAccent] = tepi memakai warna aksen. */
+    fun setOutline(on: Boolean, strengthPct: Int, followAccent: Boolean) {
+        outlineOn = on
+        outlineStrength = strengthPct.coerceIn(30, 200) / 100f
+        outlineFollowAccent = followAccent
+    }
+
+    /** Kepekatan panel dan kartu, 60 - 140 (100 = bawaan). */
+    fun setPanelOpacity(pct: Int) {
+        panelOpacity = pct.coerceIn(60, 140) / 100f
+    }
+
+    /** Menerapkan semua setelan tampilan sekaligus (dipakai saat launcher dan game dibuka). */
+    fun applySettings(s: LauncherSettings) {
+        setAccent(s.accentColor)
+        setStyle(s.uiStyle)
+        setTint(s.uiTintOn, s.simpleHue, s.simpleTone)
+        setOutline(s.outlineOn, s.outlineStrength, s.outlineFollowAccent)
+        setPanelOpacity(s.panelOpacityPct)
+        applyDim(s.bgDim / 100f)
+    }
+
+    val Accent: Color get() = accentPreset.base
 
     /** Isian aksen untuk tombol dan penanda terpilih. Polos untuk aksen biasa, gradient halus untuk aksen gradient. */
-    val AccentBrush: Brush get() = activeAccent.brush
-    val AccentEdge: Color get() = activeAccent.edge
-    val AccentSoft: Color get() = activeAccent.soft
-    val AccentDeep: Color get() = activeAccent.deep
+    val AccentBrush: Brush get() = accentPreset.brush
+    val AccentEdge: Color get() = accentPreset.edge
+    val AccentSoft: Color get() = accentPreset.soft
+    val AccentDeep: Color get() = accentPreset.deep
 
-    // Permukaan: tetap sama di Default dan Liquid Glass, ikut warna pilihan di gaya Simple.
-    val Surface: Color get() = if (style == AmberStyle.SIMPLE) simple.surface else Color(0x85000000)
-    val SurfaceRaised: Color get() = if (style == AmberStyle.SIMPLE) simple.surfaceRaised else Color(0x14FFFFFF)
-    val Border: Color get() = if (style == AmberStyle.SIMPLE) simple.border else Color(0x24FFFFFF)
-    val BorderStrong: Color get() = if (style == AmberStyle.SIMPLE) simple.borderStrong else Color(0x40FFFFFF)
+    // Permukaan: tetap sama di Default dan Liquid Glass, ikut Warna UI bila dinyalakan.
+    val Surface: Color get() = panelAlpha(if (tintOn) tint.surface else Color(0x85000000))
+    val SurfaceRaised: Color get() = if (tintOn) tint.surfaceRaised else Color(0x14FFFFFF)
+
+    /** Garis pembatas, jalur slider, dan lingkaran penanda: selalu terlihat, tidak ikut saklar tepi. */
+    val Border: Color get() = if (tintOn) tint.border else Color(0x24FFFFFF)
+    val BorderStrong: Color get() = if (tintOn) tint.borderStrong else Color(0x40FFFFFF)
+
+    /** Tepi panel, kartu, dan tombol: ikut saklar, kekuatan, dan warna tepi di Pengaturan > Tampilan. */
+    val Outline: Color get() = outlineOf(Border)
+    val OutlineStrong: Color get() = outlineOf(BorderStrong)
+
     val Text = Color(0xFFF4F3EE)
     val TextDim = Color(0xFFB9B5BC)
     val ModrinthGreen = Color(0xFF2FDC7A)
 
     /** Kaca gelap untuk tombol/pil di atas foto latar yang terang (Home). */
-    val HomeGlass: Color get() = if (style == AmberStyle.SIMPLE) simple.homeGlass else Color(0xD11B1720)
-    val HomeGlassEdge: Color get() = if (style == AmberStyle.SIMPLE) simple.homeGlassEdge else Color(0x3DFFFFFF)
+    val HomeGlass: Color get() = panelAlpha(if (tintOn) tint.homeGlass else Color(0xD11B1720))
+    val HomeGlassEdge: Color get() = outlineOf(if (tintOn) tint.homeGlassEdge else Color(0x3DFFFFFF))
 
     /** Kartu menu akun cepat di Home. */
-    val MenuCard: Color get() = if (style == AmberStyle.SIMPLE) simple.menuCard else Color(0xF2121217)
+    val MenuCard: Color get() = panelAlpha(if (tintOn) tint.menuCard else Color(0xF2121217))
 
     /** Merah untuk aksi hapus. */
     val Danger = Color(0xFFE5575A)
+
+    private fun panelAlpha(base: Color): Color =
+        base.copy(alpha = (base.alpha * panelOpacity).coerceIn(0.05f, 0.98f))
+
+    private fun outlineOf(base: Color): Color {
+        if (!outlineOn) return Color.Transparent
+        val alpha = (base.alpha * outlineStrength).coerceIn(0f, 1f)
+        return if (outlineFollowAccent) {
+            accentPreset.soft.copy(alpha = (alpha * 1.8f).coerceAtMost(1f))
+        } else {
+            base.copy(alpha = alpha)
+        }
+    }
 }
 
 /**

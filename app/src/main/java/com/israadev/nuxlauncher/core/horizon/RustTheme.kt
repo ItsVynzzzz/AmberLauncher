@@ -1,7 +1,7 @@
 package com.israadev.nuxlauncher.core.horizon
 
 import androidx.compose.ui.graphics.toArgb
-import com.israadev.nuxlauncher.ui.theme.AMBER_ACCENTS
+import com.israadev.nuxlauncher.ui.theme.amberAccentFromId
 import com.israadev.nuxlauncher.ui.theme.AmberAccent
 import org.json.JSONObject
 
@@ -21,7 +21,7 @@ internal object RustTheme {
 
     /** Nilai kunci `theme`. Semua enum memakai ejaan mesin (huruf kecil); mesin juga membersihkan hex yang salah. */
     fun json(accentId: String?): JSONObject {
-        val accent = AMBER_ACCENTS.firstOrNull { it.id == accentId } ?: AMBER_ACCENTS.first()
+        val accent = amberAccentFromId(accentId)
         return JSONObject()
             .put("preset", "custom")
             .put("appearance", "dark")

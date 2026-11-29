@@ -1,0 +1,7 @@
+# judul: Dialog pengaturan tombol lebih mudah dimengerti dan memudar saat slider digeser
+[id]
+~ Teks dialog pengaturan tombol kontrol ditulis ulang dengan bahasa sehari-hari: tiap tab punya penjelasan singkat, slider punya keterangan ujung (misalnya Kotak sampai Bulat), dan istilah teknis seperti Opacity, Toggle, dan Turbo Click diganti kata yang mudah dipahami.
++ Saat menggeser slider atau menekan tombol - dan +, dialog otomatis memudar dan menampilkan nilainya di kapsul kecil, jadi perubahan pada tombol di layar terlihat jelas dan tidak tertutup dialog.
+[en]
+~ The control button settings dialog was rewritten in everyday language: every tab has a short explanation, sliders show what each end means (for example Square to Round), and technical terms like Opacity, Toggle, and Turbo Click were replaced with plain words.
++ While you drag a slider or tap - and +, the dialog now fades out and shows the value in a small pill, so changes to the button on screen stay visible and are not hidden behind the dialog.

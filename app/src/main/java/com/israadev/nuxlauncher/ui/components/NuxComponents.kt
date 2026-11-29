@@ -16,6 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -266,6 +268,9 @@ fun NuxDialog(
     modifier: Modifier = Modifier,
     fillMaxHeight: Boolean = false,
     compact: Boolean = false,
+    scrimAlpha: (() -> Float)? = null,
+    cardAlpha: (() -> Float)? = null,
+    overlay: @Composable BoxScope.() -> Unit = {},
     content: @Composable () -> Unit
 ) {
     val inScaledScreen = LocalNuxScaled.current
@@ -297,7 +302,13 @@ fun NuxDialog(
                 modifier = Modifier
                     .fillMaxSize()
                     .launcherPointer()
-                    .background(Color.Black.copy(alpha = 0.62f))
+                    .then(
+                        if (scrimAlpha != null) {
+                            Modifier.drawBehind { drawRect(Color.Black.copy(alpha = scrimAlpha().coerceIn(0f, 1f))) }
+                        } else {
+                            Modifier.background(Color.Black.copy(alpha = 0.62f))
+                        }
+                    )
                     .padding(horizontal = (12.dp).resp(), vertical = (8.dp).resp()),
                 contentAlignment = Alignment.Center
             ) {
@@ -306,8 +317,14 @@ fun NuxDialog(
                 } else {
                     modifier.fillMaxWidth(defaultWidthFraction).wrapContentHeight()
                 }
+                // Dialog yang perlu sementara "menghilang" (mis. saat slider digeser) memberi cardAlpha.
+                val shownModifier = if (cardAlpha != null) {
+                    dialogModifier.graphicsLayer { alpha = cardAlpha().coerceIn(0f, 1f) }
+                } else {
+                    dialogModifier
+                }
                 NuxCard(
-                    modifier = dialogModifier,
+                    modifier = shownModifier,
                     backgroundColor = NuxColors.Panel,
                     borderBrush = dialogEdge,
                     cornerRadius = (24.dp).resp(),
@@ -315,6 +332,7 @@ fun NuxDialog(
                 ) {
                     content()
                 }
+                overlay()
             }
         }
     }

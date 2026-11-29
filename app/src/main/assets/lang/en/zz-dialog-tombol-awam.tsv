@@ -1,0 +1,78 @@
+# Dialog pengaturan tombol: teks yang lebih mudah dimengerti pemula
+# Memuat file ini paling akhir (awalan zz-) supaya terjemahan di sini menang bila ada kunci yang sama.
+Nama tombol dan kapan tombol ini muncul di layar.	The button's name and when it shows up on screen.
+Atur seberapa besar tombol dan di mana letaknya di layar.	Set how big the button is and where it sits on the screen.
+Atur tampilan tombol: seberapa jelas terlihat dan seberapa bulat sudutnya.	Set how the button looks: how visible it is and how round its corners are.
+Tentukan apa yang terjadi saat tombol ini ditekan.	Choose what happens when this button is pressed.
+Satu tombol bisa menjalankan beberapa langkah sekaligus. Fitur lanjutan, boleh dilewati.	One button can run several steps at once. This is an advanced feature, feel free to skip it.
+Nama di tombol:	Name on the button:
+Ketik nama, misalnya Lompat	Type a name, for example Jump
+Fungsi tombol:	Button function:
+\ud83d\udd12 Tombol bawaan launcher: fungsinya tetap dan tidak bisa dihapus.	\ud83d\udd12 Built-in launcher button: its function is fixed and it can't be deleted.
+Kapan tombol ini muncul?	When should this button show up?
+Selalu terlihat, baik saat bermain maupun saat inventori atau chat terbuka.	Always visible, both while playing and while the inventory or chat is open.
+Hanya terlihat saat bermain. Tombol hilang ketika inventori, chat, atau menu game terbuka.	Only visible while playing. It hides when the inventory, chat, or a game menu is open.
+Hanya terlihat saat inventori, chat, atau menu game terbuka.	Only visible when the inventory, chat, or a game menu is open.
+Ukuran joystick:	Joystick size:
+Lebar tombol:	Button width:
+Tinggi tombol:	Button height:
+Ukuran tombol menu:	Menu button size:
+Kecil	Small
+Besar	Large
+Posisi kiri-kanan:	Left-right position:
+Posisi atas-bawah:	Up-down position:
+Kiri	Left
+Kanan	Right
+Atas	Top
+Bawah	Bottom
+Tidak bisa digeser ke arah ini karena tombol sudah memenuhi layar.	Can't be moved this way because the button already fills the screen.
+\ud83d\udca1 Tips: saat kamu menggeser, jendela ini otomatis memudar supaya perubahan di tombol terlihat jelas.	\ud83d\udca1 Tip: while you drag, this window fades out automatically so you can see the button change.
+Kejelasan tombol:	Button visibility:
+Samar	Faint
+Jelas	Clear
+Makin kecil, tombol makin tembus pandang. 100% = terlihat penuh.	The lower it is, the more see-through the button gets. 100% = fully visible.
+Bentuk sudut:	Corner shape:
+Kotak	Square
+Bulat	Round
+Geser ke kiri untuk sudut tajam, ke kanan untuk sudut membulat.	Slide left for sharp corners, right for rounded corners.
+Joystick selalu berbentuk bulat.	The joystick is always round.
+Jenis tombol:	Button type:
+\ud83d\udd79 Joystick untuk berjalan	\ud83d\udd79 Joystick for walking
+Geser ke segala arah untuk berjalan. Menggantikan tombol W, A, S, D.	Drag in any direction to walk. Replaces the W, A, S, D keys.
+Otomatis berlari:	Auto-run:
+Dorong joystick sampai ke tepi lingkaran untuk berlari. Matikan jika ingin berlari memakai tombol CTRL sendiri.	Push the joystick to the edge of the circle to run. Turn this off if you want to run with your own CTRL button.
+Ganti >	Change >
+Ketuk kotak di atas untuk memilih tombol keyboard atau klik mouse.	Tap the box above to pick a keyboard key or a mouse click.
+Tahan otomatis:	Hold automatically:
+Nyala: ketuk sekali, tombol tetap tertahan sampai diketuk lagi. Mati: tombol hanya aktif selama jarimu menekannya.	On: tap once and the button stays held until you tap it again. Off: the button is only active while your finger presses it.
+Scroll mouse (geser naik/turun untuk ganti item)	Mouse scroll (slide up/down to switch items)
+Klik kiri mouse (serang/hancurkan)	Left mouse click (attack/break)
+Klik kanan mouse (pakai/pasang)	Right mouse click (use/place)
+Klik tengah mouse (ambil blok)	Middle mouse click (pick block)
+Tampilkan atau sembunyikan angka FPS (ukuran kelancaran game)	Show or hide the FPS number (how smooth the game runs)
+Buka atau tutup keyboard layar	Open or close the on-screen keyboard
+Sembunyikan atau tampilkan semua tombol layar	Hide or show all on-screen buttons
+Tombol menu: ikon gerigi membuka menu, ikon mata menyembunyikan atau menampilkan tombol layar	Menu button: the gear icon opens the menu, the eye icon hides or shows the on-screen buttons
+Aksi bawaan launcher	Built-in launcher action
+\u26a1 Mode Makro	\u26a1 Macro Mode
+Satu ketukan menjalankan beberapa langkah otomatis. Fitur lanjutan.	One tap runs several steps automatically. Advanced feature.
+Pilih jenis makro:	Choose a macro type:
+\u2328 Ketik chat	\u2328 Type chat
+\u26a1 Klik cepat	\u26a1 Fast click
+Membuka chat game, mengetik teks di bawah, lalu mengirimnya.	Opens the game chat, types the text below, then sends it.
+Menekan beberapa tombol keyboard satu per satu, berurutan.	Presses several keyboard keys one after another, in order.
+Mengklik terus-menerus dengan sangat cepat selama tombol ditahan.	Clicks over and over, very fast, while the button is held.
+Susun sendiri langkahnya: tekan tombol, klik, tunggu, atau ketik teks.	Build the steps yourself: press a key, click, wait, or type text.
+Teks yang akan diketik:	Text to type:
+Contoh: /home atau Halo semua!	Example: /home or Hello everyone!
+Pilih cepat:	Quick pick:
+Diawali / untuk perintah game. Teks biasa dikirim sebagai pesan chat.	Starting with / makes it a game command. Plain text is sent as a chat message.
+Tombol yang ditekan (berurutan):	Keys to press (in order):
+Belum ada tombol. Tambahkan lewat tombol di bawah.	No keys yet. Add some with the button below.
+Tambah tombol	Add key
+Dijalankan berurutan dari atas (#1) ke bawah setiap kali tombol ini ditekan.	Runs in order from the top (#1) to the bottom each time this button is pressed.
+Jeda antar klik:	Delay between clicks:
+Cepat	Fast
+Lambat	Slow
+Makin kecil angkanya, klik makin cepat.	The lower the number, the faster the clicks.
+{0} ms (~{1} klik/detik)	{0} ms (~{1} clicks/sec)

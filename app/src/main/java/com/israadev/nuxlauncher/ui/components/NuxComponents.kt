@@ -16,6 +16,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import android.view.WindowManager
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawWithContent
@@ -270,6 +274,7 @@ fun NuxDialog(
     compact: Boolean = false,
     scrimAlpha: (() -> Float)? = null,
     cardAlpha: (() -> Float)? = null,
+    densityScale: Float? = null,
     overlay: @Composable BoxScope.() -> Unit = {},
     content: @Composable () -> Unit
 ) {
@@ -294,9 +299,20 @@ fun NuxDialog(
         )
     ) {
         GamepadWindowHook()
+        if (scrimAlpha != null) {
+            // Jendela dialog punya peredup gelap bawaan yang tidak bisa dianimasikan dan tetap
+            // menutupi layar walau isinya sudah transparan. Dilepas; gelapnya digambar sendiri di bawah.
+            val dialogView = LocalView.current
+            SideEffect {
+                val win = (dialogView.parent as? DialogWindowProvider)?.window
+                if (win != null && (win.attributes.flags and WindowManager.LayoutParams.FLAG_DIM_BEHIND) != 0) {
+                    win.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+                }
+            }
+        }
         NuxReadable(
-            scale = if (compact && !inScaledScreen) 0.9f else 1f,
-            boost = if (compact) 1f else 1.18f
+            scale = densityScale ?: if (compact && !inScaledScreen) 0.9f else 1f,
+            boost = if (densityScale != null || compact) 1f else 1.18f
         ) {
             Box(
                 modifier = Modifier

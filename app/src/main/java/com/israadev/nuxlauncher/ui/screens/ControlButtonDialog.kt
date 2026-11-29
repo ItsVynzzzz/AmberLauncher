@@ -102,7 +102,10 @@ private val CardShape = RoundedCornerShape(10.dp)
 private val FieldShape = RoundedCornerShape(8.dp)
 
 /** Dialog memudar sampai segini saat slider disentuh; latar gelap di belakangnya hilang seluruhnya. */
-private const val FADED_CARD_ALPHA = 0.12f
+private const val FADED_CARD_ALPHA = 0.10f
+
+/** Seluruh dialog (huruf dan ukuran) sedikit dikecilkan supaya tidak menutupi layar HP yang kecil. */
+private const val DIALOG_DENSITY_SCALE = 0.88f
 
 /** Sama dengan gelap bawaan NuxDialog. */
 private const val DIALOG_SCRIM_ALPHA = 0.62f
@@ -198,16 +201,19 @@ internal fun ControlButtonDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier
             .imePadding()
-            .widthIn(max = 620.dp)
-            .heightIn(max = 440.dp),
+            .widthIn(max = 580.dp)
+            .heightIn(max = 400.dp),
         fillMaxHeight = true,
+        densityScale = DIALOG_DENSITY_SCALE,
         scrimAlpha = { fadeScrim.value },
         cardAlpha = { fadeCard.value },
         overlay = {
             // Nama dan nilai yang sedang diatur; di sisi layar yang jauh dari tombolnya.
             AnimatedVisibility(
                 visible = seeThrough,
-                modifier = Modifier.align(if (button.yPercent >= 50f) Alignment.TopCenter else Alignment.BottomCenter),
+                modifier = Modifier
+                    .align(if (button.yPercent >= 50f) Alignment.TopCenter else Alignment.BottomCenter)
+                    .padding(vertical = 2.dp),
                 enter = fadeIn(tween(90)),
                 exit = fadeOut(tween(200))
             ) {
@@ -846,8 +852,8 @@ private fun macroTypeSummary(type: String): String = when (type) {
 private fun TabIntro(text: String) {
     Text(
         text = text,
-        fontSize = 11.sp,
-        lineHeight = 15.sp,
+        fontSize = 11.5.sp,
+        lineHeight = 16.sp,
         fontWeight = FontWeight.Medium,
         color = GoldSoft,
         modifier = Modifier.padding(horizontal = 2.dp)
@@ -866,14 +872,14 @@ private fun AdjustHud(label: String, value: String) {
     val shape = RoundedCornerShape(50)
     Row(
         modifier = Modifier
-            .background(Color(0xE6121212), shape)
+            .background(Color(0xCC121212), shape)
             .border(1.dp, Gold, shape)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(horizontal = 10.dp, vertical = 5.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(label, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Cream, maxLines = 1)
-        Text(value, fontSize = 14.sp, fontWeight = FontWeight.Black, color = Gold, maxLines = 1)
+        Text(label, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Cream, maxLines = 1)
+        Text(value, fontSize = 12.sp, fontWeight = FontWeight.Black, color = Gold, maxLines = 1)
     }
 }
 
@@ -902,7 +908,7 @@ private fun RailTab(
             Text(
                 text = tab.label,
                 color = tint,
-                fontSize = 10.sp,
+                fontSize = 10.5.sp,
                 fontWeight = if (selected) FontWeight.Black else FontWeight.Bold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -942,12 +948,12 @@ private fun BarButton(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(15.dp))
+        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
         Spacer(modifier = Modifier.width(5.dp))
         Text(
             text = text,
             color = tint,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.Black,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
@@ -983,12 +989,12 @@ private fun Divider() {
 
 @Composable
 private fun SectionTitle(text: String) {
-    Text(text, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Cream)
+    Text(text, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = Cream)
 }
 
 @Composable
 private fun Note(text: String) {
-    Text(text, fontSize = 10.sp, lineHeight = 13.sp, color = Color(0xFFC4BEA6))
+    Text(text, fontSize = 11.sp, lineHeight = 14.sp, color = Color(0xFFC4BEA6))
 }
 
 /**
@@ -1037,7 +1043,7 @@ private fun StepSlider(
             verticalAlignment = Alignment.CenterVertically
         ) {
             SectionTitle(label)
-            Text(valueText, fontSize = 12.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+            Text(valueText, fontSize = 12.5.sp, fontWeight = FontWeight.Black, color = GoldSoft)
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -1073,11 +1079,11 @@ private fun StepSlider(
             }
         }
         if (startLabel != null && endLabel != null) {
-            // Sejajar dengan slider: lebar tombol (32 dp) + jarak (8 dp) di kiri dan kanan.
+            // Sejajar dengan slider: lebar tombol (34 dp) + jarak (8 dp) di kiri dan kanan.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 40.dp),
+                    .padding(horizontal = 42.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Note(startLabel)
@@ -1103,7 +1109,7 @@ private fun StepButton(
     Box(
         modifier = Modifier
             .alpha(if (enabled) 1f else 0.35f)
-            .size(32.dp)
+            .size(34.dp)
             .clip(FieldShape)
             .background(if (held) Color(0xFF343434) else FieldDark, FieldShape)
             .border(1.dp, LineDark, FieldShape)
@@ -1126,7 +1132,7 @@ private fun SwitchRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            Text(title, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
             Note(note)
         }
         Spacer(modifier = Modifier.width(8.dp))

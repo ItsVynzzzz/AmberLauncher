@@ -1,0 +1,7 @@
+# judul: Dialog pengaturan tombol lebih kecil dan layar tidak gelap saat slider digeser
+[id]
+! Saat menggeser slider di dialog pengaturan tombol, layar di belakangnya tidak lagi tertutup warna gelap. Peredup gelap bawaan jendela dialog dilepas, jadi perubahan pada tombol terlihat jelas.
+~ Dialog pengaturan tombol dikecilkan sedikit (huruf dan ukuran) supaya tidak menutupi banyak layar di HP yang kecil. Kapsul nilai saat slider digeser juga dibuat lebih kecil dan agak tembus pandang.
+[en]
+! While dragging a slider in the button settings dialog, the screen behind it is no longer covered by a dark tint. The dialog window's built-in dimming was removed, so changes to the button are clearly visible.
+~ The button settings dialog is a bit smaller (text and size) so it covers less of a small phone screen. The value pill shown while dragging a slider is also smaller and slightly see-through.

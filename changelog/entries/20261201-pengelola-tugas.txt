@@ -1,0 +1,33 @@
+# judul: Pengelola Tugas di Mode Desktop: lihat RAM, CPU, suhu, dan akhiri game yang macet
+[id]
++ Pengelola Tugas di Mode Desktop: klik angka RAM di taskbar, atau pilih dari menu Mulai atau menu klik kanan desktop. Jendelanya bisa digeser. Tab Proses menampilkan proses AmberLauncher (launcher, game, mesin) dengan pemakaian CPU dan memori, tab Kinerja menampilkan grafik memori dan CPU, penyimpanan bebas, suhu baterai, dan status panas HP.
++ Tombol Akhiri tugas untuk menutup game yang macet tanpa harus menutup paksa seluruh aplikasi. Ada konfirmasi dulu, dan peluncur tidak menampilkan laporan crash palsu setelahnya.
+~ Pengelola Tugas hanya membaca data milik AmberLauncher sendiri dan status HP yang boleh dibaca tanpa izin. Tanpa izin tambahan, tidak membaca aplikasi lain, dan tidak mengirim apa pun ke luar HP. Data hanya dibaca saat jendelanya terbuka.
+[en]
++ Task manager in Desktop mode: click the RAM figure in the taskbar, or choose it from the Start menu or the desktop right-click menu. The window can be dragged. The Processes tab lists AmberLauncher's processes (launcher, game, engine) with CPU and memory use, and the Performance tab shows memory and CPU graphs, free storage, battery temperature and the phone's thermal status.
++ An End task button closes a frozen game without force-stopping the whole app. It asks for confirmation first, and the launcher does not show a false crash report afterwards.
+~ The task manager only reads AmberLauncher's own data and phone status that apps may read without permission. No extra permissions, it does not look at other apps, and nothing leaves your phone. Data is only read while its window is open.
+[es]
++ Administrador de tareas en el modo escritorio: haz clic en la cifra de RAM de la barra de tareas, o elígelo en el menú Inicio o en el menú de clic derecho del escritorio. La ventana se puede arrastrar. La pestaña Procesos muestra los procesos de AmberLauncher (lanzador, juego, motor) con su uso de CPU y memoria, y la pestaña Rendimiento muestra gráficas de memoria y CPU, almacenamiento libre, temperatura de la batería y estado térmico del teléfono.
++ El botón Finalizar tarea cierra un juego bloqueado sin forzar la detención de toda la aplicación. Pide confirmación antes y el lanzador no muestra un informe de fallo falso después.
+~ El administrador de tareas solo lee datos de AmberLauncher y el estado del teléfono que las apps pueden leer sin permisos. Sin permisos adicionales, no mira otras apps y nada sale de tu teléfono. Los datos solo se leen mientras su ventana está abierta.
+[fil]
++ Task manager sa Desktop mode: i-click ang numero ng RAM sa taskbar, o piliin ito sa Start menu o sa right-click menu ng desktop. Maaaring i-drag ang window. Ipinapakita ng tab na Mga proseso ang mga proseso ng AmberLauncher (launcher, laro, engine) kasama ang gamit ng CPU at memory, at ipinapakita ng tab na Performance ang graph ng memory at CPU, libreng storage, temperatura ng baterya, at katayuan ng init ng telepono.
++ Isinasara ng button na Tapusin ang task ang naka-freeze na laro nang hindi pinipilit na ihinto ang buong app. Hihingi muna ito ng kumpirmasyon, at hindi magpapakita ng pekeng crash report ang launcher pagkatapos.
+~ Binabasa lang ng task manager ang sariling data ng AmberLauncher at ang status ng telepono na pwedeng basahin ng mga app nang walang permiso. Walang dagdag na permiso, hindi tumitingin sa ibang app, at walang lumalabas sa telepono mo. Binabasa lang ang data habang bukas ang window nito.
+[pt]
++ Gerenciador de tarefas no modo desktop: clique no valor da RAM na barra de tarefas, ou escolha-o no menu Iniciar ou no menu de clique direito da área de trabalho. A janela pode ser arrastada. A aba Processos lista os processos do AmberLauncher (iniciador, jogo, motor) com uso de CPU e memória, e a aba Desempenho mostra gráficos de memória e CPU, armazenamento livre, temperatura da bateria e estado térmico do celular.
++ O botão Finalizar tarefa fecha um jogo travado sem forçar a parada de todo o app. Ele pede confirmação antes, e o iniciador não mostra um relatório de falha falso depois.
+~ O gerenciador de tarefas lê apenas dados do próprio AmberLauncher e o estado do celular que os apps podem ler sem permissão. Sem permissões extras, não olha outros apps e nada sai do seu celular. Os dados só são lidos enquanto a janela está aberta.
+[th]
++ ตัวจัดการงานในโหมดเดสก์ท็อป: คลิกตัวเลข RAM บนแถบงาน หรือเลือกจากเมนูเริ่มหรือเมนูคลิกขวาบนเดสก์ท็อป ลากหน้าต่างได้ แท็บกระบวนการแสดงกระบวนการของ AmberLauncher (ตัวเปิด เกม เอนจิน) พร้อมการใช้ CPU และหน่วยความจำ ส่วนแท็บประสิทธิภาพแสดงกราฟหน่วยความจำและ CPU พื้นที่จัดเก็บที่ว่าง อุณหภูมิแบตเตอรี่ และสถานะความร้อนของเครื่อง
++ ปุ่มสิ้นสุดงานใช้ปิดเกมที่ค้างโดยไม่ต้องบังคับหยุดทั้งแอป จะถามยืนยันก่อน และตัวเปิดจะไม่แสดงรายงานแครชปลอมหลังจากนั้น
+~ ตัวจัดการงานอ่านเฉพาะข้อมูลของ AmberLauncher เองและสถานะเครื่องที่แอปอ่านได้โดยไม่ต้องขอสิทธิ์ ไม่ขอสิทธิ์เพิ่ม ไม่ดูแอปอื่น และไม่มีอะไรออกจากเครื่องของคุณ อ่านข้อมูลเฉพาะตอนหน้าต่างเปิดอยู่
+[vi]
++ Trình quản lý tác vụ trong chế độ máy tính để bàn: nhấp con số RAM trên thanh tác vụ, hoặc chọn từ menu Start hoặc menu chuột phải trên desktop. Có thể kéo cửa sổ. Tab Tiến trình liệt kê các tiến trình của AmberLauncher (trình khởi chạy, game, engine) kèm mức dùng CPU và bộ nhớ, còn tab Hiệu suất hiển thị biểu đồ bộ nhớ và CPU, dung lượng trống, nhiệt độ pin và trạng thái nhiệt của điện thoại.
++ Nút Kết thúc tác vụ đóng game bị treo mà không phải buộc dừng cả ứng dụng. Có hỏi xác nhận trước, và sau đó launcher không hiện báo cáo crash giả.
+~ Trình quản lý tác vụ chỉ đọc dữ liệu của chính AmberLauncher và trạng thái điện thoại mà ứng dụng được phép đọc không cần quyền. Không cần thêm quyền, không xem ứng dụng khác và không gửi gì ra ngoài điện thoại. Dữ liệu chỉ được đọc khi cửa sổ đang mở.
+[zh]
++ 桌面模式新增任务管理器：点击任务栏上的内存数字，或从开始菜单、桌面右键菜单中打开。窗口可以拖动。“进程”标签页列出 AmberLauncher 的各个进程（启动器、游戏、引擎）及其 CPU 和内存占用，“性能”标签页显示内存和 CPU 曲线、可用存储空间、电池温度以及手机的温控状态。
++ “结束任务”按钮可关闭卡死的游戏，而无需强行停止整个应用。结束前会先确认，之后启动器也不会显示虚假的崩溃报告。
+~ 任务管理器只读取 AmberLauncher 自身的数据，以及应用无需权限即可读取的手机状态。无需额外权限，不会查看其他应用，也不会向手机外发送任何内容。仅在窗口打开时读取数据。

@@ -1,0 +1,23 @@
+# Pengelola Tugas (Mode Desktop): proses, kinerja, suhu, dan tombol Akhiri tugas
+Pengelola tugas	Trình quản lý tác vụ
+Proses	Tiến trình
+Kinerja	Hiệu suất
+Suhu	Nhiệt độ
+Suhu baterai	Nhiệt độ pin
+Status panas	Trạng thái nhiệt
+Inti CPU	Số nhân CPU
+Penyimpanan bebas	Dung lượng trống
+Semua proses aplikasi	Tất cả tiến trình của ứng dụng
+Akhiri tugas	Kết thúc tác vụ
+Akhiri	Kết thúc
+Akhiri {0}? Data yang belum tersimpan bisa hilang.	Kết thúc {0}? Dữ liệu chưa lưu có thể bị mất.
+Installer Forge	Trình cài đặt Forge
+Peluncur mesin	Trình khởi chạy engine
+Diagnostik mesin	Chẩn đoán engine
+Cek Vulkan	Kiểm tra Vulkan
+Hangat	Ấm
+Panas	Nóng
+Sangat panas	Rất nóng
+Tidak ada game yang sedang berjalan.	Hiện không có game nào đang chạy.
+Pilih proses lalu klik Akhiri tugas.	Chọn một tiến trình rồi nhấp Kết thúc tác vụ.
+Membaca data...	Đang đọc dữ liệu...

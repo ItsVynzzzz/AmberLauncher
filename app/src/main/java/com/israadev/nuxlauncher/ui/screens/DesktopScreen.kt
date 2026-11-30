@@ -215,6 +215,9 @@ fun DesktopScreen(
     var menu by remember { mutableStateOf<DesktopMenu?>(null) }
     var startOpen by remember { mutableStateOf(false) }
     var clockOpen by remember { mutableStateOf(false) }
+    // Jendela Pengelola Tugas: bukan panel sementara. Tetap terbuka saat menu lain dibuka-tutup, dan bisa digeser.
+    var taskOpen by remember { mutableStateOf(false) }
+    var taskPos by remember { mutableStateOf<Offset?>(null) }
     var marquee by remember { mutableStateOf<Rect?>(null) }
     var tipId by remember { mutableStateOf<String?>(null) }
     val bounds = remember { PopupBounds() }
@@ -231,8 +234,10 @@ fun DesktopScreen(
         clockOpen = false
     }
 
-    // Tombol Back sistem menutup menu yang terbuka dulu, baru keluar seperti biasa.
-    BackHandler(enabled = menu != null || startOpen || clockOpen) { closePopups() }
+    // Tombol Back sistem menutup menu yang terbuka dulu, lalu jendela Pengelola Tugas, baru keluar seperti biasa.
+    BackHandler(enabled = menu != null || startOpen || clockOpen || taskOpen) {
+        if (menu != null || startOpen || clockOpen) closePopups() else taskOpen = false
+    }
 
     val ordersState by rememberUpdatedState(ordered)
 
@@ -435,12 +440,45 @@ fun DesktopScreen(
             )
         }
 
+        // Jendela Pengelola Tugas: di atas ikon, di bawah taskbar dan menu. Posisinya dijepit supaya tidak keluar layar.
+        if (taskOpen) {
+            val winW = minOf(TaskWindowWidth, with(density) { screenW.toDp() } - 16.dp)
+            val winH = minOf(TaskWindowHeight, with(density) { (screenH - taskbarPx).toDp() } - 16.dp)
+            val winWPx = with(density) { winW.toPx() }
+            val winHPx = with(density) { winH.toPx() }
+            val maxX = max(0f, screenW - winWPx)
+            val maxY = max(0f, screenH - taskbarPx - winHPx)
+            val pos = taskPos ?: Offset(maxX / 2f, maxY / 2f)
+            val px = pos.x.coerceIn(0f, maxX)
+            val py = pos.y.coerceIn(0f, maxY)
+            PopIn(
+                origin = TransformOrigin.Center,
+                modifier = Modifier.offset { IntOffset(px.roundToInt(), py.roundToInt()) }
+            ) {
+                TaskManagerWindow(
+                    width = winW,
+                    height = winH,
+                    onClose = { taskOpen = false },
+                    onDrag = { delta ->
+                        val cur = taskPos ?: Offset(px, py)
+                        taskPos = Offset((cur.x + delta.x).coerceIn(0f, maxX), (cur.y + delta.y).coerceIn(0f, maxY))
+                    }
+                )
+            }
+        }
+
         // Taskbar
         Taskbar(
             startInset = startInset,
             endInset = endInset,
             startOpen = startOpen,
             clockOpen = clockOpen,
+            taskOpen = taskOpen,
+            onTaskManager = {
+                closePopups()
+                tipId = null
+                taskOpen = !taskOpen
+            },
             onStart = {
                 val open = !startOpen
                 closePopups()
@@ -481,6 +519,7 @@ fun DesktopScreen(
                     onAccounts = { closePopups(); onNavigate("accounts") },
                     onSettings = { closePopups(); onNavigate("settings") },
                     onAbout = { closePopups(); onOpenAbout() },
+                    onTaskManager = { closePopups(); taskOpen = true },
                     onExitDesktop = { closePopups(); onExitDesktop() },
                     modifier = Modifier.onGloballyPositioned { bounds.start = it.boundsInRoot() }
                 )
@@ -513,6 +552,7 @@ fun DesktopScreen(
                     onCreateInstance = onCreateInstance,
                     onChangeWallpaper = onChangeWallpaper,
                     onSettings = { onNavigate("settings") },
+                    onTaskManager = { taskOpen = true },
                     onExitDesktop = onExitDesktop
                 )
             }
@@ -558,6 +598,7 @@ private fun buildMenuEntries(
     onCreateInstance: () -> Unit,
     onChangeWallpaper: () -> Unit,
     onSettings: () -> Unit,
+    onTaskManager: () -> Unit,
     onExitDesktop: () -> Unit
 ): List<MenuEntry> = when (menu) {
     is DesktopMenu.ForInstance -> {
@@ -582,6 +623,7 @@ private fun buildMenuEntries(
         MenuItem(Icons.Filled.Add, "Buat instance baru", onClick = onCreateInstance),
         MenuItem(Icons.Outlined.Image, "Ganti wallpaper", onClick = onChangeWallpaper),
         MenuSeparator,
+        MenuItem(Icons.Outlined.Memory, "Pengelola tugas", onClick = onTaskManager),
         MenuItem(Icons.Outlined.Settings, "Pengaturan", onClick = onSettings),
         MenuItem(Icons.Outlined.Home, "Tampilan biasa", onClick = onExitDesktop)
     )
@@ -882,7 +924,7 @@ private fun InstanceTooltip(instance: Instance, modifier: Modifier) {
 
 /** Efek muncul singkat (membesar sedikit sambil memudar masuk). Hanya berjalan sekali saat panel dibuka. */
 @Composable
-private fun PopIn(origin: TransformOrigin, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+internal fun PopIn(origin: TransformOrigin, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val progress = remember { Animatable(0f) }
     LaunchedEffect(Unit) { progress.animateTo(1f, tween(durationMillis = 130, easing = FastOutSlowInEasing)) }
     Box(
@@ -898,7 +940,7 @@ private fun PopIn(origin: TransformOrigin, modifier: Modifier = Modifier, conten
 }
 
 /** Menyerap semua ketukan di atas panel supaya tidak tembus ke desktop di bawahnya (dan tidak berubah jadi Back). */
-private fun Modifier.blockPointer(): Modifier = pointerInput(Unit) {
+internal fun Modifier.blockPointer(): Modifier = pointerInput(Unit) {
     awaitEachGesture { awaitFirstDown(requireUnconsumed = false).consume() }
 }
 
@@ -986,6 +1028,8 @@ private fun Taskbar(
     endInset: Dp,
     startOpen: Boolean,
     clockOpen: Boolean,
+    taskOpen: Boolean,
+    onTaskManager: () -> Unit,
     onStart: () -> Unit,
     onMods: () -> Unit,
     onAccounts: () -> Unit,
@@ -1031,11 +1075,11 @@ private fun Taskbar(
 
         Spacer(Modifier.weight(1f))
 
-        // Baki kanan: RAM bebas, baterai, Pengaturan, jam.
+        // Baki kanan: RAM bebas (klik untuk membuka Pengelola Tugas), baterai, Pengaturan, jam.
         Row(
             modifier = Modifier.padding(end = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             val level = HomeInfo.ramLevel(freeRamMb)
             val ramTint = when (level) {
@@ -1043,13 +1087,16 @@ private fun Taskbar(
                 1 -> NuxColors.AmberDark
                 else -> AmberUi.Danger
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            TrayButton(active = taskOpen, description = "Pengelola tugas", onClick = onTaskManager) {
                 Icon(Icons.Outlined.Memory, contentDescription = null, tint = ramTint, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
                 Text(text = gbText(freeRamMb), color = ramTint, fontSize = 12.sp, maxLines = 1)
             }
             if (battery.percent >= 0) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     BatteryGlyph(battery, Modifier.size(width = 22.dp, height = 11.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(text = "${battery.percent}%", color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp, maxLines = 1)
@@ -1066,6 +1113,48 @@ private fun Taskbar(
             onClick = onClock,
             modifier = Modifier.onGloballyPositioned { onClockBounds(it.boundsInRoot()) }
         )
+    }
+}
+
+/** Tombol selebar isinya di baki taskbar (angka RAM): sorot saat disentuh mouse, garis kecil saat jendelanya terbuka. */
+@Composable
+private fun TrayButton(active: Boolean, description: String, onClick: () -> Unit, content: @Composable () -> Unit) {
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredAsState()
+    val pressed by interaction.collectIsPressedAsState()
+    val shape = RoundedCornerShape(9.dp)
+    Box(
+        modifier = Modifier
+            .height(36.dp)
+            .clip(shape)
+            .background(
+                when {
+                    pressed -> Color.White.copy(alpha = 0.18f)
+                    active -> Color.White.copy(alpha = 0.14f)
+                    hovered -> Color.White.copy(alpha = 0.10f)
+                    else -> Color.Transparent
+                },
+                shape
+            )
+            .hoverable(interaction)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                onClickLabel = Tr.t(description),
+                onClick = onClick
+            )
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) { content() }
+        if (active) {
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .size(width = 14.dp, height = 3.dp)
+                    .background(AmberUi.AccentSoft, CircleShape)
+            )
+        }
     }
 }
 
@@ -1254,6 +1343,7 @@ private fun StartMenu(
     onAccounts: () -> Unit,
     onSettings: () -> Unit,
     onAbout: () -> Unit,
+    onTaskManager: () -> Unit,
     onExitDesktop: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -1395,6 +1485,7 @@ private fun StartMenu(
                 )
             }
             Spacer(Modifier.width(4.dp))
+            FooterButton(Icons.Outlined.Memory, "Pengelola tugas", onTaskManager)
             FooterButton(Icons.Outlined.Home, "Tampilan biasa", onExitDesktop)
             FooterButton(Icons.Outlined.Info, "Tentang", onAbout)
             FooterButton(Icons.Outlined.Tune, "Pengaturan", onSettings)
@@ -1548,7 +1639,7 @@ private fun readBattery(context: Context): BatteryState = try {
     BatteryState(-1, false)
 }
 
-private fun appLocale(): Locale = Locale.forLanguageTag(Tr.effective)
+internal fun appLocale(): Locale = Locale.forLanguageTag(Tr.effective)
 
 private fun timeText(context: Context, ms: Long): String {
     val pattern = if (android.text.format.DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"

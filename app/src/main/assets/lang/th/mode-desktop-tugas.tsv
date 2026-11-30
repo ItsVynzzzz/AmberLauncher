@@ -1,0 +1,23 @@
+# Pengelola Tugas (Mode Desktop): proses, kinerja, suhu, dan tombol Akhiri tugas
+Pengelola tugas	ตัวจัดการงาน
+Proses	กระบวนการ
+Kinerja	ประสิทธิภาพ
+Suhu	อุณหภูมิ
+Suhu baterai	อุณหภูมิแบตเตอรี่
+Status panas	สถานะความร้อน
+Inti CPU	จำนวนคอร์ CPU
+Penyimpanan bebas	พื้นที่จัดเก็บที่ว่าง
+Semua proses aplikasi	กระบวนการทั้งหมดของแอป
+Akhiri tugas	สิ้นสุดงาน
+Akhiri	สิ้นสุด
+Akhiri {0}? Data yang belum tersimpan bisa hilang.	สิ้นสุด {0} ใช่ไหม ข้อมูลที่ยังไม่ได้บันทึกอาจสูญหาย
+Installer Forge	ตัวติดตั้ง Forge
+Peluncur mesin	ตัวเปิดเอนจิน
+Diagnostik mesin	การวินิจฉัยเอนจิน
+Cek Vulkan	ตรวจสอบ Vulkan
+Hangat	อุ่น
+Panas	ร้อน
+Sangat panas	ร้อนมาก
+Tidak ada game yang sedang berjalan.	ไม่มีเกมที่กำลังทำงานอยู่
+Pilih proses lalu klik Akhiri tugas.	เลือกกระบวนการ แล้วคลิกสิ้นสุดงาน
+Membaca data...	กำลังอ่านข้อมูล...

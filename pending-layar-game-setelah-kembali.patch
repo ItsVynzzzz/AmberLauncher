@@ -1,0 +1,118 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index 0ff9b15..b329959 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -192,6 +192,12 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+     // Minecraft 26.x: permukaan game berupa TextureView (lihat shouldUseTextureView)
+     private var useTextureView = false
+     private var gameTextureView: TextureView? = null
++
++    // Ukuran buffer TextureView yang seharusnya (resolusi game, mis. 80% layar). 0 = belum ada permukaan.
++    // TextureView bisa mengembalikan ukuran buffer ke ukuran View tanpa memberi tahu; nilai ini dipasang ulang.
++    private var textureBufferW = 0
++    private var textureBufferH = 0
++    private var textureUpdateCount = 0
+     // Tampilan Compose penuh layar. Dipakai MenuMouse untuk mengubah koordinat jendela ke koordinat game.
+     private var gameComposeView: View? = null
+     private var gameTextureSurface: android.view.Surface? = null
+@@ -491,6 +497,17 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+         return Pair(width, height)
+     }
+ 
++    /** Memasang ukuran buffer game pada [st] (lihat [textureListener]). Tidak berbuat apa pun bila belum ada permukaan. */
++    private fun reapplyTextureBufferSize(st: SurfaceTexture?) {
++        val w = textureBufferW
++        val h = textureBufferH
++        if (st == null || w <= 0 || h <= 0) return
++        try {
++            st.setDefaultBufferSize(w, h)
++        } catch (_: Throwable) {
++        }
++    }
++
+     private fun applyDynamicResolution(newRatio: Int) {
+         val current = SettingsManager.settings.value
+         val updated = current.copy(resolutionRatio = newRatio)
+@@ -499,6 +516,10 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+         val (targetW, targetH) = getScaledDisplayDimensions()
+         surfaceHolderRef?.setFixedSize(targetW, targetH)
+         gameTextureView?.surfaceTexture?.setDefaultBufferSize(targetW, targetH)
++        if (gameTextureView != null) {
++            textureBufferW = targetW
++            textureBufferH = targetH
++        }
+         CallbackBridge.sendUpdateWindowSize(targetW, targetH)
+         LoggerBridge.append("▷ [In-Game Resolution] Dinamis diperbarui ke $newRatio% (${targetW}x${targetH})")
+     }
+@@ -546,6 +567,17 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+         super.onWindowFocusChanged(hasFocus)
+         if (hasFocus) {
+             applyImmersiveFullscreen()
++            gameTextureView?.let { tv ->
++                // Lapisan TextureView dibuat ulang saat frame berikutnya digambar, jadi pasang ulang setelahnya juga.
++                reapplyTextureBufferSize(tv.surfaceTexture)
++                tv.postDelayed({ reapplyTextureBufferSize(tv.surfaceTexture) }, 250L)
++                if (textureBufferW > 0) {
++                    try {
++                        LoggerBridge.append("▷ [Kembali] TextureView ${tv.width}x${tv.height}, buffer game ${textureBufferW}x${textureBufferH}")
++                    } catch (_: Throwable) {
++                    }
++                }
++            }
+         } else {
+             GamepadRouter.reset()
+             MenuMouse.reset()
+@@ -836,6 +868,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+         override fun onSurfaceTextureAvailable(st: SurfaceTexture, width: Int, height: Int) {
+             val (targetWidth, targetHeight) = getScaledDisplayDimensions()
+             st.setDefaultBufferSize(targetWidth, targetHeight)
++            textureBufferW = targetWidth
++            textureBufferH = targetHeight
+             val surface = android.view.Surface(st)
+             gameTextureSurface = surface
+             onGameSurfaceCreated(surface, this, targetWidth, targetHeight, "TextureView")
+@@ -843,8 +877,11 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+             LoggerBridge.append("▷ [SurfaceChanged] Native TextureView buffer: ${targetWidth}x${targetHeight} (Scale: ${SettingsManager.settings.value.resolutionRatio}%)")
+         }
+ 
+-        // Ukuran buffer ditentukan setDefaultBufferSize (bukan ukuran View), jadi tidak ada yang diubah di sini
+-        override fun onSurfaceTextureSizeChanged(st: SurfaceTexture, width: Int, height: Int) {}
++        // Saat ukuran View berubah, TextureView sendiri mengembalikan ukuran buffer ke ukuran View (layar penuh)
++        // sebelum memanggil ini. Game masih menggambar sebesar resolusinya, jadi ukuran yang benar dipasang lagi.
++        override fun onSurfaceTextureSizeChanged(st: SurfaceTexture, width: Int, height: Int) {
++            reapplyTextureBufferSize(st)
++        }
+ 
+         override fun onSurfaceTextureDestroyed(st: SurfaceTexture): Boolean {
+             onGameSurfaceDestroyed(this)
+@@ -853,10 +890,17 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+             } catch (_: Throwable) {
+             }
+             gameTextureSurface = null
++            textureBufferW = 0
++            textureBufferH = 0
+             return true
+         }
+ 
+-        override fun onSurfaceTextureUpdated(st: SurfaceTexture) {}
++        // Penjaga: setelah aplikasi kembali dari latar belakang, TextureView membuat ulang lapisannya dan mengembalikan
++        // ukuran buffer ke ukuran View TANPA memanggil listener mana pun. Tanpa ini gambar game (mis. 80%) tampak
++        // mengecil dan menempel di pojok kiri bawah. Dipasang ulang tiap beberapa frame (murah, nilainya sama).
++        override fun onSurfaceTextureUpdated(st: SurfaceTexture) {
++            if ((++textureUpdateCount and 7) == 0) reapplyTextureBufferSize(st)
++        }
+     }
+ 
+     override fun surfaceCreated(holder: SurfaceHolder) {
+diff --git a/changelog/entries/20261130-layar-game-tidak-mengecil-setelah-kembali.txt b/changelog/entries/20261130-layar-game-tidak-mengecil-setelah-kembali.txt
+new file mode 100644
+index 0000000..d889f8f
+--- /dev/null
++++ b/changelog/entries/20261130-layar-game-tidak-mengecil-setelah-kembali.txt
+@@ -0,0 +1,5 @@
++# judul: Layar game tidak lagi mengecil setelah keluar lalu masuk aplikasi
++[id]
++! Setelah keluar dari aplikasi lalu kembali, gambar game tidak lagi mengecil dan menempel di pojok layar saat resolusi game di bawah 100%.
++[en]
++! After leaving the app and coming back, the game picture no longer shrinks into a corner of the screen when the game resolution is below 100%.
+# FIN part=1/1 files=2

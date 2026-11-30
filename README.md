@@ -73,7 +73,7 @@ Pembaruan berikutnya bisa dipasang langsung dari dalam launcher (**Pengaturan > 
 - **Laporan crash** dengan opsi unggah log ke mclo.gs.
 - **Pembaruan dari dalam aplikasi**, dengan APK 32-bit/64-bit dipilih otomatis. Yang ditawarkan hanya rilis bernomor; build uji tiap patch dan perubahan dokumen tidak memunculkan pembaruan.
 - **Antarmuka multibahasa**: Indonesia, English, Español, Tiếng Việt, Português (Brasil), ภาษาไทย, 简体中文, dan Filipino.
-- **Eksperimental**: dukungan mod TouchController dan mesin Rust (Starling).
+- **Eksperimental**: dukungan mod TouchController dan mesin Rust.
 
 **Belum didukung:** Forge untuk Minecraft 1.6.4 ke bawah, NeoForge untuk 1.20.1 ke bawah, dan Quilt.
 
@@ -122,7 +122,7 @@ AmberLauncher adalah turunan (fork) dari NUX Launcher, yang berbasis Zalith Laun
 
 | Proyek | Pembuat | Lisensi |
 |---|---|---|
-| [Horizon](https://github.com/horizon-rust/horizon) dan [port Android-nya](https://github.com/starling-client/starling) | Ludovic Marie, Vasysik, dan kontributor | MIT |
+| [Horizon](https://github.com/horizon-rust/horizon) dan [port Android-nya](https://github.com/CihuyAkz/starling-extras) | Ludovic Marie, Vasysik, dan kontributor | MIT |
 | [MobileGlues](https://github.com/MobileGlues/MobileGlues) | Tim MobileGlues | LGPL-2.1 |
 | [GL4ES](https://github.com/ptitSeb/gl4es) | ptitSeb | MIT |
 | [LWJGL](https://github.com/LWJGL/lwjgl3) | Tim LWJGL | BSD-3-Clause |

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Memasang mesin Rust Amber (Starling) ke pohon kerja dari Release repo ini sendiri:
-#   app/src/main/jniLibs/<abi>/libhorizon_android.so   mesinnya, beserta pustaka pendamping (abi: arm64-v8a, atau
+# Memasang mesin Rust Amber ke pohon kerja dari Release repo ini sendiri:
+#   app/src/main/jniLibs/<abi>/libstarling_android.so  mesinnya, beserta pustaka pendamping (abi: arm64-v8a, atau
 #                                                      armeabi-v7a dengan --abi)
 #   app/src/starling/{java,res,assets}                 kelas Java, resource, dan aset (satu commit dengan pustaka)
-#   app/src/main/assets/licenses/starling/             pemberitahuan lisensi MIT
+#   app/src/main/assets/licenses/rust-engine/          pemberitahuan lisensi MIT
 # Semuanya ada di .gitignore dan tidak pernah disimpan ke repo.
 #
 # Mesinnya dikompilasi dari sumber oleh scripts/build-horizon-engine.sh di GitHub Actions dan diterbitkan sebagai
@@ -35,7 +35,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MAIN="$ROOT/app/src/main"
 ABI="arm64-v8a"
 STARLING_DIR="$ROOT/app/src/starling"
-LICENSE_DIR="$MAIN/assets/licenses/starling"
+LICENSE_DIR="$MAIN/assets/licenses/rust-engine"
 LICENSE_FALLBACK_DIR="$ROOT/third_party/horizon"
 STAMP="$ROOT/.horizon-engine-installed"
 CONFIG="$ROOT/horizon-engine.properties"
@@ -44,19 +44,19 @@ LIB_FILE="libhorizon_android.so"
 ENGINE_LIBS="libhorizon_android.so libstarling_android.so libstarling_java.so libstarling_javac.so libadrenotools.so libhook_impl.so libmain_hook.so libfile_redirect_hook.so"
 MAX_BUNDLE_BYTES=$((600 * 1024 * 1024))
 
-say() { echo "Mesin Rust (Starling): $*"; }
+say() { echo "Mesin Rust: $*"; }
 
 # Berhenti dengan kode $1. Di GitHub Actions pesannya juga muncul sebagai peringatan dan di ringkasan run.
 fail() {
   local code="$1"
   shift
-  echo "Mesin Rust (Starling): $*" >&2
+  echo "Mesin Rust: $*" >&2
   if [ -n "${GITHUB_ACTIONS:-}" ]; then
-    echo "::warning title=Mesin Rust (Starling) tidak dipasang::$(printf '%s' "$*" | tr '\n' ' ')"
+    echo "::warning title=Mesin Rust tidak dipasang::$(printf '%s' "$*" | tr '\n' ' ')"
   fi
   if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
     {
-      echo "### Mesin Rust (Starling) tidak dipasang"
+      echo "### Mesin Rust tidak dipasang"
       echo
       printf '%s\n' "$*"
     } >> "$GITHUB_STEP_SUMMARY"
@@ -141,8 +141,10 @@ case "$ABI" in
   arm64-v8a | armeabi-v7a) ;;
   *) fail 1 "--abi harus arm64-v8a atau armeabi-v7a." ;;
 esac
-SO_DEST="$MAIN/jniLibs/$ABI/$LIB_FILE"
-BUNDLE_NAME="starling-engine-$ABI.zip"
+# Di APK namanya sesuai android.app.lib_name milik GameActivity di AndroidManifest.xml.
+SO_NAME="libstarling_android.so"
+SO_DEST="$MAIN/jniLibs/$ABI/$SO_NAME"
+BUNDLE_NAME="rust-engine-$ABI.zip"
 
 # Berkas mesin dari pemasangan sebelumnya (termasuk mesin Horizon lama) dibuang.
 remove_installed() {
@@ -151,7 +153,7 @@ remove_installed() {
     for lib in $ENGINE_LIBS; do rm -f "$MAIN/jniLibs/$abi/$lib"; done
   done
   rm -f "$MAIN/assets/engine-data.zip" "$STAMP" "$ROOT/.starling-engine-installed"
-  rm -rf "$STARLING_DIR" "$LICENSE_DIR" "$MAIN/assets/licenses/horizon"
+  rm -rf "$STARLING_DIR" "$LICENSE_DIR" "$MAIN/assets/licenses/horizon" "$MAIN/assets/licenses/starling"
 }
 
 if [ "$REMOVE" = 1 ]; then
@@ -259,7 +261,7 @@ else
 Dicari di:$TRIED
 Tag yang dicari: $TAG (berkas $BUNDLE_NAME)
 
-Di GitHub Actions, workflow \"Build APK\" membangun mesin ini otomatis di run yang sama bila Release-nya belum ada (kalau tidak ada, run itu pasti gagal membangunnya: lihat job \"Bangun mesin Rust (Horizon)\"). Cara manual: tab Actions > \"Bangun mesin Rust (Horizon)\" > Run workflow. Panduan: docs/rust-engine.md"
+Di GitHub Actions, workflow \"Build APK\" membangun mesin ini otomatis di run yang sama bila Release-nya belum ada (kalau tidak ada, run itu pasti gagal membangunnya: lihat job \"Bangun mesin Rust\"). Cara manual: tab Actions > \"Bangun mesin Rust\" > Run workflow. Panduan: docs/rust-engine.md"
   fi
 
   WANT_SHA="$(tr -d '\r' < "$TMP/sha256.txt" | head -n 1 | cut -d' ' -f1 | tr 'A-F' 'a-f')"
@@ -343,14 +345,14 @@ cp "$TMP/LICENSE" "$TMP/THIRD_PARTY_NOTICES.md" "$LICENSE_DIR/"
 chmod 644 "$SO_DEST"
 printf '%s\n' "$WANT_STAMP" > "$STAMP"
 say "terpasang ($ABI, commit ${COMMIT:0:12}, $PROFILE${PATCH_SET:+, perubahan Amber: $PATCH_SET})."
-say "  $LIB_FILE -> $(size_of "$SO_DEST") byte, pustaka pendamping: ${EXTRA_LIST:-tidak ada}"
+say "  $SO_NAME -> $(size_of "$SO_DEST") byte, pustaka pendamping: ${EXTRA_LIST:-tidak ada}"
 say "  java/res/aset -> app/src/starling ($(find "$STARLING_DIR" -type f | wc -l | tr -d ' ') berkas)"
 if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
   {
-    echo "### Mesin Rust (Starling) ikut dibangun"
+    echo "### Mesin Rust ikut dibangun"
     echo
-    echo "- Sumber: \`$(manifest source_repo "$M")\` commit \`${COMMIT:0:12}\` ($PROFILE)${PATCH_SET:+, perubahan Amber: $PATCH_SET}"
-    echo "- \`libhorizon_android.so\`: $(size_of "$SO_DEST") byte; pustaka pendamping: ${EXTRA_LIST:-tidak ada}"
+    echo "- Commit sumber: \`${COMMIT:0:12}\` ($PROFILE)${PATCH_SET:+, perubahan Amber: $PATCH_SET}"
+    echo "- \`libstarling_android.so\`: $(size_of "$SO_DEST") byte; pustaka pendamping: ${EXTRA_LIST:-tidak ada}"
     echo "- Kelas Java, resource, dan aset dipasang ke \`app/src/starling\`"
   } >> "$GITHUB_STEP_SUMMARY"
 fi

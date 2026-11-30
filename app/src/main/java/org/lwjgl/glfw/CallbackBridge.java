@@ -235,7 +235,7 @@ public class CallbackBridge {
     }
 
     /**
-     * Penerima input untuk mesin yang tidak memakai pustaka GLFW milik launcher: mesin Rust Starling (proses :starling),
+     * Penerima input untuk mesin yang tidak memakai pustaka GLFW milik launcher: mesin Rust Starling (proses :rust),
      * yang kontrol Amber-nya memakai kelas ini apa adanya. Null di proses game Java, jadi semua jalur lama berjalan
      * seperti biasa. Menyala lewat com.israadev.nuxlauncher.starling.StarlingOverlay.
      */
@@ -505,7 +505,7 @@ public class CallbackBridge {
 
     static {
         if (isStarlingProcess()) {
-            // Proses :starling memakai kelas ini hanya untuk kontrol Amber dan tidak memuat pustaka game Java (libpojavexec).
+            // Proses :rust memakai kelas ini hanya untuk kontrol Amber dan tidak memuat pustaka game Java (libpojavexec).
             sGamepadButtonBuffer = null;
             sGamepadAxisBuffer = null;
         } else {
@@ -521,7 +521,7 @@ public class CallbackBridge {
         try {
             if (android.os.Build.VERSION.SDK_INT < 28) return false;
             String name = android.app.Application.getProcessName();
-            return name != null && name.endsWith(":starling");
+            return name != null && name.endsWith(":rust");
         } catch (Throwable ignored) {
             return false;
         }

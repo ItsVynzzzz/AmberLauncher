@@ -176,7 +176,7 @@ android {
         prefab = buildArm32 || hasDiscordSdk
     }
 
-    // Mesin Rust (Starling): kelas Java, resource, dan aset dari paket mesinnya. scripts/fetch-horizon-engine.sh mengisi
+    // Mesin Rust: kelas Java, resource, dan aset dari paket mesinnya. scripts/fetch-horizon-engine.sh mengisi
     // src/starling sebelum build; folder itu tidak ada di repo, dan tanpa paketnya kosong.
     sourceSets {
         getByName("main") {
@@ -293,7 +293,7 @@ tasks.configureEach {
     }
 }
 
-// ---- Mesin Rust (Starling): dipasang otomatis sebelum build ----
+// ---- Mesin Rust: dipasang otomatis sebelum build ----
 // scripts/fetch-horizon-engine.sh mengambil mesin yang sudah dikompilasi dari Release repo ini dan menaruhnya di
 // jniLibs dan src/starling (cara kerjanya ada di docs/rust-engine.md). Tanpa konfigurasi, tanpa Release-nya, atau tanpa
 // jaringan, skrip itu hanya memberi tahu alasannya, dan build berjalan seperti biasa tanpa mesin Rust. Dilewati di
@@ -301,7 +301,7 @@ tasks.configureEach {
 // HORIZON_ENGINE=off.
 val fetchHorizonEngine by tasks.registering(Exec::class) {
     group = "amber"
-    description = "Memasang mesin Rust (Starling) dari Release repo ini bila tersedia"
+    description = "Memasang mesin Rust dari Release repo ini bila tersedia"
     workingDir = rootDir
     commandLine("bash", "scripts/fetch-horizon-engine.sh")
     isIgnoreExitValue = true

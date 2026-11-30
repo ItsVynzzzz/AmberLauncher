@@ -1,5 +1,5 @@
 diff --git a/crates/horizon-client-render/src/android_controls.rs b/crates/horizon-client-render/src/android_controls.rs
-index e98a45bc18..f45970bebe 100644
+index 27a7179f72783855d7a45449abee5d3a2bdb43b2..c435c0b327b54ad7376c49e7fe4f47c848e821af 100644
 --- a/crates/horizon-client-render/src/android_controls.rs
 +++ b/crates/horizon-client-render/src/android_controls.rs
 @@ -31,6 +31,7 @@ pub fn set_current_hud_opacity_scale(scale: f32) {
@@ -19,7 +19,7 @@ index e98a45bc18..f45970bebe 100644
      fingers: BTreeMap<u64, (Role, [f32; 2])>,
      passthrough_fingers: BTreeSet<u64>,
      custom_fingers: BTreeMap<u64, String>,
-@@ -252,6 +255,7 @@ impl Default for TouchControls {
+@@ -250,6 +253,7 @@ impl Default for TouchControls {
              in_inventory: false,
              goy_rendered_by_ui: false,
              editor: None,
@@ -29,7 +29,7 @@ index e98a45bc18..f45970bebe 100644
              custom_fingers: BTreeMap::new(),
 diff --git a/crates/horizon-client-render/src/android_controls/amber_macro.rs b/crates/horizon-client-render/src/android_controls/amber_macro.rs
 new file mode 100644
-index 0000000000..6d1b360e6e
+index 0000000000000000000000000000000000000000..6d1b360e6ec0512b25d28cb380fcacab86586d30
 --- /dev/null
 +++ b/crates/horizon-client-render/src/android_controls/amber_macro.rs
 @@ -0,0 +1,640 @@
@@ -674,10 +674,10 @@ index 0000000000..6d1b360e6e
 +    }
 +}
 diff --git a/crates/horizon-client-render/src/android_controls/custom.rs b/crates/horizon-client-render/src/android_controls/custom.rs
-index e066e6d296..1547b08662 100644
+index 134bb88bdb416244777addec8fc28d30ae6003f7..08d7bfd74726197f420681612b063a2d8993a062 100644
 --- a/crates/horizon-client-render/src/android_controls/custom.rs
 +++ b/crates/horizon-client-render/src/android_controls/custom.rs
-@@ -49,6 +49,7 @@ impl CustomButton {
+@@ -44,6 +44,7 @@ impl CustomButton {
              || token
                  .strip_prefix("action:")
                  .is_some_and(|name| crate::keybinds::MAPPINGS.iter().any(|m| m.0 == name))
@@ -685,7 +685,7 @@ index e066e6d296..1547b08662 100644
      }
      pub fn is_keyboard_binding(token: &str) -> bool {
          !token.is_empty()
-@@ -132,6 +133,9 @@ impl CustomButton {
+@@ -127,6 +128,9 @@ impl CustomButton {
  }
  
  pub fn friendly_token_name(token: &str) -> String {
@@ -695,7 +695,7 @@ index e066e6d296..1547b08662 100644
      match token {
          "" | "key.keyboard.unknown" => "Unassigned".into(),
          "key.mouse.left" => "LMB (Attack)".into(),
-@@ -523,7 +527,8 @@ impl TouchControls {
+@@ -506,7 +510,8 @@ impl TouchControls {
              let [nx, ny, nw, nh] = p.rect(self.aspect());
              let rect = [nx * b.width, ny * b.height, nw * b.width, nh * b.height];
              let held = self.custom_fingers.values().any(|key| *key == button.key);
@@ -705,11 +705,34 @@ index e066e6d296..1547b08662 100644
              let pressed = held || toggled;
              let base_opacity = if self.editor.is_some() {
                  p.opacity.max(0.25)
+diff --git a/crates/horizon-client/src/android_amber_sidebar.rs b/crates/horizon-client/src/android_amber_sidebar.rs
+index 681242a66579b0bd78daee53ef4633e1419a1900..9f9b9f165c6b3343916a5a01b987e285eed043a0 100644
+--- a/crates/horizon-client/src/android_amber_sidebar.rs
++++ b/crates/horizon-client/src/android_amber_sidebar.rs
+@@ -509,7 +509,7 @@ impl TouchUi {
+             }
+             if contains(g.exit, p) {
+                 if self.amber_exit_armed {
+-                    return Some(InGameMenuAction::ForceKill);
++                    return Some(InGameMenuAction::AmberExit);
+                 }
+                 self.amber_exit_armed = true;
+                 return Some(InGameMenuAction::Close);
 diff --git a/crates/horizon-client/src/android_control_ui.rs b/crates/horizon-client/src/android_control_ui.rs
-index 99fd660d61..be9e8385ee 100644
+index 427a0fe8f27490bc4b6d7ef90eb1d97ffe3038e4..89e579410e5034c3640b7b9a59d0eda1762378fc 100644
 --- a/crates/horizon-client/src/android_control_ui.rs
 +++ b/crates/horizon-client/src/android_control_ui.rs
-@@ -1671,7 +1671,7 @@ pub fn draw_goy_hud(
+@@ -194,6 +194,9 @@ pub enum InGameMenuAction {
+     OpenKeyboard,
+     /// Kill the game process now (no save, no shutdown sequence).
+     ForceKill,
++    /// AmberLauncher: the sidebar's exit. The world is saved as Quit saves it, then the game closes
++    /// and Amber is on screen again.
++    AmberExit,
+     /// Open the game's log folder in the system file manager.
+     OpenLogs,
+     /// The naming field of a preset dialog was tapped: show the system keyboard.
+@@ -1705,7 +1708,7 @@ pub fn draw_goy_hud(
              tok == custom.key
                  || (!custom.second_key.is_empty() && tok == custom.second_key)
                  || (!custom.third_key.is_empty() && tok == custom.third_key)
@@ -718,11 +741,72 @@ index 99fd660d61..be9e8385ee 100644
          let is_vmouse_on = custom.key == "mouse.virtual.toggle" && virtual_mouse;
          let held = is_active_token && !p.toggleable;
          let toggled = (is_active_token && p.toggleable) || is_vmouse_on;
-diff --git a/crates/horizon-client/src/game/starling/mobile_controls/mod.rs b/crates/horizon-client/src/game/starling/mobile_controls/mod.rs
-index a7f389c791..b794c9c9c8 100644
---- a/crates/horizon-client/src/game/starling/mobile_controls/mod.rs
-+++ b/crates/horizon-client/src/game/starling/mobile_controls/mod.rs
-@@ -815,6 +815,67 @@ impl Game<'_> {
+@@ -4550,6 +4553,25 @@ fn draw_m3_swatch_chip(
+     }
+ }
+ 
++/// AmberLauncher: horizontal center (0..1) of the control being edited, written by the drawing so the touch code
++/// docks the inspector on the same side. `0x3F00_0000` is `0.5f32`.
++static INSPECTOR_SELECTED_X: std::sync::atomic::AtomicU32 =
++    std::sync::atomic::AtomicU32::new(0x3F00_0000);
++
++/// AmberLauncher: the inspector panel `(dw, dh, dx, dy)`, docked to the side opposite the selected control (like
++/// Amber's control editor) so the control being edited stays visible. Shared by drawing and touch.
++fn inspector_rect(w: f32, h: f32) -> (f32, f32, f32, f32) {
++    let sel_x = f32::from_bits(INSPECTOR_SELECTED_X.load(std::sync::atomic::Ordering::Relaxed));
++    let dw = (w * 0.52).clamp(350.0, 640.0);
++    let dh = (h - 12.0).clamp(256.0, 384.0);
++    let dx = if sel_x >= 0.5 {
++        8.0
++    } else {
++        (w - dw - 8.0).max(0.0)
++    };
++    (dw, dh, dx, (h - dh) * 0.5)
++}
++
+ pub fn draw_hud_editor(
+     tc: &crate::android_controls::TouchControls,
+     b: &mut HudBatch,
+@@ -5006,11 +5028,17 @@ pub fn draw_hud_editor(
+ 
+     // 8. Component Property Inspector Dialog — Studio Layout matching `90511.png` (when ed.props_open == true)
+     if ed.props_open {
+-        ui.fill(0.0, 0.0, w, h, rgba(4, 7, 15, 208));
+-        let dw = (w - 16.0).clamp(350.0, 640.0);
+-        let dh = (h - 12.0).clamp(256.0, 384.0);
+-        let dx = (w - dw) * 0.5;
+-        let dy = (h - dh) * 0.5;
++        // AmberLauncher: a light scrim, so the control being edited stays visible next to the docked panel.
++        ui.fill(0.0, 0.0, w, h, rgba(4, 7, 15, 70));
++        let sel_x = if let Some(index) = ed.selected_custom {
++            tc.custom_placement(index).center[0]
++        } else if let Some(control) = ed.selected {
++            tc.placement(control).center[0]
++        } else {
++            0.5
++        };
++        INSPECTOR_SELECTED_X.store(sel_x.to_bits(), std::sync::atomic::Ordering::Relaxed);
++        let (dw, dh, dx, dy) = inspector_rect(w, h);
+ 
+         // Material Design 3 Expressive Tonal Surface Palette synchronized with active theme
+         let st_outer = theme.bg_solid;
+@@ -7274,10 +7302,7 @@ pub fn touch_hud_editor(
+ 
+         // 3. If Component Property Inspector Dialog is open (Studio Layout matching `90511.png`):
+         if ed.props_open {
+-            let dw = (w - 16.0).clamp(350.0, 640.0);
+-            let dh = (h - 12.0).clamp(256.0, 384.0);
+-            let dx = (w - dw) * 0.5;
+-            let dy = (h - dh) * 0.5;
++            let (dw, dh, dx, dy) = inspector_rect(w, h);
+ 
+             // Close via top-left [X] button, top-right [✓ Done] button, or outside tap
+             if inside([dx + 12.0, dy + 9.0, 26.0, 26.0])
+diff --git a/crates/horizon-client/src/game/mobile_controls.rs b/crates/horizon-client/src/game/mobile_controls.rs
+index a0e10b0ce327196467b7b1e89797676e46559e79..1189653169b2b755b3c604297ca5786323b519b8 100644
+--- a/crates/horizon-client/src/game/mobile_controls.rs
++++ b/crates/horizon-client/src/game/mobile_controls.rs
+@@ -777,6 +777,67 @@ impl Game<'_> {
          for (name, down) in self.mobile.controls.key_events() {
              self.android_custom_token_edge(&name, down);
          }
@@ -790,7 +874,7 @@ index a7f389c791..b794c9c9c8 100644
      }
  
      pub(super) fn android_custom_token_edge(&mut self, token: &str, down: bool) {
-@@ -882,6 +943,10 @@ impl Game<'_> {
+@@ -844,6 +905,10 @@ impl Game<'_> {
                  return;
              }
          }
@@ -801,3 +885,19 @@ index a7f389c791..b794c9c9c8 100644
          if let Some(mapping) = name.strip_prefix("action:") {
              if mapping == "key.sneak" || mapping == "key.sprint" {
                  let slot = usize::from(mapping == "key.sprint");
+@@ -1600,6 +1665,15 @@ impl Game<'_> {
+                     let _ = self.mobile.controls.settings.save();
+                     std::process::exit(0);
+                 }
++                // AmberLauncher: save first, never kill the process with an unsaved world.
++                InGameMenuAction::AmberExit => {
++                    let _ = self.mobile.controls.settings.save();
++                    if self.title.is_some() || self.player.is_none() {
++                        events.exit();
++                    } else {
++                        self.begin_closing_save(true)?;
++                    }
++                }
+                 InGameMenuAction::OpenLogs => {
+                     // Logs are private to the app; the SAF provider shares the Reports
+                     // folder the diagnostics exporter writes into.

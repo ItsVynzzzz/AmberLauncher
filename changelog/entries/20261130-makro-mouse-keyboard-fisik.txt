@@ -1,25 +1,25 @@
 # judul: Makro bisa dijalankan dari mouse dan keyboard fisik
 [id]
 + Pengaturan > Kontrol > Makro mouse dan keyboard: makro (Klik cepat/CPS booster, Kombinasi, Urutan Aksi, Ketik chat) kini bisa dijalankan dari klik mouse atau tombol keyboard fisik, tidak hanya dari tombol di layar. Pilih pemicunya (klik kiri, kanan, tengah, atau satu tombol keyboard), lalu atur isi makronya.
-~ Klik atau tombol yang menjadi pemicu tidak diteruskan ke game, dan makro hanya jalan saat bermain (tidak di menu, inventori, atau chat). Makro berhenti otomatis saat menu launcher dibuka atau layar kehilangan fokus. Belum berlaku di mesin Rust dan Starling.
+~ Klik atau tombol yang menjadi pemicu tidak diteruskan ke game, dan makro hanya jalan saat bermain (tidak di menu, inventori, atau chat). Makro berhenti otomatis saat menu launcher dibuka atau layar kehilangan fokus. Belum berlaku di mesin Rust.
 [en]
 + Settings > Controls > Mouse and keyboard macros: macros (Fast click/CPS booster, Combo, Action Sequence, Type chat) can now run from a physical mouse click or keyboard key, not only from on-screen buttons. Choose the trigger (left, right, or middle click, or one keyboard key), then set up what the macro does.
-~ A click or key used as a trigger is not passed on to the game, and macros only run while playing (not in menus, inventory, or chat). Macros stop automatically when the launcher menu opens or the screen loses focus. Not available on the Rust and Starling engines yet.
+~ A click or key used as a trigger is not passed on to the game, and macros only run while playing (not in menus, inventory, or chat). Macros stop automatically when the launcher menu opens or the screen loses focus. Not available on the Rust engine yet.
 [es]
 + Ajustes > Controles > Macros de ratón y teclado: las macros (Clic rápido/CPS booster, Combinación, Secuencia de acciones, Escribir en el chat) ahora se pueden ejecutar desde un clic del ratón o una tecla del teclado físico, no solo desde los botones de la pantalla. Elige el disparador (clic izquierdo, derecho o central, o una tecla del teclado) y luego configura lo que hace la macro.
-~ El clic o la tecla que sirve de disparador no se envía al juego, y las macros solo funcionan mientras juegas (no en menús, inventario ni chat). Las macros se detienen solas al abrir el menú del launcher o al perder el foco la pantalla. Todavía no están disponibles en los motores Rust y Starling.
+~ El clic o la tecla que sirve de disparador no se envía al juego, y las macros solo funcionan mientras juegas (no en menús, inventario ni chat). Las macros se detienen solas al abrir el menú del launcher o al perder el foco la pantalla. Todavía no están disponibles en el motor Rust.
 [fil]
 + Settings > Controls > Mga macro ng mouse at keyboard: puwede nang patakbuhin ang mga macro (Mabilis na click/CPS booster, Combo, Sunod-sunod na aksyon, Mag-type sa chat) mula sa click ng pisikal na mouse o key ng keyboard, hindi lang sa mga button sa screen. Piliin ang trigger (left, right, o middle click, o isang key ng keyboard), saka ayusin kung ano ang ginagawa ng macro.
-~ Ang click o key na ginamit bilang trigger ay hindi ipinapasa sa game, at tumatakbo lang ang mga macro habang naglalaro (hindi sa mga menu, inventory, o chat). Kusang humihinto ang mga macro kapag binuksan ang menu ng launcher o nawalan ng focus ang screen. Hindi pa available sa mga engine na Rust at Starling.
+~ Ang click o key na ginamit bilang trigger ay hindi ipinapasa sa game, at tumatakbo lang ang mga macro habang naglalaro (hindi sa mga menu, inventory, o chat). Kusang humihinto ang mga macro kapag binuksan ang menu ng launcher o nawalan ng focus ang screen. Hindi pa available sa engine na Rust.
 [pt]
 + Configurações > Controles > Macros de mouse e teclado: as macros (Clique rápido/CPS booster, Combinação, Sequência de ações, Digitar no chat) agora podem ser executadas por um clique do mouse ou uma tecla do teclado físico, e não só pelos botões na tela. Escolha o gatilho (clique esquerdo, direito ou do meio, ou uma tecla do teclado) e depois configure o que a macro faz.
-~ O clique ou a tecla usada como gatilho não é repassada ao jogo, e as macros só funcionam durante o jogo (não em menus, inventário ou chat). As macros param sozinhas quando o menu do launcher é aberto ou a tela perde o foco. Ainda não disponível nos motores Rust e Starling.
+~ O clique ou a tecla usada como gatilho não é repassada ao jogo, e as macros só funcionam durante o jogo (não em menus, inventário ou chat). As macros param sozinhas quando o menu do launcher é aberto ou a tela perde o foco. Ainda não disponível no motor Rust.
 [th]
 + การตั้งค่า > การควบคุม > มาโครเมาส์และคีย์บอร์ด: ตอนนี้รันมาโคร (คลิกเร็ว/CPS booster, คอมโบ, ลำดับการกระทำ, พิมพ์แชท) ได้จากการคลิกเมาส์หรือปุ่มคีย์บอร์ดจริง ไม่ใช่แค่ปุ่มบนหน้าจอ เลือกตัวกระตุ้น (คลิกซ้าย คลิกขวา คลิกกลาง หรือปุ่มคีย์บอร์ดหนึ่งปุ่ม) แล้วตั้งค่าว่ามาโครจะทำอะไร
-~ การคลิกหรือปุ่มที่ใช้เป็นตัวกระตุ้นจะไม่ถูกส่งต่อไปยังเกม และมาโครทำงานเฉพาะตอนเล่นเกม (ไม่ใช่ในเมนู ช่องเก็บของ หรือแชท) มาโครจะหยุดเองเมื่อเปิดเมนูของแลนเชอร์หรือหน้าจอเสียโฟกัส ยังใช้กับเอนจิน Rust และ Starling ไม่ได้
+~ การคลิกหรือปุ่มที่ใช้เป็นตัวกระตุ้นจะไม่ถูกส่งต่อไปยังเกม และมาโครทำงานเฉพาะตอนเล่นเกม (ไม่ใช่ในเมนู ช่องเก็บของ หรือแชท) มาโครจะหยุดเองเมื่อเปิดเมนูของแลนเชอร์หรือหน้าจอเสียโฟกัส ยังใช้กับเอนจิน Rust ไม่ได้
 [vi]
 + Cài đặt > Điều khiển > Macro chuột và bàn phím: macro (Nhấp nhanh/CPS booster, Tổ hợp, Chuỗi hành động, Gõ chat) giờ có thể chạy từ cú nhấp chuột hoặc phím bàn phím thật, không chỉ từ các nút trên màn hình. Chọn phím kích hoạt (nhấp chuột trái, phải, giữa hoặc một phím bàn phím), rồi thiết lập macro sẽ làm gì.
-~ Cú nhấp hoặc phím dùng làm phím kích hoạt không được chuyển tiếp cho game, và macro chỉ chạy khi đang chơi (không chạy trong menu, kho đồ hay chat). Macro tự dừng khi mở menu launcher hoặc màn hình mất tiêu điểm. Chưa dùng được trên engine Rust và Starling.
+~ Cú nhấp hoặc phím dùng làm phím kích hoạt không được chuyển tiếp cho game, và macro chỉ chạy khi đang chơi (không chạy trong menu, kho đồ hay chat). Macro tự dừng khi mở menu launcher hoặc màn hình mất tiêu điểm. Chưa dùng được trên engine Rust.
 [zh]
 + 设置 > 控制 > 鼠标与键盘宏：宏（快速点击/CPS booster、组合键、动作序列、输入聊天）现在可以通过实体鼠标点击或键盘按键运行，不再只能用屏幕上的按钮。先选择触发键（鼠标左键、右键、中键，或键盘上的一个按键），再设置宏要做什么。
-~ 用作触发键的点击或按键不会传给游戏，宏只在游戏进行中运行（菜单、物品栏和聊天中不运行）。打开启动器菜单或屏幕失去焦点时，宏会自动停止。暂不支持 Rust 和 Starling 引擎。
+~ 用作触发键的点击或按键不会传给游戏，宏只在游戏进行中运行（菜单、物品栏和聊天中不运行）。打开启动器菜单或屏幕失去焦点时，宏会自动停止。暂不支持 Rust 引擎。

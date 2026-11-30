@@ -128,26 +128,26 @@ install_profile.json tidak ada di installer {0}	Thiếu install_profile.json tro
 versionInfo tidak ada di installer {0}	Thiếu versionInfo trong trình cài đặt {0}
 {0} tidak ada di installer {1}	Thiếu {0} trong trình cài đặt {1}
 Tidak ada versi {0} yang didukung	Không có phiên bản {0} nào được hỗ trợ
-Starling tidak lagi menjalankan mod WebAssembly (mod.wasm). Mod ini harus dibuat ulang sebagai mod native (.hnmod).	Starling không còn chạy mod WebAssembly (mod.wasm). Cần tạo lại mod này thành mod native (.hnmod).
-Ini bukan mod native yang bisa dibaca Starling: horizon-native.json tidak ada atau tidak sah.	Đây không phải mod native mà Starling đọc được: thiếu horizon-native.json hoặc file không hợp lệ.
+Rust tidak lagi menjalankan mod WebAssembly (mod.wasm). Mod ini harus dibuat ulang sebagai mod native (.hnmod).	Rust không còn chạy mod WebAssembly (mod.wasm). Cần tạo lại mod này thành mod native (.hnmod).
+Ini bukan mod native yang bisa dibaca Rust: horizon-native.json tidak ada atau tidak sah.	Đây không phải mod native mà Rust đọc được: thiếu horizon-native.json hoặc file không hợp lệ.
 Mod native tidak dihidupkan dari sini: buka Options > Mods di dalam game lalu pilih Compile supaya mod masuk ke game.	Mod native không được bật từ đây: hãy mở Options > Mods trong game rồi chọn Compile để mod được đưa vào game.
-Mod native (.hnmod) hanya didukung mesin Starling. Buat instance Starling untuk memakainya.	Mod native (.hnmod) chỉ được engine Starling hỗ trợ. Hãy tạo instance Starling để dùng.
+Mod native (.hnmod) hanya didukung mesin Rust. Buat instance Rust untuk memakainya.	Mod native (.hnmod) chỉ được engine Rust hỗ trợ. Hãy tạo instance Rust để dùng.
 Mod native (.hnmod). Belum ikut di game: buka Options > Mods di dalam game lalu pilih Compile.	Mod native (.hnmod). Chưa có trong game: hãy mở Options > Mods trong game rồi chọn Compile.
-Modul native bawaan Starling. Pengaturannya ada di Options > Mods dalam game.	Module native có sẵn của Starling. Cài đặt của nó nằm ở Options > Mods trong game.
-Starling hanya tersedia untuk HP 64-bit (arm64).	Starling chỉ có trên điện thoại 64-bit (arm64).
-Starling belum disertakan di build ini. Cara menambahkannya ada di docs/rust-engine.md.	Bản build này chưa có Starling. Cách thêm được ghi trong docs/rust-engine.md.
-Starling baru mendukung akun Offline dan Microsoft. Pilih salah satunya di tab Akun.	Hiện Starling chỉ hỗ trợ tài khoản Offline và Microsoft. Hãy chọn một trong hai ở tab Tài khoản.
-Nama akun offline untuk Starling harus 1 sampai 16 huruf, angka, atau garis bawah. Buat akun offline baru di tab Akun.	Tên tài khoản offline cho Starling phải dài từ 1 đến 16 ký tự: chữ cái, chữ số hoặc dấu gạch dưới. Hãy tạo tài khoản offline mới ở tab Tài khoản.
-Pertama kali dibuka: layar Starling menyiapkan game (unduhan sekitar 500 MiB). Ikuti layarnya sampai selesai.	Lần mở đầu tiên: màn hình Starling sẽ chuẩn bị game (tải khoảng 500 MiB). Hãy làm theo màn hình cho đến khi xong.
-Starling gagal dibuka: {0}	Không mở được Starling: {0}
+Modul native bawaan Rust. Pengaturannya ada di Options > Mods dalam game.	Module native có sẵn của Rust. Cài đặt của nó nằm ở Options > Mods trong game.
+Rust hanya tersedia untuk HP 64-bit (arm64).	Rust chỉ có trên điện thoại 64-bit (arm64).
+Rust belum disertakan di build ini. Cara menambahkannya ada di docs/rust-engine.md.	Bản build này chưa có Rust. Cách thêm được ghi trong docs/rust-engine.md.
+Rust baru mendukung akun Offline dan Microsoft. Pilih salah satunya di tab Akun.	Hiện Rust chỉ hỗ trợ tài khoản Offline và Microsoft. Hãy chọn một trong hai ở tab Tài khoản.
+Nama akun offline untuk Rust harus 1 sampai 16 huruf, angka, atau garis bawah. Buat akun offline baru di tab Akun.	Tên tài khoản offline cho Rust phải dài từ 1 đến 16 ký tự: chữ cái, chữ số hoặc dấu gạch dưới. Hãy tạo tài khoản offline mới ở tab Tài khoản.
+Pertama kali dibuka: layar Rust menyiapkan game (unduhan sekitar 500 MiB). Ikuti layarnya sampai selesai.	Lần mở đầu tiên: màn hình Rust sẽ chuẩn bị game (tải khoảng 500 MiB). Hãy làm theo màn hình cho đến khi xong.
+Rust gagal dibuka: {0}	Không mở được Rust: {0}
 Folder akun mesin tidak bisa dibuat	Không tạo được thư mục tài khoản của engine
 {0} tidak bisa disimpan	Không lưu được {0}
-Patokan berkas Starling tidak tersedia di aplikasi ini.	Ứng dụng này không có tệp tham chiếu của Starling.
-Folder data Starling tidak bisa dibuat.	Không tạo được thư mục dữ liệu của Starling.
+Patokan berkas Rust tidak tersedia di aplikasi ini.	Ứng dụng này không có tệp tham chiếu của Rust.
+Folder data Rust tidak bisa dibuat.	Không tạo được thư mục dữ liệu của Rust.
 Berkas versi {0} dari Mojang tidak valid.	Tệp phiên bản {0} từ Mojang không hợp lệ.
 Berkas versi {0} tidak mendaftar unduhan.	Tệp phiên bản {0} không liệt kê bản tải nào.
 Berkas versi {0} tidak mendaftar unduhan {1}.	Tệp phiên bản {0} không liệt kê bản tải {1}.
-Berkas versi {0} memuat jar {1} yang lain dari yang dipatok Starling.	Tệp phiên bản {0} chứa jar {1} khác với jar mà Starling mong đợi.
+Berkas versi {0} memuat jar {1} yang lain dari yang dipatok Rust.	Tệp phiên bản {0} chứa jar {1} khác với jar mà Rust mong đợi.
 Berkas versi {0} tidak mendaftar indeks aset.	Tệp phiên bản {0} không liệt kê asset index.
 Nama indeks aset tidak valid.	Tên asset index không hợp lệ.
 Indeks aset dari Mojang tidak valid.	Asset index từ Mojang không hợp lệ.
@@ -231,7 +231,7 @@ Nama harus 3-16 karakter: huruf, angka, atau garis bawah (_)	Tên dài 3-16 ký 
 Nama harus 3-16 karakter: huruf, angka, atau garis bawah (_).	Tên dài 3-16 ký tự: chữ cái, chữ số hoặc dấu gạch dưới (_).
 Akun offline tidak butuh login. Tidak bisa masuk server premium (online-mode), dan skin kustom biasanya hanya terlihat olehmu. Mengganti nama dianggap pemain baru di server, jadi inventori dan progres tidak ikut.	Tài khoản offline không cần đăng nhập. Không vào được máy chủ premium (online-mode), và skin tùy chỉnh thường chỉ mình bạn thấy. Đổi tên được tính là người chơi mới trên máy chủ, nên túi đồ và tiến trình không được giữ lại.
 Kategori Semua \u2304	Danh mục Tất cả ⌄
-Hanya mendukung Minecraft {0}. Pertama kali dibuka, layar Starling menyiapkan game (unduhan sekitar 500 MiB). Mesin ini terpisah dari Horizon, dengan shader, mod, dan menu miliknya sendiri.	Chỉ hỗ trợ Minecraft {0}. Lần mở đầu tiên, màn hình Starling sẽ chuẩn bị game (tải khoảng 500 MiB). Engine này tách biệt với Horizon, có shader, mod và menu riêng.
+Hanya mendukung Minecraft {0}. Pertama kali dibuka, layar Rust menyiapkan game (unduhan sekitar 500 MiB). Mesin ini terpisah dari Horizon, dengan shader, mod, dan menu miliknya sendiri.	Chỉ hỗ trợ Minecraft {0}. Lần mở đầu tiên, màn hình Rust sẽ chuẩn bị game (tải khoảng 500 MiB). Engine này tách biệt với Horizon, có shader, mod và menu riêng.
 Gagal menyiapkan folder sementara	Không chuẩn bị được thư mục tạm
 Gagal membaca berkas	Không đọc được tệp
 Gagal memasang {0}	Cài {0} thất bại
@@ -240,7 +240,7 @@ terlalu besar	quá lớn
 tambah aksi	thêm hành động
 Memuat data dari {0}...	Đang tải dữ liệu từ {0}...
 Gagal memuat dari {0}	Tải từ {0} thất bại
-Mod Starling: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Starling. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	Mod Starling: .hmod (nội dung, hoặc có mã native) và .hnmod (mod native), không phải file .jar của Fabric hay Forge. Mod WebAssembly (mod.wasm) không còn chạy trên Starling. Mod .hnmod chỉ có hiệu lực trong game sau khi được biên dịch từ trong game (Options > Mods > Compile). Các module có sẵn được bật bằng công tắc trong danh sách.
+Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	Mod Rust: .hmod (nội dung, hoặc có mã native) và .hnmod (mod native), không phải file .jar của Fabric hay Forge. Mod WebAssembly (mod.wasm) không còn chạy trên Rust. Mod .hnmod chỉ có hiệu lực trong game sau khi được biên dịch từ trong game (Options > Mods > Compile). Các module có sẵn được bật bằng công tắc trong danh sách.
 Menggeser jari dari satu tombol ke tombol lain (mis. dari W ke D) langsung menekan tombol yang dilewati, tanpa mengangkat jari. Tombol pukul dan pakai tidak ikut.	Trượt ngón tay từ nút này sang nút khác (ví dụ từ W sang D) sẽ nhấn các nút ở giữa mà không cần nhấc tay. Nút tấn công và dùng không nằm trong số đó.
 Discord Rich Presence saat bermain	Discord Rich Presence khi chơi
 Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.	Hiển thị AmberLauncher cùng phiên bản Minecraft và loader (hoặc engine Rust) trên hồ sơ Discord của bạn khi chơi. Tên instance và tài khoản của bạn không được chia sẻ. Cần ứng dụng Discord đã cài và đã đăng nhập trên điện thoại này; không dùng thông tin đăng nhập hay token. Không dành cho người dùng dưới 13 tuổi. Có hiệu lực từ lần chơi tiếp theo.

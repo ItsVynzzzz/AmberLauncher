@@ -128,26 +128,26 @@ install_profile.json tidak ada di installer {0}	O install_profile.json não exis
 versionInfo tidak ada di installer {0}	O versionInfo não existe no instalador do {0}
 {0} tidak ada di installer {1}	{0} não existe no instalador do {1}
 Tidak ada versi {0} yang didukung	Nenhuma versão compatível do {0}
-Starling tidak lagi menjalankan mod WebAssembly (mod.wasm). Mod ini harus dibuat ulang sebagai mod native (.hnmod).	O Starling não executa mais mods WebAssembly (mod.wasm). Este mod precisa ser refeito como mod nativo (.hnmod).
-Ini bukan mod native yang bisa dibaca Starling: horizon-native.json tidak ada atau tidak sah.	Este não é um mod nativo que o Starling consiga ler: o horizon-native.json está ausente ou inválido.
+Rust tidak lagi menjalankan mod WebAssembly (mod.wasm). Mod ini harus dibuat ulang sebagai mod native (.hnmod).	O Rust não executa mais mods WebAssembly (mod.wasm). Este mod precisa ser refeito como mod nativo (.hnmod).
+Ini bukan mod native yang bisa dibaca Rust: horizon-native.json tidak ada atau tidak sah.	Este não é um mod nativo que o Rust consiga ler: o horizon-native.json está ausente ou inválido.
 Mod native tidak dihidupkan dari sini: buka Options > Mods di dalam game lalu pilih Compile supaya mod masuk ke game.	Mods nativos não são ativados por aqui: abra Options > Mods dentro do jogo e escolha Compile para o mod entrar no jogo.
-Mod native (.hnmod) hanya didukung mesin Starling. Buat instance Starling untuk memakainya.	Mods nativos (.hnmod) só são compatíveis com o motor Starling. Crie uma instância do Starling para usá-los.
+Mod native (.hnmod) hanya didukung mesin Rust. Buat instance Rust untuk memakainya.	Mods nativos (.hnmod) só são compatíveis com o motor Rust. Crie uma instância do Rust para usá-los.
 Mod native (.hnmod). Belum ikut di game: buka Options > Mods di dalam game lalu pilih Compile.	Mod nativo (.hnmod). Ainda não está no jogo: abra Options > Mods dentro do jogo e escolha Compile.
-Modul native bawaan Starling. Pengaturannya ada di Options > Mods dalam game.	Módulo nativo integrado do Starling. As configurações dele ficam em Options > Mods dentro do jogo.
-Starling hanya tersedia untuk HP 64-bit (arm64).	O Starling só está disponível em celulares de 64 bits (arm64).
-Starling belum disertakan di build ini. Cara menambahkannya ada di docs/rust-engine.md.	O Starling não está incluído nesta versão. Como adicioná-lo está descrito em docs/rust-engine.md.
-Starling baru mendukung akun Offline dan Microsoft. Pilih salah satunya di tab Akun.	Por enquanto o Starling só aceita contas offline e Microsoft. Escolha uma delas na aba Contas.
-Nama akun offline untuk Starling harus 1 sampai 16 huruf, angka, atau garis bawah. Buat akun offline baru di tab Akun.	O nome da conta offline para o Starling deve ter de 1 a 16 letras, números ou sublinhados. Crie uma nova conta offline na aba Contas.
-Pertama kali dibuka: layar Starling menyiapkan game (unduhan sekitar 500 MiB). Ikuti layarnya sampai selesai.	Primeira abertura: a tela do Starling prepara o jogo (download de cerca de 500 MiB). Siga a tela até terminar.
-Starling gagal dibuka: {0}	Falha ao abrir o Starling: {0}
+Modul native bawaan Rust. Pengaturannya ada di Options > Mods dalam game.	Módulo nativo integrado do Rust. As configurações dele ficam em Options > Mods dentro do jogo.
+Rust hanya tersedia untuk HP 64-bit (arm64).	O Rust só está disponível em celulares de 64 bits (arm64).
+Rust belum disertakan di build ini. Cara menambahkannya ada di docs/rust-engine.md.	O Rust não está incluído nesta versão. Como adicioná-lo está descrito em docs/rust-engine.md.
+Rust baru mendukung akun Offline dan Microsoft. Pilih salah satunya di tab Akun.	Por enquanto o Rust só aceita contas offline e Microsoft. Escolha uma delas na aba Contas.
+Nama akun offline untuk Rust harus 1 sampai 16 huruf, angka, atau garis bawah. Buat akun offline baru di tab Akun.	O nome da conta offline para o Rust deve ter de 1 a 16 letras, números ou sublinhados. Crie uma nova conta offline na aba Contas.
+Pertama kali dibuka: layar Rust menyiapkan game (unduhan sekitar 500 MiB). Ikuti layarnya sampai selesai.	Primeira abertura: a tela do Rust prepara o jogo (download de cerca de 500 MiB). Siga a tela até terminar.
+Rust gagal dibuka: {0}	Falha ao abrir o Rust: {0}
 Folder akun mesin tidak bisa dibuat	Não foi possível criar a pasta de contas do motor
 {0} tidak bisa disimpan	Não foi possível salvar {0}
-Patokan berkas Starling tidak tersedia di aplikasi ini.	A referência de arquivos do Starling não está disponível neste app.
-Folder data Starling tidak bisa dibuat.	Não foi possível criar a pasta de dados do Starling.
+Patokan berkas Rust tidak tersedia di aplikasi ini.	A referência de arquivos do Rust não está disponível neste app.
+Folder data Rust tidak bisa dibuat.	Não foi possível criar a pasta de dados do Rust.
 Berkas versi {0} dari Mojang tidak valid.	O arquivo de versão {0} da Mojang não é válido.
 Berkas versi {0} tidak mendaftar unduhan.	O arquivo de versão {0} não lista nenhum download.
 Berkas versi {0} tidak mendaftar unduhan {1}.	O arquivo de versão {0} não lista o download {1}.
-Berkas versi {0} memuat jar {1} yang lain dari yang dipatok Starling.	O arquivo de versão {0} contém um jar {1} diferente do esperado pelo Starling.
+Berkas versi {0} memuat jar {1} yang lain dari yang dipatok Rust.	O arquivo de versão {0} contém um jar {1} diferente do esperado pelo Rust.
 Berkas versi {0} tidak mendaftar indeks aset.	O arquivo de versão {0} não lista um índice de recursos.
 Nama indeks aset tidak valid.	O nome do índice de recursos não é válido.
 Indeks aset dari Mojang tidak valid.	O índice de recursos da Mojang não é válido.
@@ -231,7 +231,7 @@ Nama harus 3-16 karakter: huruf, angka, atau garis bawah (_)	O nome deve ter de 
 Nama harus 3-16 karakter: huruf, angka, atau garis bawah (_).	O nome deve ter de 3 a 16 caracteres: letras, números ou sublinhados (_).
 Akun offline tidak butuh login. Tidak bisa masuk server premium (online-mode), dan skin kustom biasanya hanya terlihat olehmu. Mengganti nama dianggap pemain baru di server, jadi inventori dan progres tidak ikut.	Contas offline não precisam de login. Elas não entram em servidores premium (online-mode), e skins personalizadas normalmente só aparecem para você. Mudar o nome conta como um jogador novo no servidor, então inventário e progresso não são mantidos.
 Kategori Semua \u2304	Categoria Todas ⌄
-Hanya mendukung Minecraft {0}. Pertama kali dibuka, layar Starling menyiapkan game (unduhan sekitar 500 MiB). Mesin ini terpisah dari Horizon, dengan shader, mod, dan menu miliknya sendiri.	Só é compatível com o Minecraft {0}. Na primeira abertura, a tela do Starling prepara o jogo (download de cerca de 500 MiB). Este motor é separado do Horizon, com shaders, mods e menus próprios.
+Hanya mendukung Minecraft {0}. Pertama kali dibuka, layar Rust menyiapkan game (unduhan sekitar 500 MiB). Mesin ini terpisah dari Horizon, dengan shader, mod, dan menu miliknya sendiri.	Só é compatível com o Minecraft {0}. Na primeira abertura, a tela do Rust prepara o jogo (download de cerca de 500 MiB). Este motor é separado do Horizon, com shaders, mods e menus próprios.
 Gagal menyiapkan folder sementara	Não foi possível preparar a pasta temporária
 Gagal membaca berkas	Não foi possível ler o arquivo
 Gagal memasang {0}	Falha ao instalar {0}
@@ -240,7 +240,7 @@ terlalu besar	grande demais
 tambah aksi	adicionar ação
 Memuat data dari {0}...	Carregando dados de {0}...
 Gagal memuat dari {0}	Falha ao carregar de {0}
-Mod Starling: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Starling. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	Mods do Starling: .hmod (conteúdo, ou com código nativo) e .hnmod (mods nativos), não arquivos .jar do Fabric ou Forge. Mods WebAssembly (mod.wasm) não rodam mais no Starling. Os mods .hnmod só passam a valer no jogo depois de compilados de dentro do jogo (Options > Mods > Compile). Os módulos integrados são ativados pela chave na lista.
+Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	Mods do Rust: .hmod (conteúdo, ou com código nativo) e .hnmod (mods nativos), não arquivos .jar do Fabric ou Forge. Mods WebAssembly (mod.wasm) não rodam mais no Rust. Os mods .hnmod só passam a valer no jogo depois de compilados de dentro do jogo (Options > Mods > Compile). Os módulos integrados são ativados pela chave na lista.
 Menggeser jari dari satu tombol ke tombol lain (mis. dari W ke D) langsung menekan tombol yang dilewati, tanpa mengangkat jari. Tombol pukul dan pakai tidak ikut.	Deslizar o dedo de um botão para outro (por exemplo, de W para D) pressiona os botões do caminho sem levantar o dedo. Os botões de atacar e usar não entram.
 Discord Rich Presence saat bermain	Discord Rich Presence ao jogar
 Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.	Mostra o AmberLauncher junto com a versão do Minecraft e o loader (ou o motor Rust) no seu perfil do Discord enquanto você joga. O nome da instância e da conta não são compartilhados. Precisa do app do Discord instalado e com login feito neste celular; não usa login nem token. Não é para menores de 13 anos. Vale a partir do próximo jogo.

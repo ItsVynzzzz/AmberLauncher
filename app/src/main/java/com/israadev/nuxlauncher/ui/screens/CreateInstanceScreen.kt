@@ -829,7 +829,7 @@ private fun CiEngineNotice(status: StarlingEngine.Availability?) {
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Text(
-            text = "MESIN RUST (STARLING)",
+            text = "MESIN RUST",
             color = AmberUi.TextDim,
             fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
@@ -844,9 +844,9 @@ private fun CiEngineNotice(status: StarlingEngine.Availability?) {
         )
         Text(
             text = if (StarlingFiles.pins(LocalContext.current) != null) {
-                "Hanya mendukung Minecraft ${StarlingEngine.SUPPORTED_MC_VERSION}. Sumber daya game (sekitar 500 MiB) diunduh launcher lewat tombol UNDUH; sesudahnya Starling menyiapkannya di HP sekali saja."
+                "Hanya mendukung Minecraft ${StarlingEngine.SUPPORTED_MC_VERSION}. Sumber daya game (sekitar 500 MiB) diunduh launcher lewat tombol UNDUH; sesudahnya Rust menyiapkannya di HP sekali saja."
             } else {
-                "Hanya mendukung Minecraft ${StarlingEngine.SUPPORTED_MC_VERSION}. Pertama kali dibuka, layar Starling menyiapkan game (unduhan sekitar 500 MiB)."
+                "Hanya mendukung Minecraft ${StarlingEngine.SUPPORTED_MC_VERSION}. Pertama kali dibuka, layar Rust menyiapkan game (unduhan sekitar 500 MiB)."
             },
             color = AmberUi.TextDim,
             fontSize = 12.sp,

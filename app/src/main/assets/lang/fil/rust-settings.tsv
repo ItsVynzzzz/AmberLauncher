@@ -77,7 +77,7 @@ Mengirim laporan rekaman terakhir lewat aplikasi pilihanmu, misalnya untuk dilam
 Belum ada laporan performa. Nyalakan Rekam performa, mainkan sebentar, lalu coba lagi.	Wala pang performance report. I-on ang I-record ang performance, maglaro sandali, saka subukan ulit.
 Landscape	Landscape
 Portrait	Portrait
-# Pengaturan Amber untuk Starling
-Starling memakai sebagian pilihan	Ginagamit ng Starling ang ilan sa mga opsyong ito
-# Log dan rekaman performa Starling
-Instance Starling memakai Renderer, Skala resolusi, Batas pekerja chunk, Mode performa (hanya Hemat baterai), Kurangi animasi game, Sederhanakan daun, dan Rekam performa dari tab ini. Pilihan lain hanya untuk Horizon. Nilai yang diubah di dalam game Starling tetap dipakai sampai pilihannya diubah lagi di sini. Log dan diagnostik setiap sesi Starling tersimpan di Pengaturan > Log game.	Ginagamit ng mga Starling instance ang Renderer, Resolution scale, Limitasyon ng chunk worker, Performance mode (Battery saver lang), Bawasan ang mga animation ng game, Pasimplehin ang mga dahon, at I-record ang performance mula sa tab na ito. Para sa Horizon lang ang iba pang opsyon. Mananatiling may bisa ang halagang binago sa loob ng laro ng Starling hanggang baguhin muli ang opsyon dito. Ang log at diagnostics ng bawat Starling session ay naka-save sa Mga Setting > Mga log ng game.
+# Pengaturan Amber untuk Rust
+Rust memakai sebagian pilihan	Ginagamit ng Rust ang ilan sa mga opsyong ito
+# Log dan rekaman performa Rust
+Mesin Rust memakai Renderer, Skala resolusi, Batas pekerja chunk, Mode performa (hanya Hemat baterai), Kurangi animasi game, Sederhanakan daun, dan Rekam performa dari tab ini. Nilai yang diubah di dalam game Rust tetap dipakai sampai pilihannya diubah lagi di sini. Log dan diagnostik setiap sesi Rust tersimpan di Pengaturan > Log game.	Ginagamit ng mga Rust instance ang Renderer, Resolution scale, Limitasyon ng chunk worker, Performance mode (Battery saver lang), Bawasan ang mga animation ng game, Pasimplehin ang mga dahon, at I-record ang performance mula sa tab na ito. Mananatiling may bisa ang halagang binago sa loob ng laro ng Rust hanggang baguhin muli ang opsyon dito. Ang log at diagnostics ng bawat Rust session ay naka-save sa Mga Setting > Mga log ng game.

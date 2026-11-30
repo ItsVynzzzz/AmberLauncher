@@ -39,7 +39,7 @@ import org.json.JSONObject
  *
  * Sesi mesin Starling ([ENGINE_STARLING]) disimpan dengan cara yang sama, tetapi isinya disusun dari berkas milik mesin
  * (logs/latest.log, performance/, horizon-graphics.txt) dan dari riwayat Android tentang kenapa prosesnya berhenti,
- * karena mesinnya berjalan di proses :starling dan tidak menulis ke latestlog.txt milik launcher.
+ * karena mesinnya berjalan di proses :rust dan tidak menulis ke latestlog.txt milik launcher.
  *
  * Aman dipanggil dari proses game maupun proses launcher.
  */
@@ -358,7 +358,7 @@ object GameLogArchive {
             val home = StarlingEngine.engineHome(context)
             if (!home.isDirectory) return
             val game = HorizonContent.gameHome(home)
-            w.section("Mesin Rust (Starling)")
+            w.section("Mesin Rust")
 
             val config = File(home, "android-launcher.json")
             val shown = ArrayList<String>()
@@ -418,7 +418,7 @@ object GameLogArchive {
         val gameDir = File(props.getProperty(KEY_GAME_DIR).orEmpty())
         val home = StarlingEngine.engineHome(context)
 
-        w.line("===== AmberLauncher: laporan sesi Starling =====")
+        w.line("===== AmberLauncher: laporan sesi Rust =====")
         w.line("Disimpan     : " + clock.format(Date()))
         w.line("Mulai        : " + clock.format(Date(start)))
         if (source.isFile && source.lastModified() > start) {
@@ -427,7 +427,7 @@ object GameLogArchive {
         }
         writeEnvironmentLines(context, w)
         w.line("Instance     : " + props.getProperty(KEY_INSTANCE).orEmpty())
-        w.line("Minecraft    : " + props.getProperty(KEY_MC).orEmpty() + " | Mesin: Starling (Rust)")
+        w.line("Minecraft    : " + props.getProperty(KEY_MC).orEmpty() + " | Mesin: Rust")
         try {
             val r = RustSettingsStore.readNow(context)
             w.line("Pengaturan Rust Amber: renderer=" + r.renderer + ", skala=" + r.renderScale + "%, mode=" + r.perfMode +
@@ -456,7 +456,7 @@ object GameLogArchive {
         val newest = reports.listFiles { f -> f.isFile && f.name.startsWith("crash-") && f.name.endsWith(".txt") }
             ?.maxByOrNull { it.lastModified() }
         if (newest != null && newest.lastModified() >= start - 10_000L) {
-            w.section("Laporan crash Starling (" + newest.name + ")")
+            w.section("Laporan crash Rust (" + newest.name + ")")
             writeHead(w, newest, MAX_EXTRA_BYTES)
         }
 
@@ -492,23 +492,23 @@ object GameLogArchive {
         try {
             val home = StarlingEngine.engineHome(context)
             if (!home.isDirectory) return
-            w.section("Mesin Starling")
+            w.section("Mesin Rust")
             w.line("Proses mesin berjalan sekarang: " + yesNo(StarlingEngine.isProcessAlive(context)))
             writeStarlingSessionState(w, home)
             writeStarlingSettings(w, HorizonContent.gameHome(home))
             writeStarlingDiagnosticLog(w, home)
         } catch (_: Throwable) {
-            w.line("(data mesin Starling tidak bisa dibaca)")
+            w.line("(data mesin Rust tidak bisa dibaca)")
         }
     }
 
     /**
-     * Sebab terakhir Android menghentikan proses :starling (Android 11 ke atas). LOW_MEMORY berarti HP kehabisan RAM,
+     * Sebab terakhir Android menghentikan proses :rust (Android 11 ke atas). LOW_MEMORY berarti HP kehabisan RAM,
      * CRASH_NATIVE adalah crash di kode Rust atau driver GPU, EXIT_SELF keluar biasa dari mesin, dan USER_REQUESTED
      * dihentikan dari pengaturan atau daftar aplikasi.
      */
     private fun writeStarlingProcess(context: Context, w: Writer, start: Long) {
-        w.section("Mesin Starling: proses Android")
+        w.section("Mesin Rust: proses Android")
         w.line("Proses mesin berjalan sekarang: " + yesNo(StarlingEngine.isProcessAlive(context)))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             try {
@@ -566,7 +566,7 @@ object GameLogArchive {
         )) {
             val f = File(home, "performance/$file")
             if (!f.isFile || f.length() == 0L) continue
-            w.section("Mesin Starling: $file ($title)")
+            w.section("Mesin Rust: $file ($title)")
             writeHead(w, f, MAX_SESSION_JSON_BYTES)
         }
     }
@@ -577,7 +577,7 @@ object GameLogArchive {
      * dicatat di amber-applied.json.
      */
     private fun writeStarlingSettings(w: Writer, gameDir: File) {
-        w.section("Mesin Starling: pengaturan")
+        w.section("Mesin Rust: pengaturan")
         for (name in listOf("horizon-graphics.txt", "horizon-extras.txt", "horizon-mods.txt", "amber-applied.json")) {
             val f = File(gameDir, name)
             if (!f.isFile || f.length() == 0L) continue
@@ -598,7 +598,7 @@ object GameLogArchive {
      * terakhir; berkas lengkapnya dibagikan dari tombol "Bagikan laporan performa".
      */
     private fun writeStarlingPerformance(w: Writer, home: File, start: Long) {
-        w.section("Mesin Starling: rekaman performa")
+        w.section("Mesin Rust: rekaman performa")
         try {
             val report = File(home, "performance")
                 .listFiles { f -> f.isFile && f.length() > 0L && f.name.startsWith("horizon-performance-") && f.name.endsWith(".jsonl") }
@@ -639,7 +639,7 @@ object GameLogArchive {
     private fun writeStarlingDiagnosticLog(w: Writer, home: File) {
         val log = File(home, "performance/diagnostic.log")
         if (!log.isFile || log.length() == 0L) return
-        w.section("Mesin Starling: diagnostic.log (akhir)")
+        w.section("Mesin Rust: diagnostic.log (akhir)")
         writeTail(w, log, MAX_ENGINE_LOG_BYTES)
     }
 

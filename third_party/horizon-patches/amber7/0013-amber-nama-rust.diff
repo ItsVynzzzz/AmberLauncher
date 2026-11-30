@@ -1,0 +1,693 @@
+diff --git a/crates/horizon-client-render/src/extras.rs b/crates/horizon-client-render/src/extras.rs
+index 4c3da1282dba6e1cde5c126ae907a6ddd4284784..275cb88765f7f6efd6aa7be5a0e81268ba2dc22b 100644
+--- a/crates/horizon-client-render/src/extras.rs
++++ b/crates/horizon-client-render/src/extras.rs
+@@ -81,7 +81,7 @@ impl Optimization {
+     pub fn description(self) -> &'static str {
+         match self {
+             Self::FastBackground => {
+-                "Caches the last gameplay scene in a GPU texture. In an inventory or in-world menu, Starling reuses that frozen image and draws only the screen UI, skipping the 3D world render. The cache refreshes during gameplay; the first menu frame builds it. GPU texture-copy support is required; unsupported devices keep normal rendering."
++                "Caches the last gameplay scene in a GPU texture. In an inventory or in-world menu, Rust reuses that frozen image and draws only the screen UI, skipping the 3D world render. The cache refreshes during gameplay; the first menu frame builds it. GPU texture-copy support is required; unsupported devices keep normal rendering."
+             }
+             Self::MenuBackground => {
+                 "Skip the blurred gameplay or panorama background while a menu is open."
+diff --git a/crates/horizon-client-render/src/graphics.rs b/crates/horizon-client-render/src/graphics.rs
+index b0c674c4a9728810474e711735a14a284f101a0b..dc5fc2bf5c71de038d39641cc05884a66a4e759c 100644
+--- a/crates/horizon-client-render/src/graphics.rs
++++ b/crates/horizon-client-render/src/graphics.rs
+@@ -669,7 +669,9 @@ pub fn auto_shader_scale() -> f32 {
+ /// Starling Visuals and MakeUp Ultra Fast.
+ pub fn light_shader_pack(name: &str) -> bool {
+     let name = name.replace(['-', '_', ' '], "").to_ascii_lowercase();
+-    name.starts_with("starlingvisuals") || name.starts_with("makeup")
++    name.starts_with("rustvisuals")
++        || name.starts_with("starlingvisuals")
++        || name.starts_with("makeup")
+ }
+ 
+ impl Graphics {
+diff --git a/crates/horizon-client-render/src/options_ui.rs b/crates/horizon-client-render/src/options_ui.rs
+index a28a05e3dd08238d63c3fc3f3ea33e90bc2ecc77..62d3b7e85c7b36b077f01782f63ffa6523fd182c 100644
+--- a/crates/horizon-client-render/src/options_ui.rs
++++ b/crates/horizon-client-render/src/options_ui.rs
+@@ -3345,7 +3345,7 @@ impl OptionsUi {
+             Page::Font => "options.font.title",
+             Page::Packs => "resourcePack.title",
+             Page::Mods => "horizon.pages.mods",
+-            Page::StarlingExtra => "Starling Extras",
++            Page::StarlingExtra => "Rust Extras",
+             Page::StarlingExtraClient => "starling.mods.category.client",
+             Page::StarlingExtraServer => "starling.mods.category.server",
+             Page::StarlingExtraExtras => "Extra Features",
+@@ -4193,7 +4193,7 @@ impl OptionsUi {
+                             0.0,
+                             0.0,
+                             310.0,
+-                            Text::literal("Starling Extras"),
++                            Text::literal("Rust Extras"),
+                             Act::Push(Page::StarlingExtra),
+                         ),
+                         None,
+diff --git a/crates/horizon-client/assets/horizon/lang/en_us.json b/crates/horizon-client/assets/horizon/lang/en_us.json
+index d86d8f02873054a6943788da50483da899f678eb..cdeef432247f53c7ad5231a90b23fdaedf355ed3 100644
+--- a/crates/horizon-client/assets/horizon/lang/en_us.json
++++ b/crates/horizon-client/assets/horizon/lang/en_us.json
+@@ -495,7 +495,7 @@
+   "horizon.extras.cosmetics_mine.tooltip": "Shows the cosmetics you wear on your own player, in third person and the inventory.",
+   "horizon.extras.cosmetics_others": "Other players' cosmetics",
+   "horizon.extras.cosmetics_others.tooltip": "Shows the cosmetics other Horizon players wear. Off, the game never asks what they wear.",
+-  "starling.credits.founders": "Starling, formerly Horizon Android, by JuanLuci and Vasysik",
++  "starling.credits.founders": "Engine by JuanLuci, Vasysik and the Horizon contributors",
+   "starling.credits.horizon": "Built on Horizon by Ludovic Marie and the Horizon contributors, MIT License",
+   "starling.diagnostics.title": "Diagnostics",
+   "starling.diagnostics.notice": "Reports stay on this device. Review before sharing.",
+@@ -577,7 +577,7 @@
+   "starling.account.hide_password": "Hide password",
+   "starling.account.requesting_code": "Requesting a Microsoft sign-in code…",
+   "starling.account.restoring": "Restoring the selected profile…",
+-  "starling.account.waiting_browser": "Waiting for you to finish in the browser. Starling checks automatically.",
++  "starling.account.waiting_browser": "Waiting for you to finish in the browser. Rust checks automatically.",
+   "starling.account.signed_in": "Signed in as %s. You can now press Done.",
+   "starling.account.progress.xbox": "Microsoft authorized. Signing in to Xbox Live…",
+   "starling.account.progress.xbox_security": "Checking Xbox Live authorization…",
+@@ -585,7 +585,7 @@
+   "starling.account.progress.ownership": "Checking Minecraft: Java Edition ownership…",
+   "starling.account.progress.profile": "Loading your Minecraft profile…",
+   "starling.account.progress.saving": "Saving your sign-in securely…",
+-  "starling.account.setup.intro": "Sign in with Microsoft or Ely.by, or choose an offline profile. Starling downloads the original files from Mojang and prepares them on this phone (about 1.5 GB).",
++  "starling.account.setup.intro": "Sign in with Microsoft or Ely.by, or choose an offline profile. Rust downloads the original files from Mojang and prepares them on this phone (about 1.5 GB).",
+   "starling.account.setup.microsoft": "Microsoft",
+   "starling.account.setup.ely_title": "Log in to Ely.by",
+   "starling.account.setup.offline_title": "Play offline",
+@@ -619,10 +619,10 @@
+   "starling.mods.native.minutes_ago": "%s min ago",
+   "starling.mods.native.restart": "Restart now",
+   "starling.mods.native.build_server": "Build server...",
+-  "starling.mods.native.out_of_date": "The build with %s was made for an earlier install of Starling, so it no longer loads. Compile again.",
+-  "starling.mods.native.now_build": "Now: Starling %s with %s, compiled %s.",
++  "starling.mods.native.out_of_date": "The build with %s was made for an earlier install of Rust, so it no longer loads. Compile again.",
++  "starling.mods.native.now_build": "Now: Rust %s with %s, compiled %s.",
+   "starling.mods.native.hours_ago": "%s h ago",
+-  "starling.mods.native.now_apk": "Now: Starling %s from the APK, without native mods.",
++  "starling.mods.native.now_apk": "Now: Rust %s from the APK, without native mods.",
+   "starling.mods.native.show_compile": "See the build",
+   "starling.mods.native.days_ago": "%s days ago",
+   "starling.mods.native.next_build": "Next start: with %s, compiled %s.",
+diff --git a/crates/horizon-client/assets/horizon/lang/pt_br.json b/crates/horizon-client/assets/horizon/lang/pt_br.json
+index 89822d312daccde1a42e26c1e81caf41ae174c24..0738dd38d06892075ec01a435c3d0997fe0694a8 100644
+--- a/crates/horizon-client/assets/horizon/lang/pt_br.json
++++ b/crates/horizon-client/assets/horizon/lang/pt_br.json
+@@ -13,7 +13,7 @@
+   "starling.stick_prompt.analog": "Manter analógico",
+   "starling.stick_prompt.remember": "Lembrar para este servidor",
+   "starling.stick_prompt.dont_ask": "Não perguntar de novo",
+-  "starling.credits.founders": "Starling, antes Horizon Android, por JuanLuci e Vasysik",
++  "starling.credits.founders": "Engine by JuanLuci, Vasysik and the Horizon contributors",
+   "starling.credits.horizon": "Feito sobre o Horizon, de Ludovic Marie e colaboradores do Horizon, Licença MIT",
+   "starling.diagnostics.title": "Diagnóstico",
+   "starling.diagnostics.notice": "Os relatórios ficam neste dispositivo. Revise antes de compartilhar.",
+@@ -51,11 +51,11 @@
+   "starling.skin.error.busy": "Envios demais. Tente de novo em um minuto.",
+   "starling.skin.error.service": "Os serviços do Minecraft recusaram. Tente depois.",
+   "horizon.mods.not_built": " (Não compilado)",
+-  "starling.mods.native.now_apk": "Agora: Starling %s do APK, sem mods nativos.",
+-  "starling.mods.native.now_build": "Agora: Starling %s com %s, compilado %s.",
++  "starling.mods.native.now_apk": "Agora: Rust %s do APK, sem mods nativos.",
++  "starling.mods.native.now_build": "Agora: Rust %s com %s, compilado %s.",
+   "starling.mods.native.next_apk": "Na próxima abertura: sem mods nativos.",
+   "starling.mods.native.next_build": "Na próxima abertura: com %s, compilado %s.",
+-  "starling.mods.native.out_of_date": "A build com %s foi feita para uma instalação anterior do Starling, então não carrega mais. Compile de novo.",
++  "starling.mods.native.out_of_date": "A build com %s foi feita para uma instalação anterior do Rust, então não carrega mais. Compile de novo.",
+   "starling.mods.native.differs": "Os mods nativos ligados não são os dessa build: compile de novo para aplicar.",
+   "starling.mods.native.not_in_game": "Os mods nativos ligados ainda não estão no jogo: compile para jogar com eles.",
+   "starling.mods.native.compiling": "Compilando seus mods nativos...",
+@@ -126,7 +126,7 @@
+   "starling.account.hide_password": "Esconder senha",
+   "starling.account.requesting_code": "Pedindo um código de login à Microsoft…",
+   "starling.account.restoring": "Restaurando o perfil escolhido…",
+-  "starling.account.waiting_browser": "Esperando você terminar no navegador. O Starling confere sozinho.",
++  "starling.account.waiting_browser": "Esperando você terminar no navegador. O Rust confere sozinho.",
+   "starling.account.signed_in": "Conectado como %s. Agora é só tocar em Pronto.",
+   "starling.account.progress.xbox": "Microsoft autorizou. Entrando no Xbox Live…",
+   "starling.account.progress.xbox_security": "Conferindo a autorização do Xbox Live…",
+@@ -134,7 +134,7 @@
+   "starling.account.progress.ownership": "Conferindo se a conta tem o Minecraft: Java Edition…",
+   "starling.account.progress.profile": "Carregando seu perfil do Minecraft…",
+   "starling.account.progress.saving": "Guardando seu login com segurança…",
+-  "starling.account.setup.intro": "Entre com Microsoft ou Ely.by, ou escolha um perfil offline. O Starling baixa os arquivos originais da Mojang e os prepara neste aparelho (cerca de 1,5 GB).",
++  "starling.account.setup.intro": "Entre com Microsoft ou Ely.by, ou escolha um perfil offline. O Rust baixa os arquivos originais da Mojang e os prepara neste aparelho (cerca de 1,5 GB).",
+   "starling.account.setup.microsoft": "Microsoft",
+   "starling.account.setup.ely_title": "Entrar no Ely.by",
+   "starling.account.setup.offline_title": "Jogar offline",
+diff --git a/crates/horizon-client/assets/horizon/lang/ru_ru.json b/crates/horizon-client/assets/horizon/lang/ru_ru.json
+index 335e4c8ed158e90012dcc01bfa474583c2465c83..6b99a0e180af1a9597b16202c0cf61481f851bd5 100644
+--- a/crates/horizon-client/assets/horizon/lang/ru_ru.json
++++ b/crates/horizon-client/assets/horizon/lang/ru_ru.json
+@@ -224,7 +224,7 @@
+   "Brighter-than-white output on an HDR display.": "Вывод ярче белого на HDR-дисплее.",
+   "Results for \"%s\"": "Результаты для «%s»",
+   "No settings match.": "Нет подходящих настроек.",
+-  "starling.credits.founders": "Starling, ранее Horizon Android, от JuanLuci и Vasysik",
++  "starling.credits.founders": "Engine by JuanLuci, Vasysik and the Horizon contributors",
+   "starling.credits.horizon": "На основе Horizon от Ludovic Marie и участников Horizon, лицензия MIT",
+   "starling.diagnostics.title": "Диагностика",
+   "starling.diagnostics.notice": "Отчёты локальные. Проверьте перед отправкой.",
+@@ -306,7 +306,7 @@
+   "starling.account.hide_password": "Скрыть пароль",
+   "starling.account.requesting_code": "Получаем код входа Microsoft…",
+   "starling.account.restoring": "Восстанавливаем выбранный профиль…",
+-  "starling.account.waiting_browser": "Ждём завершения входа в браузере. Starling проверяет результат автоматически.",
++  "starling.account.waiting_browser": "Ждём завершения входа в браузере. Rust проверяет результат автоматически.",
+   "starling.account.signed_in": "Вход выполнен: %s. Теперь можно нажать «Готово».",
+   "starling.account.progress.xbox": "Microsoft подтвердил вход. Подключаем Xbox Live…",
+   "starling.account.progress.xbox_security": "Проверяем авторизацию Xbox Live…",
+@@ -314,7 +314,7 @@
+   "starling.account.progress.ownership": "Проверяем наличие Minecraft: Java Edition…",
+   "starling.account.progress.profile": "Загружаем профиль Minecraft…",
+   "starling.account.progress.saving": "Сохраняем данные входа…",
+-  "starling.account.setup.intro": "Войдите через Microsoft или Ely.by либо выберите офлайн-профиль. Starling загрузит оригинальные файлы Mojang и подготовит их на устройстве (около 1,5 ГБ).",
++  "starling.account.setup.intro": "Войдите через Microsoft или Ely.by либо выберите офлайн-профиль. Rust загрузит оригинальные файлы Mojang и подготовит их на устройстве (около 1,5 ГБ).",
+   "starling.account.setup.microsoft": "Microsoft",
+   "starling.account.setup.ely_title": "Вход в Ely.by",
+   "starling.account.setup.offline_title": "Играть офлайн",
+@@ -339,10 +339,10 @@
+   "starling.mods.native.compiling": "Идёт сборка нативных модов...",
+   "starling.mods.native.not_compiled": "Не собран",
+   "starling.mods.native.compile": "Собрать через GitHub",
+-  "starling.mods.native.now_build": "Сейчас: Starling %s с %s, собран %s.",
++  "starling.mods.native.now_build": "Сейчас: Rust %s с %s, собран %s.",
+   "starling.mods.native.hours_ago": "%s ч назад",
+   "starling.mods.native.differs": "Включённые нативные моды не совпадают с этой сборкой: соберите заново, чтобы применить.",
+-  "starling.mods.native.now_apk": "Сейчас: Starling %s из APK, без нативных модов.",
++  "starling.mods.native.now_apk": "Сейчас: Rust %s из APK, без нативных модов.",
+   "starling.mods.native.next_apk": "При следующем запуске: без нативных модов.",
+   "starling.mods.native.show_compile": "Показать сборку",
+   "starling.mods.native.play_without": "Играть без нативных модов",
+@@ -352,6 +352,6 @@
+   "horizon.mods.not_built_tip": "Установлен, но не встроен в эту игру: соберите игру с ним в лаунчере (Настройки > Нативные моды) и играйте в экземпляр с этой сборкой.",
+   "starling.mods.native.restart": "Перезапустить",
+   "starling.mods.native.build_server": "Сервер сборки...",
+-  "starling.mods.native.out_of_date": "Сборка с %s сделана для прошлой установки Starling и больше не загружается. Соберите заново.",
++  "starling.mods.native.out_of_date": "Сборка с %s сделана для прошлой установки Rust и больше не загружается. Соберите заново.",
+   "starling.mods.native.not_built_tip": "Установлен, но ещё не в игре: сборка через GitHub добавит этот мод в игру."
+ }
+diff --git a/crates/horizon-client/src/accounts.rs b/crates/horizon-client/src/accounts.rs
+index 4e589df598d3cb429d97783dfbfdacad9be3079d..99a983fff377abc1c3033d03088122c27ab03335 100644
+--- a/crates/horizon-client/src/accounts.rs
++++ b/crates/horizon-client/src/accounts.rs
+@@ -311,7 +311,7 @@ pub fn upload_skin(key: String, png: Vec<u8>, slim: bool) {
+                 Upload::Sent
+             }
+             Err(e) => {
+-                log::warn!("Starling: the skin was not uploaded: {e}");
++                log::warn!("Rust: the skin was not uploaded: {e}");
+                 Upload::Failed(e)
+             }
+         };
+@@ -379,7 +379,7 @@ fn keep_renewing() {
+                 match renew(generation) {
+                     Ok(state) => finish(generation, Ok(state)),
+                     Err(_) => log::warn!(
+-                        "Starling: background account renewal failed; open Accounts to sign in again."
++                        "Rust: background account renewal failed; open Accounts to sign in again."
+                     ),
+                 }
+             }
+diff --git a/crates/horizon-client/src/android_control_theme.rs b/crates/horizon-client/src/android_control_theme.rs
+index 8ce860eb542ca12f63539c06c8905139688a6103..6393c8eac3399eaba58be5dd2289f99e228ad4ea 100644
+--- a/crates/horizon-client/src/android_control_theme.rs
++++ b/crates/horizon-client/src/android_control_theme.rs
+@@ -1969,39 +1969,7 @@ fn wordmark(atlas: &HudAtlas, batch: &mut HudBatch) {
+     let top = (ui.h - block) / 2.0;
+     let cx = ui.w / 2.0;
+ 
+-    // Crisp vector H mark centered symmetrically above the wordmark
+-    let mark_s = (size * 0.62).clamp(28.0, 52.0);
+-    let mark_cy = (top - mark_s * 0.72).max(mark_s * 0.6);
+-    let bar_w = (mark_s * 0.14).max(3.0);
+-    let bar_h = (mark_s * 0.56).max(10.0);
+-    let off_x = mark_s * 0.18;
+-    let accent = active_theme().accent;
+-    ui.rounded(
+-        cx - off_x - bar_w * 0.5,
+-        mark_cy - bar_h * 0.5,
+-        bar_w,
+-        bar_h,
+-        bar_w * 0.5,
+-        BOOT_TEXT,
+-    );
+-    ui.rounded(
+-        cx + off_x - bar_w * 0.5,
+-        mark_cy - bar_h * 0.5,
+-        bar_w,
+-        bar_h,
+-        bar_w * 0.5,
+-        accent,
+-    );
+-    ui.rounded(
+-        cx - off_x,
+-        mark_cy - bar_w * 0.45,
+-        off_x * 2.0,
+-        bar_w * 0.9,
+-        bar_w * 0.45,
+-        accent,
+-    );
+-
+-    ui.text_centered(Face::SemiBold, size, cx, top, BOOT_TEXT, "Horizon");
++    ui.text_centered(Face::SemiBold, size, cx, top, BOOT_TEXT, "Rust");
+     let sub_y = top + size * 1.45 + small * 0.6;
+     ui.text_centered(
+         Face::Mono,
+@@ -2009,7 +1977,7 @@ fn wordmark(atlas: &HudAtlas, batch: &mut HudBatch) {
+         cx,
+         sub_y,
+         BOOT_LOG,
+-        "Rust based minecraft client",
++        "Minecraft client",
+     );
+ 
+     // Symmetrical centered startup progress bar below the tagline
+@@ -2024,6 +1992,7 @@ fn wordmark(atlas: &HudAtlas, batch: &mut HudBatch) {
+         color::with_alpha(BOOT_LOG, 0.28),
+     );
+     let pulse_w = prog_w * 0.56;
++    let accent = active_theme().accent;
+     ui.rounded(cx - pulse_w * 0.5, prog_y, pulse_w, 4.0, 2.0, accent);
+     ui.finish();
+ }
+diff --git a/crates/horizon-client/src/game/files_offer.rs b/crates/horizon-client/src/game/files_offer.rs
+index d6e13030a0b43560477218a0a8e02a8f81ebbf3e..063f2dee01cb57a8412c6c3569c0e700106c7de5 100644
+--- a/crates/horizon-client/src/game/files_offer.rs
++++ b/crates/horizon-client/src/game/files_offer.rs
+@@ -69,7 +69,7 @@ pub(super) fn texts(stage: Stage) -> [&'static str; 4] {
+         ],
+         Stage::Waiting => [
+             "Allow access to files",
+-            "Turn on the switch for Starling in the screen that opened, then come back here.",
++            "Turn on the switch for Rust in the screen that opened, then come back here.",
+             "Open it again",
+             "Not now",
+         ],
+diff --git a/crates/horizon-client/src/game/mods.rs b/crates/horizon-client/src/game/mods.rs
+index 1ac1b91f95d95498bc01ef7fe733849751dbed98..62c6756407ec539b153613b8ae43da331ef6b6a9 100644
+--- a/crates/horizon-client/src/game/mods.rs
++++ b/crates/horizon-client/src/game/mods.rs
+@@ -432,7 +432,7 @@ fn not_built(dir: &std::path::Path, built: &str, rows: &[Installed]) -> Vec<Inst
+                         title,
+                         id: String::new(),
+                         description: String::new(),
+-                        problem: Some(format!("Not a native mod Starling can read: {e}")),
++                        problem: Some(format!("Not a native mod Rust can read: {e}")),
+                         dev: false,
+                         native: None,
+                     });
+diff --git a/crates/horizon-client/src/game/native_builds.rs b/crates/horizon-client/src/game/native_builds.rs
+index a7d215af8a070d3eedca55823757abd86d677478..c8b41a38e64ebff25710e4fc510d1dc50688fcec 100644
+--- a/crates/horizon-client/src/game/native_builds.rs
++++ b/crates/horizon-client/src/game/native_builds.rs
+@@ -392,7 +392,7 @@ fn download(build: &Build, version: &str, shared: &Mutex<Shared>) -> Result<Stri
+         ));
+     }
+     if about["version"].as_str() != Some(version) {
+-        return Err(format!("That build is not for Starling {version}."));
++        return Err(format!("That build is not for Rust {version}."));
+     }
+     let want = about["sha256"].as_str().unwrap_or_default().to_owned();
+     if want.len() != 64 {
+@@ -1090,7 +1090,7 @@ impl Game<'_> {
+                     "Native mods".to_owned(),
+                     format!(
+                         "{playing}{found} Native mods run with the game's full access. To add \
+-                         one, open its .hnmod with Starling and press Compile on its row."
++                         one, open its .hnmod with Rust and press Compile on its row."
+                     ),
+                 )
+             }
+@@ -1105,7 +1105,7 @@ impl Game<'_> {
+             Stage::Chosen(name) => {
+                 acts.push(("Restart now".into(), Act::Restart));
+                 danger = came_from(name).map(|host| {
+-                    format!("This build came from {host}, not from Starling's server.")
++                    format!("This build came from {host}, not from Rust's server.")
+                 });
+                 (
+                     if name.starts_with(COMPILED) {
+@@ -1142,7 +1142,7 @@ impl Game<'_> {
+                          game can on this phone, so only compile mods you trust. It is sent through \
+                          {gateway} to GitHub Actions, which compiles the game with your native mods. \
+                          The build log is public. Then the game restarts with them. If it closes \
+-                         before it shows, Starling starts without it the time after."
++                         before it shows, Rust starts without it the time after."
+                     ),
+                 )
+             }
+diff --git a/crates/horizon-client/src/game/setup.rs b/crates/horizon-client/src/game/setup.rs
+index 25dfbc3b0c0a2b61377acca301903c3f27283f3d..30a2852fef33f498f761edee31035dea18035b4d 100644
+--- a/crates/horizon-client/src/game/setup.rs
++++ b/crates/horizon-client/src/game/setup.rs
+@@ -315,7 +315,7 @@ fn texts(step: &Step) -> (&'static str, String, Option<String>) {
+                 .into(),
+             None,
+         ),
+-        Step::Start => ("Set up Starling", tr("setup.intro"), None),
++        Step::Start => ("Set up Rust", tr("setup.intro"), None),
+         Step::Offline => (
+             "Are you sure?",
+             "You will not be able to play on most servers! We highly recommend signing in with \
+@@ -323,8 +323,8 @@ fn texts(step: &Step) -> (&'static str, String, Option<String>) {
+                 .into(),
+             None,
+         ),
+-        Step::Talking(message) => ("Set up Starling", message.clone(), None),
+-        Step::AccountForm => ("Set up Starling", String::new(), None),
++        Step::Talking(message) => ("Set up Rust", message.clone(), None),
++        Step::AccountForm => ("Set up Rust", String::new(), None),
+         Step::Code { link, .. } => (
+             "Sign in with Microsoft",
+             format!("On {link}, enter this code:"),
+@@ -351,11 +351,11 @@ fn texts(step: &Step) -> (&'static str, String, Option<String>) {
+         Step::Unpacking => ("Preparing the game", "Unpacking Java.".into(), None),
+         Step::Preparing(line) => (
+             "Preparing the game",
+-            "This takes a few minutes. Keep Starling open.".into(),
++            "This takes a few minutes. Keep Rust open.".into(),
+             Some(line.clone()),
+         ),
+         Step::Done => (
+-            "Starting Starling",
++            "Starting Rust",
+             "The game files are ready.".into(),
+             None,
+         ),
+diff --git a/crates/horizon-client/src/game/update_offer.rs b/crates/horizon-client/src/game/update_offer.rs
+index af49ed21b25e0e0557953d04f029e44f5bc7a6c9..718fbc729683d5286a111cf667378d8babdf7edf 100644
+--- a/crates/horizon-client/src/game/update_offer.rs
++++ b/crates/horizon-client/src/game/update_offer.rs
+@@ -200,7 +200,7 @@ impl Game<'_> {
+                     Ok(release) => {
+                         if let Some(r) = &release {
+                             log::info!(
+-                                "Horizon: Starling {} is out (this is {current})",
++                                "Horizon: Rust {} is out (this is {current})",
+                                 r.version
+                             );
+                         }
+@@ -209,7 +209,7 @@ impl Game<'_> {
+                             .unwrap_or_else(PoisonError::into_inner)
+                             .release = release;
+                     }
+-                    Err(e) => log::info!("Horizon: could not look for a newer Starling: {e}"),
++                    Err(e) => log::info!("Horizon: could not look for a newer Rust: {e}"),
+                 });
+             return;
+         }
+@@ -268,7 +268,7 @@ impl Game<'_> {
+         let version = &release.version;
+         let (title, body, buttons): (String, String, &[&str]) = match &stage {
+             Stage::Ask => (
+-                format!("Starling {version} is out"),
++                format!("Rust {version} is out"),
+                 format!(
+                     "Update now? Starling downloads it ({} MB) and Android installs it over this \
+                      one: your worlds and settings stay.",
+@@ -277,14 +277,14 @@ impl Game<'_> {
+                 &["Update", "Tomorrow", "No"],
+             ),
+             Stage::Downloading => (
+-                format!("Downloading Starling {version}"),
++                format!("Downloading Rust {version}"),
+                 format!("{} of {} MB", mb(done), mb(total)),
+                 &["Cancel"],
+             ),
+             Stage::Installing => (
+-                format!("Install Starling {version}"),
++                format!("Install Rust {version}"),
+                 "Android asks to install the update (the first time, to allow installs from \
+-                 Starling). Once it is in, open Starling again."
++                 Rust). Once it is in, open Rust again."
+                     .into(),
+                 &["Install", "Later"],
+             ),
+diff --git a/crates/horizon-client/src/preparer.rs b/crates/horizon-client/src/preparer.rs
+index 5fe6672a88ffbedd4a804929d430cbf5fda3dda7..5b493c6bb7df67cd3adce2a73660ab4c1b021b32 100644
+--- a/crates/horizon-client/src/preparer.rs
++++ b/crates/horizon-client/src/preparer.rs
+@@ -104,7 +104,7 @@ fn run(resources: &Path) -> Result<(), String> {
+         .ok_or("No Java runtime is available for this architecture.")?;
+     let server_jar = crate::accounts::server_jar()
+         .ok_or("The game files are not all there: download them again.")?;
+-    let library = crate::platform::library_dir().ok_or("Starling cannot find its own files.")?;
++    let library = crate::platform::library_dir().ok_or("Rust cannot find its own files.")?;
+     let home = home();
+     let kit = home.join("kit");
+     unpack_kit(&kit)?;
+@@ -287,12 +287,17 @@ pub fn put_shader_pack(game_folder: &Path) {
+     }
+     let dir = game_folder.join("shaderpacks");
+     match std::fs::create_dir_all(&dir)
+-        .and_then(|()| std::fs::write(dir.join("StarlingVisuals.zip"), &bytes))
++        .and_then(|()| std::fs::write(dir.join("RustVisuals.zip"), &bytes))
++        .and_then(|()| {
++            // AmberLauncher: the copy an earlier engine put there under its old name.
++            let _ = std::fs::remove_file(dir.join("StarlingVisuals.zip"));
++            Ok(())
++        })
+         .and_then(|()| std::fs::write(&marker, &stamp))
+     {
+-        Ok(()) => log::info!("Horizon: Starling Visuals put in {}", dir.display()),
++        Ok(()) => log::info!("Horizon: Rust Visuals put in {}", dir.display()),
+         Err(e) => log::warn!(
+-            "Horizon: Starling Visuals could not be put in {}: {e}",
++            "Horizon: Rust Visuals could not be put in {}: {e}",
+             dir.display()
+         ),
+     }
+@@ -317,7 +322,7 @@ fn crc32(bytes: &[u8]) -> u32 {
+ /// The kit the app carries, over `dir` (its sources replaced, horizon-prepare's work kept).
+ fn unpack_kit(dir: &Path) -> Result<(), String> {
+     let bytes = crate::platform::asset("prepare-kit.zip")
+-        .ok_or("Starling's preparer is missing from the app: install it again.")?;
++        .ok_or("Rust's preparer is missing from the app: install it again.")?;
+     install::reset_kit_sources(dir)?;
+     unpack(&bytes, dir)
+ }
+diff --git a/crates/horizon-client/src/ui_theme.rs b/crates/horizon-client/src/ui_theme.rs
+index 83af0fe19246dbd8e1155cf3c01649b60f3dede0..2172889c46a17f4ad4f3476b7842aa2f5934c672 100644
+--- a/crates/horizon-client/src/ui_theme.rs
++++ b/crates/horizon-client/src/ui_theme.rs
+@@ -597,14 +597,14 @@ fn wordmark(atlas: &HudAtlas, batch: &mut HudBatch) {
+     let small = (size * 0.25).clamp(MICRO, 18.0);
+     let block = size * 1.45 + small * 0.6 + small * 1.5;
+     let top = (ui.h - block) / 2.0;
+-    ui.text_centered(Face::Semibold, size, ui.w / 2.0, top, BOOT_TEXT, "Horizon");
++    ui.text_centered(Face::Semibold, size, ui.w / 2.0, top, BOOT_TEXT, "Rust");
+     ui.text_centered(
+         Face::Mono,
+         small,
+         ui.w / 2.0,
+         top + size * 1.45 + small * 0.6,
+         BOOT_LOG,
+-        "Rust based minecraft client",
++        "Minecraft client",
+     );
+     ui.finish();
+ }
+diff --git a/crates/starling-account/src/files.rs b/crates/starling-account/src/files.rs
+index 5367df7c69cd1373981786641615ab5aef72fc07..a61428c8c05be704ad57b2c40abfa46e0672d850 100644
+--- a/crates/starling-account/src/files.rs
++++ b/crates/starling-account/src/files.rs
+@@ -291,7 +291,7 @@ pub fn download_with_legacy_assets(
+         };
+         if sha1 != pinned {
+             return Err(format!(
+-                "The {v} version file lists another {key} jar than Starling pins."
++                "The {v} version file lists another {key} jar than Rust pins."
+             ));
+         }
+         Ok(Item {
+diff --git a/crates/starling-account/src/java.rs b/crates/starling-account/src/java.rs
+index 2e5ee1c0ad9a6029b2b281ed7b26315ab8a04a72..5dc4aac4decda18d17a31e0e93f7b40f963d76dd 100644
+--- a/crates/starling-account/src/java.rs
++++ b/crates/starling-account/src/java.rs
+@@ -160,7 +160,7 @@ fn fetch_once(
+     if fetched != runtime.size || digest != runtime.sha256 {
+         let _ = std::fs::remove_file(&part);
+         return Err(Failure::Final(format!(
+-            "{NAME} is not the file Starling expects (its hash differs)."
++            "{NAME} is not the file Rust expects (its hash differs)."
+         )));
+     }
+     std::fs::rename(&part, path).map_err(|e| disk(format!("{}: {e}", path.display())))
+diff --git a/crates/starling-account/src/lib.rs b/crates/starling-account/src/lib.rs
+index 228fad98798c90cdfdd94f17d69a671d1d75fab9..6c765931c417290a7bf91d34575bd2001ede79b1 100644
+--- a/crates/starling-account/src/lib.rs
++++ b/crates/starling-account/src/lib.rs
+@@ -255,7 +255,7 @@ fn oauth_error(v: &Value) -> String {
+         Some("bad_verification_code") => "The sign-in code was not recognised. Start again.".into(),
+         Some("invalid_grant") => SIGN_IN_AGAIN.into(),
+         Some("invalid_client" | "unauthorized_client") => {
+-            "Microsoft refused Starling's app registration (client ID).".into()
++            "Microsoft refused Rust's app registration (client ID).".into()
+         }
+         Some(other) => format!("Microsoft sign-in failed ({other})."),
+         None => "Microsoft sign-in failed.".into(),
+@@ -421,7 +421,7 @@ fn minecraft_login_progress(
+         }),
+         // An Azure app Mojang has not approved (Minecraft API access) is refused.
+         (403, _) => Err(
+-            "The Minecraft services refused Starling: its app is not approved by Mojang.".into(),
++            "The Minecraft services refused Rust: its app is not approved by Mojang.".into(),
+         ),
+         (429, _) => Err("Too many sign-ins in a short time. Wait a minute and try again.".into()),
+         _ => Err("The Minecraft services refused the sign-in.".into()),
+diff --git a/packaging/android/java/dev/horizon/android/LauncherActivity.java b/packaging/android/java/dev/horizon/android/LauncherActivity.java
+index 66c72e3a7e8bdfa1c2d382e77e3a9aca172d546a..764a7707218344ce0c4b70ff2935ace089726a62 100644
+--- a/packaging/android/java/dev/horizon/android/LauncherActivity.java
++++ b/packaging/android/java/dev/horizon/android/LauncherActivity.java
+@@ -62,7 +62,7 @@ public final class LauncherActivity extends Activity {
+         } else if (file != null) {
+             final AlertDialog copying =
+                     new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+-                            .setMessage("Handing the file to Starling...")
++                            .setMessage("Handing the file to Rust...")
+                             .setCancelable(false)
+                             .show();
+             receive(this, file, new Runnable() {
+diff --git a/packaging/android/java/dev/horizon/android/NativeMods.java b/packaging/android/java/dev/horizon/android/NativeMods.java
+index da9f9174b470ff73c6d8f7790985644cf25972a0..fe96ba7c8682fadb416e9952fcf32fbce9b90487 100644
+--- a/packaging/android/java/dev/horizon/android/NativeMods.java
++++ b/packaging/android/java/dev/horizon/android/NativeMods.java
+@@ -54,7 +54,7 @@ final class NativeMods {
+             return null;
+         }
+         if (containsRetiredMapMod(build)) {
+-            setAside(dir, "This build includes a retired map mod, so Starling started without it. Compile a new build to continue using native mods.");
++            setAside(dir, "This build includes a retired map mod, so Rust started without it. Compile a new build to continue using native mods.");
+             return null;
+         }
+         // Every test build of a version has the same versionName and versionCode: a build made
+@@ -72,7 +72,7 @@ final class NativeMods {
+         }
+         if (count >= TRIES) {
+             setAside(dir, "The build with native mods closed twice before it showed, so "
+-                    + "Starling started without it.");
++                    + "Rust started without it.");
+             return null;
+         }
+         write(starts, Integer.toString(count + 1));
+@@ -159,7 +159,7 @@ final class NativeMods {
+     /** The build could not be loaded: set aside, saying why. */
+     static void failed(Context context, String why) {
+         setAside(dir(context), "The build with native mods could not be loaded (" + why
+-                + "), so Starling started without it.");
++                + "), so Rust started without it.");
+     }
+ 
+     /**
+diff --git a/packaging/android/java/dev/horizon/android/StarlingActivity.java b/packaging/android/java/dev/horizon/android/StarlingActivity.java
+index f76aaeef1926b4a19ee01a044373d8da69924c64..98a6fbfe545e3ab1483885be53cc5393a5b0c7d1 100644
+--- a/packaging/android/java/dev/horizon/android/StarlingActivity.java
++++ b/packaging/android/java/dev/horizon/android/StarlingActivity.java
+@@ -182,8 +182,8 @@ public class StarlingActivity extends NativeActivity {
+                 : context.checkSelfPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                         == PackageManager.PERMISSION_GRANTED;
+         String id = context.getPackageName();
+-        String name = id.endsWith(".dev") ? "StarlingExtras"
+-                : id.endsWith(".preview") ? "StarlingPreview" : "Starling";
++        String name = id.endsWith(".dev") ? "RustExtras"
++                : id.endsWith(".preview") ? "RustPreview" : "Rust";
+         return allowed
+                 ? new File(Environment.getExternalStorageDirectory(), name).getPath()
+                 : null;
+@@ -710,7 +710,7 @@ public class StarlingActivity extends NativeActivity {
+                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+         message.setSpan(new StyleSpan(Typeface.BOLD), 0, warning.length(),
+                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+-        message.append("\n\nThe game another server sends back runs inside Starling with full "
++        message.append("\n\nThe game another server sends back runs inside Rust with full "
+                 + "access, including your worlds and your signed-in account. Only use a server you "
+                 + "run yourself or fully trust. Your native mods are the only files sent to it.");
+ 
+@@ -731,7 +731,7 @@ public class StarlingActivity extends NativeActivity {
+                         }
+                     }
+                 })
+-                .setNeutralButton("Use Starling's", new DialogInterface.OnClickListener() {
++                .setNeutralButton("Use Rust's", new DialogInterface.OnClickListener() {
+                     @Override
+                     public void onClick(DialogInterface dialog, int which) {
+                         NativeMods.chooseBuildServer(StarlingActivity.this, null);
+@@ -969,7 +969,7 @@ public class StarlingActivity extends NativeActivity {
+         if (clipboard == null) {
+             return false;
+         }
+-        clipboard.setPrimaryClip(ClipData.newPlainText("Starling", text));
++        clipboard.setPrimaryClip(ClipData.newPlainText("Rust", text));
+         return true;
+     }
+ 
+diff --git a/packaging/android/java/dev/horizon/android/WorkService.java b/packaging/android/java/dev/horizon/android/WorkService.java
+index 9502153bf580f74eb40237a2c1a5d2052cd4cb77..a552d9851cd642cddf3125d0215d6d79a6c1b111 100644
+--- a/packaging/android/java/dev/horizon/android/WorkService.java
++++ b/packaging/android/java/dev/horizon/android/WorkService.java
+@@ -59,7 +59,7 @@ public final class WorkService extends Service {
+ 
+     private static String line() {
+         synchronized (REASONS) {
+-            String last = "Starling is working";
++            String last = "Rust is working";
+             for (String line : REASONS.values()) {
+                 last = line;
+             }
+@@ -75,7 +75,7 @@ public final class WorkService extends Service {
+                     (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+             if (manager != null) {
+                 manager.createNotificationChannel(new NotificationChannel(
+-                        CHANNEL, "Starling at work", NotificationManager.IMPORTANCE_LOW));
++                        CHANNEL, "Rust at work", NotificationManager.IMPORTANCE_LOW));
+             }
+             builder = new Notification.Builder(this, CHANNEL);
+         } else {
+@@ -83,7 +83,7 @@ public final class WorkService extends Service {
+         }
+         Notification notification = builder
+                 .setSmallIcon(getApplicationInfo().icon)
+-                .setContentTitle("Starling")
++                .setContentTitle("Rust")
+                 .setContentText(line())
+                 .setOngoing(true)
+                 .build();
+diff --git a/packaging/android/res/values/diagnostics.xml b/packaging/android/res/values/diagnostics.xml
+index 7fac6de8046763279def8fffc767bbd8241c07d5..da0fe9f22e6be1393ebe4af211ef8c32dd307f18 100644
+--- a/packaging/android/res/values/diagnostics.xml
++++ b/packaging/android/res/values/diagnostics.xml
+@@ -1,7 +1,7 @@
+ <resources>
+     <string name="diagnostics_title">Diagnostics</string>
+     <string name="diagnostics_intro">View logs and export a report, even if the game cannot start.</string>
+-    <string name="diagnostics_recovery_intro">Starling did not finish starting last time. Try again, or export a report to send us.</string>
++    <string name="diagnostics_recovery_intro">Rust did not finish starting last time. Try again, or export a report to send us.</string>
+     <string name="diagnostics_view_log">View latest log</string>
+     <string name="diagnostics_export">Export diagnostic ZIP</string>
+     <string name="diagnostics_share">Share latest ZIP</string>
+diff --git a/packaging/android/res/values/folders.xml b/packaging/android/res/values/folders.xml
+index df72f7b6e950ad21913fe886144aac69b33663ee..834682c7143e34d73d07c6cc83cfa5cc49bf683b 100644
+--- a/packaging/android/res/values/folders.xml
++++ b/packaging/android/res/values/folders.xml
+@@ -1,3 +1,3 @@
+ <resources>
+-    <string name="open_folder_failed">No file manager could open the folder. Open the Files app and choose Starling in its menu.</string>
++    <string name="open_folder_failed">No file manager could open the folder. Open the Files app and choose Rust in its menu.</string>
+ </resources>
+diff --git a/packaging/lowbudget/pack/pack.mcmeta b/packaging/lowbudget/pack/pack.mcmeta
+index b416afa884d2aece468e6e464d376c70b1dcf27b..e5e134c51ea150c2eee3d40cdc8046587df0d8b0 100644
+--- a/packaging/lowbudget/pack/pack.mcmeta
++++ b/packaging/lowbudget/pack/pack.mcmeta
+@@ -1,6 +1,6 @@
+ {
+   "pack": {
+     "pack_format": 97,
+-    "description": "Starling's low-budget skin"
++    "description": "Rust low-budget skin"
+   }
+ }

@@ -1,0 +1,15 @@
+# judul: Mesin Rust baru dengan mod bawaan
+[id]
+~ Mesin Rust diganti dengan mesin Amber yang baru. Namanya di launcher dan di dalam game kini hanya "Rust".
++ Mod bawaan kembali: Zoom, Resep, SmartF3, Freecam+, Connected Textures, Armor HUD, Jade, Basic HUD, Visuality, Punchy, Freelook, Cinematic Interactions, First-person Model, Eating Animation, dan LiteMiner. Semuanya mati sampai dinyalakan di layar Mod.
+~ Kontrol Amber tetap ada: tombol layar, sidebar menu, editor kontrol, dan makro.
+! Belum diuji di perangkat. Mod yang gagal dikompilasi tidak akan tampil di daftar.
+! Mesin ini belum tersedia untuk APK 32-bit.
+! Cadangkan dunia sebelum memakai mesin baru. Ada kemungkinan game diminta disiapkan ulang sekali.
+[en]
+~ The Rust engine has been replaced with Amber's new engine. It is now simply called "Rust" in the launcher and in game.
++ Built-in mods are back: Zoom, Recipes, SmartF3, Freecam+, Connected Textures, Armor HUD, Jade, Basic HUD, Visuality, Punchy, Freelook, Cinematic Interactions, First-person Model, Eating Animation and LiteMiner. All are off until enabled on the Mods screen.
+~ Amber Controls remain: on-screen buttons, menu sidebar, control editor and macros.
+! Not yet tested on a device. A mod that fails to compile will not appear in the list.
+! This engine is not available for the 32-bit APK yet.
+! Back up your worlds before using the new engine. The game may need to be prepared once more.

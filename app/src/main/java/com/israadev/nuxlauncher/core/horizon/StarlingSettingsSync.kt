@@ -32,7 +32,7 @@ import org.json.JSONObject
  */
 object StarlingSettingsSync {
 
-    private const val TAG = "StarlingSettings"
+    private const val TAG = "RustSettings"
     const val GRAPHICS_FILE = "horizon-graphics.txt"
     private const val APPLIED_FILE = "amber-applied.json"
     private const val TEMP_SUFFIX = ".amber-tmp"
@@ -117,7 +117,7 @@ object StarlingSettingsSync {
             for ((key, value) in wanted) record.put(key, value)
             replace(dir, appliedFile, record.toString(2))
         } catch (e: Exception) {
-            LauncherLog.w(TAG, "Pengaturan Amber tidak diteruskan ke Starling: ${e.message}", e)
+            LauncherLog.w(TAG, "Pengaturan Amber tidak diteruskan ke Rust: ${e.message}", e)
         }
     }
 

@@ -1,17 +1,18 @@
-# Mesin Rust (Starling) di AmberLauncher
+# Mesin Rust di AmberLauncher
 
-Pilihan **Starling** di Buat Instance menjalankan Minecraft Java 26.3 yang ditulis ulang dalam Rust: [Starling](https://github.com/starling-client/starling) (MIT), penerus Horizon Android. Tidak ada JVM, `client.jar`, atau mod Fabric/Forge. Slot "Horizon" yang lama sudah dihapus; instance lamanya dijalankan Starling.
+Pilihan **Rust** di Buat Instance menjalankan Minecraft Java 26.3 yang ditulis ulang dalam Rust. Tidak ada JVM, `client.jar`, atau mod Fabric/Forge. Instance lama dari slot "Horizon" dijalankan mesin ini juga.
 
-Status: **eksperimental, belum diuji di perangkat.**
+Sumbernya fork [starling-extras](https://github.com/CihuyAkz/starling-extras) (MIT, turunan Horizon/Starling) pada commit yang dipatok, ditambah perubahan Amber. Nama "Starling" hanya ada di dalam kode (id loader, folder data, nama kelas), tidak ditampilkan di aplikasi. Berkas lisensi asli tetap ikut di APK.
+
+Status: **belum diuji di perangkat.**
 
 ## Di HP
 
-- Android 9 ke atas. arm64; APK 32-bit memakai mesin armeabi-v7a bila berhasil dibangun (eksperimental, tanpa mod native dan driver GPU custom).
-- Akun offline dan Microsoft diambil dari launcher. PLAY menulis `accounts/accounts.json`, `horizon-args.txt`, dan `launcher-play` di `files/starling`, jadi game langsung terbuka.
+- Android 9 ke atas, arm64. APK 32-bit tidak membawa mesin ini.
+- Akun offline dan Microsoft diambil dari launcher. PLAY menulis `accounts/accounts.json` dan `horizon-args.txt` di `files/starling`.
 - Berkas resmi Minecraft (sekitar 500 MiB) diunduh launcher lewat UNDUH (patokan: `assets/starling-pins.json`).
 - Setelah game disiapkan ke `files/starling/resources`, mesin menghapus unduhan itu (`files/starling/minecraft`). Jadi "terpasang" = penanda unduhan ada **atau** `resources/assets/minecraft/sounds.json` ada. Periksa ulang syarat ini tiap memperbarui mesin.
 - Pengaturan > Rust ditulis ke `android-launcher.json` dan `horizon-graphics.txt`. "Kontrol Amber" ditulis ke `horizon-touch.json`.
-- Data Horizon lama (`files/horizon`) disalin sekali ke Starling dan tidak dihapus (`HorizonImport.kt`).
 
 ## Cara membangun
 
@@ -21,36 +22,41 @@ Konfigurasi ada di `horizon-engine.properties` (nama dipertahankan untuk workflo
 
 | Kunci | Arti |
 |---|---|
-| `source_repo`, `commit` | sumber resmi Starling yang dipatok |
-| `profile` | `fast` (sama dengan rilis resmi) atau `release` |
+| `source_repo`, `commit` | sumber yang dipatok |
+| `profile` | `release` (ThinLTO) atau `fast` |
 | `patch_set` | folder perubahan Amber di `third_party/horizon-patches/` |
 | `revision` | naikkan untuk memaksa bangun ulang |
-| `mods_repo`, `mods_commit`, `native_mods` | bundel mod native yang dikompilasi ke dalam mesin |
+| `native_mods` | mod bawaan yang dikompilasi ke dalam mesin |
 
 Mengganti `commit` berarti juga memperbarui `app/src/main/assets/starling-pins.json` dari `research-lock.json` sumbernya (build berhenti bila beda), dan membuat ulang patch yang tidak lagi cocok.
 
-Urutan build: sumber dan patch, alat (Rust dari `tools/ci/rust-version`, cargo-ndk 3.5.4, swap), aset, pustaka arm64 tanpa mod, mod native, terbit, lalu 32-bit. Tahap mod dan 32-bit dibatasi waktu dan tidak bisa menggagalkan mesin arm64.
+### Mod bawaan
 
-### Mod native
+Dikompilasi ke dalam pustaka mesin dengan horizon-mixins, jadi tidak bisa ditambah saat aplikasi berjalan. Bila gagal, mod yang disebut di galat dibuang lalu dicoba lagi; bila tetap gagal, mesin terbit tanpa mod. Yang berhasil dicatat di `assets/native-mods/compiled.txt`. Mod mati sampai dinyalakan.
 
-Dikompilasi dengan `packaging/android/native_build.sh` (horizon-mixins). Bila gabungannya gagal, build memeriksa mod per kelompok, membuang yang bermasalah, dan menuliskannya di ringkasan run. Yang berhasil dicatat di `assets/native-mods/compiled.txt`; mod bawaan mati sampai dinyalakan.
+### Kalau build gagal
 
-## Perubahan Amber (`amber6`)
+- Mod gagal: unduh `mod-log.txt` dari Release mesin (`rust-engine-...`).
+- Mesin gagal total: unduh `engine-error.txt` dari Release `rust-engine-log`.
+
+## Perubahan Amber (`amber7`)
 
 | Patch | Isi |
 |---|---|
 | 0001 | kelas Java: R dan Discord Rich Presence milik Amber, data di `files/starling` |
-| 0002 | pemberitahuan pembaruan Starling mati |
+| 0002 | pemberitahuan pembaruan bawaan mati |
 | 0003 | Compile mod native lewat server pihak ketiga mati |
 | 0004 | Rekam performa dari launcher |
-| 0005 | patuh pada pilihan launcher |
+| 0005 (dua berkas) | Kontrol Amber; patuh pada pilihan launcher |
 | 0006 | penantian untuk mod native |
 | 0007 | sidebar Amber |
-| 0008 | pemutar makro Amber |
-| 0009 | dok editor kontrol |
-| 0010 | Keluar dari game menyimpan dunia; tombol Launcher kembali ke Amber |
-| 0011 | mod bawaan mati sampai dinyalakan |
-| 0012 | `native_build.sh`: mode periksa untuk mencari mod yang gagal |
+| 0008, 0009 | Fibrus Pad (mati kecuali env `FIBRUS_PAD`) |
+| 0010 | mulai lebih ringan |
+| 0011 | buka batas FPS (opsional, env `FIBRUS_UNLOCK_FPS`) |
+| 0012 | dok editor kontrol, makro, Keluar dari game menyimpan dunia |
+| 0013 | nama yang tampil: Rust |
+
+Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
 
 ## Memeriksa di komputer
 

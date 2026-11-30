@@ -33,6 +33,8 @@ app/build/
 /app/src/main/jniLibs/*/libmain_hook.so
 /app/src/main/jniLibs/*/libfile_redirect_hook.so
 /app/src/main/assets/licenses/starling/
+/app/src/main/assets/licenses/rust-engine/
+/app/src/main/jniLibs/*/libstarling_android.so
 /.horizon-engine-installed
 
 # Kotlin / OS specific

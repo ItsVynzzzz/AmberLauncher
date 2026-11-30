@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
-# Mengompilasi mesin Rust Amber (Starling, MIT) dari SUMBER untuk Android, lalu (opsional) menerbitkannya sebagai
-# Release di repo ini. Dijalankan oleh GitHub Actions (Linux x86-64) bila patokan di horizon-engine.properties berubah;
-# build APK biasa hanya mengambil hasilnya (scripts/fetch-horizon-engine.sh). Nama berkas dipertahankan untuk workflow.
+# Mengompilasi mesin Rust Amber dari SUMBER untuk Android arm64, memasukkan mod native ke dalam pustakanya, lalu
+# (opsional) menerbitkannya sebagai Release di repo ini. Dijalankan job mesin workflow "Build APK" (atau workflow manual
+# "Bangun mesin Rust") di GitHub Actions; build APK hanya mengambil hasilnya (scripts/fetch-horizon-engine.sh).
 #
-# Caranya sama dengan CI resmi Starling: Rust yang dipatok tools/ci/rust-version, cargo-ndk 3.5.4, dan fungsi
-# build_library / build_launchers / build_adrenotools / assets dari packaging/android/build_apk.py.
+# Sumbernya fork Horizon/Starling (MIT) yang dipatok di horizon-engine.properties. Pustaka dibangun dengan perintah
+# yang sama seperti packaging/android/build_apk.py milik sumber (cargo ndk -p horizon-android), ditambah peluncur
+# java/javac untuk menyiapkan game di HP, aset APK, serta kelas Java dan resource-nya.
 #
-# Urutan: sumber + patch Amber, alat, aset, pustaka arm64 TANPA mod (hasil yang pasti), mod native (bonus: kegagalannya
-# hanya membuang mod yang bermasalah), terbitkan, lalu armeabi-v7a (eksperimental, tidak pernah menggagalkan apa pun).
-# Semua tahap opsional dibatasi waktu supaya job 120 menit tidak habis sebelum mesin terbit.
+# Konfigurasi (variabel lingkungan HORIZON_ENGINE_* menang atasnya): source_repo, commit, profile (release | fast),
+# patch_set, native_mods, revision, ndk, release_repo.
+# Lainnya: HORIZON_ENGINE_WORK (folder kerja), HORIZON_ENGINE_JDK (JDK 25), HORIZON_ENGINE_JOBS (batas proses cargo),
+# HORIZON_ENGINE_FORCE=true (sama dengan --force).
 #
-# Konfigurasi: horizon-engine.properties. Variabel lingkungan: HORIZON_ENGINE_SOURCE_REPO, _COMMIT, _PROFILE,
-# _PATCH_SET, _WORK, _JDK, _JOBS, _FORCE=true, _ARM32=off, _MODS=off, _DEADLINE_MIN (bawaan 105).
+# Mod native: bila gagal, mod yang disebut di galat dibuang dan dicoba lagi; bila tetap gagal, mesin terbit tanpa mod.
+# Log tahap mod selalu ikut di Release sebagai mod-log.txt. Bila seluruh build gagal saat --publish, ujung lognya
+# diterbitkan di pra-rilis "rust-engine-log" supaya bisa dibaca tanpa membuka halaman run.
 #
 # Pemakaian:
 #   scripts/build-horizon-engine.sh [--publish] [--force] [--src FOLDER] [--work FOLDER]
@@ -20,9 +23,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENGINE_NAME=starling # bentuk sumbernya (nama internal, tidak tampil di aplikasi)
 CONFIG="${HORIZON_ENGINE_CONFIG:-$ROOT/horizon-engine.properties}"
-BUNDLE_NAME="starling-engine-arm64-v8a.zip"
-BUNDLE_NAME32="starling-engine-armeabi-v7a.zip"
+BUNDLE_NAME="rust-engine-arm64-v8a.zip"
+BUNDLE_NAME32="rust-engine-armeabi-v7a.zip"
 
 prop() {
   [ -f "$CONFIG" ] || return 0
@@ -44,7 +48,7 @@ while [ $# -gt 0 ]; do
     --force) FORCE=1; shift ;;
     --print-tag) PRINT_TAG=1; shift ;;
     --src | --work)
-      [ $# -ge 2 ] || die "$1 butuh nilai."
+      [ $# -ge 2 ] || { echo "$1 butuh nilai." >&2; exit 1; }
       if [ "$1" = "--src" ]; then SRC_ARG="$2"; else WORK="$2"; fi
       shift 2
       ;;
@@ -52,24 +56,33 @@ while [ $# -gt 0 ]; do
       awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"
       exit 0
       ;;
-    *) die "argumen tidak dikenal: $1" ;;
+    *) echo "Argumen tidak dikenal: $1" >&2; exit 1 ;;
   esac
 done
 
+
 REPO="${HORIZON_ENGINE_SOURCE_REPO:-$(prop source_repo)}"
-COMMIT="$(printf '%s' "${HORIZON_ENGINE_COMMIT:-$(prop commit)}" | tr 'A-F' 'a-f' | tr -d '[:space:]')"
-# Tanda Release memakai profil dari berkas konfigurasi, bukan dari variabel lingkungan: engine yang dibangun manual
-# dengan profil lain tetap ditemukan oleh build APK.
-PROFILE_TAG="$(prop profile)"
-PROFILE_TAG="${PROFILE_TAG:-fast}"
-PROFILE="${HORIZON_ENGINE_PROFILE:-$PROFILE_TAG}"
-PATCH_SET="$(printf '%s' "${HORIZON_ENGINE_PATCH_SET-$(prop patch_set)}" | tr 'A-Z' 'a-z' | tr -d '[:space:]')"
+COMMIT="${HORIZON_ENGINE_COMMIT:-$(prop commit)}"
+COMMIT="$(printf '%s' "$COMMIT" | tr 'A-F' 'a-f' | tr -d '[:space:]')"
+PROFILE="${HORIZON_ENGINE_PROFILE:-$(prop profile)}"
+PROFILE="${PROFILE:-release}"
+PATCH_SET="${HORIZON_ENGINE_PATCH_SET-$(prop patch_set)}"
+PATCH_SET="$(printf '%s' "$PATCH_SET" | tr 'A-Z' 'a-z' | tr -d '[:space:]')"
 NDK_VERSION="$(prop ndk)"
 NDK_VERSION="${NDK_VERSION:-28.2.13676358}"
-REVISION="$(prop revision)"
-MODS_REPO="$(prop mods_repo)"
-MODS_COMMIT="$(prop mods_commit)"
-NATIVE_MODS="$(prop native_mods | tr 'A-Z,' 'a-z ' | tr -s '[:space:]' ' ' | sed -E 's/^ +//; s/ +$//')"
+
+# Starling: mod native (id folder di native-mods/ pada sumber) yang dikompilasi ke dalam pustaka mesin oleh build ini,
+# lewat horizon-mixins seperti native_build.sh milik sumber (docs/rust-engine.md). Dipisah spasi atau koma. Kosong =
+# pustaka tanpa mod. Tanpa ini mod bawaan Starling tidak ada di pustakanya: build_apk.py hanya menjalankan `cargo ndk`.
+NATIVE_MODS=""
+if [ "$ENGINE_NAME" = starling ]; then
+  NATIVE_MODS="${HORIZON_ENGINE_NATIVE_MODS-$(prop native_mods)}"
+  NATIVE_MODS="$(printf '%s' "$NATIVE_MODS" | tr 'A-Z,' 'a-z ' | tr -s '[:space:]' ' ' | sed -E 's/^ +//; s/ +$//')"
+  NATIVE_RE='^[a-z0-9_]{1,64}( [a-z0-9_]{1,64})*$'
+  [[ -z $NATIVE_MODS || $NATIVE_MODS =~ $NATIVE_RE ]] \
+    || die "native_mods hanya boleh berisi id (huruf kecil, angka, garis bawah) dipisah spasi atau koma."
+  NATIVE_MODS="$(printf '%s\n' $NATIVE_MODS | sort -u | tr '\n' ' ' | sed 's/ $//')"
+fi
 
 # 8 digit pertama hash isi perubahan Amber di folder $1 (nama dan isi tiap .diff, urut nama). HARUS sama dengan
 # patch_hash() di scripts/fetch-horizon-engine.sh.
@@ -85,19 +98,8 @@ patch_hash() {
   ) | sha256sum | cut -c1-8
 }
 
-# Memeriksa konfigurasi lalu mengisi PATCH_DIR, PATCH_HASH, dan TAG.
-check_config() {
-  [ -n "$REPO" ] || die "source_repo belum diisi di horizon-engine.properties."
-  case "$REPO" in https://*) ;; *) die "source_repo harus diawali https://" ;; esac
-  [[ $COMMIT =~ ^[0-9a-f]{40}$ ]] || die "commit harus 40 digit heksadesimal (isi commit= di horizon-engine.properties)."
-  case "$PROFILE" in release | fast) ;; *) die "profile harus release atau fast." ;; esac
-  case "$PROFILE_TAG" in release | fast) ;; *) die "profile harus release atau fast." ;; esac
-  [[ -z $PATCH_SET || $PATCH_SET =~ ^[a-z0-9]{1,20}$ ]] || die "patch_set hanya boleh huruf kecil dan angka (paling banyak 20 karakter)."
-  local re='^[a-z0-9_]{1,64}( [a-z0-9_]{1,64})*$'
-  [[ -z $NATIVE_MODS || $NATIVE_MODS =~ $re ]] || die "native_mods hanya boleh berisi id (huruf kecil, angka, garis bawah)."
-  if [ -n "$NATIVE_MODS" ]; then
-    [[ $MODS_REPO == https://* && $MODS_COMMIT =~ ^[0-9a-f]{40}$ ]] || die "native_mods butuh mods_repo (https) dan mods_commit (40 digit)."
-  fi
+# Mengisi PATCH_DIR, PATCH_HASH, dan TAG dari konfigurasi sekarang.
+engine_tag() {
   PATCH_DIR="" PATCH_HASH=""
   if [ -n "$PATCH_SET" ]; then
     PATCH_DIR="$ROOT/third_party/horizon-patches/$PATCH_SET"
@@ -105,14 +107,22 @@ check_config() {
       || die "patch_set=$PATCH_SET tidak punya berkas .diff di third_party/horizon-patches/$PATCH_SET/."
     PATCH_HASH="$(patch_hash "$PATCH_DIR")"
   fi
-  TAG="starling-engine-${COMMIT:0:12}${PATCH_SET:+-$PATCH_SET-$PATCH_HASH}"
-  [ "$PROFILE_TAG" = "release" ] || TAG="$TAG-$PROFILE_TAG"
+  TAG="rust-engine-${COMMIT:0:12}${PATCH_SET:+-$PATCH_SET-$PATCH_HASH}"
+  [ "$PROFILE" = "release" ] || TAG="$TAG-$PROFILE"
+  # Nomor revisi (hanya Starling): dinaikkan bila skrip build berubah tanpa mengubah commit atau patch, supaya mesin
+  # dibangun ulang otomatis.
+  REVISION="$(prop revision)"
   [ -z "$REVISION" ] || TAG="$TAG-r$REVISION"
-  [ -z "$NATIVE_MODS" ] || TAG="$TAG-m$(printf '%s %s' "$MODS_COMMIT" "$NATIVE_MODS" | sha256sum | cut -c1-6)"
+  # Daftar mod native (hanya Starling) ikut tanda: mengubahnya berarti mesin baru.
+  [ -z "$NATIVE_MODS" ] || TAG="$TAG-m$(printf '%s' "$NATIVE_MODS" | sha256sum | cut -c1-6)"
 }
 
-check_config
+# --print-tag: hanya cetak tanda Release, tanpa membuat folder, mengunduh, atau membangun apa pun.
 if [ "$PRINT_TAG" = 1 ]; then
+  [[ $COMMIT =~ ^[0-9a-f]{40}$ ]] || die "commit harus 40 digit heksadesimal (isi commit= di horizon-engine.properties)."
+  case "$PROFILE" in release | fast) ;; *) die "profile harus release atau fast." ;; esac
+  [[ -z $PATCH_SET || $PATCH_SET =~ ^[a-z0-9]{1,20}$ ]] || die "patch_set hanya boleh huruf kecil dan angka (paling banyak 20 karakter)."
+  engine_tag
   echo "$TAG"
   exit 0
 fi
@@ -171,12 +181,12 @@ on_exit() {
   local tail_text errors
   tail_text="$(sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PHASE_LOG" 2> /dev/null | tail -n 60 || true)"
   errors="$(sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PHASE_LOG" 2> /dev/null | grep -E '^(error|Error|ERROR)|panicked|No such file|not found' | head -n 15 || true)"
-  echo "::error title=Mesin Rust (Starling) gagal dibangun::Berhenti di tahap: $PHASE (kode $rc). Ujung lognya ada di ringkasan run."
+  echo "::error title=Mesin Rust gagal dibangun::Berhenti di tahap: $PHASE (kode $rc). Ujung lognya ada di ringkasan run."
   {
-    echo "### Mesin Rust (Starling) GAGAL dibangun"
+    echo "### Mesin Rust GAGAL dibangun"
     echo
     echo "- Tahap: **$PHASE** (kode keluar $rc), setelah $(fmt_time $((SECONDS - STARTED)))"
-    echo "- Sumber: \`${REPO:-?}\` commit \`${COMMIT:0:12}\` ($PROFILE)${PATCH_SET:+, perubahan Amber: $PATCH_SET}"
+    echo "- Commit sumber: \`${COMMIT:0:12}\` ($PROFILE)${PATCH_SET:+, perubahan Amber: $PATCH_SET}"
     if [ -n "$errors" ]; then
       echo
       echo "Baris galat:"
@@ -192,12 +202,34 @@ on_exit() {
     printf '%s\n' "$tail_text"
     echo '```'
   } | summary
+  # Ujung log juga diterbitkan sebagai berkas, supaya bisa dibaca tanpa halaman run GitHub.
+  if [ "$PUBLISH" = 1 ] && command -v gh > /dev/null 2>&1; then
+    {
+      echo "Tahap: $PHASE (kode $rc). Tag mesin: ${TAG:-?}"
+      echo
+      printf '%s\n' "$errors"
+      echo
+      sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PHASE_LOG" 2> /dev/null | tail -n 400
+    } > "$WORK/engine-error.txt" || true
+    gh release delete rust-engine-log --cleanup-tag --yes > /dev/null 2>&1 || true
+    gh release create rust-engine-log "$WORK/engine-error.txt" --prerelease \
+      --target "${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD)}" --title "Log gagal mesin Rust" \
+      --notes "Log build mesin Rust yang gagal (bukan rilis aplikasi)." > /dev/null 2>&1 || true
+  fi
 }
 trap on_exit EXIT
 
 
+# ---- Pemeriksaan konfigurasi ----
+[ -n "$REPO" ] || die "source_repo belum diisi di horizon-engine.properties."
+case "$REPO" in https://*) ;; *) die "source_repo harus diawali https://" ;; esac
+[[ $COMMIT =~ ^[0-9a-f]{40}$ ]] || die "commit harus 40 digit heksadesimal (isi commit= di horizon-engine.properties)."
+case "$PROFILE" in release | fast) ;; *) die "profile harus release atau fast." ;; esac
+[[ -z $PATCH_SET || $PATCH_SET =~ ^[a-z0-9]{1,20}$ ]] || die "patch_set hanya boleh huruf kecil dan angka (paling banyak 20 karakter)."
 [ "$(uname -s)" = "Linux" ] && [ "$(uname -m)" = "x86_64" ] || die "skrip ini hanya untuk Linux x86-64 (runner GitHub Actions)."
-echo "Sumber: $REPO @ $COMMIT ($PROFILE), perubahan Amber: ${PATCH_SET:-tanpa}${PATCH_HASH:+ ($PATCH_HASH)}, tag Release: $TAG"
+
+engine_tag
+echo "Commit sumber: $COMMIT ($PROFILE), perubahan Amber: ${PATCH_SET:-tanpa}${PATCH_HASH:+ ($PATCH_HASH)}, NDK $NDK_VERSION, tag Release: $TAG"
 
 if [ "$PUBLISH" = 1 ]; then
   command -v gh > /dev/null 2>&1 || die "--publish butuh perintah gh."
@@ -207,18 +239,19 @@ if [ "$PUBLISH" = 1 ]; then
       echo "Release $TAG sudah ada, akan diganti (--force)."
     else
       echo "Release $TAG sudah ada: tidak perlu membangun lagi (pakai force untuk membangun ulang)."
-      printf '### Mesin Rust (Starling): sudah ada\n\nRelease `%s` sudah ada, tidak ada yang dibangun.\n' "$TAG" | summary
+      {
+        echo "### Mesin Rust: sudah ada"
+        echo
+        echo "Release \`$TAG\` sudah berisi mesin untuk commit \`${COMMIT:0:12}\` ($PROFILE${PATCH_SET:+, perubahan Amber: $PATCH_SET}). Tidak ada yang dibangun. Pilih *force* untuk membangun ulang."
+      } | summary
       PHASE="selesai"
       exit 0
     fi
   fi
 fi
 
-DEADLINE=$(( ${HORIZON_ENGINE_DEADLINE_MIN:-105} * 60 ))
-time_left() { echo $((DEADLINE - (SECONDS - STARTED))); }
-
 # ---- 1. Sumber ----
-phase 01-sumber "1/6 Ambil sumber (commit dipatok) dan terapkan perubahan Amber"
+phase 01-sumber "1/6 Ambil sumber (commit dipatok)"
 if [ -n "$SRC_ARG" ]; then
   SRC="$(cd "$SRC_ARG" && pwd)"
 else
@@ -229,362 +262,532 @@ else
   git -C "$SRC" checkout -q --detach FETCH_HEAD
 fi
 [ "$(git -C "$SRC" rev-parse HEAD)" = "$COMMIT" ] || die "HEAD sumber bukan commit yang dipatok ($COMMIT)."
-for f in Cargo.toml research-lock.json tools/ci/rust-version crates/horizon-theme/src/lib.rs packaging/android/build_apk.py LICENSE THIRD_PARTY_NOTICES.md; do
-  [ -f "$SRC/$f" ] || die "sumber tidak berisi $f: bentuk repo sumber berubah, patokan perlu ditinjau."
+if [ -f "$SRC/tools/android_build.py" ]; then
+  LAYOUT=horizon
+  NEED_FILES="tools/android_prepare.py tools/android_build.py research-lock.json rust-toolchain.toml LICENSE THIRD_PARTY_NOTICES.md"
+elif [ -f "$SRC/packaging/android/build_apk.py" ]; then
+  LAYOUT=starling
+  NEED_FILES="Cargo.toml research-lock.json crates/horizon-theme/src/lib.rs packaging/android/build_apk.py packaging/android/native/java_launcher.c LICENSE THIRD_PARTY_NOTICES.md"
+else
+  die "bentuk sumber tidak dikenal: tidak ada tools/android_build.py maupun packaging/android/build_apk.py. Patokan perlu ditinjau."
+fi
+for f in $NEED_FILES; do
+  [ -f "$SRC/$f" ] || die "sumber ($LAYOUT) tidak berisi $f: bentuk repo sumber berubah, patokan perlu ditinjau."
 done
-if [ -n "$PATCH_DIR" ]; then
-  for p in "$PATCH_DIR"/*.diff; do
+echo "Bentuk sumber: $LAYOUT"
+
+# Perubahan kecil milik AmberLauncher (third_party/horizon-patches/<patch_set>/*.diff), diterapkan berurutan nama.
+# Salinan --src yang sudah pernah diberi patch dikenali dan dilewati. Tidak ada commit baru dibuat.
+if [ -n "$PATCH_SET" ]; then
+  PATCH_DIR="$ROOT/third_party/horizon-patches/$PATCH_SET"
+  shopt -s nullglob
+  PATCH_FILES=("$PATCH_DIR"/*.diff)
+  shopt -u nullglob
+  [ "${#PATCH_FILES[@]}" -gt 0 ] || die "patch_set=$PATCH_SET tidak punya berkas .diff di third_party/horizon-patches/$PATCH_SET/."
+  for p in "${PATCH_FILES[@]}"; do
     if git -C "$SRC" apply --check "$p" > /dev/null 2>&1; then
       logged git -C "$SRC" apply "$p"
       echo "Perubahan Amber diterapkan: ${p##*/}"
     elif git -C "$SRC" apply --reverse --check "$p" > /dev/null 2>&1; then
-      echo "Perubahan Amber sudah terpasang: ${p##*/}"
+      echo "Perubahan Amber sudah terpasang di sumber ini: ${p##*/}"
     else
       git -C "$SRC" apply --check "$p" 2>&1 | tee -a "$PHASE_LOG" || true
-      die "${p##*/} tidak cocok dengan sumber pada commit yang dipatok."
+      die "${p##*/} tidak cocok dengan sumber pada commit yang dipatok. Buat ulang berkasnya dari sumber di commit itu."
     fi
   done
 fi
-# Launcher mengunduh berkas resmi Minecraft sendiri dengan patokan di starling-pins.json: harus sama dengan sumber.
-python3 - "$SRC/research-lock.json" "$ROOT/app/src/main/assets/starling-pins.json" <<'PY' || die "app/src/main/assets/starling-pins.json tidak sama dengan research-lock.json sumber."
+
+# ---- 2. Alat ----
+phase 02-alat "2/6 Siapkan alat (Python, JDK, NDK, Rust)"
+python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' || die "butuh Python 3.11 atau lebih baru."
+
+JDK="${HORIZON_ENGINE_JDK:-${JAVA_HOME:-}}"
+[ -n "$JDK" ] && [ -x "$JDK/bin/javac" ] || die "JDK dengan javac tidak ditemukan (isi JAVA_HOME atau HORIZON_ENGINE_JDK ke JDK 25)."
+JAVA_NEED="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["minecraft"]["java_major"])' "$SRC/research-lock.json")"
+# Starling: launcher mengunduh berkas resmi Minecraft sendiri (StarlingFiles.kt) dengan patokan salinan di
+# assets/starling-pins.json. Salinan itu harus sama dengan research-lock.json sumber yang dibangun; kalau beda
+# (commit= di horizon-engine.properties dinaikkan tanpa memperbarui salinan), launcher akan menolak atau salah
+# mengunduh, jadi build dihentikan di sini.
+if [ "$ENGINE_NAME" = "starling" ]; then
+  python3 - "$SRC/research-lock.json" "$ROOT/app/src/main/assets/starling-pins.json" <<'PY' || die "app/src/main/assets/starling-pins.json tidak sama dengan blok minecraft di research-lock.json sumber mesin. Salin ulang version, manifest_sha1, accepted_manifest_sha1, client_sha1, dan server_sha1 dari sumber."
 import json, sys
 lock = json.load(open(sys.argv[1]))["minecraft"]
 pins = json.load(open(sys.argv[2]))
-bad = [k for k in ("version", "manifest_sha1", "accepted_manifest_sha1", "client_sha1", "server_sha1") if lock.get(k) != pins.get(k)]
+bad = [k for k in ("version", "manifest_sha1", "accepted_manifest_sha1", "client_sha1", "server_sha1")
+       if lock.get(k) != pins.get(k)]
 if bad:
-    sys.exit("berbeda: " + ", ".join(bad))
+    print("berbeda: " + ", ".join(bad), file=sys.stderr)
+    sys.exit(1)
 PY
-
-# ---- 2. Alat ----
-phase 02-alat "2/6 Siapkan alat (JDK, SDK/NDK, Rust, cargo-ndk, swap)"
-python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' || die "butuh Python 3.11 atau lebih baru."
-JDK="${HORIZON_ENGINE_JDK:-${JAVA_HOME:-}}"
-[ -n "$JDK" ] && [ -x "$JDK/bin/javac" ] || die "JDK dengan javac tidak ditemukan (JAVA_HOME ke JDK 25)."
-JAVA_NEED="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["minecraft"]["java_major"])' "$SRC/research-lock.json")"
+  echo "Patokan berkas game: starling-pins.json cocok dengan research-lock.json"
+fi
 JAVA_HAVE="$("$JDK/bin/javac" -version 2>&1 | sed -n 's/^javac \([0-9]*\).*/\1/p' | head -n 1)"
-[ -n "$JAVA_HAVE" ] && [ "$JAVA_HAVE" -ge "$JAVA_NEED" ] || die "butuh JDK $JAVA_NEED atau lebih baru; yang ada: ${JAVA_HAVE:-?}."
+[ -n "$JAVA_HAVE" ] && [ "$JAVA_HAVE" -ge "$JAVA_NEED" ] || die "butuh JDK $JAVA_NEED atau lebih baru untuk eksporter tabel data; yang ada: javac ${JAVA_HAVE:-?} di $JDK."
+echo "JDK: javac $JAVA_HAVE ($JDK), dibutuhkan >= $JAVA_NEED"
 
 SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
 NDK_HOME="$SDK_ROOT/ndk/$NDK_VERSION"
-if [ ! -d "$NDK_HOME" ] || [ ! -f "$SDK_ROOT/platforms/android-36/android.jar" ] || [ ! -d "$SDK_ROOT/build-tools/35.0.0" ]; then
-  # "yes" berakhir dengan SIGPIPE; hasil sebenarnya dicek di bawah.
-  yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" "platforms;android-36" "ndk;$NDK_VERSION" > /dev/null || true
+if [ ! -d "$NDK_HOME" ]; then
+  echo "Memasang NDK $NDK_VERSION ..."
+  # "yes" selalu berakhir dengan kode 141 (SIGPIPE) begitu sdkmanager selesai; hasil sebenarnya dicek di bawah.
+  yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" > /dev/null || true
 fi
 NDK_BIN="$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
 [ -x "$NDK_BIN/clang" ] || die "NDK $NDK_VERSION tidak ditemukan di $SDK_ROOT/ndk."
-[ -f "$SDK_ROOT/platforms/android-36/android.jar" ] || die "platform android-36 tidak terpasang."
-export ANDROID_HOME="$SDK_ROOT" ANDROID_NDK_HOME="$NDK_HOME" JAVA_HOME="$JDK" PATH="$JDK/bin:$PATH"
+echo "NDK: $NDK_HOME"
 
+# Alat build proyek sumber memilih NDK dan build-tools "terbaru" di folder SDK. Supaya yang dipakai pasti NDK yang
+# dipatok (bukan NDK lain di runner), diberikan SDK mini berisi tepat satu NDK. Untuk kompilasi saja folder
+# build-tools cukup ada dan tidak dipakai.
+SDK_MINI="$WORK/sdk"
+rm -rf "$SDK_MINI"
+mkdir -p "$SDK_MINI/ndk" "$SDK_MINI/build-tools/35.0.0"
+ln -s "$NDK_HOME" "$SDK_MINI/ndk/$NDK_VERSION"
+
+if [ -f "$SRC/rust-toolchain.toml" ]; then
+  RUST_CHANNEL="$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' "$SRC/rust-toolchain.toml" | head -n 1)"
+else
+  # Starling tidak mematok toolchain; CI proyeknya memakai stable terbaru (rust-version 1.85 ke atas).
+  RUST_CHANNEL=stable
+fi
+[ -n "$RUST_CHANNEL" ] || die "rust-toolchain.toml sumber tidak menyebut channel."
 command -v rustup > /dev/null 2>&1 || die "rustup tidak ditemukan."
-RUST_CHANNEL="$(tr -d '[:space:]' < "$SRC/tools/ci/rust-version")"
-logged rustup toolchain install "$RUST_CHANNEL" --profile minimal --component rust-src --no-self-update
+logged rustup toolchain install "$RUST_CHANNEL" --profile minimal --component clippy --component rustfmt --no-self-update
 logged rustup target add --toolchain "$RUST_CHANNEL" aarch64-linux-android
 export RUSTUP_TOOLCHAIN="$RUST_CHANNEL"
 echo "Rust: $(rustc --version)"
-cargo ndk --version > /dev/null 2>&1 || logged cargo install cargo-ndk --version 3.5.4 --locked
-export HORIZON_TELEMETRY_URL=off
-# Dibaca patch Amber saat kompilasi (option_env!).
-export AMBER_EMBEDDED=1
-unset AMBER_BUNDLED_MODS
-[ -z "${HORIZON_ENGINE_JOBS:-}" ] || export CARGO_BUILD_JOBS="$HORIZON_ENGINE_JOBS"
-
-# Seperti CI resmi Starling: kompilasi crate game butuh lebih dari 16 GB RAM, jadi tambah swap dan batasi proses.
-if [ -n "${GITHUB_ACTIONS:-}" ] && sudo -n true 2> /dev/null; then
-  avail="$(df --output=avail -BG /mnt 2> /dev/null | tail -1 | tr -dc 0-9)"
-  if [ "${avail:-0}" -ge 45 ] && [ ! -e /mnt/amber-engine.swap ]; then
-    { sudo fallocate -l 16G /mnt/amber-engine.swap && sudo chmod 600 /mnt/amber-engine.swap \
-      && sudo mkswap /mnt/amber-engine.swap > /dev/null && sudo swapon /mnt/amber-engine.swap; } || echo "swap tidak bisa dibuat"
+if [ "$LAYOUT" = starling ]; then
+  # Versi yang sama dengan CI proyek sumber (.github/workflows/android.yml).
+  if ! cargo ndk --version > /dev/null 2>&1; then
+    logged cargo install cargo-ndk --version 3.5.4 --locked
   fi
-  export CARGO_BUILD_JOBS="${HORIZON_ENGINE_JOBS:-3}"
+  echo "cargo-ndk: $(cargo ndk --version)"
 fi
 
-# ---- 3. Aset ----
-phase 03-aset "3/6 Susun aset APK Starling (penyiapan game di HP)"
-APK_OUT="$WORK/apk-out"
-rm -rf "$APK_OUT"
-mkdir -p "$APK_OUT"
-(cd "$SRC" && logged python3 - "$SRC" "$APK_OUT" <<'PY'
-import pathlib, sys
+# ---- 2b. Mod native (hanya Starling) ----
+# Sama dengan packaging/android/native_build.sh milik sumber, yang dipakai CI-nya untuk APK Dev "dengan mod bawaan":
+# bundel di native-mods/<id>/mixins/<id> disisipkan ke kode game oleh horizon-mixins, lalu pustaka dikompilasi dari
+# hasilnya. Bedanya, sumbernya adalah sumber yang SUDAH diberi perubahan Amber (native_build.sh membaca commit bersih),
+# dan hasilnya tidak menjadi APK melainkan pustaka yang dikemas seperti biasa.
+TARGET_DIR="$WORK/target"
+[ -z "${HORIZON_ENGINE_JOBS:-}" ] || export CARGO_BUILD_JOBS="$HORIZON_ENGINE_JOBS"
+MIN_SDK=26
+if [ "$LAYOUT" = starling ]; then
+  MIN_SDK="$(sed -n 's/^MIN_SDK *= *\([0-9][0-9]*\).*/\1/p' "$SRC/packaging/android/build_apk.py" | head -n 1)"
+  MIN_SDK="${MIN_SDK:-26}"
+fi
+LIB="$TARGET_DIR/aarch64-linux-android/$PROFILE/libhorizon_android.so"
+
+# Kompilasi pustaka Starling dari folder sumber $1: perintah dan flag yang sama dengan build_library() di
+# packaging/android/build_apk.py (halaman 16 KB dan BuildId di pustaka). AMBER_EMBEDDED dibaca patch amber5 saat
+# kompilasi (native_builds.rs): tanpa tombol Compile ke server pihak ketiga di mesin milik Amber.
+compile_starling() {
+  (cd "$1" && logged timeout --kill-after=60 "${2:-7000}" env CARGO_TARGET_DIR="$TARGET_DIR" HORIZON_TELEMETRY_URL=off \
+    ANDROID_NDK_HOME="$NDK_HOME" ANDROID_HOME="$SDK_ROOT" \
+    HORIZON_ANDROID_BUILD_COMMIT="$COMMIT" HORIZON_ANDROID_BUILD_DIRTY=false \
+    AMBER_EMBEDDED=1 \
+    RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-Wl,--build-id=sha1" \
+    cargo ndk -t arm64-v8a --platform "$MIN_SDK" build --profile "$PROFILE" -p horizon-android)
+}
+
+# Menyusun mod native ke salinan sumber lalu mengompilasinya. Dipanggil di dalam `if`, jadi `set -e` tidak berlaku di
+# sini: tiap langkah yang bisa gagal diakhiri `|| return 1`. Gagal = pemanggil membangun tanpa mod (tidak fatal).
+native_mods_build() {
+  local rev git_url work stage mods tools id bundle manifest lib_line lib_attr
+  rev="$(sed -n 's/^MIXINS_REV=\([0-9a-f]\{40\}\).*/\1/p' "$SRC/packaging/android/native_build.sh" | head -n 1)"
+  git_url="$(sed -n 's|^MIXINS_GIT=\(https://[^ ]*\).*|\1|p' "$SRC/packaging/android/native_build.sh" | head -n 1)"
+  [[ $rev =~ ^[0-9a-f]{40}$ && -n $git_url ]] \
+    || { echo "native_mods: MIXINS_REV atau MIXINS_GIT tidak terbaca dari packaging/android/native_build.sh."; return 1; }
+  [ -f "$SRC/packaging/android/native_mod_adapt.py" ] \
+    || { echo "native_mods: packaging/android/native_mod_adapt.py tidak ada di sumber."; return 1; }
+  tools="$WORK/mixins-tools"
+  work="$WORK/native-src"
+  stage="$WORK/native-stage"
+  mods="$WORK/native-mods"
+  rm -rf "$work" "$stage" "$mods"
+  mkdir -p "$work" "$mods"
+
+  if [ ! -x "$tools/bin/horizon-mixins" ]; then
+    logged cargo install --locked --git "$git_url" --rev "$rev" --root "$tools" horizon-mixins-cli || return 1
+  fi
+  [ -x "$tools/bin/horizon-mixins" ] || { echo "native_mods: horizon-mixins tidak terpasang."; return 1; }
+
+  # Sumber (dengan perubahan Amber) tanpa .git dan tanpa tautan: horizon-mixins menolak tautan.
+  (cd "$SRC" && tar --exclude=./.git --exclude=./target -cf - .) | tar -xf - -C "$work" || return 1
+  find "$work" -type l -delete
+  printf '%s\n' "$COMMIT" > "$work/.horizon-revision"
+
+  # Modul game dikompilasi oleh dua crate (biner horizon-client dan horizon-android lewat android_lib.rs), dan
+  # horizon-mixins menolak tujuan modul yang dicapai lewat dua nama: selama merencanakan, pustaka horizon-android
+  # berupa berkas kosong dan lib.rs kehilangan atribut bersyaratnya (tidak berpengaruh di Android).
+  manifest=crates/horizon-android/Cargo.toml
+  lib_line='path = "../horizon-client/src/android_lib.rs"'
+  grep -qxF "$lib_line" "$work/$manifest" \
+    || { echo "native_mods: $manifest tidak lagi berisi: $lib_line"; return 1; }
+  sed -i 's|^path = "../horizon-client/src/android_lib.rs"$|path = "plan-stub.rs"|' "$work/$manifest" || return 1
+  : > "$work/crates/horizon-android/plan-stub.rs"
+  lib_attr='#![cfg_attr(not(target_os = "android"), forbid(unsafe_code))]'
+  grep -qxF "$lib_attr" "$work/crates/horizon-client/src/lib.rs" \
+    || { echo "native_mods: crates/horizon-client/src/lib.rs tidak lagi berisi: $lib_attr"; return 1; }
+  grep -vxF "$lib_attr" "$work/crates/horizon-client/src/lib.rs" > "$WORK/native-lib.rs" || return 1
+  cp "$WORK/native-lib.rs" "$work/crates/horizon-client/src/lib.rs" || return 1
+
+  # Bundel, tiap satu dipatok ke commit yang dibangun (commit Starling bukan commit Horizon).
+  for id in $NATIVE_TRY; do
+    bundle="$SRC/native-mods/$id/mixins/$id"
+    [ -f "$bundle/horizon-mixin.toml" ] \
+      || { echo "native_mods: '$id' tidak ada di sumber (native-mods/$id/mixins/$id/horizon-mixin.toml)."; return 1; }
+    cp -r "$bundle" "$mods/$id" || return 1
+    sed -i -E "s|^horizon_revision = \"[0-9a-f]*\"|horizon_revision = \"$COMMIT\"|" "$mods/$id/horizon-mixin.toml" || return 1
+  done
+  python3 "$SRC/packaging/android/native_mod_adapt.py" "$work" "$mods" || return 1
+
+  logged cargo fetch --locked --manifest-path "$work/Cargo.toml" || return 1
+  logged "$tools/bin/horizon-mixins" apply --workspace "$work" --mods "$mods" --out "$stage" || return 1
+  # Manifest horizon-android kembali membangun android_lib.rs.
+  cp "$SRC/$manifest" "$stage/$manifest" || return 1
+
+  rm -f "$LIB"
+  # Batas waktu: harus tersisa cukup untuk membangun mesin tanpa mod di dalam batas 120 menit job.
+  COMPILE_LIMIT=$((4500 - (SECONDS - STARTED)))
+  [ "$COMPILE_LIMIT" -gt 600 ] || { echo "native_mods: waktu tidak cukup untuk mencoba lagi."; return 1; }
+  compile_starling "$stage" "$COMPILE_LIMIT" || return 1
+  [ -f "$LIB" ] || { echo "native_mods: kompilasi selesai tetapi pustaka tidak ada: $LIB"; return 1; }
+  return 0
+}
+
+# Id yang diminta harus modul bawaan sumber (BUILTIN_NATIVE_MODS di build_apk.py, yang juga memeriksanya di tahap 3);
+# diperiksa di sini supaya salah ketik gagal sekarang, bukan setelah kompilasi berjam-jam.
+if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS" ]; then
+  python3 - "$SRC/packaging/android/build_apk.py" > "$WORK/builtin-native-mods.txt" <<'PY' || die "BUILTIN_NATIVE_MODS tidak terbaca dari packaging/android/build_apk.py."
+import ast, sys
+tree = ast.parse(open(sys.argv[1], encoding="utf-8").read())
+for node in tree.body:
+    if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "BUILTIN_NATIVE_MODS" for t in node.targets):
+        print(" ".join(ast.literal_eval(node.value)))
+PY
+  BUILTIN_IDS="$(cat "$WORK/builtin-native-mods.txt")"
+  [ -n "$BUILTIN_IDS" ] || die "BUILTIN_NATIVE_MODS kosong atau tidak ditemukan di packaging/android/build_apk.py."
+  for id in $NATIVE_MODS; do
+    case " $BUILTIN_IDS " in
+      *" $id "*) ;;
+      *) die "native_mods: '$id' bukan modul bawaan sumber. Yang ada: $BUILTIN_IDS" ;;
+    esac
+  done
+fi
+
+# Id mod yang namanya disebut di baris galat log tahap ini mulai baris $1.
+mod_suspects() {
+  local id name errors
+  errors="$(tail -n "+$1" "$PHASE_LOG" | sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' | { grep -E -A12 '^(error|Error)|E_[A-Z_]+' || true; })"
+  [ -n "$errors" ] || return 0
+  for id in $NATIVE_TRY; do
+    if grep -qE -- "(mods/|mixins/|mod [\`'\"]?)$id([/\`'\":. ]|\$)|(^|[\`'\"[( ])$id(/[a-z0-9_-]+|[]\`'\"]|: )" <<< "$errors"; then
+      printf '%s ' "$id"
+      continue
+    fi
+    for name in $(sed -n 's/^name = "\([A-Za-z0-9_]*\)"/\1/p' "$WORK/native-mods/$id/horizon-mixin.toml" 2> /dev/null); do
+      if grep -qw -- "$name" <<< "$errors"; then
+        printf '%s ' "$id"
+        break
+      fi
+    done
+  done
+}
+
+NATIVE_DROPPED=""
+NATIVE_COMPILED=""
+NATIVE_STATE="tidak diminta"
+NATIVE_NOTE=""
+LIB_BUILT=0
+if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS" ]; then
+  phase 02b-mod-native "2b/6 Kompilasi mesin dengan mod native di dalamnya (horizon-mixins)"
+  echo "Mod native diminta: $NATIVE_MODS"
+  NATIVE_TRY="$NATIVE_MODS"
+  for attempt in 1 2 3 4 5 6; do
+    ATTEMPT_FROM=$(($(wc -l < "$PHASE_LOG") + 1))
+    echo "Percobaan mod ke-$attempt: $NATIVE_TRY" | tee -a "$PHASE_LOG"
+    if native_mods_build; then
+      NATIVE_COMPILED="$NATIVE_TRY"
+      NATIVE_STATE="dibuat"
+      LIB_BUILT=1
+      echo "Mod native masuk ke pustaka: $NATIVE_COMPILED" | tee -a "$PHASE_LOG"
+      break
+    fi
+    rm -f "$LIB"
+    BAD="$(mod_suspects "$ATTEMPT_FROM")"
+    [ -n "$BAD" ] || break
+    echo "Mod yang disebut di galat, dibuang: $BAD" | tee -a "$PHASE_LOG"
+    NEXT=""
+    for id in $NATIVE_TRY; do case " $BAD " in *" $id "*) ;; *) NEXT="$NEXT $id" ;; esac; done
+    NATIVE_TRY="${NEXT# }"
+    NATIVE_DROPPED="${NATIVE_DROPPED:-} $BAD"
+    [ -n "$NATIVE_TRY" ] || break
+  done
+  if [ "$NATIVE_STATE" != dibuat ]; then
+    NATIVE_STATE="gagal"
+    echo "::warning title=Mod native gagal dikompilasi::Mesin dibangun TANPA mod native. Lognya ikut di Release (mod-log.txt)."
+  elif [ -n "${NATIVE_DROPPED:-}" ]; then
+    echo "::warning title=Sebagian mod native dibuang::Tidak ikut:$NATIVE_DROPPED. Lognya ikut di Release (mod-log.txt)."
+  fi
+  NATIVE_NOTE="$(sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PHASE_LOG" 2> /dev/null | { grep -E '^(error|Error|ERROR)|native_mods:|panicked|E_[A-Z_]+' || true; } | head -n 15)"
+  {
+    echo "diminta: $NATIVE_MODS"
+    echo "masuk: ${NATIVE_COMPILED:-tidak ada}"
+    echo "dibuang: ${NATIVE_DROPPED:- -}"
+    echo
+    sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PHASE_LOG" | tail -n 3000
+  } > "$OUT/mod-log.txt"
+fi
+
+# ---- 3. Data ----
+phase 03-data "3/6 Siapkan tabel data (unduh berkas Mojang sementara, jalankan eksporter)"
+if [ "$LAYOUT" = starling ]; then
+  echo "Mesin menyiapkan data game di HP: tidak ada tabel data dan tidak ada berkas Mojang yang diunduh."
+  # Aset APK Starling lewat fungsi sumber sendiri (build_apk.assets): prepare-kit.zip (eksporter dikompilasi dengan JDK),
+  # lowbudget.zip, StarlingVisuals.zip (shader bawaan), font, dan mod native bawaan.
+  STARLING_OUT="$WORK/starling-out"
+  rm -rf "$STARLING_OUT"
+  mkdir -p "$STARLING_OUT"
+  (cd "$SRC" && logged env HORIZON_TELEMETRY_URL=off JAVA_HOME="$JDK" PATH="$JDK/bin:$PATH" \
+    STARLING_APK_NATIVE_MODS="$NATIVE_COMPILED" python3 - "$SRC" "$STARLING_OUT" <<'PY'
+import pathlib
+import sys
 sys.path.insert(0, sys.argv[1] + "/packaging/android")
 import build_apk
 build_apk.assets(pathlib.Path(sys.argv[2]))
 PY
-)
-[ -f "$APK_OUT/assets/prepare-kit.zip" ] || die "aset Starling tidak terbentuk: prepare-kit.zip tidak ada."
-
-# Zip kelas Java, resource, dan aset; $1 = id mod yang ada di dalam pustaka (boleh kosong). Kelas Java harus satu commit
-# dengan pustaka (fungsi JNI terikat nama kelasnya). themes.xml dibuang: manifest Amber memakai temanya sendiri.
-make_files_zip() {
-  local stage="$WORK/starling-files"
-  rm -rf "$stage" "$WORK/starling-files.zip"
-  mkdir -p "$stage/java" "$stage/res/values" || return 1
-  cp -r "$SRC/packaging/android/java/io" "$stage/java/io" || return 1
-  cp "$SRC"/packaging/android/res/values/*.xml "$stage/res/values/" || return 1
-  rm -f "$stage/res/values/themes.xml"
-  python3 - "$SRC/crates/horizon-theme/src/lib.rs" "$stage/res/values/starling-colors.xml" <<'PY' || return 1
-import pathlib, re, sys
-theme = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+  )
+  [ -f "$STARLING_OUT/assets/prepare-kit.zip" ] || die "aset mesin tidak terbentuk: prepare-kit.zip tidak ada."
+  # Kelas Java dan resource yang HARUS cocok dengan pustaka native (fungsi JNI terikat pada nama kelasnya). Diambil dari
+  # sumber SETELAH perubahan Amber diterapkan, dan dikemas bersama pustakanya supaya selalu satu commit. Hanya paket
+  # dev/horizon/android (salinan io/github/... tidak dipakai pustaka) dan resource values (tema dan ikon milik Amber).
+  FILES_STAGE="$WORK/starling-files"
+  rm -rf "$FILES_STAGE" "$WORK/starling-files.zip"
+  mkdir -p "$FILES_STAGE/java/dev/horizon" "$FILES_STAGE/res/values"
+  cp -r "$SRC/packaging/android/java/dev/horizon/android" "$FILES_STAGE/java/dev/horizon/android"
+  cp "$SRC"/packaging/android/res/values/*.xml "$FILES_STAGE/res/values/"
+  rm -f "$FILES_STAGE/res/values/themes.xml"
+  # Warna layar diagnostik dibuat saat build oleh build_apk.link_resources() dari palet gelap crates/horizon-theme: sama di sini.
+  python3 - "$SRC" "$FILES_STAGE/res/values/starling-colors.xml" <<'PY'
+import pathlib
+import re
+import sys
+theme = pathlib.Path(sys.argv[1], "crates/horizon-theme/src/lib.rs").read_text(encoding="utf-8")
 dark = theme.split("pub const DARK: Palette = Palette {", 1)[1].split("};", 1)[0]
 colors = dict(re.findall(r"(\w+): 0x([0-9a-fA-F]{6})", dark))
 names = ("page", "rule", "ink", "ink_soft", "accent", "on_accent")
 entries = "\n".join(f'<color name="starling_{n}">#{colors[n]}</color>' for n in names)
 pathlib.Path(sys.argv[2]).write_text(f"<resources>\n{entries}\n</resources>\n", encoding="utf-8")
 PY
-  cp -r "$APK_OUT/assets" "$stage/assets" || return 1
-  mkdir -p "$stage/assets/native-mods"
-  # shellcheck disable=SC2086
-  printf '%s\n' $1 > "$stage/assets/native-mods/compiled.txt"
-  (cd "$stage" && zip -q -X -r "$WORK/starling-files.zip" java res assets)
-}
+  cp -r "$STARLING_OUT/assets" "$FILES_STAGE/assets"
+  (cd "$FILES_STAGE" && zip -q -X -r "$WORK/starling-files.zip" java res assets)
+  echo "Berkas mesin untuk APK: $(wc -c < "$WORK/starling-files.zip" | tr -d ' ') byte ($(find "$FILES_STAGE" -type f | wc -l | tr -d ' ') berkas)"
+else
+MC_VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["minecraft"]["version"])' "$SRC/research-lock.json")"
+RESOURCES="$SRC/.local/horizon-client/$MC_VERSION"
+if [ -f "$RESOURCES/horizon-resources.json" ] && [ -f "$RESOURCES/worldgen/blocks/structure-blocks.json" ]; then
+  echo "Tabel data untuk Minecraft $MC_VERSION sudah ada, dipakai ulang."
+else
+  # Lewat scripts/prepare-horizon-data.py: memakai berkas versi Mojang yang dipatok proyek sumber, bukan yang
+  # kebetulan terbit ulang hari ini (horizon-prepare menolak yang tidak dikenalnya).
+  (cd "$SRC" && logged env HORIZON_TELEMETRY_URL=off python3 "$ROOT/scripts/prepare-horizon-data.py" "$SRC" --java-home "$JDK")
+fi
+fi
 
-# Mengompilasi pustaka arsitektur $1 dan pendampingnya ke folder $2, dengan fungsi build_apk.py. Batas waktu $3 detik
-# (0 = tanpa batas). Dipanggil juga di dalam `if`, jadi tiap langkah diakhiri `|| return 1`.
-build_abi() {
-  local abi="$1" dest="$2" limit="$3" triple lib name
-  triple=aarch64-linux-android
-  [ "$abi" = arm64-v8a ] || triple=armv7-linux-androideabi
-  rm -rf "$dest"
-  mkdir -p "$dest/tmp"
-  cat > "$WORK/build_abi.py" <<'PY'
-import pathlib, sys
-source, dest, abi, profile, ndk, sdk = sys.argv[1:]
-sys.path.insert(0, source + "/packaging/android")
-import build_apk
-ndk, dest = pathlib.Path(ndk), pathlib.Path(dest)
-build_apk.build_library(profile, ndk, pathlib.Path(sdk), abi)
-libraries = build_apk.build_launchers(ndk, dest / "tmp", abi)
-libraries.update(build_apk.build_adrenotools(ndk, dest / "tmp", abi))
-(dest / "extras.txt").write_text("".join(f"{path}\n" for path in libraries.values()))
+# ---- 4. Kompilasi ----
+phase 04-kompilasi "4/6 Kompilasi mesin Rust (arm64, profil $PROFILE)"
+if [ "$LAYOUT" = starling ]; then
+  # Sudah dikompilasi di tahap 2b bila mod native berhasil disusun; selain itu (tanpa mod, atau gagal) tanpa mod.
+  if [ "$LIB_BUILT" = 1 ]; then
+    echo "Pustaka sudah dikompilasi di tahap 2b (dengan mod native): $NATIVE_COMPILED"
+  else
+    compile_starling "$SRC"
+  fi
+else
+  (cd "$SRC" && logged env CARGO_TARGET_DIR="$TARGET_DIR" HORIZON_TELEMETRY_URL=off python3 tools/android_build.py \
+    --abi arm64-v8a --public --rust-only --profile "$PROFILE" --sdk "$SDK_MINI" --java-home "$JDK")
+fi
+LIB="$TARGET_DIR/aarch64-linux-android/$PROFILE/libhorizon_android.so"
+[ -f "$LIB" ] || die "kompilasi selesai tetapi pustaka tidak ada: $LIB"
+echo "Pustaka mentah: $(wc -c < "$LIB" | tr -d ' ') byte"
+
+# ---- 5. Kemas ----
+phase 05-kemas "5/6 Strip pustaka, susun tabel data, kemas"
+STAGE="$WORK/stage"
+rm -rf "$STAGE"
+mkdir -p "$STAGE"
+cp "$LIB" "$STAGE/libhorizon_android.so"
+# Sama seperti jalur APK proyek sumber: llvm-strip --strip-unneeded.
+logged "$NDK_BIN/llvm-strip" --strip-unneeded "$STAGE/libhorizon_android.so"
+if [ "$LAYOUT" = starling ]; then
+  # Peluncur `java` dan `javac` untuk menyiapkan game di HP (packaging/android/native/java_launcher.c): sebuah aplikasi
+  # hanya boleh menjalankan program dari folder pustakanya, jadi keduanya dikemas sebagai pustaka, bersama runtime C++.
+  CLANG="$NDK_BIN/aarch64-linux-android${MIN_SDK}-clang"
+  [ -x "$CLANG" ] || die "clang NDK tidak ditemukan: $CLANG"
+  logged "$CLANG" -O2 -fPIE -pie -Wall -Werror -Wl,-z,max-page-size=16384 \
+    -o "$STAGE/libstarling_java.so" "$SRC/packaging/android/native/java_launcher.c" -ldl
+  logged "$CLANG" -O2 -fPIE -pie -Wall -Werror -DJAVAC -Wl,-z,max-page-size=16384 \
+    -o "$STAGE/libstarling_javac.so" "$SRC/packaging/android/native/java_launcher.c" -ldl
+  CXX_SHARED="$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so"
+  [ -f "$CXX_SHARED" ] || die "libc++_shared.so NDK tidak ditemukan: $CXX_SHARED"
+  cp "$CXX_SHARED" "$STAGE/libc++_shared.so"
+  logged bash "$ROOT/scripts/package-horizon-engine.sh" \
+    --so "$STAGE/libhorizon_android.so" --license-dir "$SRC" --out "$OUT" \
+    --extra "$STAGE/libstarling_java.so" --extra "$STAGE/libstarling_javac.so" --extra "$STAGE/libc++_shared.so" \
+    --files-zip "$WORK/starling-files.zip" \
+    --repo "$REPO" --commit "$COMMIT" --profile "$PROFILE" --patch-set "$PATCH_SET" --patch-hash "$PATCH_HASH" --rust "$(rustc --version)" --ndk "$NDK_VERSION" \
+    --readelf "$NDK_BIN/llvm-readelf"
+else
+# Tabel data dibuat oleh fungsi proyek sumber sendiri; hanya berkas hasil generate yang diizinkan untuk build
+# publik (daftar putih generated_engine_file di tools/android_build.py).
+if ! DATA_ZIP="$(cd "$SRC" && python3 - "$SRC" 2> "$STAGE/python.err" <<'PY'
+import sys
+sys.path.insert(0, sys.argv[1] + '/tools')
+import android_build
+print(android_build.engine_data(True))
 PY
-  (cd "$SRC" && logged timeout "$limit" python3 "$WORK/build_abi.py" "$SRC" "$dest" "$abi" "$PROFILE" "$NDK_HOME" "$SDK_ROOT") || return 1
-  lib="$SRC/target/$triple/$PROFILE/libhorizon_android.so"
-  [ -f "$lib" ] || { echo "pustaka tidak ada: $lib"; return 1; }
-  if "$NDK_BIN/llvm-nm" -D --undefined-only "$lib" | grep -qw __emutls_get_address; then
-    echo "pustaka meninggalkan __emutls_get_address tanpa definisi (tidak akan bisa dimuat di HP)"
+)"; then
+  tee -a "$PHASE_LOG" < "$STAGE/python.err" >&2
+  die "gagal menyusun tabel data."
+fi
+DATA_ZIP="$(printf '%s\n' "$DATA_ZIP" | tail -n 1)"
+[ -f "$DATA_ZIP" ] || die "tabel data tidak terbentuk: $DATA_ZIP"
+logged bash "$ROOT/scripts/package-horizon-engine.sh" \
+  --so "$STAGE/libhorizon_android.so" --data "$DATA_ZIP" --license-dir "$SRC" --out "$OUT" \
+  --repo "$REPO" --commit "$COMMIT" --profile "$PROFILE" --patch-set "$PATCH_SET" --patch-hash "$PATCH_HASH" --rust "$(rustc --version)" --ndk "$NDK_VERSION" \
+  --readelf "$NDK_BIN/llvm-readelf"
+fi
+
+# ---- 5b. Mesin 32-bit (armeabi-v7a), eksperimental ----
+# Tidak pernah menggagalkan run: bila apa pun di sini gagal, paket 32-bit tidak dibuat dan Release terbit dengan paket
+# arm64 saja. Build 32-bit proyek sumber: tanpa fitur bawaan kecuali audio (tanpa runtime mod .hmod), API 27.
+ARM32_STATE="dilewati"
+ARM32_NOTE=""
+build_arm32() {
+  local lib32 stage32
+  logged rustup target add --toolchain "$RUST_CHANNEL" armv7-linux-androideabi || return 1
+  (cd "$SRC" && logged env CARGO_TARGET_DIR="$TARGET_DIR" HORIZON_TELEMETRY_URL=off python3 tools/android_build.py \
+    --abi armeabi-v7a --public --rust-only --profile "$PROFILE" --sdk "$SDK_MINI" --java-home "$JDK") || return 1
+  lib32="$TARGET_DIR/armv7-linux-androideabi/$PROFILE/libhorizon_android.so"
+  if [ ! -f "$lib32" ]; then
+    echo "kompilasi selesai tetapi pustaka 32-bit tidak ada: $lib32"
     return 1
   fi
-  "$NDK_BIN/llvm-strip" --strip-unneeded -o "$dest/libhorizon_android.so" "$lib" || return 1
-  while IFS= read -r name; do cp "$name" "$dest/" || return 1; done < "$dest/extras.txt"
+  echo "Pustaka mentah 32-bit: $(wc -c < "$lib32" | tr -d ' ') byte"
+  stage32="$WORK/stage32"
+  rm -rf "$stage32"
+  mkdir -p "$stage32"
+  cp "$lib32" "$stage32/libhorizon_android.so" || return 1
+  logged "$NDK_BIN/llvm-strip" --strip-unneeded "$stage32/libhorizon_android.so" || return 1
+  logged bash "$ROOT/scripts/package-horizon-engine.sh" --abi armeabi-v7a \
+    --so "$stage32/libhorizon_android.so" --data "$DATA_ZIP" --license-dir "$SRC" --out "$OUT" \
+    --repo "$REPO" --commit "$COMMIT" --profile "$PROFILE" --patch-set "$PATCH_SET" --patch-hash "$PATCH_HASH" --rust "$(rustc --version)" --ndk "$NDK_VERSION" \
+    --readelf "$NDK_BIN/llvm-readelf" || return 1
 }
-
-# Mengemas folder $1 (hasil build_abi, arsitektur $2) dengan pustaka utama $3 dan daftar mod $4.
-package() {
-  local dir="$1" abi="$2" so="$3" mods="$4" extras=() path
-  make_files_zip "$mods" || return 1
-  while IFS= read -r path; do extras+=(--extra "$dir/${path##*/}"); done < "$dir/extras.txt"
-  logged bash "$ROOT/scripts/package-horizon-engine.sh" --abi "$abi" --so "$so" "${extras[@]}" \
-    --files-zip "$WORK/starling-files.zip" --license-dir "$SRC" --out "$OUT" --repo "$REPO" --commit "$COMMIT" \
-    --profile "$PROFILE" --patch-set "$PATCH_SET" --patch-hash "$PATCH_HASH" --rust "$(rustc --version)" \
-    --ndk "$NDK_VERSION" --readelf "$NDK_BIN/llvm-readelf"
-}
-
-# ---- 4. Pustaka arm64 tanpa mod: hasil yang pasti ----
-phase 04-kompilasi "4/6 Kompilasi mesin Rust arm64 (profil $PROFILE)"
-build_abi arm64-v8a "$WORK/arm64" 0 || die "kompilasi mesin arm64 gagal."
-package "$WORK/arm64" arm64-v8a "$WORK/arm64/libhorizon_android.so" ""
-
-# ---- 5. Mod native (bonus, tidak pernah menggagalkan build) ----
-NATIVE_COMPILED=""
-NATIVE_DROPPED=""
-NATIVE_NOTE=""
-MODS_SRC="$WORK/mods-src"
-BUNDLES="$WORK/mods-bundles"
-CACHE="$WORK/native-cache"
-
-# Menjalankan native_build.sh milik sumber untuk kumpulan mod $1. $2 = check (hanya periksa tipe) atau build.
-native_run() {
-  local group="$1" mode="$2" args=() id left check=""
-  left="$(time_left)"
-  [ "$left" -gt 120 ] || { echo "waktu habis"; return 1; }
-  [ "$mode" != check ] || check=1
-  for id in $group; do args+=("$BUNDLES/$id"); done
-  # Saat memeriksa, AMBER_BUNDLED_MODS dibiarkan tetap supaya crate di bawah mod tidak dikompilasi ulang tiap kali.
-  local bundled="$group"
-  [ "$mode" != check ] || bundled="$NATIVE_MODS"
-  rm -rf "$WORK/native-out"
-  env NATIVE_CACHE="$CACHE" NATIVE_LIBRARY_ONLY=1 NATIVE_CHECK_ONLY="$check" PROFILE="$PROFILE" ABI=arm64-v8a \
-    AMBER_BUNDLED_MODS="$bundled" HORIZON_ANDROID_BUILD_COMMIT="$COMMIT" \
-    timeout --kill-after=60 "$left" bash "$MODS_SRC/packaging/android/native_build.sh" "$MODS_SRC" "$WORK/native-out" "${args[@]}" \
-    > "$WORK/native-run.log" 2>&1
-  local rc=$?
-  cat "$WORK/native-run.log" >> "$PHASE_LOG"
-  tail -n 40 "$WORK/native-run.log"
-  return "$rc"
-}
-
-# Id yang disebut di baris galat log terakhir (nama mod atau nama modulnya): dicoba terpisah lebih dulu.
-suspects() {
-  local id names errors
-  errors="$(grep -E -A6 '^(error|Error)|E_[A-Z_]+' "$WORK/native-run.log" 2> /dev/null || true)"
-  for id in $1; do
-    names="$id $(sed -n 's/^name = "\([A-Za-z0-9_]*\)"/\1/p' "$BUNDLES/$id/horizon-mixin.toml" | tr '\n' ' ')"
-    local n
-    for n in $names; do
-      if grep -qw -- "$n" <<< "$errors"; then printf '%s ' "$id"; break; fi
-    done
-  done
-}
-
-native_mods_phase() {
-  local id
-  [ -f "$SRC/packaging/android/native_build.sh" ] && grep -q NATIVE_CHECK_ONLY "$SRC/packaging/android/native_build.sh" \
-    || { NATIVE_NOTE="native_build.sh tidak ada atau belum diberi patch Amber"; return 1; }
-  rm -rf "$MODS_SRC" "$BUNDLES" "$WORK/mods-repo"
-  mkdir -p "$BUNDLES" "$CACHE/build-arm64-v8a"
-  # native_build.sh membaca commit bersih: salinan sumber yang sudah diberi patch, di-commit sementara.
-  mkdir -p "$MODS_SRC"
-  (cd "$SRC" && tar --exclude=./target -cf - .) | tar -xf - -C "$MODS_SRC" || return 1
-  git -C "$MODS_SRC" add -A || return 1
-  git -C "$MODS_SRC" -c user.name=amber -c user.email=amber@localhost -c core.hooksPath=/dev/null \
-    commit -q --allow-empty -m "Perubahan Amber (sementara)" || return 1
-  git init -q "$WORK/mods-repo" || return 1
-  logged git -C "$WORK/mods-repo" fetch -q --depth 1 "$MODS_REPO" "$MODS_COMMIT" || { NATIVE_NOTE="bundel mod tidak bisa diunduh"; return 1; }
-  local present=""
-  for id in $NATIVE_MODS; do
-    mkdir -p "$BUNDLES/$id"
-    if git -C "$WORK/mods-repo" archive "$MODS_COMMIT" "native-mods/$id/mixins/$id" 2> /dev/null \
-      | tar -x -C "$BUNDLES/$id" --strip-components=4 && [ -f "$BUNDLES/$id/horizon-mixin.toml" ]; then
-      present="$present $id"
-    else
-      NATIVE_DROPPED="$NATIVE_DROPPED $id"
-    fi
-  done
-  present="${present# }"
-  [ -n "$present" ] || { NATIVE_NOTE="tidak ada bundel mod"; return 1; }
-  # Dependensi yang sudah dikompilasi di tahap 4 dipakai lagi.
-  if [ -d "$SRC/target" ] && [ ! -e "$CACHE/build-arm64-v8a/target" ]; then mv "$SRC/target" "$CACHE/build-arm64-v8a/target"; fi
-
-  echo "Mencoba semua mod sekaligus: $present"
-  if native_run "$present" build; then
-    NATIVE_COMPILED="$present"
-    return 0
-  fi
-  NATIVE_NOTE="$(grep -E '^(error|Error)|E_[A-Z_]+|native_(build|mod_adapt|mixins_source):' "$WORK/native-run.log" | head -n 15 || true)"
-
-  # Cari mod yang bermasalah: tersangka dari log diperiksa satu-satu, sisanya sekaligus; kumpulan yang gagal dibelah.
-  local bad rest="" good="" queue=() group words n
-  bad="$(suspects "$present")"
-  for id in $present; do case " $bad " in *" $id "*) ;; *) rest="$rest $id" ;; esac; done
-  rest="${rest# }"
-  if [ -n "$bad" ] && [ -n "$rest" ]; then
-    queue=("$rest")
-    for id in $bad; do queue+=("$id"); done
-  else
-    read -r -a words <<< "$present"
-    n=$(((${#words[@]} + 1) / 2))
-    queue=("${words[*]:0:n}")
-    [ "${#words[@]}" -le "$n" ] || queue+=("${words[*]:n}")
-  fi
-  # Sisakan waktu untuk satu kompilasi penuh setelah pemeriksaan (25 menit).
-  while [ "${#queue[@]}" -gt 0 ] && [ "$(time_left)" -gt 1500 ]; do
-    group="${queue[0]}"
-    queue=("${queue[@]:1}")
-    echo "Memeriksa: $group"
-    if native_run "$group" check; then
-      good="$good $group"
-      continue
-    fi
-    read -r -a words <<< "$group"
-    if [ "${#words[@]}" -le 1 ]; then
-      NATIVE_DROPPED="$NATIVE_DROPPED $group"
-    else
-      n=$(((${#words[@]} + 1) / 2))
-      queue=("${words[*]:0:n}" "${words[*]:n}" ${queue[@]+"${queue[@]}"})
-    fi
-  done
-  for group in ${queue[@]+"${queue[@]}"}; do NATIVE_DROPPED="$NATIVE_DROPPED $group"; done
-  good="${good# }"
-  [ -n "$good" ] || return 1
-  echo "Kompilasi dengan mod yang lolos: $good"
-  if native_run "$good" build; then
-    NATIVE_COMPILED="$good"
-    return 0
-  fi
-  NATIVE_DROPPED="$NATIVE_DROPPED $good"
-  return 1
-}
-
-if [ -n "$NATIVE_MODS" ] && [ "${HORIZON_ENGINE_MODS:-on}" != "off" ]; then
-  phase 05-mod "5/6 Mod native (bonus): $NATIVE_MODS"
-  if native_mods_phase && [ -f "$WORK/native-out/libhorizon_android.so" ]; then
-    rm -rf "$WORK/out-polos"
-    cp -r "$OUT" "$WORK/out-polos"
-    if package "$WORK/arm64" arm64-v8a "$WORK/native-out/libhorizon_android.so" "$NATIVE_COMPILED"; then
-      echo "Mod di dalam pustaka: $NATIVE_COMPILED"
-    else
-      rm -rf "$OUT"
-      mv "$WORK/out-polos" "$OUT"
-      NATIVE_COMPILED=""
-    fi
-  else
-    NATIVE_COMPILED=""
-    echo "::warning title=Mod native gagal::Mesin diterbitkan TANPA mod native; sisanya tidak terpengaruh."
-  fi
-fi
-
-NOTES="$WORK/release-notes.md"
-{
-  echo "Mesin Rust Amber (Starling), dikompilasi dari sumber oleh workflow di repo ini."
-  echo
-  echo "- Sumber: $REPO commit \`$COMMIT\`"
-  [ -z "$PATCH_SET" ] || echo "- Perubahan Amber: \`$PATCH_SET\`, isi \`$PATCH_HASH\`"
-  echo "- Mod native di dalam pustaka: ${NATIVE_COMPILED:-tidak ada}"
-  echo "- Profil: $PROFILE, NDK $NDK_VERSION, $(rustc --version)"
-  echo
-  echo "**Ini bukan rilis aplikasi.** Berkas di sini dipasang otomatis ke APK oleh build GitHub Actions."
-} > "$NOTES"
-
-# ---- 6. Terbitkan, lalu 32-bit ----
-if [ "$PUBLISH" = 1 ]; then
-  phase 06-terbit "6/6 Terbitkan Release $TAG"
-  if gh release view "$TAG" > /dev/null 2>&1; then logged gh release delete "$TAG" --cleanup-tag --yes; fi
-  logged gh release create "$TAG" "$OUT/$BUNDLE_NAME" "$OUT/$BUNDLE_NAME.sha256" --prerelease \
-    --target "${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD)}" --title "Mesin Rust (Starling) ${COMMIT:0:12}" --notes-file "$NOTES"
+if [ "$LAYOUT" = starling ]; then
+  ARM32_NOTE="mesin Rust belum dibangun untuk 32-bit"
+  echo "Mesin 32-bit: $ARM32_NOTE"
+elif [ "${HORIZON_ENGINE_ARM32:-on}" = "off" ]; then
+  ARM32_NOTE="dimatikan (HORIZON_ENGINE_ARM32=off)"
+  echo "Mesin 32-bit: $ARM32_NOTE"
 else
-  echo "Tanpa --publish: paket ada di $OUT"
-fi
-
-ARM32_STATE="dilewati"
-build_arm32() {
-  logged rustup target add --toolchain "$RUST_CHANNEL" armv7-linux-androideabi || return 1
-  build_abi armeabi-v7a "$WORK/arm32" "$(time_left)" || return 1
-  package "$WORK/arm32" armeabi-v7a "$WORK/arm32/libhorizon_android.so" "" || return 1
-  [ "$PUBLISH" != 1 ] || logged gh release upload "$TAG" "$OUT/$BUNDLE_NAME32" "$OUT/$BUNDLE_NAME32.sha256" --clobber || return 1
-}
-if [ "${HORIZON_ENGINE_ARM32:-on}" != "off" ] && [ "$(time_left)" -gt 1500 ]; then
-  phase 07-arm32 "Tambahan: mesin 32-bit (armeabi-v7a, eksperimental)"
-  # Ruang disk: hasil kompilasi arm64 tidak dipakai lagi.
-  rm -rf "$CACHE" "$SRC/target"
+  phase 05b-arm32 "5b/6 Kompilasi mesin 32-bit (armeabi-v7a, eksperimental, profil $PROFILE)"
   if build_arm32; then
     ARM32_STATE="dibuat"
   else
     ARM32_STATE="gagal"
-    echo "::warning title=Mesin 32-bit gagal::Mesin arm64 tidak terpengaruh."
+    rm -f "$OUT/$BUNDLE_NAME32" "$OUT/$BUNDLE_NAME32.sha256"
+    ARM32_NOTE="$(sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PHASE_LOG" 2> /dev/null | grep -E '^(error|Error|ERROR)|panicked|No such file|not found' | head -n 10 || true)"
+    echo "::warning title=Mesin 32-bit gagal dibangun::Paket arm64 tetap terbit tanpa paket 32-bit. Baris galatnya ada di ringkasan run."
   fi
+fi
+
+# ---- 6. Terbitkan ----
+if [ "$PUBLISH" = 1 ]; then
+  phase 06-terbit "6/6 Terbitkan Release $TAG"
+  if gh release view "$TAG" > /dev/null 2>&1; then
+    logged gh release delete "$TAG" --cleanup-tag --yes
+  fi
+  NOTES="$WORK/release-notes.md"
+  {
+    echo "Mesin Rust Amber untuk Android arm64, dikompilasi dari sumber oleh workflow di repo ini."
+    echo
+    [ -z "$NATIVE_COMPILED" ] || echo "- Mod bawaan di dalam pustaka: $NATIVE_COMPILED"
+    [ -z "${NATIVE_DROPPED:-}" ] || echo "- Mod yang gagal dan tidak ikut:$NATIVE_DROPPED"
+    [ "$NATIVE_STATE" != gagal ] || echo "- **Mod gagal dikompilasi**: mesin ini tanpa mod (lihat mod-log.txt)."
+    echo "- Profil: $PROFILE, NDK $NDK_VERSION, $(rustc --version)"
+    echo "- Lisensi (MIT) ada di dalam paket dan ikut di APK."
+    echo
+    echo "**Ini bukan rilis aplikasi.** Berkas di sini dipasang otomatis ke APK oleh build GitHub Actions."
+  } > "$NOTES"
+  TARGET_SHA="${GITHUB_SHA:-$(git -C "$ROOT" rev-parse HEAD)}"
+  # Pra-rilis dengan tag bukan nomor versi: tidak dianggap pembaruan aplikasi dan tidak mengubah penomoran versi.
+  ASSETS=("$OUT/$BUNDLE_NAME" "$OUT/$BUNDLE_NAME.sha256")
+  [ ! -f "$OUT/mod-log.txt" ] || ASSETS+=("$OUT/mod-log.txt")
+  logged gh release create "$TAG" "${ASSETS[@]}" \
+    --prerelease --target "$TARGET_SHA" --title "Mesin Rust ${COMMIT:0:12}${PATCH_SET:+ + $PATCH_SET}" --notes-file "$NOTES"
+else
+  echo "Tanpa --publish: paket ada di $OUT"
 fi
 end_phase
 PHASE="selesai"
 
+# ---- Ringkasan ----
+M="$(mktemp)"
+unzip -p "$OUT/$BUNDLE_NAME" engine.properties > "$M"
+val() { { grep -E "^$1=" "$M" || true; } | tail -n 1 | sed -E 's/^[^=]*=//'; }
 {
-  echo "### Mesin Rust (Starling) berhasil dibangun"
+  echo "### Mesin Rust berhasil dibangun"
   echo
-  echo "- Sumber: \`$REPO\` commit \`${COMMIT:0:12}\` ($PROFILE), perubahan Amber: ${PATCH_SET:-tanpa}"
-  echo "- Mod native di dalam pustaka: ${NATIVE_COMPILED:-**tidak ada**}"
-  [ -z "$NATIVE_DROPPED" ] || echo "- Mod yang dibuang:$NATIVE_DROPPED"
-  if [ -n "$NATIVE_NOTE" ]; then
-    echo
-    echo "Galat pertama saat menyusun mod:"
-    echo
-    echo '```'
-    printf '%s\n' "$NATIVE_NOTE"
-    echo '```'
+  echo "- Commit sumber: \`${COMMIT:0:12}\` ($PROFILE)${PATCH_SET:+, perubahan Amber: $PATCH_SET}"
+  echo "- Alat: $(val rust), NDK $NDK_VERSION${JAVA_HAVE:+, javac $JAVA_HAVE}"
+  echo "- \`libhorizon_android.so\` (di-strip): $(val so_bytes) byte, sha256 \`$(val so_sha256)\`"
+  if [ "$LAYOUT" = starling ]; then
+    echo "- Pustaka pendamping: $(val extras)"
+    case "$NATIVE_STATE" in
+      dibuat) echo "- Mod native di dalam pustaka: $NATIVE_COMPILED" ;;
+      gagal)
+        echo "- Lihat mod-log.txt di Release."
+        echo "- Mod native: **GAGAL dikompilasi**; mesin dibangun TANPA mod (diminta: $NATIVE_MODS). Layar Mod Amber tidak menampilkan modul bawaan."
+        if [ -n "$NATIVE_NOTE" ]; then
+          echo
+          echo "Baris galat tahap 2b:"
+          echo
+          echo '```'
+          printf '%s\n' "$NATIVE_NOTE"
+          echo '```'
+        fi
+        ;;
+      *) echo "- Mod native: tidak diminta (native_mods kosong), pustaka tanpa mod." ;;
+    esac
+  else
+    echo "- \`engine-data.zip\`: $(val data_bytes) byte"
   fi
-  echo "- Paket 32-bit: $ARM32_STATE"
-  [ "$PUBLISH" != 1 ] || echo "- Release: \`$TAG\` (pra-rilis)"
+  echo "- Paket arm64: $(wc -c < "$OUT/$BUNDLE_NAME" | tr -d ' ') byte, sha256 \`$(cut -d' ' -f1 "$OUT/$BUNDLE_NAME.sha256")\`"
+  case "$ARM32_STATE" in
+    dibuat) echo "- Paket 32-bit (armeabi-v7a, eksperimental): $(wc -c < "$OUT/$BUNDLE_NAME32" | tr -d ' ') byte, sha256 \`$(cut -d' ' -f1 "$OUT/$BUNDLE_NAME32.sha256")\`" ;;
+    gagal)
+      echo "- Paket 32-bit: **GAGAL dibangun** (paket arm64 tidak terpengaruh; APK 32-bit dibangun tanpa mesin Rust)."
+      if [ -n "$ARM32_NOTE" ]; then
+        echo
+        echo "Baris galat mesin 32-bit:"
+        echo
+        echo '```'
+        printf '%s\n' "$ARM32_NOTE"
+        echo '```'
+      fi
+      ;;
+    *) echo "- Paket 32-bit: dilewati, $ARM32_NOTE." ;;
+  esac
+  [ "$PUBLISH" = 1 ] && echo "- Release: \`$TAG\` (pra-rilis). Build APK berikutnya memasangnya otomatis." || true
   echo
   echo "| Tahap | Waktu |"
   echo "|---|---|"
-  for t in "${TIMES[@]}"; do echo "| ${t%%|*} | $(fmt_time "${t##*|}") |"; done
+  for t in "${TIMES[@]}"; do
+    echo "| ${t%%|*} | $(fmt_time "${t##*|}") |"
+  done
   echo
   echo "Total: $(fmt_time $((SECONDS - STARTED)))"
 } | tee /dev/stderr | summary
+rm -f "$M"

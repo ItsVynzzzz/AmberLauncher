@@ -105,7 +105,7 @@ object StarlingFiles {
                 )
                 readPins(json)
             } catch (e: Exception) {
-                LauncherLog.w("StarlingFiles", "Patokan berkas Starling tidak terbaca: ${e.message}")
+                LauncherLog.w("RustFiles", "Patokan berkas Rust tidak terbaca: ${e.message}")
                 null
             }
         }
@@ -152,20 +152,20 @@ object StarlingFiles {
     suspend fun download(context: Context, onProgress: (Progress) -> Unit): Result<Unit> =
         withContext(Dispatchers.IO) {
             try {
-                val pins = pins(context) ?: throw IOException("Patokan berkas Starling tidak tersedia di aplikasi ini.")
+                val pins = pins(context) ?: throw IOException("Patokan berkas Rust tidak tersedia di aplikasi ini.")
                 runDownload(context.applicationContext, pins, onProgress)
                 Result.success(Unit)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                LauncherLog.w("StarlingFiles", "Unduhan berkas Starling gagal: ${e.message}", e)
+                LauncherLog.w("RustFiles", "Unduhan berkas Rust gagal: ${e.message}", e)
                 Result.failure(e)
             }
         }
 
     private suspend fun runDownload(context: Context, pins: Pins, onProgress: (Progress) -> Unit) {
         val root = root(context)
-        if (!root.isDirectory && !root.mkdirs()) throw IOException("Folder data Starling tidak bisa dibuat.")
+        if (!root.isDirectory && !root.mkdirs()) throw IOException("Folder data Rust tidak bisa dibuat.")
         cleanStaleParts(root)
         // Penanda lama dihapus lebih dulu: unduhan yang terputus tidak boleh tampak selesai.
         File(root, FILES_DONE).delete()
@@ -204,7 +204,7 @@ object StarlingFiles {
             val url = d.optString("url")
             val sha1 = d.optString("sha1")
             if (url.isBlank() || sha1.isBlank()) throw IOException("Berkas versi $v tidak mendaftar unduhan $key.")
-            if (sha1 != pinned) throw IOException("Berkas versi $v memuat jar $key yang lain dari yang dipatok Starling.")
+            if (sha1 != pinned) throw IOException("Berkas versi $v memuat jar $key yang lain dari yang dipatok Rust.")
             return Item(url, file, sha1, d.optLong("size"))
         }
 
@@ -331,7 +331,7 @@ object StarlingFiles {
                             bytes.addAndGet(-counted)
                             firstError.compareAndSet(null, "${item.file.name}: ${e.message}")
                             if (failed.incrementAndGet() <= MAX_FAILED_FILES) {
-                                LauncherLog.w("StarlingFiles", "Berkas gagal: ${item.file.name}: ${e.message}")
+                                LauncherLog.w("RustFiles", "Berkas gagal: ${item.file.name}: ${e.message}")
                             }
                         }
                     }
@@ -368,7 +368,7 @@ object StarlingFiles {
             throw IOException("$FILES_DONE tidak bisa disimpan.")
         }
         report(preparing = false, speed = 0L)
-        LauncherLog.event("Unduhan", "Berkas resmi Starling $v lengkap (${items.size} berkas, ${totalBytes / (1024L * 1024L)} MB)")
+        LauncherLog.event("Unduhan", "Berkas resmi Rust $v lengkap (${items.size} berkas, ${totalBytes / (1024L * 1024L)} MB)")
     }
 
     /** Berkas ada dan ukurannya sama dengan daftar Mojang (berkas hanya dipindah ke tempatnya setelah hash cocok). */

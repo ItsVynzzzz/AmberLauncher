@@ -5,7 +5,7 @@ import com.israadev.nuxlauncher.core.horizon.RustTouchLayout
 import org.lwjgl.glfw.CallbackBridge
 
 /**
- * Penerima input untuk kontrol Amber di proses :starling: apa yang ditekan kontrol (lewat [CallbackBridge], persis seperti
+ * Penerima input untuk kontrol Amber di proses :rust: apa yang ditekan kontrol (lewat [CallbackBridge], persis seperti
  * di game Java) diteruskan ke mesin Starling lewat [StarlingBridge], dengan nama tombol milik game.
  */
 internal object StarlingInput : CallbackBridge.InputSink {

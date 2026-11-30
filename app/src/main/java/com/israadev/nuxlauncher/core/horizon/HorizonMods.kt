@@ -28,7 +28,7 @@ import org.json.JSONObject
  * - Mod WebAssembly (`mod.wasm`) tidak jalan lagi di sana: `.hmod` berkode WASM ditolak, dan `.hmod` yang membawa kode
  *   native (`horizon-native.json`) diterima.
  * - Mod native `.hnmod` (zip berisi `horizon-native.json` dan mixin) dipasang di `horizon-native-mods/<id>.hnmod`.
- *   Mod native tidak bisa dikompilasi di HP (Compile di dalam game dimatikan oleh patch amber6): mod masuk ke game lewat
+ *   Mod native tidak bisa dikompilasi di HP (Compile di dalam game dimatikan oleh patch amber7): mod masuk ke game lewat
  *   build mesin Amber, jadi berkas .hnmod yang dipasang di sini hanya disimpan.
  *
  * Tanpa Android: hanya berkas dan teks, jadi mudah diuji. [home] selalu folder data mesin.
@@ -76,12 +76,12 @@ object HorizonMods {
     const val MSG_NEED_64 = "Mod hanya bisa dihidupkan di APK 64-bit."
     const val MSG_NOT_FOUND = "Mod tidak ditemukan atau manifest-nya tidak bisa dibaca."
     const val MSG_WASM_GONE =
-        "Starling tidak lagi menjalankan mod WebAssembly (mod.wasm). Mod ini harus dibuat ulang sebagai mod native (.hnmod)."
+        "Rust tidak lagi menjalankan mod WebAssembly (mod.wasm). Mod ini harus dibuat ulang sebagai mod native (.hnmod)."
     const val MSG_NATIVE_BAD =
-        "Ini bukan mod native yang bisa dibaca Starling: horizon-native.json tidak ada atau tidak sah."
+        "Ini bukan mod native yang bisa dibaca Rust: horizon-native.json tidak ada atau tidak sah."
     const val MSG_NATIVE_TOGGLE =
         "Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP."
-    const val MSG_NATIVE_ONLY_STARLING = "Mod native (.hnmod) hanya didukung mesin Starling. Buat instance Starling untuk memakainya."
+    const val MSG_NATIVE_ONLY_STARLING = "Mod native (.hnmod) hanya didukung mesin Rust. Buat instance Rust untuk memakainya."
     private const val NATIVE_NOTE =
         "Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP."
 
@@ -129,7 +129,7 @@ object HorizonMods {
         "customhud" to "Beautiful Day Counter",
         "carryblock" to "Carry Block"
     ).map { (id, title) ->
-        Bundled(id, title, "Modul native bawaan Starling. Pengaturannya ada di Options > Mods dalam game.")
+        Bundled(id, title, "Modul native bawaan Rust. Pengaturannya ada di Options > Mods dalam game.")
     }
 
     /** Daftar modul bawaan untuk mesin pemilik [home]: Starling punya daftarnya sendiri. */

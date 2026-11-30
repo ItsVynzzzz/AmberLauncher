@@ -81,7 +81,7 @@ internal object PresenceComposer {
         "forge" -> "Forge"
         "neoforge", "neo_forge", "neo-forge" -> "NeoForge"
         "quilt" -> "Quilt"
-        "horizon", "starling" -> "Starling (Rust)"
+        "horizon", "starling" -> "Rust"
         else -> loader.trim().replaceFirstChar { it.uppercase() }
     }
 }

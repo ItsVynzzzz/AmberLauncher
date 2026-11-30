@@ -29,28 +29,29 @@ import java.io.IOException
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Mesin Rust Amber: Starling (penerus Horizon Android, MIT), pengganti SELURUH client Java Minecraft. Slot "Horizon"
- * yang lama sudah dihapus; instance lama dengan loader "horizon" dijalankan mesin ini, dan dunianya disalin sekali
- * ([HorizonImport]).
+ * Mesin Rust Amber, pengganti SELURUH client Java Minecraft. Sumbernya fork Horizon/Starling (MIT) yang dipatok di
+ * horizon-engine.properties; nama "Starling" hanya dipakai di dalam kode (id loader, folder data), tidak ditampilkan.
+ * Slot "Horizon" yang lama sudah dihapus; instance lama dengan loader "horizon" dijalankan mesin ini, dan dunianya
+ * disalin sekali ([HorizonImport]).
  *
- * - Pustaka `libhorizon_android.so` dan kelas Java `io.github.juanluci.starling.GameActivity` (proses :starling)
- *   dibangun dari sumber resmi Starling oleh CI dan dipasang ke APK saat build (scripts/fetch-horizon-engine.sh).
+ * - Pustaka `libstarling_android.so` dan kelas Java `dev.horizon.android.GameActivity` (proses :rust) dibangun dari
+ *   sumber oleh CI dan dipasang ke APK saat build (scripts/fetch-horizon-engine.sh).
  * - Folder data: files/starling.
- * - Akun diteruskan lewat antarmuka peluncur Starling: PLAY menulis accounts/accounts.json (pemain offline yang
+ * - Akun diteruskan lewat antarmuka peluncur mesin: PLAY menulis accounts/accounts.json (pemain offline yang
  *   dipilih), [SESSION_FILE] (sesi Microsoft, dibaca sekali oleh mesin lalu dihapus), dan [ARGS_FILE]
- *   (horizon-args.txt). [PLAY_MARKER] membuat mesin langsung masuk game, tanpa layar peluncurnya sendiri.
+ *   (horizon-args.txt).
  * - Unduhan berkas resmi Minecraft (sekitar 500 MiB) dikerjakan launcher ([StarlingFiles]); penyiapan game di HP
- *   sesudahnya (sekali saja) memakai layar milik Starling.
+ *   sesudahnya (sekali saja) memakai layar milik mesin.
  */
 object StarlingEngine {
     /** Nilai `Instance.loader` untuk instance yang dijalankan Starling. */
     const val LOADER_ID = "starling"
 
     /** Nama di rel loader layar Buat Instance. */
-    const val DISPLAY_NAME = "Starling"
+    const val DISPLAY_NAME = "Rust"
 
     /** Nama lengkap untuk label instance (kartu Home, daftar instance). */
-    const val LABEL = "Starling (Rust)"
+    const val LABEL = "Rust"
 
     /** Versi Minecraft yang dikerjakan Starling (sama dengan Horizon: dipatok di research-lock.json sumbernya). */
     const val SUPPORTED_MC_VERSION = "26.3"
@@ -71,20 +72,16 @@ object StarlingEngine {
 
     /**
      * Nama kelas WAJIB persis ini: fungsi JNI di pustaka mesin terikat pada nama paket dan kelasnya. Kelasnya ada di
-     * sumber Starling, bukan di repo ini (diubah sedikit oleh third_party/horizon-patches/amber6).
+     * sumber Starling, bukan di repo ini (diubah sedikit oleh third_party/horizon-patches/amber7).
      */
-    const val ACTIVITY_CLASS = "io.github.juanluci.starling.GameActivity"
+    const val ACTIVITY_CLASS = "dev.horizon.android.GameActivity"
 
-    // Kunci Intent yang dibaca GameActivity (third_party/horizon-patches/amber6).
+    // Kunci Intent yang dibaca GameActivity (third_party/horizon-patches/amber7).
     private const val EXTRA_DISCORD_RPC = "amber_discord_rpc"
     private const val EXTRA_MC_VERSION = "amber_mc_version"
     private const val EXTRA_INSTANCE_NAME = "amber_instance"
 
-    private const val LIBRARY_FILE = "libhorizon_android.so"
-
-    /** Penanda "tombol PLAY ditekan" yang dibaca mesin (ha_launcher): tanpanya mesin menampilkan peluncurnya sendiri. */
-    private const val PLAY_MARKER = "launcher-play"
-    private const val OPEN_MARKER = "launcher-open"
+    private const val LIBRARY_FILE = "libstarling_android.so"
 
     /** Nama folder data mesin di filesDir; juga dipakai [HorizonMods] untuk mengenali mesin Starling dari folder datanya. */
     const val HOME_DIR = "starling"
@@ -122,13 +119,8 @@ object StarlingEngine {
         if (Build.VERSION.SDK_INT < MIN_SDK) {
             return Availability.Unavailable("Mesin Rust butuh Android 9 (API 28) ke atas.")
         }
-        // APK 64-bit membawa mesin arm64; APK 32-bit membawa mesin armeabi-v7a (eksperimental).
-        if (android.os.Process.is64Bit()) {
-            if ("arm64-v8a" !in Build.SUPPORTED_64_BIT_ABIS) {
-                return Availability.Unavailable("Mesin Rust hanya tersedia untuk HP 64-bit (arm64).")
-            }
-        } else if ("armeabi-v7a" !in Build.SUPPORTED_32_BIT_ABIS) {
-            return Availability.Unavailable("Mesin Rust 32-bit hanya tersedia untuk HP ARM (armeabi-v7a).")
+        if (!android.os.Process.is64Bit() || "arm64-v8a" !in Build.SUPPORTED_64_BIT_ABIS) {
+            return Availability.Unavailable("Mesin Rust hanya tersedia untuk HP 64-bit (arm64).")
         }
         if (!isBundled(context)) {
             return Availability.Unavailable(
@@ -138,7 +130,7 @@ object StarlingEngine {
         return Availability.Ready(lowRam = totalRamBytes(context) < LOW_RAM_BYTES)
     }
 
-    /** Folder data mesin: sama dengan getFilesDir() milik GameActivity di proses :starling. */
+    /** Folder data mesin: sama dengan getFilesDir() milik GameActivity di proses :rust. */
     internal fun engineHome(context: Context): File = File(context.filesDir, HOME_DIR)
 
     /**
@@ -156,8 +148,8 @@ object StarlingEngine {
     /** Berkas hasil olahan yang dipakai mesin sebagai syarat sebelum membuang unduhannya (preparer::drop_downloads). */
     private const val PREPARED_FILE = "resources/assets/minecraft/sounds.json"
 
-    /** Akhiran nama proses mesin (AndroidManifest: android:process=":starling"). */
-    const val PROCESS_SUFFIX = ":starling"
+    /** Akhiran nama proses mesin (AndroidManifest: android:process=":rust"). */
+    const val PROCESS_SUFFIX = ":rust"
 
     /** True bila proses mesin Starling sedang berjalan (di depan maupun di latar). */
     fun isProcessAlive(context: Context): Boolean = try {
@@ -189,7 +181,7 @@ object StarlingEngine {
                 GameLogArchive.ENGINE_STARLING
             )
         } catch (e: Exception) {
-            LauncherLog.w("StarlingEngine", "Sesi log Starling tidak dicatat: ${e.message}", e)
+            LauncherLog.w("RustEngine", "Sesi log Rust tidak dicatat: ${e.message}", e)
         }
     }
 
@@ -221,7 +213,7 @@ object StarlingEngine {
 
     /**
      * Mesin milik Amber tidak memuat pustaka game dari server pembangun pihak ketiga (Compile di dalam game, sekarang
-     * dimatikan oleh patch amber6): sisa pilihan dari mesin sebelumnya dibuang supaya yang jalan selalu pustaka bawaan
+     * dimatikan oleh patch amber7): sisa pilihan dari mesin sebelumnya dibuang supaya yang jalan selalu pustaka bawaan
      * APK, yang memuat mod native hasil build Amber.
      */
     private fun dropForeignGameLibrary(context: Context) {
@@ -249,7 +241,7 @@ object StarlingEngine {
         if (type != "offline" && type != "microsoft") {
             Toast.makeText(
                 context,
-                "Starling baru mendukung akun Offline dan Microsoft. Pilih salah satunya di tab Akun.",
+                "Rust baru mendukung akun Offline dan Microsoft. Pilih salah satunya di tab Akun.",
                 Toast.LENGTH_LONG
             ).show()
             return false
@@ -257,7 +249,7 @@ object StarlingEngine {
         if (type == "offline" && !validEngineName(account.username)) {
             Toast.makeText(
                 context,
-                "Nama akun offline untuk Starling harus 1 sampai 16 huruf, angka, atau garis bawah. Buat akun offline baru di tab Akun.",
+                "Nama akun offline untuk Rust harus 1 sampai 16 huruf, angka, atau garis bawah. Buat akun offline baru di tab Akun.",
                 Toast.LENGTH_LONG
             ).show()
             return false
@@ -275,7 +267,7 @@ object StarlingEngine {
         }
         // Ketukan ganda pada tombol main tidak boleh memulai dua peluncuran sekaligus.
         if (!starting.compareAndSet(false, true)) {
-            LauncherLog.event("Peluncuran", "Ketukan PLAY diabaikan: Starling sedang dibuka")
+            LauncherLog.event("Peluncuran", "Ketukan PLAY diabaikan: Rust sedang dibuka")
             return true
         }
         val appContext = context.applicationContext
@@ -297,7 +289,7 @@ object StarlingEngine {
         }
         val tokenAge = account.tokenIssuedAt?.let { System.currentTimeMillis() - it }
         if (tokenAge != null && tokenAge in 0L..FAST_START_MAX_TOKEN_AGE_MS) {
-            LauncherLog.event("Peluncuran", "Token Microsoft masih sah (umur ${tokenAge / 60_000} menit): Starling langsung dibuka, sesi diperbarui di latar")
+            LauncherLog.event("Peluncuran", "Token Microsoft masih sah (umur ${tokenAge / 60_000} menit): Rust langsung dibuka, sesi diperbarui di latar")
             refreshInBackground(appContext, account)
             return start(appContext, instance, account)
         }
@@ -314,9 +306,9 @@ object StarlingEngine {
                 val fresh = result?.getOrNull()
                 if (fresh != null) {
                     launchAccount = fresh
-                    LauncherLog.event("Peluncuran", "Sesi Microsoft diperbarui sebelum membuka Starling")
+                    LauncherLog.event("Peluncuran", "Sesi Microsoft diperbarui sebelum membuka Rust")
                 } else {
-                    LauncherLog.w("StarlingEngine", "Sesi Microsoft tidak diperbarui: ${result?.exceptionOrNull()?.message ?: "melebihi batas waktu"}", result?.exceptionOrNull())
+                    LauncherLog.w("RustEngine", "Sesi Microsoft tidak diperbarui: ${result?.exceptionOrNull()?.message ?: "melebihi batas waktu"}", result?.exceptionOrNull())
                     Toast.makeText(
                         appContext,
                         "Sesi Microsoft belum bisa diperbarui. Game tetap dijalankan, tetapi fitur online mungkin butuh login ulang.",
@@ -324,7 +316,7 @@ object StarlingEngine {
                     ).show()
                 }
             } catch (e: Exception) {
-                LauncherLog.w("StarlingEngine", "Pembaruan sesi Microsoft gagal", e)
+                LauncherLog.w("RustEngine", "Pembaruan sesi Microsoft gagal", e)
             }
             start(appContext, instance, launchAccount)
         }
@@ -341,7 +333,7 @@ object StarlingEngine {
                         ?.let { fresh -> AccountManager.updateAccount(context, fresh) }
                 }
             } catch (e: Exception) {
-                LauncherLog.w("StarlingEngine", "Pembaruan sesi Microsoft di latar gagal", e)
+                LauncherLog.w("RustEngine", "Pembaruan sesi Microsoft di latar gagal", e)
             } finally {
                 refreshing.set(false)
             }
@@ -362,9 +354,9 @@ object StarlingEngine {
                 amberControls(),
                 ControlLayoutManager.presetButtons(context, instance.controlPresetId),
                 engineDir = engineHome(context),
-                // Pemutar makro Amber ada di mesin (patch amber6/0008).
+                // Pemutar makro Amber ada di mesin (patch amber7/0012).
                 macros = true,
-                // Tombol MENU Amber membuka sidebar Amber yang digambar mesin (patch amber6/0007), bukan Esc.
+                // Tombol MENU Amber membuka sidebar Amber yang digambar mesin (patch amber7/0007), bukan Esc.
                 amberMenu = amberControls()
             )
             // Warna UI mesin mengikuti aksen Amber.
@@ -374,18 +366,18 @@ object StarlingEngine {
             if (firstRun) {
                 Toast.makeText(
                     context,
-                    "Pertama kali dibuka: layar Starling menyiapkan game (unduhan sekitar 500 MiB). Ikuti layarnya sampai selesai.",
+                    "Pertama kali dibuka: layar Rust menyiapkan game (unduhan sekitar 500 MiB). Ikuti layarnya sampai selesai.",
                     Toast.LENGTH_LONG
                 ).show()
             }
             LauncherLog.event(
                 "Peluncuran",
-                "Membuka Starling untuk instance ${instance.name}, akun=${account.safeAccountType}"
+                "Membuka Rust untuk instance ${instance.name}, akun=${account.safeAccountType}"
             )
             context.startActivity(
                 Intent()
                     .setClassName(context.packageName, ACTIVITY_CLASS)
-                    // Discord Rich Presence: pilihan pemain dititipkan ke proses :starling lewat Intent.
+                    // Discord Rich Presence: pilihan pemain dititipkan ke proses :rust lewat Intent.
                     .putExtra(
                         EXTRA_DISCORD_RPC,
                         BuildConfig.HAS_DISCORD_SDK && SettingsManager.settings.value.discordRpcEnabled
@@ -399,8 +391,8 @@ object StarlingEngine {
             )
             true
         } catch (e: Exception) {
-            LauncherLog.e("Peluncuran", "Starling gagal dibuka", e)
-            Toast.makeText(context, "Starling gagal dibuka: ${e.message}", Toast.LENGTH_LONG).show()
+            LauncherLog.e("Peluncuran", "Rust gagal dibuka", e)
+            Toast.makeText(context, "Rust gagal dibuka: ${e.message}", Toast.LENGTH_LONG).show()
             false
         } finally {
             starting.set(false)
@@ -426,14 +418,16 @@ object StarlingEngine {
         writeAccountsFile(dir, if (microsoft) null else account.username)
         val session = File(dir, SESSION_FILE)
         val args = StringBuilder("AMBER_EMBEDDED=1\n")
-        // Sidebar Amber di dalam mesin (patch amber6/0007): menggantikan tombol tiga garis dan menu cepat mesin. Menyala
+        // Sidebar Amber di dalam mesin (patch amber7/0007): menggantikan tombol tiga garis dan menu cepat mesin. Menyala
         // bersama "Kontrol Amber". Nama instance dan versi tampil di bawah judul "Menu".
         if (amberControls()) {
             args.append("AMBER_SIDEBAR=1\n")
+            // Tombol layar bawaan mesin tidak dipakai: gambarnya tidak perlu diunduh saat mulai.
+            args.append("FIBRUS_NO_TOUCH_TEXTURES=1\n")
             args.append("AMBER_INSTANCE=").append(instance.name.replace('\n', ' ').replace('\r', ' ').trim()).append('\n')
             args.append("AMBER_MC_VERSION=").append(SUPPORTED_MC_VERSION).append('\n')
         }
-        // "Rekam performa" di Pengaturan > Rust: patch amber6/0004 memulai perekaman di peluncuran (laporan di performance/).
+        // "Rekam performa" di Pengaturan > Rust: patch amber7/0004 memulai perekaman di peluncuran (laporan di performance/).
         if (RustSettingsStore.readNow(context).recordPerformance) args.append("AMBER_PERF_RECORD=1\n")
         if (microsoft) {
             val json = JSONObject()
@@ -453,8 +447,6 @@ object StarlingEngine {
             args.append("--server\n").append(server).append('\n')
         }
         writePrivate(File(dir, ARGS_FILE), args.toString())
-        File(dir, OPEN_MARKER).delete()
-        File(dir, PLAY_MARKER).writeText("")
     }
 
     /** accounts/accounts.json milik mesin: memilih [offlineName] sebagai pemain, atau tidak memilih siapa pun (null). */

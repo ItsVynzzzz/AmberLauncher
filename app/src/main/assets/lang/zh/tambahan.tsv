@@ -132,26 +132,26 @@ install_profile.json tidak ada di installer {0}	{0} 安装器中缺少 install_p
 versionInfo tidak ada di installer {0}	{0} 安装器中缺少 versionInfo
 {0} tidak ada di installer {1}	{1} 安装器中缺少 {0}
 Tidak ada versi {0} yang didukung	没有受支持的 {0} 版本
-Starling tidak lagi menjalankan mod WebAssembly (mod.wasm). Mod ini harus dibuat ulang sebagai mod native (.hnmod).	Starling 不再运行 WebAssembly 模组（mod.wasm）。需要把此模组重新制作为原生模组（.hnmod）。
-Ini bukan mod native yang bisa dibaca Starling: horizon-native.json tidak ada atau tidak sah.	这不是 Starling 可读取的原生模组：缺少 horizon-native.json 或文件无效。
+Rust tidak lagi menjalankan mod WebAssembly (mod.wasm). Mod ini harus dibuat ulang sebagai mod native (.hnmod).	Rust 不再运行 WebAssembly 模组（mod.wasm）。需要把此模组重新制作为原生模组（.hnmod）。
+Ini bukan mod native yang bisa dibaca Rust: horizon-native.json tidak ada atau tidak sah.	这不是 Rust 可读取的原生模组：缺少 horizon-native.json 或文件无效。
 Mod native tidak dihidupkan dari sini: buka Options > Mods di dalam game lalu pilih Compile supaya mod masuk ke game.	无法在此启用原生模组：请在游戏中打开 Options > Mods 并选择 Compile，让模组进入游戏。
-Mod native (.hnmod) hanya didukung mesin Starling. Buat instance Starling untuk memakainya.	原生模组（.hnmod）仅受 Starling 引擎支持。请创建 Starling 实例来使用。
+Mod native (.hnmod) hanya didukung mesin Rust. Buat instance Rust untuk memakainya.	原生模组（.hnmod）仅受 Rust 引擎支持。请创建 Rust 实例来使用。
 Mod native (.hnmod). Belum ikut di game: buka Options > Mods di dalam game lalu pilih Compile.	原生模组（.hnmod）。尚未进入游戏：请在游戏中打开 Options > Mods 并选择 Compile。
-Modul native bawaan Starling. Pengaturannya ada di Options > Mods dalam game.	Starling 内置原生模块。其设置在游戏中的 Options > Mods。
-Starling hanya tersedia untuk HP 64-bit (arm64).	Starling 仅适用于 64 位手机（arm64）。
-Starling belum disertakan di build ini. Cara menambahkannya ada di docs/rust-engine.md.	此构建未包含 Starling。添加方法见 docs/rust-engine.md。
-Starling baru mendukung akun Offline dan Microsoft. Pilih salah satunya di tab Akun.	Starling 目前仅支持离线和 Microsoft 账号。请在账号标签页中选择其中之一。
-Nama akun offline untuk Starling harus 1 sampai 16 huruf, angka, atau garis bawah. Buat akun offline baru di tab Akun.	Starling 的离线账号名称必须为 1 到 16 个字符，可使用字母、数字或下划线。请在账号标签页中新建离线账号。
-Pertama kali dibuka: layar Starling menyiapkan game (unduhan sekitar 500 MiB). Ikuti layarnya sampai selesai.	首次打开：Starling 界面会准备游戏（下载约 500 MiB）。请按界面提示操作直到完成。
-Starling gagal dibuka: {0}	Starling 打开失败：{0}
+Modul native bawaan Rust. Pengaturannya ada di Options > Mods dalam game.	Rust 内置原生模块。其设置在游戏中的 Options > Mods。
+Rust hanya tersedia untuk HP 64-bit (arm64).	Rust 仅适用于 64 位手机（arm64）。
+Rust belum disertakan di build ini. Cara menambahkannya ada di docs/rust-engine.md.	此构建未包含 Rust。添加方法见 docs/rust-engine.md。
+Rust baru mendukung akun Offline dan Microsoft. Pilih salah satunya di tab Akun.	Rust 目前仅支持离线和 Microsoft 账号。请在账号标签页中选择其中之一。
+Nama akun offline untuk Rust harus 1 sampai 16 huruf, angka, atau garis bawah. Buat akun offline baru di tab Akun.	Rust 的离线账号名称必须为 1 到 16 个字符，可使用字母、数字或下划线。请在账号标签页中新建离线账号。
+Pertama kali dibuka: layar Rust menyiapkan game (unduhan sekitar 500 MiB). Ikuti layarnya sampai selesai.	首次打开：Rust 界面会准备游戏（下载约 500 MiB）。请按界面提示操作直到完成。
+Rust gagal dibuka: {0}	Rust 打开失败：{0}
 Folder akun mesin tidak bisa dibuat	无法创建引擎账号文件夹
 {0} tidak bisa disimpan	无法保存 {0}
-Patokan berkas Starling tidak tersedia di aplikasi ini.	此应用中没有 Starling 的文件基准。
-Folder data Starling tidak bisa dibuat.	无法创建 Starling 数据文件夹。
+Patokan berkas Rust tidak tersedia di aplikasi ini.	此应用中没有 Rust 的文件基准。
+Folder data Rust tidak bisa dibuat.	无法创建 Rust 数据文件夹。
 Berkas versi {0} dari Mojang tidak valid.	来自 Mojang 的版本文件 {0} 无效。
 Berkas versi {0} tidak mendaftar unduhan.	版本文件 {0} 没有列出任何下载项。
 Berkas versi {0} tidak mendaftar unduhan {1}.	版本文件 {0} 没有列出下载项 {1}。
-Berkas versi {0} memuat jar {1} yang lain dari yang dipatok Starling.	版本文件 {0} 包含的 {1} jar 与 Starling 预期的不同。
+Berkas versi {0} memuat jar {1} yang lain dari yang dipatok Rust.	版本文件 {0} 包含的 {1} jar 与 Rust 预期的不同。
 Berkas versi {0} tidak mendaftar indeks aset.	版本文件 {0} 没有列出资源索引。
 Nama indeks aset tidak valid.	资源索引名称无效。
 Indeks aset dari Mojang tidak valid.	来自 Mojang 的资源索引无效。
@@ -235,7 +235,7 @@ Nama harus 3-16 karakter: huruf, angka, atau garis bawah (_)	名称为 3-16 个�
 Nama harus 3-16 karakter: huruf, angka, atau garis bawah (_).	名称为 3-16 个字符：字母、数字或下划线（_）。
 Akun offline tidak butuh login. Tidak bisa masuk server premium (online-mode), dan skin kustom biasanya hanya terlihat olehmu. Mengganti nama dianggap pemain baru di server, jadi inventori dan progres tidak ikut.	离线账号无需登录。无法进入正版（online-mode）服务器，自定义皮肤通常也只有你自己能看到。改名会被服务器视为新玩家，所以背包和进度不会保留。
 Kategori Semua \u2304	类别 全部 ⌄
-Hanya mendukung Minecraft {0}. Pertama kali dibuka, layar Starling menyiapkan game (unduhan sekitar 500 MiB). Mesin ini terpisah dari Horizon, dengan shader, mod, dan menu miliknya sendiri.	仅支持 Minecraft {0}。首次打开时，Starling 界面会准备游戏（下载约 500 MiB）。此引擎与 Horizon 相互独立，有自己的光影、模组和菜单。
+Hanya mendukung Minecraft {0}. Pertama kali dibuka, layar Rust menyiapkan game (unduhan sekitar 500 MiB). Mesin ini terpisah dari Horizon, dengan shader, mod, dan menu miliknya sendiri.	仅支持 Minecraft {0}。首次打开时，Rust 界面会准备游戏（下载约 500 MiB）。此引擎与 Horizon 相互独立，有自己的光影、模组和菜单。
 Gagal menyiapkan folder sementara	无法准备临时文件夹
 Gagal membaca berkas	无法读取文件
 Gagal memasang {0}	安装 {0} 失败
@@ -244,7 +244,7 @@ terlalu besar	过大
 tambah aksi	添加动作
 Memuat data dari {0}...	正在从 {0} 加载数据...
 Gagal memuat dari {0}	从 {0} 加载失败
-Mod Starling: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Starling. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	Starling 模组：.hmod（内容，或带原生代码）和 .hnmod（原生模组），不是 Fabric 或 Forge 的 .jar 文件。WebAssembly 模组（mod.wasm）不再能在 Starling 上运行。.hnmod 模组需要在游戏内编译后（Options > Mods > Compile）才会生效。内置模块通过列表中的开关启用。
+Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	Rust 模组：.hmod（内容，或带原生代码）和 .hnmod（原生模组），不是 Fabric 或 Forge 的 .jar 文件。WebAssembly 模组（mod.wasm）不再能在 Rust 上运行。.hnmod 模组需要在游戏内编译后（Options > Mods > Compile）才会生效。内置模块通过列表中的开关启用。
 Menggeser jari dari satu tombol ke tombol lain (mis. dari W ke D) langsung menekan tombol yang dilewati, tanpa mengangkat jari. Tombol pukul dan pakai tidak ikut.	把手指从一个按钮滑到另一个按钮（例如从 W 到 D），会在不抬手的情况下按下中间经过的按钮。攻击和使用按钮不包含在内。
 Discord Rich Presence saat bermain	游玩时显示 Discord Rich Presence
 Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.	游玩时，在你的 Discord 个人资料中显示 AmberLauncher 以及 Minecraft 版本和加载器（或 Rust 引擎）。不会共享你的实例名称和账号。需要在这台手机上安装并登录 Discord 应用；不使用登录信息或令牌。不适用于 13 岁以下用户。从下一次游戏开始生效。

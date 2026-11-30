@@ -223,7 +223,7 @@ object DiscordPresence {
     }
 
     /**
-     * Dipanggil GameActivity Starling (proses :starling, mesin Rust). [requested] datang dari Intent yang disusun
+     * Dipanggil GameActivity Starling (proses :rust, mesin Rust). [requested] datang dari Intent yang disusun
      * launcher: true bila pemain menyalakan Discord Rich Presence. Semua alasan melewati presence dicatat
      * di log launcher supaya mudah dilacak bila presence tidak muncul.
      */

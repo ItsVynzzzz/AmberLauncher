@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-feature android:glEsVersion="0x00030000" android:required="true" />
-    <!-- Starling memakai Vulkan; dibuat tidak wajib supaya Amber tetap terpasang di HP tanpa Vulkan (Java dan Horizon tidak butuh). -->
+    <!-- Mesin Rust memakai Vulkan; dibuat tidak wajib supaya Amber tetap terpasang di HP tanpa Vulkan (game Java tidak butuh). -->
     <uses-feature android:name="android.hardware.vulkan.version" android:version="0x400003" android:required="false" />
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -187,15 +187,15 @@
             android:theme="@style/Theme.NuxLauncher" />
 
         <!--
-            Mesin Rust: Starling (MIT). GameActivity memuat libhorizon_android.so (NativeActivity). Kelas Java-nya TIDAK ada
-            di repo: dipasang saat build bersama pustakanya oleh scripts/fetch-horizon-engine.sh; tanpanya activity ini
-            tidak pernah dibuka karena StarlingEngine.availability() menolaknya lebih dulu. Proses :starling sendiri
-            karena mesinnya mengakhiri prosesnya saat selesai. Nama kelas terikat pada fungsi JNI: jangan diganti.
+            Mesin Rust: GameActivity memuat libstarling_android.so (NativeActivity). Kelas Java-nya TIDAK ada di repo:
+            dipasang saat build bersama pustakanya oleh scripts/fetch-horizon-engine.sh; tanpanya activity ini tidak
+            pernah dibuka karena pemeriksaan ketersediaan mesin menolaknya lebih dulu. Proses :rust sendiri karena
+            mesinnya mengakhiri prosesnya saat selesai. Nama kelas terikat pada fungsi JNI: jangan diganti.
         -->
         <activity
-            android:name="io.github.juanluci.starling.GameActivity"
+            android:name="dev.horizon.android.GameActivity"
             android:exported="false"
-            android:process=":starling"
+            android:process=":rust"
             android:launchMode="singleTask"
             android:screenOrientation="sensorLandscape"
             android:resizeableActivity="false"
@@ -204,15 +204,15 @@
             tools:ignore="MissingClass">
             <meta-data
                 android:name="android.app.lib_name"
-                android:value="horizon_android" />
-            <!-- Titik masuk native (android_lib.rs): sama dengan manifest Starling. -->
+                android:value="starling_android" />
+            <!-- Titik masuk native (android_lib.rs): sama dengan manifest milik sumber mesin. -->
             <meta-data
                 android:name="android.app.func_name"
                 android:value="starling_on_create" />
         </activity>
         <!-- Memulai ulang game di proses baru (mis. setelah penyiapan pertama): kelas ini menunggu proses game berakhir. -->
         <activity
-            android:name="io.github.juanluci.starling.LauncherActivity"
+            android:name="dev.horizon.android.LauncherActivity"
             android:exported="false"
             android:process=":launcher"
             android:taskAffinity="${applicationId}.launcher"
@@ -220,17 +220,17 @@
             android:noHistory="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             tools:ignore="MissingClass" />
-        <!-- Laporan diagnostik Starling (setelah crash berulang atau dari menu mesin). -->
+        <!-- Laporan diagnostik mesin (setelah crash berulang atau dari menu mesin). -->
         <activity
-            android:name="io.github.juanluci.starling.DiagnosticsActivity"
+            android:name="dev.horizon.android.DiagnosticsActivity"
             android:exported="false"
             android:process=":diagnostics"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
             android:hardwareAccelerated="false"
             tools:ignore="MissingClass" />
-        <!-- Menjaga Starling tetap di latar depan saat unduhan sumber daya atau penyiapan berjalan. -->
+        <!-- Menjaga mesin tetap di latar depan saat unduhan sumber daya atau penyiapan berjalan. -->
         <service
-            android:name="io.github.juanluci.starling.WorkService"
+            android:name="dev.horizon.android.WorkService"
             android:exported="false"
             android:foregroundServiceType="dataSync"
             tools:ignore="MissingClass" />

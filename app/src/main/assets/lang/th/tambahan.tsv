@@ -128,26 +128,26 @@ install_profile.json tidak ada di installer {0}	ไม่พบ install_profile.
 versionInfo tidak ada di installer {0}	ไม่พบ versionInfo ในตัวติดตั้ง {0}
 {0} tidak ada di installer {1}	ไม่พบ {0} ในตัวติดตั้ง {1}
 Tidak ada versi {0} yang didukung	ไม่มีเวอร์ชัน {0} ที่รองรับ
-Starling tidak lagi menjalankan mod WebAssembly (mod.wasm). Mod ini harus dibuat ulang sebagai mod native (.hnmod).	Starling ไม่รันมอด WebAssembly (mod.wasm) อีกต่อไป ต้องสร้างมอดนี้ใหม่เป็นมอดเนทีฟ (.hnmod)
-Ini bukan mod native yang bisa dibaca Starling: horizon-native.json tidak ada atau tidak sah.	นี่ไม่ใช่มอดเนทีฟที่ Starling อ่านได้: ไม่พบ horizon-native.json หรือไม่ถูกต้อง
+Rust tidak lagi menjalankan mod WebAssembly (mod.wasm). Mod ini harus dibuat ulang sebagai mod native (.hnmod).	Rust ไม่รันมอด WebAssembly (mod.wasm) อีกต่อไป ต้องสร้างมอดนี้ใหม่เป็นมอดเนทีฟ (.hnmod)
+Ini bukan mod native yang bisa dibaca Rust: horizon-native.json tidak ada atau tidak sah.	นี่ไม่ใช่มอดเนทีฟที่ Rust อ่านได้: ไม่พบ horizon-native.json หรือไม่ถูกต้อง
 Mod native tidak dihidupkan dari sini: buka Options > Mods di dalam game lalu pilih Compile supaya mod masuk ke game.	เปิดใช้มอดเนทีฟจากที่นี่ไม่ได้: ให้เปิด Options > Mods ในเกมแล้วเลือก Compile เพื่อให้มอดเข้าไปในเกม
-Mod native (.hnmod) hanya didukung mesin Starling. Buat instance Starling untuk memakainya.	มอดเนทีฟ (.hnmod) รองรับเฉพาะเอนจิน Starling สร้าง instance Starling เพื่อใช้งาน
+Mod native (.hnmod) hanya didukung mesin Rust. Buat instance Rust untuk memakainya.	มอดเนทีฟ (.hnmod) รองรับเฉพาะเอนจิน Rust สร้าง instance Rust เพื่อใช้งาน
 Mod native (.hnmod). Belum ikut di game: buka Options > Mods di dalam game lalu pilih Compile.	มอดเนทีฟ (.hnmod) ยังไม่เข้าไปในเกม: เปิด Options > Mods ในเกมแล้วเลือก Compile
-Modul native bawaan Starling. Pengaturannya ada di Options > Mods dalam game.	โมดูลเนทีฟที่มาพร้อม Starling การตั้งค่าอยู่ที่ Options > Mods ในเกม
-Starling hanya tersedia untuk HP 64-bit (arm64).	Starling ใช้ได้เฉพาะมือถือ 64 บิต (arm64)
-Starling belum disertakan di build ini. Cara menambahkannya ada di docs/rust-engine.md.	บิลด์นี้ยังไม่มี Starling วิธีเพิ่มดูได้ที่ docs/rust-engine.md
-Starling baru mendukung akun Offline dan Microsoft. Pilih salah satunya di tab Akun.	ตอนนี้ Starling รองรับเฉพาะบัญชีออฟไลน์และ Microsoft เลือกอย่างใดอย่างหนึ่งในแท็บบัญชี
-Nama akun offline untuk Starling harus 1 sampai 16 huruf, angka, atau garis bawah. Buat akun offline baru di tab Akun.	ชื่อบัญชีออฟไลน์สำหรับ Starling ต้องมี 1 ถึง 16 ตัว เป็นตัวอักษร ตัวเลข หรือขีดล่าง สร้างบัญชีออฟไลน์ใหม่ในแท็บบัญชี
-Pertama kali dibuka: layar Starling menyiapkan game (unduhan sekitar 500 MiB). Ikuti layarnya sampai selesai.	เปิดครั้งแรก: หน้าจอ Starling จะเตรียมเกม (ดาวน์โหลดประมาณ 500 MiB) ทำตามหน้าจอจนเสร็จ
-Starling gagal dibuka: {0}	เปิด Starling ไม่สำเร็จ: {0}
+Modul native bawaan Rust. Pengaturannya ada di Options > Mods dalam game.	โมดูลเนทีฟที่มาพร้อม Rust การตั้งค่าอยู่ที่ Options > Mods ในเกม
+Rust hanya tersedia untuk HP 64-bit (arm64).	Rust ใช้ได้เฉพาะมือถือ 64 บิต (arm64)
+Rust belum disertakan di build ini. Cara menambahkannya ada di docs/rust-engine.md.	บิลด์นี้ยังไม่มี Rust วิธีเพิ่มดูได้ที่ docs/rust-engine.md
+Rust baru mendukung akun Offline dan Microsoft. Pilih salah satunya di tab Akun.	ตอนนี้ Rust รองรับเฉพาะบัญชีออฟไลน์และ Microsoft เลือกอย่างใดอย่างหนึ่งในแท็บบัญชี
+Nama akun offline untuk Rust harus 1 sampai 16 huruf, angka, atau garis bawah. Buat akun offline baru di tab Akun.	ชื่อบัญชีออฟไลน์สำหรับ Rust ต้องมี 1 ถึง 16 ตัว เป็นตัวอักษร ตัวเลข หรือขีดล่าง สร้างบัญชีออฟไลน์ใหม่ในแท็บบัญชี
+Pertama kali dibuka: layar Rust menyiapkan game (unduhan sekitar 500 MiB). Ikuti layarnya sampai selesai.	เปิดครั้งแรก: หน้าจอ Rust จะเตรียมเกม (ดาวน์โหลดประมาณ 500 MiB) ทำตามหน้าจอจนเสร็จ
+Rust gagal dibuka: {0}	เปิด Rust ไม่สำเร็จ: {0}
 Folder akun mesin tidak bisa dibuat	สร้างโฟลเดอร์บัญชีของเอนจินไม่ได้
 {0} tidak bisa disimpan	บันทึก {0} ไม่ได้
-Patokan berkas Starling tidak tersedia di aplikasi ini.	ไม่มีไฟล์อ้างอิงของ Starling ในแอปนี้
-Folder data Starling tidak bisa dibuat.	สร้างโฟลเดอร์ข้อมูลของ Starling ไม่ได้
+Patokan berkas Rust tidak tersedia di aplikasi ini.	ไม่มีไฟล์อ้างอิงของ Rust ในแอปนี้
+Folder data Rust tidak bisa dibuat.	สร้างโฟลเดอร์ข้อมูลของ Rust ไม่ได้
 Berkas versi {0} dari Mojang tidak valid.	ไฟล์เวอร์ชัน {0} จาก Mojang ไม่ถูกต้อง
 Berkas versi {0} tidak mendaftar unduhan.	ไฟล์เวอร์ชัน {0} ไม่ได้ระบุรายการดาวน์โหลด
 Berkas versi {0} tidak mendaftar unduhan {1}.	ไฟล์เวอร์ชัน {0} ไม่ได้ระบุการดาวน์โหลด {1}
-Berkas versi {0} memuat jar {1} yang lain dari yang dipatok Starling.	ไฟล์เวอร์ชัน {0} มี jar {1} ที่ต่างจากที่ Starling กำหนดไว้
+Berkas versi {0} memuat jar {1} yang lain dari yang dipatok Rust.	ไฟล์เวอร์ชัน {0} มี jar {1} ที่ต่างจากที่ Rust กำหนดไว้
 Berkas versi {0} tidak mendaftar indeks aset.	ไฟล์เวอร์ชัน {0} ไม่ได้ระบุ asset index
 Nama indeks aset tidak valid.	ชื่อ asset index ไม่ถูกต้อง
 Indeks aset dari Mojang tidak valid.	asset index จาก Mojang ไม่ถูกต้อง
@@ -231,7 +231,7 @@ Nama harus 3-16 karakter: huruf, angka, atau garis bawah (_)	ชื่อต้�
 Nama harus 3-16 karakter: huruf, angka, atau garis bawah (_).	ชื่อต้องมี 3-16 ตัว เป็นตัวอักษร ตัวเลข หรือขีดล่าง (_)
 Akun offline tidak butuh login. Tidak bisa masuk server premium (online-mode), dan skin kustom biasanya hanya terlihat olehmu. Mengganti nama dianggap pemain baru di server, jadi inventori dan progres tidak ikut.	บัญชีออฟไลน์ไม่ต้องเข้าสู่ระบบ เข้าเซิร์ฟเวอร์พรีเมียม (online-mode) ไม่ได้ และสกินกำหนดเองมักมีแค่คุณที่เห็น การเปลี่ยนชื่อจะถือเป็นผู้เล่นใหม่บนเซิร์ฟเวอร์ ช่องเก็บของและความคืบหน้าจึงไม่ติดไปด้วย
 Kategori Semua \u2304	หมวดหมู่ ทั้งหมด ⌄
-Hanya mendukung Minecraft {0}. Pertama kali dibuka, layar Starling menyiapkan game (unduhan sekitar 500 MiB). Mesin ini terpisah dari Horizon, dengan shader, mod, dan menu miliknya sendiri.	รองรับเฉพาะ Minecraft {0} เปิดครั้งแรก หน้าจอ Starling จะเตรียมเกม (ดาวน์โหลดประมาณ 500 MiB) เอนจินนี้แยกจาก Horizon มี shader มอด และเมนูของตัวเอง
+Hanya mendukung Minecraft {0}. Pertama kali dibuka, layar Rust menyiapkan game (unduhan sekitar 500 MiB). Mesin ini terpisah dari Horizon, dengan shader, mod, dan menu miliknya sendiri.	รองรับเฉพาะ Minecraft {0} เปิดครั้งแรก หน้าจอ Rust จะเตรียมเกม (ดาวน์โหลดประมาณ 500 MiB) เอนจินนี้แยกจาก Horizon มี shader มอด และเมนูของตัวเอง
 Gagal menyiapkan folder sementara	เตรียมโฟลเดอร์ชั่วคราวไม่สำเร็จ
 Gagal membaca berkas	อ่านไฟล์ไม่ได้
 Gagal memasang {0}	ติดตั้ง {0} ไม่สำเร็จ
@@ -240,7 +240,7 @@ terlalu besar	ใหญ่เกินไป
 tambah aksi	เพิ่มการทำงาน
 Memuat data dari {0}...	กำลังโหลดข้อมูลจาก {0}...
 Gagal memuat dari {0}	โหลดจาก {0} ไม่สำเร็จ
-Mod Starling: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Starling. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	มอด Starling: .hmod (เนื้อหา หรือมีโค้ดเนทีฟ) และ .hnmod (มอดเนทีฟ) ไม่ใช่ไฟล์ .jar ของ Fabric หรือ Forge มอด WebAssembly (mod.wasm) ไม่ทำงานบน Starling อีกต่อไป มอด .hnmod จะมีผลในเกมหลังคอมไพล์จากในเกมเท่านั้น (Options > Mods > Compile) โมดูลที่มาพร้อมเกมเปิดด้วยสวิตช์ในรายการ
+Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	มอด Rust: .hmod (เนื้อหา หรือมีโค้ดเนทีฟ) และ .hnmod (มอดเนทีฟ) ไม่ใช่ไฟล์ .jar ของ Fabric หรือ Forge มอด WebAssembly (mod.wasm) ไม่ทำงานบน Rust อีกต่อไป มอด .hnmod จะมีผลในเกมหลังคอมไพล์จากในเกมเท่านั้น (Options > Mods > Compile) โมดูลที่มาพร้อมเกมเปิดด้วยสวิตช์ในรายการ
 Menggeser jari dari satu tombol ke tombol lain (mis. dari W ke D) langsung menekan tombol yang dilewati, tanpa mengangkat jari. Tombol pukul dan pakai tidak ikut.	การลากนิ้วจากปุ่มหนึ่งไปอีกปุ่ม (เช่น จาก W ไป D) จะกดปุ่มที่ผ่านระหว่างทางโดยไม่ต้องยกนิ้ว ปุ่มโจมตีและใช้ไม่รวมอยู่ด้วย
 Discord Rich Presence saat bermain	Discord Rich Presence ขณะเล่น
 Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.	แสดง AmberLauncher พร้อมเวอร์ชัน Minecraft และ loader (หรือเอนจิน Rust) บนโปรไฟล์ Discord ขณะที่คุณเล่น ชื่อ instance และบัญชีของคุณจะไม่ถูกแชร์ ต้องติดตั้งและเข้าสู่ระบบแอป Discord บนมือถือเครื่องนี้ ไม่ใช้การเข้าสู่ระบบหรือโทเค็น ไม่เหมาะกับผู้ใช้ที่อายุต่ำกว่า 13 ปี มีผลตั้งแต่เกมครั้งถัดไป

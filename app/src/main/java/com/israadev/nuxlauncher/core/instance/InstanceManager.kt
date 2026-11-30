@@ -409,7 +409,7 @@ object InstanceManager {
             val am = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
             am.runningAppProcesses?.any {
                 it.processName.endsWith(":game") || it.processName.endsWith(":horizon") ||
-                    it.processName.endsWith(":forge") || it.processName.endsWith(":starling")
+                    it.processName.endsWith(":forge") || it.processName.endsWith(":rust")
             } == true
         } catch (_: Throwable) {
             // Tidak bisa memastikan: lebih aman tidak memindahkan apa pun

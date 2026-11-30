@@ -393,7 +393,7 @@ fun DashboardScreen() {
         if (isDownloading) return
         val appContext = context.applicationContext
         // Lewat InstallSession yang sama dengan instance Java: ikut hidup bila layar dibuat ulang, dan Batal menghentikannya.
-        InstallSession.start(appContext, inst.name, "Menyiapkan daftar berkas Starling...") {
+        InstallSession.start(appContext, inst.name, "Menyiapkan daftar berkas Rust...") {
             val res = StarlingFiles.download(appContext) { p ->
                 dl.progress = p.fraction
                 dl.message = starlingProgressMessage(p)
@@ -404,7 +404,7 @@ fun DashboardScreen() {
             if (res.isSuccess) {
                 Toast.makeText(
                     appContext,
-                    "Unduhan Starling selesai. Tekan PLAY; pertama kali, Starling menyiapkan game di HP sekali saja.",
+                    "Unduhan Rust selesai. Tekan PLAY; pertama kali, Rust menyiapkan game di HP sekali saja.",
                     Toast.LENGTH_LONG
                 ).show()
             } else {
@@ -1530,16 +1530,16 @@ private fun isInstanceReadyToPlay(context: Context, inst: Instance): Boolean =
 
 /** Teks dialog unduhan Starling: jumlah MB yang sudah diunduh, total, dan kecepatan bila sudah terukur. */
 private fun starlingProgressMessage(p: StarlingFiles.Progress): String {
-    if (p.preparing || p.bytesTotal <= 0L) return "Menyiapkan daftar berkas Starling..."
-    if (p.filesDone >= p.filesTotal && p.bytesDone >= p.bytesTotal) return "Menyelesaikan unduhan Starling..."
+    if (p.preparing || p.bytesTotal <= 0L) return "Menyiapkan daftar berkas Rust..."
+    if (p.filesDone >= p.filesTotal && p.bytesDone >= p.bytesTotal) return "Menyelesaikan unduhan Rust..."
     val mb = 1024L * 1024L
     val done = p.bytesDone / mb
     val total = p.bytesTotal / mb
     val perSecondMb = p.bytesPerSecond.toDouble() / mb
     return if (p.bytesPerSecond > 0L) {
-        "Mengunduh sumber daya Starling: $done dari $total MB (${"%.1f".format(java.util.Locale.US, perSecondMb)} MB/dtk)"
+        "Mengunduh sumber daya Rust: $done dari $total MB (${"%.1f".format(java.util.Locale.US, perSecondMb)} MB/dtk)"
     } else {
-        "Mengunduh sumber daya Starling: $done dari $total MB"
+        "Mengunduh sumber daya Rust: $done dari $total MB"
     }
 }
 

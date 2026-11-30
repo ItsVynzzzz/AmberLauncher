@@ -33,7 +33,7 @@ import com.israadev.nuxlauncher.ui.theme.AmberUi
 import kotlin.math.roundToInt
 
 /**
- * Isi tab Rust di layar Pengaturan. Pengaturan mesin Rust (Horizon) berbeda dari jalur Java (Fabric, Forge, dan
+ * Isi tab Rust di layar Pengaturan. Pengaturan mesin Rust berbeda dari jalur Java (Fabric, Forge, dan
  * kawan-kawan), jadi punya tab sendiri dan tidak dicampur ke tab Game. Setiap fungsi di sini mengisi satu kelompok
  * (SettingsGroup di SettingsScreen). Nilainya disimpan oleh [RustSettingsStore] ke config milik mesin sendiri dan
  * berlaku pada PLAY berikutnya.
@@ -79,7 +79,7 @@ fun RustStatusRows() {
     val unavailable = availability as? StarlingEngine.Availability.Unavailable
     val lowRam = (availability as? StarlingEngine.Availability.Ready)?.lowRam == true
     RustInfoRow(
-        title = "Mesin Rust (Starling)",
+        title = "Mesin Rust",
         desc = when {
             unavailable != null -> unavailable.reason
             lowRam -> StarlingEngine.LOW_RAM_WARNING
@@ -108,6 +108,19 @@ fun RustStatusRows() {
         SettingRowText(
             title = "Berlaku untuk instance Rust",
             desc = "Pilihan di tab ini dipakai instance Rust saja dan berlaku pada PLAY berikutnya. Instance Vanilla, Fabric, dan Forge tidak terpengaruh.",
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 10.dp)
+        )
+    }
+    SettingDivider()
+    SettingFrame(
+        "Rust memakai sebagian pilihan",
+        "Mesin Rust memakai Renderer, Skala resolusi, Batas pekerja chunk, Mode performa (hanya Hemat baterai), Kurangi animasi game, Sederhanakan daun, dan Rekam performa dari tab ini. Nilai yang diubah di dalam game Rust tetap dipakai sampai pilihannya diubah lagi di sini. Log dan diagnostik setiap sesi Rust tersimpan di Pengaturan > Log game."
+    ) {
+        SettingRowText(
+            title = "Rust memakai sebagian pilihan",
+            desc = "Mesin Rust memakai Renderer, Skala resolusi, Batas pekerja chunk, Mode performa (hanya Hemat baterai), Kurangi animasi game, Sederhanakan daun, dan Rekam performa dari tab ini. Nilai yang diubah di dalam game Rust tetap dipakai sampai pilihannya diubah lagi di sini. Log dan diagnostik setiap sesi Rust tersimpan di Pengaturan > Log game.",
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(vertical = 10.dp)

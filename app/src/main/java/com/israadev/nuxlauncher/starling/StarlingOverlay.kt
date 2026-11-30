@@ -48,7 +48,7 @@ import org.lwjgl.glfw.CallbackBridge
 import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
 
 /**
- * Kontrol dan menu Amber di atas mesin Starling (proses :starling): tombol, joystick, kamera, dan menu dalam game yang
+ * Kontrol dan menu Amber di atas mesin Starling (proses :rust): tombol, joystick, kamera, dan menu dalam game yang
  * sama dengan game Java ([GameControlsLayer], [SwitchableMouseLayout], [GameMenuSheet]), menggantikan tombol, tombol
  * hitam, dan pop-up milik mesin (yang dimatikan oleh AMBER_CONTROLS, patch amber5/0005). Yang ditekan masuk lewat
  * [CallbackBridge] -> [StarlingInput] -> [StarlingBridge]. Menu dan layar mesin tetap disentuh langsung: lapisan kamera
@@ -76,7 +76,7 @@ object StarlingOverlay {
         StarlingInput.bridge = bridge
         CallbackBridge.sink = StarlingInput
         val host = OverlayOwner().also { it.start() }
-        val instanceName = activity.intent?.getStringExtra("amber_instance").orEmpty().ifBlank { "Starling" }
+        val instanceName = activity.intent?.getStringExtra("amber_instance").orEmpty().ifBlank { "Rust" }
         val mcVersion = activity.intent?.getStringExtra("amber_mc_version").orEmpty()
         // Jendela terpisah di atas jendela mesin. Mesin (NativeActivity) mengambil alih permukaan jendela Activity-nya, jadi
         // View yang ditambahkan ke Activity itu tidak pernah tergambar; jendela milik Dialog punya permukaan sendiri.
@@ -116,7 +116,7 @@ object StarlingOverlay {
         log("Kontrol Amber dipasang di jendela terpisah (instance $instanceName)")
     }
 
-    /** Dicatat ke log launcher (bisa diekspor) dan logcat: lapisan ini jalan di proses :starling yang tidak terlihat pemain. */
+    /** Dicatat ke log launcher (bisa diekspor) dan logcat: lapisan ini jalan di proses :rust yang tidak terlihat pemain. */
     private fun log(message: String) {
         try {
             LauncherLog.event("KontrolAmber", message)

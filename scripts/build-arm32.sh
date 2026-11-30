@@ -93,7 +93,7 @@ rm -f "$APP"/assets/runtimes/*/bin-arm64.tar.xz
 # Mesin Rust arm64 (pustakanya ada di jniLibs/arm64-v8a, sudah dibuang di atas) tidak berguna di APK
 # 32-bit: kelas Java, aset, dan lisensinya juga dibuang. Mesin 32-bit sendiri dipasang di bawah.
 rm -f "$APP/assets/engine-data.zip"
-rm -rf "$APP/assets/licenses/horizon" "$APP/assets/licenses/starling" "$WORK/app/src/starling" "$WORK/.horizon-engine-installed"
+rm -rf "$APP/assets/licenses/horizon" "$APP/assets/licenses/starling" "$APP/assets/licenses/rust-engine" "$WORK/app/src/starling" "$WORK/.horizon-engine-installed"
 
 # Pustaka grafis 32-bit dari hulu
 mkdir -p "$APP/jniLibs/armeabi-v7a"

@@ -1,0 +1,5 @@
+# judul: Layar game tidak lagi mengecil setelah keluar lalu masuk aplikasi
+[id]
+! Setelah keluar dari aplikasi lalu kembali, gambar game tidak lagi mengecil dan menempel di pojok layar saat resolusi game di bawah 100%.
+[en]
+! After leaving the app and coming back, the game picture no longer shrinks into a corner of the screen when the game resolution is below 100%.

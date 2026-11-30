@@ -609,7 +609,7 @@ fun AmberActionButton(
             .alpha(if (enabled) 1f else 0.45f)
             .height(height)
             .clip(CircleShape)
-            .background(if (filled) AmberUi.AccentBrush else SolidColor(Color.Transparent), CircleShape)
+            .background(if (filled) AmberUi.AccentBrush else SolidColor(AmberUi.GhostFill), CircleShape)
             .border(
                 1.dp,
                 if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong,

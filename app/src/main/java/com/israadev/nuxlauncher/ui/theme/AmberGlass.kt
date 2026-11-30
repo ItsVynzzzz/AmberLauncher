@@ -55,7 +55,9 @@ fun Modifier.amberGlass(shape: Shape, kind: AmberGlassKind = AmberGlassKind.Pane
         var origin by remember { mutableStateOf(Offset.Zero) }
         // Panel di layar biasa mengikuti slider; tombol di Home selalu agak gelap karena
         // fotonya sering terang.
-        val shade = if (kind == AmberGlassKind.Home) 0.40f else 0.18f + 0.42f * AmberUi.dim
+        val baseShade = if (kind == AmberGlassKind.Home) 0.40f else 0.18f + 0.42f * AmberUi.dim
+        // Tanpa tepi kilau, kaca sedikit digelapkan agar batasnya tetap terbaca di atas latar yang terang.
+        val shade = (baseShade + if (AmberUi.outlineOn) 0f else 0.07f).coerceAtMost(0.9f)
         val glow = Brush.verticalGradient(
             0f to Color.White.copy(alpha = 0.16f),
             0.5f to Color.White.copy(alpha = 0.03f),

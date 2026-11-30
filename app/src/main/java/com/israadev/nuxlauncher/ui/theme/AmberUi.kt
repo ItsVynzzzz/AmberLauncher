@@ -242,7 +242,13 @@ object AmberUi {
 
     // Permukaan: tetap sama di Default dan Liquid Glass, ikut Warna UI bila dinyalakan.
     val Surface: Color get() = panelAlpha(if (tintOn) tint.surface else Color(0x85000000))
-    val SurfaceRaised: Color get() = if (tintOn) tint.surfaceRaised else Color(0x14FFFFFF)
+    val SurfaceRaised: Color get() = raised(if (tintOn) tint.surfaceRaised else Color(0x14FFFFFF))
+
+    /**
+     * Isian untuk tombol dan chip yang tidak terpilih. Dengan tepi nyala cukup transparan; tanpa tepi mereka
+     * diberi isian tipis agar tetap terlihat sebagai tombol, bukan teks polos.
+     */
+    val GhostFill: Color get() = if (outlineOn) Color.Transparent else SurfaceRaised
 
     /** Garis pembatas, jalur slider, dan lingkaran penanda: selalu terlihat, tidak ikut saklar tepi. */
     val Border: Color get() = if (tintOn) tint.border else Color(0x24FFFFFF)
@@ -266,8 +272,21 @@ object AmberUi {
     /** Merah untuk aksi hapus. */
     val Danger = Color(0xFFE5575A)
 
-    private fun panelAlpha(base: Color): Color =
-        base.copy(alpha = (base.alpha * panelOpacity).coerceIn(0.05f, 0.98f))
+    /**
+     * Tanpa tepi, batas panel hanya terlihat dari selisih warna dengan latar. Karena itu panel dibuat sedikit
+     * lebih pekat dan lebih terang dari latar, supaya tidak menyatu dengan wallpaper dan tulisan di belakangnya
+     * tidak tembus. Slider kepekatan panel tetap berlaku di atasnya.
+     */
+    private fun panelAlpha(base: Color): Color {
+        val edgeless = !outlineOn
+        val tone = if (edgeless) lerp(base, Color.White, 0.07f) else base
+        val boost = if (edgeless) 1.25f else 1f
+        return tone.copy(alpha = (base.alpha * panelOpacity * boost).coerceIn(0.05f, 0.98f))
+    }
+
+    /** Isian tipis (kartu kecil, kolom, tombol bulat) dibuat lebih tegas bila tidak ada tepi. */
+    private fun raised(base: Color): Color =
+        if (outlineOn) base else base.copy(alpha = (base.alpha * 1.7f).coerceAtMost(0.30f))
 
     private fun outlineOf(base: Color): Color {
         if (!outlineOn) return Color.Transparent

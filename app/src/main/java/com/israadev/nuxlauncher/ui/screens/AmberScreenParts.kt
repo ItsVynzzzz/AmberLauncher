@@ -346,7 +346,7 @@ internal fun AmberPillButton(
             .alpha(if (enabled) 1f else 0.4f)
             .height(40.dp)
             .clip(CircleShape)
-            .background(if (filled) AmberUi.AccentBrush else SolidColor(Color.Transparent), CircleShape)
+            .background(if (filled) AmberUi.AccentBrush else SolidColor(AmberUi.GhostFill), CircleShape)
             .border(1.dp, if (danger) AmberUi.Danger.copy(alpha = 0.6f) else if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong, CircleShape)
             .clickable(enabled = enabled) { onClick() }
             .padding(horizontal = 18.dp),

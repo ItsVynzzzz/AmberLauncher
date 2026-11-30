@@ -139,7 +139,7 @@ fun SettingChip(
         modifier = modifier
             .height(34.dp)
             .clip(shape)
-            .background(if (selected) AmberUi.AccentBrush else SolidColor(Color.Transparent), shape)
+            .background(if (selected) AmberUi.AccentBrush else SolidColor(AmberUi.GhostFill), shape)
             .border(
                 1.dp,
                 if (selected) AmberUi.AccentEdge else AmberUi.OutlineStrong,

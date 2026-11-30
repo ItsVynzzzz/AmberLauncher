@@ -100,6 +100,7 @@ fun SettingsScreen(
 
     var showAboutDialog by remember { mutableStateOf(false) }
     var showGamepadMap by remember { mutableStateOf(false) }
+    var showPhysicalMacros by remember { mutableStateOf(false) }
     var showHelpDialog by remember { mutableStateOf(false) }
     var showControlPresets by remember { mutableStateOf(false) }
     var showStreamerDialog by remember { mutableStateOf(false) }
@@ -1129,6 +1130,13 @@ fun SettingsScreen(
                                 actionLabel = "Atur",
                                 onClick = { showGamepadMap = true }
                             )
+                            SettingDivider()
+                            SettingActionRow(
+                                title = "Makro mouse dan keyboard",
+                                desc = "Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.",
+                                actionLabel = "Atur",
+                                onClick = { showPhysicalMacros = true }
+                            )
                         }
                     }
 
@@ -1981,6 +1989,10 @@ fun SettingsScreen(
 
     if (showGamepadMap) {
         NuxGamepadMapDialog(onDismiss = { showGamepadMap = false })
+    }
+
+    if (showPhysicalMacros) {
+        PhysicalMacroDialog(onDismiss = { showPhysicalMacros = false })
     }
 
     if (showAboutDialog) {

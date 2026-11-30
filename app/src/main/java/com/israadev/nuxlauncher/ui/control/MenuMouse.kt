@@ -51,6 +51,8 @@ internal object MenuMouse {
      * dua kali (tombol BACK + event gerak), jadi game tidak pernah menerima satu klik dua kali.
      */
     fun sendButton(glfw: Int, pressed: Boolean) {
+        // Klik yang menjadi pemicu makro fisik (Pengaturan > Kontrol) milik makro itu, bukan milik game.
+        if (PhysicalMacroTriggers.onMouse(glfw, pressed)) return
         if (glfw < 0 || glfw > 30) {
             CallbackBridge.sendMouseButton(glfw, pressed)
             return

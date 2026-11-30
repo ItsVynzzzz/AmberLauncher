@@ -108,6 +108,7 @@ import com.israadev.nuxlauncher.core.controls.HotbarGeometry
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
 import com.israadev.nuxlauncher.core.game.MCOptions
 import com.israadev.nuxlauncher.core.controls.GamepadRouter
+import com.israadev.nuxlauncher.core.controls.PhysicalMacroStore
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.components.GamepadFocusProvider
 import com.israadev.nuxlauncher.core.game.input.EfficientAndroidLWJGLKeycode
@@ -127,6 +128,7 @@ import com.israadev.nuxlauncher.ui.control.LauncherMouse
 import com.israadev.nuxlauncher.ui.control.MenuMouse
 import com.israadev.nuxlauncher.ui.control.MouseControlMode
 import com.israadev.nuxlauncher.ui.control.MouseDiag
+import com.israadev.nuxlauncher.ui.control.PhysicalMacroTriggers
 import com.israadev.nuxlauncher.ui.control.PointerStyle
 import com.israadev.nuxlauncher.ui.control.SwitchableMouseLayout
 import com.israadev.nuxlauncher.ui.control.drawPointer
@@ -304,6 +306,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
     override fun onStop() {
         MenuMouse.reset()
+        PhysicalMacroTriggers.releaseAll()
         MouseDiag.summary("berhenti")
         MouseDiag.devices()
         ScreenRecorder.hold(ScreenRecorder.Hold.SCREEN)
@@ -581,6 +584,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         } else {
             GamepadRouter.reset()
             MenuMouse.reset()
+            PhysicalMacroTriggers.releaseAll()
         }
     }
 
@@ -607,6 +611,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
             com.israadev.nuxlauncher.ui.theme.AmberUi.applySettings(it)
         }
         ControlLayoutManager.init(this)
+        // Makro mouse/keyboard fisik (Pengaturan > Kontrol), dibaca ulang tiap game dibuka.
+        PhysicalMacroStore.load(this)
         // Preset kontrol milik instance (bila ada) dipakai untuk sesi ini; null memastikan layout global dipakai.
         ControlLayoutManager.useInstancePreset(this, intent.getStringExtra(EXTRA_CONTROL_PRESET_ID))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && SettingsManager.settings.value.sustainedPerformanceMode) {
@@ -1068,6 +1074,17 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
         val index = EfficientAndroidLWJGLKeycode.getIndexByKey(event.keyCode)
         if (index >= 0) {
+            // Tombol yang menjadi pemicu makro fisik (Pengaturan > Kontrol) milik makro itu, bukan milik game.
+            // Lepasnya tombol yang sudah ditelan saat ditekan juga ditelan, jadi tidak ada tombol yang tersangkut.
+            if (PhysicalMacroTriggers.onKey(
+                    EfficientAndroidLWJGLKeycode.getValueByIndex(index).toInt(),
+                    event.action == KeyEvent.ACTION_DOWN,
+                    event.repeatCount > 0,
+                    isPhysicalKeyboardKey(event)
+                )
+            ) {
+                return true
+            }
             EfficientAndroidLWJGLKeycode.execKey(event, index)
             return true
         }
@@ -2040,7 +2057,10 @@ fun GameScreen(
     val overlayCoversGame = showInGameSettingsDialog || showExitConfirmDialog || isCustomGuiEditorActive || showLoadingOverlay || streamerEditorOpen
     SideEffect { MenuMouse.overlayOpen = overlayCoversGame }
     LaunchedEffect(overlayCoversGame) {
-        if (overlayCoversGame) MenuMouse.reset()
+        if (overlayCoversGame) {
+            MenuMouse.reset()
+            PhysicalMacroTriggers.releaseAll()
+        }
     }
     var currentFps by remember { mutableIntStateOf(0) }
     var fpsMode by remember { mutableStateOf(FpsMode.NORMAL) }

@@ -600,6 +600,20 @@ private fun MacroTab(
 
     if (!button.isMacro) return
 
+    MacroBody(button, onUpdate, onPickKey, onOpenMacroBuilder)
+}
+
+/**
+ * Pilihan jenis makro dan pengaturan jenis yang dipilih. Dipakai tab Makro tombol sentuh dan editor makro
+ * mouse/keyboard fisik (Pengaturan > Kontrol), jadi keduanya selalu punya pilihan dan batas yang sama.
+ */
+@Composable
+internal fun MacroBody(
+    button: CustomControlButton,
+    onUpdate: (((CustomControlButton) -> CustomControlButton)) -> Unit,
+    onPickKey: (String) -> Unit,
+    onOpenMacroBuilder: () -> Unit
+) {
     SettingCard {
         SectionTitle("Pilih jenis makro:")
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -630,6 +644,50 @@ private fun MacroTab(
         "SEQUENCE" -> SettingCard {
             MacroSequenceSummary(button = button, onOpen = onOpenMacroBuilder)
         }
+    }
+}
+
+/**
+ * Untuk makro mouse/keyboard fisik jenis Klik cepat dan Kombinasi: apa yang diklik atau ditekan, dan apakah
+ * makro nyala terus setelah pemicunya ditekan sekali. Untuk jenis lain tidak ada yang ditampilkan: Ketik chat
+ * dan Urutan Aksi sudah memuat semuanya sendiri.
+ */
+@Composable
+internal fun PhysicalMacroOutput(
+    button: CustomControlButton,
+    onUpdate: (((CustomControlButton) -> CustomControlButton)) -> Unit,
+    onPickKey: (String) -> Unit
+) {
+    val turbo = button.macroType == "TURBO"
+    if (!turbo && button.macroType != "COMBO") return
+    SettingCard {
+        SectionTitle(if (turbo) "Yang diklik:" else "Ditekan setelah kombinasi:")
+        val mappedName = remember(button) { mappedKeyName(button) }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(FieldDark, FieldShape)
+                .border(1.dp, LineDark, FieldShape)
+                .clickable { onPickKey("MAIN") }
+                .padding(horizontal = 12.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(mappedName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+            Spacer(modifier = Modifier.width(8.dp))
+            Text("Ganti >", color = GoldSoft, fontWeight = FontWeight.Black, fontSize = 11.sp)
+        }
+        Note(
+            if (turbo) "Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang."
+            else "Tombol atau klik yang ditekan setelah semua tombol di kombinasi."
+        )
+    }
+    SettingCard {
+        SwitchRow(
+            title = "Nyala terus:",
+            note = "Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.",
+            checked = button.isToggle
+        ) { on -> onUpdate { it.copy(isToggle = on) } }
     }
 }
 

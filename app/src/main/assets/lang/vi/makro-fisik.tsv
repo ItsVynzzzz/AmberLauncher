@@ -1,0 +1,30 @@
+# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
+Klik cepat	Nh\u1ea5p nhanh
+klik/detik	l\u1ea7n nh\u1ea5p/gi\u00e2y
+Kombinasi	T\u1ed5 h\u1ee3p
+tombol	ph\u00edm
+Urutan Aksi	Chu\u1ed7i h\u00e0nh \u0111\u1ed9ng
+aksi	h\u00e0nh \u0111\u1ed9ng
+Ketik chat	G\u00f5 chat
+Klik kiri mouse	Nh\u1ea5p chu\u1ed9t tr\u00e1i
+Klik kanan mouse	Nh\u1ea5p chu\u1ed9t ph\u1ea3i
+Klik tengah mouse	Nh\u1ea5p chu\u1ed9t gi\u1eefa
+Pemicu:	Ph\u00edm k\u00edch ho\u1ea1t:
+Belum dipilih	Ch\u01b0a ch\u1ecdn
+Yang diklik:	Nh\u1ea5p v\u00e0o:
+Nyala terus:	Ch\u1ea1y li\u00ean t\u1ee5c:
+Makro mouse dan keyboard	Macro chu\u1ed9t v\u00e0 b\u00e0n ph\u00edm
+Ubah makro	S\u1eeda macro
+Pilih pemicunya, lalu atur isi makronya	Ch\u1ecdn ph\u00edm k\u00edch ho\u1ea1t, r\u1ed3i thi\u1ebft l\u1eadp macro s\u1ebd l\u00e0m g\u00ec
+Dijalankan dari mouse atau keyboard fisik	Ch\u1ea1y t\u1eeb chu\u1ed9t ho\u1eb7c b\u00e0n ph\u00edm th\u1eadt
+Pemicu makro (Escape tidak bisa dipakai)	Ph\u00edm k\u00edch ho\u1ea1t macro (kh\u00f4ng d\u00f9ng \u0111\u01b0\u1ee3c Escape)
+Pemicu belum dipilih	Ch\u01b0a ch\u1ecdn ph\u00edm k\u00edch ho\u1ea1t
+Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	Macro ch\u1ea1y khi b\u1ea1n nh\u1ea5n ph\u00edm k\u00edch ho\u1ea1t c\u1ee7a n\u00f3, v\u00ed d\u1ee5 Nh\u1ea5p nhanh (CPS booster) ho\u1ea1t \u0111\u1ed9ng trong l\u00fac gi\u1eef chu\u1ed9t tr\u00e1i. Ch\u1ec9 ho\u1ea1t \u0111\u1ed9ng khi \u0111ang ch\u01a1i, kh\u00f4ng d\u00f9ng trong menu, kho \u0111\u1ed3 hay chat. C\u00fa nh\u1ea5p ho\u1eb7c ph\u00edm d\u00f9ng l\u00e0m ph\u00edm k\u00edch ho\u1ea1t s\u1ebd kh\u00f4ng \u0111\u01b0\u1ee3c chuy\u1ec3n ti\u1ebfp cho game.
+Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	Ch\u01b0a c\u00f3 macro n\u00e0o. Ch\u1ea1m Th\u00eam \u0111\u1ec3 t\u1ea1o macro \u0111\u1ea7u ti\u00ean.
+Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	Ch\u1ecdn nh\u1ea5p chu\u1ed9t tr\u00e1i, ph\u1ea3i ho\u1eb7c gi\u1eefa, ho\u1eb7c m\u1ed9t ph\u00edm tr\u00ean b\u00e0n ph\u00edm. Kh\u00f4ng c\u00f3 ph\u00edm k\u00edch ho\u1ea1t th\u00ec macro n\u00e0y kh\u00f4ng ch\u1ea1y.
+Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	Khi d\u00f9ng l\u00e0m ph\u00edm k\u00edch ho\u1ea1t, ph\u00edm n\u00e0y kh\u00f4ng c\u00f2n \u0111\u01b0\u1ee3c chuy\u1ec3n cho game n\u1eefa. H\u00e3y ch\u1ecdn ph\u00edm \u00edt d\u00f9ng, tr\u1eeb khi \u0111\u00f3 \u0111\u00fang l\u00e0 \u0111i\u1ec1u b\u1ea1n mu\u1ed1n.
+Ditekan setelah kombinasi:	Nh\u1ea5n sau t\u1ed5 h\u1ee3p:
+Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	C\u00fa nh\u1ea5p ho\u1eb7c ph\u00edm \u0111\u01b0\u1ee3c g\u1eedi l\u1eb7p \u0111i l\u1eb7p l\u1ea1i cho game. Nh\u1ea5p tr\u00e1i \u0111\u1ec3 t\u1ea5n c\u00f4ng ho\u1eb7c ph\u00e1, nh\u1ea5p ph\u1ea3i \u0111\u1ec3 d\u00f9ng ho\u1eb7c \u0111\u1eb7t.
+Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	Ph\u00edm ho\u1eb7c c\u00fa nh\u1ea5p \u0111\u01b0\u1ee3c nh\u1ea5n sau t\u1ea5t c\u1ea3 c\u00e1c ph\u00edm trong t\u1ed5 h\u1ee3p.
+Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	B\u1eadt: nh\u1ea5n ph\u00edm k\u00edch ho\u1ea1t m\u1ed9t l\u1ea7n \u0111\u1ec3 b\u1eaft \u0111\u1ea7u, nh\u1ea5n l\u1ea7n n\u1eefa \u0111\u1ec3 d\u1eebng. T\u1eaft: macro ch\u1ec9 ch\u1ea1y khi b\u1ea1n gi\u1eef ph\u00edm k\u00edch ho\u1ea1t.
+Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	Ch\u1ea1y macro t\u1eeb c\u00fa nh\u1ea5p chu\u1ed9t ho\u1eb7c ph\u00edm b\u00e0n ph\u00edm th\u1eadt, v\u00ed d\u1ee5 Nh\u1ea5p nhanh (CPS booster) ho\u1ea1t \u0111\u1ed9ng trong l\u00fac gi\u1eef chu\u1ed9t tr\u00e1i.

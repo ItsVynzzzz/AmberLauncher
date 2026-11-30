@@ -240,7 +240,7 @@ private fun PlacedAt(
 private val macroTypingScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
 /** Menyalurkan langkah makro "Urutan Aksi" ke input game. */
-private object BridgeMacroIO : MacroIO {
+internal object BridgeMacroIO : MacroIO {
     override fun key(code: Int, down: Boolean) {
         CallbackBridge.sendKeyPress(code, down)
     }

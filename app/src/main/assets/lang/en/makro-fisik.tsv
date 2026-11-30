@@ -1,0 +1,30 @@
+# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
+Klik cepat	Fast click
+klik/detik	clicks/sec
+Kombinasi	Combo
+tombol	keys
+Urutan Aksi	Action Sequence
+aksi	actions
+Ketik chat	Type chat
+Klik kiri mouse	Left mouse click
+Klik kanan mouse	Right mouse click
+Klik tengah mouse	Middle mouse click
+Pemicu:	Trigger:
+Belum dipilih	Not chosen yet
+Yang diklik:	What to click:
+Nyala terus:	Keep running:
+Makro mouse dan keyboard	Mouse and keyboard macros
+Ubah makro	Edit macro
+Pilih pemicunya, lalu atur isi makronya	Choose the trigger, then set up what the macro does
+Dijalankan dari mouse atau keyboard fisik	Runs from a physical mouse or keyboard
+Pemicu makro (Escape tidak bisa dipakai)	Macro trigger (Escape cannot be used)
+Pemicu belum dipilih	Trigger not chosen
+Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	A macro runs when you press its trigger, for example Fast click (CPS booster) that stays active while the left mouse button is held. It only works while playing, not in menus, inventory, or chat. A click or key used as a trigger is not passed on to the game.
+Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	No macros yet. Tap Add to create the first one.
+Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	Choose the left, right, or middle mouse button, or a single keyboard key. Without a trigger this macro does not run.
+Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	While used as a trigger, this key is no longer passed on to the game. Pick a key you rarely use unless that is exactly what you want.
+Ditekan setelah kombinasi:	Pressed after the combination:
+Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	The click or key sent to the game over and over. Left click attacks or breaks, right click uses or places.
+Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	The key or click pressed after all the keys in the combination.
+Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	On: press the trigger once to start and again to stop. Off: the macro only runs while its trigger is held.
+Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	Run macros from a physical mouse click or keyboard key, for example Fast click (CPS booster) that stays active while the left mouse button is held.

@@ -1,0 +1,30 @@
+# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
+Klik cepat	คลิกเร็ว
+klik/detik	ครั้ง/วินาที
+Kombinasi	คอมโบ
+tombol	ปุ่ม
+Urutan Aksi	ลำดับการกระทำ
+aksi	การกระทำ
+Ketik chat	พิมพ์แชท
+Klik kiri mouse	คลิกซ้ายของเมาส์
+Klik kanan mouse	คลิกขวาของเมาส์
+Klik tengah mouse	คลิกกลางของเมาส์
+Pemicu:	ตัวกระตุ้น:
+Belum dipilih	ยังไม่ได้เลือก
+Yang diklik:	สิ่งที่จะคลิก:
+Nyala terus:	ทำงานต่อเนื่อง:
+Makro mouse dan keyboard	มาโครเมาส์และคีย์บอร์ด
+Ubah makro	แก้ไขมาโคร
+Pilih pemicunya, lalu atur isi makronya	เลือกตัวกระตุ้น แล้วตั้งค่าว่ามาโครจะทำอะไร
+Dijalankan dari mouse atau keyboard fisik	ทำงานจากเมาส์หรือคีย์บอร์ดจริง
+Pemicu makro (Escape tidak bisa dipakai)	ตัวกระตุ้นมาโคร (ใช้ Escape ไม่ได้)
+Pemicu belum dipilih	ยังไม่ได้เลือกตัวกระตุ้น
+Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	มาโครจะทำงานเมื่อกดตัวกระตุ้น เช่น คลิกเร็ว (CPS booster) ที่ทำงานตลอดเวลาที่กดคลิกซ้ายค้างไว้ ใช้ได้เฉพาะตอนเล่นเกม ไม่ใช้ในเมนู ช่องเก็บของ หรือแชท การคลิกหรือปุ่มที่ใช้เป็นตัวกระตุ้นจะไม่ถูกส่งต่อไปยังเกม
+Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	ยังไม่มีมาโคร แตะ เพิ่ม เพื่อสร้างอันแรก
+Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	เลือกคลิกซ้าย คลิกขวา หรือคลิกกลางของเมาส์ หรือปุ่มคีย์บอร์ดหนึ่งปุ่ม หากไม่มีตัวกระตุ้น มาโครนี้จะไม่ทำงาน
+Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	ขณะใช้เป็นตัวกระตุ้น ปุ่มนี้จะไม่ถูกส่งต่อไปยังเกมอีก เลือกปุ่มที่ไม่ค่อยได้ใช้ เว้นแต่ต้องการแบบนั้นจริง ๆ
+Ditekan setelah kombinasi:	กดหลังชุดคอมโบ:
+Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	การคลิกหรือปุ่มที่ส่งไปยังเกมซ้ำ ๆ คลิกซ้ายใช้โจมตีหรือทุบ คลิกขวาใช้ของหรือวางบล็อก
+Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	ปุ่มหรือการคลิกที่กดหลังปุ่มทั้งหมดในคอมโบ
+Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	เปิด: กดตัวกระตุ้นครั้งเดียวเพื่อเริ่ม และกดอีกครั้งเพื่อหยุด ปิด: มาโครทำงานเฉพาะตอนที่กดตัวกระตุ้นค้างไว้
+Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	รันมาโครจากการคลิกเมาส์หรือปุ่มคีย์บอร์ดจริง เช่น คลิกเร็ว (CPS booster) ที่ทำงานตลอดเวลาที่กดคลิกซ้ายค้างไว้

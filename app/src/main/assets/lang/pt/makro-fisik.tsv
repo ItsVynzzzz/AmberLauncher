@@ -1,0 +1,30 @@
+# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
+Klik cepat	Clique r\u00e1pido
+klik/detik	cliques/s
+Kombinasi	Combina\u00e7\u00e3o
+tombol	teclas
+Urutan Aksi	Sequ\u00eancia de a\u00e7\u00f5es
+aksi	a\u00e7\u00f5es
+Ketik chat	Digitar no chat
+Klik kiri mouse	Clique esquerdo do mouse
+Klik kanan mouse	Clique direito do mouse
+Klik tengah mouse	Clique do meio do mouse
+Pemicu:	Gatilho:
+Belum dipilih	Ainda n\u00e3o escolhido
+Yang diklik:	O que clicar:
+Nyala terus:	Continuar ativo:
+Makro mouse dan keyboard	Macros de mouse e teclado
+Ubah makro	Editar macro
+Pilih pemicunya, lalu atur isi makronya	Escolha o gatilho e depois configure o que a macro faz
+Dijalankan dari mouse atau keyboard fisik	Executada por um mouse ou teclado f\u00edsico
+Pemicu makro (Escape tidak bisa dipakai)	Gatilho da macro (Escape n\u00e3o pode ser usado)
+Pemicu belum dipilih	Gatilho n\u00e3o escolhido
+Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	Uma macro \u00e9 executada quando voc\u00ea pressiona o gatilho dela, por exemplo Clique r\u00e1pido (CPS booster), que fica ativo enquanto o clique esquerdo \u00e9 mantido. S\u00f3 funciona durante o jogo, n\u00e3o em menus, invent\u00e1rio ou chat. O clique ou a tecla usada como gatilho n\u00e3o \u00e9 repassada ao jogo.
+Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	Ainda n\u00e3o h\u00e1 macros. Toque em Adicionar para criar a primeira.
+Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	Escolha o clique esquerdo, direito ou do meio do mouse, ou uma \u00fanica tecla do teclado. Sem gatilho, esta macro n\u00e3o \u00e9 executada.
+Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	Enquanto for usada como gatilho, esta tecla deixa de ser repassada ao jogo. Escolha uma tecla que voc\u00ea use pouco, a menos que seja exatamente essa a inten\u00e7\u00e3o.
+Ditekan setelah kombinasi:	Pressionada depois da combina\u00e7\u00e3o:
+Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	O clique ou a tecla enviada ao jogo repetidamente. O clique esquerdo ataca ou quebra, o direito usa ou coloca.
+Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	A tecla ou o clique pressionado depois de todas as teclas da combina\u00e7\u00e3o.
+Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	Ativado: pressione o gatilho uma vez para iniciar e outra para parar. Desativado: a macro s\u00f3 funciona enquanto o gatilho for mantido pressionado.
+Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	Execute macros a partir de um clique do mouse ou de uma tecla do teclado f\u00edsico, por exemplo Clique r\u00e1pido (CPS booster), que fica ativo enquanto o clique esquerdo \u00e9 mantido.

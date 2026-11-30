@@ -1,0 +1,30 @@
+# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
+Klik cepat	快速点击
+klik/detik	次/秒
+Kombinasi	组合键
+tombol	个按键
+Urutan Aksi	动作序列
+aksi	个动作
+Ketik chat	输入聊天
+Klik kiri mouse	鼠标左键单击
+Klik kanan mouse	鼠标右键单击
+Klik tengah mouse	鼠标中键单击
+Pemicu:	触发键：
+Belum dipilih	尚未选择
+Yang diklik:	点击内容：
+Nyala terus:	持续运行：
+Makro mouse dan keyboard	鼠标与键盘宏
+Ubah makro	编辑宏
+Pilih pemicunya, lalu atur isi makronya	先选择触发键，再设置宏要做什么
+Dijalankan dari mouse atau keyboard fisik	通过实体鼠标或键盘运行
+Pemicu makro (Escape tidak bisa dipakai)	宏触发键（不能使用 Escape）
+Pemicu belum dipilih	尚未选择触发键
+Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	按下触发键即可运行宏，例如在按住鼠标左键期间持续生效的快速点击（CPS booster）。只在游戏进行中有效，菜单、物品栏和聊天中无效。用作触发键的点击或按键不会传给游戏。
+Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	还没有宏。点按“添加”创建第一个。
+Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	选择鼠标左键、右键或中键，或键盘上的一个按键。没有触发键时，这个宏不会运行。
+Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	用作触发键期间，这个按键不会再传给游戏。请选择不常用的按键，除非你就是这个用途。
+Ditekan setelah kombinasi:	在组合键之后按下：
+Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	反复发送给游戏的点击或按键。左键用于攻击或破坏，右键用于使用或放置。
+Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	在组合中所有按键之后按下的按键或点击。
+Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	开启：按一次触发键开始，再按一次停止。关闭：宏只在按住触发键期间运行。
+Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	通过实体鼠标点击或键盘按键运行宏，例如在按住鼠标左键期间持续生效的快速点击（CPS booster）。

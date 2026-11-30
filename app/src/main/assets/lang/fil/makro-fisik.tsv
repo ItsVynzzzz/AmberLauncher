@@ -1,0 +1,30 @@
+# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
+Klik cepat	Mabilis na click
+klik/detik	click/segundo
+Kombinasi	Combo
+tombol	mga key
+Urutan Aksi	Sunod-sunod na aksyon
+aksi	mga aksyon
+Ketik chat	Mag-type sa chat
+Klik kiri mouse	Left click ng mouse
+Klik kanan mouse	Right click ng mouse
+Klik tengah mouse	Middle click ng mouse
+Pemicu:	Trigger:
+Belum dipilih	Hindi pa napipili
+Yang diklik:	Ano ang iki-click:
+Nyala terus:	Tuloy-tuloy na tumatakbo:
+Makro mouse dan keyboard	Mga macro ng mouse at keyboard
+Ubah makro	I-edit ang macro
+Pilih pemicunya, lalu atur isi makronya	Piliin ang trigger, saka ayusin kung ano ang ginagawa ng macro
+Dijalankan dari mouse atau keyboard fisik	Tumatakbo mula sa pisikal na mouse o keyboard
+Pemicu makro (Escape tidak bisa dipakai)	Trigger ng macro (hindi puwedeng gamitin ang Escape)
+Pemicu belum dipilih	Hindi pa napipili ang trigger
+Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	Tumatakbo ang isang macro kapag pinindot ang trigger nito, halimbawa ang Mabilis na click (CPS booster) na aktibo habang nakapindot ang left click. Gumagana lang ito habang naglalaro, hindi sa mga menu, inventory, o chat. Ang click o key na ginamit bilang trigger ay hindi na ipinapasa sa game.
+Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	Wala pang macro. I-tap ang Magdagdag para gawin ang una.
+Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	Piliin ang left, right, o middle click ng mouse, o isang key ng keyboard. Kung walang trigger, hindi tatakbo ang macro na ito.
+Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	Habang ginagamit bilang trigger, hindi na ipinapasa sa game ang key na ito. Pumili ng key na bihira mong gamitin maliban kung iyon talaga ang gusto mo.
+Ditekan setelah kombinasi:	Pipindutin pagkatapos ng combo:
+Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	Ang click o key na paulit-ulit na ipinapadala sa game. Ang left click ay pang-atake o pambasag, ang right click ay para gumamit o maglagay.
+Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	Ang key o click na pipindutin pagkatapos ng lahat ng key sa combo.
+Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	Naka-on: pindutin nang isang beses ang trigger para magsimula, at ulit para huminto. Naka-off: tumatakbo lang ang macro habang nakapindot ang trigger.
+Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	Magpatakbo ng mga macro mula sa click ng pisikal na mouse o key ng keyboard, halimbawa ang Mabilis na click (CPS booster) na aktibo habang nakapindot ang left click.

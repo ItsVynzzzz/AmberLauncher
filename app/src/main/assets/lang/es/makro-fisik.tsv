@@ -1,0 +1,30 @@
+# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
+Klik cepat	Clic r\u00e1pido
+klik/detik	clics/seg
+Kombinasi	Combinaci\u00f3n
+tombol	teclas
+Urutan Aksi	Secuencia de acciones
+aksi	acciones
+Ketik chat	Escribir en el chat
+Klik kiri mouse	Clic izquierdo del rat\u00f3n
+Klik kanan mouse	Clic derecho del rat\u00f3n
+Klik tengah mouse	Clic central del rat\u00f3n
+Pemicu:	Disparador:
+Belum dipilih	Sin elegir
+Yang diklik:	Qu\u00e9 pulsar:
+Nyala terus:	Seguir activo:
+Makro mouse dan keyboard	Macros de rat\u00f3n y teclado
+Ubah makro	Editar macro
+Pilih pemicunya, lalu atur isi makronya	Elige el disparador y luego configura lo que hace la macro
+Dijalankan dari mouse atau keyboard fisik	Se ejecuta desde un rat\u00f3n o teclado f\u00edsico
+Pemicu makro (Escape tidak bisa dipakai)	Disparador de la macro (no se puede usar Escape)
+Pemicu belum dipilih	Disparador sin elegir
+Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	Una macro se ejecuta al pulsar su disparador, por ejemplo Clic r\u00e1pido (CPS booster), que sigue activo mientras mantienes pulsado el clic izquierdo. Solo funciona mientras juegas, no en men\u00fas, inventario ni chat. El clic o la tecla que sirve de disparador no se env\u00eda al juego.
+Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	A\u00fan no hay macros. Toca A\u00f1adir para crear la primera.
+Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	Elige el clic izquierdo, derecho o central del rat\u00f3n, o una sola tecla del teclado. Sin disparador, esta macro no se ejecuta.
+Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	Mientras se use como disparador, esta tecla ya no se env\u00eda al juego. Elige una tecla que uses poco, salvo que eso sea justo lo que quieres.
+Ditekan setelah kombinasi:	Se pulsa despu\u00e9s de la combinaci\u00f3n:
+Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	El clic o la tecla que se env\u00eda al juego una y otra vez. El clic izquierdo ataca o rompe, el derecho usa o coloca.
+Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	La tecla o el clic que se pulsa despu\u00e9s de todas las teclas de la combinaci\u00f3n.
+Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	Activado: pulsa el disparador una vez para empezar y otra para detener. Desactivado: la macro solo funciona mientras mantienes pulsado el disparador.
+Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	Ejecuta macros desde un clic del rat\u00f3n o una tecla del teclado f\u00edsico, por ejemplo Clic r\u00e1pido (CPS booster), que sigue activo mientras mantienes pulsado el clic izquierdo.

@@ -1,0 +1,121 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberPage.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberPage.kt
+index cac5862..534ae6c 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberPage.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberPage.kt
+@@ -609,7 +609,7 @@ fun AmberActionButton(
+             .alpha(if (enabled) 1f else 0.45f)
+             .height(height)
+             .clip(CircleShape)
+-            .background(if (filled) AmberUi.AccentBrush else SolidColor(Color.Transparent), CircleShape)
++            .background(if (filled) AmberUi.AccentBrush else SolidColor(AmberUi.GhostFill), CircleShape)
+             .border(
+                 1.dp,
+                 if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong,
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxSettingParts.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxSettingParts.kt
+index 21ed578..d7b874e 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxSettingParts.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxSettingParts.kt
+@@ -139,7 +139,7 @@ fun SettingChip(
+         modifier = modifier
+             .height(34.dp)
+             .clip(shape)
+-            .background(if (selected) AmberUi.AccentBrush else SolidColor(Color.Transparent), shape)
++            .background(if (selected) AmberUi.AccentBrush else SolidColor(AmberUi.GhostFill), shape)
+             .border(
+                 1.dp,
+                 if (selected) AmberUi.AccentEdge else AmberUi.OutlineStrong,
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt
+index c34c1a7..18abc01 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt
+@@ -346,7 +346,7 @@ internal fun AmberPillButton(
+             .alpha(if (enabled) 1f else 0.4f)
+             .height(40.dp)
+             .clip(CircleShape)
+-            .background(if (filled) AmberUi.AccentBrush else SolidColor(Color.Transparent), CircleShape)
++            .background(if (filled) AmberUi.AccentBrush else SolidColor(AmberUi.GhostFill), CircleShape)
+             .border(1.dp, if (danger) AmberUi.Danger.copy(alpha = 0.6f) else if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong, CircleShape)
+             .clickable(enabled = enabled) { onClick() }
+             .padding(horizontal = 18.dp),
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberGlass.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberGlass.kt
+index bd6f34f..5497e1b 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberGlass.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberGlass.kt
+@@ -55,7 +55,9 @@ fun Modifier.amberGlass(shape: Shape, kind: AmberGlassKind = AmberGlassKind.Pane
+         var origin by remember { mutableStateOf(Offset.Zero) }
+         // Panel di layar biasa mengikuti slider; tombol di Home selalu agak gelap karena
+         // fotonya sering terang.
+-        val shade = if (kind == AmberGlassKind.Home) 0.40f else 0.18f + 0.42f * AmberUi.dim
++        val baseShade = if (kind == AmberGlassKind.Home) 0.40f else 0.18f + 0.42f * AmberUi.dim
++        // Tanpa tepi kilau, kaca sedikit digelapkan agar batasnya tetap terbaca di atas latar yang terang.
++        val shade = (baseShade + if (AmberUi.outlineOn) 0f else 0.07f).coerceAtMost(0.9f)
+         val glow = Brush.verticalGradient(
+             0f to Color.White.copy(alpha = 0.16f),
+             0.5f to Color.White.copy(alpha = 0.03f),
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt
+index 9a13e9d..2c28e51 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt
+@@ -242,7 +242,13 @@ object AmberUi {
+ 
+     // Permukaan: tetap sama di Default dan Liquid Glass, ikut Warna UI bila dinyalakan.
+     val Surface: Color get() = panelAlpha(if (tintOn) tint.surface else Color(0x85000000))
+-    val SurfaceRaised: Color get() = if (tintOn) tint.surfaceRaised else Color(0x14FFFFFF)
++    val SurfaceRaised: Color get() = raised(if (tintOn) tint.surfaceRaised else Color(0x14FFFFFF))
++
++    /**
++     * Isian untuk tombol dan chip yang tidak terpilih. Dengan tepi nyala cukup transparan; tanpa tepi mereka
++     * diberi isian tipis agar tetap terlihat sebagai tombol, bukan teks polos.
++     */
++    val GhostFill: Color get() = if (outlineOn) Color.Transparent else SurfaceRaised
+ 
+     /** Garis pembatas, jalur slider, dan lingkaran penanda: selalu terlihat, tidak ikut saklar tepi. */
+     val Border: Color get() = if (tintOn) tint.border else Color(0x24FFFFFF)
+@@ -266,8 +272,21 @@ object AmberUi {
+     /** Merah untuk aksi hapus. */
+     val Danger = Color(0xFFE5575A)
+ 
+-    private fun panelAlpha(base: Color): Color =
+-        base.copy(alpha = (base.alpha * panelOpacity).coerceIn(0.05f, 0.98f))
++    /**
++     * Tanpa tepi, batas panel hanya terlihat dari selisih warna dengan latar. Karena itu panel dibuat sedikit
++     * lebih pekat dan lebih terang dari latar, supaya tidak menyatu dengan wallpaper dan tulisan di belakangnya
++     * tidak tembus. Slider kepekatan panel tetap berlaku di atasnya.
++     */
++    private fun panelAlpha(base: Color): Color {
++        val edgeless = !outlineOn
++        val tone = if (edgeless) lerp(base, Color.White, 0.07f) else base
++        val boost = if (edgeless) 1.25f else 1f
++        return tone.copy(alpha = (base.alpha * panelOpacity * boost).coerceIn(0.05f, 0.98f))
++    }
++
++    /** Isian tipis (kartu kecil, kolom, tombol bulat) dibuat lebih tegas bila tidak ada tepi. */
++    private fun raised(base: Color): Color =
++        if (outlineOn) base else base.copy(alpha = (base.alpha * 1.7f).coerceAtMost(0.30f))
+ 
+     private fun outlineOf(base: Color): Color {
+         if (!outlineOn) return Color.Transparent
+diff --git a/changelog/entries/20261130-tanpa-tepi-tetap-terbaca.txt b/changelog/entries/20261130-tanpa-tepi-tetap-terbaca.txt
+new file mode 100644
+index 0000000..f591606
+--- /dev/null
++++ b/changelog/entries/20261130-tanpa-tepi-tetap-terbaca.txt
+@@ -0,0 +1,17 @@
++# judul: Mode tanpa tepi kini tetap terlihat dan terbaca
++[id]
++~ Saat Tepi panel dimatikan, panel dan kartu otomatis dibuat sedikit lebih pekat dan lebih terang dari latar, dan tombol atau chip yang tidak terpilih diberi isian tipis, jadi semuanya tetap terlihat dan terbaca tanpa garis tepi.
++[en]
++~ With Panel outline turned off, panels and cards are now made slightly more solid and lighter than the background, and unselected buttons and chips get a faint fill, so everything stays visible and readable without outlines.
++[es]
++~ Con el borde de los paneles desactivado, los paneles y las tarjetas ahora son un poco más opacos y más claros que el fondo, y los botones y chips no seleccionados reciben un relleno tenue, así que todo sigue siendo visible y legible sin bordes.
++[fil]
++~ Kapag naka-off ang outline ng panel, mas solid na at bahagyang mas maliwanag kaysa background ang mga panel at card, at may manipis na fill na ang mga hindi napiling button at chip, kaya nananatiling kita at madaling basahin ang lahat kahit walang outline.
++[pt]
++~ Com a borda dos painéis desativada, os painéis e os cartões ficam um pouco mais opacos e mais claros que o fundo, e os botões e chips não selecionados ganham um preenchimento suave, então tudo continua visível e legível sem bordas.
++[th]
++~ เมื่อปิดขอบของแผง แผงและการ์ดจะทึบขึ้นเล็กน้อยและสว่างกว่าพื้นหลัง ส่วนปุ่มและชิปที่ไม่ได้เลือกจะมีสีพื้นจาง ๆ ทำให้ทุกอย่างยังมองเห็นและอ่านได้แม้ไม่มีขอบ
++[vi]
++~ Khi tắt viền bảng, các bảng và thẻ được làm đặc hơn một chút và sáng hơn nền, còn các nút và chip chưa chọn có nền mờ nhẹ, nhờ vậy mọi thứ vẫn rõ và dễ đọc dù không có viền.
++[zh]
++~ 关闭面板边框后，面板和卡片会略微加深不透明度并比背景稍亮，未选中的按钮和标签会加上淡淡的底色，这样没有边框时也依然清晰易读。
+# FIN part=1/1 files=6

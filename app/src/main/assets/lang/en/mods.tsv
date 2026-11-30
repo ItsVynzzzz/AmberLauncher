@@ -191,5 +191,6 @@ Login berhasil disegarkan	Login refreshed
 Gagal menyegarkan login	Failed to refresh login
 # Mod native Rust dibangun oleh CI Amber
 Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP.	Native mods can't be turned on from here: they get into the game through Amber's engine build (native_mods), not through Compile on the phone.
-Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP.	Native mod (.hnmod). Not in the game yet: native mods get in through Amber's engine build, not Compile on the phone.
+Mod lama (WebAssembly): tidak jalan lagi, hapus saja	Old mod (WebAssembly): no longer runs, delete it
+Tidak ada di mesin ini: tidak bisa dihidupkan	Not in this engine: can't be turned on
 Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Modul native bawaan sudah dikompilasi ke dalam mesin oleh build Amber dan hidup lewat saklar di daftar. Compile di dalam game dimatikan, jadi berkas .hnmod yang dipasang hanya disimpan.	Rust mods: .hmod (content, or with native code) and .hnmod (native mods), not Fabric or Forge .jar files. WebAssembly mods (mod.wasm) no longer run on Rust. The built-in native modules are already compiled into the engine by Amber's build and are turned on with the switches in the list. Compile inside the game is turned off, so an installed .hnmod file is only stored.

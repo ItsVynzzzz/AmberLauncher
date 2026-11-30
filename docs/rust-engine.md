@@ -32,7 +32,7 @@ Mengganti `commit` berarti juga memperbarui `app/src/main/assets/starling-pins.j
 
 ### Mod bawaan
 
-Dikompilasi ke dalam pustaka mesin dengan horizon-mixins, jadi tidak bisa ditambah saat aplikasi berjalan. Bila gagal, mod yang disebut di galat dibuang lalu dicoba lagi; bila tetap gagal, mesin terbit tanpa mod. Yang berhasil dicatat di `assets/native-mods/compiled.txt`. Mod mati sampai dinyalakan.
+Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-mixins, yang repositorinya tidak bisa diunduh lagi), lalu dikompilasi ke dalam pustaka mesin, jadi tidak bisa ditambah saat aplikasi berjalan. Yang didukung: jenis `HEAD` (juga `cancellable`), `RETURN`, `MODIFY_ARG`, `[[crate]]`, dan folder `data/`; selain itu build menolak mod tersebut. Setelah mengubah skrip itu, naikkan `revision`. Bila gagal, mod yang disebut di galat dibuang lalu dicoba lagi; bila tetap gagal, mesin terbit tanpa mod. Yang berhasil dicatat di `assets/native-mods/compiled.txt`. Mod mati sampai dinyalakan.
 
 ### Kalau build gagal
 

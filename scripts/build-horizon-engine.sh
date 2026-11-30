@@ -72,7 +72,7 @@ NDK_VERSION="$(prop ndk)"
 NDK_VERSION="${NDK_VERSION:-28.2.13676358}"
 
 # Starling: mod native (id folder di native-mods/ pada sumber) yang dikompilasi ke dalam pustaka mesin oleh build ini,
-# lewat horizon-mixins seperti native_build.sh milik sumber (docs/rust-engine.md). Dipisah spasi atau koma. Kosong =
+# disisipkan oleh scripts/amber-mixins.py (docs/rust-engine.md). Dipisah spasi atau koma. Kosong =
 # pustaka tanpa mod. Tanpa ini mod bawaan Starling tidak ada di pustakanya: build_apk.py hanya menjalankan `cargo ndk`.
 NATIVE_MODS=""
 if [ "$ENGINE_NAME" = starling ]; then
@@ -365,10 +365,9 @@ if [ "$LAYOUT" = starling ]; then
 fi
 
 # ---- 2b. Mod native (hanya Starling) ----
-# Sama dengan packaging/android/native_build.sh milik sumber, yang dipakai CI-nya untuk APK Dev "dengan mod bawaan":
-# bundel di native-mods/<id>/mixins/<id> disisipkan ke kode game oleh horizon-mixins, lalu pustaka dikompilasi dari
-# hasilnya. Bedanya, sumbernya adalah sumber yang SUDAH diberi perubahan Amber (native_build.sh membaca commit bersih),
-# dan hasilnya tidak menjadi APK melainkan pustaka yang dikemas seperti biasa.
+# Bundel di native-mods/<id>/mixins/<id> disisipkan ke SALINAN sumber (yang sudah diberi perubahan Amber) oleh
+# scripts/amber-mixins.py, lalu pustaka dikompilasi dari salinan itu. Alat sumber (horizon-mixins) tidak dipakai:
+# repositorinya tidak bisa diunduh lagi.
 TARGET_DIR="$WORK/target"
 [ -z "${HORIZON_ENGINE_JOBS:-}" ] || export CARGO_BUILD_JOBS="$HORIZON_ENGINE_JOBS"
 MIN_SDK=26
@@ -393,44 +392,17 @@ compile_starling() {
 # Menyusun mod native ke salinan sumber lalu mengompilasinya. Dipanggil di dalam `if`, jadi `set -e` tidak berlaku di
 # sini: tiap langkah yang bisa gagal diakhiri `|| return 1`. Gagal = pemanggil membangun tanpa mod (tidak fatal).
 native_mods_build() {
-  local rev git_url work stage mods tools id bundle manifest lib_line lib_attr
-  rev="$(sed -n 's/^MIXINS_REV=\([0-9a-f]\{40\}\).*/\1/p' "$SRC/packaging/android/native_build.sh" | head -n 1)"
-  git_url="$(sed -n 's|^MIXINS_GIT=\(https://[^ ]*\).*|\1|p' "$SRC/packaging/android/native_build.sh" | head -n 1)"
-  [[ $rev =~ ^[0-9a-f]{40}$ && -n $git_url ]] \
-    || { echo "native_mods: MIXINS_REV atau MIXINS_GIT tidak terbaca dari packaging/android/native_build.sh."; return 1; }
+  local work mods id bundle
   [ -f "$SRC/packaging/android/native_mod_adapt.py" ] \
     || { echo "native_mods: packaging/android/native_mod_adapt.py tidak ada di sumber."; return 1; }
-  tools="$WORK/mixins-tools"
   work="$WORK/native-src"
-  stage="$WORK/native-stage"
   mods="$WORK/native-mods"
-  rm -rf "$work" "$stage" "$mods"
+  rm -rf "$work" "$mods"
   mkdir -p "$work" "$mods"
 
-  if [ ! -x "$tools/bin/horizon-mixins" ]; then
-    logged cargo install --locked --git "$git_url" --rev "$rev" --root "$tools" horizon-mixins-cli || return 1
-  fi
-  [ -x "$tools/bin/horizon-mixins" ] || { echo "native_mods: horizon-mixins tidak terpasang."; return 1; }
-
-  # Sumber (dengan perubahan Amber) tanpa .git dan tanpa tautan: horizon-mixins menolak tautan.
+  # Mod disisipkan ke salinan; sumber aslinya tetap bersih untuk cadangan tanpa mod.
   (cd "$SRC" && tar --exclude=./.git --exclude=./target -cf - .) | tar -xf - -C "$work" || return 1
-  find "$work" -type l -delete
   printf '%s\n' "$COMMIT" > "$work/.horizon-revision"
-
-  # Modul game dikompilasi oleh dua crate (biner horizon-client dan horizon-android lewat android_lib.rs), dan
-  # horizon-mixins menolak tujuan modul yang dicapai lewat dua nama: selama merencanakan, pustaka horizon-android
-  # berupa berkas kosong dan lib.rs kehilangan atribut bersyaratnya (tidak berpengaruh di Android).
-  manifest=crates/horizon-android/Cargo.toml
-  lib_line='path = "../horizon-client/src/android_lib.rs"'
-  grep -qxF "$lib_line" "$work/$manifest" \
-    || { echo "native_mods: $manifest tidak lagi berisi: $lib_line"; return 1; }
-  sed -i 's|^path = "../horizon-client/src/android_lib.rs"$|path = "plan-stub.rs"|' "$work/$manifest" || return 1
-  : > "$work/crates/horizon-android/plan-stub.rs"
-  lib_attr='#![cfg_attr(not(target_os = "android"), forbid(unsafe_code))]'
-  grep -qxF "$lib_attr" "$work/crates/horizon-client/src/lib.rs" \
-    || { echo "native_mods: crates/horizon-client/src/lib.rs tidak lagi berisi: $lib_attr"; return 1; }
-  grep -vxF "$lib_attr" "$work/crates/horizon-client/src/lib.rs" > "$WORK/native-lib.rs" || return 1
-  cp "$WORK/native-lib.rs" "$work/crates/horizon-client/src/lib.rs" || return 1
 
   # Bundel, tiap satu dipatok ke commit yang dibangun (commit Starling bukan commit Horizon).
   for id in $NATIVE_TRY; do
@@ -440,18 +412,15 @@ native_mods_build() {
     cp -r "$bundle" "$mods/$id" || return 1
     sed -i -E "s|^horizon_revision = \"[0-9a-f]*\"|horizon_revision = \"$COMMIT\"|" "$mods/$id/horizon-mixin.toml" || return 1
   done
-  python3 "$SRC/packaging/android/native_mod_adapt.py" "$work" "$mods" || return 1
-
-  logged cargo fetch --locked --manifest-path "$work/Cargo.toml" || return 1
-  logged "$tools/bin/horizon-mixins" apply --workspace "$work" --mods "$mods" --out "$stage" || return 1
-  # Manifest horizon-android kembali membangun android_lib.rs.
-  cp "$SRC/$manifest" "$stage/$manifest" || return 1
+  # Penyesuaian manifes milik sumber, lalu penyisipan. Galatnya masuk log supaya mod penyebabnya bisa dibuang.
+  logged python3 "$SRC/packaging/android/native_mod_adapt.py" "$work" "$mods" || return 1
+  logged python3 -I "$ROOT/scripts/amber-mixins.py" "$work" "$mods" || return 1
 
   rm -f "$LIB"
   # Batas waktu: harus tersisa cukup untuk membangun mesin tanpa mod di dalam batas 120 menit job.
   COMPILE_LIMIT=$((4500 - (SECONDS - STARTED)))
   [ "$COMPILE_LIMIT" -gt 600 ] || { echo "native_mods: waktu tidak cukup untuk mencoba lagi."; return 1; }
-  compile_starling "$stage" "$COMPILE_LIMIT" || return 1
+  compile_starling "$work" "$COMPILE_LIMIT" || return 1
   [ -f "$LIB" ] || { echo "native_mods: kompilasi selesai tetapi pustaka tidak ada: $LIB"; return 1; }
   return 0
 }
@@ -482,7 +451,7 @@ mod_suspects() {
   errors="$(tail -n "+$1" "$PHASE_LOG" | sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' | { grep -E -A12 '^(error|Error)|E_[A-Z_]+' || true; })"
   [ -n "$errors" ] || return 0
   for id in $NATIVE_TRY; do
-    if grep -qE -- "(mods/|mixins/|mod [\`'\"]?)$id([/\`'\":. ]|\$)|(^|[\`'\"[( ])$id(/[a-z0-9_-]+|[]\`'\"]|: )" <<< "$errors"; then
+    if grep -qE -- "(mods/|mixins/|mod [\`'\"]?)$id([/\`'\":.,; ]|\$)|(^|[\`'\"[( ])$id(/[a-z0-9_-]+|[]\`'\"]|: )|amber_${id}_[A-Za-z0-9_]*::" <<< "$errors"; then
       printf '%s ' "$id"
       continue
     fi
@@ -501,7 +470,7 @@ NATIVE_STATE="tidak diminta"
 NATIVE_NOTE=""
 LIB_BUILT=0
 if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS" ]; then
-  phase 02b-mod-native "2b/6 Kompilasi mesin dengan mod native di dalamnya (horizon-mixins)"
+  phase 02b-mod-native "2b/6 Kompilasi mesin dengan mod bawaan di dalamnya"
   echo "Mod native diminta: $NATIVE_MODS"
   NATIVE_TRY="$NATIVE_MODS"
   for attempt in 1 2 3 4 5 6; do

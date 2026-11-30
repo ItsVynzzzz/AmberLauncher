@@ -1,0 +1,9 @@
+# judul: Mod bawaan Rust sekarang benar-benar masuk
+[id]
+! Mesin Rust sebelumnya terbit tanpa mod bawaan. Mesin ini dibangun ulang dengan cara pemasangan mod yang baru.
+~ Mod .hmod lama berisi WebAssembly ditandai tidak jalan di layar Mod, bukan lagi tampil menyala.
+~ Nama instance lama dari mesin sebelumnya ikut berganti menjadi "Rust".
+[en]
+! The previous Rust engine shipped without its built-in mods. This engine is rebuilt with a new way of adding them.
+~ Old .hmod mods containing WebAssembly are now marked as not running on the Mods screen instead of appearing enabled.
+~ Instances still named after the previous engine are renamed to "Rust".

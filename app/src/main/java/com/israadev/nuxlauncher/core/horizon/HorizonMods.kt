@@ -82,8 +82,11 @@ object HorizonMods {
     const val MSG_NATIVE_TOGGLE =
         "Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP."
     const val MSG_NATIVE_ONLY_STARLING = "Mod native (.hnmod) hanya didukung mesin Rust. Buat instance Rust untuk memakainya."
-    private const val NATIVE_NOTE =
-        "Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP."
+
+    // Keterangan satu baris di daftar Terpasang untuk berkas yang tidak bisa jalan di Rust.
+    private const val NOTE_WASM_DEAD = "Mod lama (WebAssembly): tidak jalan lagi, hapus saja"
+    private const val NOTE_NATIVE_OFF = "Tidak ada di mesin ini: tidak bisa dihidupkan"
+    val ROW_NOTES = setOf(NOTE_WASM_DEAD, NOTE_NATIVE_OFF)
 
     private val OUR_MESSAGES = setOf(
         MSG_FORMAT, MSG_TOO_BIG, MSG_EXPANDED, MSG_NO_MANIFEST, MSG_BAD_MANIFEST, MSG_NO_CODE, MSG_WASM_BIG,
@@ -188,16 +191,18 @@ object HorizonMods {
                 else -> continue
             }
             val stem = if (file.isFile) name.removeSuffix(EXTENSION) else name
+            // Mesin Rust tidak menjalankan mod.wasm: tampil mati walau barisnya di horizon-mods.txt masih true.
+            val dead = home.name == StarlingEngine.HOME_DIR && manifest?.hasCode == true
             found.add(
                 InstalledModItem(
                     id = name,
                     filename = name,
                     originalFilename = name,
                     name = manifest?.name ?: stem,
-                    description = manifest?.description.orEmpty(),
+                    description = if (dead) NOTE_WASM_DEAD else manifest?.description.orEmpty(),
                     version = manifest?.version ?: "Lokal",
                     category = "Mod",
-                    isEnabled = manifest != null && state.enabled.contains(manifest.id),
+                    isEnabled = !dead && manifest != null && state.enabled.contains(manifest.id),
                     sizeBytes = if (file.isFile) file.length() else 0L,
                     itemType = TYPE,
                     filePath = file.absolutePath
@@ -221,7 +226,7 @@ object HorizonMods {
                     filename = file.name,
                     originalFilename = NATIVE_PREFIX + file.name,
                     name = manifest?.let { displayName(it.id) } ?: file.name.removeSuffix(NATIVE_EXTENSION),
-                    description = if (manifest != null) NATIVE_NOTE else MSG_NATIVE_BAD,
+                    description = if (manifest != null) NOTE_NATIVE_OFF else MSG_NATIVE_BAD,
                     version = manifest?.version ?: "Lokal",
                     category = "Mod",
                     isEnabled = false,
@@ -252,7 +257,15 @@ object HorizonMods {
         // Mod native (.hnmod) tidak ada saklarnya: mod masuk ke game lewat build mesin Amber, bukan di HP.
         if (fileName.startsWith(NATIVE_PREFIX)) throw IOException(MSG_NATIVE_TOGGLE)
         val id = idOf(home, fileName) ?: throw IOException(MSG_NOT_FOUND)
+        if (on && home.name == StarlingEngine.HOME_DIR && hasWasm(home, fileName)) throw IOException(MSG_WASM_GONE)
         writeEnabled(HorizonContent.gameHome(home), id, on)
+    }
+
+    private fun hasWasm(home: File, fileName: String): Boolean {
+        if (fileName.startsWith(BUILTIN)) return false
+        val target = File(File(HorizonContent.gameHome(home), FOLDER), fileName)
+        val manifest = if (target.isDirectory) readFolderManifest(target) else readManifest(target)
+        return manifest?.hasCode == true
     }
 
     /** Menghapus berkas .hmod; pilihannya di horizon-mods.txt ikut dilepas. */

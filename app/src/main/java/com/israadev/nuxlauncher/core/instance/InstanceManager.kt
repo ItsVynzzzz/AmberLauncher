@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.israadev.nuxlauncher.core.crash.LauncherLog
+import com.israadev.nuxlauncher.core.horizon.StarlingEngine
 import com.israadev.nuxlauncher.core.modpack.ModpackStaging
 import com.israadev.nuxlauncher.core.storage.DataLocation
 import com.israadev.nuxlauncher.core.models.Instance
@@ -364,8 +365,17 @@ object InstanceManager {
         // Id tidak boleh ganda (lihat mergeInstances): dua id sama membuat layar pemilih instance crash
         val mergedList = mergeInstances(loadedList, folderInstances)
 
+        // Nama lama dari mesin sebelumnya (mis. "26.3 Starling") menjadi "Rust"; foldernya menyusul di bawah
+        val renamedList = mergedList.map { inst ->
+            if (StarlingEngine.isEngine(inst.loader) && inst.name.contains("Starling", ignoreCase = true)) {
+                inst.copy(name = inst.name.replace("Starling", StarlingEngine.LABEL, ignoreCase = true))
+            } else {
+                inst
+            }
+        }
+
         // Nama folder mengikuti nama instance (instance lama berfolder "inst_<acak>" dipindah di sini)
-        val namedList = nameFolders(context, instancesDir, mergedList)
+        val namedList = nameFolders(context, instancesDir, renamedList)
 
         // Check if downloaded client JAR and loader exist for each instance
         val verifiedList = namedList.map { inst ->

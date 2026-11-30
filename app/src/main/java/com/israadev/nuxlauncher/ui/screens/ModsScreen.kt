@@ -983,7 +983,7 @@ fun ModsScreen(
                                         // World: tanggal terakhir dimainkan (disimpan di kolom versi) dan ukuran folder
                                         if (item.version.isBlank()) formatBytes(item.sizeBytes)
                                         else "Terakhir dimainkan ${item.version} · ${formatBytes(item.sizeBytes)}"
-                                    } else if (rustModItem && !HorizonMods.removable(item)) {
+                                    } else if (rustModItem && (!HorizonMods.removable(item) || item.description in HorizonMods.ROW_NOTES)) {
                                         item.description
                                     } else {
                                         null

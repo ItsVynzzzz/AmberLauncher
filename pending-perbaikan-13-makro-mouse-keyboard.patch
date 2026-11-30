@@ -1,0 +1,1490 @@
+diff --git a/app/src/main/assets/lang/en/makro-fisik.tsv b/app/src/main/assets/lang/en/makro-fisik.tsv
+new file mode 100644
+index 0000000..a08039e
+--- /dev/null
++++ b/app/src/main/assets/lang/en/makro-fisik.tsv
+@@ -0,0 +1,30 @@
++# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
++Klik cepat	Fast click
++klik/detik	clicks/sec
++Kombinasi	Combo
++tombol	keys
++Urutan Aksi	Action Sequence
++aksi	actions
++Ketik chat	Type chat
++Klik kiri mouse	Left mouse click
++Klik kanan mouse	Right mouse click
++Klik tengah mouse	Middle mouse click
++Pemicu:	Trigger:
++Belum dipilih	Not chosen yet
++Yang diklik:	What to click:
++Nyala terus:	Keep running:
++Makro mouse dan keyboard	Mouse and keyboard macros
++Ubah makro	Edit macro
++Pilih pemicunya, lalu atur isi makronya	Choose the trigger, then set up what the macro does
++Dijalankan dari mouse atau keyboard fisik	Runs from a physical mouse or keyboard
++Pemicu makro (Escape tidak bisa dipakai)	Macro trigger (Escape cannot be used)
++Pemicu belum dipilih	Trigger not chosen
++Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	A macro runs when you press its trigger, for example Fast click (CPS booster) that stays active while the left mouse button is held. It only works while playing, not in menus, inventory, or chat. A click or key used as a trigger is not passed on to the game.
++Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	No macros yet. Tap Add to create the first one.
++Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	Choose the left, right, or middle mouse button, or a single keyboard key. Without a trigger this macro does not run.
++Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	While used as a trigger, this key is no longer passed on to the game. Pick a key you rarely use unless that is exactly what you want.
++Ditekan setelah kombinasi:	Pressed after the combination:
++Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	The click or key sent to the game over and over. Left click attacks or breaks, right click uses or places.
++Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	The key or click pressed after all the keys in the combination.
++Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	On: press the trigger once to start and again to stop. Off: the macro only runs while its trigger is held.
++Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	Run macros from a physical mouse click or keyboard key, for example Fast click (CPS booster) that stays active while the left mouse button is held.
+diff --git a/app/src/main/assets/lang/es/makro-fisik.tsv b/app/src/main/assets/lang/es/makro-fisik.tsv
+new file mode 100644
+index 0000000..a4cd31e
+--- /dev/null
++++ b/app/src/main/assets/lang/es/makro-fisik.tsv
+@@ -0,0 +1,30 @@
++# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
++Klik cepat	Clic r\u00e1pido
++klik/detik	clics/seg
++Kombinasi	Combinaci\u00f3n
++tombol	teclas
++Urutan Aksi	Secuencia de acciones
++aksi	acciones
++Ketik chat	Escribir en el chat
++Klik kiri mouse	Clic izquierdo del rat\u00f3n
++Klik kanan mouse	Clic derecho del rat\u00f3n
++Klik tengah mouse	Clic central del rat\u00f3n
++Pemicu:	Disparador:
++Belum dipilih	Sin elegir
++Yang diklik:	Qu\u00e9 pulsar:
++Nyala terus:	Seguir activo:
++Makro mouse dan keyboard	Macros de rat\u00f3n y teclado
++Ubah makro	Editar macro
++Pilih pemicunya, lalu atur isi makronya	Elige el disparador y luego configura lo que hace la macro
++Dijalankan dari mouse atau keyboard fisik	Se ejecuta desde un rat\u00f3n o teclado f\u00edsico
++Pemicu makro (Escape tidak bisa dipakai)	Disparador de la macro (no se puede usar Escape)
++Pemicu belum dipilih	Disparador sin elegir
++Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	Una macro se ejecuta al pulsar su disparador, por ejemplo Clic r\u00e1pido (CPS booster), que sigue activo mientras mantienes pulsado el clic izquierdo. Solo funciona mientras juegas, no en men\u00fas, inventario ni chat. El clic o la tecla que sirve de disparador no se env\u00eda al juego.
++Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	A\u00fan no hay macros. Toca A\u00f1adir para crear la primera.
++Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	Elige el clic izquierdo, derecho o central del rat\u00f3n, o una sola tecla del teclado. Sin disparador, esta macro no se ejecuta.
++Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	Mientras se use como disparador, esta tecla ya no se env\u00eda al juego. Elige una tecla que uses poco, salvo que eso sea justo lo que quieres.
++Ditekan setelah kombinasi:	Se pulsa despu\u00e9s de la combinaci\u00f3n:
++Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	El clic o la tecla que se env\u00eda al juego una y otra vez. El clic izquierdo ataca o rompe, el derecho usa o coloca.
++Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	La tecla o el clic que se pulsa despu\u00e9s de todas las teclas de la combinaci\u00f3n.
++Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	Activado: pulsa el disparador una vez para empezar y otra para detener. Desactivado: la macro solo funciona mientras mantienes pulsado el disparador.
++Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	Ejecuta macros desde un clic del rat\u00f3n o una tecla del teclado f\u00edsico, por ejemplo Clic r\u00e1pido (CPS booster), que sigue activo mientras mantienes pulsado el clic izquierdo.
+diff --git a/app/src/main/assets/lang/fil/makro-fisik.tsv b/app/src/main/assets/lang/fil/makro-fisik.tsv
+new file mode 100644
+index 0000000..976eeee
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/makro-fisik.tsv
+@@ -0,0 +1,30 @@
++# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
++Klik cepat	Mabilis na click
++klik/detik	click/segundo
++Kombinasi	Combo
++tombol	mga key
++Urutan Aksi	Sunod-sunod na aksyon
++aksi	mga aksyon
++Ketik chat	Mag-type sa chat
++Klik kiri mouse	Left click ng mouse
++Klik kanan mouse	Right click ng mouse
++Klik tengah mouse	Middle click ng mouse
++Pemicu:	Trigger:
++Belum dipilih	Hindi pa napipili
++Yang diklik:	Ano ang iki-click:
++Nyala terus:	Tuloy-tuloy na tumatakbo:
++Makro mouse dan keyboard	Mga macro ng mouse at keyboard
++Ubah makro	I-edit ang macro
++Pilih pemicunya, lalu atur isi makronya	Piliin ang trigger, saka ayusin kung ano ang ginagawa ng macro
++Dijalankan dari mouse atau keyboard fisik	Tumatakbo mula sa pisikal na mouse o keyboard
++Pemicu makro (Escape tidak bisa dipakai)	Trigger ng macro (hindi puwedeng gamitin ang Escape)
++Pemicu belum dipilih	Hindi pa napipili ang trigger
++Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	Tumatakbo ang isang macro kapag pinindot ang trigger nito, halimbawa ang Mabilis na click (CPS booster) na aktibo habang nakapindot ang left click. Gumagana lang ito habang naglalaro, hindi sa mga menu, inventory, o chat. Ang click o key na ginamit bilang trigger ay hindi na ipinapasa sa game.
++Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	Wala pang macro. I-tap ang Magdagdag para gawin ang una.
++Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	Piliin ang left, right, o middle click ng mouse, o isang key ng keyboard. Kung walang trigger, hindi tatakbo ang macro na ito.
++Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	Habang ginagamit bilang trigger, hindi na ipinapasa sa game ang key na ito. Pumili ng key na bihira mong gamitin maliban kung iyon talaga ang gusto mo.
++Ditekan setelah kombinasi:	Pipindutin pagkatapos ng combo:
++Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	Ang click o key na paulit-ulit na ipinapadala sa game. Ang left click ay pang-atake o pambasag, ang right click ay para gumamit o maglagay.
++Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	Ang key o click na pipindutin pagkatapos ng lahat ng key sa combo.
++Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	Naka-on: pindutin nang isang beses ang trigger para magsimula, at ulit para huminto. Naka-off: tumatakbo lang ang macro habang nakapindot ang trigger.
++Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	Magpatakbo ng mga macro mula sa click ng pisikal na mouse o key ng keyboard, halimbawa ang Mabilis na click (CPS booster) na aktibo habang nakapindot ang left click.
+diff --git a/app/src/main/assets/lang/pt/makro-fisik.tsv b/app/src/main/assets/lang/pt/makro-fisik.tsv
+new file mode 100644
+index 0000000..e185b98
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/makro-fisik.tsv
+@@ -0,0 +1,30 @@
++# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
++Klik cepat	Clique r\u00e1pido
++klik/detik	cliques/s
++Kombinasi	Combina\u00e7\u00e3o
++tombol	teclas
++Urutan Aksi	Sequ\u00eancia de a\u00e7\u00f5es
++aksi	a\u00e7\u00f5es
++Ketik chat	Digitar no chat
++Klik kiri mouse	Clique esquerdo do mouse
++Klik kanan mouse	Clique direito do mouse
++Klik tengah mouse	Clique do meio do mouse
++Pemicu:	Gatilho:
++Belum dipilih	Ainda n\u00e3o escolhido
++Yang diklik:	O que clicar:
++Nyala terus:	Continuar ativo:
++Makro mouse dan keyboard	Macros de mouse e teclado
++Ubah makro	Editar macro
++Pilih pemicunya, lalu atur isi makronya	Escolha o gatilho e depois configure o que a macro faz
++Dijalankan dari mouse atau keyboard fisik	Executada por um mouse ou teclado f\u00edsico
++Pemicu makro (Escape tidak bisa dipakai)	Gatilho da macro (Escape n\u00e3o pode ser usado)
++Pemicu belum dipilih	Gatilho n\u00e3o escolhido
++Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	Uma macro \u00e9 executada quando voc\u00ea pressiona o gatilho dela, por exemplo Clique r\u00e1pido (CPS booster), que fica ativo enquanto o clique esquerdo \u00e9 mantido. S\u00f3 funciona durante o jogo, n\u00e3o em menus, invent\u00e1rio ou chat. O clique ou a tecla usada como gatilho n\u00e3o \u00e9 repassada ao jogo.
++Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	Ainda n\u00e3o h\u00e1 macros. Toque em Adicionar para criar a primeira.
++Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	Escolha o clique esquerdo, direito ou do meio do mouse, ou uma \u00fanica tecla do teclado. Sem gatilho, esta macro n\u00e3o \u00e9 executada.
++Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	Enquanto for usada como gatilho, esta tecla deixa de ser repassada ao jogo. Escolha uma tecla que voc\u00ea use pouco, a menos que seja exatamente essa a inten\u00e7\u00e3o.
++Ditekan setelah kombinasi:	Pressionada depois da combina\u00e7\u00e3o:
++Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	O clique ou a tecla enviada ao jogo repetidamente. O clique esquerdo ataca ou quebra, o direito usa ou coloca.
++Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	A tecla ou o clique pressionado depois de todas as teclas da combina\u00e7\u00e3o.
++Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	Ativado: pressione o gatilho uma vez para iniciar e outra para parar. Desativado: a macro s\u00f3 funciona enquanto o gatilho for mantido pressionado.
++Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	Execute macros a partir de um clique do mouse ou de uma tecla do teclado f\u00edsico, por exemplo Clique r\u00e1pido (CPS booster), que fica ativo enquanto o clique esquerdo \u00e9 mantido.
+diff --git a/app/src/main/assets/lang/th/makro-fisik.tsv b/app/src/main/assets/lang/th/makro-fisik.tsv
+new file mode 100644
+index 0000000..57aa40a
+--- /dev/null
++++ b/app/src/main/assets/lang/th/makro-fisik.tsv
+@@ -0,0 +1,30 @@
++# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
++Klik cepat	คลิกเร็ว
++klik/detik	ครั้ง/วินาที
++Kombinasi	คอมโบ
++tombol	ปุ่ม
++Urutan Aksi	ลำดับการกระทำ
++aksi	การกระทำ
++Ketik chat	พิมพ์แชท
++Klik kiri mouse	คลิกซ้ายของเมาส์
++Klik kanan mouse	คลิกขวาของเมาส์
++Klik tengah mouse	คลิกกลางของเมาส์
++Pemicu:	ตัวกระตุ้น:
++Belum dipilih	ยังไม่ได้เลือก
++Yang diklik:	สิ่งที่จะคลิก:
++Nyala terus:	ทำงานต่อเนื่อง:
++Makro mouse dan keyboard	มาโครเมาส์และคีย์บอร์ด
++Ubah makro	แก้ไขมาโคร
++Pilih pemicunya, lalu atur isi makronya	เลือกตัวกระตุ้น แล้วตั้งค่าว่ามาโครจะทำอะไร
++Dijalankan dari mouse atau keyboard fisik	ทำงานจากเมาส์หรือคีย์บอร์ดจริง
++Pemicu makro (Escape tidak bisa dipakai)	ตัวกระตุ้นมาโคร (ใช้ Escape ไม่ได้)
++Pemicu belum dipilih	ยังไม่ได้เลือกตัวกระตุ้น
++Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	มาโครจะทำงานเมื่อกดตัวกระตุ้น เช่น คลิกเร็ว (CPS booster) ที่ทำงานตลอดเวลาที่กดคลิกซ้ายค้างไว้ ใช้ได้เฉพาะตอนเล่นเกม ไม่ใช้ในเมนู ช่องเก็บของ หรือแชท การคลิกหรือปุ่มที่ใช้เป็นตัวกระตุ้นจะไม่ถูกส่งต่อไปยังเกม
++Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	ยังไม่มีมาโคร แตะ เพิ่ม เพื่อสร้างอันแรก
++Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	เลือกคลิกซ้าย คลิกขวา หรือคลิกกลางของเมาส์ หรือปุ่มคีย์บอร์ดหนึ่งปุ่ม หากไม่มีตัวกระตุ้น มาโครนี้จะไม่ทำงาน
++Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	ขณะใช้เป็นตัวกระตุ้น ปุ่มนี้จะไม่ถูกส่งต่อไปยังเกมอีก เลือกปุ่มที่ไม่ค่อยได้ใช้ เว้นแต่ต้องการแบบนั้นจริง ๆ
++Ditekan setelah kombinasi:	กดหลังชุดคอมโบ:
++Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	การคลิกหรือปุ่มที่ส่งไปยังเกมซ้ำ ๆ คลิกซ้ายใช้โจมตีหรือทุบ คลิกขวาใช้ของหรือวางบล็อก
++Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	ปุ่มหรือการคลิกที่กดหลังปุ่มทั้งหมดในคอมโบ
++Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	เปิด: กดตัวกระตุ้นครั้งเดียวเพื่อเริ่ม และกดอีกครั้งเพื่อหยุด ปิด: มาโครทำงานเฉพาะตอนที่กดตัวกระตุ้นค้างไว้
++Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	รันมาโครจากการคลิกเมาส์หรือปุ่มคีย์บอร์ดจริง เช่น คลิกเร็ว (CPS booster) ที่ทำงานตลอดเวลาที่กดคลิกซ้ายค้างไว้
+diff --git a/app/src/main/assets/lang/vi/makro-fisik.tsv b/app/src/main/assets/lang/vi/makro-fisik.tsv
+new file mode 100644
+index 0000000..42410fa
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/makro-fisik.tsv
+@@ -0,0 +1,30 @@
++# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
++Klik cepat	Nh\u1ea5p nhanh
++klik/detik	l\u1ea7n nh\u1ea5p/gi\u00e2y
++Kombinasi	T\u1ed5 h\u1ee3p
++tombol	ph\u00edm
++Urutan Aksi	Chu\u1ed7i h\u00e0nh \u0111\u1ed9ng
++aksi	h\u00e0nh \u0111\u1ed9ng
++Ketik chat	G\u00f5 chat
++Klik kiri mouse	Nh\u1ea5p chu\u1ed9t tr\u00e1i
++Klik kanan mouse	Nh\u1ea5p chu\u1ed9t ph\u1ea3i
++Klik tengah mouse	Nh\u1ea5p chu\u1ed9t gi\u1eefa
++Pemicu:	Ph\u00edm k\u00edch ho\u1ea1t:
++Belum dipilih	Ch\u01b0a ch\u1ecdn
++Yang diklik:	Nh\u1ea5p v\u00e0o:
++Nyala terus:	Ch\u1ea1y li\u00ean t\u1ee5c:
++Makro mouse dan keyboard	Macro chu\u1ed9t v\u00e0 b\u00e0n ph\u00edm
++Ubah makro	S\u1eeda macro
++Pilih pemicunya, lalu atur isi makronya	Ch\u1ecdn ph\u00edm k\u00edch ho\u1ea1t, r\u1ed3i thi\u1ebft l\u1eadp macro s\u1ebd l\u00e0m g\u00ec
++Dijalankan dari mouse atau keyboard fisik	Ch\u1ea1y t\u1eeb chu\u1ed9t ho\u1eb7c b\u00e0n ph\u00edm th\u1eadt
++Pemicu makro (Escape tidak bisa dipakai)	Ph\u00edm k\u00edch ho\u1ea1t macro (kh\u00f4ng d\u00f9ng \u0111\u01b0\u1ee3c Escape)
++Pemicu belum dipilih	Ch\u01b0a ch\u1ecdn ph\u00edm k\u00edch ho\u1ea1t
++Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	Macro ch\u1ea1y khi b\u1ea1n nh\u1ea5n ph\u00edm k\u00edch ho\u1ea1t c\u1ee7a n\u00f3, v\u00ed d\u1ee5 Nh\u1ea5p nhanh (CPS booster) ho\u1ea1t \u0111\u1ed9ng trong l\u00fac gi\u1eef chu\u1ed9t tr\u00e1i. Ch\u1ec9 ho\u1ea1t \u0111\u1ed9ng khi \u0111ang ch\u01a1i, kh\u00f4ng d\u00f9ng trong menu, kho \u0111\u1ed3 hay chat. C\u00fa nh\u1ea5p ho\u1eb7c ph\u00edm d\u00f9ng l\u00e0m ph\u00edm k\u00edch ho\u1ea1t s\u1ebd kh\u00f4ng \u0111\u01b0\u1ee3c chuy\u1ec3n ti\u1ebfp cho game.
++Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	Ch\u01b0a c\u00f3 macro n\u00e0o. Ch\u1ea1m Th\u00eam \u0111\u1ec3 t\u1ea1o macro \u0111\u1ea7u ti\u00ean.
++Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	Ch\u1ecdn nh\u1ea5p chu\u1ed9t tr\u00e1i, ph\u1ea3i ho\u1eb7c gi\u1eefa, ho\u1eb7c m\u1ed9t ph\u00edm tr\u00ean b\u00e0n ph\u00edm. Kh\u00f4ng c\u00f3 ph\u00edm k\u00edch ho\u1ea1t th\u00ec macro n\u00e0y kh\u00f4ng ch\u1ea1y.
++Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	Khi d\u00f9ng l\u00e0m ph\u00edm k\u00edch ho\u1ea1t, ph\u00edm n\u00e0y kh\u00f4ng c\u00f2n \u0111\u01b0\u1ee3c chuy\u1ec3n cho game n\u1eefa. H\u00e3y ch\u1ecdn ph\u00edm \u00edt d\u00f9ng, tr\u1eeb khi \u0111\u00f3 \u0111\u00fang l\u00e0 \u0111i\u1ec1u b\u1ea1n mu\u1ed1n.
++Ditekan setelah kombinasi:	Nh\u1ea5n sau t\u1ed5 h\u1ee3p:
++Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	C\u00fa nh\u1ea5p ho\u1eb7c ph\u00edm \u0111\u01b0\u1ee3c g\u1eedi l\u1eb7p \u0111i l\u1eb7p l\u1ea1i cho game. Nh\u1ea5p tr\u00e1i \u0111\u1ec3 t\u1ea5n c\u00f4ng ho\u1eb7c ph\u00e1, nh\u1ea5p ph\u1ea3i \u0111\u1ec3 d\u00f9ng ho\u1eb7c \u0111\u1eb7t.
++Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	Ph\u00edm ho\u1eb7c c\u00fa nh\u1ea5p \u0111\u01b0\u1ee3c nh\u1ea5n sau t\u1ea5t c\u1ea3 c\u00e1c ph\u00edm trong t\u1ed5 h\u1ee3p.
++Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	B\u1eadt: nh\u1ea5n ph\u00edm k\u00edch ho\u1ea1t m\u1ed9t l\u1ea7n \u0111\u1ec3 b\u1eaft \u0111\u1ea7u, nh\u1ea5n l\u1ea7n n\u1eefa \u0111\u1ec3 d\u1eebng. T\u1eaft: macro ch\u1ec9 ch\u1ea1y khi b\u1ea1n gi\u1eef ph\u00edm k\u00edch ho\u1ea1t.
++Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	Ch\u1ea1y macro t\u1eeb c\u00fa nh\u1ea5p chu\u1ed9t ho\u1eb7c ph\u00edm b\u00e0n ph\u00edm th\u1eadt, v\u00ed d\u1ee5 Nh\u1ea5p nhanh (CPS booster) ho\u1ea1t \u0111\u1ed9ng trong l\u00fac gi\u1eef chu\u1ed9t tr\u00e1i.
+diff --git a/app/src/main/assets/lang/zh/makro-fisik.tsv b/app/src/main/assets/lang/zh/makro-fisik.tsv
+new file mode 100644
+index 0000000..68695f5
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/makro-fisik.tsv
+@@ -0,0 +1,30 @@
++# Makro mouse dan keyboard fisik (Pengaturan > Kontrol > Makro mouse dan keyboard)
++Klik cepat	快速点击
++klik/detik	次/秒
++Kombinasi	组合键
++tombol	个按键
++Urutan Aksi	动作序列
++aksi	个动作
++Ketik chat	输入聊天
++Klik kiri mouse	鼠标左键单击
++Klik kanan mouse	鼠标右键单击
++Klik tengah mouse	鼠标中键单击
++Pemicu:	触发键：
++Belum dipilih	尚未选择
++Yang diklik:	点击内容：
++Nyala terus:	持续运行：
++Makro mouse dan keyboard	鼠标与键盘宏
++Ubah makro	编辑宏
++Pilih pemicunya, lalu atur isi makronya	先选择触发键，再设置宏要做什么
++Dijalankan dari mouse atau keyboard fisik	通过实体鼠标或键盘运行
++Pemicu makro (Escape tidak bisa dipakai)	宏触发键（不能使用 Escape）
++Pemicu belum dipilih	尚未选择触发键
++Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi pemicu tidak diteruskan ke game.	按下触发键即可运行宏，例如在按住鼠标左键期间持续生效的快速点击（CPS booster）。只在游戏进行中有效，菜单、物品栏和聊天中无效。用作触发键的点击或按键不会传给游戏。
++Belum ada makro. Ketuk Tambah untuk membuat yang pertama.	还没有宏。点按“添加”创建第一个。
++Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan.	选择鼠标左键、右键或中键，或键盘上的一个按键。没有触发键时，这个宏不会运行。
++Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya.	用作触发键期间，这个按键不会再传给游戏。请选择不常用的按键，除非你就是这个用途。
++Ditekan setelah kombinasi:	在组合键之后按下：
++Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang.	反复发送给游戏的点击或按键。左键用于攻击或破坏，右键用于使用或放置。
++Tombol atau klik yang ditekan setelah semua tombol di kombinasi.	在组合中所有按键之后按下的按键或点击。
++Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.	开启：按一次触发键开始，再按一次停止。关闭：宏只在按住触发键期间运行。
++Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.	通过实体鼠标点击或键盘按键运行宏，例如在按住鼠标左键期间持续生效的快速点击（CPS booster）。
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index 0ff9b15..c6d91e4 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -108,6 +108,7 @@ import com.israadev.nuxlauncher.core.controls.HotbarGeometry
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+ import com.israadev.nuxlauncher.core.game.MCOptions
+ import com.israadev.nuxlauncher.core.controls.GamepadRouter
++import com.israadev.nuxlauncher.core.controls.PhysicalMacroStore
+ import com.israadev.nuxlauncher.core.settings.SettingsManager
+ import com.israadev.nuxlauncher.ui.components.GamepadFocusProvider
+ import com.israadev.nuxlauncher.core.game.input.EfficientAndroidLWJGLKeycode
+@@ -127,6 +128,7 @@ import com.israadev.nuxlauncher.ui.control.LauncherMouse
+ import com.israadev.nuxlauncher.ui.control.MenuMouse
+ import com.israadev.nuxlauncher.ui.control.MouseControlMode
+ import com.israadev.nuxlauncher.ui.control.MouseDiag
++import com.israadev.nuxlauncher.ui.control.PhysicalMacroTriggers
+ import com.israadev.nuxlauncher.ui.control.PointerStyle
+ import com.israadev.nuxlauncher.ui.control.SwitchableMouseLayout
+ import com.israadev.nuxlauncher.ui.control.drawPointer
+@@ -298,6 +300,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+ 
+     override fun onStop() {
+         MenuMouse.reset()
++        PhysicalMacroTriggers.releaseAll()
+         MouseDiag.summary("berhenti")
+         MouseDiag.devices()
+         ScreenRecorder.hold(ScreenRecorder.Hold.SCREEN)
+@@ -549,6 +552,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+         } else {
+             GamepadRouter.reset()
+             MenuMouse.reset()
++            PhysicalMacroTriggers.releaseAll()
+         }
+     }
+ 
+@@ -575,6 +579,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+             com.israadev.nuxlauncher.ui.theme.AmberUi.applySettings(it)
+         }
+         ControlLayoutManager.init(this)
++        // Makro mouse/keyboard fisik (Pengaturan > Kontrol), dibaca ulang tiap game dibuka.
++        PhysicalMacroStore.load(this)
+         // Preset kontrol milik instance (bila ada) dipakai untuk sesi ini; null memastikan layout global dipakai.
+         ControlLayoutManager.useInstancePreset(this, intent.getStringExtra(EXTRA_CONTROL_PRESET_ID))
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && SettingsManager.settings.value.sustainedPerformanceMode) {
+@@ -1024,6 +1030,17 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+ 
+         val index = EfficientAndroidLWJGLKeycode.getIndexByKey(event.keyCode)
+         if (index >= 0) {
++            // Tombol yang menjadi pemicu makro fisik (Pengaturan > Kontrol) milik makro itu, bukan milik game.
++            // Lepasnya tombol yang sudah ditelan saat ditekan juga ditelan, jadi tidak ada tombol yang tersangkut.
++            if (PhysicalMacroTriggers.onKey(
++                    EfficientAndroidLWJGLKeycode.getValueByIndex(index).toInt(),
++                    event.action == KeyEvent.ACTION_DOWN,
++                    event.repeatCount > 0,
++                    isPhysicalKeyboardKey(event)
++                )
++            ) {
++                return true
++            }
+             EfficientAndroidLWJGLKeycode.execKey(event, index)
+             return true
+         }
+@@ -1996,7 +2013,10 @@ fun GameScreen(
+     val overlayCoversGame = showInGameSettingsDialog || showExitConfirmDialog || isCustomGuiEditorActive || showLoadingOverlay || streamerEditorOpen
+     SideEffect { MenuMouse.overlayOpen = overlayCoversGame }
+     LaunchedEffect(overlayCoversGame) {
+-        if (overlayCoversGame) MenuMouse.reset()
++        if (overlayCoversGame) {
++            MenuMouse.reset()
++            PhysicalMacroTriggers.releaseAll()
++        }
+     }
+     var currentFps by remember { mutableIntStateOf(0) }
+     var fpsMode by remember { mutableStateOf(FpsMode.NORMAL) }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/PhysicalMacro.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/PhysicalMacro.kt
+new file mode 100644
+index 0000000..794eecb
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/PhysicalMacro.kt
+@@ -0,0 +1,114 @@
++package com.israadev.nuxlauncher.core.controls
++
++import android.content.Context
++import com.google.gson.Gson
++import com.google.gson.reflect.TypeToken
++import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
++import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.flow.StateFlow
++import kotlinx.coroutines.flow.asStateFlow
++import java.io.File
++import java.util.UUID
++import java.util.concurrent.Executors
++
++/**
++ * Satu makro yang dijalankan dari mouse atau keyboard fisik. Terpisah dari layout tombol sentuh: makro ini
++ * tidak punya posisi, ukuran, atau tampilan di layar, jadi layout sentuh tidak berubah sama sekali.
++ *
++ * Isi makronya ([macro]) memakai model dan pengaturan yang sama dengan tombol makro sentuh (jenis, kecepatan,
++ * langkah, dan seterusnya); yang dipakai hanya kolom makro dan fungsi tombolnya.
++ *
++ * @param trigger pemicunya, lihat [PhysicalTrigger]. [PhysicalTrigger.NONE] = belum dipilih, makro tidak jalan.
++ */
++data class PhysicalMacro(
++    val enabled: Boolean = true,
++    val trigger: Int = PhysicalTrigger.NONE,
++    val macro: CustomControlButton = newMacroButton()
++) {
++    companion object {
++        /** Makro baru: Klik cepat dengan klik kiri, yaitu CPS booster yang paling sering diminta. */
++        fun newMacroButton(): CustomControlButton = CustomControlButton(
++            id = "pm_" + UUID.randomUUID().toString().take(8),
++            name = "Makro",
++            isMacro = true,
++            macroType = "TURBO",
++            macroTurboIntervalMs = 100L,
++            isMouseButton = true,
++            mouseButton = LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT
++        )
++    }
++}
++
++/**
++ * Daftar [PhysicalMacro] yang tersimpan di berkas sendiri (controls/physical_macros.json), dibaca saat game
++ * dibuka dan saat dialog pengaturannya dibuka. Berkas ditulis sekali tiap perubahan, di thread latar dan
++ * secara atomik (tulis ke berkas sementara lalu diganti), jadi tidak pernah setengah tertulis.
++ */
++object PhysicalMacroStore {
++    const val MAX_MACROS = 24
++
++    private val gson = Gson()
++    private val _macros = MutableStateFlow<List<PhysicalMacro>>(emptyList())
++    val macros: StateFlow<List<PhysicalMacro>> = _macros.asStateFlow()
++
++    private val writer = Executors.newSingleThreadExecutor { r ->
++        Thread(r, "physical-macros").apply { isDaemon = true; priority = Thread.MIN_PRIORITY }
++    }
++
++    private fun file(context: Context): File {
++        val dir = File(context.filesDir, "controls")
++        if (!dir.exists()) dir.mkdirs()
++        return File(dir, "physical_macros.json")
++    }
++
++    /** Baca ulang dari berkas. Berkas hilang atau rusak = daftar kosong. */
++    fun load(context: Context) {
++        val f = file(context)
++        _macros.value = try {
++            if (f.exists()) parse(f.readText()) else emptyList()
++        } catch (_: Exception) {
++            emptyList()
++        }
++    }
++
++    fun save(context: Context, list: List<PhysicalMacro>) {
++        val clean = clean(list)
++        _macros.value = clean
++        val json = gson.toJson(clean)
++        val target = file(context)
++        writer.execute {
++            try {
++                val tmp = File(target.parentFile, target.name + ".tmp")
++                tmp.writeText(json)
++                if (!tmp.renameTo(target)) {
++                    target.writeText(json)
++                    tmp.delete()
++                }
++            } catch (e: Exception) {
++                e.printStackTrace()
++            }
++        }
++    }
++
++    private fun parse(json: String): List<PhysicalMacro> {
++        val type = object : TypeToken<List<PhysicalMacro?>>() {}.type
++        val raw = gson.fromJson<List<PhysicalMacro?>>(json, type) ?: return emptyList()
++        return clean(raw.filterNotNull())
++    }
++
++    /** Pemicu yang tak dikenal dibuang, langkah makro dirapikan, dan jumlahnya dibatasi. */
++    private fun clean(list: List<PhysicalMacro>): List<PhysicalMacro> = list.take(MAX_MACROS).map { m ->
++        val b = m.macro
++        m.copy(
++            trigger = PhysicalTrigger.sanitize(m.trigger),
++            macro = b.copy(
++                isMacro = true,
++                macroType = if (b.macroType in TYPES) b.macroType else "TURBO",
++                macroSteps = MacroScript.sanitize(b.macroSteps)
++            )
++        )
++    }
++
++    private val TYPES = setOf("COMMAND", "COMBO", "TURBO", "SEQUENCE")
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/PhysicalTrigger.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/PhysicalTrigger.kt
+new file mode 100644
+index 0000000..5b469a2
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/PhysicalTrigger.kt
+@@ -0,0 +1,58 @@
++package com.israadev.nuxlauncher.core.controls
++
++import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
++
++/**
++ * Pemicu makro dari mouse atau keyboard fisik, disimpan sebagai satu Int di [PhysicalMacro.trigger]:
++ *  - 0            = tidak ada pemicu.
++ *  - bilangan > 0 = kode tombol keyboard GLFW.
++ *  - bilangan < 0 = tombol mouse GLFW, dikodekan -(tombol + 1): kiri = -1, kanan = -2, tengah = -3.
++ *
++ * Hanya klik kiri, kanan, dan tengah yang didukung, sama dengan tombol mouse yang diteruskan launcher
++ * ke game (tombol samping mouse tidak dibaca launcher).
++ */
++object PhysicalTrigger {
++    const val NONE = 0
++
++    private const val MOUSE_COUNT = 3
++    private const val MAX_KEY = LwjglGlfwKeycode.GLFW_KEY_LAST
++
++    fun mouse(glfwButton: Int): Int = -(glfwButton + 1)
++
++    fun isMouse(code: Int): Boolean = code < 0
++
++    /** Nomor tombol mouse GLFW dari [code] (hanya berarti bila [isMouse]). */
++    fun mouseButton(code: Int): Int = -code - 1
++
++    /** Kode dari berkas atau pemilih yang tak dikenal diperlakukan sebagai "tidak ada". */
++    fun sanitize(code: Int): Int = when {
++        code in 1..MAX_KEY && code != LwjglGlfwKeycode.GLFW_KEY_ESCAPE -> code
++        code < 0 && mouseButton(code) < MOUSE_COUNT -> code
++        else -> NONE
++    }
++
++    /**
++     * Pemicu dari pilihan di pemilih tombol, atau [NONE] bila pilihan itu tidak bisa jadi pemicu
++     * (gulir, tombol samping mouse, dan Escape: Escape tetap harus bisa dipakai untuk menjeda game).
++     */
++    fun fromPick(option: KeyOption): Int = when {
++        option.isScroll -> NONE
++        option.isMouseButton -> sanitize(mouse(option.mouseButton))
++        else -> sanitize(option.keyCode)
++    }
++
++    /** Pilihan di pemilih tombol yang sama dengan pemicu [code] (untuk menandai pilihan sekarang). */
++    fun matches(option: KeyOption, code: Int): Boolean = code != NONE && fromPick(option) == code
++
++    /** Nama untuk ditampilkan; null bila tidak ada pemicu. */
++    fun nameOf(code: Int): String? = when {
++        code == NONE -> null
++        isMouse(code) -> when (mouseButton(code)) {
++            LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT -> "Klik kiri mouse"
++            LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT -> "Klik kanan mouse"
++            LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE -> "Klik tengah mouse"
++            else -> null
++        }
++        else -> KeycodeCatalog.getKeyName(code)
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
+index 7a699a4..52200f3 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
+@@ -240,7 +240,7 @@ private fun PlacedAt(
+ private val macroTypingScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+ 
+ /** Menyalurkan langkah makro "Urutan Aksi" ke input game. */
+-private object BridgeMacroIO : MacroIO {
++internal object BridgeMacroIO : MacroIO {
+     override fun key(code: Int, down: Boolean) {
+         CallbackBridge.sendKeyPress(code, down)
+     }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/MenuMouse.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/MenuMouse.kt
+index 394aa23..1933d1b 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/control/MenuMouse.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/MenuMouse.kt
+@@ -51,6 +51,8 @@ internal object MenuMouse {
+      * dua kali (tombol BACK + event gerak), jadi game tidak pernah menerima satu klik dua kali.
+      */
+     fun sendButton(glfw: Int, pressed: Boolean) {
++        // Klik yang menjadi pemicu makro fisik (Pengaturan > Kontrol) milik makro itu, bukan milik game.
++        if (PhysicalMacroTriggers.onMouse(glfw, pressed)) return
+         if (glfw < 0 || glfw > 30) {
+             CallbackBridge.sendMouseButton(glfw, pressed)
+             return
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/PhysicalMacroTriggers.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/PhysicalMacroTriggers.kt
+new file mode 100644
+index 0000000..0f75e84
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/PhysicalMacroTriggers.kt
+@@ -0,0 +1,278 @@
++package com.israadev.nuxlauncher.ui.control
++
++import com.israadev.nuxlauncher.core.controls.PhysicalMacro
++import com.israadev.nuxlauncher.core.controls.PhysicalMacroStore
++import com.israadev.nuxlauncher.core.controls.MacroRunner
++import com.israadev.nuxlauncher.core.controls.MacroScript
++import com.israadev.nuxlauncher.core.controls.MacroStep
++import com.israadev.nuxlauncher.core.controls.PhysicalTrigger
++import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
++import com.israadev.nuxlauncher.core.controls.models.MacroRunMode
++import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
++import com.movtery.zalithlauncher.bridge.CURSOR_DISABLED
++import com.movtery.zalithlauncher.bridge.ZLBridgeStates
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.CoroutineStart
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.NonCancellable
++import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.awaitCancellation
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++import org.lwjgl.glfw.CallbackBridge
++
++/*
++ * Menjalankan makro dari mouse atau keyboard FISIK. Saat memakai mouse/keyboard, tombol layar
++ * disembunyikan, jadi tombol makro sentuh tidak bisa dipakai lagi. Karena itu makro fisik punya daftar
++ * sendiri di Pengaturan > Kontrol > Makro mouse dan keyboard (PhysicalMacro), terpisah dari layout tombol
++ * sentuh. Tiap makro punya satu pemicu: klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard.
++ * Menekan pemicu itu sama dengan menekan tombol makro sentuh:
++ *  - Klik cepat (Turbo) dan Kombinasi: berjalan selama pemicu ditahan (atau sampai ditekan lagi bila
++ *    "Nyala terus" menyala).
++ *  - Urutan Aksi: mengikuti mode jalannya (sekali, selama ditahan, atau sampai ditekan lagi).
++ *  - Ketik chat: sekali tiap tekan.
++ *
++ * Aturan:
++ *  - Pemicu hanya bekerja saat bermain (kursor game terkunci dan tidak ada lapisan launcher di atasnya).
++ *    Di menu, inventori, dan chat, mouse dan keyboard bekerja seperti biasa.
++ *  - Klik atau tombol yang menjadi pemicu TIDAK diteruskan ke game (kalau diteruskan, klik kiri akan
++ *    dihitung dua kali bersama klik cepatnya). Lepasnya tombol yang sudah ditelan saat ditekan selalu
++ *    ikut ditelan, di keadaan apa pun, jadi tidak ada tombol yang tersangkut.
++ *  - Keluaran makro dikirim langsung ke game, tidak lewat pintu mouse/keyboard fisik ini, jadi tidak
++ *    pernah memicu dirinya sendiri.
++ *  - Semua makro dihentikan dan tombolnya dilepas saat lapisan launcher menutupi game, jendela
++ *    kehilangan fokus, atau game dihentikan ([releaseAll]).
++ *
++ * Murni digerakkan event, hanya di thread utama: tanpa polling dan tanpa alokasi per event. Bila tidak
++ * ada makro yang punya pemicu, setiap event keluar setelah satu perbandingan referensi.
++ */
++internal object PhysicalMacroTriggers {
++    private class Run(val id: String, val trigger: Int, val stopOnRelease: Boolean) {
++        var job: Job? = null
++    }
++
++    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
++    private val runs = HashMap<String, Run>()
++    private val scratch = ArrayList<Run>()
++
++    // Tabel makro yang aktif dan punya pemicu, dibangun ulang hanya saat daftar makro diganti (bukan tiap event).
++    private var source: List<PhysicalMacro>? = null
++    private var table: Array<PhysicalMacro> = emptyArray()
++
++    // Tombol yang ditelan saat ditekan; lepasnya juga harus ditelan.
++    private var consumedMouse = 0
++    private val consumedKeys = BooleanArray(LwjglGlfwKeycode.GLFW_KEY_LAST + 1)
++
++    private fun triggers(): Array<PhysicalMacro> {
++        val list = PhysicalMacroStore.macros.value
++        if (list !== source) {
++            source = list
++            table = list.filter { it.enabled && it.trigger != PhysicalTrigger.NONE }.toTypedArray()
++        }
++        return table
++    }
++
++    private fun gameplay(): Boolean =
++        ZLBridgeStates.cursorMode.value == CURSOR_DISABLED && !MenuMouse.overlayOpen
++
++    /**
++     * Tombol mouse fisik [glfw] (GLFW: 0 kiri, 1 kanan, 2 tengah) berubah. True bila klik ini milik
++     * makro dan tidak boleh diteruskan ke game.
++     */
++    fun onMouse(glfw: Int, pressed: Boolean): Boolean {
++        if (glfw < 0 || glfw > LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE) return false
++        val bit = 1 shl glfw
++        if (!pressed) {
++            if (consumedMouse and bit == 0) return false
++            consumedMouse = consumedMouse and bit.inv()
++            released(PhysicalTrigger.mouse(glfw))
++            return true
++        }
++        if (consumedMouse and bit != 0) return true
++        if (!triggered(PhysicalTrigger.mouse(glfw))) return false
++        consumedMouse = consumedMouse or bit
++        return true
++    }
++
++    /**
++     * Tombol keyboard fisik [glfwKey] (kode GLFW) berubah. [repeat] = tekan ulang karena ditahan,
++     * [physical] = berasal dari keyboard fisik. True bila tombol ini milik makro dan tidak boleh
++     * diteruskan ke game.
++     */
++    fun onKey(glfwKey: Int, down: Boolean, repeat: Boolean, physical: Boolean): Boolean {
++        if (glfwKey <= 0 || glfwKey >= consumedKeys.size) return false
++        if (!down) {
++            if (!consumedKeys[glfwKey]) return false
++            consumedKeys[glfwKey] = false
++            released(glfwKey)
++            return true
++        }
++        // Tekan ulang karena ditahan: yang sudah ditelan tetap ditelan, sisanya bukan pemicu baru.
++        if (consumedKeys[glfwKey]) return true
++        if (repeat || !physical) return false
++        if (!triggered(glfwKey)) return false
++        consumedKeys[glfwKey] = true
++        return true
++    }
++
++    /** Hentikan semua makro berpemicu, lepaskan tombol yang mereka tahan, dan lupakan tombol yang ditelan. */
++    fun releaseAll() {
++        consumedMouse = 0
++        java.util.Arrays.fill(consumedKeys, false)
++        if (runs.isEmpty()) return
++        scratch.clear()
++        scratch.addAll(runs.values)
++        runs.clear()
++        for (run in scratch) run.job?.cancel()
++        scratch.clear()
++    }
++
++    /** Pemicu [code] ditekan. True bila ada makro berpemicu itu dan kita sedang bermain. */
++    private fun triggered(code: Int): Boolean {
++        val macros = triggers()
++        if (macros.isEmpty() || !gameplay()) return false
++        var hit = false
++        for (entry in macros) {
++            if (entry.trigger != code) continue
++            hit = true
++            press(entry.macro, code)
++        }
++        return hit
++    }
++
++    /** Pemicu [code] dilepas: hentikan makro yang hanya berjalan selama pemicunya ditahan. */
++    private fun released(code: Int) {
++        if (runs.isEmpty()) return
++        scratch.clear()
++        for (run in runs.values) if (run.trigger == code && run.stopOnRelease) scratch.add(run)
++        for (run in scratch) stop(run)
++        scratch.clear()
++    }
++
++    private fun stop(run: Run) {
++        if (runs[run.id] === run) runs.remove(run.id)
++        run.job?.cancel()
++    }
++
++    private fun start(button: CustomControlButton, code: Int, stopOnRelease: Boolean, body: suspend () -> Unit) {
++        val run = Run(button.id, code, stopOnRelease)
++        runs[button.id] = run
++        // UNDISPATCHED: langkah pertama (klik pertama) langsung terkirim di event ini, tanpa menunggu giliran.
++        val job = scope.launch(start = CoroutineStart.UNDISPATCHED) { body() }
++        run.job = job
++        job.invokeOnCompletion { if (runs[run.id] === run) runs.remove(run.id) }
++    }
++
++    private fun press(button: CustomControlButton, code: Int) {
++        val running = runs[button.id]
++        when (button.macroType) {
++            "COMMAND" -> {
++                val text = button.macroCommand.trim()
++                // Satu perintah selesai dulu sebelum yang berikutnya, supaya teksnya tidak tercampur.
++                if (running == null && text.isNotEmpty()) {
++                    start(button, code, stopOnRelease = false) {
++                        MacroRunner.run(BridgeMacroIO, listOf(MacroStep.Type(text)), 1, 0L, 0)
++                    }
++                }
++            }
++
++            "SEQUENCE" -> {
++                // Menekan lagi saat makro berjalan = hentikan, sama seperti mengetuk tombolnya di layar.
++                if (running != null) {
++                    stop(running)
++                    return
++                }
++                val steps = MacroScript.parseAll(button.macroSteps)
++                if (steps.isEmpty()) return
++                val mode = button.macroRunMode
++                val loops = mode == MacroRunMode.HOLD || mode == MacroRunMode.TOGGLE
++                val repeat = if (loops) 0 else button.macroRepeat.coerceIn(1, MacroScript.MAX_REPEAT)
++                val loopDelay = button.macroLoopDelayMs.toLong()
++                val jitter = button.macroJitterPercent
++                start(button, code, stopOnRelease = mode == MacroRunMode.HOLD) {
++                    MacroRunner.run(BridgeMacroIO, steps, repeat, loopDelay, jitter)
++                }
++            }
++
++            "TURBO" -> holdOrToggle(button, code, running) { turbo(button) }
++
++            // COMBO, dan jenis tak dikenal (tombol biasa): tahan selama pemicu ditahan.
++            else -> holdOrToggle(button, code, running) { combo(button) }
++        }
++    }
++
++    /** Berjalan selama pemicu ditahan; dengan "Tahan otomatis", ditekan sekali = jalan, ditekan lagi = berhenti. */
++    private fun holdOrToggle(button: CustomControlButton, code: Int, running: Run?, body: suspend () -> Unit) {
++        if (button.isToggle) {
++            if (running != null) stop(running) else start(button, code, stopOnRelease = false, body = body)
++        } else if (running == null) {
++            start(button, code, stopOnRelease = true, body = body)
++        }
++    }
++
++    /** Klik cepat: sama dengan tombol Turbo di layar (lama tekan setengah selang, jeda sisanya). */
++    private suspend fun turbo(button: CustomControlButton) {
++        val interval = button.macroTurboIntervalMs.coerceAtLeast(30L)
++        val downTime = (interval / 2).coerceAtLeast(15L)
++        val upTime = (interval - downTime).coerceAtLeast(15L)
++        val jitter = button.macroJitterPercent
++        var pressed = false
++        try {
++            while (true) {
++                // Di luar permainan (menu, inventori, chat) klik tidak dikirim, tapi makronya tetap hidup.
++                if (gameplay()) {
++                    sendPress(button, true)
++                    pressed = true
++                }
++                delay(MacroRunner.jitter(downTime, jitter))
++                if (pressed) {
++                    sendPress(button, false)
++                    pressed = false
++                }
++                delay(MacroRunner.jitter(upTime, jitter))
++            }
++        } finally {
++            if (pressed) sendPress(button, false)
++        }
++    }
++
++    /** Kombinasi: tekan tombol-tombolnya berurutan, lalu tombol utama; saat berhenti dilepas terbalik. */
++    private suspend fun combo(button: CustomControlButton) {
++        val keys = when {
++            button.macroComboKeys.isNotEmpty() -> button.macroComboKeys
++            button.macroComboKey != 0 -> listOf(button.macroComboKey)
++            else -> emptyList()
++        }
++        var pressedKeys = 0
++        var mainDown = false
++        try {
++            for (key in keys) {
++                CallbackBridge.sendKeyPress(key, true)
++                pressedKeys++
++                delay(COMBO_GAP_MS)
++            }
++            sendPress(button, true)
++            mainDown = true
++            awaitCancellation()
++        } finally {
++            // Dilepas walau dibatalkan, termasuk bila dibatalkan di tengah penekanan.
++            withContext(NonCancellable) {
++                if (mainDown) sendPress(button, false)
++                for (i in pressedKeys - 1 downTo 0) CallbackBridge.sendKeyPress(keys[i], false)
++            }
++        }
++    }
++
++    /** Fungsi utama tombol: klik mouse bila diatur begitu, selain itu tombol keyboard (kode 0 = belum diatur). */
++    private fun sendPress(button: CustomControlButton, down: Boolean) {
++        if (button.isMouseButton) {
++            CallbackBridge.putMouseEvent(button.mouseButton, down)
++        } else if (button.keyCode != 0) {
++            CallbackBridge.sendKeyPress(button.keyCode, down)
++        }
++    }
++
++    private const val COMBO_GAP_MS = 12L
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt
+index a6ac867..44831c0 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt
+@@ -600,6 +600,20 @@ private fun MacroTab(
+ 
+     if (!button.isMacro) return
+ 
++    MacroBody(button, onUpdate, onPickKey, onOpenMacroBuilder)
++}
++
++/**
++ * Pilihan jenis makro dan pengaturan jenis yang dipilih. Dipakai tab Makro tombol sentuh dan editor makro
++ * mouse/keyboard fisik (Pengaturan > Kontrol), jadi keduanya selalu punya pilihan dan batas yang sama.
++ */
++@Composable
++internal fun MacroBody(
++    button: CustomControlButton,
++    onUpdate: (((CustomControlButton) -> CustomControlButton)) -> Unit,
++    onPickKey: (String) -> Unit,
++    onOpenMacroBuilder: () -> Unit
++) {
+     SettingCard {
+         SectionTitle("Pilih jenis makro:")
+         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+@@ -633,6 +647,50 @@ private fun MacroTab(
+     }
+ }
+ 
++/**
++ * Untuk makro mouse/keyboard fisik jenis Klik cepat dan Kombinasi: apa yang diklik atau ditekan, dan apakah
++ * makro nyala terus setelah pemicunya ditekan sekali. Untuk jenis lain tidak ada yang ditampilkan: Ketik chat
++ * dan Urutan Aksi sudah memuat semuanya sendiri.
++ */
++@Composable
++internal fun PhysicalMacroOutput(
++    button: CustomControlButton,
++    onUpdate: (((CustomControlButton) -> CustomControlButton)) -> Unit,
++    onPickKey: (String) -> Unit
++) {
++    val turbo = button.macroType == "TURBO"
++    if (!turbo && button.macroType != "COMBO") return
++    SettingCard {
++        SectionTitle(if (turbo) "Yang diklik:" else "Ditekan setelah kombinasi:")
++        val mappedName = remember(button) { mappedKeyName(button) }
++        Row(
++            modifier = Modifier
++                .fillMaxWidth()
++                .background(FieldDark, FieldShape)
++                .border(1.dp, LineDark, FieldShape)
++                .clickable { onPickKey("MAIN") }
++                .padding(horizontal = 12.dp, vertical = 12.dp),
++            horizontalArrangement = Arrangement.SpaceBetween,
++            verticalAlignment = Alignment.CenterVertically
++        ) {
++            Text(mappedName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
++            Spacer(modifier = Modifier.width(8.dp))
++            Text("Ganti >", color = GoldSoft, fontWeight = FontWeight.Black, fontSize = 11.sp)
++        }
++        Note(
++            if (turbo) "Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang."
++            else "Tombol atau klik yang ditekan setelah semua tombol di kombinasi."
++        )
++    }
++    SettingCard {
++        SwitchRow(
++            title = "Nyala terus:",
++            note = "Nyala: tekan pemicu sekali untuk memulai, tekan lagi untuk berhenti. Mati: makro hanya jalan selama pemicunya ditahan.",
++            checked = button.isToggle
++        ) { on -> onUpdate { it.copy(isToggle = on) } }
++    }
++}
++
+ /** Makro "Chat/Perintah": teks yang diketik otomatis. */
+ @Composable
+ private fun CommandMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PhysicalMacroDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PhysicalMacroDialog.kt
+new file mode 100644
+index 0000000..c4f85a2
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PhysicalMacroDialog.kt
+@@ -0,0 +1,518 @@
++package com.israadev.nuxlauncher.ui.screens
++
++import android.content.Context
++import androidx.compose.foundation.background
++import androidx.compose.foundation.border
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.width
++import androidx.compose.foundation.layout.widthIn
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.foundation.verticalScroll
++import androidx.compose.material.icons.Icons
++import androidx.compose.material.icons.automirrored.outlined.ArrowBack
++import androidx.compose.material.icons.outlined.Close
++import androidx.compose.material.icons.outlined.DeleteOutline
++import androidx.compose.material3.Switch
++import androidx.compose.material3.SwitchDefaults
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.DisposableEffect
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.Stable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import com.israadev.nuxlauncher.core.controls.KeyOption
++import com.israadev.nuxlauncher.core.controls.KeycodeCatalog
++import com.israadev.nuxlauncher.core.controls.MacroScript
++import com.israadev.nuxlauncher.core.controls.PhysicalMacro
++import com.israadev.nuxlauncher.core.controls.PhysicalMacroStore
++import com.israadev.nuxlauncher.core.controls.PhysicalTrigger
++import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
++import com.israadev.nuxlauncher.ui.components.NuxDialog
++import com.israadev.nuxlauncher.ui.components.NuxIconButton
++import com.israadev.nuxlauncher.ui.components.clickable
++import com.israadev.nuxlauncher.ui.dialogs.NuxKeyPickerDialog
++import com.israadev.nuxlauncher.ui.i18n.Text
++import com.israadev.nuxlauncher.ui.i18n.Tr
++import com.israadev.nuxlauncher.ui.theme.NuxColors
++import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
++import kotlinx.coroutines.delay
++import kotlin.math.roundToInt
++
++// Warna kartu, sama dengan editor tombol (ControlButtonDialog) supaya isi makro terlihat seragam.
++private val Gold = Color(0xFFFFD60A)
++private val GoldSoft = Color(0xFFFFE566)
++private val Ink = Color(0xFF111111)
++private val CardDark = Color(0xFF1B1B1B)
++private val FieldDark = Color(0xFF242424)
++private val LineDark = Color(0xFF313131)
++private val NoteColor = Color(0xFFC4BEA6)
++private val WarnText = Color(0xFFFFB74D)
++
++private val CardShape = RoundedCornerShape(10.dp)
++private val FieldShape = RoundedCornerShape(8.dp)
++
++/** Perubahan disimpan setelah jeda ini sejak perubahan terakhir, jadi menggeser slider tidak menulis berkas terus-menerus. */
++private const val SAVE_DELAY_MS = 400L
++
++/** Pilihan klik mouse untuk pemicu: hanya klik kiri, kanan, dan tengah yang diteruskan launcher ke game. */
++private val TRIGGER_MOUSE_OPTIONS: List<KeyOption> = KeycodeCatalog.ALL_KEYS.filter {
++    it.isMouseButton && it.mouseButton <= LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE
++}
++
++/** Pilihan klik mouse untuk "yang diklik": semua tombol mouse, tanpa scroll (tidak bisa diulang sebagai klik). */
++private val OUTPUT_MOUSE_OPTIONS: List<KeyOption> = KeycodeCatalog.ALL_KEYS.filter { it.isMouseButton }
++
++/**
++ * Daftar makro yang bisa dijalankan dari mouse atau keyboard fisik, dibuka dari Pengaturan > Kontrol.
++ *
++ * Makro ini terpisah dari tombol sentuh: tombol di layar disembunyikan begitu mouse atau keyboard dipakai, jadi
++ * makro sentuh tidak bisa dipakai di sana. Tiap makro punya satu pemicu (klik kiri, kanan, tengah, atau satu tombol
++ * keyboard) dan isi yang sama dengan makro sentuh: Klik cepat (CPS booster), Kombinasi, Urutan Aksi, atau Ketik chat.
++ *
++ * Perubahan disimpan otomatis (lihat [MacroEdits]) dan berlaku saat game berikutnya dibuka.
++ */
++@Composable
++fun PhysicalMacroDialog(onDismiss: () -> Unit) {
++    val context = LocalContext.current
++    val edits = remember { MacroEdits(context) }
++    LaunchedEffect(Unit) { edits.load() }
++    val list = edits.list
++    LaunchedEffect(list) {
++        if (edits.pending) {
++            delay(SAVE_DELAY_MS)
++            edits.flush()
++        }
++    }
++    DisposableEffect(Unit) { onDispose { edits.flush() } }
++
++    var editingId by remember { mutableStateOf<String?>(null) }
++    // Pemilih tombol yang sedang dibuka: "TRIGGER", "MAIN", "COMBO", atau "STEP_<jenis>".
++    var pickerMode by remember { mutableStateOf<String?>(null) }
++    var builderOpen by remember { mutableStateOf(false) }
++
++    val current = list?.firstOrNull { it.macro.id == editingId }
++
++    fun change(id: String, transform: (PhysicalMacro) -> PhysicalMacro) {
++        val now = edits.list ?: return
++        edits.update(now.map { if (it.macro.id == id) transform(it) else it })
++    }
++
++    NuxDialog(
++        onDismissRequest = { if (current != null) editingId = null else onDismiss() },
++        modifier = Modifier.widthIn(max = 820.dp),
++        fillMaxHeight = true,
++        compact = true
++    ) {
++        Column(
++            modifier = Modifier
++                .fillMaxSize()
++                .padding(horizontal = 14.dp, vertical = 10.dp)
++        ) {
++            Row(
++                modifier = Modifier.fillMaxWidth(),
++                verticalAlignment = Alignment.CenterVertically
++            ) {
++                if (current != null) {
++                    NuxIconButton(
++                        icon = Icons.AutoMirrored.Outlined.ArrowBack,
++                        description = "Kembali",
++                        onClick = { editingId = null }
++                    )
++                    Spacer(modifier = Modifier.width(8.dp))
++                }
++                Column(modifier = Modifier.weight(1f)) {
++                    Text(
++                        text = if (current != null) "Ubah makro" else "Makro mouse dan keyboard",
++                        color = NuxColors.DarkGray,
++                        fontWeight = FontWeight.Black,
++                        fontSize = 16.sp,
++                        letterSpacing = (-0.2).sp
++                    )
++                    Text(
++                        text = if (current != null) {
++                            "Pilih pemicunya, lalu atur isi makronya"
++                        } else {
++                            "Dijalankan dari mouse atau keyboard fisik"
++                        },
++                        color = NuxColors.GrayNeutral,
++                        fontSize = 11.sp,
++                        maxLines = 2,
++                        overflow = TextOverflow.Ellipsis
++                    )
++                }
++                Spacer(modifier = Modifier.width(8.dp))
++                if (current == null && list != null) {
++                    AmberPillButton(
++                        text = "Tambah",
++                        onClick = {
++                            val fresh = PhysicalMacro()
++                            edits.update(list + fresh)
++                            editingId = fresh.macro.id
++                        },
++                        enabled = list.size < PhysicalMacroStore.MAX_MACROS
++                    )
++                    Spacer(modifier = Modifier.width(8.dp))
++                }
++                NuxIconButton(
++                    icon = Icons.Outlined.Close,
++                    description = "Tutup",
++                    onClick = onDismiss
++                )
++            }
++
++            Spacer(modifier = Modifier.height(8.dp))
++
++            Column(
++                modifier = Modifier
++                    .weight(1f)
++                    .fillMaxWidth()
++                    .verticalScroll(rememberScrollState()),
++                verticalArrangement = Arrangement.spacedBy(8.dp)
++            ) {
++                if (list == null) {
++                    // Daftar sedang dibaca dari berkas (sekejap).
++                } else if (current == null) {
++                    MacroListPage(
++                        list = list,
++                        onOpen = { editingId = it },
++                        onToggle = { id, on -> change(id) { it.copy(enabled = on) } },
++                        onDelete = { id -> edits.update(list.filter { it.macro.id != id }) }
++                    )
++                } else {
++                    MacroEditPage(
++                        entry = current,
++                        onTriggerPick = { pickerMode = "TRIGGER" },
++                        onTriggerClear = { change(current.macro.id) { it.copy(trigger = PhysicalTrigger.NONE) } },
++                        onUpdate = { f -> change(current.macro.id) { it.copy(macro = f(it.macro)) } },
++                        onPickKey = { pickerMode = it },
++                        onOpenBuilder = { builderOpen = true }
++                    )
++                }
++            }
++        }
++    }
++
++    // Pembuat Makro layar penuh untuk "Urutan Aksi". Dipasang sebelum pemilih tombol supaya pemilih (jendela yang
++    // dibuat belakangan) tampil di atasnya.
++    if (builderOpen && current != null) {
++        MacroBuilderDialog(
++            button = current.macro,
++            onChange = { updated -> change(current.macro.id) { it.copy(macro = updated) } },
++            onPickKey = { kind -> pickerMode = "STEP_$kind" },
++            onDismiss = { builderOpen = false }
++        )
++    }
++
++    val mode = pickerMode
++    if (mode != null && current != null) {
++        val isTrigger = mode == "TRIGGER"
++        val isCombo = mode == "COMBO"
++        val isStep = mode.startsWith("STEP_")
++        val button = current.macro
++        NuxKeyPickerDialog(
++            comboMode = isCombo,
++            title = if (isTrigger) "Pemicu makro (Escape tidak bisa dipakai)" else null,
++            mouseOptions = when {
++                isTrigger -> TRIGGER_MOUSE_OPTIONS
++                !isCombo && !isStep -> OUTPUT_MOUSE_OPTIONS
++                else -> null
++            },
++            onDismiss = { pickerMode = null },
++            isCurrent = { k ->
++                when {
++                    isTrigger -> PhysicalTrigger.matches(k, current.trigger)
++                    isCombo || isStep -> false
++                    button.isMouseButton -> k.isMouseButton && k.mouseButton == button.mouseButton
++                    else -> !k.isScroll && !k.isMouseButton && k.keyCode == button.keyCode
++                }
++            },
++            onPick = { option ->
++                val id = button.id
++                when {
++                    isTrigger -> {
++                        val code = PhysicalTrigger.fromPick(option)
++                        // Pilihan yang tidak bisa jadi pemicu (scroll, Escape, tombol samping mouse): pemilih tetap terbuka.
++                        if (code == PhysicalTrigger.NONE) return@NuxKeyPickerDialog
++                        change(id) { it.copy(trigger = code) }
++                    }
++
++                    isStep -> {
++                        val token = MacroScript.stepFromPick(mode.removePrefix("STEP_"), option)
++                        if (token != null) {
++                            change(id) { entry ->
++                                val steps = entry.macro.macroSteps
++                                if (steps.size < MacroScript.MAX_STEPS) {
++                                    entry.copy(macro = entry.macro.copy(macroSteps = steps + token))
++                                } else entry
++                            }
++                        }
++                    }
++
++                    isCombo -> change(id) { entry ->
++                        val b = entry.macro
++                        val existing = b.macroComboKeys.ifEmpty {
++                            if (b.macroComboKey != 0) listOf(b.macroComboKey) else emptyList()
++                        }
++                        val updated = existing + option.keyCode
++                        entry.copy(macro = b.copy(macroComboKeys = updated, macroComboKey = updated.firstOrNull() ?: 0))
++                    }
++
++                    else -> change(id) { entry ->
++                        entry.copy(
++                            macro = entry.macro.copy(
++                                keyCode = option.keyCode,
++                                isMouseButton = option.isMouseButton,
++                                mouseButton = option.mouseButton,
++                                isScroll = option.isScroll
++                            )
++                        )
++                    }
++                }
++                pickerMode = null
++            }
++        )
++    }
++}
++
++/**
++ * Daftar yang sedang diubah, dipegang di memori dan ditulis ke berkas dengan jeda ([flush]). Dipisah dari
++ * [PhysicalMacroStore] supaya setiap geseran slider tidak langsung menjadi penulisan berkas.
++ */
++@Stable
++private class MacroEdits(private val context: Context) {
++    /** null = belum selesai dibaca. */
++    var list by mutableStateOf<List<PhysicalMacro>?>(null)
++        private set
++
++    /** Ada perubahan yang belum ditulis ke berkas. */
++    var pending = false
++        private set
++
++    fun load() {
++        PhysicalMacroStore.load(context)
++        list = PhysicalMacroStore.macros.value
++    }
++
++    fun update(next: List<PhysicalMacro>) {
++        list = next
++        pending = true
++    }
++
++    fun flush() {
++        val now = list
++        if (pending && now != null) {
++            pending = false
++            PhysicalMacroStore.save(context, now)
++        }
++    }
++}
++
++@Composable
++private fun MacroListPage(
++    list: List<PhysicalMacro>,
++    onOpen: (String) -> Unit,
++    onToggle: (String, Boolean) -> Unit,
++    onDelete: (String) -> Unit
++) {
++    InfoCard(
++        "Satu makro dijalankan dengan menekan pemicunya, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri " +
++            "ditahan. Hanya bekerja saat bermain, tidak di menu, inventori, atau chat. Klik atau tombol yang menjadi " +
++            "pemicu tidak diteruskan ke game."
++    )
++    if (list.isEmpty()) {
++        Text(
++            text = "Belum ada makro. Ketuk Tambah untuk membuat yang pertama.",
++            color = NuxColors.GrayNeutral,
++            fontSize = 12.sp,
++            modifier = Modifier.padding(vertical = 10.dp, horizontal = 2.dp)
++        )
++        return
++    }
++    for (entry in list) {
++        val noTrigger = entry.trigger == PhysicalTrigger.NONE
++        Row(
++            modifier = Modifier
++                .fillMaxWidth()
++                .background(CardDark, CardShape)
++                .border(1.dp, LineDark, CardShape)
++                .clickable { onOpen(entry.macro.id) }
++                .padding(start = 12.dp, top = 8.dp, bottom = 8.dp, end = 6.dp),
++            verticalAlignment = Alignment.CenterVertically
++        ) {
++            Column(modifier = Modifier.weight(1f)) {
++                Text(
++                    text = PhysicalTrigger.nameOf(entry.trigger)?.let { Tr.t(it) } ?: Tr.t("Pemicu belum dipilih"),
++                    color = if (noTrigger) WarnText else Color.White,
++                    fontSize = 13.sp,
++                    fontWeight = FontWeight.Black,
++                    maxLines = 1,
++                    overflow = TextOverflow.Ellipsis
++                )
++                Text(
++                    text = macroSummary(entry.macro),
++                    color = NoteColor,
++                    fontSize = 11.sp,
++                    maxLines = 1,
++                    overflow = TextOverflow.Ellipsis
++                )
++            }
++            Spacer(modifier = Modifier.width(8.dp))
++            GoldSwitch(entry.enabled) { onToggle(entry.macro.id, it) }
++            Spacer(modifier = Modifier.width(4.dp))
++            NuxIconButton(
++                icon = Icons.Outlined.DeleteOutline,
++                description = "Hapus",
++                onClick = { onDelete(entry.macro.id) }
++            )
++        }
++    }
++}
++
++@Composable
++private fun MacroEditPage(
++    entry: PhysicalMacro,
++    onTriggerPick: () -> Unit,
++    onTriggerClear: () -> Unit,
++    onUpdate: (((CustomControlButton) -> CustomControlButton)) -> Unit,
++    onPickKey: (String) -> Unit,
++    onOpenBuilder: () -> Unit
++) {
++    val triggerName = PhysicalTrigger.nameOf(entry.trigger)?.let { Tr.t(it) }
++    Column(
++        modifier = Modifier
++            .fillMaxWidth()
++            .background(CardDark, CardShape)
++            .border(1.dp, if (triggerName == null) WarnText else LineDark, CardShape)
++            .padding(10.dp),
++        verticalArrangement = Arrangement.spacedBy(6.dp)
++    ) {
++        Text("Pemicu:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color(0xFFE9E4CC))
++        Row(
++            verticalAlignment = Alignment.CenterVertically,
++            horizontalArrangement = Arrangement.spacedBy(6.dp)
++        ) {
++            Row(
++                modifier = Modifier
++                    .weight(1f)
++                    .background(FieldDark, FieldShape)
++                    .border(1.dp, LineDark, FieldShape)
++                    .clickable(onClick = onTriggerPick)
++                    .padding(horizontal = 12.dp, vertical = 12.dp),
++                horizontalArrangement = Arrangement.SpaceBetween,
++                verticalAlignment = Alignment.CenterVertically
++            ) {
++                Text(
++                    text = triggerName ?: Tr.t("Belum dipilih"),
++                    color = if (triggerName == null) WarnText else Color.White,
++                    fontWeight = FontWeight.Bold,
++                    fontSize = 12.sp,
++                    maxLines = 1,
++                    overflow = TextOverflow.Ellipsis,
++                    modifier = Modifier.weight(1f, fill = false)
++                )
++                Spacer(modifier = Modifier.width(8.dp))
++                Text("Ganti >", color = GoldSoft, fontWeight = FontWeight.Black, fontSize = 11.sp)
++            }
++            if (triggerName != null) {
++                NuxIconButton(
++                    icon = Icons.Outlined.Close,
++                    description = "Kosongkan",
++                    onClick = onTriggerClear
++                )
++            }
++        }
++        Text(
++            text = if (triggerName == null) {
++                "Pilih klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard. Tanpa pemicu makro ini tidak jalan."
++            } else {
++                "Selama dipakai sebagai pemicu, tombol ini tidak lagi diteruskan ke game. Pilih tombol yang jarang dipakai kecuali memang itu maksudnya."
++            },
++            fontSize = 10.sp,
++            lineHeight = 13.sp,
++            color = NoteColor
++        )
++    }
++
++    MacroBody(entry.macro, onUpdate, onPickKey, onOpenBuilder)
++    PhysicalMacroOutput(entry.macro, onUpdate, onPickKey)
++}
++
++@Composable
++private fun InfoCard(text: String) {
++    Text(
++        text = text,
++        color = NoteColor,
++        fontSize = 11.sp,
++        lineHeight = 15.sp,
++        modifier = Modifier
++            .fillMaxWidth()
++            .background(CardDark, CardShape)
++            .border(1.dp, LineDark, CardShape)
++            .padding(10.dp)
++    )
++}
++
++@Composable
++private fun GoldSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
++    Switch(
++        checked = checked,
++        onCheckedChange = onChange,
++        colors = SwitchDefaults.colors(
++            checkedThumbColor = Ink,
++            checkedTrackColor = Gold,
++            uncheckedThumbColor = Color(0xFF757575),
++            uncheckedTrackColor = Color(0xFF2E2E2E)
++        )
++    )
++}
++
++/** Satu baris ringkasan isi makro untuk daftar, sudah diterjemahkan per bagian. */
++private fun macroSummary(b: CustomControlButton): String = when (b.macroType) {
++    "TURBO" -> {
++        val cps = (1000f / b.macroTurboIntervalMs.coerceAtLeast(1L)).roundToInt()
++        "${Tr.t("Klik cepat")} · ${outputName(b)} · ~$cps ${Tr.t("klik/detik")}"
++    }
++
++    "COMBO" -> {
++        val keys = if (b.macroComboKeys.isNotEmpty()) b.macroComboKeys.size else if (b.macroComboKey != 0) 1 else 0
++        "${Tr.t("Kombinasi")} · $keys ${Tr.t("tombol")}"
++    }
++
++    "SEQUENCE" -> "${Tr.t("Urutan Aksi")} · ${MacroScript.parseAll(b.macroSteps).size} ${Tr.t("aksi")}"
++
++    else -> {
++        val text = b.macroCommand.trim()
++        if (text.isEmpty()) Tr.t("Ketik chat") else "${Tr.t("Ketik chat")} · ${text.take(28)}"
++    }
++}
++
++/** Nama pendek apa yang diklik atau ditekan makro. */
++private fun outputName(b: CustomControlButton): String = when {
++    b.isMouseButton -> when (b.mouseButton) {
++        LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT -> Tr.t("Klik kiri")
++        LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT -> Tr.t("Klik kanan")
++        LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE -> Tr.t("Klik tengah")
++        else -> "Mouse ${b.mouseButton + 1}"
++    }
++
++    b.keyCode == 0 -> Tr.t("Tidak ada")
++    else -> Tr.t(KeycodeCatalog.getKeyName(b.keyCode))
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index cce859a..2967972 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+@@ -100,6 +100,7 @@ fun SettingsScreen(
+ 
+     var showAboutDialog by remember { mutableStateOf(false) }
+     var showGamepadMap by remember { mutableStateOf(false) }
++    var showPhysicalMacros by remember { mutableStateOf(false) }
+     var showHelpDialog by remember { mutableStateOf(false) }
+     var showControlPresets by remember { mutableStateOf(false) }
+     var showStreamerDialog by remember { mutableStateOf(false) }
+@@ -1129,6 +1130,13 @@ fun SettingsScreen(
+                                 actionLabel = "Atur",
+                                 onClick = { showGamepadMap = true }
+                             )
++                            SettingDivider()
++                            SettingActionRow(
++                                title = "Makro mouse dan keyboard",
++                                desc = "Jalankan makro dari klik mouse atau tombol keyboard fisik, misalnya Klik cepat (CPS booster) yang aktif selama klik kiri ditahan.",
++                                actionLabel = "Atur",
++                                onClick = { showPhysicalMacros = true }
++                            )
+                         }
+                     }
+ 
+@@ -1983,6 +1991,10 @@ fun SettingsScreen(
+         NuxGamepadMapDialog(onDismiss = { showGamepadMap = false })
+     }
+ 
++    if (showPhysicalMacros) {
++        PhysicalMacroDialog(onDismiss = { showPhysicalMacros = false })
++    }
++
+     if (showAboutDialog) {
+         NuxAboutDialog(
+             onDismissRequest = { showAboutDialog = false }
+diff --git a/changelog/entries/20261130-makro-mouse-keyboard-fisik.txt b/changelog/entries/20261130-makro-mouse-keyboard-fisik.txt
+new file mode 100644
+index 0000000..a224f6a
+--- /dev/null
++++ b/changelog/entries/20261130-makro-mouse-keyboard-fisik.txt
+@@ -0,0 +1,25 @@
++# judul: Makro bisa dijalankan dari mouse dan keyboard fisik
++[id]
+++ Pengaturan > Kontrol > Makro mouse dan keyboard: makro (Klik cepat/CPS booster, Kombinasi, Urutan Aksi, Ketik chat) kini bisa dijalankan dari klik mouse atau tombol keyboard fisik, tidak hanya dari tombol di layar. Pilih pemicunya (klik kiri, kanan, tengah, atau satu tombol keyboard), lalu atur isi makronya.
++~ Klik atau tombol yang menjadi pemicu tidak diteruskan ke game, dan makro hanya jalan saat bermain (tidak di menu, inventori, atau chat). Makro berhenti otomatis saat menu launcher dibuka atau layar kehilangan fokus. Belum berlaku di mesin Rust dan Starling.
++[en]
+++ Settings > Controls > Mouse and keyboard macros: macros (Fast click/CPS booster, Combo, Action Sequence, Type chat) can now run from a physical mouse click or keyboard key, not only from on-screen buttons. Choose the trigger (left, right, or middle click, or one keyboard key), then set up what the macro does.
++~ A click or key used as a trigger is not passed on to the game, and macros only run while playing (not in menus, inventory, or chat). Macros stop automatically when the launcher menu opens or the screen loses focus. Not available on the Rust and Starling engines yet.
++[es]
+++ Ajustes > Controles > Macros de ratón y teclado: las macros (Clic rápido/CPS booster, Combinación, Secuencia de acciones, Escribir en el chat) ahora se pueden ejecutar desde un clic del ratón o una tecla del teclado físico, no solo desde los botones de la pantalla. Elige el disparador (clic izquierdo, derecho o central, o una tecla del teclado) y luego configura lo que hace la macro.
++~ El clic o la tecla que sirve de disparador no se envía al juego, y las macros solo funcionan mientras juegas (no en menús, inventario ni chat). Las macros se detienen solas al abrir el menú del launcher o al perder el foco la pantalla. Todavía no están disponibles en los motores Rust y Starling.
++[fil]
+++ Settings > Controls > Mga macro ng mouse at keyboard: puwede nang patakbuhin ang mga macro (Mabilis na click/CPS booster, Combo, Sunod-sunod na aksyon, Mag-type sa chat) mula sa click ng pisikal na mouse o key ng keyboard, hindi lang sa mga button sa screen. Piliin ang trigger (left, right, o middle click, o isang key ng keyboard), saka ayusin kung ano ang ginagawa ng macro.
++~ Ang click o key na ginamit bilang trigger ay hindi ipinapasa sa game, at tumatakbo lang ang mga macro habang naglalaro (hindi sa mga menu, inventory, o chat). Kusang humihinto ang mga macro kapag binuksan ang menu ng launcher o nawalan ng focus ang screen. Hindi pa available sa mga engine na Rust at Starling.
++[pt]
+++ Configurações > Controles > Macros de mouse e teclado: as macros (Clique rápido/CPS booster, Combinação, Sequência de ações, Digitar no chat) agora podem ser executadas por um clique do mouse ou uma tecla do teclado físico, e não só pelos botões na tela. Escolha o gatilho (clique esquerdo, direito ou do meio, ou uma tecla do teclado) e depois configure o que a macro faz.
++~ O clique ou a tecla usada como gatilho não é repassada ao jogo, e as macros só funcionam durante o jogo (não em menus, inventário ou chat). As macros param sozinhas quando o menu do launcher é aberto ou a tela perde o foco. Ainda não disponível nos motores Rust e Starling.
++[th]
+++ การตั้งค่า > การควบคุม > มาโครเมาส์และคีย์บอร์ด: ตอนนี้รันมาโคร (คลิกเร็ว/CPS booster, คอมโบ, ลำดับการกระทำ, พิมพ์แชท) ได้จากการคลิกเมาส์หรือปุ่มคีย์บอร์ดจริง ไม่ใช่แค่ปุ่มบนหน้าจอ เลือกตัวกระตุ้น (คลิกซ้าย คลิกขวา คลิกกลาง หรือปุ่มคีย์บอร์ดหนึ่งปุ่ม) แล้วตั้งค่าว่ามาโครจะทำอะไร
++~ การคลิกหรือปุ่มที่ใช้เป็นตัวกระตุ้นจะไม่ถูกส่งต่อไปยังเกม และมาโครทำงานเฉพาะตอนเล่นเกม (ไม่ใช่ในเมนู ช่องเก็บของ หรือแชท) มาโครจะหยุดเองเมื่อเปิดเมนูของแลนเชอร์หรือหน้าจอเสียโฟกัส ยังใช้กับเอนจิน Rust และ Starling ไม่ได้
++[vi]
+++ Cài đặt > Điều khiển > Macro chuột và bàn phím: macro (Nhấp nhanh/CPS booster, Tổ hợp, Chuỗi hành động, Gõ chat) giờ có thể chạy từ cú nhấp chuột hoặc phím bàn phím thật, không chỉ từ các nút trên màn hình. Chọn phím kích hoạt (nhấp chuột trái, phải, giữa hoặc một phím bàn phím), rồi thiết lập macro sẽ làm gì.
++~ Cú nhấp hoặc phím dùng làm phím kích hoạt không được chuyển tiếp cho game, và macro chỉ chạy khi đang chơi (không chạy trong menu, kho đồ hay chat). Macro tự dừng khi mở menu launcher hoặc màn hình mất tiêu điểm. Chưa dùng được trên engine Rust và Starling.
++[zh]
+++ 设置 > 控制 > 鼠标与键盘宏：宏（快速点击/CPS booster、组合键、动作序列、输入聊天）现在可以通过实体鼠标点击或键盘按键运行，不再只能用屏幕上的按钮。先选择触发键（鼠标左键、右键、中键，或键盘上的一个按键），再设置宏要做什么。
++~ 用作触发键的点击或按键不会传给游戏，宏只在游戏进行中运行（菜单、物品栏和聊天中不运行）。打开启动器菜单或屏幕失去焦点时，宏会自动停止。暂不支持 Rust 和 Starling 引擎。
+# FIN part=1/1 files=17

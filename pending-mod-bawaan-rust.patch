@@ -1,0 +1,851 @@
+diff --git a/app/src/main/assets/lang/en/mods.tsv b/app/src/main/assets/lang/en/mods.tsv
+index 897aa71971cd667fdc763565d7529e440e79d550..cee6728952ba30eecabc7944baff83bd5ddec57e 100644
+--- a/app/src/main/assets/lang/en/mods.tsv
++++ b/app/src/main/assets/lang/en/mods.tsv
+@@ -191,5 +191,6 @@ Login berhasil disegarkan	Login refreshed
+ Gagal menyegarkan login	Failed to refresh login
+ # Mod native Rust dibangun oleh CI Amber
+ Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP.	Native mods can't be turned on from here: they get into the game through Amber's engine build (native_mods), not through Compile on the phone.
+-Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP.	Native mod (.hnmod). Not in the game yet: native mods get in through Amber's engine build, not Compile on the phone.
++Mod lama (WebAssembly): tidak jalan lagi, hapus saja	Old mod (WebAssembly): no longer runs, delete it
++Tidak ada di mesin ini: tidak bisa dihidupkan	Not in this engine: can't be turned on
+ Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Modul native bawaan sudah dikompilasi ke dalam mesin oleh build Amber dan hidup lewat saklar di daftar. Compile di dalam game dimatikan, jadi berkas .hnmod yang dipasang hanya disimpan.	Rust mods: .hmod (content, or with native code) and .hnmod (native mods), not Fabric or Forge .jar files. WebAssembly mods (mod.wasm) no longer run on Rust. The built-in native modules are already compiled into the engine by Amber's build and are turned on with the switches in the list. Compile inside the game is turned off, so an installed .hnmod file is only stored.
+diff --git a/app/src/main/assets/lang/es/mods.tsv b/app/src/main/assets/lang/es/mods.tsv
+index 7293ea6d77288c52749853aecd57b63f69f03c57..4c12578de51a95b4b5b57aa1c8b678e9a6e93aad 100644
+--- a/app/src/main/assets/lang/es/mods.tsv
++++ b/app/src/main/assets/lang/es/mods.tsv
+@@ -197,5 +197,6 @@ Login berhasil disegarkan	Inicio de sesión actualizado
+ Gagal menyegarkan login	No se pudo actualizar el inicio de sesión
+ # Mod native Rust dibangun oleh CI Amber
+ Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP.	Los mods nativos no se activan desde aqu\u00ed: entran al juego mediante la compilaci\u00f3n del motor de Amber (native_mods), no con Compile en el tel\u00e9fono.
+-Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP.	Mod nativo (.hnmod). A\u00fan no est\u00e1 en el juego: los mods nativos entran mediante la compilaci\u00f3n del motor de Amber, no con Compile en el tel\u00e9fono.
++Mod lama (WebAssembly): tidak jalan lagi, hapus saja	Mod antiguo (WebAssembly): ya no funciona, bórralo
++Tidak ada di mesin ini: tidak bisa dihidupkan	No está en este motor: no se puede activar
+ Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Modul native bawaan sudah dikompilasi ke dalam mesin oleh build Amber dan hidup lewat saklar di daftar. Compile di dalam game dimatikan, jadi berkas .hnmod yang dipasang hanya disimpan.	Mods de Rust: .hmod (contenido, o con c\u00f3digo nativo) y .hnmod (mods nativos), no .jar de Fabric o Forge. Los mods WebAssembly (mod.wasm) ya no funcionan en Rust. Los m\u00f3dulos nativos integrados ya vienen compilados en el motor por la compilaci\u00f3n de Amber y se activan con los interruptores de la lista. Compile dentro del juego est\u00e1 desactivado, as\u00ed que un archivo .hnmod instalado solo se guarda.
+diff --git a/app/src/main/assets/lang/fil/mods.tsv b/app/src/main/assets/lang/fil/mods.tsv
+index 7302eecd08eb9618e546eee86666ce1fc7b1e8dd..7568a56b9e52ae0c60777c3f45232b738661e968 100644
+--- a/app/src/main/assets/lang/fil/mods.tsv
++++ b/app/src/main/assets/lang/fil/mods.tsv
+@@ -198,5 +198,6 @@ Klasik	Klasiko
+ Resource Pack (.zip)	Resource Pack (.zip)
+ # Mod native Rust dibangun oleh CI Amber
+ Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP.	Hindi mabubuksan ang mga native mod mula rito: napapasok ang mga ito sa laro sa pamamagitan ng engine build ng Amber (native_mods), hindi sa Compile sa telepono.
+-Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP.	Native mod (.hnmod). Wala pa sa laro: napapasok ang mga native mod sa pamamagitan ng engine build ng Amber, hindi ng Compile sa telepono.
++Mod lama (WebAssembly): tidak jalan lagi, hapus saja	Lumang mod (WebAssembly): hindi na gumagana, burahin na
++Tidak ada di mesin ini: tidak bisa dihidupkan	Wala sa engine na ito: hindi mabubuksan
+ Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Modul native bawaan sudah dikompilasi ke dalam mesin oleh build Amber dan hidup lewat saklar di daftar. Compile di dalam game dimatikan, jadi berkas .hnmod yang dipasang hanya disimpan.	Mga mod ng Rust: .hmod (nilalaman, o may native code) at .hnmod (native mod), hindi .jar ng Fabric o Forge. Hindi na tumatakbo sa Rust ang mga WebAssembly mod (mod.wasm). Ang mga built-in na native module ay na-compile na sa engine ng build ng Amber at binubuksan gamit ang mga switch sa listahan. Naka-off ang Compile sa loob ng laro, kaya naka-store lang ang na-install na .hnmod file.
+diff --git a/app/src/main/assets/lang/pt/mods.tsv b/app/src/main/assets/lang/pt/mods.tsv
+index 4b65a014392e42ff20070b70a71e2ac5448c8b49..2fd799ab784798ed80e682d3a50dc271ba1b4a47 100644
+--- a/app/src/main/assets/lang/pt/mods.tsv
++++ b/app/src/main/assets/lang/pt/mods.tsv
+@@ -202,5 +202,6 @@ Klasik	Cl\u00e1ssico
+ Home	In\u00edcio
+ # Mod native Rust dibangun oleh CI Amber
+ Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP.	Mods nativos n\u00e3o s\u00e3o ativados por aqui: eles entram no jogo pela compila\u00e7\u00e3o do motor do Amber (native_mods), n\u00e3o pelo Compile no celular.
+-Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP.	Mod nativo (.hnmod). Ainda n\u00e3o est\u00e1 no jogo: mods nativos entram pela compila\u00e7\u00e3o do motor do Amber, n\u00e3o pelo Compile no celular.
++Mod lama (WebAssembly): tidak jalan lagi, hapus saja	Mod antigo (WebAssembly): não funciona mais, apague
++Tidak ada di mesin ini: tidak bisa dihidupkan	Não está neste motor: não dá para ativar
+ Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Modul native bawaan sudah dikompilasi ke dalam mesin oleh build Amber dan hidup lewat saklar di daftar. Compile di dalam game dimatikan, jadi berkas .hnmod yang dipasang hanya disimpan.	Mods do Rust: .hmod (conte\u00fado, ou com c\u00f3digo nativo) e .hnmod (mods nativos), n\u00e3o .jar do Fabric ou Forge. Mods WebAssembly (mod.wasm) n\u00e3o funcionam mais no Rust. Os m\u00f3dulos nativos integrados j\u00e1 s\u00e3o compilados no motor pela compila\u00e7\u00e3o do Amber e s\u00e3o ativados pelos interruptores da lista. O Compile dentro do jogo est\u00e1 desativado, ent\u00e3o um arquivo .hnmod instalado s\u00f3 fica guardado.
+diff --git a/app/src/main/assets/lang/th/mods.tsv b/app/src/main/assets/lang/th/mods.tsv
+index 82969b34a5b5d40e851d5a36cd6afc9673c816de..68474b8999139fa8e7ed897319049f9071003ce3 100644
+--- a/app/src/main/assets/lang/th/mods.tsv
++++ b/app/src/main/assets/lang/th/mods.tsv
+@@ -196,5 +196,6 @@ Tema	ธีม
+ Klasik	คลาสสิก
+ # Mod native Rust dibangun oleh CI Amber
+ Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP.	เปิดม็อดเนทีฟจากตรงนี้ไม่ได้ ม็อดจะเข้าเกมผ่านการบิลด์เอนจินของ Amber (native_mods) ไม่ใช่ผ่าน Compile บนมือถือ
+-Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP.	ม็อดเนทีฟ (.hnmod) ยังไม่อยู่ในเกม ม็อดเนทีฟจะเข้าเกมผ่านการบิลด์เอนจินของ Amber ไม่ใช่ Compile บนมือถือ
++Mod lama (WebAssembly): tidak jalan lagi, hapus saja	ม็อดเก่า (WebAssembly): ใช้ไม่ได้แล้ว ลบทิ้งได้
++Tidak ada di mesin ini: tidak bisa dihidupkan	ไม่มีในเอนจินนี้ จึงเปิดไม่ได้
+ Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Modul native bawaan sudah dikompilasi ke dalam mesin oleh build Amber dan hidup lewat saklar di daftar. Compile di dalam game dimatikan, jadi berkas .hnmod yang dipasang hanya disimpan.	ม็อด Rust: .hmod (เนื้อหา หรือมีโค้ดเนทีฟ) และ .hnmod (ม็อดเนทีฟ) ไม่ใช่ .jar ของ Fabric หรือ Forge ม็อด WebAssembly (mod.wasm) ใช้บน Rust ไม่ได้อีกแล้ว โมดูลเนทีฟที่มาพร้อมกันถูกคอมไพล์รวมเข้าเอนจินโดยการบิลด์ของ Amber แล้ว และเปิดด้วยสวิตช์ในรายการ ปุ่ม Compile ในเกมถูกปิดไว้ ไฟล์ .hnmod ที่ติดตั้งจึงถูกเก็บไว้เฉยๆ
+diff --git a/app/src/main/assets/lang/vi/mods.tsv b/app/src/main/assets/lang/vi/mods.tsv
+index dc6f363cc43f4073f88a86b9e8ef5d95e81a3b91..31f32eba636a8ed3f9c627929a3533b9cfd5adde 100644
+--- a/app/src/main/assets/lang/vi/mods.tsv
++++ b/app/src/main/assets/lang/vi/mods.tsv
+@@ -197,5 +197,6 @@ Login berhasil disegarkan	Đã làm mới đăng nhập
+ Gagal menyegarkan login	Không thể làm mới đăng nhập
+ # Mod native Rust dibangun oleh CI Amber
+ Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP.	Mod native kh\u00f4ng b\u1eadt t\u1eeb \u0111\u00e2y: mod v\u00e0o game qua b\u1ea3n d\u1ef1ng engine c\u1ee7a Amber (native_mods), kh\u00f4ng ph\u1ea3i qua Compile tr\u00ean \u0111i\u1ec7n tho\u1ea1i.
+-Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP.	Mod native (.hnmod). Ch\u01b0a c\u00f3 trong game: mod native v\u00e0o game qua b\u1ea3n d\u1ef1ng engine c\u1ee7a Amber, kh\u00f4ng ph\u1ea3i Compile tr\u00ean \u0111i\u1ec7n tho\u1ea1i.
++Mod lama (WebAssembly): tidak jalan lagi, hapus saja	Mod cũ (WebAssembly): không còn chạy, hãy xóa
++Tidak ada di mesin ini: tidak bisa dihidupkan	Không có trong engine này: không bật được
+ Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Modul native bawaan sudah dikompilasi ke dalam mesin oleh build Amber dan hidup lewat saklar di daftar. Compile di dalam game dimatikan, jadi berkas .hnmod yang dipasang hanya disimpan.	Mod Rust: .hmod (n\u1ed9i dung, ho\u1eb7c c\u00f3 m\u00e3 native) v\u00e0 .hnmod (mod native), kh\u00f4ng ph\u1ea3i .jar c\u1ee7a Fabric hay Forge. Mod WebAssembly (mod.wasm) kh\u00f4ng c\u00f2n ch\u1ea1y tr\u00ean Rust. C\u00e1c m\u00f4-\u0111un native t\u00edch h\u1ee3p \u0111\u00e3 \u0111\u01b0\u1ee3c b\u1ea3n d\u1ef1ng c\u1ee7a Amber bi\u00ean d\u1ecbch s\u1eb5n v\u00e0o engine v\u00e0 b\u1eadt b\u1eb1ng c\u00f4ng t\u1eafc trong danh s\u00e1ch. Compile trong game \u0111\u00e3 b\u1ecb t\u1eaft, n\u00ean t\u1ec7p .hnmod \u0111\u00e3 c\u00e0i ch\u1ec9 \u0111\u01b0\u1ee3c l\u01b0u l\u1ea1i.
+diff --git a/app/src/main/assets/lang/zh/mods.tsv b/app/src/main/assets/lang/zh/mods.tsv
+index d470203d341c1905753e15df36a9ff08991269a3..c6fbc8132cb0fad0576f82bb50715079dbc751bf 100644
+--- a/app/src/main/assets/lang/zh/mods.tsv
++++ b/app/src/main/assets/lang/zh/mods.tsv
+@@ -198,5 +198,6 @@ Klasik	经典
+ Resource Pack (.zip)	资源包（.zip）
+ # Mod native Rust dibangun oleh CI Amber
+ Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP.	原生模组无法在这里开启：它们通过 Amber 的引擎构建（native_mods）进入游戏，而不是在手机上点“Compile”。
+-Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP.	原生模组（.hnmod）。尚未进入游戏：原生模组通过 Amber 的引擎构建进入游戏，而不是在手机上 Compile。
++Mod lama (WebAssembly): tidak jalan lagi, hapus saja	旧模组（WebAssembly）：已无法运行，请删除
++Tidak ada di mesin ini: tidak bisa dihidupkan	此引擎中没有：无法启用
+ Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Modul native bawaan sudah dikompilasi ke dalam mesin oleh build Amber dan hidup lewat saklar di daftar. Compile di dalam game dimatikan, jadi berkas .hnmod yang dipasang hanya disimpan.	Rust 模组：.hmod（内容，或带原生代码）和 .hnmod（原生模组），不是 Fabric 或 Forge 的 .jar。WebAssembly 模组（mod.wasm）在 Rust 上不再运行。内置原生模块已由 Amber 的构建编译进引擎，通过列表中的开关启用。游戏内的 Compile 已关闭，因此安装的 .hnmod 文件只会被保存。
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/HorizonMods.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/HorizonMods.kt
+index ab8766d9c5d1cfb712faf51a7d10e39a0d267f81..6726423181e9a56c44f984cd0395dd386b3ced18 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/HorizonMods.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/HorizonMods.kt
+@@ -82,8 +82,11 @@ object HorizonMods {
+     const val MSG_NATIVE_TOGGLE =
+         "Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber (native_mods), bukan lewat Compile di HP."
+     const val MSG_NATIVE_ONLY_STARLING = "Mod native (.hnmod) hanya didukung mesin Rust. Buat instance Rust untuk memakainya."
+-    private const val NATIVE_NOTE =
+-        "Mod native (.hnmod). Belum ikut di game: mod native masuk lewat build mesin Amber, bukan Compile di HP."
++
++    // Keterangan satu baris di daftar Terpasang untuk berkas yang tidak bisa jalan di Rust.
++    private const val NOTE_WASM_DEAD = "Mod lama (WebAssembly): tidak jalan lagi, hapus saja"
++    private const val NOTE_NATIVE_OFF = "Tidak ada di mesin ini: tidak bisa dihidupkan"
++    val ROW_NOTES = setOf(NOTE_WASM_DEAD, NOTE_NATIVE_OFF)
+ 
+     private val OUR_MESSAGES = setOf(
+         MSG_FORMAT, MSG_TOO_BIG, MSG_EXPANDED, MSG_NO_MANIFEST, MSG_BAD_MANIFEST, MSG_NO_CODE, MSG_WASM_BIG,
+@@ -188,16 +191,18 @@ object HorizonMods {
+                 else -> continue
+             }
+             val stem = if (file.isFile) name.removeSuffix(EXTENSION) else name
++            // Mesin Rust tidak menjalankan mod.wasm: tampil mati walau barisnya di horizon-mods.txt masih true.
++            val dead = home.name == StarlingEngine.HOME_DIR && manifest?.hasCode == true
+             found.add(
+                 InstalledModItem(
+                     id = name,
+                     filename = name,
+                     originalFilename = name,
+                     name = manifest?.name ?: stem,
+-                    description = manifest?.description.orEmpty(),
++                    description = if (dead) NOTE_WASM_DEAD else manifest?.description.orEmpty(),
+                     version = manifest?.version ?: "Lokal",
+                     category = "Mod",
+-                    isEnabled = manifest != null && state.enabled.contains(manifest.id),
++                    isEnabled = !dead && manifest != null && state.enabled.contains(manifest.id),
+                     sizeBytes = if (file.isFile) file.length() else 0L,
+                     itemType = TYPE,
+                     filePath = file.absolutePath
+@@ -221,7 +226,7 @@ object HorizonMods {
+                     filename = file.name,
+                     originalFilename = NATIVE_PREFIX + file.name,
+                     name = manifest?.let { displayName(it.id) } ?: file.name.removeSuffix(NATIVE_EXTENSION),
+-                    description = if (manifest != null) NATIVE_NOTE else MSG_NATIVE_BAD,
++                    description = if (manifest != null) NOTE_NATIVE_OFF else MSG_NATIVE_BAD,
+                     version = manifest?.version ?: "Lokal",
+                     category = "Mod",
+                     isEnabled = false,
+@@ -252,9 +257,17 @@ object HorizonMods {
+         // Mod native (.hnmod) tidak ada saklarnya: mod masuk ke game lewat build mesin Amber, bukan di HP.
+         if (fileName.startsWith(NATIVE_PREFIX)) throw IOException(MSG_NATIVE_TOGGLE)
+         val id = idOf(home, fileName) ?: throw IOException(MSG_NOT_FOUND)
++        if (on && home.name == StarlingEngine.HOME_DIR && hasWasm(home, fileName)) throw IOException(MSG_WASM_GONE)
+         writeEnabled(HorizonContent.gameHome(home), id, on)
+     }
+ 
++    private fun hasWasm(home: File, fileName: String): Boolean {
++        if (fileName.startsWith(BUILTIN)) return false
++        val target = File(File(HorizonContent.gameHome(home), FOLDER), fileName)
++        val manifest = if (target.isDirectory) readFolderManifest(target) else readManifest(target)
++        return manifest?.hasCode == true
++    }
++
+     /** Menghapus berkas .hmod; pilihannya di horizon-mods.txt ikut dilepas. */
+     fun delete(home: File, fileName: String): Boolean {
+         if (fileName.startsWith(NATIVE_PREFIX)) {
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/instance/InstanceManager.kt b/app/src/main/java/com/israadev/nuxlauncher/core/instance/InstanceManager.kt
+index a3ae9988262c3ac91106e3f59506097fc1f9ba5d..d67f3e4821165c4a458c2329a454a9517ca6e8a0 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/instance/InstanceManager.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/instance/InstanceManager.kt
+@@ -4,6 +4,7 @@ import android.content.Context
+ import com.google.gson.Gson
+ import com.google.gson.reflect.TypeToken
+ import com.israadev.nuxlauncher.core.crash.LauncherLog
++import com.israadev.nuxlauncher.core.horizon.StarlingEngine
+ import com.israadev.nuxlauncher.core.modpack.ModpackStaging
+ import com.israadev.nuxlauncher.core.storage.DataLocation
+ import com.israadev.nuxlauncher.core.models.Instance
+@@ -364,8 +365,17 @@ object InstanceManager {
+         // Id tidak boleh ganda (lihat mergeInstances): dua id sama membuat layar pemilih instance crash
+         val mergedList = mergeInstances(loadedList, folderInstances)
+ 
++        // Nama lama dari mesin sebelumnya (mis. "26.3 Starling") menjadi "Rust"; foldernya menyusul di bawah
++        val renamedList = mergedList.map { inst ->
++            if (StarlingEngine.isEngine(inst.loader) && inst.name.contains("Starling", ignoreCase = true)) {
++                inst.copy(name = inst.name.replace("Starling", StarlingEngine.LABEL, ignoreCase = true))
++            } else {
++                inst
++            }
++        }
++
+         // Nama folder mengikuti nama instance (instance lama berfolder "inst_<acak>" dipindah di sini)
+-        val namedList = nameFolders(context, instancesDir, mergedList)
++        val namedList = nameFolders(context, instancesDir, renamedList)
+ 
+         // Check if downloaded client JAR and loader exist for each instance
+         val verifiedList = namedList.map { inst ->
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
+index 977cdd603422e5492b4a7ddb3dfa6b42591c048e..5c139e139a9e5ac34245bee7f6733175fbef578a 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
+@@ -983,7 +983,7 @@ fun ModsScreen(
+                                         // World: tanggal terakhir dimainkan (disimpan di kolom versi) dan ukuran folder
+                                         if (item.version.isBlank()) formatBytes(item.sizeBytes)
+                                         else "Terakhir dimainkan ${item.version} · ${formatBytes(item.sizeBytes)}"
+-                                    } else if (rustModItem && !HorizonMods.removable(item)) {
++                                    } else if (rustModItem && (!HorizonMods.removable(item) || item.description in HorizonMods.ROW_NOTES)) {
+                                         item.description
+                                     } else {
+                                         null
+diff --git a/changelog/entries/20261201-mod-bawaan-masuk.txt b/changelog/entries/20261201-mod-bawaan-masuk.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b518d727c5f9ac96251195a65515276a98c0732
+--- /dev/null
++++ b/changelog/entries/20261201-mod-bawaan-masuk.txt
+@@ -0,0 +1,9 @@
++# judul: Mod bawaan Rust sekarang benar-benar masuk
++[id]
++! Mesin Rust sebelumnya terbit tanpa mod bawaan. Mesin ini dibangun ulang dengan cara pemasangan mod yang baru.
++~ Mod .hmod lama berisi WebAssembly ditandai tidak jalan di layar Mod, bukan lagi tampil menyala.
++~ Nama instance lama dari mesin sebelumnya ikut berganti menjadi "Rust".
++[en]
++! The previous Rust engine shipped without its built-in mods. This engine is rebuilt with a new way of adding them.
++~ Old .hmod mods containing WebAssembly are now marked as not running on the Mods screen instead of appearing enabled.
++~ Instances still named after the previous engine are renamed to "Rust".
+diff --git a/docs/rust-engine.md b/docs/rust-engine.md
+index c1723ff76ac78b4ce10c6354314eaa38cd8c2ebc..1f432416e48c7bd2bc1852beffb7c05a5e3889e5 100644
+--- a/docs/rust-engine.md
++++ b/docs/rust-engine.md
+@@ -32,7 +32,7 @@ Mengganti `commit` berarti juga memperbarui `app/src/main/assets/starling-pins.j
+ 
+ ### Mod bawaan
+ 
+-Dikompilasi ke dalam pustaka mesin dengan horizon-mixins, jadi tidak bisa ditambah saat aplikasi berjalan. Bila gagal, mod yang disebut di galat dibuang lalu dicoba lagi; bila tetap gagal, mesin terbit tanpa mod. Yang berhasil dicatat di `assets/native-mods/compiled.txt`. Mod mati sampai dinyalakan.
++Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-mixins, yang repositorinya tidak bisa diunduh lagi), lalu dikompilasi ke dalam pustaka mesin, jadi tidak bisa ditambah saat aplikasi berjalan. Yang didukung: jenis `HEAD` (juga `cancellable`), `RETURN`, `MODIFY_ARG`, `[[crate]]`, dan folder `data/`; selain itu build menolak mod tersebut. Setelah mengubah skrip itu, naikkan `revision`. Bila gagal, mod yang disebut di galat dibuang lalu dicoba lagi; bila tetap gagal, mesin terbit tanpa mod. Yang berhasil dicatat di `assets/native-mods/compiled.txt`. Mod mati sampai dinyalakan.
+ 
+ ### Kalau build gagal
+ 
+diff --git a/horizon-engine.properties b/horizon-engine.properties
+index c2dc200d90c4dd8078adf6b114cf932d687ec983..93deba3f35c65a5da2a945232194fdabb32ad38b 100644
+--- a/horizon-engine.properties
++++ b/horizon-engine.properties
+@@ -14,7 +14,7 @@ ndk=28.2.13676358
+ release_repo=ItsVynzzzz/AmberLauncher
+ 
+ # Dinaikkan bila skrip build berubah tanpa mengubah commit atau patch, supaya mesin dibangun ulang.
+-revision=1
++revision=2
+ 
+ # Mod bawaan: dikompilasi ke dalam pustaka mesin oleh build ini. Mod yang gagal dibuang sendiri dan lognya ikut di
+ # Release (mod-log.txt). Tidak dimasukkan karena arsipnya tanpa lisensi: veinminer appleskin rightharvest customhud
+diff --git a/scripts/amber-mixins.py b/scripts/amber-mixins.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d8bcd122e3f6f63cd768a1b382b611837904f91c
+--- /dev/null
++++ b/scripts/amber-mixins.py
+@@ -0,0 +1,492 @@
++#!/usr/bin/env python3
++"""Pemasang mod native Amber: menyisipkan bundel mod (horizon-mixin.toml) ke sumber mesin sebelum dikompilasi.
++
++    amber-mixins.py SOURCE MODS
++
++SOURCE adalah salinan kerja sumber mesin (diubah di tempat), MODS berisi <mod>/horizon-mixin.toml yang sudah
++disesuaikan packaging/android/native_mod_adapt.py milik sumber. Tulisan sendiri, hanya pustaka standar Python:
++membaca manifes yang terbuka di bundel dan menyunting teks Rust. Yang didukung: [[crate]], [[module]],
++[[injection]] HEAD (biasa dan cancellable), RETURN, MODIFY_ARG, hook bernama (fungsi native_<hook>), dan
++[[bridge]] GET (hanya diperiksa bahwa pengaksesnya sudah ada). Apa pun yang lain menghentikan dengan galat yang
++menyebut modnya, supaya build bisa membuang mod itu saja.
++"""
++import functools
++import pathlib
++import re
++import shutil
++import sys
++import tomllib
++
++
++class MixinError(Exception):
++    pass
++
++
++TOKEN = re.compile(
++    r"""(?P<line>//[^\n]*)
++      |(?P<block>/\*)
++      |(?<![A-Za-z0-9_])(?:br|cr|r)(?P<hashes>\#*)"
++      |(?P<string>"(?:\\.|[^"\\])*")
++      |(?P<char>'(?:\\(?:u\{[0-9a-fA-F_]+\}|x[0-9a-fA-F]{2}|.)|[^\\'\n])')""",
++    re.S | re.X,
++)
++
++
++def spaces(part):
++    return re.sub(r"[^\n]", " ", part)
++
++
++@functools.lru_cache(maxsize=256)
++def mask(text):
++    """Teks sepanjang aslinya dengan isi komentar, string, dan char diganti spasi (baris baru tetap)."""
++    out, done = [], 0
++    at = 0
++    while m := TOKEN.search(text, at):
++        a, b = m.start(), m.end()
++        if m.group("line") is not None:
++            keep = (a, b)
++        elif m.group("block") is not None:
++            depth = 1
++            for edge in re.compile(r"/\*|\*/").finditer(text, b):
++                depth += 1 if edge.group() == "/*" else -1
++                if not depth:
++                    b = edge.end()
++                    break
++            keep = (a, b)
++        elif m.group("hashes") is not None:
++            end = text.find('"' + m.group("hashes"), b)
++            if end < 0:
++                raise MixinError("string mentah tidak ditutup")
++            keep = (b, end)
++            b = end + 1 + len(m.group("hashes"))
++        else:
++            keep = (a + 1, b - 1)
++        out.append(text[done:keep[0]])
++        out.append(spaces(text[keep[0]:keep[1]]))
++        done, at = keep[1], b
++    out.append(text[done:])
++    return "".join(out)
++
++
++@functools.lru_cache(maxsize=256)
++def pairs(masked):
++    """Posisi kurung buka -> kurung tutup."""
++    found, stacks = {}, {"{": [], "(": [], "[": []}
++    for m in re.finditer(r"[{}()\[\]]", masked):
++        c = m.group()
++        if c in stacks:
++            stacks[c].append(m.start())
++        else:
++            stack = stacks[{"}": "{", ")": "(", "]": "["}[c]]
++            if stack:
++                found[stack.pop()] = m.start()
++    return found
++
++
++def closing(masked, at):
++    """Indeks penutup pasangan kurung yang dibuka di `at`."""
++    try:
++        return pairs(masked)[at]
++    except KeyError:
++        raise MixinError("kurung tidak berpasangan") from None
++
++
++def skip_angles(masked, i):
++    depth = 0
++    while i < len(masked):
++        if masked[i] == "<":
++            depth += 1
++        elif masked[i] == ">" and masked[i - 1] != "-":
++            depth -= 1
++            if depth == 0:
++                return i + 1
++        i += 1
++    raise MixinError("generik tidak ditutup")
++
++
++@functools.lru_cache(maxsize=512)
++def blocks(masked, keyword):
++    """(awal, kurung buka, kurung tutup, kepala) tiap blok `impl ...` atau `mod x`."""
++    found = []
++    for m in re.finditer(r"(?m)^[ \t]*(?:(?:pub(?:\([^)]*\))?|unsafe)[ \t]+)*" + keyword + r"\b", masked):
++        i = m.end()
++        depth = 0
++        while i < len(masked):
++            c = masked[i]
++            if c in "([":
++                depth += 1
++            elif c in ")]":
++                depth -= 1
++            elif depth == 0 and c in "{;":
++                break
++            i += 1
++        if i < len(masked) and masked[i] == "{":
++            found.append((m.start(), i, closing(masked, i), masked[m.end():i]))
++    return found
++
++
++def impl_type(head):
++    """(nama tipe yang di-impl-kan, nama trait atau None), tanpa jalur dan generik."""
++    head = head.strip()
++    if head.startswith("<"):
++        head = head[skip_angles(head, 0):].strip()
++    head = re.split(r"\bwhere\b", head)[0]
++    parts = re.split(r"\bfor\b(?!\s*<)", head)
++    trait = parts[0].split("<")[0].strip().split("::")[-1] if len(parts) > 1 else None
++    name = parts[-1].strip().lstrip("&")
++    name = name.split("<")[0].strip()
++    return name.split("::")[-1], trait
++
++
++class Fn:
++    def __init__(self, brace, end, ret):
++        self.brace, self.end, self.ret = brace, end, ret
++
++
++def find_fns(text, owner, name):
++    masked = mask(text)
++    impls = blocks(masked, "impl")
++    mods = blocks(masked, "mod")
++    traits = blocks(masked, "trait")
++    found = []
++    for m in re.finditer(r"\bfn\s+" + re.escape(name) + r"\b", masked):
++        inside = [b for b in impls if b[1] < m.start() < b[2]]
++        if owner:
++            if not inside:
++                continue
++            wanted, _, wanted_trait = owner.partition(" as ")
++            if impl_type(inside[-1][3]) != (wanted, wanted_trait or None):
++                continue
++            outer = inside[-1][1]
++        else:
++            if inside or any(b[1] < m.start() < b[2] for b in traits):
++                continue
++            outer = -1
++        # Fungsi di dalam fungsi lain bukan sasaran: kedalaman kurung harus tepat satu di bawah blok pemiliknya.
++        between = masked[outer + 1:m.start()]
++        enclosing_mods = [b for b in mods if b[1] < m.start() < b[2]]
++        if owner:
++            if between.count("{") != between.count("}"):
++                continue
++        elif between.count("{") - between.count("}") != len(enclosing_mods):
++            continue
++        if enclosing_mods:
++            if any("test" in text[max(0, b[0] - 80):b[0]] for b in enclosing_mods):
++                continue
++            raise MixinError(f"{name} ada di modul sebaris, belum didukung")
++        i = m.end()
++        while masked[i].isspace():
++            i += 1
++        if masked[i] == "<":
++            i = skip_angles(masked, i)
++        while masked[i] != "(":
++            i += 1
++        i = closing(masked, i) + 1
++        depth, j = 0, i
++        while j < len(masked):
++            c = masked[j]
++            if c in "([":
++                depth += 1
++            elif c in ")]":
++                depth -= 1
++            elif depth == 0 and c in "{;":
++                break
++            j += 1
++        if masked[j] != "{":
++            continue
++        tail = re.split(r"\bwhere\b", text[i:j])[0].strip()
++        ret = tail[2:].strip() if tail.startswith("->") else ""
++        found.append(Fn(j, closing(masked, j), ret))
++    return found
++
++
++def crate_dir(source, crate):
++    if crate in ("horizon_client", "horizon_client_lib"):
++        return source / "crates/horizon-client/src"
++    path = source / "crates" / crate.replace("_", "-") / "src"
++    if not path.is_dir():
++        raise MixinError(f"crate {crate} tidak ada")
++    return path
++
++
++def split_target(target):
++    """horizon_x::a::b::Tipe<'_>::fungsi -> (crate, [a, b], pemilik atau None, fungsi).
++
++    `a::<Tipe as Trait>::fungsi` menghasilkan pemilik "Tipe as Trait"."""
++    trait = None
++    if m := re.match(r"^(.*?)::<(.+) as ([\w:]+(?:<.*>)?)>::(\w+)$", target):
++        prefix, kind, trait, name = m.groups()
++        target = f"{prefix}::{kind.split('<')[0]}::{name}"
++        trait = trait.split("<")[0].split("::")[-1]
++    flat = target
++    while flat != (flat := re.sub(r"<[^<>]*>", "", flat)):
++        pass
++    if "<" in flat or " " in flat:
++        raise MixinError(f"bentuk sasaran belum didukung: {target}")
++    parts = flat.split("::")
++    crate, rest, name = parts[0], parts[1:-1], parts[-1]
++    owner = rest.pop() if rest and rest[-1][:1].isupper() else None
++    if trait:
++        owner = f"{owner} as {trait}"
++    return crate, rest, owner, name
++
++
++def module_file(root, crate, modules):
++    if not modules:
++        return root / ("client_lib.rs" if crate == "horizon_client_lib" else "lib.rs")
++    base = root.joinpath(*modules)
++    for candidate in (base.with_suffix(".rs"), base / "mod.rs"):
++        if candidate.is_file():
++            return candidate
++    return None
++
++
++def locate(source, target):
++    """Berkas dan nama fungsi sasaran; mencari di seluruh crate bila tidak ada di berkas modulnya."""
++    crate, modules, owner, name = split_target(target)
++    root = crate_dir(source, crate)
++    first = module_file(root, crate, modules)
++    if first and first.is_file() and find_fns(first.read_text(encoding="utf-8"), owner, name):
++        return first, owner, name
++    hits = []
++    for path in sorted(root.rglob("*.rs")):
++        if "amber_mods" in path.parts:
++            continue
++        text = path.read_text(encoding="utf-8")
++        if re.search(r"\bfn\s+" + re.escape(name) + r"\b", text) and find_fns(text, owner, name):
++            hits.append(path)
++    if len(hits) != 1:
++        raise MixinError(f"sasaran {target}: {len(hits)} berkas cocok")
++    return hits[0], owner, name
++
++
++def hook_target(source, hook):
++    name = f"native_{hook}"
++    pattern = re.compile(r"\bfn\s+" + name + r"\b")
++    hits = [p for p in sorted((source / "crates").rglob("*.rs"))
++            if "amber_mods" not in p.parts and (t := p.read_text(encoding="utf-8")) and pattern.search(t)
++            and pattern.search(mask(t))]
++    if len(hits) != 1:
++        raise MixinError(f"hook {hook}: {len(hits)} berkas mendefinisikan {name}")
++    text = hits[0].read_text(encoding="utf-8")
++    for owner in (None, "Game"):
++        if find_fns(text, owner, name):
++            return hits[0], owner, name
++    raise MixinError(f"hook {hook}: {name} tidak ditemukan")
++
++
++def slug(value):
++    return re.sub(r"[^A-Za-z0-9_]", "_", value)
++
++
++def entry_function(text, wanted):
++    """(nama, posisi `fn`) fungsi tingkat atas pertama di berkas pembantu yang jumlah parameternya `wanted`."""
++    masked = mask(text)
++    for m in re.finditer(r"\bfn\s+(\w+)", masked):
++        before = masked[:m.start()]
++        if before.count("{") != before.count("}"):
++            continue
++        i = m.end()
++        while masked[i].isspace():
++            i += 1
++        if masked[i] == "<":
++            i = skip_angles(masked, i)
++        while masked[i] != "(":
++            i += 1
++        end = closing(masked, i)
++        # Koma di dalam generik (HashMap<A, B>) bukan pemisah parameter: kosongkan isinya dulu.
++        params = masked[i + 1:end].replace("->", "  ")
++        previous = None
++        while previous != params:
++            previous, params = params, re.sub(r"<[^<>]*>", "_", params)
++        probe = "(" + params + ")"
++        if len(split_args(probe, probe, 1, len(probe) - 1)) == wanted:
++            return m.group(1), m.start()
++    raise MixinError(f"tidak ada fungsi dengan {wanted} parameter")
++
++
++def declare(target_file, mod_id, name, source_file, visibility=""):
++    """Menyalin source_file ke sebelah target_file dan mendaftarkannya sebagai modul anak."""
++    folder = target_file.parent / "amber_mods" / mod_id
++    folder.mkdir(parents=True, exist_ok=True)
++    copy = folder / f"{name}__{target_file.stem}.rs"
++    shutil.copyfile(source_file, copy)
++    relative = copy.relative_to(target_file.parent).as_posix()
++    with target_file.open("a", encoding="utf-8") as out:
++        out.write(f'\n#[path = "{relative}"]\n{visibility + " " if visibility else ""}mod {name};\n')
++    return copy
++
++
++def call_args(injection, value=None):
++    args = []
++    for binding in injection.get("bindings", []):
++        expr = binding["value"]
++        if "$value" in expr:
++            if value is None:
++                raise MixinError("$value dipakai di luar RETURN/MODIFY_ARG")
++            expr = expr.replace("$value", value)
++        args.append(expr)
++    return ", ".join(args)
++
++
++def split_args(masked, text, start, end):
++    spans, depth, last = [], 0, start
++    for i in range(start, end):
++        c = masked[i]
++        if c in "([{":
++            depth += 1
++        elif c in ")]}":
++            depth -= 1
++        elif c == "," and depth == 0:
++            spans.append((last, i))
++            last = i + 1
++    if text[last:end].strip():
++        spans.append((last, end))
++    return spans
++
++
++def modify_arg(text, fn, injection, helper):
++    masked = mask(text)
++    selector = injection["selector"]
++    pattern = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(selector) + r"\s*\(")
++    hits = list(pattern.finditer(masked, fn.brace, fn.end))
++    if len(hits) < injection.get("require", 1):
++        raise MixinError(f"MODIFY_ARG {selector}: hanya {len(hits)} panggilan")
++    if "ordinal" in injection:
++        hits = [hits[injection["ordinal"]]]
++    for hit in reversed(hits):
++        opening = hit.end() - 1
++        spans = split_args(masked, text, opening + 1, closing(masked, opening))
++        a, b = spans[injection["argument"]]
++        original = text[a:b].strip()
++        lead = text[a:b][: len(text[a:b]) - len(text[a:b].lstrip())]
++        text = f"{text[:a]}{lead}{helper}({call_args(injection, original)}){text[b:]}"
++    return text
++
++
++def apply(source, mods):
++    bundles = []
++    for manifest in sorted(mods.glob("*/horizon-mixin.toml")):
++        data = tomllib.loads(manifest.read_text(encoding="utf-8"))
++        known = {"mod", "compatibility", "module", "injection", "bridge", "crate"}
++        extra = set(data) - known
++        if extra:
++            raise MixinError(f"mod {manifest.parent.name}: bagian manifes belum didukung: {sorted(extra)}")
++        bundles.append((data.get("mod", {}).get("priority", 1000), manifest.parent.name, manifest.parent, data))
++    bundles.sort(key=lambda b: (b[0], b[1]))
++
++    planned = {}  # (berkas, pemilik, fungsi) -> [(prioritas, urutan, injeksi, modul pembantu, mod)]
++    order = 0
++    for priority, mod_id, folder, data in bundles:
++        try:
++            for crate in data.get("crate", []):
++                origin = folder / crate["path"]
++                package = tomllib.loads((origin / "Cargo.toml").read_text(encoding="utf-8"))["package"]["name"]
++                dest = f"amber-mod-{mod_id}-{crate['id']}"
++                shutil.copytree(origin, source / "crates" / dest)
++                users = ["horizon-client", crate.get("dependent", "horizon-client")]
++                for user in dict.fromkeys(users):
++                    manifest = source / "crates" / user / "Cargo.toml"
++                    text = manifest.read_text(encoding="utf-8")
++                    line = f'{package} = {{ path = "../{dest}" }}\n'
++                    text, count = re.subn(r"(?m)^\[dependencies\]\n", lambda m: m.group(0) + line, text, count=1)
++                    if not count:
++                        raise MixinError(f"{user}/Cargo.toml tidak punya [dependencies]")
++                    manifest.write_text(text, encoding="utf-8")
++            if (folder / "data").is_dir():
++                # Dibaca modul lewat horizon_client::native_data!(id, berkas).
++                shutil.copytree(folder / "data", source / "native-data" / data["mod"]["id"], dirs_exist_ok=True)
++            for module in data.get("module", []):
++                target = source / module["file"]
++                if not target.is_file():
++                    raise MixinError(f"modul {module['name']}: {module['file']} tidak ada")
++                declare(target, mod_id, module["name"], folder / module["source"], module.get("visibility", ""))
++            for bridge in data.get("bridge", []):
++                if bridge["kind"] != "GET":
++                    raise MixinError(f"bridge {bridge['kind']} belum didukung")
++                crate, _, _, _ = split_target(bridge["target"] + "::x")
++                pattern = re.compile(r"pub fn " + re.escape(bridge["member"]) + r"\(&self\)")
++                if not any(pattern.search(p.read_text(encoding="utf-8")) for p in crate_dir(source, crate).rglob("*.rs")):
++                    raise MixinError(f"bridge {bridge['id']}: pengakses {bridge['member']} tidak ada di sumber")
++            for injection in data.get("injection", []):
++                order += 1
++                if injection["kind"] not in ("HEAD", "RETURN", "MODIFY_ARG"):
++                    raise MixinError(f"jenis {injection['kind']} belum didukung")
++                if injection["kind"] == "RETURN" and injection.get("cancellable"):
++                    raise MixinError("RETURN cancellable belum didukung")
++                if "hook" in injection:
++                    path, owner, name = hook_target(source, injection["hook"])
++                else:
++                    path, owner, name = locate(source, injection["target"])
++                helper = f"amber_{slug(mod_id)}_{slug(injection['id'])}"
++                copy = declare(path, mod_id, helper, folder / injection["helper"])
++                code = copy.read_text(encoding="utf-8")
++                # Di jalur `super::`/`self::`, pembantu menganggap dirinya berada di modul sasaran.
++                masked = mask(code)
++                for m in reversed(list(re.finditer(r"(?<![A-Za-z0-9_:])(super|self)::", masked))):
++                    code = code[:m.start()] + ("super::super::" if m.group(1) == "super" else "super::") + code[m.end():]
++                entry, at = entry_function(code, len(injection.get("bindings", [])))
++                head = re.sub(r"pub(?:\([^)]*\))?\s+$", "", code[:at])
++                code = head + "pub(super) " + code[at:]
++                # Pembantu ditulis seolah berada di modul sasarannya, jadi nama-nama di sana harus terlihat.
++                attrs = re.match(r"(?:[ \t]*(?://[^\n]*)?\n)*(?:#!\[[^\n]*\]\n)*", code).end()
++                code = code[:attrs] + "#[allow(unused_imports)]\nuse super::*;\n" + code[attrs:]
++                copy.write_text(code, encoding="utf-8")
++                rank = injection.get("priority", priority)
++                planned.setdefault((path, owner, name), []).append(
++                    (rank, order, injection, f"{helper}::{entry}", mod_id))
++        except (MixinError, KeyError, OSError, IndexError) as error:
++            raise MixinError(f"mod {mod_id}: {error}") from error
++
++    total = 0
++    for (path, owner, name), injections in planned.items():
++        injections.sort(key=lambda item: (item[0], item[1]))
++        blame = injections[0][4]  # mod yang disebut di galat: yang sedang dipasang, supaya yang lain tidak ikut dibuang
++        try:
++            text = path.read_text(encoding="utf-8")
++            count = len(find_fns(text, owner, name))
++            if not count:
++                raise MixinError("fungsi tidak ditemukan")
++            # Dari belakang supaya posisi yang lebih awal tidak bergeser (varian cfg dari fungsi yang sama).
++            for index in range(count - 1, -1, -1):
++                for _, _, injection, helper, blame in injections:
++                    if injection["kind"] == "MODIFY_ARG":
++                        text = modify_arg(text, find_fns(text, owner, name)[index], injection, helper)
++                fn = find_fns(text, owner, name)[index]
++                head, tail = [], []
++                for _, _, injection, helper, blame in injections:
++                    kind = injection["kind"]
++                    if kind == "HEAD" and injection.get("cancellable"):
++                        head.append(f"if let ::core::ops::ControlFlow::Break(__amber_break) = "
++                                    f"{helper}({call_args(injection)}) {{ return __amber_break; }}")
++                    elif kind == "HEAD":
++                        head.append(f"{helper}({call_args(injection)});")
++                    elif kind == "RETURN":
++                        tail.append(f"let __amber_value = {helper}({call_args(injection, '__amber_value')});")
++                body = text[fn.brace + 1:fn.end]
++                if tail:
++                    typed = f"-> {fn.ret} " if fn.ret and "&" not in fn.ret and "'" not in fn.ret \
++                        and not fn.ret.startswith("impl ") else ""
++                    body = (f"\n#[allow(clippy::redundant_closure_call)]\nlet __amber_value = (|| {typed}{{{body}}})();\n"
++                            + "\n".join(tail) + "\n__amber_value\n")
++                if head:
++                    body = "\n" + "\n".join(head) + "\n" + body
++                text = text[:fn.brace + 1] + body + text[fn.end:]
++            path.write_text(text, encoding="utf-8")
++            total += len(injections)
++        except (MixinError, KeyError, IndexError) as error:
++            raise MixinError(f"mod {blame}: {path.relative_to(source)} {name}: {error}") from error
++    return len(bundles), total
++
++
++def main():
++    source, mods = pathlib.Path(sys.argv[1]).resolve(), pathlib.Path(sys.argv[2]).resolve()
++    try:
++        count, injections = apply(source, mods)
++    except MixinError as error:
++        sys.exit(f"error: {error}")
++    print(f"amber-mixins: {count} mod, {injections} kaitan terpasang")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/scripts/build-horizon-engine.sh b/scripts/build-horizon-engine.sh
+index a6195866b8ee321c939bc97bb97c1c3e14dd31d2..a79ae1899315d14cb973a4547d16c2e760baa324 100755
+--- a/scripts/build-horizon-engine.sh
++++ b/scripts/build-horizon-engine.sh
+@@ -72,7 +72,7 @@ NDK_VERSION="$(prop ndk)"
+ NDK_VERSION="${NDK_VERSION:-28.2.13676358}"
+ 
+ # Starling: mod native (id folder di native-mods/ pada sumber) yang dikompilasi ke dalam pustaka mesin oleh build ini,
+-# lewat horizon-mixins seperti native_build.sh milik sumber (docs/rust-engine.md). Dipisah spasi atau koma. Kosong =
++# disisipkan oleh scripts/amber-mixins.py (docs/rust-engine.md). Dipisah spasi atau koma. Kosong =
+ # pustaka tanpa mod. Tanpa ini mod bawaan Starling tidak ada di pustakanya: build_apk.py hanya menjalankan `cargo ndk`.
+ NATIVE_MODS=""
+ if [ "$ENGINE_NAME" = starling ]; then
+@@ -365,10 +365,9 @@ if [ "$LAYOUT" = starling ]; then
+ fi
+ 
+ # ---- 2b. Mod native (hanya Starling) ----
+-# Sama dengan packaging/android/native_build.sh milik sumber, yang dipakai CI-nya untuk APK Dev "dengan mod bawaan":
+-# bundel di native-mods/<id>/mixins/<id> disisipkan ke kode game oleh horizon-mixins, lalu pustaka dikompilasi dari
+-# hasilnya. Bedanya, sumbernya adalah sumber yang SUDAH diberi perubahan Amber (native_build.sh membaca commit bersih),
+-# dan hasilnya tidak menjadi APK melainkan pustaka yang dikemas seperti biasa.
++# Bundel di native-mods/<id>/mixins/<id> disisipkan ke SALINAN sumber (yang sudah diberi perubahan Amber) oleh
++# scripts/amber-mixins.py, lalu pustaka dikompilasi dari salinan itu. Alat sumber (horizon-mixins) tidak dipakai:
++# repositorinya tidak bisa diunduh lagi.
+ TARGET_DIR="$WORK/target"
+ [ -z "${HORIZON_ENGINE_JOBS:-}" ] || export CARGO_BUILD_JOBS="$HORIZON_ENGINE_JOBS"
+ MIN_SDK=26
+@@ -393,45 +392,18 @@ compile_starling() {
+ # Menyusun mod native ke salinan sumber lalu mengompilasinya. Dipanggil di dalam `if`, jadi `set -e` tidak berlaku di
+ # sini: tiap langkah yang bisa gagal diakhiri `|| return 1`. Gagal = pemanggil membangun tanpa mod (tidak fatal).
+ native_mods_build() {
+-  local rev git_url work stage mods tools id bundle manifest lib_line lib_attr
+-  rev="$(sed -n 's/^MIXINS_REV=\([0-9a-f]\{40\}\).*/\1/p' "$SRC/packaging/android/native_build.sh" | head -n 1)"
+-  git_url="$(sed -n 's|^MIXINS_GIT=\(https://[^ ]*\).*|\1|p' "$SRC/packaging/android/native_build.sh" | head -n 1)"
+-  [[ $rev =~ ^[0-9a-f]{40}$ && -n $git_url ]] \
+-    || { echo "native_mods: MIXINS_REV atau MIXINS_GIT tidak terbaca dari packaging/android/native_build.sh."; return 1; }
++  local work mods id bundle
+   [ -f "$SRC/packaging/android/native_mod_adapt.py" ] \
+     || { echo "native_mods: packaging/android/native_mod_adapt.py tidak ada di sumber."; return 1; }
+-  tools="$WORK/mixins-tools"
+   work="$WORK/native-src"
+-  stage="$WORK/native-stage"
+   mods="$WORK/native-mods"
+-  rm -rf "$work" "$stage" "$mods"
++  rm -rf "$work" "$mods"
+   mkdir -p "$work" "$mods"
+ 
+-  if [ ! -x "$tools/bin/horizon-mixins" ]; then
+-    logged cargo install --locked --git "$git_url" --rev "$rev" --root "$tools" horizon-mixins-cli || return 1
+-  fi
+-  [ -x "$tools/bin/horizon-mixins" ] || { echo "native_mods: horizon-mixins tidak terpasang."; return 1; }
+-
+-  # Sumber (dengan perubahan Amber) tanpa .git dan tanpa tautan: horizon-mixins menolak tautan.
++  # Mod disisipkan ke salinan; sumber aslinya tetap bersih untuk cadangan tanpa mod.
+   (cd "$SRC" && tar --exclude=./.git --exclude=./target -cf - .) | tar -xf - -C "$work" || return 1
+-  find "$work" -type l -delete
+   printf '%s\n' "$COMMIT" > "$work/.horizon-revision"
+ 
+-  # Modul game dikompilasi oleh dua crate (biner horizon-client dan horizon-android lewat android_lib.rs), dan
+-  # horizon-mixins menolak tujuan modul yang dicapai lewat dua nama: selama merencanakan, pustaka horizon-android
+-  # berupa berkas kosong dan lib.rs kehilangan atribut bersyaratnya (tidak berpengaruh di Android).
+-  manifest=crates/horizon-android/Cargo.toml
+-  lib_line='path = "../horizon-client/src/android_lib.rs"'
+-  grep -qxF "$lib_line" "$work/$manifest" \
+-    || { echo "native_mods: $manifest tidak lagi berisi: $lib_line"; return 1; }
+-  sed -i 's|^path = "../horizon-client/src/android_lib.rs"$|path = "plan-stub.rs"|' "$work/$manifest" || return 1
+-  : > "$work/crates/horizon-android/plan-stub.rs"
+-  lib_attr='#![cfg_attr(not(target_os = "android"), forbid(unsafe_code))]'
+-  grep -qxF "$lib_attr" "$work/crates/horizon-client/src/lib.rs" \
+-    || { echo "native_mods: crates/horizon-client/src/lib.rs tidak lagi berisi: $lib_attr"; return 1; }
+-  grep -vxF "$lib_attr" "$work/crates/horizon-client/src/lib.rs" > "$WORK/native-lib.rs" || return 1
+-  cp "$WORK/native-lib.rs" "$work/crates/horizon-client/src/lib.rs" || return 1
+-
+   # Bundel, tiap satu dipatok ke commit yang dibangun (commit Starling bukan commit Horizon).
+   for id in $NATIVE_TRY; do
+     bundle="$SRC/native-mods/$id/mixins/$id"
+@@ -440,18 +412,15 @@ native_mods_build() {
+     cp -r "$bundle" "$mods/$id" || return 1
+     sed -i -E "s|^horizon_revision = \"[0-9a-f]*\"|horizon_revision = \"$COMMIT\"|" "$mods/$id/horizon-mixin.toml" || return 1
+   done
+-  python3 "$SRC/packaging/android/native_mod_adapt.py" "$work" "$mods" || return 1
+-
+-  logged cargo fetch --locked --manifest-path "$work/Cargo.toml" || return 1
+-  logged "$tools/bin/horizon-mixins" apply --workspace "$work" --mods "$mods" --out "$stage" || return 1
+-  # Manifest horizon-android kembali membangun android_lib.rs.
+-  cp "$SRC/$manifest" "$stage/$manifest" || return 1
++  # Penyesuaian manifes milik sumber, lalu penyisipan. Galatnya masuk log supaya mod penyebabnya bisa dibuang.
++  logged python3 "$SRC/packaging/android/native_mod_adapt.py" "$work" "$mods" || return 1
++  logged python3 -I "$ROOT/scripts/amber-mixins.py" "$work" "$mods" || return 1
+ 
+   rm -f "$LIB"
+   # Batas waktu: harus tersisa cukup untuk membangun mesin tanpa mod di dalam batas 120 menit job.
+   COMPILE_LIMIT=$((4500 - (SECONDS - STARTED)))
+   [ "$COMPILE_LIMIT" -gt 600 ] || { echo "native_mods: waktu tidak cukup untuk mencoba lagi."; return 1; }
+-  compile_starling "$stage" "$COMPILE_LIMIT" || return 1
++  compile_starling "$work" "$COMPILE_LIMIT" || return 1
+   [ -f "$LIB" ] || { echo "native_mods: kompilasi selesai tetapi pustaka tidak ada: $LIB"; return 1; }
+   return 0
+ }
+@@ -482,7 +451,7 @@ mod_suspects() {
+   errors="$(tail -n "+$1" "$PHASE_LOG" | sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' | { grep -E -A12 '^(error|Error)|E_[A-Z_]+' || true; })"
+   [ -n "$errors" ] || return 0
+   for id in $NATIVE_TRY; do
+-    if grep -qE -- "(mods/|mixins/|mod [\`'\"]?)$id([/\`'\":. ]|\$)|(^|[\`'\"[( ])$id(/[a-z0-9_-]+|[]\`'\"]|: )" <<< "$errors"; then
++    if grep -qE -- "(mods/|mixins/|mod [\`'\"]?)$id([/\`'\":.,; ]|\$)|(^|[\`'\"[( ])$id(/[a-z0-9_-]+|[]\`'\"]|: )|amber_${id}_[A-Za-z0-9_]*::" <<< "$errors"; then
+       printf '%s ' "$id"
+       continue
+     fi
+@@ -501,7 +470,7 @@ NATIVE_STATE="tidak diminta"
+ NATIVE_NOTE=""
+ LIB_BUILT=0
+ if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS" ]; then
+-  phase 02b-mod-native "2b/6 Kompilasi mesin dengan mod native di dalamnya (horizon-mixins)"
++  phase 02b-mod-native "2b/6 Kompilasi mesin dengan mod bawaan di dalamnya"
+   echo "Mod native diminta: $NATIVE_MODS"
+   NATIVE_TRY="$NATIVE_MODS"
+   for attempt in 1 2 3 4 5 6; do
+# FIN part=1/1 files=15

@@ -1,0 +1,57 @@
+# judul: Mode Desktop: Terminal rasa asli, taskbar Liquid Glass, dan menu Mulai tanpa keyboard otomatis
+[id]
++ Terminal baru di Mode Desktop: klik ikon terminal di taskbar (atau klik kanan desktop lalu Terminal). Rasanya seperti terminal sungguhan: pindah folder (cd, ls, tree), pipa (|), && dan ||, pengalihan (> dan >>), * untuk banyak berkas, riwayat dengan panah atas atau bawah (atau !!), dan Tab untuk melengkapi. Ketik help untuk daftar perintah.
++ Perintah yang tersambung ke launcher: launch (jalankan instance), instances, open (settings, tasks, mods, accounts), top, ps, free, df, dan neofetch. Ada juga beberapa kejutan tersembunyi, silakan cari sendiri.
++ Terminal ini simulasi dan aman: tidak membuka shell sungguhan, tidak menyentuh berkas HP, dan tidak memakai jaringan.
++ Tombol bantu Tab, Up, Down, Ctrl+C, dan Clear untuk layar sentuh. Dengan keyboard fisik, Ctrl+C dan Ctrl+L juga bekerja.
+~ Taskbar kini ikut gaya Liquid Glass seperti menu Mulai dan jendela. Bila gaya lain dipilih, tampilannya tetap polos seperti biasa.
+~ Membuka menu Mulai tidak lagi memunculkan keyboard layar secara otomatis. Ketuk kolom cari bila ingin mengetik.
+[en]
++ New Terminal in Desktop mode: click the terminal icon in the taskbar (or right-click the desktop, then Terminal). It feels like a real terminal: change folders (cd, ls, tree), pipes (|), && and ||, redirects (> and >>), * for many files, history with the up and down arrows (or !!), and Tab to complete. Type help for the list of commands.
++ Commands connected to the launcher: launch (start an instance), instances, open (settings, tasks, mods, accounts), top, ps, free, df, and neofetch. There are also a few hidden surprises, go find them yourself.
++ This terminal is a safe simulation: it does not open a real shell, does not touch your phone's files, and does not use the network.
++ Helper buttons Tab, Up, Down, Ctrl+C and Clear for touch screens. With a physical keyboard, Ctrl+C and Ctrl+L work too.
+~ The taskbar now follows the Liquid Glass style like the Start menu and windows. With any other style it stays plain as before.
+~ Opening the Start menu no longer brings up the on-screen keyboard automatically. Tap the search box when you want to type.
+[es]
++ Nuevo Terminal en el modo escritorio: haz clic en el icono de terminal de la barra de tareas (o clic derecho en el escritorio y luego Terminal). Se siente como un terminal de verdad: cambiar de carpeta (cd, ls, tree), tuberías (|), && y ||, redirecciones (> y >>), * para varios archivos, historial con las flechas arriba y abajo (o !!) y Tab para autocompletar. Escribe help para ver la lista de comandos.
++ Comandos conectados con el launcher: launch (iniciar una instancia), instances, open (settings, tasks, mods, accounts), top, ps, free, df y neofetch. También hay algunas sorpresas escondidas, búscalas tú mismo.
++ Este terminal es una simulación segura: no abre un shell real, no toca los archivos del teléfono y no usa la red.
++ Botones de ayuda Tab, Up, Down, Ctrl+C y Clear para pantallas táctiles. Con teclado físico, Ctrl+C y Ctrl+L también funcionan.
+~ La barra de tareas ahora sigue el estilo Liquid Glass como el menú Inicio y las ventanas. Con cualquier otro estilo se ve lisa como antes.
+~ Abrir el menú Inicio ya no muestra el teclado en pantalla automáticamente. Toca el cuadro de búsqueda cuando quieras escribir.
+[fil]
++ Bagong Terminal sa Desktop mode: i-click ang terminal icon sa taskbar (o i-right-click ang desktop at piliin ang Terminal). Pakiramdam ay totoong terminal: lumipat ng folder (cd, ls, tree), pipe (|), && at ||, redirect (> at >>), * para sa maraming file, history gamit ang pataas at pababang arrow (o !!), at Tab para mag-complete. I-type ang help para sa listahan ng mga command.
++ Mga command na nakakonekta sa launcher: launch (magsimula ng instance), instances, open (settings, tasks, mods, accounts), top, ps, free, df, at neofetch. May ilan ding nakatagong sorpresa, hanapin mo na lang.
++ Ligtas na simulation ang terminal na ito: hindi ito nagbubukas ng totoong shell, hindi ginagalaw ang mga file ng telepono, at hindi gumagamit ng network.
++ Mga helper button na Tab, Up, Down, Ctrl+C, at Clear para sa touch screen. Sa pisikal na keyboard, gumagana rin ang Ctrl+C at Ctrl+L.
+~ Sumusunod na ngayon ang taskbar sa Liquid Glass style tulad ng Start menu at mga window. Sa ibang style, nananatili itong plain gaya ng dati.
+~ Hindi na awtomatikong lumalabas ang on-screen keyboard kapag binuksan ang Start menu. I-tap ang search box kapag gusto mong mag-type.
+[pt]
++ Novo Terminal no modo desktop: clique no ícone de terminal da barra de tarefas (ou clique com o botão direito na área de trabalho e depois em Terminal). Parece um terminal de verdade: trocar de pasta (cd, ls, tree), pipes (|), && e ||, redirecionamentos (> e >>), * para vários arquivos, histórico com as setas para cima e para baixo (ou !!) e Tab para completar. Digite help para ver a lista de comandos.
++ Comandos ligados ao launcher: launch (iniciar uma instância), instances, open (settings, tasks, mods, accounts), top, ps, free, df e neofetch. Também há algumas surpresas escondidas, procure você mesmo.
++ Este terminal é uma simulação segura: não abre um shell de verdade, não mexe nos arquivos do celular e não usa a rede.
++ Botões de ajuda Tab, Up, Down, Ctrl+C e Clear para telas de toque. Com teclado físico, Ctrl+C e Ctrl+L também funcionam.
+~ A barra de tarefas agora segue o estilo Liquid Glass como o menu Iniciar e as janelas. Com qualquer outro estilo ela continua lisa como antes.
+~ Abrir o menu Iniciar não mostra mais o teclado na tela automaticamente. Toque na caixa de busca quando quiser digitar.
+[th]
++ เทอร์มินัลใหม่ในโหมดเดสก์ท็อป: คลิกไอคอนเทอร์มินัลบนแถบงาน (หรือคลิกขวาที่เดสก์ท็อปแล้วเลือกเทอร์มินัล) ใช้งานรู้สึกเหมือนเทอร์มินัลจริง: เปลี่ยนโฟลเดอร์ (cd, ls, tree), ไปป์ (|), && และ ||, การเปลี่ยนเส้นทาง (> และ >>), * สำหรับหลายไฟล์, ประวัติด้วยปุ่มลูกศรขึ้นหรือลง (หรือ !!) และ Tab เพื่อเติมให้ครบ พิมพ์ help เพื่อดูรายการคำสั่ง
++ คำสั่งที่เชื่อมกับแลนเชอร์: launch (เริ่มอินสแตนซ์), instances, open (settings, tasks, mods, accounts), top, ps, free, df และ neofetch นอกจากนี้ยังมีเซอร์ไพรส์ซ่อนอยู่ ลองหาดูเอง
++ เทอร์มินัลนี้เป็นการจำลองที่ปลอดภัย: ไม่เปิดเชลล์จริง ไม่แตะไฟล์ในมือถือ และไม่ใช้เครือข่าย
++ ปุ่มช่วย Tab, Up, Down, Ctrl+C และ Clear สำหรับหน้าจอสัมผัส เมื่อใช้คีย์บอร์ดจริง Ctrl+C และ Ctrl+L ก็ใช้ได้
+~ แถบงานตอนนี้ตามสไตล์ Liquid Glass เหมือนเมนูเริ่มและหน้าต่าง หากเลือกสไตล์อื่นจะยังเรียบเหมือนเดิม
+~ การเปิดเมนูเริ่มจะไม่เรียกคีย์บอร์ดบนหน้าจอขึ้นมาเองอีกต่อไป แตะช่องค้นหาเมื่ออยากพิมพ์
+[vi]
++ Terminal mới trong chế độ máy tính để bàn: nhấp biểu tượng terminal trên thanh tác vụ (hoặc nhấp chuột phải vào desktop rồi chọn Terminal). Cảm giác như terminal thật: đổi thư mục (cd, ls, tree), pipe (|), && và ||, chuyển hướng (> và >>), * cho nhiều tệp, lịch sử bằng phím mũi tên lên hoặc xuống (hoặc !!) và Tab để hoàn tất. Gõ help để xem danh sách lệnh.
++ Các lệnh kết nối với launcher: launch (chạy một instance), instances, open (settings, tasks, mods, accounts), top, ps, free, df và neofetch. Cũng có vài điều bất ngờ được giấu kín, hãy tự tìm nhé.
++ Terminal này là mô phỏng an toàn: không mở shell thật, không chạm vào tệp trong điện thoại và không dùng mạng.
++ Các nút hỗ trợ Tab, Up, Down, Ctrl+C và Clear cho màn hình cảm ứng. Với bàn phím vật lý, Ctrl+C và Ctrl+L cũng dùng được.
+~ Thanh tác vụ giờ theo kiểu Liquid Glass như menu Start và các cửa sổ. Với kiểu khác, nó vẫn phẳng như trước.
+~ Mở menu Start không còn tự bật bàn phím trên màn hình. Chạm vào ô tìm kiếm khi muốn gõ.
+[zh]
++ 桌面模式新增终端：点击任务栏上的终端图标（或右键点击桌面再选“终端”）。用起来就像真正的终端：切换文件夹（cd、ls、tree）、管道（|）、&& 和 ||、重定向（> 和 >>）、用 * 匹配多个文件、用上下方向键（或 !!）调出历史，以及用 Tab 补全。输入 help 查看命令列表。
++ 与启动器相连的命令：launch（启动实例）、instances、open（settings、tasks、mods、accounts）、top、ps、free、df 和 neofetch。里面还藏着一些小惊喜，自己去找找看吧。
++ 这个终端是安全的模拟：不会打开真正的 shell，不会触碰手机里的文件，也不使用网络。
++ 为触摸屏提供 Tab、Up、Down、Ctrl+C 和 Clear 辅助按钮。使用物理键盘时，Ctrl+C 和 Ctrl+L 也可用。
+~ 任务栏现在和开始菜单、窗口一样支持液态玻璃风格。选择其他风格时，它仍和以前一样是纯色样式。
+~ 打开开始菜单不再自动弹出屏幕键盘。想输入时点击搜索框即可。

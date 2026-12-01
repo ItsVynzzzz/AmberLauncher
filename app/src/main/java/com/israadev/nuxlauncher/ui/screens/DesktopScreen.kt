@@ -3,8 +3,8 @@ package com.israadev.nuxlauncher.ui.screens
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.res.Configuration
 import android.os.BatteryManager
+import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -74,14 +74,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
@@ -101,7 +100,6 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -126,7 +124,9 @@ import com.israadev.nuxlauncher.ui.i18n.Text
 import com.israadev.nuxlauncher.ui.i18n.Toast
 import com.israadev.nuxlauncher.ui.i18n.Tr
 import com.israadev.nuxlauncher.ui.theme.AmberGlassKind
+import com.israadev.nuxlauncher.ui.theme.AmberStyle
 import com.israadev.nuxlauncher.ui.theme.AmberUi
+import com.israadev.nuxlauncher.ui.theme.LocalGlassBackdrop
 import com.israadev.nuxlauncher.ui.theme.NuxColors
 import com.israadev.nuxlauncher.ui.theme.amberGlass
 import java.text.DateFormat
@@ -221,9 +221,13 @@ fun DesktopScreen(
     val taskPos = remember { mutableStateOf<Offset?>(null) }
     var settingsOpen by remember { mutableStateOf(false) }
     val settingsPos = remember { mutableStateOf<Offset?>(null) }
+    var terminalOpen by remember { mutableStateOf(false) }
+    val terminalPos = remember { mutableStateOf<Offset?>(null) }
+    var terminalSession by remember { mutableStateOf<TerminalSession?>(null) }
     var topZ by remember { mutableStateOf(0) }
     var taskZ by remember { mutableStateOf(0) }
     var settingsZ by remember { mutableStateOf(0) }
+    var terminalZ by remember { mutableStateOf(0) }
     fun raiseTask() {
         if (taskZ != topZ || topZ == 0) {
             topZ += 1
@@ -234,6 +238,12 @@ fun DesktopScreen(
         if (settingsZ != topZ || topZ == 0) {
             topZ += 1
             settingsZ = topZ
+        }
+    }
+    fun raiseTerminal() {
+        if (terminalZ != topZ || topZ == 0) {
+            topZ += 1
+            terminalZ = topZ
         }
     }
     var marquee by remember { mutableStateOf<Rect?>(null) }
@@ -253,15 +263,29 @@ fun DesktopScreen(
     }
 
     // Tombol Back sistem menutup menu yang terbuka dulu, lalu jendela yang paling atas, baru keluar seperti biasa.
-    BackHandler(enabled = menu != null || startOpen || clockOpen || taskOpen || settingsOpen) {
-        when {
-            menu != null || startOpen || clockOpen -> closePopups()
-            taskOpen && (!settingsOpen || taskZ > settingsZ) -> taskOpen = false
-            else -> settingsOpen = false
+    BackHandler(enabled = menu != null || startOpen || clockOpen || taskOpen || settingsOpen || terminalOpen) {
+        if (menu != null || startOpen || clockOpen) {
+            closePopups()
+        } else {
+            val tz = if (taskOpen) taskZ else -1
+            val sz = if (settingsOpen) settingsZ else -1
+            val mz = if (terminalOpen) terminalZ else -1
+            when {
+                mz > tz && mz > sz -> terminalOpen = false
+                tz > sz -> taskOpen = false
+                else -> settingsOpen = false
+            }
         }
     }
 
     val ordersState by rememberUpdatedState(ordered)
+    val terminalHost = remember { AndroidTerminalHost(context) { ordersState } }
+    // Sesi terminal baru dibuat saat pertama dibuka (bukan saat Mode Desktop mulai), jadi tidak membebani yang tidak memakainya.
+    fun openTerminal() {
+        if (terminalSession == null) terminalSession = TerminalSession(terminalHost)
+        terminalOpen = true
+        raiseTerminal()
+    }
 
     BoxWithConstraints(
         modifier = modifier
@@ -501,6 +525,56 @@ fun DesktopScreen(
                     )
                 }
             }
+            val termSession = terminalSession
+            if (terminalOpen && termSession != null) {
+                FloatingWindow(
+                    wantedWidth = TerminalWindowWidth,
+                    wantedHeight = TerminalWindowHeight,
+                    screenWidthPx = screenW,
+                    areaHeightPx = screenH - taskbarPx,
+                    pos = terminalPos,
+                    z = terminalZ.toFloat(),
+                    onFocus = { raiseTerminal() },
+                    shift = 0.dp
+                ) { w, h, drag ->
+                    TerminalWindow(
+                        session = termSession,
+                        effects = TerminalEffects(
+                            openUrl = { url -> openTerminalUrl(context, url) },
+                            launch = { id ->
+                                ordersState.firstOrNull { it.id == id }?.let { inst ->
+                                    closePopups()
+                                    selected = setOf(inst.id)
+                                    InstanceManager.selectInstance(inst)
+                                    onPlay(inst)
+                                }
+                            },
+                            openWindow = { target ->
+                                when (target) {
+                                    "settings" -> {
+                                        settingsOpen = true
+                                        raiseSettings()
+                                    }
+                                    "tasks" -> {
+                                        taskOpen = true
+                                        raiseTask()
+                                    }
+                                    "mods" -> onNavigate("mods")
+                                    "accounts" -> onNavigate("accounts")
+                                }
+                            },
+                            exit = {
+                                terminalOpen = false
+                                terminalSession = null
+                            }
+                        ),
+                        width = w,
+                        height = h,
+                        onClose = { terminalOpen = false },
+                        onDrag = drag
+                    )
+                }
+            }
         }
 
         // Taskbar
@@ -511,6 +585,7 @@ fun DesktopScreen(
             clockOpen = clockOpen,
             taskOpen = taskOpen,
             settingsOpen = settingsOpen,
+            terminalOpen = terminalOpen,
             onTaskManager = {
                 closePopups()
                 tipId = null
@@ -525,6 +600,11 @@ fun DesktopScreen(
             },
             onMods = { closePopups(); onNavigate("mods") },
             onAccounts = { closePopups(); onNavigate("accounts") },
+            onTerminal = {
+                closePopups()
+                tipId = null
+                if (terminalOpen) terminalOpen = false else openTerminal()
+            },
             onSettings = {
                 closePopups()
                 tipId = null
@@ -596,6 +676,7 @@ fun DesktopScreen(
                     onChangeWallpaper = onChangeWallpaper,
                     onSettings = { settingsOpen = true; raiseSettings() },
                     onTaskManager = { taskOpen = true; raiseTask() },
+                    onTerminal = { openTerminal() },
                     onExitDesktop = onExitDesktop
                 )
             }
@@ -642,6 +723,7 @@ private fun buildMenuEntries(
     onChangeWallpaper: () -> Unit,
     onSettings: () -> Unit,
     onTaskManager: () -> Unit,
+    onTerminal: () -> Unit,
     onExitDesktop: () -> Unit
 ): List<MenuEntry> = when (menu) {
     is DesktopMenu.ForInstance -> {
@@ -667,6 +749,7 @@ private fun buildMenuEntries(
         MenuItem(Icons.Outlined.Image, "Ganti wallpaper", onClick = onChangeWallpaper),
         MenuSeparator,
         MenuItem(Icons.Outlined.Memory, "Pengelola tugas", onClick = onTaskManager),
+        MenuItem(TerminalIcon, "Terminal", onClick = onTerminal),
         MenuItem(Icons.Outlined.Settings, "Pengaturan", onClick = onSettings),
         MenuItem(Icons.Outlined.Home, "Tampilan biasa", onClick = onExitDesktop)
     )
@@ -830,7 +913,7 @@ private fun palette(loader: String): TilePalette {
     }
 }
 
-private fun loaderLabel(loader: String): String {
+internal fun loaderLabel(loader: String): String {
     val l = loader.trim().lowercase()
     return when {
         StarlingEngine.isEngine(loader) -> StarlingEngine.DISPLAY_NAME
@@ -1073,10 +1156,12 @@ private fun Taskbar(
     clockOpen: Boolean,
     taskOpen: Boolean,
     settingsOpen: Boolean,
+    terminalOpen: Boolean,
     onTaskManager: () -> Unit,
     onStart: () -> Unit,
     onMods: () -> Unit,
     onAccounts: () -> Unit,
+    onTerminal: () -> Unit,
     onSettings: () -> Unit,
     onClock: () -> Unit,
     onStartBounds: (Rect) -> Unit,
@@ -1090,12 +1175,24 @@ private fun Taskbar(
     val clock = remember(now) { timeText(context, now) }
     val date = remember(now) { shortDate(now) }
     val edge = AmberUi.HomeGlassEdge
+    // Gaya Liquid Glass: taskbar jadi kaca yang tembus ke wallpaper, sama dengan menu Mulai dan jendela. Gaya lain
+    // (atau Android di bawah 12) tetap memakai isian polos dengan garis tipis di atas.
+    val liquidBar = AmberUi.style == AmberStyle.LIQUID &&
+        LocalGlassBackdrop.current != null &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(TaskbarHeight)
-            .background(AmberUi.HomeGlass)
-            .drawBehind { drawLine(edge, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }
+            .then(
+                if (liquidBar) {
+                    Modifier.amberGlass(RectangleShape, AmberGlassKind.Home)
+                } else {
+                    Modifier
+                        .background(AmberUi.HomeGlass)
+                        .drawBehind { drawLine(edge, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }
+                }
+            )
             .blockPointer()
             .padding(start = startInset + 8.dp, end = endInset + 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1116,6 +1213,7 @@ private fun Taskbar(
         )
         TaskbarButton(active = false, description = "Mod", onClick = onMods) { TaskbarIcon(Icons.Outlined.Extension) }
         TaskbarButton(active = false, description = "Akun", onClick = onAccounts) { TaskbarIcon(Icons.Outlined.Person) }
+        TaskbarButton(active = terminalOpen, description = "Terminal", onClick = onTerminal) { TaskbarIcon(TerminalIcon) }
 
         Spacer(Modifier.weight(1f))
 
@@ -1404,19 +1502,8 @@ private fun StartMenu(
             }
         }
     }
-    // Seperti Menu Mulai di PC: bila ada keyboard fisik, kolom cari langsung aktif supaya bisa langsung mengetik, dan
-    // Enter menjalankan hasil pertama. Tanpa keyboard fisik (layar sentuh) tidak otomatis, supaya keyboard layar tidak
-    // tiba-tiba menutupi setengah layar.
-    val hasHardKeyboard = LocalConfiguration.current.keyboard != Configuration.KEYBOARD_NOKEYS
-    val searchFocus = remember { FocusRequester() }
-    LaunchedEffect(Unit) {
-        if (hasHardKeyboard) {
-            try {
-                searchFocus.requestFocus()
-            } catch (_: Throwable) {
-            }
-        }
-    }
+    // Kolom cari tidak pernah fokus sendiri: keyboard layar tidak boleh muncul tiba-tiba hanya karena menu Mulai dibuka.
+    // Ketuk kolomnya bila ingin mengetik; Enter menjalankan hasil pertama.
     val shape = RoundedCornerShape(18.dp)
     Column(
         modifier = modifier
@@ -1449,9 +1536,7 @@ private fun StartMenu(
                 cursorBrush = SolidColor(AmberUi.Accent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions(onSearch = { shown.firstOrNull()?.let(onLaunch) }),
-                modifier = Modifier
-                    .weight(1f)
-                    .focusRequester(searchFocus),
+                modifier = Modifier.weight(1f),
                 decorationBox = { inner ->
                     Box(contentAlignment = Alignment.CenterStart) {
                         if (query.isEmpty()) Text(text = "Cari instance...", color = AmberUi.TextDim, fontSize = 14.sp, maxLines = 1)

@@ -1,0 +1,33 @@
+# judul: Mode Desktop: Pengaturan muncul sebagai jendela melayang yang ikut gaya UI pilihanmu
+[id]
++ Pengaturan di Mode Desktop kini jendela melayang seperti di PC: klik ikon gerigi di taskbar (atau Pengaturan di menu Mulai atau menu klik kanan desktop). Ubah RAM, resolusi, renderer, warna, dan lainnya tanpa meninggalkan desktop, dan hasilnya langsung terlihat. Jendelanya bisa digeser, dan tombol di bilah judul membuka Pengaturan layar penuh bila perlu.
++ Pengaturan dan Pengelola Tugas bisa terbuka bersamaan. Jendela yang terakhir disentuh naik ke paling atas, dan tombol Kembali menutup jendela paling atas dulu.
+~ Jendela di Mode Desktop kini mengikuti gaya UI yang kamu pilih di Pengaturan > Tampilan: Warna UI, tepi panel (nyala atau mati, kekuatan, warna aksen), kepekatan panel, warna aksen, dan Liquid Glass. Tata letaknya tetap gaya jendela PC.
+[en]
++ Settings in Desktop mode is now a floating window like on a PC: click the gear icon in the taskbar (or Settings in the Start menu or the desktop right-click menu). Change RAM, resolution, renderer, colours and more without leaving the desktop, and see the result right away. The window can be dragged, and a button in its title bar opens the full-screen Settings when you need it.
++ Settings and the task manager can be open together. The one you touched last comes to the front, and the Back button closes the top window first.
+~ Windows in Desktop mode now follow the UI style you picked in Settings > Display: UI colour, panel outline (on or off, strength, accent colour), panel opacity, accent colour and Liquid Glass. The layout stays a PC-style window.
+[es]
++ Los ajustes del modo escritorio ahora son una ventana flotante como en un PC: haz clic en el icono de engranaje de la barra de tareas (o en Ajustes en el menú Inicio o en el menú de clic derecho del escritorio). Cambia la RAM, la resolución, el renderizador, los colores y más sin salir del escritorio, y ve el resultado al instante. La ventana se puede arrastrar y un botón de su barra de título abre los Ajustes a pantalla completa cuando los necesites.
++ Ajustes y el administrador de tareas pueden estar abiertos a la vez. La última ventana que tocas pasa al frente y el botón Atrás cierra primero la ventana de arriba.
+~ Las ventanas del modo escritorio ahora siguen el estilo de interfaz que elegiste en Ajustes > Apariencia: color de la interfaz, borde de los paneles (activado o no, intensidad, color de acento), opacidad de los paneles, color de acento y Liquid Glass. El diseño sigue siendo el de una ventana de PC.
+[fil]
++ Floating window na ngayon ang Mga Setting sa Desktop mode, tulad ng sa PC: i-click ang gear icon sa taskbar (o ang Mga Setting sa Start menu o sa right-click menu ng desktop). Baguhin ang RAM, resolution, renderer, kulay, at iba pa nang hindi umaalis sa desktop, at kita agad ang resulta. Maaaring i-drag ang window, at may button sa title bar na nagbubukas ng full-screen na Mga Setting kapag kailangan.
++ Puwedeng sabay na bukas ang Mga Setting at ang Task manager. Umaakyat sa pinakaitaas ang huling hinawakan, at isinasara muna ng Back button ang nasa pinakaitaas na window.
+~ Sumusunod na ngayon ang mga window sa Desktop mode sa UI style na pinili mo sa Mga Setting > Display: kulay ng UI, outline ng panel (naka-on o off, lakas, kulay ng accent), opacity ng panel, kulay ng accent, at Liquid Glass. Nananatiling PC-style na window ang layout.
+[pt]
++ As configurações do modo desktop agora são uma janela flutuante, como num PC: clique no ícone de engrenagem da barra de tarefas (ou em Configurações no menu Iniciar ou no menu de clique direito da área de trabalho). Altere RAM, resolução, renderizador, cores e mais sem sair da área de trabalho, e veja o resultado na hora. A janela pode ser arrastada e um botão na barra de título abre as Configurações em tela cheia quando precisar.
++ Configurações e o gerenciador de tarefas podem ficar abertos juntos. A janela tocada por último vai para a frente, e o botão Voltar fecha primeiro a janela do topo.
+~ As janelas do modo desktop agora seguem o estilo de interface escolhido em Configurações > Aparência: cor da interface, borda dos painéis (ligada ou não, intensidade, cor de destaque), opacidade dos painéis, cor de destaque e Liquid Glass. O layout continua sendo o de uma janela de PC.
+[th]
++ การตั้งค่าในโหมดเดสก์ท็อปเป็นหน้าต่างลอยเหมือนบนพีซีแล้ว คลิกไอคอนเฟืองบนแถบงาน (หรือการตั้งค่าในเมนูเริ่มหรือเมนูคลิกขวาบนเดสก์ท็อป) ปรับ RAM ความละเอียด เรนเดอร์ สี และอื่น ๆ ได้โดยไม่ต้องออกจากเดสก์ท็อป และเห็นผลทันที ลากหน้าต่างได้ และมีปุ่มบนแถบชื่อเรื่องสำหรับเปิดการตั้งค่าแบบเต็มหน้าจอเมื่อต้องการ
++ เปิดการตั้งค่าและตัวจัดการงานพร้อมกันได้ หน้าต่างที่แตะล่าสุดจะขึ้นมาอยู่บนสุด และปุ่มย้อนกลับจะปิดหน้าต่างบนสุดก่อน
+~ หน้าต่างในโหมดเดสก์ท็อปตอนนี้ตามสไตล์ UI ที่คุณเลือกใน การตั้งค่า > การแสดงผล ได้แก่ สี UI ขอบแผง (เปิดหรือปิด ความเข้ม สีเน้น) ความทึบของแผง สีเน้น และ Liquid Glass ส่วนการจัดวางยังเป็นหน้าต่างสไตล์พีซี
+[vi]
++ Cài đặt trong chế độ máy tính để bàn giờ là cửa sổ nổi như trên PC: nhấp biểu tượng bánh răng trên thanh tác vụ (hoặc Cài đặt trong menu Start hay menu chuột phải trên desktop). Đổi RAM, độ phân giải, renderer, màu sắc và nhiều thứ khác mà không rời desktop, kết quả thấy ngay. Có thể kéo cửa sổ, và nút trên thanh tiêu đề mở Cài đặt toàn màn hình khi cần.
++ Cài đặt và Trình quản lý tác vụ có thể mở cùng lúc. Cửa sổ chạm sau cùng sẽ lên trên cùng, và nút Quay lại đóng cửa sổ trên cùng trước.
+~ Các cửa sổ trong chế độ máy tính để bàn giờ theo kiểu giao diện bạn chọn trong Cài đặt > Giao diện: màu giao diện, viền bảng (bật hoặc tắt, độ đậm, màu nhấn), độ đặc của bảng, màu nhấn và Liquid Glass. Bố cục vẫn là cửa sổ kiểu PC.
+[zh]
++ 桌面模式下的设置现在是像电脑一样的浮动窗口：点击任务栏上的齿轮图标（或开始菜单、桌面右键菜单中的“设置”）。无需离开桌面即可调整内存、分辨率、渲染器、颜色等，效果立即可见。窗口可拖动，标题栏上的按钮可在需要时打开全屏设置。
++ 设置和任务管理器可以同时打开。最后点击的窗口会移到最前面，返回键会先关闭最上层的窗口。
+~ 桌面模式中的窗口现在会跟随你在“设置 > 显示”中选择的界面风格：界面颜色、面板边框（开关、强度、强调色）、面板浓度、强调色和液态玻璃。布局仍是电脑窗口样式。

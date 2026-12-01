@@ -215,9 +215,27 @@ fun DesktopScreen(
     var menu by remember { mutableStateOf<DesktopMenu?>(null) }
     var startOpen by remember { mutableStateOf(false) }
     var clockOpen by remember { mutableStateOf(false) }
-    // Jendela Pengelola Tugas: bukan panel sementara. Tetap terbuka saat menu lain dibuka-tutup, dan bisa digeser.
+    // Jendela melayang (Pengelola Tugas dan Pengaturan): bukan panel sementara. Tetap terbuka saat menu lain
+    // dibuka-tutup, bisa digeser, dan yang terakhir dibuka atau disentuh ada di atas.
     var taskOpen by remember { mutableStateOf(false) }
-    var taskPos by remember { mutableStateOf<Offset?>(null) }
+    val taskPos = remember { mutableStateOf<Offset?>(null) }
+    var settingsOpen by remember { mutableStateOf(false) }
+    val settingsPos = remember { mutableStateOf<Offset?>(null) }
+    var topZ by remember { mutableStateOf(0) }
+    var taskZ by remember { mutableStateOf(0) }
+    var settingsZ by remember { mutableStateOf(0) }
+    fun raiseTask() {
+        if (taskZ != topZ || topZ == 0) {
+            topZ += 1
+            taskZ = topZ
+        }
+    }
+    fun raiseSettings() {
+        if (settingsZ != topZ || topZ == 0) {
+            topZ += 1
+            settingsZ = topZ
+        }
+    }
     var marquee by remember { mutableStateOf<Rect?>(null) }
     var tipId by remember { mutableStateOf<String?>(null) }
     val bounds = remember { PopupBounds() }
@@ -234,9 +252,13 @@ fun DesktopScreen(
         clockOpen = false
     }
 
-    // Tombol Back sistem menutup menu yang terbuka dulu, lalu jendela Pengelola Tugas, baru keluar seperti biasa.
-    BackHandler(enabled = menu != null || startOpen || clockOpen || taskOpen) {
-        if (menu != null || startOpen || clockOpen) closePopups() else taskOpen = false
+    // Tombol Back sistem menutup menu yang terbuka dulu, lalu jendela yang paling atas, baru keluar seperti biasa.
+    BackHandler(enabled = menu != null || startOpen || clockOpen || taskOpen || settingsOpen) {
+        when {
+            menu != null || startOpen || clockOpen -> closePopups()
+            taskOpen && (!settingsOpen || taskZ > settingsZ) -> taskOpen = false
+            else -> settingsOpen = false
+        }
     }
 
     val ordersState by rememberUpdatedState(ordered)
@@ -440,30 +462,44 @@ fun DesktopScreen(
             )
         }
 
-        // Jendela Pengelola Tugas: di atas ikon, di bawah taskbar dan menu. Posisinya dijepit supaya tidak keluar layar.
-        if (taskOpen) {
-            val winW = minOf(TaskWindowWidth, with(density) { screenW.toDp() } - 16.dp)
-            val winH = minOf(TaskWindowHeight, with(density) { (screenH - taskbarPx).toDp() } - 16.dp)
-            val winWPx = with(density) { winW.toPx() }
-            val winHPx = with(density) { winH.toPx() }
-            val maxX = max(0f, screenW - winWPx)
-            val maxY = max(0f, screenH - taskbarPx - winHPx)
-            val pos = taskPos ?: Offset(maxX / 2f, maxY / 2f)
-            val px = pos.x.coerceIn(0f, maxX)
-            val py = pos.y.coerceIn(0f, maxY)
-            PopIn(
-                origin = TransformOrigin.Center,
-                modifier = Modifier.offset { IntOffset(px.roundToInt(), py.roundToInt()) }
-            ) {
-                TaskManagerWindow(
-                    width = winW,
-                    height = winH,
-                    onClose = { taskOpen = false },
-                    onDrag = { delta ->
-                        val cur = taskPos ?: Offset(px, py)
-                        taskPos = Offset((cur.x + delta.x).coerceIn(0f, maxX), (cur.y + delta.y).coerceIn(0f, maxY))
-                    }
-                )
+        // Jendela melayang: di atas ikon, di bawah taskbar dan menu. Kotak pembungkusnya tidak menangkap sentuhan
+        // sendiri, jadi desktop di bawahnya tetap bisa diklik di luar jendela.
+        Box(Modifier.fillMaxSize()) {
+            if (taskOpen) {
+                FloatingWindow(
+                    wantedWidth = TaskWindowWidth,
+                    wantedHeight = TaskWindowHeight,
+                    screenWidthPx = screenW,
+                    areaHeightPx = screenH - taskbarPx,
+                    pos = taskPos,
+                    z = taskZ.toFloat(),
+                    onFocus = { raiseTask() },
+                    shift = 22.dp
+                ) { w, h, drag ->
+                    TaskManagerWindow(width = w, height = h, onClose = { taskOpen = false }, onDrag = drag)
+                }
+            }
+            if (settingsOpen) {
+                FloatingWindow(
+                    wantedWidth = SettingsWindowWidth,
+                    wantedHeight = SettingsWindowHeight,
+                    screenWidthPx = screenW,
+                    areaHeightPx = screenH - taskbarPx,
+                    pos = settingsPos,
+                    z = settingsZ.toFloat(),
+                    onFocus = { raiseSettings() },
+                    shift = (-22).dp
+                ) { w, h, drag ->
+                    SettingsWindow(
+                        width = w,
+                        height = h,
+                        onClose = { settingsOpen = false },
+                        onDrag = drag,
+                        onFullScreen = { onNavigate("settings") },
+                        onOpenGuiEditor = { onNavigate("gui_editor") },
+                        onChangeBackground = onChangeWallpaper
+                    )
+                }
             }
         }
 
@@ -474,10 +510,12 @@ fun DesktopScreen(
             startOpen = startOpen,
             clockOpen = clockOpen,
             taskOpen = taskOpen,
+            settingsOpen = settingsOpen,
             onTaskManager = {
                 closePopups()
                 tipId = null
                 taskOpen = !taskOpen
+                if (taskOpen) raiseTask()
             },
             onStart = {
                 val open = !startOpen
@@ -487,7 +525,12 @@ fun DesktopScreen(
             },
             onMods = { closePopups(); onNavigate("mods") },
             onAccounts = { closePopups(); onNavigate("accounts") },
-            onSettings = { closePopups(); onNavigate("settings") },
+            onSettings = {
+                closePopups()
+                tipId = null
+                settingsOpen = !settingsOpen
+                if (settingsOpen) raiseSettings()
+            },
             onClock = {
                 val open = !clockOpen
                 closePopups()
@@ -517,9 +560,9 @@ fun DesktopScreen(
                         onPlay(inst)
                     },
                     onAccounts = { closePopups(); onNavigate("accounts") },
-                    onSettings = { closePopups(); onNavigate("settings") },
+                    onSettings = { closePopups(); settingsOpen = true; raiseSettings() },
                     onAbout = { closePopups(); onOpenAbout() },
-                    onTaskManager = { closePopups(); taskOpen = true },
+                    onTaskManager = { closePopups(); taskOpen = true; raiseTask() },
                     onExitDesktop = { closePopups(); onExitDesktop() },
                     modifier = Modifier.onGloballyPositioned { bounds.start = it.boundsInRoot() }
                 )
@@ -551,8 +594,8 @@ fun DesktopScreen(
                     onDelete = onDelete,
                     onCreateInstance = onCreateInstance,
                     onChangeWallpaper = onChangeWallpaper,
-                    onSettings = { onNavigate("settings") },
-                    onTaskManager = { taskOpen = true },
+                    onSettings = { settingsOpen = true; raiseSettings() },
+                    onTaskManager = { taskOpen = true; raiseTask() },
                     onExitDesktop = onExitDesktop
                 )
             }
@@ -1029,6 +1072,7 @@ private fun Taskbar(
     startOpen: Boolean,
     clockOpen: Boolean,
     taskOpen: Boolean,
+    settingsOpen: Boolean,
     onTaskManager: () -> Unit,
     onStart: () -> Unit,
     onMods: () -> Unit,
@@ -1103,7 +1147,7 @@ private fun Taskbar(
                 }
             }
         }
-        TaskbarButton(active = false, description = "Pengaturan", onClick = onSettings) {
+        TaskbarButton(active = settingsOpen, description = "Pengaturan", onClick = onSettings) {
             TaskbarIcon(Icons.Outlined.Settings)
         }
         ClockButton(

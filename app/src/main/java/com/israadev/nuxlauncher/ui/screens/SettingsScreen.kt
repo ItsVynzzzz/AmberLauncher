@@ -92,6 +92,11 @@ fun SettingsScreen(
     onOpenAccounts: () -> Unit = {},
     onOpenGuiEditor: () -> Unit = {},
     onChangeBackground: () -> Unit = {},
+    // Dipakai jendela Pengaturan di Mode Desktop: tanpa baris navigasi layar penuh (jendelanya punya bilah judul
+    // sendiri) dan sedikit lebih rapat. Isi dan perilaku pengaturannya persis sama.
+    embedded: Boolean = false,
+    // Hanya berlaku bila embedded dan jendelanya sempit: kategori menjadi baris chip di atas isi, bukan kolom di kiri.
+    compactNav: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -340,57 +345,98 @@ fun SettingsScreen(
         Tr.FIL to "Filipino"
     )
 
+    // Mesin Rust punya pengaturan sendiri yang berbeda dari jalur Java, jadi tidak digabung ke Game.
+    val categories = listOf(
+        Triple(0, "Game", Icons.Outlined.ViewInAr),
+        Triple(4, "Rust", Icons.Outlined.Memory),
+        Triple(1, "Kontrol", Icons.Outlined.SportsEsports),
+        Triple(2, "Tampilan", Icons.Outlined.Image),
+        Triple(3, "Tentang", Icons.Outlined.Info)
+    )
+    val chipNav = embedded && compactNav
+
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 10.dp)
+            .padding(
+                if (embedded) {
+                    PaddingValues(start = 10.dp, end = 10.dp, top = 10.dp, bottom = 8.dp)
+                } else {
+                    PaddingValues(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 10.dp)
+                }
+            )
     ) {
-        // Baris atas: navigasi di kiri, kolom cari di kanan
+        // Baris atas: navigasi di kiri, kolom cari di kanan (di jendela Mode Desktop: kolom cari saja).
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 10.dp),
+                .padding(bottom = if (embedded) 8.dp else 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AmberNavPill(
-                active = "settings",
-                activeLabel = "Pengaturan",
-                onBack = onNavigateBack,
-                onMods = onOpenMods,
-                onAccounts = onOpenAccounts,
-                onSettings = {}
-            )
-            Spacer(modifier = Modifier.weight(1f))
-            AmberSearchPill(
-                value = query,
-                onValueChange = { query = it },
-                placeholder = "Cari pengaturan...",
-                modifier = Modifier.width(230.dp)
-            )
+            if (embedded) {
+                AmberSearchPill(
+                    value = query,
+                    onValueChange = { query = it },
+                    placeholder = "Cari pengaturan...",
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(40.dp)
+                )
+            } else {
+                AmberNavPill(
+                    active = "settings",
+                    activeLabel = "Pengaturan",
+                    onBack = onNavigateBack,
+                    onMods = onOpenMods,
+                    onAccounts = onOpenAccounts,
+                    onSettings = {}
+                )
+                Spacer(modifier = Modifier.weight(1f))
+                AmberSearchPill(
+                    value = query,
+                    onValueChange = { query = it },
+                    placeholder = "Cari pengaturan...",
+                    modifier = Modifier.width(230.dp)
+                )
+            }
+        }
+
+        if (chipNav) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(bottom = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                categories.forEach { (index, label, _) ->
+                    SettingChip(
+                        text = label,
+                        selected = !searching && section == index,
+                        onClick = {
+                            section = index
+                            query = ""
+                        }
+                    )
+                }
+            }
         }
 
         Row(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(if (embedded) 10.dp else 12.dp)
         ) {
             // Kategori (sidebar)
-            Column(
+            if (!chipNav) Column(
                 modifier = Modifier
-                    .width(148.dp)
+                    .width(if (embedded) 132.dp else 148.dp)
                     .fillMaxHeight()
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(7.dp)
             ) {
-                listOf(
-                    Triple(0, "Game", Icons.Outlined.ViewInAr),
-                    // Mesin Rust punya pengaturan sendiri yang berbeda dari jalur Java, jadi tidak digabung ke Game.
-                    Triple(4, "Rust", Icons.Outlined.Memory),
-                    Triple(1, "Kontrol", Icons.Outlined.SportsEsports),
-                    Triple(2, "Tampilan", Icons.Outlined.Image),
-                    Triple(3, "Tentang", Icons.Outlined.Info)
-                ).forEach { (index, label, icon) ->
+                categories.forEach { (index, label, icon) ->
                     AmberSideItem(
                         icon = icon,
                         label = label,

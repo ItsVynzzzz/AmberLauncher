@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
@@ -25,7 +24,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
@@ -38,7 +36,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,7 +49,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -66,13 +62,12 @@ import com.israadev.nuxlauncher.core.perf.TaskMonitor
 import com.israadev.nuxlauncher.core.perf.TaskProcess
 import com.israadev.nuxlauncher.core.perf.TaskSnapshot
 import com.israadev.nuxlauncher.ui.components.clickable
+import com.israadev.nuxlauncher.ui.components.SettingChip
 import com.israadev.nuxlauncher.ui.components.rememberIsResumed
 import com.israadev.nuxlauncher.ui.i18n.Text
 import com.israadev.nuxlauncher.ui.i18n.Tr
-import com.israadev.nuxlauncher.ui.theme.AmberGlassKind
 import com.israadev.nuxlauncher.ui.theme.AmberUi
 import com.israadev.nuxlauncher.ui.theme.NuxColors
-import com.israadev.nuxlauncher.ui.theme.amberGlass
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -96,8 +91,7 @@ private const val TASK_HISTORY = 60
 private const val TASK_POLL_MS = 1500L
 
 internal val TaskWindowWidth = 460.dp
-internal val TaskWindowHeight = 404.dp
-internal val TaskTitleHeight = 38.dp
+internal val TaskWindowHeight = 420.dp
 
 private val CpuColor = NuxColors.SkyBlueDark
 
@@ -217,16 +211,8 @@ internal fun TaskManagerWindow(
         }
     }
 
-    val shape = RoundedCornerShape(14.dp)
-    Column(
-        modifier = modifier
-            .width(width)
-            .height(height)
-            .clip(shape)
-            .amberGlass(shape, AmberGlassKind.Home)
-            .blockPointer()
-    ) {
-        WindowTitleBar(onClose = onClose, onDrag = onDrag)
+    WindowFrame(width = width, height = height, modifier = modifier) {
+        WindowTitleBar(icon = Icons.Outlined.Memory, title = "Pengelola tugas", onClose = onClose, onDrag = onDrag)
         WindowTabs(tab = tab, onTab = { tab = it })
         Box(
             Modifier
@@ -259,117 +245,25 @@ internal fun TaskManagerWindow(
     }
 }
 
-@Composable
-private fun WindowTitleBar(onClose: () -> Unit, onDrag: (Offset) -> Unit) {
-    val moveBy by rememberUpdatedState(onDrag)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(TaskTitleHeight)
-            .background(Color.White.copy(alpha = 0.05f))
-            .pointerInput(Unit) {
-                detectDragGestures { change, delta ->
-                    change.consume()
-                    moveBy(delta)
-                }
-            }
-            .padding(start = 12.dp, end = 6.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(Icons.Outlined.Memory, contentDescription = null, tint = AmberUi.AccentSoft, modifier = Modifier.size(16.dp))
-        Spacer(Modifier.width(8.dp))
-        Text(
-            text = "Pengelola tugas",
-            color = AmberUi.Text,
-            fontSize = 13.5.sp,
-            fontWeight = FontWeight.SemiBold,
-            maxLines = 1,
-            modifier = Modifier.weight(1f)
-        )
-        CloseButton(onClose)
-    }
-}
-
-@Composable
-private fun CloseButton(onClick: () -> Unit) {
-    val interaction = remember { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredAsState()
-    val shape = RoundedCornerShape(8.dp)
-    Box(
-        modifier = Modifier
-            .size(30.dp)
-            .clip(shape)
-            .background(if (hovered) AmberUi.Danger.copy(alpha = 0.85f) else Color.Transparent, shape)
-            .hoverable(interaction)
-            .clickable(
-                interactionSource = interaction,
-                indication = null,
-                onClickLabel = Tr.t("Tutup"),
-                onClick = onClick
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            Icons.Outlined.Close,
-            contentDescription = Tr.t("Tutup"),
-            tint = Color.White.copy(alpha = 0.9f),
-            modifier = Modifier.size(16.dp)
-        )
-    }
-}
-
+/** Dua tab sebagai chip, memakai gaya chip yang sama dengan Pengaturan (aksen, tepi, dan isian ikut tema). */
 @Composable
 private fun WindowTabs(tab: Int, onTab: (Int) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(36.dp)
             .drawBehind {
                 drawLine(
-                    Color.White.copy(alpha = 0.10f),
+                    AmberUi.Border,
                     Offset(0f, size.height - 0.5f),
                     Offset(size.width, size.height - 0.5f),
                     1.dp.toPx()
                 )
             }
-            .padding(horizontal = 8.dp)
+            .padding(horizontal = 12.dp, vertical = 7.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        WindowTab("Proses", tab == 0) { onTab(0) }
-        WindowTab("Kinerja", tab == 1) { onTab(1) }
-    }
-}
-
-@Composable
-private fun WindowTab(label: String, selected: Boolean, onClick: () -> Unit) {
-    val interaction = remember { MutableInteractionSource() }
-    val hovered by interaction.collectIsHoveredAsState()
-    val shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp)
-    Box(
-        modifier = Modifier
-            .fillMaxHeight()
-            .clip(shape)
-            .background(if (hovered && !selected) Color.White.copy(alpha = 0.07f) else Color.Transparent, shape)
-            .hoverable(interaction)
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
-            .padding(horizontal = 16.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = label,
-            color = if (selected) AmberUi.Text else AmberUi.TextDim,
-            fontSize = 13.sp,
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-            maxLines = 1
-        )
-        if (selected) {
-            Box(
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .fillMaxWidth()
-                    .height(2.dp)
-                    .background(AmberUi.AccentSoft, CircleShape)
-            )
-        }
+        SettingChip(text = "Proses", selected = tab == 0, onClick = { onTab(0) })
+        SettingChip(text = "Kinerja", selected = tab == 1, onClick = { onTab(1) })
     }
 }
 
@@ -498,8 +392,8 @@ private fun StatChip(label: String, value: String, fraction: Float, color: Color
     Column(
         modifier = modifier
             .clip(shape)
-            .background(Color.White.copy(alpha = 0.06f), shape)
-            .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
+            .background(AmberUi.SurfaceRaised, shape)
+            .border(1.dp, AmberUi.Outline, shape)
             .padding(horizontal = 10.dp, vertical = 8.dp)
     ) {
         Text(text = label, color = AmberUi.TextDim, fontSize = 11.5.sp, maxLines = 1)
@@ -516,7 +410,7 @@ private fun StatChip(label: String, value: String, fraction: Float, color: Color
                 .fillMaxWidth()
                 .height(3.dp)
                 .clip(CircleShape)
-                .background(Color.White.copy(alpha = 0.10f))
+                .background(AmberUi.Border)
         ) {
             Box(
                 Modifier
@@ -554,7 +448,7 @@ private fun ProcessRow(process: TaskProcess, label: String, selected: Boolean, o
         Icon(
             processIcon(process.suffix),
             contentDescription = null,
-            tint = if (process.suffix.isEmpty()) Color.White.copy(alpha = 0.75f) else AmberUi.AccentSoft,
+            tint = if (process.suffix.isEmpty()) AmberUi.TextDim else AmberUi.AccentSoft,
             modifier = Modifier.size(18.dp)
         )
         Spacer(Modifier.width(10.dp))
@@ -608,7 +502,7 @@ private fun ProcessBottomBar(
             .fillMaxWidth()
             .height(52.dp)
             .drawBehind {
-                drawLine(Color.White.copy(alpha = 0.10f), Offset(0f, 0.5f), Offset(size.width, 0.5f), 1.dp.toPx())
+                drawLine(AmberUi.Border, Offset(0f, 0.5f), Offset(size.width, 0.5f), 1.dp.toPx())
             }
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -656,13 +550,19 @@ private fun WindowButton(text: String, danger: Boolean, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
     val shape = RoundedCornerShape(8.dp)
-    val base = if (danger) AmberUi.Danger else Color.White
+    // Tombol biasa memakai isian dan tepi tombol Pengaturan (ikut tema); yang berbahaya tetap merah.
+    val fill = when {
+        danger -> AmberUi.Danger.copy(alpha = if (hovered) 0.30f else 0.20f)
+        hovered -> AmberUi.SurfaceRaised
+        else -> AmberUi.GhostFill
+    }
+    val edge = if (danger) AmberUi.Danger.copy(alpha = 0.55f) else AmberUi.OutlineStrong
     Box(
         modifier = Modifier
             .height(30.dp)
             .clip(shape)
-            .background(base.copy(alpha = if (hovered) 0.30f else if (danger) 0.20f else 0.10f), shape)
-            .border(1.dp, base.copy(alpha = if (danger) 0.55f else 0.18f), shape)
+            .background(fill, shape)
+            .border(1.dp, edge, shape)
             .hoverable(interaction)
             .clickable(interactionSource = interaction, indication = null, onClick = onClick)
             .padding(horizontal = 14.dp),
@@ -752,8 +652,8 @@ private fun GraphCard(
     Column(
         modifier = modifier
             .clip(shape)
-            .background(Color.White.copy(alpha = 0.06f), shape)
-            .border(1.dp, Color.White.copy(alpha = 0.08f), shape)
+            .background(AmberUi.SurfaceRaised, shape)
+            .border(1.dp, AmberUi.Outline, shape)
             .padding(horizontal = 10.dp, vertical = 9.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -779,7 +679,8 @@ private fun InfoCell(label: String, value: String, modifier: Modifier = Modifier
     Column(
         modifier = modifier
             .clip(shape)
-            .background(Color.White.copy(alpha = 0.05f), shape)
+            .background(AmberUi.SurfaceRaised, shape)
+            .border(1.dp, AmberUi.Outline, shape)
             .padding(horizontal = 10.dp, vertical = 8.dp)
     ) {
         Text(text = label, color = AmberUi.TextDim, fontSize = 11.5.sp, maxLines = 1)

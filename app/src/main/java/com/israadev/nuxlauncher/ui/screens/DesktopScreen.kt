@@ -59,11 +59,20 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.GridOn
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text as RawText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -102,6 +111,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -111,9 +121,16 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
+import com.israadev.nuxlauncher.core.desktop.Cell
+import com.israadev.nuxlauncher.core.desktop.DesktopGrid
+import com.israadev.nuxlauncher.core.desktop.DesktopIconPos
+import com.israadev.nuxlauncher.core.desktop.DesktopWidgetItem
+import com.israadev.nuxlauncher.core.desktop.WidgetKind
 import com.israadev.nuxlauncher.core.horizon.StarlingEngine
 import com.israadev.nuxlauncher.core.instance.InstanceManager
 import com.israadev.nuxlauncher.core.models.Instance
+import com.israadev.nuxlauncher.core.models.LauncherSettings
 import com.israadev.nuxlauncher.core.models.UserAccount
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.components.HomeInfo
@@ -138,6 +155,8 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 
 /*
  * Mode Desktop: pengganti layar Home yang bergaya PC, dinyalakan manual di Pengaturan > Tampilan.
@@ -146,6 +165,8 @@ import kotlinx.coroutines.delay
  *    layar ini hanya menambah lapisan gelap tipis supaya nama ikon tetap terbaca.
  *  - Ikon instance tersusun dari kiri atas ke bawah lalu ke kolom berikutnya (seperti desktop PC). Klik 1x memilih, klik
  *    2x menjalankan, klik kanan (atau tahan jari) membuka menu. Geser di area kosong untuk memilih banyak ikon.
+ *  - Ikon dan widget bisa digeser (menempel ke sel) dan ikon bisa disembunyikan dari desktop. Posisinya disimpan sebagai
+ *    nomor kolom/baris di setelan (lihat DesktopLayout), jadi tetap rapi di layar yang ukurannya berbeda.
  *  - Taskbar di bawah: tombol Mulai, Mod, Akun, lalu di kanan RAM, baterai, Pengaturan, dan jam.
  *  - Semua digambar di dalam aplikasi sendiri, tanpa jendela melayang dan tanpa izin baru.
  *  - Tanpa animasi yang berjalan terus: hanya efek muncul singkat saat menu dibuka. Jam, baterai, dan RAM
@@ -167,6 +188,44 @@ private val TooltipHeight = 78.dp
 private sealed class DesktopMenu {
     class ForInstance(val instance: Instance, val anchor: Offset) : DesktopMenu()
     class ForDesktop(val anchor: Offset) : DesktopMenu()
+    class ForWidget(val widget: DesktopWidgetItem, val anchor: Offset) : DesktopMenu()
+    class ForWidgetStyle(val widget: DesktopWidgetItem, val anchor: Offset) : DesktopMenu()
+    class ForAddWidget(val anchor: Offset) : DesktopMenu()
+}
+
+/** Tata letak tersimpan yang diamati desktop (hanya tiga bidang setelan ini). */
+private data class LayoutState(
+    val icons: List<DesktopIconPos>,
+    val hidden: List<String>,
+    val widgets: List<DesktopWidgetItem>
+)
+
+private fun LauncherSettings.layoutState() = LayoutState(desktopIcons, desktopHiddenIcons, desktopWidgets)
+
+/** Aksi menu yang mengubah tata letak, disiapkan DesktopScreen supaya buildMenuEntries tidak perlu tahu cara menyimpannya. */
+private class LayoutActions(
+    val hiddenCount: Int,
+    val canTidy: Boolean,
+    val open: (DesktopMenu) -> Unit,
+    val hide: (Instance) -> Unit,
+    val addWidget: (String, Offset) -> Unit,
+    val setWidgetStyle: (String, Int) -> Unit,
+    val removeWidget: (String) -> Unit,
+    val tidy: () -> Unit,
+    val showHidden: () -> Unit
+)
+
+private fun newWidgetId(existing: List<DesktopWidgetItem>): String {
+    var n = System.currentTimeMillis()
+    while (existing.any { it.id == "w$n" }) n++
+    return "w$n"
+}
+
+private fun defaultWidgetStyle(type: String): Int = when (type) {
+    WidgetKind.DATE -> 0
+    WidgetKind.CLOCK -> 2
+    WidgetKind.MUSIC -> 1
+    else -> 3
 }
 
 /** Letak panel yang sedang terbuka (koordinat layar), dibaca hanya oleh pengamat ketukan, jadi tanpa komposisi ulang. */
@@ -211,6 +270,31 @@ fun DesktopScreen(
     val density = LocalDensity.current
     val ordered = remember(instances) { InstanceManager.pinnedFirst(instances) }
 
+    // Tata letak tersimpan (posisi ikon, ikon yang disembunyikan, widget). Disimpan juga sebagai salinan lokal supaya
+    // perubahan langsung terlihat di bingkai yang sama; hanya tiga bidang setelan ini yang diamati, jadi mengubah
+    // setelan lain tidak menyusun ulang desktop.
+    var layout by remember { mutableStateOf(SettingsManager.settings.value.layoutState()) }
+    LaunchedEffect(Unit) {
+        SettingsManager.settings.map { it.layoutState() }.distinctUntilChanged().collect { layout = it }
+    }
+    fun commit(
+        icons: List<DesktopIconPos> = layout.icons,
+        hidden: List<String> = layout.hidden,
+        widgets: List<DesktopWidgetItem> = layout.widgets
+    ) {
+        layout = LayoutState(icons, hidden, widgets)
+        SettingsManager.updateSettings(
+            context,
+            SettingsManager.settings.value.copy(
+                desktopIcons = icons,
+                desktopHiddenIcons = hidden,
+                desktopWidgets = widgets
+            )
+        )
+    }
+    val hiddenSet = remember(layout.hidden) { layout.hidden.toHashSet() }
+    val visible = remember(ordered, hiddenSet) { ordered.filter { it.id !in hiddenSet } }
+
     var selected by remember { mutableStateOf<Set<String>>(emptySet()) }
     var menu by remember { mutableStateOf<DesktopMenu?>(null) }
     var startOpen by remember { mutableStateOf(false) }
@@ -249,10 +333,15 @@ fun DesktopScreen(
     var marquee by remember { mutableStateOf<Rect?>(null) }
     var tipId by remember { mutableStateOf<String?>(null) }
     val bounds = remember { PopupBounds() }
+    // Benda yang sedang diseret (ikon atau widget) dan sejauh mana ia sudah bergeser dari selnya. Selisihnya hanya
+    // dibaca saat tata letak dan menggambar, jadi menggeser tidak menyusun ulang apa pun.
+    var dragId by remember { mutableStateOf<String?>(null) }
+    var dragIsWidget by remember { mutableStateOf(false) }
+    var dragDelta by remember { mutableStateOf(Offset.Zero) }
 
-    // Instance yang dihapus ikut keluar dari pilihan.
-    LaunchedEffect(ordered) {
-        val alive = ordered.map { it.id }.toSet()
+    // Instance yang dihapus atau disembunyikan ikut keluar dari pilihan.
+    LaunchedEffect(visible) {
+        val alive = visible.map { it.id }.toSet()
         if (selected.any { it !in alive }) selected = selected.filter { it in alive }.toSet()
     }
 
@@ -322,13 +411,21 @@ fun DesktopScreen(
         val pad = with(density) { DesktopPad.toPx() }
         val taskbarPx = with(density) { TaskbarHeight.toPx() }
         val insetStartPx = with(density) { startInset.toPx() }
+        val insetEndPx = with(density) { endInset.toPx() }
         val rows = max(1, floor((screenH - taskbarPx - pad * 2f) / cellH).toInt())
+        val cols = max(1, floor((screenW - insetStartPx - insetEndPx - pad * 2f) / cellW).toInt())
+        val originX = insetStartPx + pad
+        val widgetGap = with(density) { 4.dp.toPx() }
 
-        fun cellOffset(index: Int): Offset =
-            Offset(insetStartPx + pad + (index / rows) * cellW, pad + (index % rows) * cellH)
+        fun cellOffset(cell: Cell): Offset = Offset(originX + cell.col * cellW, pad + cell.row * cellH)
 
-        val rowsState by rememberUpdatedState(rows)
-        val geometry by rememberUpdatedState(Triple(insetStartPx + pad, pad, Offset(cellW, cellH)))
+        // Sel semua ikon dan widget (posisi tersimpan, ditarik ke dalam layar, bentrokan digeser ke sel kosong).
+        val resolved = remember(cols, rows, visible, layout) {
+            DesktopGrid.resolve(cols, rows, visible.map { it.id }, layout.icons, layout.widgets)
+        }
+        val keepHidden = remember(ordered, hiddenSet) { ordered.filter { it.id in hiddenSet }.map { it.id }.toSet() }
+        val resolvedState by rememberUpdatedState(resolved)
+        val geometry by rememberUpdatedState(Triple(originX, pad, Offset(cellW, cellH)))
 
         // Wallpaper dan ikon. Area kosong menangani klik kanan, tahan, dan geser pilih.
         Box(
@@ -396,14 +493,12 @@ fun DesktopScreen(
                             marquee = rect
                             val (x0, y0, cellSize) = geometry
                             val hit = HashSet<String>()
-                            ordersState.forEachIndexed { index, inst ->
-                                val col = index / rowsState
-                                val row = index % rowsState
+                            for ((id, at) in resolvedState.icons) {
                                 val cell = Rect(
-                                    Offset(x0 + col * cellSize.x, y0 + row * cellSize.y),
+                                    Offset(x0 + at.col * cellSize.x, y0 + at.row * cellSize.y),
                                     androidx.compose.ui.geometry.Size(cellSize.x, cellSize.y)
                                 )
-                                if (cell.overlaps(rect)) hit.add(inst.id)
+                                if (cell.overlaps(rect)) hit.add(id)
                             }
                             if (hit != selected) selected = hit
                         }
@@ -411,38 +506,160 @@ fun DesktopScreen(
                     }
                 }
         ) {
-            ordered.forEachIndexed { index, inst ->
-                androidx.compose.runtime.key(inst.id) {
-                    val cell = cellOffset(index)
-                    DesktopIcon(
-                        instance = inst,
-                        selected = inst.id in selected,
-                        modifier = Modifier.offset { cell.round() },
-                        onSelect = {
-                            closePopups()
-                            selected = setOf(inst.id)
-                            InstanceManager.selectInstance(inst)
-                        },
-                        onOpen = {
-                            closePopups()
-                            selected = setOf(inst.id)
-                            InstanceManager.selectInstance(inst)
-                            onPlay(inst)
-                        },
-                        onContext = { local ->
-                            if (inst.id !in selected) selected = setOf(inst.id)
-                            InstanceManager.selectInstance(inst)
-                            tipId = null
-                            startOpen = false
-                            clockOpen = false
-                            menu = DesktopMenu.ForInstance(inst, cell + local)
-                        },
-                        onTip = { show -> tipId = if (show) inst.id else if (tipId == inst.id) null else tipId }
+            // Widget (di bawah ikon). Tombol di dalam widget memakai sentuhannya sendiri; sisanya bisa digeser,
+            // klik kanan atau tahan membuka menu widget.
+            resolved.widgets.forEach { (wid, at) ->
+                val item = layout.widgets.firstOrNull { it.id == wid } ?: return@forEach
+                val span = resolved.spans[wid] ?: return@forEach
+                androidx.compose.runtime.key(wid) {
+                    val base = cellOffset(at) + Offset(widgetGap, widgetGap)
+                    DesktopWidget(
+                        item = item,
+                        modifier = Modifier
+                            .zIndex(if (dragId == wid) 20f else 0f)
+                            .offset { (base + (if (dragId == wid) dragDelta else Offset.Zero)).round() }
+                            .size(
+                                with(density) { (span.cols * cellW - widgetGap * 2f).toDp() },
+                                with(density) { (span.rows * cellH - widgetGap * 2f).toDp() }
+                            )
+                            .desktopPress(
+                                requireUnconsumed = true,
+                                onTap = {
+                                    closePopups()
+                                    tipId = null
+                                    selected = emptySet()
+                                },
+                                onContext = { local ->
+                                    selected = emptySet()
+                                    tipId = null
+                                    startOpen = false
+                                    clockOpen = false
+                                    menu = DesktopMenu.ForWidget(item, base + local)
+                                },
+                                onDragStart = {
+                                    closePopups()
+                                    tipId = null
+                                    selected = emptySet()
+                                    dragIsWidget = true
+                                    dragDelta = Offset.Zero
+                                    dragId = wid
+                                },
+                                onDrag = { d -> dragDelta += d },
+                                onDragEnd = { cancelled ->
+                                    if (dragId == wid && !cancelled) {
+                                        val p = base - Offset(widgetGap, widgetGap) + dragDelta
+                                        val target = DesktopGrid.snap(p.x, p.y, originX, pad, cellW, cellH, cols, rows)
+                                        commit(
+                                            icons = DesktopGrid.materialize(resolved, layout.icons, keepHidden),
+                                            widgets = DesktopGrid.placeWidget(cols, rows, resolved, layout.widgets, item, target)
+                                        )
+                                    }
+                                    dragId = null
+                                    dragDelta = Offset.Zero
+                                }
+                            )
+                            .graphicsLayer { alpha = if (dragId == wid) 0.9f else 1f }
                     )
                 }
             }
 
-            if (ordered.isEmpty()) {
+            visible.forEach { inst ->
+                androidx.compose.runtime.key(inst.id) {
+                    val at = resolved.icons[inst.id]
+                    if (at != null) {
+                        val base = cellOffset(at)
+                        DesktopIcon(
+                            instance = inst,
+                            selected = inst.id in selected,
+                            modifier = Modifier
+                                .zIndex(if (dragId == inst.id) 20f else 0f)
+                                .offset { (base + (if (dragId == inst.id) dragDelta else Offset.Zero)).round() }
+                                .graphicsLayer { alpha = if (dragId == inst.id) 0.88f else 1f },
+                            onSelect = {
+                                closePopups()
+                                selected = setOf(inst.id)
+                                InstanceManager.selectInstance(inst)
+                            },
+                            onOpen = {
+                                closePopups()
+                                selected = setOf(inst.id)
+                                InstanceManager.selectInstance(inst)
+                                onPlay(inst)
+                            },
+                            onContext = { local ->
+                                if (inst.id !in selected) selected = setOf(inst.id)
+                                InstanceManager.selectInstance(inst)
+                                tipId = null
+                                startOpen = false
+                                clockOpen = false
+                                menu = DesktopMenu.ForInstance(inst, base + local)
+                            },
+                            onTip = { show -> tipId = if (show) inst.id else if (tipId == inst.id) null else tipId },
+                            onDragStart = {
+                                closePopups()
+                                tipId = null
+                                selected = setOf(inst.id)
+                                dragIsWidget = false
+                                dragDelta = Offset.Zero
+                                dragId = inst.id
+                            },
+                            onDrag = { d -> dragDelta += d },
+                            onDragEnd = { cancelled ->
+                                if (dragId == inst.id && !cancelled) {
+                                    val p = base + dragDelta
+                                    val target = DesktopGrid.snap(p.x, p.y, originX, pad, cellW, cellH, cols, rows)
+                                    commit(
+                                        icons = DesktopGrid.dropIcon(
+                                            cols, rows, resolved, inst.id, target, layout.icons, keepHidden
+                                        )
+                                    )
+                                }
+                                dragId = null
+                                dragDelta = Offset.Zero
+                            }
+                        )
+                    }
+                }
+            }
+
+            // Bayangan sel tujuan selama menyeret (di atas ikon lain, di bawah benda yang diseret).
+            if (dragId != null) {
+                Canvas(Modifier.fillMaxSize().zIndex(10f)) {
+                    val id = dragId ?: return@Canvas
+                    val gap = 4.dp.toPx()
+                    val rect: Rect = if (dragIsWidget) {
+                        val at = resolved.widgets[id] ?: return@Canvas
+                        val span = resolved.spans[id] ?: return@Canvas
+                        val type = layout.widgets.firstOrNull { it.id == id }?.type ?: return@Canvas
+                        val p = cellOffset(at) + dragDelta
+                        val t = DesktopGrid.snap(p.x, p.y, originX, pad, cellW, cellH, cols, rows)
+                        val f = DesktopGrid.widgetTarget(cols, rows, resolved, id, type, t)
+                        val o = cellOffset(f)
+                        Rect(
+                            o.x + gap, o.y + gap,
+                            o.x + span.cols * cellW - gap, o.y + span.rows * cellH - gap
+                        )
+                    } else {
+                        val at = resolved.icons[id] ?: return@Canvas
+                        val p = cellOffset(at) + dragDelta
+                        val t = DesktopGrid.snap(p.x, p.y, originX, pad, cellW, cellH, cols, rows)
+                        val f = DesktopGrid.iconTarget(cols, rows, resolved, t, at)
+                        val o = cellOffset(f)
+                        Rect(o.x + 3.dp.toPx(), o.y + 3.dp.toPx(), o.x + cellW - 3.dp.toPx(), o.y + cellH - 3.dp.toPx())
+                    }
+                    val radius = CornerRadius(14.dp.toPx())
+                    drawRoundRect(AmberUi.Accent.copy(alpha = 0.16f), rect.topLeft, rect.size, radius)
+                    drawRoundRect(
+                        AmberUi.AccentSoft.copy(alpha = 0.70f),
+                        rect.topLeft,
+                        rect.size,
+                        radius,
+                        style = Stroke(width = 1.5.dp.toPx())
+                    )
+                }
+            }
+
+            if (ordered.isEmpty() && layout.widgets.isEmpty()) {
                 Column(
                     modifier = Modifier.align(Alignment.Center),
                     horizontalAlignment = Alignment.CenterHorizontally
@@ -468,10 +685,10 @@ fun DesktopScreen(
         }
 
         // Tooltip info ikon (muncul bila mouse diam di atas ikon beberapa saat).
-        val tipInstance = ordered.firstOrNull { it.id == tipId }
-        if (tipInstance != null && menu == null && !startOpen && !clockOpen) {
-            val index = ordered.indexOf(tipInstance)
-            val cell = cellOffset(index)
+        val tipInstance = visible.firstOrNull { it.id == tipId }
+        val tipCell = if (tipInstance != null) resolved.icons[tipInstance.id] else null
+        if (tipInstance != null && tipCell != null && dragId == null && menu == null && !startOpen && !clockOpen) {
+            val cell = cellOffset(tipCell)
             val tw = with(density) { TooltipWidth.toPx() }
             val th = with(density) { TooltipHeight.toPx() }
             val x = min(cell.x + cellW * 0.62f, screenW - tw - pad).coerceAtLeast(pad)
@@ -663,7 +880,42 @@ fun DesktopScreen(
         // Menu klik kanan. Dibuka ke bawah-kanan dari titik klik; bila tidak muat, dibalik ke atas atau ke kiri.
         val openMenu = menu
         if (openMenu != null) {
-            val entries = remember(openMenu, ordered.size) {
+            val actions = LayoutActions(
+                hiddenCount = ordered.count { it.id in hiddenSet },
+                canTidy = layout.icons.isNotEmpty(),
+                open = { menu = it },
+                hide = { inst ->
+                    // Bila ikon ini bagian dari beberapa ikon yang dipilih, semuanya ikut disembunyikan. Posisi ikon
+                    // lain dikunci dulu supaya tidak bergeser mengisi tempat yang kosong.
+                    val ids = if (inst.id in selected) selected else setOf(inst.id)
+                    commit(
+                        icons = DesktopGrid.materialize(resolved, layout.icons, keepHidden),
+                        hidden = (layout.hidden + ids).distinct()
+                    )
+                    selected = emptySet()
+                },
+                addWidget = { type, anchor ->
+                    if (!DesktopGrid.canPlace(cols, rows, resolved, type)) {
+                        Toast.makeText(context, "Tidak ada tempat kosong untuk widget baru", Toast.LENGTH_SHORT).show()
+                    } else {
+                        val t = DesktopGrid.snap(
+                            anchor.x - cellW / 2f, anchor.y - cellH / 2f, originX, pad, cellW, cellH, cols, rows
+                        )
+                        val item = DesktopWidgetItem(newWidgetId(layout.widgets), type, t.col, t.row, defaultWidgetStyle(type))
+                        commit(
+                            icons = DesktopGrid.materialize(resolved, layout.icons, keepHidden),
+                            widgets = DesktopGrid.placeWidget(cols, rows, resolved, layout.widgets, item, t)
+                        )
+                    }
+                },
+                setWidgetStyle = { id, style ->
+                    commit(widgets = layout.widgets.map { if (it.id == id) it.copy(style = style) else it })
+                },
+                removeWidget = { id -> commit(widgets = layout.widgets.filter { it.id != id }) },
+                tidy = { commit(icons = emptyList()) },
+                showHidden = { commit(hidden = emptyList()) }
+            )
+            val entries = remember(openMenu, ordered.size, layout, resolved) {
                 buildMenuEntries(
                     context = context,
                     menu = openMenu,
@@ -677,18 +929,23 @@ fun DesktopScreen(
                     onSettings = { settingsOpen = true; raiseSettings() },
                     onTaskManager = { taskOpen = true; raiseTask() },
                     onTerminal = { openTerminal() },
-                    onExitDesktop = onExitDesktop
+                    onExitDesktop = onExitDesktop,
+                    actions = actions
                 )
             }
             val anchor = when (openMenu) {
                 is DesktopMenu.ForInstance -> openMenu.anchor
                 is DesktopMenu.ForDesktop -> openMenu.anchor
+                is DesktopMenu.ForWidget -> openMenu.anchor
+                is DesktopMenu.ForWidgetStyle -> openMenu.anchor
+                is DesktopMenu.ForAddWidget -> openMenu.anchor
             }
             val mw = with(density) { MenuWidth.toPx() }
             val menuHeightDp = MenuPad.value * 2f + entries.sumOf { e ->
                 (if (e is MenuSeparator) MenuSeparatorHeight.value else MenuItemHeight.value).toDouble()
             }.toFloat()
-            val mh = with(density) { menuHeightDp.dp.toPx() }
+            // Di layar pendek (HP mendatar) menu yang terlalu tinggi dibatasi dan bisa digulir.
+            val mh = min(with(density) { menuHeightDp.dp.toPx() }, screenH - taskbarPx - pad * 2f)
             val flipX = anchor.x + mw > screenW - pad
             val flipY = anchor.y + mh > screenH - taskbarPx - pad
             val mx = if (flipX) max(pad, anchor.x - mw) else anchor.x
@@ -700,6 +957,7 @@ fun DesktopScreen(
                 ) {
                     ContextMenu(
                         entries = entries,
+                        maxHeight = with(density) { mh.toDp() },
                         onDismiss = { menu = null },
                         modifier = Modifier.onGloballyPositioned { bounds.menu = it.boundsInRoot() }
                     )
@@ -709,7 +967,7 @@ fun DesktopScreen(
     }
 }
 
-private val LabelShadow = Shadow(Color.Black.copy(alpha = 0.65f), Offset(0f, 1.5f), 6f)
+internal val LabelShadow = Shadow(Color.Black.copy(alpha = 0.65f), Offset(0f, 1.5f), 6f)
 
 private fun buildMenuEntries(
     context: Context,
@@ -724,7 +982,8 @@ private fun buildMenuEntries(
     onSettings: () -> Unit,
     onTaskManager: () -> Unit,
     onTerminal: () -> Unit,
-    onExitDesktop: () -> Unit
+    onExitDesktop: () -> Unit,
+    actions: LayoutActions
 ): List<MenuEntry> = when (menu) {
     is DesktopMenu.ForInstance -> {
         val inst = menu.instance
@@ -741,18 +1000,54 @@ private fun buildMenuEntries(
                 onClick = { InstanceManager.setPinned(context, inst.id, !inst.pinned) }
             ),
             MenuSeparator,
+            MenuItem(Icons.Outlined.VisibilityOff, "Hapus dari desktop", onClick = { actions.hide(inst) }),
             MenuItem(Icons.Outlined.DeleteOutline, "Hapus instance", danger = true, onClick = { onDelete(inst) })
         )
     }
-    is DesktopMenu.ForDesktop -> listOf(
-        MenuItem(Icons.Filled.Add, "Buat instance baru", onClick = onCreateInstance),
-        MenuItem(Icons.Outlined.Image, "Ganti wallpaper", onClick = onChangeWallpaper),
-        MenuSeparator,
-        MenuItem(Icons.Outlined.Memory, "Pengelola tugas", onClick = onTaskManager),
-        MenuItem(TerminalIcon, "Terminal", onClick = onTerminal),
-        MenuItem(Icons.Outlined.Settings, "Pengaturan", onClick = onSettings),
-        MenuItem(Icons.Outlined.Home, "Tampilan biasa", onClick = onExitDesktop)
-    )
+    is DesktopMenu.ForDesktop -> buildList<MenuEntry> {
+        add(MenuItem(Icons.Filled.Add, "Buat instance baru", onClick = onCreateInstance))
+        add(MenuItem(Icons.Outlined.Image, "Ganti wallpaper", onClick = onChangeWallpaper))
+        add(MenuSeparator)
+        add(MenuItem(Icons.Outlined.Widgets, "Tambah widget", onClick = { actions.open(DesktopMenu.ForAddWidget(menu.anchor)) }))
+        if (actions.canTidy) add(MenuItem(Icons.Outlined.GridOn, "Rapikan ikon", onClick = actions.tidy))
+        if (actions.hiddenCount > 0) {
+            add(
+                MenuItem(
+                    Icons.Outlined.Visibility,
+                    Tr.t("Tampilkan ikon tersembunyi") + " (" + actions.hiddenCount + ")",
+                    onClick = actions.showHidden
+                )
+            )
+        }
+        add(MenuSeparator)
+        add(MenuItem(Icons.Outlined.Memory, "Pengelola tugas", onClick = onTaskManager))
+        add(MenuItem(TerminalIcon, "Terminal", onClick = onTerminal))
+        add(MenuItem(Icons.Outlined.Settings, "Pengaturan", onClick = onSettings))
+        add(MenuItem(Icons.Outlined.Home, "Tampilan biasa", onClick = onExitDesktop))
+    }
+    is DesktopMenu.ForWidget -> {
+        val w = menu.widget
+        listOf(
+            MenuItem(Icons.Outlined.Palette, "Ganti latar", onClick = { actions.open(DesktopMenu.ForWidgetStyle(w, menu.anchor)) }),
+            MenuSeparator,
+            MenuItem(Icons.Outlined.DeleteOutline, "Hapus widget", onClick = { actions.removeWidget(w.id) })
+        )
+    }
+    is DesktopMenu.ForWidgetStyle -> {
+        val w = menu.widget
+        (0 until WidgetStyleCount).map { i ->
+            val current = i == ((w.style % WidgetStyleCount) + WidgetStyleCount) % WidgetStyleCount
+            MenuItem(
+                if (current) Icons.Outlined.Check else Icons.Outlined.Palette,
+                widgetStyleName(i),
+                bold = current,
+                onClick = { actions.setWidgetStyle(w.id, i) }
+            )
+        }
+    }
+    is DesktopMenu.ForAddWidget -> WidgetKind.all.map { type ->
+        MenuItem(widgetTypeIcon(type), widgetTypeName(type), onClick = { actions.addWidget(type, menu.anchor) })
+    }
 }
 
 private fun duplicateWithToast(context: Context, inst: Instance) {
@@ -772,7 +1067,7 @@ private fun duplicateWithToast(context: Context, inst: Instance) {
 
 /**
  * Satu ikon: klik 1x [onSelect], klik 2x atau ketuk dua kali [onOpen], klik kanan atau tahan [onContext] (titik di dalam
- * ikon). [onTip] dipanggil true setelah mouse diam di atas ikon sekitar 0,7 detik, false saat pergi.
+ * ikon), geser = pindah ([onDragStart], [onDrag], [onDragEnd]). [onTip] dipanggil true setelah mouse diam di atas ikon sekitar 0,7 detik, false saat pergi.
  */
 @Composable
 private fun DesktopIcon(
@@ -782,7 +1077,10 @@ private fun DesktopIcon(
     onSelect: () -> Unit,
     onOpen: () -> Unit,
     onContext: (Offset) -> Unit,
-    onTip: (Boolean) -> Unit
+    onTip: (Boolean) -> Unit,
+    onDragStart: () -> Unit,
+    onDrag: (Offset) -> Unit,
+    onDragEnd: (Boolean) -> Unit
 ) {
     val interaction = remember { MutableInteractionSource() }
     val hovered by interaction.collectIsHoveredAsState()
@@ -816,7 +1114,14 @@ private fun DesktopIcon(
             .background(fill, shape)
             .border(1.dp, edge, shape)
             .hoverable(interaction)
-            .desktopClicks(onClick = onSelect, onDoubleClick = onOpen, onContext = onContext),
+            .desktopClicks(
+                onClick = onSelect,
+                onDoubleClick = onOpen,
+                onContext = onContext,
+                onDragStart = onDragStart,
+                onDrag = onDrag,
+                onDragEnd = onDragEnd
+            ),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Spacer(Modifier.height(7.dp))
@@ -840,61 +1145,49 @@ private fun DesktopIcon(
 private const val DOUBLE_CLICK_MS = 450L
 
 /**
- * Klik 1x, klik 2x, klik kanan, dan tahan, ditangani satu per satu tanpa clickable bawaan (yang menganggap klik kanan
- * sama dengan klik biasa). Klik kanan diproses saat tombol dilepas, seperti di Windows. Tekanannya ditandai terpakai,
- * jadi desktop di bawah ikon tidak ikut menghapus pilihan, dan Android tidak mengubah klik kanan jadi tombol Back.
- * Menahan tombol kiri mouse tidak membuka menu; "tahan" hanya berlaku untuk jari.
+ * Klik 1x, klik 2x, klik kanan, tahan, dan geser, ditangani satu per satu tanpa clickable bawaan (yang menganggap klik
+ * kanan sama dengan klik biasa); gerakan dasarnya ada di desktopPress. Klik kanan diproses saat tombol dilepas, seperti di
+ * Windows. Tekanannya ditandai terpakai, jadi desktop di bawah ikon tidak ikut menghapus pilihan, dan Android tidak
+ * mengubah klik kanan jadi tombol Back. Menahan tombol kiri mouse tidak membuka menu; "tahan" hanya berlaku untuk jari
+ * (tahan lalu geser = pindahkan, tahan lalu lepas = menu).
  */
 @Composable
 private fun Modifier.desktopClicks(
     onClick: () -> Unit,
     onDoubleClick: () -> Unit,
-    onContext: (Offset) -> Unit
+    onContext: (Offset) -> Unit,
+    onDragStart: () -> Unit,
+    onDrag: (Offset) -> Unit,
+    onDragEnd: (Boolean) -> Unit
 ): Modifier {
     val click by rememberUpdatedState(onClick)
     val double by rememberUpdatedState(onDoubleClick)
     val context by rememberUpdatedState(onContext)
-    return pointerInput(Unit) {
-        var lastTapUp = 0L
-        awaitEachGesture {
-            val down = awaitFirstDown(requireUnconsumed = false)
-            val isMouse = down.type == PointerType.Mouse
-            val secondary = isMouse && currentEvent.buttons.isSecondaryPressed
-            down.consume()
-            if (secondary) {
-                waitForUpOrCancellation()
-                lastTapUp = 0L
-                context(down.position)
-                return@awaitEachGesture
-            }
-            var up: PointerInputChange? = null
-            if (isMouse) {
-                up = waitForUpOrCancellation()
-            } else {
-                var finished = false
-                withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
-                    up = waitForUpOrCancellation()
-                    finished = true
-                }
-                if (!finished) {
-                    lastTapUp = 0L
-                    context(down.position)
-                    waitForUpOrCancellation()
-                    return@awaitEachGesture
-                }
-            }
-            val release = up ?: return@awaitEachGesture
-            release.consume()
-            val window = max(viewConfiguration.doubleTapTimeoutMillis, DOUBLE_CLICK_MS)
-            if (lastTapUp != 0L && release.uptimeMillis - lastTapUp <= window) {
-                lastTapUp = 0L
+    val dragStart by rememberUpdatedState(onDragStart)
+    val windowMs = max(LocalViewConfiguration.current.doubleTapTimeoutMillis, DOUBLE_CLICK_MS)
+    val lastTapUp = remember { LongArray(1) }
+    return desktopPress(
+        requireUnconsumed = false,
+        onTap = { uptime ->
+            if (lastTapUp[0] != 0L && uptime - lastTapUp[0] <= windowMs) {
+                lastTapUp[0] = 0L
                 double()
             } else {
-                lastTapUp = release.uptimeMillis
+                lastTapUp[0] = uptime
                 click()
             }
-        }
-    }
+        },
+        onContext = { local ->
+            lastTapUp[0] = 0L
+            context(local)
+        },
+        onDragStart = {
+            lastTapUp[0] = 0L
+            dragStart()
+        },
+        onDrag = onDrag,
+        onDragEnd = onDragEnd
+    )
 }
 
 private class TilePalette(val top: Color, val left: Color, val right: Color) {
@@ -1071,14 +1364,16 @@ internal fun Modifier.blockPointer(): Modifier = pointerInput(Unit) {
 }
 
 @Composable
-private fun ContextMenu(entries: List<MenuEntry>, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+private fun ContextMenu(entries: List<MenuEntry>, maxHeight: Dp, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(12.dp)
     Column(
         modifier = modifier
             .width(MenuWidth)
+            .heightIn(max = maxHeight)
             .clip(shape)
             .amberGlass(shape, AmberGlassKind.Home)
             .blockPointer()
+            .verticalScroll(rememberScrollState())
             .padding(MenuPad)
     ) {
         entries.forEach { entry ->
@@ -1702,14 +1997,14 @@ private fun StartRow(instance: Instance, onClick: () -> Unit) {
 // Jam, baterai, dan format teks
 // ---------------------------------------------------------------------------------------------------------------------
 
-private class BatteryState(val percent: Int, val charging: Boolean)
+internal class BatteryState(val percent: Int, val charging: Boolean)
 
 /**
  * Sisa RAM HP untuk baki taskbar (dibulatkan 100 MB supaya angkanya tidak berkedip). Dibaca lewat ActivityManager
  * milik aplikasi sendiri, tanpa izin apa pun, tiap 5 detik, dan berhenti saat launcher tidak di depan.
  */
 @Composable
-private fun rememberDesktopFreeRamMb(): Int {
+internal fun rememberDesktopFreeRamMb(): Int {
     val context = LocalContext.current.applicationContext
     val resumed = rememberIsResumed()
     val state = produceState(
@@ -1727,7 +2022,7 @@ private fun rememberDesktopFreeRamMb(): Int {
 
 /** Waktu sekarang, diperbarui tepat tiap pergantian menit dan berhenti saat launcher tidak di depan. */
 @Composable
-private fun rememberNowMinute(): Long {
+internal fun rememberNowMinute(): Long {
     val resumed = rememberIsResumed()
     val state = produceState(System.currentTimeMillis(), resumed) {
         if (!resumed) return@produceState
@@ -1741,7 +2036,7 @@ private fun rememberNowMinute(): Long {
 
 /** Tingkat baterai dari siaran sistem biasa (tanpa izin), dibaca semenit sekali selama launcher di depan. */
 @Composable
-private fun rememberBattery(): BatteryState {
+internal fun rememberBattery(): BatteryState {
     val context = LocalContext.current.applicationContext
     val resumed = rememberIsResumed()
     val state = produceState(BatteryState(-1, false), resumed) {
@@ -1770,7 +2065,7 @@ private fun readBattery(context: Context): BatteryState = try {
 
 internal fun appLocale(): Locale = Locale.forLanguageTag(Tr.effective)
 
-private fun timeText(context: Context, ms: Long): String {
+internal fun timeText(context: Context, ms: Long): String {
     val pattern = if (android.text.format.DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"
     return SimpleDateFormat(pattern, appLocale()).format(Date(ms))
 }
@@ -1780,5 +2075,5 @@ private fun shortDate(ms: Long): String = DateFormat.getDateInstance(DateFormat.
 private fun longDate(ms: Long): String = DateFormat.getDateInstance(DateFormat.FULL, appLocale()).format(Date(ms))
 
 /** "1,4 GB" dari sisa RAM dalam MB (1 GB = 1024 MB), dengan pemisah desimal sesuai bahasa. */
-private fun gbText(freeMb: Int): String =
+internal fun gbText(freeMb: Int): String =
     String.format(appLocale(), "%.1f GB", freeMb.coerceAtLeast(0) / 1024f)

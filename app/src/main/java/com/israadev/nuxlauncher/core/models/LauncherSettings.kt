@@ -1,5 +1,7 @@
 package com.israadev.nuxlauncher.core.models
 
+import com.israadev.nuxlauncher.core.desktop.DesktopIconPos
+import com.israadev.nuxlauncher.core.desktop.DesktopWidgetItem
 import com.israadev.nuxlauncher.core.streamer.StreamerItem
 
 /**
@@ -176,6 +178,13 @@ data class LauncherSettings(
     // menu, taskbar di bawah). Hanya dinyalakan manual di Pengaturan > Tampilan; bawaan mati dan tidak pernah
     // aktif sendiri, jadi pengguna yang tidak memakainya tidak terpengaruh sama sekali.
     val desktopMode: Boolean = false,
+
+    // Tata letak Mode Desktop. Posisi ikon dan widget disimpan sebagai nomor kolom/baris (bukan piksel) supaya tetap
+    // pas di layar yang ukurannya lain. Kosong = ikon mengalir seperti bawaan dan tidak ada widget.
+    // desktopHiddenIcons: id instance yang disembunyikan dari desktop (instance-nya sendiri tidak dihapus).
+    val desktopIcons: List<DesktopIconPos> = emptyList(),
+    val desktopHiddenIcons: List<String> = emptyList(),
+    val desktopWidgets: List<DesktopWidgetItem> = emptyList(),
 
     // Mode streamer: overlay (teks, gambar, link dengan kode QR, timer, overlay web) di atas game, dinyalakan dan
     // dimatikan lewat panel kiri di menu dalam game. Bawaan mati. Daftar overlay diatur di Pengaturan > Game > Mode streamer.

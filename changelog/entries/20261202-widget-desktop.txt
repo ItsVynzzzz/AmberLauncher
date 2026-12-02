@@ -1,0 +1,49 @@
+# judul: Mode Desktop: widget estetik, ikon yang bisa digeser dan disembunyikan, dan widget lagu yang sedang diputar
+[id]
++ Widget di Mode Desktop: klik kanan desktop (atau tahan jari) lalu Tambah widget. Pilihannya Tanggal (nama hari besar bergaya minimalis), Jam, Lagu diputar, dan Info sistem (RAM dan baterai). Setiap widget punya 6 pilihan latar (Senja, Aurora, Malam, Kaca, Aksen, Polos): klik kanan widget lalu Ganti latar.
++ Ikon dan widget kini bisa digeser dan menempel ke kotak desktop. Dengan mouse, tahan lalu geser; dengan jari, tahan sebentar lalu geser (atau langsung geser). Posisinya tersimpan dan menyesuaikan di layar yang ukurannya berbeda.
++ Desktop bisa dibuat minimalis: klik kanan ikon lalu Hapus dari desktop (instance-nya tidak ikut terhapus dan tetap bisa dibuka dari menu Mulai). Klik kanan desktop untuk Rapikan ikon atau Tampilkan ikon tersembunyi.
++ Widget Lagu diputar membaca judul dari siaran pemutar musik, tanpa izin akses notifikasi, lengkap dengan tombol sebelumnya, putar/jeda, dan berikutnya. Hanya pemutar yang mengirim siaran yang judulnya terbaca (Spotify perlu menyalakan "Device broadcast status" di pengaturannya); pemutar lain tetap terdeteksi sebagai "ada audio diputar".
+~ Menu klik kanan di layar pendek (HP mendatar) kini bisa digulir bila terlalu tinggi.
+[en]
++ Widgets in Desktop mode: right-click the desktop (or long-press it), then Add widget. You can pick Date (a big minimalist weekday name), Clock, Now playing and System info (RAM and battery). Every widget has 6 backgrounds (Dusk, Aurora, Night, Glass, Accent, Plain): right-click the widget, then Change background.
++ Icons and widgets can now be moved and snap to the desktop grid. With a mouse, press and drag; with a finger, hold briefly and then drag (or just drag). Positions are saved and adapt to screens of a different size.
++ You can keep the desktop minimal: right-click an icon, then Remove from desktop (the instance is not deleted and can still be opened from the Start menu). Right-click the desktop for Tidy up icons or Show hidden icons.
++ The Now playing widget reads the title from music player broadcasts, without notification access, with previous, play/pause and next buttons. Only players that send broadcasts show their title (Spotify needs "Device broadcast status" turned on in its settings); other players are still detected as "audio is playing".
+~ The right-click menu on short screens (landscape phones) can now be scrolled when it is too tall.
+[es]
++ Widgets en el modo escritorio: haz clic derecho en el escritorio (o mantén pulsado) y luego Añadir widget. Puedes elegir Fecha (el nombre del día en grande, estilo minimalista), Reloj, Reproduciendo e Info del sistema (RAM y batería). Cada widget tiene 6 fondos (Crepúsculo, Aurora, Noche, Cristal, Acento, Sin fondo): clic derecho en el widget y luego Cambiar fondo.
++ Los iconos y los widgets ahora se pueden mover y se ajustan a la cuadrícula del escritorio. Con ratón, mantén pulsado y arrastra; con el dedo, mantén un momento y arrastra (o arrastra directamente). Las posiciones se guardan y se adaptan a pantallas de otro tamaño.
++ Puedes dejar el escritorio minimalista: clic derecho en un icono y luego Quitar del escritorio (la instancia no se elimina y se sigue abriendo desde el menú Inicio). Clic derecho en el escritorio para Ordenar iconos o Mostrar iconos ocultos.
++ El widget Reproduciendo lee el título de las difusiones de los reproductores de música, sin acceso a las notificaciones, con botones de anterior, reproducir/pausar y siguiente. Solo se ve el título de los reproductores que envían difusiones (Spotify necesita activar "Device broadcast status" en sus ajustes); los demás se detectan igualmente como "hay audio sonando".
+~ El menú de clic derecho en pantallas bajas (móviles en horizontal) ahora se puede desplazar cuando es demasiado alto.
+[fil]
++ Mga widget sa Desktop mode: i-right-click ang desktop (o pindutin nang matagal), saka piliin ang Magdagdag ng widget. Puwedeng piliin ang Petsa (malaking pangalan ng araw na minimalist), Orasan, Ngayong tumutugtog, at Impormasyon ng system (RAM at baterya). May 6 na background ang bawat widget (Dapithapon, Aurora, Gabi, Salamin, Accent, Walang background): i-right-click ang widget, saka Palitan ang background.
++ Maaari nang ilipat ang mga icon at widget, at dumidikit ang mga ito sa grid ng desktop. Gamit ang mouse, pindutin at i-drag; gamit ang daliri, pindutin sandali saka i-drag (o i-drag agad). Naka-save ang mga posisyon at umaangkop sa screen na iba ang laki.
++ Puwedeng gawing minimal ang desktop: i-right-click ang isang icon, saka Alisin sa desktop (hindi nabubura ang instance at mabubuksan pa rin mula sa Start menu). I-right-click ang desktop para sa Ayusin ang mga icon o Ipakita ang mga nakatagong icon.
++ Binabasa ng widget na Ngayong tumutugtog ang pamagat mula sa mga broadcast ng music player, nang walang notification access, na may mga button na nauna, play/pause, at susunod. Ang mga player lang na nagpapadala ng broadcast ang nababasa ang pamagat (kailangang i-on ng Spotify ang "Device broadcast status" sa mga setting nito); ang iba ay natutukoy pa rin bilang "may tumutugtog na audio".
+~ Maaari nang i-scroll ang right-click menu sa maiikling screen (telepono na nakahiga) kapag masyadong mahaba ito.
+[pt]
++ Widgets no modo desktop: clique com o botão direito na área de trabalho (ou mantenha pressionado) e depois em Adicionar widget. As opções são Data (o nome do dia em tamanho grande, em estilo minimalista), Relógio, Tocando agora e Info do sistema (RAM e bateria). Cada widget tem 6 fundos (Crepúsculo, Aurora, Noite, Vidro, Destaque, Sem fundo): clique com o botão direito no widget e depois em Mudar fundo.
++ Ícones e widgets agora podem ser movidos e se encaixam na grade da área de trabalho. Com o mouse, pressione e arraste; com o dedo, segure um instante e arraste (ou simplesmente arraste). As posições são salvas e se adaptam a telas de outro tamanho.
++ Dá para deixar a área de trabalho minimalista: clique com o botão direito em um ícone e depois em Remover da área de trabalho (a instância não é excluída e continua podendo ser aberta pelo menu Iniciar). Clique com o botão direito na área de trabalho para Organizar ícones ou Mostrar ícones ocultos.
++ O widget Tocando agora lê o título a partir das transmissões dos players de música, sem acesso às notificações, com botões de anterior, tocar/pausar e próxima. Só aparece o título dos players que enviam transmissões (o Spotify precisa ter "Device broadcast status" ativado nas configurações); os demais ainda são detectados como "há áudio tocando".
+~ O menu de clique direito em telas baixas (celulares na horizontal) agora pode ser rolado quando fica alto demais.
+[th]
++ วิดเจ็ตในโหมดเดสก์ท็อป: คลิกขวาที่เดสก์ท็อป (หรือกดค้างด้วยนิ้ว) แล้วเลือกเพิ่มวิดเจ็ต เลือกได้ทั้งวันที่ (ชื่อวันตัวใหญ่สไตล์มินิมอล), นาฬิกา, กำลังเล่น และข้อมูลระบบ (RAM และแบตเตอรี่) วิดเจ็ตแต่ละอันมีพื้นหลัง 6 แบบ (พลบค่ำ, ออโรรา, ราตรี, กระจก, สีเน้น, ไม่มีพื้นหลัง): คลิกขวาที่วิดเจ็ตแล้วเลือกเปลี่ยนพื้นหลัง
++ ตอนนี้ย้ายไอคอนและวิดเจ็ตได้ และจะจัดเข้าช่องตารางของเดสก์ท็อปโดยอัตโนมัติ ถ้าใช้เมาส์ให้กดค้างแล้วลาก ถ้าใช้นิ้วให้กดค้างสักครู่แล้วลาก (หรือลากเลยก็ได้) ตำแหน่งจะถูกบันทึกไว้และปรับตามหน้าจอที่ขนาดต่างกัน
++ ทำให้เดสก์ท็อปเรียบง่ายได้: คลิกขวาที่ไอคอนแล้วเลือกนำออกจากเดสก์ท็อป (อินสแตนซ์ไม่ถูกลบและยังเปิดจากเมนูเริ่มได้) คลิกขวาที่เดสก์ท็อปเพื่อจัดเรียงไอคอนหรือแสดงไอคอนที่ซ่อนไว้
++ วิดเจ็ตกำลังเล่นอ่านชื่อเพลงจากการกระจายสัญญาณของเครื่องเล่นเพลง โดยไม่ต้องขอสิทธิ์เข้าถึงการแจ้งเตือน พร้อมปุ่มก่อนหน้า เล่น/หยุดชั่วคราว และถัดไป จะเห็นชื่อเพลงเฉพาะเครื่องเล่นที่ส่งสัญญาณเท่านั้น (Spotify ต้องเปิด "Device broadcast status" ในการตั้งค่า) เครื่องเล่นอื่นยังตรวจพบเป็น "มีเสียงกำลังเล่นอยู่"
+~ เมนูคลิกขวาบนหน้าจอเตี้ย (มือถือแนวนอน) เลื่อนดูได้แล้วเมื่อเมนูสูงเกินไป
+[vi]
++ Widget trong chế độ máy tính để bàn: nhấp chuột phải vào desktop (hoặc nhấn giữ) rồi chọn Thêm widget. Có thể chọn Ngày (tên thứ cỡ lớn kiểu tối giản), Đồng hồ, Đang phát và Thông tin hệ thống (RAM và pin). Mỗi widget có 6 kiểu nền (Hoàng hôn, Cực quang, Đêm, Kính, Điểm nhấn, Không nền): nhấp chuột phải vào widget rồi chọn Đổi nền.
++ Biểu tượng và widget giờ có thể di chuyển và tự căn vào lưới của desktop. Với chuột, nhấn rồi kéo; với ngón tay, nhấn giữ một lát rồi kéo (hoặc kéo luôn). Vị trí được lưu lại và tự điều chỉnh trên màn hình có kích thước khác.
++ Có thể giữ desktop gọn gàng: nhấp chuột phải vào biểu tượng rồi chọn Xóa khỏi màn hình nền (instance không bị xóa và vẫn mở được từ menu Start). Nhấp chuột phải vào desktop để Sắp xếp biểu tượng hoặc Hiện biểu tượng đã ẩn.
++ Widget Đang phát đọc tên bài hát từ thông báo phát sóng của trình phát nhạc, không cần quyền truy cập thông báo, kèm các nút bài trước, phát/tạm dừng và bài sau. Chỉ trình phát nào gửi thông báo phát sóng mới hiện được tên bài (Spotify cần bật "Device broadcast status" trong phần cài đặt); các trình phát khác vẫn được nhận biết là "đang có âm thanh phát".
+~ Menu chuột phải trên màn hình thấp (điện thoại nằm ngang) giờ có thể cuộn khi quá cao.
+[zh]
++ 桌面模式新增小部件：右键点击桌面（或长按），再选“添加小部件”。可选日期（极简风格的大号星期名称）、时钟、正在播放和系统信息（内存和电池）。每个小部件有 6 种背景（黄昏、极光、夜晚、玻璃、强调色、无背景）：右键点击小部件，再选“更换背景”。
++ 图标和小部件现在可以移动，并会吸附到桌面网格。用鼠标时按住并拖动；用手指时先稍微按住再拖动（也可以直接拖动）。位置会被保存，并自动适应不同尺寸的屏幕。
++ 可以让桌面更简洁：右键点击图标，再选“从桌面移除”（实例不会被删除，仍可从开始菜单打开）。右键点击桌面可选择“整理图标”或“显示已隐藏的图标”。
++ “正在播放”小部件通过音乐播放器的广播读取歌名，无需通知访问权限，并带有上一首、播放/暂停和下一首按钮。只有发送广播的播放器才能显示歌名（Spotify 需要在其设置中开启“Device broadcast status”）；其他播放器仍会被识别为“有音频正在播放”。
+~ 在较矮的屏幕（横屏手机）上，右键菜单过高时现在可以滚动。

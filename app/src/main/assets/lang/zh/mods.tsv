@@ -206,7 +206,7 @@ Mod komunitas (port Horizon). Pengaturannya ada di Options > Mods dalam game.	�
 Mod komunitas: obrolan suara. Butuh izin mikrofon, Android menanyakannya saat dinyalakan. Pengaturannya ada di Options > Mods dalam game.	社区模组：语音聊天。需要麦克风权限；开启时 Android 会询问。选项在游戏内的 Options > Mods 中。
 Izin mikrofon ditolak: Voice Chat tidak bisa menangkap suaramu. Beri izinnya di pengaturan Android bila berubah pikiran.	麦克风权限被拒绝：Voice Chat 无法收到你的声音。如果改变主意，可在 Android 设置中授予。
 Lirik	歌词
-Lirik lagu yang sedang diputar di HP, tampil di layar game. Mendeteksi lagu lewat siaran pemutar musik, tanpa izin apa pun (Spotify perlu Device Broadcast Status; lihat Pengaturan > Rust > Lirik). Pengaturannya ada di Options > Mods dalam game.	显示在游戏画面上的、手机正在播放歌曲的歌词。通过音乐播放器的广播识别歌曲，不需要任何权限（Spotify 需开启 Device Broadcast Status；见 设置 > Rust > 歌词）。选项在游戏内的 Options > Mods 中。
+Lirik lagu yang sedang diputar di HP, tampil di layar game dalam banyak gaya: dengan atau tanpa latar, ukuran dan warna bebas, sampai kolase kata acak. Mendeteksi lagu lewat siaran pemutar musik, tanpa izin apa pun (Spotify perlu Device Broadcast Status; lihat Pengaturan > Rust > Lirik). Pengaturannya ada di Options > Mods dalam game.	显示在游戏画面上的、手机正在播放歌曲的歌词，样式丰富：有或无背景、任意大小和颜色，甚至随机的文字拼贴。通过音乐播放器的广播识别歌曲，不需要任何权限（Spotify 需开启 Device Broadcast Status；见 设置 > Rust > 歌词）。选项在游戏内的 Options > Mods 中。
 Cara mendeteksi lagu	歌曲识别方式
 Saat game Rust berjalan, Amber mendengarkan siaran (broadcast) dari pemutar musik. Tidak memakai Akses notifikasi dan tidak membaca notifikasi apa pun. Yang dipakai hanya judul, artis, album, dan posisi lagu.	Rust 游戏运行期间，Amber 会监听音乐播放器发出的广播。不使用通知访问权限，也不读取任何通知。只会用到歌名、歌手、专辑和播放位置。
 Tanpa izin	无需权限

@@ -141,7 +141,7 @@ object HorizonMods {
         // ikut terkompilasi, seperti modul lain. Mati sampai dihidupkan.
         Bundled(
             "amber_lyrics", "Amber Lyrics",
-            "Lirik lagu yang sedang diputar di HP, tampil di layar game. Mendeteksi lagu lewat siaran pemutar musik, tanpa izin apa pun (Spotify perlu Device Broadcast Status; lihat Pengaturan > Rust > Lirik). Pengaturannya ada di Options > Mods dalam game."
+            "Lirik lagu yang sedang diputar di HP, tampil di layar game dalam banyak gaya: dengan atau tanpa latar, ukuran dan warna bebas, sampai kolase kata acak. Mendeteksi lagu lewat siaran pemutar musik, tanpa izin apa pun (Spotify perlu Device Broadcast Status; lihat Pengaturan > Rust > Lirik). Pengaturannya ada di Options > Mods dalam game."
         ),
         Bundled(
             "litematica", "Litematica",

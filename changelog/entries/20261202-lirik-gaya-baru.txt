@@ -1,0 +1,41 @@
+# judul: Amber Lyrics: banyak gaya baru, tanpa latar, dan kolase kata acak
+[id]
++ Amber Lyrics punya banyak gaya baru. Di Options > Mods > Amber Lyrics (dalam game) ada tombol Style berisi Classic, Clean (tanpa latar), Aesthetic, Neon, Collage, dan Collage on black.
++ Lirik bisa tampil tanpa latar atau di atas kartu hitam, dengan ukuran 100% sampai 300%, 8 pilihan warna (termasuk warna baru tiap baris), bayangan, rata kiri, tengah, atau kanan, posisi atas, tengah, atau di atas hotbar, huruf besar atau kecil semua, dan transparansi.
++ Layout Collage: kata-kata lirik ditata acak seperti poster tipografi, dengan ukuran campur dan satu kata diputar tegak. Susunannya berganti di setiap baris lirik.
+~ Tampilan bawaan tetap Classic, jadi lirik terlihat sama seperti sebelumnya sampai kamu mengganti gayanya.
+[en]
++ Amber Lyrics has many new styles. In Options > Mods > Amber Lyrics (in game) a Style button cycles through Classic, Clean (no background), Aesthetic, Neon, Collage and Collage on black.
++ Lyrics can show with no background or on a solid black card, at 100% to 300% size, in 8 color choices (including a new color for every line), with a shadow, left, center or right alignment, top, middle or above-hotbar position, UPPERCASE or lowercase letters, and opacity.
++ Collage layout: the words of a lyric are arranged randomly like a typographic poster, in mixed sizes with one word turned on its side. The arrangement changes with every lyric line.
+~ The default look is still Classic, so lyrics look the same as before until you change the style.
+[es]
++ Amber Lyrics tiene muchos estilos nuevos. En Options > Mods > Amber Lyrics (dentro del juego) un botón Style recorre Classic, Clean (sin fondo), Aesthetic, Neon, Collage y Collage on black.
++ La letra puede mostrarse sin fondo o sobre una tarjeta negra, con tamaño del 100% al 300%, 8 colores (incluido un color nuevo en cada línea), sombra, alineación a la izquierda, al centro o a la derecha, posición arriba, en el centro o sobre la hotbar, letras en MAYÚSCULAS o minúsculas, y opacidad.
++ Diseño Collage: las palabras de la letra se colocan al azar como un póster tipográfico, con tamaños mezclados y una palabra girada de lado. La disposición cambia en cada línea de la letra.
+~ El aspecto por defecto sigue siendo Classic, así que la letra se ve igual que antes hasta que cambies el estilo.
+[fil]
++ Maraming bagong istilo ang Amber Lyrics. Sa Options > Mods > Amber Lyrics (sa loob ng laro), may Style button na umiikot sa Classic, Clean (walang background), Aesthetic, Neon, Collage at Collage on black.
++ Maaaring ipakita ang lyrics nang walang background o sa itim na card, sa laking 100% hanggang 300%, 8 pagpipiliang kulay (kasama ang bagong kulay sa bawat linya), may anino, kaliwa, gitna o kanang alignment, posisyon sa itaas, gitna o sa itaas ng hotbar, UPPERCASE o lowercase na letra, at opacity.
++ Collage layout: random na inaayos ang mga salita ng lyric na parang typographic poster, magkakaibang laki at may isang salitang nakatagilid. Nagbabago ang ayos sa bawat linya ng lyric.
+~ Classic pa rin ang default na itsura, kaya pareho pa rin ang lyrics hanggang palitan mo ang istilo.
+[pt]
++ O Amber Lyrics tem muitos estilos novos. Em Options > Mods > Amber Lyrics (dentro do jogo), um botão Style alterna entre Classic, Clean (sem fundo), Aesthetic, Neon, Collage e Collage on black.
++ A letra pode aparecer sem fundo ou sobre um cartão preto, com tamanho de 100% a 300%, 8 cores (inclusive uma cor nova a cada linha), sombra, alinhamento à esquerda, ao centro ou à direita, posição no topo, no meio ou acima da hotbar, letras MAIÚSCULAS ou minúsculas, e opacidade.
++ Layout Collage: as palavras da letra são dispostas ao acaso como um pôster tipográfico, com tamanhos variados e uma palavra girada de lado. A disposição muda a cada linha da letra.
+~ O visual padrão continua Classic, então a letra fica igual a antes até você trocar o estilo.
+[th]
++ Amber Lyrics มีสไตล์ใหม่มากมาย ที่ Options > Mods > Amber Lyrics (ในเกม) มีปุ่ม Style ที่วนไปตาม Classic, Clean (ไม่มีพื้นหลัง), Aesthetic, Neon, Collage และ Collage on black
++ เนื้อเพลงแสดงได้โดยไม่มีพื้นหลังหรือบนการ์ดสีดำทึบ ขนาด 100% ถึง 300% เลือกสีได้ 8 แบบ (รวมสีใหม่ในทุกบรรทัด) มีเงา จัดชิดซ้าย กลาง หรือขวา ตำแหน่งบน กลาง หรือเหนือ hotbar ตัวพิมพ์ใหญ่หรือเล็กทั้งหมด และปรับความโปร่งใสได้
++ เลย์เอาต์ Collage: คำในเนื้อเพลงถูกจัดวางแบบสุ่มเหมือนโปสเตอร์ตัวอักษร ขนาดต่างกันและมีหนึ่งคำที่หมุนตั้งขึ้น การจัดวางเปลี่ยนไปทุกบรรทัดของเนื้อเพลง
+~ หน้าตาเริ่มต้นยังเป็น Classic เนื้อเพลงจึงดูเหมือนเดิมจนกว่าคุณจะเปลี่ยนสไตล์
+[vi]
++ Amber Lyrics có nhiều kiểu mới. Ở Options > Mods > Amber Lyrics (trong game) có nút Style chuyển qua Classic, Clean (không nền), Aesthetic, Neon, Collage và Collage on black.
++ Lời bài hát có thể hiện không nền hoặc trên thẻ đen đặc, cỡ từ 100% đến 300%, 8 màu (kể cả màu mới cho mỗi dòng), có bóng, căn trái, giữa hoặc phải, vị trí trên, giữa hoặc trên hotbar, chữ HOA hoặc thường, và độ trong suốt.
++ Bố cục Collage: các từ của lời bài hát được xếp ngẫu nhiên như áp phích chữ, cỡ chữ lẫn lộn và một từ xoay đứng. Cách xếp đổi theo từng dòng lời.
+~ Giao diện mặc định vẫn là Classic, nên lời bài hát trông như cũ cho đến khi bạn đổi kiểu.
+[zh]
++ Amber Lyrics 新增了许多样式。在游戏内的 Options > Mods > Amber Lyrics 中，Style 按钮可依次切换 Classic、Clean（无背景）、Aesthetic、Neon、Collage 和 Collage on black。
++ 歌词可以无背景显示，或显示在纯黑卡片上，大小 100% 到 300%，8 种颜色（包括每行换一种新颜色），可加阴影，左、中、右对齐，位于顶部、中间或快捷栏上方，全大写或全小写，并可调透明度。
++ Collage 布局：歌词的单词像文字海报一样随机排列，大小混合，其中一个单词竖着转过来。每一行歌词的排列都会变化。
+~ 默认外观仍是 Classic，所以在你更换样式之前，歌词看起来和以前一样。

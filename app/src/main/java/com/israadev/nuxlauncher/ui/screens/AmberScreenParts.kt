@@ -241,7 +241,9 @@ internal fun AmberSideItem(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     label: String,
     selected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    // Ikon sendiri (mis. ikon khas loader) sebagai ganti [icon]; null = pakai [icon] biasa
+    leading: (@Composable () -> Unit)? = null
 ) {
     Row(
         modifier = Modifier
@@ -261,12 +263,16 @@ internal fun AmberSideItem(
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = if (selected) Color.White else AmberUi.AccentSoft,
-            modifier = Modifier.size(19.dp)
-        )
+        if (leading != null) {
+            Box(modifier = Modifier.size(22.dp), contentAlignment = Alignment.Center) { leading() }
+        } else {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (selected) Color.White else AmberUi.AccentSoft,
+                modifier = Modifier.size(19.dp)
+            )
+        }
         Spacer(modifier = Modifier.width(8.dp))
         Text(
             text = label,

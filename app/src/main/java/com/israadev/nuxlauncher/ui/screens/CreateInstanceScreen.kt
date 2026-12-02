@@ -78,6 +78,8 @@ import com.israadev.nuxlauncher.core.manifest.MojangManifestService
 import com.israadev.nuxlauncher.core.models.Instance
 import com.israadev.nuxlauncher.core.models.VersionItem
 import com.israadev.nuxlauncher.core.modpack.ModpackReader
+import com.israadev.nuxlauncher.ui.components.LoaderGlyph
+import com.israadev.nuxlauncher.ui.components.hasLoaderGlyph
 import com.israadev.nuxlauncher.core.modpack.ModpackStaging
 import com.israadev.nuxlauncher.core.utils.SafePaths
 import com.israadev.nuxlauncher.core.vulkan.McVulkan
@@ -577,8 +579,11 @@ fun CreateInstanceScreen(
                 verticalArrangement = Arrangement.spacedBy(7.dp)
             ) {
                 CI_LOADERS.forEach { loader ->
+                    val glyph: (@Composable () -> Unit)? =
+                        if (hasLoaderGlyph(loader.id)) ({ LoaderGlyph(loader.id, Modifier.size(22.dp)) }) else null
                     AmberSideItem(
                         icon = loader.icon,
+                        leading = glyph,
                         label = loader.label,
                         selected = selectedLoader == loader.id,
                         onClick = {
@@ -680,6 +685,7 @@ fun CreateInstanceScreen(
                                 item = item,
                                 loaderLabel = loaderInfo.label,
                                 loaderIcon = loaderInfo.icon,
+                                loaderId = loaderInfo.id,
                                 isVanilla = noLoaderVersions,
                                 selected = isSelected,
                                 expanded = isSelected && expanded,
@@ -997,6 +1003,7 @@ private fun CiVersionCard(
     item: VersionItem,
     loaderLabel: String,
     loaderIcon: ImageVector,
+    loaderId: String,
     isVanilla: Boolean,
     selected: Boolean,
     expanded: Boolean,
@@ -1032,12 +1039,16 @@ private fun CiVersionCard(
                     .border(1.dp, AmberUi.Outline, iconShape),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(
-                    imageVector = loaderIcon,
-                    contentDescription = null,
-                    tint = if (selected) Color.White else AmberUi.AccentSoft,
-                    modifier = Modifier.size(26.dp)
-                )
+                if (hasLoaderGlyph(loaderId)) {
+                    LoaderGlyph(loaderId, Modifier.size(32.dp))
+                } else {
+                    Icon(
+                        imageVector = loaderIcon,
+                        contentDescription = null,
+                        tint = if (selected) Color.White else AmberUi.AccentSoft,
+                        modifier = Modifier.size(26.dp)
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.width(14.dp))

@@ -30,6 +30,14 @@ class NuxApplication : Application() {
             }
         }
 
+        // Amber Lyrics: selama game Rust berjalan, proses mesinnya mendengarkan siaran pemutar musik (tanpa izin apa pun).
+        if (isRustProcess()) {
+            try {
+                com.israadev.nuxlauncher.core.horizon.NowPlayingBridge.start(this)
+            } catch (_: Throwable) {
+            }
+        }
+
         val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             try {
@@ -100,6 +108,13 @@ class NuxApplication : Application() {
             } catch (_: Throwable) {
             }
         }
+    }
+
+    /** True di proses :rust (activity mesin Rust di manifest). Mesin itu butuh Android 9 ke atas. */
+    private fun isRustProcess(): Boolean = try {
+        android.os.Build.VERSION.SDK_INT >= 28 && Application.getProcessName()?.endsWith(":rust") == true
+    } catch (_: Throwable) {
+        false
     }
 
     /** True di proses utama (layar launcher). Di bawah Android 9 nama proses tidak tersedia: dianggap benar (aman, hanya tak berefek di proses lain). */

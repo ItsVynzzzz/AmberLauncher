@@ -261,8 +261,8 @@ object HorizonContent {
      * [name] (diberi " (2)" dan seterusnya bila sudah dipakai). Berkas sementara tidak dihapus di sini.
      * Mengembalikan nama akhir di folder mesin.
      */
-    fun install(staged: File, home: File, itemType: String, name: String): Result<String> {
-        if (itemType == TYPE_MODS) return HorizonMods.install(staged, home, name)
+    fun install(staged: File, home: File, itemType: String, name: String, compiledNative: Set<String> = emptySet()): Result<String> {
+        if (itemType == TYPE_MODS) return HorizonMods.install(staged, home, name, compiledNative)
         return try {
             if (!supports(itemType)) throw IOException(MSG_TYPE)
             validate(staged, itemType, name)

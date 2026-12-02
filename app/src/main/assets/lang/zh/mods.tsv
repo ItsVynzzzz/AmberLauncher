@@ -201,3 +201,15 @@ Mod native tidak dihidupkan dari sini: mod masuk ke game lewat build mesin Amber
 Mod lama (WebAssembly): tidak jalan lagi, hapus saja	旧模组（WebAssembly）：已无法运行，请删除
 Tidak ada di mesin ini: tidak bisa dihidupkan	此引擎中没有：无法启用
 Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Modul native bawaan sudah dikompilasi ke dalam mesin oleh build Amber dan hidup lewat saklar di daftar. Compile di dalam game dimatikan, jadi berkas .hnmod yang dipasang hanya disimpan.	Rust 模组：.hmod（内容，或带原生代码）和 .hnmod（原生模组），不是 Fabric 或 Forge 的 .jar。WebAssembly 模组（mod.wasm）在 Rust 上不再运行。内置原生模块已由 Amber 的构建编译进引擎，通过列表中的开关启用。游戏内的 Compile 已关闭，因此安装的 .hnmod 文件只会被保存。
+# Mod komunitas dan Amber Lyrics di Rust
+Mod komunitas (port Horizon). Pengaturannya ada di Options > Mods dalam game.	社区模组（Horizon 移植版）。选项在游戏内的 Options > Mods 中。
+Mod komunitas: obrolan suara. Butuh izin mikrofon, Android menanyakannya saat dinyalakan. Pengaturannya ada di Options > Mods dalam game.	社区模组：语音聊天。需要麦克风权限；开启时 Android 会询问。选项在游戏内的 Options > Mods 中。
+Izin mikrofon ditolak: Voice Chat tidak bisa menangkap suaramu. Beri izinnya di pengaturan Android bila berubah pikiran.	麦克风权限被拒绝：Voice Chat 无法收到你的声音。如果改变主意，可在 Android 设置中授予。
+Lirik	歌词
+Lirik lagu yang sedang diputar di HP, tampil di layar game. Mendeteksi lagu lewat siaran pemutar musik, tanpa izin apa pun (Spotify perlu Device Broadcast Status; lihat Pengaturan > Rust > Lirik). Pengaturannya ada di Options > Mods dalam game.	显示在游戏画面上的、手机正在播放歌曲的歌词。通过音乐播放器的广播识别歌曲，不需要任何权限（Spotify 需开启 Device Broadcast Status；见 设置 > Rust > 歌词）。选项在游戏内的 Options > Mods 中。
+Cara mendeteksi lagu	歌曲识别方式
+Saat game Rust berjalan, Amber mendengarkan siaran (broadcast) dari pemutar musik. Tidak memakai Akses notifikasi dan tidak membaca notifikasi apa pun. Yang dipakai hanya judul, artis, album, dan posisi lagu.	Rust 游戏运行期间，Amber 会监听音乐播放器发出的广播。不使用通知访问权限，也不读取任何通知。只会用到歌名、歌手、专辑和播放位置。
+Tanpa izin	无需权限
+Pemutar yang didukung	支持的播放器
+Spotify: hidupkan Device Broadcast Status di pengaturan aplikasi Spotify. Pemutar lain yang mengirim siaran musik standar Android (com.android.music), Samsung Music, dan Amazon Music juga bisa terdeteksi. Pemutar yang tidak mengirim siaran tidak terdeteksi. Lirik muncul setelah lagu berganti atau diputar atau dijeda, karena siaran hanya dikirim saat ada perubahan. Judul dan artis dikirim ke lrclib.net untuk mencari liriknya.	Spotify：在 Spotify 应用设置中开启 Device Broadcast Status。其他发送 Android 标准音乐广播（com.android.music）的播放器，以及 Samsung Music 和 Amazon Music 也可能被识别。不发送广播的播放器无法识别。歌词会在换歌或播放、暂停之后出现，因为只有状态变化时才会发送广播。歌名和歌手会发送到 lrclib.net 以查找歌词。
+Siaran	广播

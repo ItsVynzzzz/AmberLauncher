@@ -411,3 +411,19 @@ fun RustGameRows() {
         danger = true
     )
 }
+
+/** Lirik di game: keterangan cara mod Amber Lyrics mendeteksi lagu. Tidak ada izin yang perlu diberikan. */
+@Composable
+fun RustLyricsRows() {
+    RustInfoRow(
+        title = "Cara mendeteksi lagu",
+        desc = "Saat game Rust berjalan, Amber mendengarkan siaran (broadcast) dari pemutar musik. Tidak memakai Akses notifikasi dan tidak membaca notifikasi apa pun. Yang dipakai hanya judul, artis, album, dan posisi lagu.",
+        value = "Tanpa izin"
+    )
+    SettingDivider()
+    RustInfoRow(
+        title = "Pemutar yang didukung",
+        desc = "Spotify: hidupkan Device Broadcast Status di pengaturan aplikasi Spotify. Pemutar lain yang mengirim siaran musik standar Android (com.android.music), Samsung Music, dan Amazon Music juga bisa terdeteksi. Pemutar yang tidak mengirim siaran tidak terdeteksi. Lirik muncul setelah lagu berganti atau diputar atau dijeda, karena siaran hanya dikirim saat ada perubahan. Judul dan artis dikirim ke lrclib.net untuk mencari liriknya.",
+        value = "Siaran"
+    )
+}

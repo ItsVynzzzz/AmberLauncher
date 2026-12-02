@@ -811,7 +811,10 @@ object NuxModManager {
             val input = context.contentResolver.openInputStream(uri)
                 ?: throw java.io.IOException("Gagal membuka berkas yang dipilih")
             input.use { HorizonContent.copyBounded(it, target) }
-            HorizonContent.install(target, StarlingEngine.homeFor(context, loader), itemType, fileName)
+            HorizonContent.install(
+                target, StarlingEngine.homeFor(context, loader), itemType, fileName,
+                StarlingEngine.compiledNativeMods(context)
+            )
         } catch (e: Exception) {
             Result.failure(e)
         } finally {

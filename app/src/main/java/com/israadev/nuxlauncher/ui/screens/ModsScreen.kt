@@ -2,11 +2,14 @@ package com.israadev.nuxlauncher.ui.screens
 
 import androidx.compose.ui.res.painterResource
 import com.israadev.nuxlauncher.ui.theme.amberGlass
+import android.Manifest
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.OpenableColumns
 import com.israadev.nuxlauncher.ui.i18n.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import com.israadev.nuxlauncher.ui.components.clickable
@@ -379,6 +382,20 @@ fun ModsScreen(
     var modpackImportCurrent by remember { mutableStateOf(0) }
     var modpackImportTotal by remember { mutableStateOf(0) }
     var modpackImportName by remember { mutableStateOf("") }
+
+    // Voice Chat (dikompilasi ke dalam mesin) memakai mikrofon. Mesin Amber tidak punya server pembangun yang memberi
+    // tahu aktivitas mesin izin apa yang dibutuhkan mod, jadi izinnya ditanyakan di sini saat mod dinyalakan.
+    val micPermission = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (!granted) {
+            Toast.makeText(
+                context,
+                "Izin mikrofon ditolak: Voice Chat tidak bisa menangkap suaramu. Beri izinnya di pengaturan Android bila berubah pikiran.",
+                Toast.LENGTH_LONG
+            ).show()
+        }
+    }
 
     // File Picker for local addon import with strict extension filtering and modpack extraction
     val filePicker = rememberLauncherForActivityResult(
@@ -998,6 +1015,7 @@ fun ModsScreen(
                                         scope.launch {
                                             if (rustInstance) {
                                                 // Mesin Rust: pilihan disimpan di pengaturan mesin, bukan ganti nama berkas
+                                                val enabling = !item.isEnabled
                                                 val picked = NuxModManager.toggleEngineItem(context, activeType, item, selectedInstance?.loader)
                                                 val problem = picked.exceptionOrNull()
                                                 if (problem != null) {
@@ -1006,6 +1024,12 @@ fun ModsScreen(
                                                         problem.message ?: HorizonContent.MSG_SELECT,
                                                         Toast.LENGTH_LONG
                                                     ).show()
+                                                } else if (enabling && activeType == HorizonContent.TYPE_MODS &&
+                                                    item.filename == HorizonMods.VOICE_CHAT_ID &&
+                                                    ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) !=
+                                                    PackageManager.PERMISSION_GRANTED
+                                                ) {
+                                                    micPermission.launch(Manifest.permission.RECORD_AUDIO)
                                                 }
                                             } else {
                                                 val targetWorld = if (activeType == "datapacks") selectedWorld else null

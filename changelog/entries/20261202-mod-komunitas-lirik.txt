@@ -1,0 +1,33 @@
+# judul: Rust: Litematica, Voice Chat, dan mod lirik Amber Lyrics masuk ke mesin
+[id]
++ Mod Litematica dan Voice Chat sekarang ikut dikompilasi ke dalam mesin Rust. Hidupkan di layar Mod (instance Rust); Voice Chat akan meminta izin mikrofon.
++ Mod lirik Amber Lyrics kembali: mendeteksi lagu lewat siaran pemutar musik, tanpa izin Akses notifikasi (Spotify perlu Device Broadcast Status), dan menampilkan liriknya di layar game.
+~ Mengimpor berkas .hnmod dari mod yang sudah ada di dalam mesin langsung menyalakan mod itu.
+[en]
++ The Litematica and Voice Chat mods are now compiled into the Rust engine. Turn them on in the Mods screen (Rust instance); Voice Chat will ask for the microphone permission.
++ The Amber Lyrics mod is back: it detects the song through music player broadcasts, with no Notification access permission (Spotify needs Device Broadcast Status), and shows the lyrics on the game screen.
+~ Importing an .hnmod file of a mod that is already inside the engine turns that mod on.
+[es]
++ Los mods Litematica y Voice Chat ahora se compilan dentro del motor Rust. Actívalos en la pantalla Mods (instancia Rust); Voice Chat pedirá el permiso del micrófono.
++ Vuelve el mod de letras Amber Lyrics: detecta la canción mediante las transmisiones del reproductor, sin permiso de acceso a notificaciones (Spotify necesita Device Broadcast Status), y muestra la letra en la pantalla del juego.
+~ Importar un archivo .hnmod de un mod que ya está dentro del motor activa ese mod.
+[fil]
++ Kasama na sa Rust engine ang Litematica at Voice Chat mods. I-on ang mga ito sa Mods screen (Rust instance); hihingi ng pahintulot sa mikropono ang Voice Chat.
++ Bumalik ang Amber Lyrics mod: natutukoy nito ang kanta sa pamamagitan ng mga broadcast ng music player, walang Notification access (kailangan ng Spotify ang Device Broadcast Status), at ipinapakita ang lyrics sa screen ng laro.
+~ Kapag nag-import ng .hnmod file ng mod na nasa loob na ng engine, awtomatikong ino-on ang mod na iyon.
+[pt]
++ Os mods Litematica e Voice Chat agora são compilados dentro do motor Rust. Ligue-os na tela Mods (instância Rust); o Voice Chat vai pedir a permissão do microfone.
++ O mod de letras Amber Lyrics voltou: ele detecta a música pelos broadcasts do player, sem acesso às notificações (o Spotify precisa de Device Broadcast Status), e mostra a letra na tela do jogo.
+~ Importar um arquivo .hnmod de um mod que já está dentro do motor liga esse mod.
+[th]
++ มอด Litematica และ Voice Chat ถูกคอมไพล์รวมเข้ากับเอนจิน Rust แล้ว เปิดใช้ได้ในหน้า Mods (อินสแตนซ์ Rust) โดย Voice Chat จะขอสิทธิ์ไมโครโฟน
++ มอดเนื้อเพลง Amber Lyrics กลับมาแล้ว: ตรวจจับเพลงผ่านบรอดแคสต์ของเครื่องเล่นเพลง โดยไม่ต้องใช้สิทธิ์เข้าถึงการแจ้งเตือน (Spotify ต้องเปิด Device Broadcast Status) และแสดงเนื้อเพลงบนหน้าจอเกม
+~ การนำเข้าไฟล์ .hnmod ของมอดที่อยู่ในเอนจินแล้วจะเปิดมอดนั้นให้ทันที
+[vi]
++ Mod Litematica và Voice Chat nay được biên dịch vào engine Rust. Bật chúng ở màn hình Mods (instance Rust); Voice Chat sẽ xin quyền micro.
++ Mod lời bài hát Amber Lyrics đã trở lại: nhận biết bài hát qua broadcast của trình phát nhạc, không cần quyền truy cập thông báo (Spotify cần bật Device Broadcast Status), và hiện lời trên màn hình game.
+~ Nhập tệp .hnmod của mod đã có sẵn trong engine sẽ bật mod đó.
+[zh]
++ Litematica 和 Voice Chat 模组现已编译进 Rust 引擎。在“模组”界面（Rust 实例）开启即可；Voice Chat 会请求麦克风权限。
++ 歌词模组 Amber Lyrics 回来了：通过音乐播放器的广播识别歌曲，不需要通知访问权限（Spotify 需开启 Device Broadcast Status），并在游戏画面上显示歌词。
+~ 导入引擎内已有模组的 .hnmod 文件会直接开启该模组。

@@ -65,3 +65,16 @@ scripts/build-horizon-engine.sh --print-tag      # tanda Release untuk konfigura
 scripts/fetch-horizon-engine.sh                  # pasang mesin dari Release
 scripts/fetch-horizon-engine.sh --remove         # lepas lagi
 ```
+
+## Mod komunitas dan Amber Lyrics (`community-mods/`)
+
+Tiap `community-mods/*.hnmod` (bundel mixin: `horizon-native.json` + `mixins/<id>/`) dikompilasi ke dalam mesin oleh
+build mesin, seperti 15 modul bawaan: `scripts/community-mods.py unpack` memeriksa dan membuka bundel (menolak
+build.rs, proc-macro, `include!`, `env!`, `#[path]`, dan dependensi git atau path), `amber-mixins.py` menyisipkannya, dan
+`register` menaruh id-nya di `ANDROID_BUNDLED` supaya mati sampai dihidupkan. Isi folder ini ikut dalam tanda Release
+mesin (akhiran `-c<hash>`): menambah atau mengubah berkasnya = mesin dibangun ulang. Mod yang gagal dikompilasi dibuang
+dan alasannya ditulis di `mod-log.txt`; daftar Mod di HP hanya menampilkan mod yang benar-benar terkompilasi
+(`assets/native-mods/compiled.txt`).
+
+Isi sekarang: Amber Lyrics (`docs/amber-lyrics.md`), Litematica, dan Voice Chat. Voice Chat butuh `RECORD_AUDIO`: mesin
+bawaan hanya menanyakannya untuk build dari server pembangun, jadi Amber menanyakannya saat modnya dinyalakan di layar Mod.

@@ -97,6 +97,9 @@ object HorizonMods {
     /** Modul yang sudah ada di dalam APK mesin (semuanya mati sampai dihidupkan). */
     class Bundled(val id: String, val title: String, val description: String)
 
+    /** Id mod Voice Chat: menyalakannya meminta izin mikrofon (ModsScreen). */
+    const val VOICE_CHAT_ID = "starling_voice_chat"
+
     val BUNDLED = listOf(
         Bundled("zoom", "Zoom", "Tahan tombol Z untuk zoom; bisa diatur di Options > Mods dalam game"),
         Bundled("minimap", "Minimap", "Peta kecil yang bisa diatur di sudut layar"),
@@ -133,7 +136,22 @@ object HorizonMods {
         "carryblock" to "Carry Block"
     ).map { (id, title) ->
         Bundled(id, title, "Modul native bawaan Rust. Pengaturannya ada di Options > Mods dalam game.")
-    }
+    } + listOf(
+        // Dikompilasi dari folder community-mods/ oleh build mesin (bukan bagian Starling-extras). Tampil hanya bila
+        // ikut terkompilasi, seperti modul lain. Mati sampai dihidupkan.
+        Bundled(
+            "amber_lyrics", "Amber Lyrics",
+            "Lirik lagu yang sedang diputar di HP, tampil di layar game. Mendeteksi lagu lewat siaran pemutar musik, tanpa izin apa pun (Spotify perlu Device Broadcast Status; lihat Pengaturan > Rust > Lirik). Pengaturannya ada di Options > Mods dalam game."
+        ),
+        Bundled(
+            "litematica", "Litematica",
+            "Mod komunitas (port Horizon). Pengaturannya ada di Options > Mods dalam game."
+        ),
+        Bundled(
+            VOICE_CHAT_ID, "Voice Chat",
+            "Mod komunitas: obrolan suara. Butuh izin mikrofon, Android menanyakannya saat dinyalakan. Pengaturannya ada di Options > Mods dalam game."
+        )
+    )
 
     /** Daftar modul bawaan untuk mesin pemilik [home]: Starling punya daftarnya sendiri. */
     private fun bundledFor(home: File): List<Bundled> =
@@ -386,8 +404,8 @@ object HorizonMods {
      * berisi konten langsung dihidupkan; mod berkode dibiarkan mati sampai pengguna menghidupkannya sendiri.
      * Berkas sementara tidak dihapus di sini. Mengembalikan nama berkas akhir.
      */
-    fun install(staged: File, home: File, name: String): Result<String> {
-        if (name.lowercase().endsWith(NATIVE_EXTENSION)) return installNative(staged, home, name)
+    fun install(staged: File, home: File, name: String, compiled: Set<String> = emptySet()): Result<String> {
+        if (name.lowercase().endsWith(NATIVE_EXTENSION)) return installNative(staged, home, name, compiled)
         return try {
             val manifest = inspect(staged, name, home.name == StarlingEngine.HOME_DIR)
             val game = HorizonContent.gameHome(home)
@@ -487,10 +505,16 @@ object HorizonMods {
      * berkas dan 64 MB setelah dibuka. Kodenya tidak dijalankan di sini; bundel hanya disimpan, karena mod native masuk
      * ke game lewat build mesin Amber (bukan Compile di HP). Mod dengan id yang sama diganti. Mengembalikan nama berkas akhir.
      */
-    fun installNative(staged: File, home: File, name: String): Result<String> {
+    fun installNative(staged: File, home: File, name: String, compiled: Set<String> = emptySet()): Result<String> {
         return try {
             if (home.name != StarlingEngine.HOME_DIR) throw IOException(MSG_NATIVE_ONLY_STARLING)
             val manifest = inspectNative(staged, name)
+            // Mod ini sudah dikompilasi ke dalam mesin (folder community-mods/): berkasnya tidak perlu disimpan, cukup
+            // dihidupkan. Versi yang jalan adalah versi yang ada di dalam mesin, bukan isi berkas yang diimpor.
+            if (manifest.id in compiled) {
+                writeEnabled(HorizonContent.gameHome(home), manifest.id, true)
+                return Result.success(manifest.id)
+            }
             val dir = File(HorizonContent.gameHome(home), NATIVE_FOLDER)
             if (!dir.isDirectory && !dir.mkdirs()) throw IOException(HorizonContent.MSG_SAVE)
             val dest = File(dir, manifest.id + NATIVE_EXTENSION)

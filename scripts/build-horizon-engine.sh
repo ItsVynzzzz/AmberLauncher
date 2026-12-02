@@ -84,6 +84,14 @@ if [ "$ENGINE_NAME" = starling ]; then
   NATIVE_MODS="$(printf '%s\n' $NATIVE_MODS | sort -u | tr '\n' ' ' | sed 's/ $//')"
 fi
 
+# Mod komunitas (community-mods/*.hnmod, hanya Starling): ikut dikompilasi, dan isinya ikut tanda Release.
+COMMUNITY_FILES=()
+if [ "$ENGINE_NAME" = starling ]; then
+  for f in "$ROOT"/community-mods/*.hnmod; do
+    if [ -f "$f" ]; then COMMUNITY_FILES+=("$f"); fi
+  done
+fi
+
 # 8 digit pertama hash isi perubahan Amber di folder $1 (nama dan isi tiap .diff, urut nama). HARUS sama dengan
 # patch_hash() di scripts/fetch-horizon-engine.sh.
 patch_hash() {
@@ -115,6 +123,10 @@ engine_tag() {
   [ -z "$REVISION" ] || TAG="$TAG-r$REVISION"
   # Daftar mod native (hanya Starling) ikut tanda: mengubahnya berarti mesin baru.
   [ -z "$NATIVE_MODS" ] || TAG="$TAG-m$(printf '%s' "$NATIVE_MODS" | sha256sum | cut -c1-6)"
+  # Menambah, mengganti, atau menghapus .hnmod komunitas juga berarti mesin baru.
+  if [ "${#COMMUNITY_FILES[@]}" -gt 0 ]; then
+    TAG="$TAG-c$(cd "$ROOT/community-mods" && export LC_ALL=C && sha256sum -- *.hnmod | sha256sum | cut -c1-6)"
+  fi
 }
 
 # --print-tag: hanya cetak tanda Release, tanpa membuat folder, mengunduh, atau membangun apa pun.
@@ -381,7 +393,7 @@ LIB="$TARGET_DIR/aarch64-linux-android/$PROFILE/libhorizon_android.so"
 # packaging/android/build_apk.py (halaman 16 KB dan BuildId di pustaka). AMBER_EMBEDDED dibaca patch amber5 saat
 # kompilasi (native_builds.rs): tanpa tombol Compile ke server pihak ketiga di mesin milik Amber.
 compile_starling() {
-  (cd "$1" && logged timeout --kill-after=60 "${2:-7000}" env CARGO_TARGET_DIR="$TARGET_DIR" HORIZON_TELEMETRY_URL=off \
+  (cd "$1" && logged timeout --kill-after=60 "${2:-7000}" env -u GH_TOKEN -u GITHUB_TOKEN CARGO_TARGET_DIR="$TARGET_DIR" HORIZON_TELEMETRY_URL=off \
     ANDROID_NDK_HOME="$NDK_HOME" ANDROID_HOME="$SDK_ROOT" \
     HORIZON_ANDROID_BUILD_COMMIT="$COMMIT" HORIZON_ANDROID_BUILD_DIRTY=false \
     AMBER_EMBEDDED=1 \
@@ -407,6 +419,7 @@ native_mods_build() {
   # Bundel, tiap satu dipatok ke commit yang dibangun (commit Starling bukan commit Horizon).
   for id in $NATIVE_TRY; do
     bundle="$SRC/native-mods/$id/mixins/$id"
+    case " $COMMUNITY_IDS " in *" $id "*) bundle="$WORK/community/$id" ;; esac
     [ -f "$bundle/horizon-mixin.toml" ] \
       || { echo "native_mods: '$id' tidak ada di sumber (native-mods/$id/mixins/$id/horizon-mixin.toml)."; return 1; }
     cp -r "$bundle" "$mods/$id" || return 1
@@ -415,6 +428,12 @@ native_mods_build() {
   # Penyesuaian manifes milik sumber, lalu penyisipan. Galatnya masuk log supaya mod penyebabnya bisa dibuang.
   logged python3 "$SRC/packaging/android/native_mod_adapt.py" "$work" "$mods" || return 1
   logged python3 -I "$ROOT/scripts/amber-mixins.py" "$work" "$mods" || return 1
+  local community=""
+  for id in $NATIVE_TRY; do
+    case " $COMMUNITY_IDS " in *" $id "*) community="$community $id" ;; esac
+  done
+  # shellcheck disable=SC2086
+  [ -z "$community" ] || logged python3 -I "$ROOT/scripts/community-mods.py" register "$work" $community || return 1
 
   rm -f "$LIB"
   # Batas waktu: harus tersisa cukup untuk membangun mesin tanpa mod di dalam batas 120 menit job.
@@ -451,7 +470,7 @@ mod_suspects() {
   errors="$(tail -n "+$1" "$PHASE_LOG" | sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' | { grep -E -A12 '^(error|Error)|E_[A-Z_]+' || true; })"
   [ -n "$errors" ] || return 0
   for id in $NATIVE_TRY; do
-    if grep -qE -- "(mods/|mixins/|mod [\`'\"]?)$id([/\`'\":.,; ]|\$)|(^|[\`'\"[( ])$id(/[a-z0-9_-]+|[]\`'\"]|: )|amber_${id}_[A-Za-z0-9_]*::" <<< "$errors"; then
+    if grep -qE -- "(mods/|mixins/|mod [\`'\"]?)$id([/\`'\":.,; ]|\$)|(^|[\`'\"[( ])$id(/[a-z0-9_-]+|[]\`'\"]|: )|amber_${id}_[A-Za-z0-9_]*::|amber-mod-${id}-" <<< "$errors"; then
       printf '%s ' "$id"
       continue
     fi
@@ -464,15 +483,23 @@ mod_suspects() {
   done
 }
 
+COMMUNITY_IDS=""
+if [ "$LAYOUT" = starling ] && [ "${#COMMUNITY_FILES[@]}" -gt 0 ]; then
+  rm -rf "$WORK/community"
+  COMMUNITY_IDS="$(python3 -I "$ROOT/scripts/community-mods.py" unpack "$WORK/community" "${BUILTIN_IDS:-}" "${COMMUNITY_FILES[@]}" | tr '\n' ' ' | sed 's/ $//')"
+  echo "Mod komunitas: ${COMMUNITY_IDS:-tidak ada yang bisa dipakai}"
+fi
+
 NATIVE_DROPPED=""
 NATIVE_COMPILED=""
 NATIVE_STATE="tidak diminta"
 NATIVE_NOTE=""
 LIB_BUILT=0
-if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS" ]; then
+if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS$COMMUNITY_IDS" ]; then
   phase 02b-mod-native "2b/6 Kompilasi mesin dengan mod bawaan di dalamnya"
-  echo "Mod native diminta: $NATIVE_MODS"
-  NATIVE_TRY="$NATIVE_MODS"
+  NATIVE_WANTED="$(echo $NATIVE_MODS $COMMUNITY_IDS)"
+  echo "Mod native diminta: $NATIVE_WANTED"
+  NATIVE_TRY="$NATIVE_WANTED"
   for attempt in 1 2 3 4 5 6; do
     ATTEMPT_FROM=$(($(wc -l < "$PHASE_LOG") + 1))
     echo "Percobaan mod ke-$attempt: $NATIVE_TRY" | tee -a "$PHASE_LOG"
@@ -501,7 +528,7 @@ if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS" ]; then
   fi
   NATIVE_NOTE="$(sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PHASE_LOG" 2> /dev/null | { grep -E '^(error|Error|ERROR)|native_mods:|panicked|E_[A-Z_]+' || true; } | head -n 15)"
   {
-    echo "diminta: $NATIVE_MODS"
+    echo "diminta: $NATIVE_WANTED"
     echo "masuk: ${NATIVE_COMPILED:-tidak ada}"
     echo "dibuang: ${NATIVE_DROPPED:- -}"
     echo
@@ -518,8 +545,16 @@ if [ "$LAYOUT" = starling ]; then
   STARLING_OUT="$WORK/starling-out"
   rm -rf "$STARLING_OUT"
   mkdir -p "$STARLING_OUT"
+  BUNDLED_COMPILED=""
+  COMMUNITY_COMPILED=""
+  for id in $NATIVE_COMPILED; do
+    case " $COMMUNITY_IDS " in
+      *" $id "*) COMMUNITY_COMPILED="$COMMUNITY_COMPILED $id" ;;
+      *) BUNDLED_COMPILED="$BUNDLED_COMPILED $id" ;;
+    esac
+  done
   (cd "$SRC" && logged env HORIZON_TELEMETRY_URL=off JAVA_HOME="$JDK" PATH="$JDK/bin:$PATH" \
-    STARLING_APK_NATIVE_MODS="$NATIVE_COMPILED" python3 - "$SRC" "$STARLING_OUT" <<'PY'
+    STARLING_APK_NATIVE_MODS="$BUNDLED_COMPILED" python3 - "$SRC" "$STARLING_OUT" <<'PY'
 import pathlib
 import sys
 sys.path.insert(0, sys.argv[1] + "/packaging/android")
@@ -528,6 +563,19 @@ build_apk.assets(pathlib.Path(sys.argv[2]))
 PY
   )
   [ -f "$STARLING_OUT/assets/prepare-kit.zip" ] || die "aset mesin tidak terbentuk: prepare-kit.zip tidak ada."
+  if [ -n "$COMMUNITY_COMPILED" ]; then
+    mkdir -p "$STARLING_OUT/assets/native-mods"
+    echo $NATIVE_COMPILED > "$STARLING_OUT/assets/native-mods/compiled.txt"
+    # Lisensi mod komunitas ikut di APK.
+    for id in $COMMUNITY_COMPILED; do
+      for f in "$WORK/community/$id/LICENSE" "$WORK/community/$id/NOTICE"; do
+        if [ -f "$f" ]; then
+          mkdir -p "$STARLING_OUT/assets/licenses/community-$id"
+          cp "$f" "$STARLING_OUT/assets/licenses/community-$id/"
+        fi
+      done
+    done
+  fi
   # Kelas Java dan resource yang HARUS cocok dengan pustaka native (fungsi JNI terikat pada nama kelasnya). Diambil dari
   # sumber SETELAH perubahan Amber diterapkan, dan dikemas bersama pustakanya supaya selalu satu commit. Hanya paket
   # dev/horizon/android (salinan io/github/... tidak dipakai pustaka) dan resource values (tema dan ikon milik Amber).

@@ -2,7 +2,7 @@
 
 Mod native untuk mesin Rust yang menampilkan **lirik tersinkron** dari lagu yang sedang diputar di HP, langsung di layar game. Mod ini **ditulis sendiri untuk proyek ini** dan tidak memakai kode mod Java mana pun. Mod Fabric seperti LyricsZymu tidak bisa dijalankan di mesin Rust (tidak ada JVM), dan lisensinya (All Rights Reserved) tidak mengizinkan kodenya dipindahkan tanpa izin penulisnya, jadi ini fitur baru yang terpisah, bukan port.
 
-Status: **eksperimental.** Sisi mod (parser LRC, sinkronisasi, tata letak, pembacaan berkas) lolos 32 uji unit di mesin pembangun dan terpasang bersih di atas sumber mesin yang dipatok, dan ikut lolos `cargo check` bersama 17 mod lain. Yang belum pernah diuji di perangkat: pengambilan lirik langsung dari lrclib.net, pendengar siaran Android (aturannya diuji dengan 13 skenario di mesin pembangun, bukan di HP), dan tampilan di layar game.
+Status: **eksperimental.** Sisi mod (parser LRC, sinkronisasi, tata letak, pembacaan berkas) lolos 42 uji unit di mesin pembangun dan terpasang bersih di atas sumber mesin yang dipatok, dan ikut lolos `cargo check` bersama mod lain. Yang belum pernah diuji di perangkat: pengambilan lirik langsung dari lrclib.net, pendengar siaran Android (aturannya diuji dengan 13 skenario di mesin pembangun, bukan di HP), dan tampilan di layar game (huruf, animasi, dan kolase hanya dilihat lewat penggambar perangkat lunak di mesin pembangun).
 
 ## Cara kerja
 
@@ -51,7 +51,7 @@ Ditulis Amber, boleh juga ditulis alat lain (misalnya saat menguji):
 
 ## Menyalakan
 
-1. Bangun APK lewat **Build APK** seperti biasa. Mod ini adalah `community-mods/amber_lyrics-0.2.0.hnmod`; build mesin mengompilasinya ke dalam mesin bersama mod komunitas lain.
+1. Bangun APK lewat **Build APK** seperti biasa. Mod ini adalah `community-mods/amber_lyrics-0.3.0.hnmod`; build mesin mengompilasinya ke dalam mesin bersama mod komunitas lain.
 2. Di layar **Mod** (atau menu Options > Mods di dalam game), hidupkan **Amber Lyrics**. Bawaannya mati.
 3. **Spotify:** buka pengaturan aplikasi Spotify dan hidupkan **Device Broadcast Status**. Tanpa itu Spotify tidak mengirim siaran
    dan aplikasi lain tidak bisa mengetahui lagunya. Pemutar lain tidak perlu diatur, asal mengirim siaran musik standar.
@@ -65,12 +65,13 @@ Semua pengaturan ada di halaman mod (Options > Mods > Amber Lyrics, di dalam gam
 
 | Gaya | Isi |
 | --- | --- |
-| Classic | Kotak kaca gelap, teks putih kecil, di tengah. Sama seperti sebelum ada gaya. Ini bawaannya. |
-| Clean (no background) | Tanpa kotak, teks putih 150% dengan bayangan. |
-| Aesthetic | Tanpa kotak, huruf kecil semua, besar (200%), warna pink, agak transparan (75%). |
-| Neon | Tanpa kotak, HURUF BESAR, cyan, 150%. |
-| Collage | Tanpa kotak, kata-kata dalam ukuran campur, satu kata diputar tegak (lihat di bawah). |
+| Classic | Kotak kaca gelap, teks putih kecil dengan font game, di tengah. Sama seperti sebelum ada gaya. Ini bawaannya. |
+| Clean (no background) | Tanpa kotak, teks putih 150% dengan huruf bulat dan bayangan. |
+| Aesthetic | Tanpa kotak, huruf kecil semua, huruf tipis dan renggang, besar (200%), pink, agak transparan, bercahaya, masuk dengan meluncur naik. |
+| Neon | Tanpa kotak, HURUF BESAR tebal bulat, cyan, 150%, bercahaya, masuk dengan efek "pop". |
+| Collage | Tanpa kotak, kata-kata huruf tebal bulat dalam ukuran campur yang disusun satu per satu (lihat di bawah). |
 | Collage on black | Sama seperti Collage, di atas kartu hitam pekat. |
+| Dreamy collage | Kolase huruf tipis warna lavender, huruf kecil semua, bercahaya, kata-katanya melayang pelan. |
 
 Gaya hanya mengubah tampilan teks. Posisi di layar, baris berikutnya, pop-up judul, dan penyesuaian waktu tetap seperti yang kamu pilih. Bila kamu mengubah satu pengaturan tampilan, label berubah jadi *Custom*, dan ketukan berikutnya kembali ke gaya pertama (Classic).
 
@@ -78,30 +79,33 @@ Gaya hanya mengubah tampilan teks. Posisi di layar, baris berikutnya, pop-up jud
 
 | Tombol | Pilihan |
 | --- | --- |
-| Layout | Lines (baris biasa) atau Collage (kata acak, lihat di bawah) |
+| Layout | Lines (baris biasa), Collage (one line at a time: kata acak untuk baris yang sedang dinyanyikan), atau Collage (builds up: kata-kata ditumpuk terus, lihat di bawah) |
+| Font | Pixel (font game), Rounded, Thin airy, Heavy rounded, atau Rounded italic |
+| Animation | None, Fade, Slide up, Pop, Typewriter, atau Float (cara kata/baris muncul) |
 | Background | Glass box (kotak kaca), Solid black (kartu hitam), atau None (tanpa latar) |
 | Size | 100%, 150%, 200%, 300% (font game hanya satu ukuran, jadi teks diperbesar) |
 | Color | White, Amber, Pink, Lavender, Cyan, Mint, Coral, atau Auto (warna baru tiap baris lirik) |
+| Glow | Cahaya halus di sekitar huruf |
 | Text shadow | Bayangan di belakang teks, berguna tanpa latar |
 | Align | Center, Left, atau Right (teks dan sisi layar tempat lirik berada) |
 | Position | Top, Middle, atau Above hotbar |
 | Letters | As written, UPPERCASE, atau lowercase |
 | Opacity | 100%, 75%, 50% |
-| Collage: word on its side | Hidup/mati: satu kata diputar tegak pada Collage |
+| Collage: word on its side | Hidup/mati: kadang satu kata diputar tegak pada Collage |
+| Collage: words stay | Berapa lama sebuah kata bertahan di kolase builds up sebelum hilang: 5, 9, 14, atau 22 detik |
 | Next line | Baris berikutnya, lebih redup |
 | Song title popup | Judul lagu beberapa detik saat lagu berganti |
 | Sync | Penyesuaian waktu (0, +250, +500, +1000, -1000, -500, -250 ms) untuk lagu yang liriknya terlalu cepat atau lambat |
 
-**Collage:** kata-kata baris lirik yang sedang dinyanyikan ditata seperti poster tipografi. Satu kata (biasanya yang pendek) paling besar,
-yang lain lebih kecil dengan ukuran berbeda-beda, geserannya di kolom berubah-ubah, kadang dua kata kecil berbagi satu baris, dan satu kata
-diputar tegak (terbaca dari bawah ke atas) di kiri atau kanan. **Susunannya diacak untuk setiap baris lirik**: kata mana yang besar,
-letaknya, dan kata mana yang tegak berbeda tiap baris, tetapi tetap stabil selama baris itu tampil (tidak berubah tiap frame). Urutan kata
-tetap dari atas ke bawah. Baris dengan kurang dari tiga kata tidak punya kata tegak, dan baris yang panjang dikelompokkan jadi paling banyak
-tujuh potong. Tampilan terlalu besar untuk layar otomatis diperkecil.
+**Font:** selain font game (Pixel), ada empat font yang digambar sendiri oleh mod: Rounded (bulat), Thin (tipis dan renggang), Heavy (tebal bulat), dan Italic (bulat miring). Hurufnya digambar dari garis (bukan berkas TTF), jadi tajam di ukuran berapa pun. Mencakup huruf Latin besar/kecil, angka, tanda baca umum, dan huruf beraksen (é, ñ, ç, ü, dan sejenisnya). Bila sebuah baris berisi huruf yang tidak ada di sini (misalnya huruf Jepang, Korea, Cina, Arab, atau Thai), baris itu dipakaikan font game, supaya tidak ada huruf yang hilang.
 
-Batasnya: font game adalah font piksel bawaan Minecraft, satu ukuran dan satu jenis huruf. Ukuran lain dibuat dengan memperbesar font itu, jadi
-hasilnya berpiksel dan tidak sehalus huruf bulat pada gambar contoh. Huruf yang tidak ada di font game (misalnya sebagian huruf non-Latin) mengikuti
-cara font game menampilkannya.
+**Animasi:** Fade (bawaan), Slide up (naik sambil muncul), Pop (membesar sedikit lalu mengendap), Typewriter (huruf muncul satu per satu), dan Float (melayang pelan naik turun). Pada Typewriter, huruf muncul berurutan lintas baris yang terpotong. Pop-up judul lagu dan baris berikutnya tidak beranimasi.
+
+**Collage (one line at a time):** kata-kata baris lirik yang sedang dinyanyikan ditata seperti poster tipografi. Satu kata (biasanya yang pendek) paling besar, yang lain lebih kecil dengan ukuran berbeda-beda, dan satu kata bisa diputar tegak (terbaca dari bawah ke atas). Susunannya diacak untuk setiap baris lirik dan stabil selama baris itu tampil.
+
+**Collage (builds up):** kata-kata disusun terus-menerus di satu kanvas. Baris baru tidak menghapus baris lama: kata-kata baru muncul satu per satu (berurutan sesuai bacaan, dengan jeda acak) di tempat acak yang kosong, dengan ukuran acak (satu kata paling besar tiap baris, kadang satu kata tegak). Setiap kata bertahan sekitar waktu yang kamu pilih di *Collage: words stay* (dengan variasi acak 65% sampai 135%, minimal 2,5 detik), lalu memudar dan hilang **sendiri-sendiri**, bukan sekaligus. Bila kanvas penuh, kata yang menghalangi tempat kata baru dihilangkan satu per satu (selang 0,35 detik) dan paling banyak 18 kata ada sekaligus. Kanvas paling besar 400 x 180 piksel layar dan mengikuti ukuran layar. Susunan di-reset bila font, ukuran, huruf, layout, atau lama bertahan diubah.
+
+Batasnya: font game (Pixel) adalah font piksel bawaan Minecraft, satu ukuran dan satu jenis huruf, jadi ukuran lain dibuat dengan memperbesarnya dan hasilnya berpiksel. Font buatan mod (Rounded, Thin, Heavy, Italic) lebih halus tetapi hanya untuk huruf Latin seperti di atas. Saat huruf sedang memudar, bagian bengkok yang bertumpuk bisa tampak sedikit lebih terang. Pada font Pixel, cahaya (Glow) tidak dipakai untuk kata yang diputar tegak.
 
 ## Privasi
 
@@ -114,7 +118,7 @@ cara font game menampilkannya.
 
 | Berkas | Isi |
 | --- | --- |
-| `community-mods/amber_lyrics-0.2.0.hnmod` | Mod native (bundel mixin) yang dikompilasi ke dalam mesin oleh build mesin (`scripts/community-mods.py`) |
+| `community-mods/amber_lyrics-0.3.0.hnmod` | Mod native (bundel mixin) yang dikompilasi ke dalam mesin oleh build mesin (`scripts/community-mods.py`) |
 | `core/horizon/NowPlayingBridge.kt` | Memasang pendengar siaran di proses `:rust` dan menulis `now_playing.json` |
 | `core/horizon/NowPlayingBroadcast.kt` | Aturan membaca siaran (tanpa kelas Android) |
 | `NuxApplication.kt` | Memulai pendengar hanya di proses `:rust` |
@@ -128,4 +132,5 @@ cara font game menampilkannya.
 - Podcast Spotify: judul datang lewat siaran status dan panjangnya tidak dikirim; lirik tidak berlaku untuk podcast.
 - Hanya lirik tersinkron yang ada di lrclib.net. Lagu yang tidak ada di sana hanya menampilkan pop-up judul dengan keterangan "(no synced lyrics)". Bila pencarian gagal karena jaringan (bukan karena lagunya tidak ada), mod mencoba lagi setelah 30 detik.
 - Pengaturan di dalam game berbahasa Inggris (label mesin).
+- Karena isi mod berubah, build mesin berikutnya menghasilkan rilis mesin baru; peluncur mengunduh mesin itu sekali.
 - Mod dikompilasi saat membangun mesin oleh penyisip bundel milik Amber (`scripts/amber-mixins.py`). Bila kompilasinya gagal, mod itu dibuang dan tidak muncul di daftar Mod; alasannya ada di `mod-log.txt` pada Release mesin.

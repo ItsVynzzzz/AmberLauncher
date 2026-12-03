@@ -1,0 +1,49 @@
+# judul: Amber Lyrics: font estetik, animasi, dan kolase yang disusun terus
+[id]
++ Amber Lyrics punya 4 font estetik baru: Rounded (bulat), Thin (tipis renggang), Heavy (tebal bulat), dan Rounded italic. Tombol Font ada di Options > Mods > Amber Lyrics (dalam game). Huruf di luar Latin (misalnya Jepang atau Thai) otomatis memakai font game.
++ Animasi baru lewat tombol Animation: Fade, Slide up, Pop, Typewriter, dan Float. Ada juga tombol Glow untuk cahaya di sekitar huruf.
++ Layout baru Collage (builds up): kata-kata lirik disusun terus-menerus di satu kanvas, dengan ukuran dan tempat acak. Baris lama tidak langsung hilang: tiap kata bertahan beberapa detik (atur di Collage: words stay), lalu hilang satu per satu sementara kata baru muncul.
++ Gaya siap pakai bertambah: Aesthetic, Neon, dan Collage memakai font dan animasi baru, ditambah gaya Dreamy collage.
+~ Mod ini mengubah mesin Rust, jadi build berikutnya membuat rilis mesin baru dan peluncur akan mengunduhnya sekali.
+[en]
++ Amber Lyrics has 4 new aesthetic fonts: Rounded, Thin, Heavy rounded and Rounded italic. The Font button is in Options > Mods > Amber Lyrics (in game). Letters outside the Latin alphabet (Japanese or Thai, for example) automatically use the game font.
++ New animations through the Animation button: Fade, Slide up, Pop, Typewriter and Float. A Glow button adds a soft light around the letters.
++ New layout Collage (builds up): the words of the lyrics keep being arranged on one canvas, at random sizes and places. Old lines do not vanish at once: every word stays a few seconds (set in Collage: words stay), then disappears one by one while new words appear.
++ More ready-made styles: Aesthetic, Neon and Collage use the new fonts and animations, plus a new Dreamy collage style.
+~ This mod changes the Rust engine, so the next build makes a new engine release and the launcher will download it once.
+[es]
++ Amber Lyrics tiene 4 fuentes estéticas nuevas: Rounded, Thin, Heavy rounded y Rounded italic. El botón Font está en Options > Mods > Amber Lyrics (dentro del juego). Las letras que no son latinas (japonés o tailandés, por ejemplo) usan automáticamente la fuente del juego.
++ Nuevas animaciones con el botón Animation: Fade, Slide up, Pop, Typewriter y Float. Un botón Glow añade un brillo suave alrededor de las letras.
++ Nuevo diseño Collage (builds up): las palabras de la letra se van colocando sin parar en un mismo lienzo, con tamaños y lugares al azar. Las líneas viejas no desaparecen de golpe: cada palabra se queda unos segundos (se ajusta en Collage: words stay) y luego desaparece una a una mientras aparecen palabras nuevas.
++ Más estilos listos: Aesthetic, Neon y Collage usan las nuevas fuentes y animaciones, y hay un estilo nuevo, Dreamy collage.
+~ Este mod cambia el motor Rust, así que la siguiente compilación crea una versión nueva del motor y el lanzador la descargará una vez.
+[fil]
++ May 4 bagong aesthetic na font ang Amber Lyrics: Rounded, Thin, Heavy rounded at Rounded italic. Nasa Options > Mods > Amber Lyrics (sa loob ng laro) ang Font button. Ang mga letrang hindi Latin (halimbawa Japanese o Thai) ay awtomatikong gumagamit ng font ng laro.
++ Mga bagong animation sa Animation button: Fade, Slide up, Pop, Typewriter at Float. May Glow button din para sa banayad na liwanag sa paligid ng mga letra.
++ Bagong layout na Collage (builds up): tuloy-tuloy na inaayos ang mga salita ng lyrics sa iisang canvas, random ang laki at lugar. Hindi sabay-sabay nawawala ang lumang linya: bawat salita ay tumatagal ng ilang segundo (itakda sa Collage: words stay), saka nawawala nang isa-isa habang may bagong salitang lumalabas.
++ Mas maraming ready-made na istilo: gumagamit ng bagong font at animation ang Aesthetic, Neon at Collage, at may bagong istilong Dreamy collage.
+~ Binabago ng mod na ito ang Rust engine, kaya gagawa ng bagong engine release ang susunod na build at isang beses itong ida-download ng launcher.
+[pt]
++ O Amber Lyrics tem 4 fontes estéticas novas: Rounded, Thin, Heavy rounded e Rounded italic. O botão Font fica em Options > Mods > Amber Lyrics (dentro do jogo). Letras que não são latinas (japonês ou tailandês, por exemplo) usam automaticamente a fonte do jogo.
++ Novas animações no botão Animation: Fade, Slide up, Pop, Typewriter e Float. Um botão Glow adiciona um brilho suave ao redor das letras.
++ Novo layout Collage (builds up): as palavras da letra são organizadas continuamente em uma única tela, com tamanhos e lugares aleatórios. As linhas antigas não somem de uma vez: cada palavra fica alguns segundos (ajuste em Collage: words stay) e depois some uma a uma enquanto surgem palavras novas.
++ Mais estilos prontos: Aesthetic, Neon e Collage usam as novas fontes e animações, e há um novo estilo, Dreamy collage.
+~ Este mod altera o motor Rust, então a próxima compilação gera uma nova versão do motor e o launcher a baixará uma vez.
+[th]
++ Amber Lyrics มีฟอนต์สวยงามใหม่ 4 แบบ: Rounded, Thin, Heavy rounded และ Rounded italic ปุ่ม Font อยู่ที่ Options > Mods > Amber Lyrics (ในเกม) ตัวอักษรที่ไม่ใช่ละติน (เช่น ญี่ปุ่นหรือไทย) จะใช้ฟอนต์ของเกมโดยอัตโนมัติ
++ แอนิเมชันใหม่ผ่านปุ่ม Animation: Fade, Slide up, Pop, Typewriter และ Float และมีปุ่ม Glow เพิ่มแสงนวลรอบตัวอักษร
++ เลย์เอาต์ใหม่ Collage (builds up): คำในเนื้อเพลงถูกเรียงต่อเนื่องบนผืนเดียว ขนาดและตำแหน่งสุ่ม บรรทัดเก่าไม่หายพร้อมกัน แต่ละคำอยู่ไม่กี่วินาที (ตั้งที่ Collage: words stay) แล้วค่อยหายไปทีละคำขณะที่คำใหม่โผล่ขึ้นมา
++ สไตล์สำเร็จรูปเพิ่มขึ้น: Aesthetic, Neon และ Collage ใช้ฟอนต์และแอนิเมชันใหม่ และมีสไตล์ใหม่ Dreamy collage
+~ ม็อดนี้เปลี่ยนเอนจิน Rust ดังนั้นการบิลด์ครั้งถัดไปจะสร้างเอนจินรุ่นใหม่ และตัวเปิดเกมจะดาวน์โหลดหนึ่งครั้ง
+[vi]
++ Amber Lyrics có 4 phông chữ thẩm mỹ mới: Rounded, Thin, Heavy rounded và Rounded italic. Nút Font nằm ở Options > Mods > Amber Lyrics (trong game). Chữ không phải Latin (ví dụ tiếng Nhật hoặc Thái) tự dùng phông của game.
++ Hiệu ứng mới ở nút Animation: Fade, Slide up, Pop, Typewriter và Float. Nút Glow thêm ánh sáng dịu quanh chữ.
++ Bố cục mới Collage (builds up): các từ của lời bài hát được xếp liên tục trên một khung, cỡ và vị trí ngẫu nhiên. Dòng cũ không biến mất cùng lúc: mỗi từ ở lại vài giây (chỉnh ở Collage: words stay) rồi biến mất từng từ một trong khi từ mới xuất hiện.
++ Thêm nhiều kiểu dựng sẵn: Aesthetic, Neon và Collage dùng phông và hiệu ứng mới, cùng kiểu mới Dreamy collage.
+~ Mod này thay đổi engine Rust, nên bản build tiếp theo tạo bản engine mới và launcher sẽ tải về một lần.
+[zh]
++ Amber Lyrics 新增 4 种美观字体：Rounded、Thin、Heavy rounded 和 Rounded italic。Font 按钮在游戏内的 Options > Mods > Amber Lyrics 中。非拉丁字母（例如日文或泰文）会自动使用游戏字体。
++ 通过 Animation 按钮新增动画：Fade、Slide up、Pop、Typewriter 和 Float。还有 Glow 按钮，可在字母周围加柔和的光。
++ 新布局 Collage (builds up)：歌词的单词在同一块画布上不断排列，大小和位置随机。旧的歌词不会一下子消失：每个单词停留几秒（在 Collage: words stay 设置），然后在新单词出现的同时逐个消失。
++ 新增更多现成样式：Aesthetic、Neon 和 Collage 使用新的字体和动画，另有新样式 Dreamy collage。
+~ 此模组会改动 Rust 引擎，所以下一次构建会生成新的引擎版本，启动器将下载一次。

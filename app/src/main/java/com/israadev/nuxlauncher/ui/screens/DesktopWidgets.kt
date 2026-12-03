@@ -12,11 +12,9 @@ import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -44,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -57,18 +56,22 @@ import androidx.compose.ui.input.pointer.PointerType
 import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.israadev.nuxlauncher.core.desktop.DesktopWidgetItem
 import com.israadev.nuxlauncher.core.desktop.NowPlaying
 import com.israadev.nuxlauncher.core.desktop.WidgetKind
+import com.israadev.nuxlauncher.core.desktop.WidgetPos
 import com.israadev.nuxlauncher.ui.components.clickable
 import com.israadev.nuxlauncher.ui.components.rememberIsResumed
 import com.israadev.nuxlauncher.ui.i18n.Tr
@@ -78,7 +81,7 @@ import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -221,20 +224,80 @@ private val PlainShadow = Shadow(Color.Black.copy(alpha = 0.40f), Offset(0f, 2f)
 // Widget
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** Isi satu widget; ukurannya ditentukan pemanggil lewat [modifier]. Isi menyesuaikan diri bila ukurannya lebih kecil. */
+/**
+ * Isi satu widget. Ukurannya mengikuti isinya (latar kaca tidak lebih besar dari tulisannya); letaknya diatur
+ * [widgetPlacement].
+ */
 @Composable
 internal fun DesktopWidget(item: DesktopWidgetItem, modifier: Modifier = Modifier) {
     val shadow: Shadow = if (isGlassStyle(item.style)) LabelShadow else PlainShadow
-    BoxWithConstraints(modifier.widgetSurface(item.style, WidgetShape)) {
-        val baseW = if (item.type == WidgetKind.SYSTEM) 168.dp else 256.dp
-        val baseH = if (item.type == WidgetKind.MUSIC) 188.dp else 90.dp
-        val k = min(maxWidth / baseW, maxHeight / baseH).coerceIn(0.55f, 1.3f)
+    Box(modifier.widgetSurface(item.style, WidgetShape)) {
         when (item.type) {
-            WidgetKind.DATE -> DateWidget(k, shadow)
-            WidgetKind.CLOCK -> ClockWidget(k, shadow)
-            WidgetKind.MUSIC -> MusicWidget(k, shadow)
-            else -> SystemWidget(k, shadow)
+            WidgetKind.DATE -> DateWidget(shadow)
+            WidgetKind.CLOCK -> ClockWidget(shadow)
+            WidgetKind.MUSIC -> MusicWidget(shadow)
+            else -> SystemWidget(shadow)
         }
+    }
+}
+
+/** Perkiraan ukuran widget baru, untuk menaruhnya tepat di titik klik sebelum ukuran sebenarnya terukur. */
+internal fun widgetEstimate(type: String): DpSize = when (type) {
+    WidgetKind.DATE -> DpSize(210.dp, 78.dp)
+    WidgetKind.CLOCK -> DpSize(176.dp, 82.dp)
+    WidgetKind.MUSIC -> DpSize(236.dp, 176.dp)
+    else -> DpSize(168.dp, 84.dp)
+}
+
+/**
+ * Letak sebuah widget di layar (piksel, sama dengan koordinat area desktop). Diisi saat tata letak, dibaca saat widget
+ * dilepas selesai digeser atau saat menunya dibuka.
+ */
+internal class WidgetSlot {
+    /** Sudut kiri atas sebelum digeser. */
+    var x = 0f
+    var y = 0f
+
+    /** Ukuran hasil pengukuran. */
+    var width = 0f
+    var height = 0f
+}
+
+/**
+ * Menaruh widget di [area] (piksel): di mana saja sampai menempel tepi, tanpa grid. Posisinya pecahan dari ruang gerak
+ * widget ([DesktopWidgetItem.fx], [DesktopWidgetItem.fy]); widget lama yang belum pernah digeser memakai [legacy]
+ * (sudut kiri atas dari kolom dan barisnya dulu). [drag] = selisih geser yang sedang berjalan, dibaca hanya saat
+ * penempatan, jadi menggeser tidak mengukur ulang dan tidak menyusun ulang apa pun. Modifier ini harus yang paling luar
+ * (setelah zIndex): modifier sesudahnya, seperti [desktopPress], hanya mengenai widget itu sendiri, bukan seluruh area.
+ */
+internal fun Modifier.widgetPlacement(
+    slot: WidgetSlot,
+    area: Rect,
+    item: DesktopWidgetItem,
+    legacy: Offset,
+    drag: () -> Offset
+): Modifier = this.layout { measurable, constraints ->
+    val placeable = measurable.measure(
+        Constraints(
+            maxWidth = area.width.toInt().coerceAtLeast(0),
+            maxHeight = area.height.toInt().coerceAtLeast(0)
+        )
+    )
+    val travelX = area.width - placeable.width
+    val travelY = area.height - placeable.height
+    val baseX = if (item.free) WidgetPos.place(area.left, travelX, item.fx) else WidgetPos.clamp(area.left, travelX, legacy.x)
+    val baseY = if (item.free) WidgetPos.place(area.top, travelY, item.fy) else WidgetPos.clamp(area.top, travelY, legacy.y)
+    slot.x = baseX
+    slot.y = baseY
+    slot.width = placeable.width.toFloat()
+    slot.height = placeable.height.toFloat()
+    val layoutW = if (constraints.hasBoundedWidth) constraints.maxWidth else placeable.width
+    val layoutH = if (constraints.hasBoundedHeight) constraints.maxHeight else placeable.height
+    layout(layoutW, layoutH) {
+        val d = drag()
+        val x = WidgetPos.clamp(area.left, travelX, baseX + d.x)
+        val y = WidgetPos.clamp(area.top, travelY, baseY + d.y)
+        placeable.place(x.roundToInt(), y.roundToInt())
     }
 }
 
@@ -278,7 +341,7 @@ private fun dateLine(ms: Long, locale: Locale): String {
 }
 
 @Composable
-private fun DateWidget(k: Float, shadow: Shadow?) {
+private fun DateWidget(shadow: Shadow?) {
     val now = rememberNowMinute()
     val locale = appLocale()
     val weekday = remember(now, locale) { weekdayText(now, locale) }
@@ -297,21 +360,20 @@ private fun DateWidget(k: Float, shadow: Shadow?) {
         else -> 3f
     }
     Column(
-        Modifier.fillMaxSize().padding(horizontal = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        Modifier.padding(horizontal = 24.dp, vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // Jarak antarhuruf juga ditambahkan setelah huruf terakhir, jadi tulisan terlihat bergeser ke kiri; padding awal
         // dengan lebar yang sama mengembalikannya ke tengah.
-        WText(weekday, (size * k).sp, FontWeight.Light, 0.96f, (gap * k).sp, shadow, Modifier.padding(start = (gap * k).dp))
-        Spacer(Modifier.height((6 * k).dp))
+        WText(weekday, size.sp, FontWeight.Light, 0.96f, gap.sp, shadow, Modifier.padding(start = gap.dp))
+        Spacer(Modifier.height(6.dp))
         val lineGap = if (latin) 2f else 0f
-        WText(line, (11 * k).sp, FontWeight.Medium, 0.85f, (lineGap * k).sp, shadow, Modifier.padding(start = (lineGap * k).dp))
+        WText(line, 11.sp, FontWeight.Medium, 0.85f, lineGap.sp, shadow, Modifier.padding(start = lineGap.dp))
     }
 }
 
 @Composable
-private fun ClockWidget(k: Float, shadow: Shadow?) {
+private fun ClockWidget(shadow: Shadow?) {
     val context = LocalContext.current
     val now = rememberNowMinute()
     val locale = appLocale()
@@ -320,13 +382,12 @@ private fun ClockWidget(k: Float, shadow: Shadow?) {
         SimpleDateFormat("EEE d MMM", locale).format(Date(now)).uppercase(locale)
     }
     Column(
-        Modifier.fillMaxSize().padding(horizontal = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        Modifier.padding(horizontal = 26.dp, vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        WText(time, (44 * k).sp, FontWeight.Light, 0.97f, (1 * k).sp, shadow)
+        WText(time, 40.sp, FontWeight.Light, 0.97f, 1.sp, shadow)
         val subGap = if (isLatin(sub)) 2f else 0f
-        WText(sub, (11 * k).sp, FontWeight.Medium, 0.85f, (subGap * k).sp, shadow, Modifier.padding(start = (subGap * k).dp))
+        WText(sub, 11.sp, FontWeight.Medium, 0.85f, subGap.sp, shadow, Modifier.padding(start = subGap.dp))
     }
 }
 
@@ -395,7 +456,7 @@ private fun MediaButton(glyph: MediaGlyph, size: Dp, filled: Boolean, onClick: (
 }
 
 @Composable
-private fun MusicWidget(k: Float, shadow: Shadow?) {
+private fun MusicWidget(shadow: Shadow?) {
     val context = LocalContext.current
     val resumed = rememberIsResumed()
     // Penerima siaran musik hanya aktif selama widget ini ada di desktop.
@@ -439,24 +500,24 @@ private fun MusicWidget(k: Float, shadow: Shadow?) {
     val showPause = np.playing || (!np.hasTrack && np.audioActive)
 
     Column(
-        Modifier.fillMaxSize().padding(horizontal = (16 * k).dp, vertical = (14 * k).dp),
-        verticalArrangement = Arrangement.SpaceBetween
+        Modifier.width(236.dp).padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 Icons.Outlined.MusicNote,
                 contentDescription = null,
                 tint = Color.White.copy(alpha = 0.8f),
-                modifier = Modifier.size((14 * k).dp)
+                modifier = Modifier.size(14.dp)
             )
-            Spacer(Modifier.width((6 * k).dp))
-            WText(header, (10 * k).sp, FontWeight.Medium, 0.75f, (1.5f * k).sp, shadow, align = TextAlign.Start)
+            Spacer(Modifier.width(6.dp))
+            WText(header, 10.sp, FontWeight.Medium, 0.75f, 1.5f.sp, shadow, align = TextAlign.Start)
         }
         Column(Modifier.fillMaxWidth()) {
-            WText(title, (18 * k).sp, FontWeight.SemiBold, 0.97f, 0.sp, shadow, align = TextAlign.Start, maxLines = 2)
+            WText(title, 18.sp, FontWeight.SemiBold, 0.97f, 0.sp, shadow, align = TextAlign.Start, maxLines = 2)
             if (sub.isNotBlank()) {
-                Spacer(Modifier.height((2 * k).dp))
-                WText(sub, (13 * k).sp, FontWeight.Normal, 0.78f, 0.sp, shadow, align = TextAlign.Start)
+                Spacer(Modifier.height(2.dp))
+                WText(sub, 13.sp, FontWeight.Normal, 0.78f, 0.sp, shadow, align = TextAlign.Start)
             }
         }
         Row(
@@ -464,15 +525,15 @@ private fun MusicWidget(k: Float, shadow: Shadow?) {
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            MediaButton(MediaGlyph.Prev, (38 * k).dp, false) {
+            MediaButton(MediaGlyph.Prev, 38.dp, false) {
                 NowPlaying.sendKey(context, KeyEvent.KEYCODE_MEDIA_PREVIOUS)
                 NowPlaying.pollSoon()
             }
-            MediaButton(if (showPause) MediaGlyph.Pause else MediaGlyph.Play, (46 * k).dp, true) {
+            MediaButton(if (showPause) MediaGlyph.Pause else MediaGlyph.Play, 46.dp, true) {
                 NowPlaying.sendKey(context, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE)
                 NowPlaying.pollSoon()
             }
-            MediaButton(MediaGlyph.Next, (38 * k).dp, false) {
+            MediaButton(MediaGlyph.Next, 38.dp, false) {
                 NowPlaying.sendKey(context, KeyEvent.KEYCODE_MEDIA_NEXT)
                 NowPlaying.pollSoon()
             }
@@ -494,27 +555,27 @@ private fun totalRamMb(context: Context): Int = try {
 }
 
 @Composable
-private fun MeterRow(label: String, value: String, fraction: Float, k: Float, shadow: Shadow?) {
+private fun MeterRow(label: String, value: String, fraction: Float, shadow: Shadow?) {
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             WText(
-                label, (10 * k).sp, FontWeight.Medium, 0.75f, (1 * k).sp, shadow,
+                label, 10.sp, FontWeight.Medium, 0.75f, 1.sp, shadow,
                 modifier = Modifier.weight(1f), align = TextAlign.Start
             )
-            WText(value, (12 * k).sp, FontWeight.SemiBold, 0.95f, 0.sp, shadow, align = TextAlign.End)
+            WText(value, 12.sp, FontWeight.SemiBold, 0.95f, 0.sp, shadow, align = TextAlign.End)
         }
-        Spacer(Modifier.height((4 * k).dp))
+        Spacer(Modifier.height(4.dp))
         Box(
             Modifier
                 .fillMaxWidth()
-                .height((4 * k).dp)
+                .height(4.dp)
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.22f))
         ) {
             Box(
                 Modifier
                     .fillMaxWidth(fraction.coerceIn(0.02f, 1f))
-                    .height((4 * k).dp)
+                    .height(4.dp)
                     .clip(CircleShape)
                     .background(Color.White.copy(alpha = 0.9f))
             )
@@ -523,7 +584,7 @@ private fun MeterRow(label: String, value: String, fraction: Float, k: Float, sh
 }
 
 @Composable
-private fun SystemWidget(k: Float, shadow: Shadow?) {
+private fun SystemWidget(shadow: Shadow?) {
     val context = LocalContext.current.applicationContext
     val freeMb = rememberDesktopFreeRamMb()
     val battery = rememberBattery()
@@ -533,15 +594,14 @@ private fun SystemWidget(k: Float, shadow: Shadow?) {
         (if (battery.charging) "+ " else "") + battery.percent + "%"
     } else "-"
     Column(
-        Modifier.fillMaxSize().padding(horizontal = (14 * k).dp, vertical = (10 * k).dp),
-        verticalArrangement = Arrangement.SpaceEvenly
+        Modifier.width(168.dp).padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        MeterRow(Tr.t("RAM bebas").uppercase(appLocale()), gbText(freeMb), freeFraction, k, shadow)
+        MeterRow(Tr.t("RAM bebas").uppercase(appLocale()), gbText(freeMb), freeFraction, shadow)
         MeterRow(
             Tr.t("Baterai").uppercase(appLocale()),
             batteryText,
             if (battery.percent >= 0) battery.percent / 100f else 0f,
-            k,
             shadow
         )
     }

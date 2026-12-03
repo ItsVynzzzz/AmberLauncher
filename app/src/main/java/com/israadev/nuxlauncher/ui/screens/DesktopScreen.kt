@@ -137,6 +137,7 @@ import com.israadev.nuxlauncher.core.desktop.DesktopGrid
 import com.israadev.nuxlauncher.core.desktop.DesktopIconPos
 import com.israadev.nuxlauncher.core.desktop.DesktopWidgetItem
 import com.israadev.nuxlauncher.core.desktop.WidgetKind
+import com.israadev.nuxlauncher.core.desktop.WidgetPos
 import com.israadev.nuxlauncher.core.horizon.StarlingEngine
 import com.israadev.nuxlauncher.core.instance.InstanceManager
 import com.israadev.nuxlauncher.core.models.Instance
@@ -186,8 +187,10 @@ import kotlinx.coroutines.withContext
  *    diperbarui paling sering sekali semenit (RAM tiap 5 detik) dan berhenti saat launcher tidak di depan.
  */
 
+// Ukuran dasar sel ikon (cukup untuk ikon dan dua baris nama). Sel sebenarnya dilebarkan sedikit supaya kolom dan baris
+// terakhir menempel ke tepi area desktop, jadi ikon bisa digeser sampai tepi dan sampai bawah.
 private val DesktopCellW = 88.dp
-private val DesktopCellH = 98.dp
+private val DesktopCellH = 94.dp
 private val DesktopPad = 12.dp
 private val TaskbarHeight = 48.dp
 private val MenuWidth = 224.dp
@@ -439,22 +442,33 @@ fun DesktopScreen(
     ) {
         val screenW = constraints.maxWidth.toFloat()
         val screenH = constraints.maxHeight.toFloat()
-        val cellW = with(density) { DesktopCellW.toPx() }
-        val cellH = with(density) { DesktopCellH.toPx() }
+        val baseCellW = with(density) { DesktopCellW.toPx() }
+        val baseCellH = with(density) { DesktopCellH.toPx() }
         val pad = with(density) { DesktopPad.toPx() }
         val taskbarPx = with(density) { TaskbarHeight.toPx() }
         val insetStartPx = with(density) { startInset.toPx() }
         val insetEndPx = with(density) { endInset.toPx() }
-        val rows = max(1, floor((screenH - taskbarPx - pad * 2f) / cellH).toInt())
-        val cols = max(1, floor((screenW - insetStartPx - insetEndPx - pad * 2f) / cellW).toInt())
+        val availW = screenW - insetStartPx - insetEndPx - pad * 2f
+        val availH = screenH - taskbarPx - pad * 2f
+        val rows = max(1, floor(availH / baseCellH).toInt())
+        val cols = max(1, floor(availW / baseCellW).toInt())
+        // Sel dilebarkan supaya grid pas memenuhi area (tanpa sisa kosong di kanan dan bawah); ikon ditaruh di tengah selnya.
+        val cellW = max(1f, availW / cols)
+        val cellH = max(1f, availH / rows)
+        val iconInset = Offset((cellW - baseCellW) / 2f, (cellH - baseCellH) / 2f)
         val originX = insetStartPx + pad
-        val widgetGap = with(density) { 4.dp.toPx() }
+        // Widget bebas bergerak di seluruh area desktop: di dalam inset layar dan di atas taskbar.
+        val widgetArea = Rect(originX, pad, screenW - insetEndPx - pad, screenH - taskbarPx - pad)
+        val widgetItems = remember(layout.widgets) {
+            layout.widgets.filter { WidgetKind.isKnown(it.type) }.distinctBy { it.id }
+        }
 
         fun cellOffset(cell: Cell): Offset = Offset(originX + cell.col * cellW, pad + cell.row * cellH)
+        fun iconOffset(cell: Cell): Offset = cellOffset(cell) + iconInset
 
-        // Sel semua ikon dan widget (posisi tersimpan, ditarik ke dalam layar, bentrokan digeser ke sel kosong).
-        val resolved = remember(cols, rows, visible, layout) {
-            DesktopGrid.resolve(cols, rows, visible.map { it.id }, layout.icons, layout.widgets)
+        // Sel semua ikon (posisi tersimpan, ditarik ke dalam layar, bentrokan digeser ke sel kosong).
+        val resolved = remember(cols, rows, visible, layout.icons) {
+            DesktopGrid.resolve(cols, rows, visible.map { it.id }, layout.icons)
         }
         val keepHidden = remember(ordered, hiddenSet) { ordered.filter { it.id in hiddenSet }.map { it.id }.toSet() }
         val resolvedState by rememberUpdatedState(resolved)
@@ -539,22 +553,20 @@ fun DesktopScreen(
                     }
                 }
         ) {
-            // Widget (di bawah ikon). Tombol di dalam widget memakai sentuhannya sendiri; sisanya bisa digeser,
-            // klik kanan atau tahan membuka menu widget.
-            resolved.widgets.forEach { (wid, at) ->
-                val item = layout.widgets.firstOrNull { it.id == wid } ?: return@forEach
-                val span = resolved.spans[wid] ?: return@forEach
+            // Widget (di bawah ikon): bebas di seluruh area desktop sampai menempel tepi, ukurannya mengikuti isi. Tombol di
+            // dalam widget memakai sentuhannya sendiri; sisanya bisa digeser, klik kanan atau tahan membuka menu widget.
+            widgetItems.forEach { item ->
+                val wid = item.id
                 androidx.compose.runtime.key(wid) {
-                    val base = cellOffset(at) + Offset(widgetGap, widgetGap)
+                    val slot = remember { WidgetSlot() }
+                    val legacy = cellOffset(Cell(item.col.coerceIn(0, cols - 1), item.row.coerceIn(0, rows - 1)))
                     DesktopWidget(
                         item = item,
                         modifier = Modifier
                             .zIndex(if (dragId == wid) 20f else 0f)
-                            .offset { (base + (if (dragId == wid) dragDelta else Offset.Zero)).round() }
-                            .size(
-                                with(density) { (span.cols * cellW - widgetGap * 2f).toDp() },
-                                with(density) { (span.rows * cellH - widgetGap * 2f).toDp() }
-                            )
+                            .widgetPlacement(slot, widgetArea, item, legacy) {
+                                if (dragId == wid) dragDelta else Offset.Zero
+                            }
                             .desktopPress(
                                 requireUnconsumed = true,
                                 onTap = {
@@ -567,7 +579,7 @@ fun DesktopScreen(
                                     tipId = null
                                     startOpen = false
                                     clockOpen = false
-                                    menu = DesktopMenu.ForWidget(item, base + local)
+                                    menu = DesktopMenu.ForWidget(item, Offset(slot.x, slot.y) + local)
                                 },
                                 onDragStart = {
                                     closePopups()
@@ -580,12 +592,18 @@ fun DesktopScreen(
                                 onDrag = { d -> dragDelta += d },
                                 onDragEnd = { cancelled ->
                                     if (dragId == wid && !cancelled) {
-                                        val p = base - Offset(widgetGap, widgetGap) + dragDelta
-                                        val target = DesktopGrid.snap(p.x, p.y, originX, pad, cellW, cellH, cols, rows)
-                                        commit(
-                                            icons = DesktopGrid.materialize(resolved, layout.icons, keepHidden),
-                                            widgets = DesktopGrid.placeWidget(cols, rows, resolved, layout.widgets, item, target)
+                                        val travelX = widgetArea.width - slot.width
+                                        val travelY = widgetArea.height - slot.height
+                                        val x = WidgetPos.clamp(widgetArea.left, travelX, slot.x + dragDelta.x)
+                                        val y = WidgetPos.clamp(widgetArea.top, travelY, slot.y + dragDelta.y)
+                                        val moved = item.copy(
+                                            free = true,
+                                            fx = WidgetPos.fraction(widgetArea.left, travelX, x),
+                                            fy = WidgetPos.fraction(widgetArea.top, travelY, y)
                                         )
+                                        // Yang terakhir digeser ditaruh paling belakang daftar, jadi tergambar paling atas
+                                        // bila beberapa widget saling menimpa.
+                                        commit(widgets = layout.widgets.filter { it.id != wid } + moved)
                                     }
                                     dragId = null
                                     dragDelta = Offset.Zero
@@ -600,7 +618,7 @@ fun DesktopScreen(
                 androidx.compose.runtime.key(inst.id) {
                     val at = resolved.icons[inst.id]
                     if (at != null) {
-                        val base = cellOffset(at)
+                        val base = iconOffset(at)
                         DesktopIcon(
                             instance = inst,
                             selected = inst.id in selected,
@@ -639,7 +657,7 @@ fun DesktopScreen(
                             onDrag = { d -> dragDelta += d },
                             onDragEnd = { cancelled ->
                                 if (dragId == inst.id && !cancelled) {
-                                    val p = base + dragDelta
+                                    val p = base - iconInset + dragDelta
                                     val target = DesktopGrid.snap(p.x, p.y, originX, pad, cellW, cellH, cols, rows)
                                     commit(
                                         icons = DesktopGrid.dropIcon(
@@ -655,31 +673,17 @@ fun DesktopScreen(
                 }
             }
 
-            // Bayangan sel tujuan selama menyeret (di atas ikon lain, di bawah benda yang diseret).
-            if (dragId != null) {
+            // Bayangan sel tujuan selama menyeret ikon (di atas ikon lain, di bawah ikon yang diseret). Widget bergerak bebas,
+            // jadi tidak perlu bayangan.
+            if (dragId != null && !dragIsWidget) {
                 Canvas(Modifier.fillMaxSize().zIndex(10f)) {
                     val id = dragId ?: return@Canvas
-                    val gap = 4.dp.toPx()
-                    val rect: Rect = if (dragIsWidget) {
-                        val at = resolved.widgets[id] ?: return@Canvas
-                        val span = resolved.spans[id] ?: return@Canvas
-                        val type = layout.widgets.firstOrNull { it.id == id }?.type ?: return@Canvas
-                        val p = cellOffset(at) + dragDelta
-                        val t = DesktopGrid.snap(p.x, p.y, originX, pad, cellW, cellH, cols, rows)
-                        val f = DesktopGrid.widgetTarget(cols, rows, resolved, id, type, t)
-                        val o = cellOffset(f)
-                        Rect(
-                            o.x + gap, o.y + gap,
-                            o.x + span.cols * cellW - gap, o.y + span.rows * cellH - gap
-                        )
-                    } else {
-                        val at = resolved.icons[id] ?: return@Canvas
-                        val p = cellOffset(at) + dragDelta
-                        val t = DesktopGrid.snap(p.x, p.y, originX, pad, cellW, cellH, cols, rows)
-                        val f = DesktopGrid.iconTarget(cols, rows, resolved, t, at)
-                        val o = cellOffset(f)
-                        Rect(o.x + 3.dp.toPx(), o.y + 3.dp.toPx(), o.x + cellW - 3.dp.toPx(), o.y + cellH - 3.dp.toPx())
-                    }
+                    val at = resolved.icons[id] ?: return@Canvas
+                    val p = cellOffset(at) + dragDelta
+                    val t = DesktopGrid.snap(p.x, p.y, originX, pad, cellW, cellH, cols, rows)
+                    val o = cellOffset(t)
+                    val inset = 3.dp.toPx()
+                    val rect = Rect(o.x + inset, o.y + inset, o.x + cellW - inset, o.y + cellH - inset)
                     val radius = CornerRadius(14.dp.toPx())
                     drawRoundRect(AmberUi.Accent.copy(alpha = 0.16f), rect.topLeft, rect.size, radius)
                     drawRoundRect(
@@ -928,18 +932,19 @@ fun DesktopScreen(
                     selected = emptySet()
                 },
                 addWidget = { type, anchor ->
-                    if (!DesktopGrid.canPlace(cols, rows, resolved, type)) {
-                        Toast.makeText(context, "Tidak ada tempat kosong untuk widget baru", Toast.LENGTH_SHORT).show()
-                    } else {
-                        val t = DesktopGrid.snap(
-                            anchor.x - cellW / 2f, anchor.y - cellH / 2f, originX, pad, cellW, cellH, cols, rows
-                        )
-                        val item = DesktopWidgetItem(newWidgetId(layout.widgets), type, t.col, t.row, defaultWidgetStyle(type))
-                        commit(
-                            icons = DesktopGrid.materialize(resolved, layout.icons, keepHidden),
-                            widgets = DesktopGrid.placeWidget(cols, rows, resolved, layout.widgets, item, t)
-                        )
-                    }
+                    // Ditaruh dengan tengahnya tepat di titik klik (memakai perkiraan ukuran), lalu ditahan di dalam area desktop.
+                    val est = widgetEstimate(type)
+                    val w = with(density) { est.width.toPx() }
+                    val h = with(density) { est.height.toPx() }
+                    val item = DesktopWidgetItem(
+                        id = newWidgetId(layout.widgets),
+                        type = type,
+                        style = defaultWidgetStyle(type),
+                        free = true,
+                        fx = WidgetPos.fraction(widgetArea.left, widgetArea.width - w, anchor.x - w / 2f),
+                        fy = WidgetPos.fraction(widgetArea.top, widgetArea.height - h, anchor.y - h / 2f)
+                    )
+                    commit(widgets = layout.widgets + item)
                 },
                 setWidgetStyle = { id, style ->
                     commit(widgets = layout.widgets.map { if (it.id == id) it.copy(style = style) else it })

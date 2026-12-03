@@ -1,0 +1,33 @@
+# judul: Mode Desktop: widget bisa digeser bebas sampai tepi dan latarnya pas dengan isinya
+[id]
++ Widget kini bisa digeser bebas ke mana saja, sampai menempel tepi layar dan tepat di atas taskbar, tidak lagi terkunci ke kotak-kotak grid.
+~ Latar widget (Kaca) kini mengikuti ukuran isinya, jadi lebih ringkas dan tidak makan tempat.
+~ Kotak ikon desktop dilebarkan supaya memenuhi layar: ikon bisa digeser sampai tepi dan sampai bawah (sebelumnya masih ada sisa kosong di kanan dan bawah).
+[en]
++ Widgets can now be dragged anywhere, all the way to the screen edges and right above the taskbar, instead of being locked to the grid cells.
+~ The Glass widget background now fits the size of its content, so it takes much less room.
+~ Desktop icon cells now stretch to fill the screen: icons can be moved all the way to the edges and to the bottom (before, some empty space was left on the right and at the bottom).
+[es]
++ Los widgets ahora se pueden arrastrar a cualquier lugar, hasta los bordes de la pantalla y justo encima de la barra de tareas, en lugar de estar fijados a las celdas de la cuadrícula.
+~ El fondo de cristal del widget ahora se ajusta al tamaño de su contenido, así que ocupa mucho menos espacio.
+~ Las celdas de los iconos del escritorio ahora se estiran para llenar la pantalla: los iconos se pueden mover hasta los bordes y hasta abajo (antes quedaba espacio vacío a la derecha y abajo).
+[fil]
++ Maaari nang i-drag ang mga widget kahit saan, hanggang sa gilid ng screen at sa mismong ibabaw ng taskbar, hindi na nakakabit sa mga cell ng grid.
+~ Sumusunod na ngayon ang Salamin na background ng widget sa laki ng laman nito, kaya mas maliit ang sinasakop na espasyo.
+~ Lumalapad na ang mga cell ng icon sa desktop para mapuno ang screen: maaari nang ilipat ang mga icon hanggang sa gilid at sa pinakababa (dati may natitirang bakanteng espasyo sa kanan at sa ibaba).
+[pt]
++ Os widgets agora podem ser arrastados para qualquer lugar, até as bordas da tela e logo acima da barra de tarefas, em vez de presos às células da grade.
+~ O fundo de vidro do widget agora se ajusta ao tamanho do conteúdo, ocupando bem menos espaço.
+~ As células dos ícones da área de trabalho agora se esticam para preencher a tela: os ícones podem ir até as bordas e até embaixo (antes sobrava espaço vazio à direita e embaixo).
+[th]
++ ตอนนี้ลากวิดเจ็ตไปไว้ตรงไหนก็ได้ จนชิดขอบหน้าจอและชิดเหนือแถบงานพอดี ไม่ถูกล็อกกับช่องตารางอีกต่อไป
+~ พื้นหลังกระจกของวิดเจ็ตปรับตามขนาดเนื้อหาแล้ว จึงกินพื้นที่น้อยลงมาก
+~ ช่องไอคอนบนเดสก์ท็อปขยายให้เต็มหน้าจอ ลากไอคอนไปชิดขอบและลงล่างสุดได้ (ก่อนหน้านี้มีพื้นที่ว่างเหลือด้านขวาและด้านล่าง)
+[vi]
++ Widget giờ có thể kéo đến bất kỳ đâu, sát mép màn hình và ngay trên thanh tác vụ, không còn bị khóa vào các ô lưới.
+~ Nền Kính của widget giờ vừa với kích thước nội dung nên chiếm ít chỗ hơn nhiều.
+~ Các ô biểu tượng trên desktop giờ giãn ra để lấp đầy màn hình: có thể kéo biểu tượng sát mép và xuống tận dưới cùng (trước đây còn chừa khoảng trống ở bên phải và phía dưới).
+[zh]
++ 小部件现在可以拖到任意位置，直到贴紧屏幕边缘、紧挨任务栏上方，不再被锁定在网格里。
+~ 小部件的玻璃背景现在会贴合内容大小，占用的空间少了很多。
+~ 桌面图标的格子现在会拉伸填满屏幕：图标可以移到边缘和最底部（以前右侧和底部会留有空白）。

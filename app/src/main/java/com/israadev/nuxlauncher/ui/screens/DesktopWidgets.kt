@@ -5,7 +5,6 @@ import android.content.Context
 import android.view.KeyEvent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
@@ -46,7 +45,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shadow
@@ -75,7 +73,6 @@ import com.israadev.nuxlauncher.ui.components.clickable
 import com.israadev.nuxlauncher.ui.components.rememberIsResumed
 import com.israadev.nuxlauncher.ui.i18n.Tr
 import com.israadev.nuxlauncher.ui.theme.AmberGlassKind
-import com.israadev.nuxlauncher.ui.theme.AmberUi
 import com.israadev.nuxlauncher.ui.theme.amberGlass
 import java.text.DateFormat
 import java.text.SimpleDateFormat
@@ -92,22 +89,20 @@ import kotlinx.coroutines.withTimeoutOrNull
  * mengganti latar, dan menghapusnya diatur DesktopScreen.
  */
 
-/** Jumlah gaya latar widget. */
-internal const val WidgetStyleCount = 6
+/**
+ * Gaya latar widget: hanya dua, supaya desktop tetap bersih. Polos = tanpa latar, tulisan digambar langsung di atas
+ * wallpaper; Kaca = liquid glass. Nomornya tetap sama dengan versi sebelumnya (Kaca 3, Polos 5) supaya widget yang sudah
+ * tersimpan tetap terbaca; gaya lama yang berlatar warna (0, 1, 2, 4) otomatis menjadi Polos.
+ */
+internal const val STYLE_GLASS = 3
+internal const val STYLE_PLAIN = 5
 
-private fun normStyle(style: Int): Int = ((style % WidgetStyleCount) + WidgetStyleCount) % WidgetStyleCount
+/** Gaya yang bisa dipilih di menu, berurutan. */
+internal val WidgetStyles: List<Int> = listOf(STYLE_PLAIN, STYLE_GLASS)
 
-private const val STYLE_GLASS = 3
-private const val STYLE_PLAIN = 5
+internal fun isGlassStyle(style: Int): Boolean = style == STYLE_GLASS
 
-internal fun widgetStyleName(style: Int): String = when (normStyle(style)) {
-    0 -> "Senja"
-    1 -> "Aurora"
-    2 -> "Malam"
-    3 -> "Kaca"
-    4 -> "Aksen"
-    else -> "Polos"
-}
+internal fun widgetStyleName(style: Int): String = if (isGlassStyle(style)) "Kaca" else "Polos"
 
 internal fun widgetTypeName(type: String): String = when (type) {
     WidgetKind.DATE -> "Tanggal"
@@ -192,8 +187,11 @@ internal fun Modifier.desktopPress(
                 dragStart()
                 dragMove(over)
                 val completed = drag(start.id) { change ->
+                    // Selisih harus dibaca SEBELUM sentuhan ditandai terpakai: positionChange() mengembalikan nol
+                    // untuk sentuhan yang sudah terpakai, sehingga ikon dan widget tidak mau bergeser.
+                    val delta = change.positionChange()
                     change.consume()
-                    dragMove(change.positionChange())
+                    dragMove(delta)
                 }
                 dragEnd(!completed)
                 return@awaitEachGesture
@@ -213,42 +211,11 @@ internal fun Modifier.desktopPress(
 private val WidgetShape = RoundedCornerShape(20.dp)
 
 @Composable
-private fun Modifier.widgetSurface(style: Int, shape: Shape): Modifier {
-    val edge = Color.White.copy(alpha = 0.14f)
-    return when (normStyle(style)) {
-        0 -> this.clip(shape).background(
-            Brush.verticalGradient(
-                0f to Color(0xFF2B2A5C),
-                0.55f to Color(0xFFB4457A),
-                1f to Color(0xFFF2A65A)
-            )
-        ).border(1.dp, edge, shape)
+private fun Modifier.widgetSurface(style: Int, shape: Shape): Modifier =
+    if (isGlassStyle(style)) this.amberGlass(shape, AmberGlassKind.Home) else this
 
-        1 -> this.clip(shape).background(
-            Brush.verticalGradient(
-                0f to Color(0xFF0B2A3A),
-                0.55f to Color(0xFF127C75),
-                1f to Color(0xFF6FD3A8)
-            )
-        ).border(1.dp, edge, shape)
-
-        2 -> this.clip(shape).background(
-            Brush.verticalGradient(
-                0f to Color(0xFF080C1F),
-                0.6f to Color(0xFF1B2A5C),
-                1f to Color(0xFF3F3F94)
-            )
-        ).border(1.dp, edge, shape)
-
-        STYLE_GLASS -> this.amberGlass(shape, AmberGlassKind.Home)
-
-        4 -> this.clip(shape).background(
-            Brush.linearGradient(listOf(AmberUi.AccentDeep, AmberUi.Accent))
-        ).border(1.dp, edge, shape)
-
-        else -> this
-    }
-}
+/** Bayangan tulisan gaya Polos: tulisan menempel langsung di wallpaper, jadi perlu bayangan lembut yang lebar agar tetap terbaca. */
+private val PlainShadow = Shadow(Color.Black.copy(alpha = 0.40f), Offset(0f, 2f), 12f)
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Widget
@@ -257,9 +224,8 @@ private fun Modifier.widgetSurface(style: Int, shape: Shape): Modifier {
 /** Isi satu widget; ukurannya ditentukan pemanggil lewat [modifier]. Isi menyesuaikan diri bila ukurannya lebih kecil. */
 @Composable
 internal fun DesktopWidget(item: DesktopWidgetItem, modifier: Modifier = Modifier) {
-    val style = normStyle(item.style)
-    val shadow: Shadow? = if (style == STYLE_GLASS || style == STYLE_PLAIN) LabelShadow else null
-    BoxWithConstraints(modifier.widgetSurface(style, WidgetShape)) {
+    val shadow: Shadow = if (isGlassStyle(item.style)) LabelShadow else PlainShadow
+    BoxWithConstraints(modifier.widgetSurface(item.style, WidgetShape)) {
         val baseW = if (item.type == WidgetKind.SYSTEM) 168.dp else 256.dp
         val baseH = if (item.type == WidgetKind.MUSIC) 188.dp else 90.dp
         val k = min(maxWidth / baseW, maxHeight / baseH).coerceIn(0.55f, 1.3f)
@@ -335,9 +301,12 @@ private fun DateWidget(k: Float, shadow: Shadow?) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        WText(weekday, (size * k).sp, FontWeight.Light, 0.96f, (gap * k).sp, shadow)
+        // Jarak antarhuruf juga ditambahkan setelah huruf terakhir, jadi tulisan terlihat bergeser ke kiri; padding awal
+        // dengan lebar yang sama mengembalikannya ke tengah.
+        WText(weekday, (size * k).sp, FontWeight.Light, 0.96f, (gap * k).sp, shadow, Modifier.padding(start = (gap * k).dp))
         Spacer(Modifier.height((6 * k).dp))
-        WText(line, (11 * k).sp, FontWeight.Medium, 0.85f, if (latin) (2 * k).sp else 0.sp, shadow)
+        val lineGap = if (latin) 2f else 0f
+        WText(line, (11 * k).sp, FontWeight.Medium, 0.85f, (lineGap * k).sp, shadow, Modifier.padding(start = (lineGap * k).dp))
     }
 }
 
@@ -356,7 +325,8 @@ private fun ClockWidget(k: Float, shadow: Shadow?) {
         verticalArrangement = Arrangement.Center
     ) {
         WText(time, (44 * k).sp, FontWeight.Light, 0.97f, (1 * k).sp, shadow)
-        WText(sub, (11 * k).sp, FontWeight.Medium, 0.85f, if (isLatin(sub)) (2 * k).sp else 0.sp, shadow)
+        val subGap = if (isLatin(sub)) 2f else 0f
+        WText(sub, (11 * k).sp, FontWeight.Medium, 0.85f, (subGap * k).sp, shadow, Modifier.padding(start = (subGap * k).dp))
     }
 }
 

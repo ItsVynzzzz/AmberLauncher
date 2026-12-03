@@ -1,0 +1,33 @@
+# judul: Mode Desktop: ikon instance bisa diganti gambar, widget Polos dan Kaca, dan geser ikon yang benar-benar berfungsi
+[id]
++ Ikon instance di desktop kini bisa diganti dengan gambar sendiri: klik kanan ikon (atau tahan jari) lalu Ganti gambar ikon, pilih gambar, dan otomatis dipotong persegi dari tengah. Pilih Kembalikan ikon bawaan untuk memulihkan kubus aslinya.
+~ Widget kini hanya punya dua latar supaya desktop tetap bersih: Polos (tulisan langsung di atas wallpaper, tanpa kotak) dan Kaca (liquid glass). Widget lama yang berlatar warna otomatis menjadi Polos, dan Tanggal serta Jam kini tampil Polos secara bawaan. Tulisannya juga lebih pas di tengah dan lebih terbaca di atas wallpaper terang.
+! Ikon dan widget di desktop kini benar-benar bisa digeser; sebelumnya gerakan jari terbaca nol sehingga tidak mau berpindah.
+[en]
++ Instance icons on the desktop can now use a picture of your own: right-click an icon (or long-press it), then Change icon picture, and choose an image; it is cropped to a square from the center automatically. Pick Restore default icon to get the original cube back.
+~ Widgets now have just two backgrounds to keep the desktop clean: Plain (text drawn straight on the wallpaper, no box) and Glass (liquid glass). Older widgets with a colored background become Plain automatically, and Date and Clock now start as Plain. The text is also better centered and easier to read on bright wallpapers.
+! Icons and widgets on the desktop can now really be dragged; before, finger movement was read as zero, so they would not move.
+[es]
++ Los iconos de las instancias en el escritorio ahora pueden usar una imagen propia: haz clic derecho en un icono (o mantén pulsado) y luego Cambiar imagen del icono; elige una imagen y se recorta automáticamente en cuadrado desde el centro. Elige Restaurar icono predeterminado para recuperar el cubo original.
+~ Los widgets ahora tienen solo dos fondos para mantener el escritorio limpio: Sin fondo (el texto se dibuja directamente sobre el fondo de pantalla, sin recuadro) y Cristal (liquid glass). Los widgets antiguos con fondo de color pasan a Sin fondo automáticamente, y Fecha y Reloj empiezan ahora sin fondo. El texto también queda mejor centrado y se lee mejor sobre fondos de pantalla claros.
+! Los iconos y widgets del escritorio ahora sí se pueden arrastrar; antes el movimiento del dedo se leía como cero y no se movían.
+[fil]
++ Puwede nang gumamit ng sarili mong larawan ang mga icon ng instance sa desktop: i-right-click ang icon (o pindutin nang matagal), saka Palitan ang larawan ng icon, at pumili ng larawan; awtomatiko itong pinuputol na parisukat mula sa gitna. Piliin ang Ibalik ang default na icon para maibalik ang orihinal na kubo.
+~ Dalawa na lang ang background ng mga widget para manatiling malinis ang desktop: Walang background (ang teksto ay direktang nakaguhit sa wallpaper, walang kahon) at Salamin (liquid glass). Ang mga lumang widget na may kulay na background ay awtomatikong magiging Walang background, at ang Petsa at Orasan ay Walang background na sa simula. Mas nasa gitna na rin ang teksto at mas madaling basahin sa maliwanag na wallpaper.
+! Talagang mai-drag na ang mga icon at widget sa desktop; dati, zero ang basa sa galaw ng daliri kaya hindi sila gumagalaw.
+[pt]
++ Os ícones das instâncias na área de trabalho agora podem usar uma imagem sua: clique com o botão direito em um ícone (ou mantenha pressionado) e depois em Alterar imagem do ícone, e escolha uma imagem; ela é cortada em quadrado a partir do centro automaticamente. Escolha Restaurar ícone padrão para voltar ao cubo original.
+~ Os widgets agora têm apenas dois fundos para manter a área de trabalho limpa: Sem fundo (o texto é desenhado direto sobre o papel de parede, sem caixa) e Vidro (liquid glass). Widgets antigos com fundo colorido passam automaticamente para Sem fundo, e Data e Relógio já começam Sem fundo. O texto também fica mais bem centralizado e mais legível em papéis de parede claros.
+! Ícones e widgets da área de trabalho agora podem mesmo ser arrastados; antes o movimento do dedo era lido como zero e eles não saíam do lugar.
+[th]
++ ตอนนี้ไอคอนอินสแตนซ์บนเดสก์ท็อปใช้รูปของคุณเองได้แล้ว: คลิกขวาที่ไอคอน (หรือกดค้างด้วยนิ้ว) แล้วเลือกเปลี่ยนรูปไอคอน จากนั้นเลือกรูป ระบบจะครอปเป็นสี่เหลี่ยมจัตุรัสจากตรงกลางให้อัตโนมัติ เลือกคืนค่าไอคอนเริ่มต้นเพื่อกลับไปใช้ลูกบาศก์เดิม
+~ วิดเจ็ตเหลือพื้นหลังเพียง 2 แบบเพื่อให้เดสก์ท็อปดูสะอาด: ไม่มีพื้นหลัง (ตัวอักษรอยู่บนวอลเปเปอร์โดยตรง ไม่มีกล่อง) และกระจก (liquid glass) วิดเจ็ตเก่าที่มีพื้นหลังสีจะกลายเป็นไม่มีพื้นหลังโดยอัตโนมัติ และวันที่กับนาฬิกาเริ่มต้นเป็นแบบไม่มีพื้นหลัง ตัวอักษรยังอยู่กึ่งกลางมากขึ้นและอ่านง่ายขึ้นบนวอลเปเปอร์สว่าง
+! ตอนนี้ลากไอคอนและวิดเจ็ตบนเดสก์ท็อปได้จริงแล้ว ก่อนหน้านี้การขยับนิ้วถูกอ่านเป็นศูนย์จึงไม่ยอมเคลื่อนที่
+[vi]
++ Biểu tượng instance trên desktop giờ có thể dùng hình của riêng bạn: nhấp chuột phải vào biểu tượng (hoặc nhấn giữ), chọn Đổi hình ảnh biểu tượng rồi chọn một ảnh; ảnh được tự động cắt vuông từ giữa. Chọn Khôi phục biểu tượng mặc định để quay lại khối lập phương ban đầu.
+~ Widget giờ chỉ có hai kiểu nền để desktop luôn gọn gàng: Không nền (chữ vẽ thẳng lên hình nền, không có khung) và Kính (liquid glass). Widget cũ có nền màu tự động chuyển sang Không nền, còn Ngày và Đồng hồ mặc định là Không nền. Chữ cũng được căn giữa hơn và dễ đọc hơn trên hình nền sáng.
+! Biểu tượng và widget trên desktop giờ thực sự kéo được; trước đây chuyển động của ngón tay bị đọc thành số không nên chúng không chịu di chuyển.
+[zh]
++ 桌面上的实例图标现在可以换成自己的图片：右键点击图标（或长按），选“更换图标图片”，再选择一张图片；图片会自动从中心裁成正方形。选“恢复默认图标”即可换回原来的立方体。
+~ 小部件现在只保留两种背景，让桌面更简洁：无背景（文字直接绘制在壁纸上，没有方框）和玻璃（liquid glass）。旧的彩色背景小部件会自动变成无背景，日期和时钟默认也是无背景。文字也更居中，在明亮的壁纸上更易读。
+! 桌面上的图标和小部件现在真的可以拖动了；之前手指的移动被读成零，所以它们不会动。

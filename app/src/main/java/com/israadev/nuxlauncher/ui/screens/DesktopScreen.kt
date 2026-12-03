@@ -3,9 +3,12 @@ package com.israadev.nuxlauncher.ui.screens
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.Uri
 import android.os.BatteryManager
 import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -55,6 +58,7 @@ import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Star
@@ -77,7 +81,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -86,8 +92,10 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shadow
@@ -96,6 +104,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
@@ -118,6 +127,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.round
 import androidx.compose.ui.unit.sp
@@ -154,9 +164,12 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /*
  * Mode Desktop: pengganti layar Home yang bergaya PC, dinyalakan manual di Pengaturan > Tampilan.
@@ -212,7 +225,10 @@ private class LayoutActions(
     val setWidgetStyle: (String, Int) -> Unit,
     val removeWidget: (String) -> Unit,
     val tidy: () -> Unit,
-    val showHidden: () -> Unit
+    val showHidden: () -> Unit,
+    val hasIcon: (Instance) -> Boolean,
+    val pickIcon: (Instance) -> Unit,
+    val resetIcon: (Instance) -> Unit
 )
 
 private fun newWidgetId(existing: List<DesktopWidgetItem>): String {
@@ -221,11 +237,10 @@ private fun newWidgetId(existing: List<DesktopWidgetItem>): String {
     return "w$n"
 }
 
+/** Tanggal dan jam tampil polos (tulisan langsung di wallpaper); widget yang berisi tombol atau bilah memakai kaca. */
 private fun defaultWidgetStyle(type: String): Int = when (type) {
-    WidgetKind.DATE -> 0
-    WidgetKind.CLOCK -> 2
-    WidgetKind.MUSIC -> 1
-    else -> 3
+    WidgetKind.DATE, WidgetKind.CLOCK -> STYLE_PLAIN
+    else -> STYLE_GLASS
 }
 
 /** Letak panel yang sedang terbuka (koordinat layar), dibaca hanya oleh pengamat ketukan, jadi tanpa komposisi ulang. */
@@ -291,6 +306,24 @@ fun DesktopScreen(
                 desktopWidgets = widgets
             )
         )
+    }
+
+    // Ganti gambar ikon instance: pilih gambar dari galeri/berkas (tanpa izin), potong persegi, simpan di folder aplikasi.
+    val scope = rememberCoroutineScope()
+    var iconTarget by rememberSaveable { mutableStateOf<String?>(null) }
+    val iconPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        val id = iconTarget
+        iconTarget = null
+        if (uri != null && id != null) {
+            scope.launch {
+                val ok = withContext(Dispatchers.IO) { DesktopIconStore.importFrom(context, id, uri) }
+                if (ok) {
+                    DesktopIconStore.bump(id)
+                } else {
+                    Toast.makeText(context, "Gambar tidak bisa dibaca", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
     val hiddenSet = remember(layout.hidden) { layout.hidden.toHashSet() }
     val visible = remember(ordered, hiddenSet) { ordered.filter { it.id !in hiddenSet } }
@@ -913,7 +946,18 @@ fun DesktopScreen(
                 },
                 removeWidget = { id -> commit(widgets = layout.widgets.filter { it.id != id }) },
                 tidy = { commit(icons = emptyList()) },
-                showHidden = { commit(hidden = emptyList()) }
+                showHidden = { commit(hidden = emptyList()) },
+                hasIcon = { inst -> DesktopIconStore.bitmap(context, inst.id) != null },
+                pickIcon = { inst ->
+                    iconTarget = inst.id
+                    try {
+                        iconPicker.launch("image/*")
+                    } catch (_: Throwable) {
+                        iconTarget = null
+                        Toast.makeText(context, "Gambar tidak bisa dibaca", Toast.LENGTH_SHORT).show()
+                    }
+                },
+                resetIcon = { inst -> DesktopIconStore.remove(context, inst.id) }
             )
             val entries = remember(openMenu, ordered.size, layout, resolved) {
                 buildMenuEntries(
@@ -985,24 +1029,28 @@ private fun buildMenuEntries(
     onExitDesktop: () -> Unit,
     actions: LayoutActions
 ): List<MenuEntry> = when (menu) {
-    is DesktopMenu.ForInstance -> {
+    is DesktopMenu.ForInstance -> buildList<MenuEntry> {
         val inst = menu.instance
-        listOf(
-            MenuItem(Icons.Filled.PlayArrow, "Main", bold = true, onClick = { onPlay(inst) }),
-            MenuSeparator,
-            MenuItem(Icons.Outlined.Edit, "Edit instance", onClick = { onEdit(inst) }),
-            MenuItem(Icons.Outlined.Extension, "Kelola mod", onClick = { onManageContent(inst) }),
-            MenuItem(Icons.Outlined.Folder, "Buka folder", onClick = { onOpenFolder(inst) }),
-            MenuItem(Icons.Outlined.ContentCopy, "Gandakan instance", onClick = { duplicateWithToast(context, inst) }),
+        add(MenuItem(Icons.Filled.PlayArrow, "Main", bold = true, onClick = { onPlay(inst) }))
+        add(MenuSeparator)
+        add(MenuItem(Icons.Outlined.Edit, "Edit instance", onClick = { onEdit(inst) }))
+        add(MenuItem(Icons.Outlined.Extension, "Kelola mod", onClick = { onManageContent(inst) }))
+        add(MenuItem(Icons.Outlined.Folder, "Buka folder", onClick = { onOpenFolder(inst) }))
+        add(MenuItem(Icons.Outlined.ContentCopy, "Gandakan instance", onClick = { duplicateWithToast(context, inst) }))
+        add(
             MenuItem(
                 Icons.Outlined.Star,
                 if (inst.pinned) "Lepas sematan" else "Sematkan instance",
                 onClick = { InstanceManager.setPinned(context, inst.id, !inst.pinned) }
-            ),
-            MenuSeparator,
-            MenuItem(Icons.Outlined.VisibilityOff, "Hapus dari desktop", onClick = { actions.hide(inst) }),
-            MenuItem(Icons.Outlined.DeleteOutline, "Hapus instance", danger = true, onClick = { onDelete(inst) })
+            )
         )
+        add(MenuItem(Icons.Outlined.Image, "Ganti gambar ikon", onClick = { actions.pickIcon(inst) }))
+        if (actions.hasIcon(inst)) {
+            add(MenuItem(Icons.Outlined.Restore, "Kembalikan ikon bawaan", onClick = { actions.resetIcon(inst) }))
+        }
+        add(MenuSeparator)
+        add(MenuItem(Icons.Outlined.VisibilityOff, "Hapus dari desktop", onClick = { actions.hide(inst) }))
+        add(MenuItem(Icons.Outlined.DeleteOutline, "Hapus instance", danger = true, onClick = { onDelete(inst) }))
     }
     is DesktopMenu.ForDesktop -> buildList<MenuEntry> {
         add(MenuItem(Icons.Filled.Add, "Buat instance baru", onClick = onCreateInstance))
@@ -1035,13 +1083,13 @@ private fun buildMenuEntries(
     }
     is DesktopMenu.ForWidgetStyle -> {
         val w = menu.widget
-        (0 until WidgetStyleCount).map { i ->
-            val current = i == ((w.style % WidgetStyleCount) + WidgetStyleCount) % WidgetStyleCount
+        WidgetStyles.map { style ->
+            val current = isGlassStyle(style) == isGlassStyle(w.style)
             MenuItem(
                 if (current) Icons.Outlined.Check else Icons.Outlined.Palette,
-                widgetStyleName(i),
+                widgetStyleName(style),
                 bold = current,
-                onClick = { actions.setWidgetStyle(w.id, i) }
+                onClick = { actions.setWidgetStyle(w.id, style) }
             )
         }
     }
@@ -1223,32 +1271,44 @@ private fun needsDownload(inst: Instance): Boolean = !inst.isDownloaded && !Star
 /**
  * Ikon instance: kotak kaca gelap berisi kubus berwarna sesuai loader (hijau Vanilla, krem Fabric, biru Forge, jingga
  * NeoForge, merah karat Rust), dengan panah pintasan di kiri bawah seperti pintasan di PC. Instance yang belum
- * diunduh diberi lencana unduh di kanan atas. Digambar langsung di kanvas, tanpa berkas gambar tambahan.
+ * diunduh diberi lencana unduh di kanan atas. Digambar langsung di kanvas, tanpa berkas gambar tambahan. Bila pengguna
+ * memilih gambar sendiri (lihat DesktopIcons), gambar itu menggantikan kubusnya; panah dan lencana tetap digambar.
  */
 @Composable
 private fun InstanceTile(instance: Instance, tile: Dp, showShortcut: Boolean, modifier: Modifier = Modifier) {
     val colors = remember(instance.loader) { palette(instance.loader) }
     val download = needsDownload(instance)
+    val custom = instanceIconImage(instance.id)
     Canvas(modifier.size(tile)) {
         val w = size.width
         val corner = CornerRadius(w * 0.27f)
         drawRoundRect(Color(0xE61A1B21), cornerRadius = corner)
+        if (custom != null) {
+            // Gambar pilihan pengguna menggantikan kubus: memenuhi kotak, sudutnya dipotong membulat.
+            val side = w.roundToInt()
+            val clip = Path().apply { addRoundRect(RoundRect(0f, 0f, w, w, corner)) }
+            clipPath(clip) {
+                drawImage(custom, dstSize = IntSize(side, side), filterQuality = FilterQuality.Medium)
+            }
+        }
         drawRoundRect(Color.White.copy(alpha = 0.16f), cornerRadius = corner, style = Stroke(width = 1.dp.toPx()))
-        val cx = w / 2f
-        val cy = w * 0.47f
-        val r = w * 0.31f
-        val dx = r * 0.866f
-        val dy = r * 0.5f
-        val top = Offset(cx, cy - r)
-        val ur = Offset(cx + dx, cy - dy)
-        val lr = Offset(cx + dx, cy + dy)
-        val bottom = Offset(cx, cy + r)
-        val ll = Offset(cx - dx, cy + dy)
-        val ul = Offset(cx - dx, cy - dy)
-        val mid = Offset(cx, cy)
-        drawFace(colors.top, top, ur, mid, ul)
-        drawFace(colors.left, ul, mid, bottom, ll)
-        drawFace(colors.right, ur, lr, bottom, mid)
+        if (custom == null) {
+            val cx = w / 2f
+            val cy = w * 0.47f
+            val r = w * 0.31f
+            val dx = r * 0.866f
+            val dy = r * 0.5f
+            val top = Offset(cx, cy - r)
+            val ur = Offset(cx + dx, cy - dy)
+            val lr = Offset(cx + dx, cy + dy)
+            val bottom = Offset(cx, cy + r)
+            val ll = Offset(cx - dx, cy + dy)
+            val ul = Offset(cx - dx, cy - dy)
+            val mid = Offset(cx, cy)
+            drawFace(colors.top, top, ur, mid, ul)
+            drawFace(colors.left, ul, mid, bottom, ll)
+            drawFace(colors.right, ur, lr, bottom, mid)
+        }
         if (showShortcut) drawShortcutArrow(w)
         if (download) drawDownloadBadge(w)
     }

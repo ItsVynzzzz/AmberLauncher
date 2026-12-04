@@ -26,7 +26,7 @@ import com.israadev.nuxlauncher.ui.i18n.Text
 import com.israadev.nuxlauncher.ui.theme.NuxColors
 
 /**
- * Kartu "Mode Hemat" di Pengaturan > Grafis: satu saklar untuk HP yang cepat panas atau baterainya
+ * Kartu "Mode Hemat" di Pengaturan > Game > Performa: satu saklar untuk HP yang cepat panas atau baterainya
  * boros. Saklar ini hanya mengubah tiga setelan yang sudah ada (lihat [PowerSaver]), jadi game
  * tidak menjalankan kode tambahan.
  */

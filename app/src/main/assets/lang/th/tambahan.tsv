@@ -188,9 +188,9 @@ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru
 FPS rendah atau game patah-patah	FPS ต่ำหรือเกมกระตุก
 Turunkan "Skala resolusi layar" di Pengaturan > Game: layar digambar lebih kasar tetapi jauh lebih ringan.	ลด "สเกลความละเอียดหน้าจอ" ใน การตั้งค่า > เกม หน้าจอจะหยาบขึ้นแต่เบากว่ามาก
 Di dalam game, kecilkan Render Distance dan Simulation Distance, dan matikan efek grafis yang berat.	ในเกม ลด Render Distance และ Simulation Distance แล้วปิดเอฟเฟกต์กราฟิกที่หนัก
-Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Kontrol untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	เปิด "แสดง FPS และ RAM" ใน การตั้งค่า > การควบคุม เพื่อดูว่าปัญหาคือ RAM เกือบเต็มหรือโปรเซสเซอร์ทำงานหนักเกินไป
+Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Game > Performa untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	เปิด "แสดง FPS และ RAM" ใน การตั้งค่า > เกม > ประสิทธิภาพ เพื่อดูว่าปัญหาคือ RAM เกือบเต็มหรือโปรเซสเซอร์ทำงานหนักเกินไป
 Tutup aplikasi lain, dan beri HP waktu dingin bila terasa panas: HP yang panas menurunkan kecepatannya sendiri.	ปิดแอปอื่น และปล่อยให้มือถือเย็นลงหากรู้สึกร้อน เพราะมือถือที่ร้อนจะลดความเร็วตัวเอง
-Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan; latar yang bergerak memakai tenaga HP.	ปิด "ทำให้ GIF และวิดีโอเคลื่อนไหว" และ "เอฟเฟกต์หน้าหลัก" ใน การตั้งค่า > การแสดงผล พื้นหลังที่เคลื่อนไหวใช้พลังงานของมือถือ
+Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan > Latar & efek; latar yang bergerak memakai tenaga HP.	ปิด "ทำให้ GIF และวิดีโอเคลื่อนไหว" และ "เอฟเฟกต์หน้าหลัก" ใน การตั้งค่า > การแสดงผล > พื้นหลังและเอฟเฟกต์ พื้นหลังที่เคลื่อนไหวใช้พลังงานของมือถือ
 Pakai latar foto biasa, bukan video atau GIF besar.	ใช้ภาพถ่ายธรรมดาเป็นพื้นหลัง ไม่ใช่วิดีโอหรือ GIF ขนาดใหญ่
 Unduhan gagal atau terputus	ดาวน์โหลดไม่สำเร็จหรือหยุดกลางคัน
 Tekan UNDUH lagi. Hanya file yang kurang yang diunduh ulang, jadi tidak mulai dari nol.	กดดาวน์โหลดอีกครั้ง จะดาวน์โหลดซ้ำเฉพาะไฟล์ที่ขาด จึงไม่ต้องเริ่มจากศูนย์

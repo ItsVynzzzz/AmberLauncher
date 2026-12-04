@@ -26,7 +26,7 @@ import org.lwjgl.glfw.CallbackBridge
 /*
  * Menjalankan makro dari mouse atau keyboard FISIK. Saat memakai mouse/keyboard, tombol layar
  * disembunyikan, jadi tombol makro sentuh tidak bisa dipakai lagi. Karena itu makro fisik punya daftar
- * sendiri di Pengaturan > Kontrol > Makro mouse dan keyboard (PhysicalMacro), terpisah dari layout tombol
+ * sendiri di Pengaturan > Kontrol > Keyboard & mouse > Makro (PhysicalMacro), terpisah dari layout tombol
  * sentuh. Tiap makro punya satu pemicu: klik kiri, kanan, atau tengah mouse, atau satu tombol keyboard.
  * Menekan pemicu itu sama dengan menekan tombol makro sentuh:
  *  - Klik cepat (Turbo) dan Kombinasi: berjalan selama pemicu ditahan (atau sampai ditekan lagi bila

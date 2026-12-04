@@ -1,0 +1,33 @@
+# judul: Pengaturan dirapikan: tab di Game, Kontrol, Tampilan, dan Rust supaya fitur mudah ditemukan
+[id]
++ Pengaturan kini punya tab: Game (Performa, Grafis, Rekam & Streamer, Lanjutan), Kontrol (Sentuh, Keyboard & mouse, Controller), Tampilan (Umum, Warna & gaya, Latar & efek), dan Rust. Tiap tab satu halaman pendek, jadi tidak perlu menggulir panjang untuk mencari sesuatu.
+~ Pencarian pengaturan kini menyebut letak tiap hasil, misalnya Kontrol › Sentuh.
+~ "Tampilkan FPS dan RAM" pindah ke Game › Performa, info controller dan mouse dipisah di tab masing-masing, dan pesan bantuan serta pesan crash kini menunjuk letak yang baru.
+[en]
++ Settings now has tabs: Game (Performance, Graphics, Recording & Streamer, Advanced), Controls (Touch, Keyboard & mouse, Controller), Display (General, Colors & style, Background & effects) and Rust. Each tab is one short page, so there is no more long scrolling to find something.
+~ Searching settings now shows where each result lives, for example Controls › Touch.
+~ "Show FPS and RAM" moved to Game › Performance, the controller and mouse info are split into their own tabs, and the help and crash messages now point to the new locations.
+[es]
++ Los ajustes ahora tienen pestañas: Juego (Rendimiento, Gráficos, Grabación y streamer, Avanzado), Controles (Táctil, Teclado y ratón, Mando), Apariencia (General, Color y estilo, Fondo y efectos) y Rust. Cada pestaña es una página corta, así que ya no hay que desplazarse mucho para encontrar algo.
+~ La búsqueda de ajustes ahora indica dónde está cada resultado, por ejemplo Controles › Táctil.
+~ "Mostrar FPS y RAM" pasó a Juego › Rendimiento, la información de mando y ratón se separó en sus propias pestañas, y los mensajes de ayuda y de fallos ahora señalan las nuevas ubicaciones.
+[fil]
++ May mga tab na ang Mga Setting: Game (Performance, Graphics, Recording at Streamer, Advanced), Controls (Touch, Keyboard at mouse, Controller), Display (Pangkalahatan, Kulay at estilo, Background at mga effect) at Rust. Isang maikling pahina ang bawat tab, kaya hindi na kailangang mag-scroll nang mahaba para maghanap.
+~ Ipinapakita na ngayon ng paghahanap sa mga setting kung nasaan ang bawat resulta, halimbawa Controls › Touch.
+~ Inilipat ang "Ipakita ang FPS at RAM" sa Game › Performance, pinaghiwalay sa sarili nilang tab ang impormasyon ng controller at mouse, at itinuturo na ng mga mensahe ng tulong at crash ang mga bagong lokasyon.
+[pt]
++ As configurações agora têm abas: Jogo (Desempenho, Gráficos, Gravação e streamer, Avançado), Controles (Toque, Teclado e mouse, Controle), Aparência (Geral, Cores e estilo, Plano de fundo e efeitos) e Rust. Cada aba é uma página curta, então não é mais preciso rolar muito para achar algo.
+~ A busca nas configurações agora mostra onde cada resultado está, por exemplo Controles › Toque.
+~ "Mostrar FPS e RAM" foi para Jogo › Desempenho, as informações de controle e mouse foram separadas em abas próprias, e as mensagens de ajuda e de falha agora apontam para os novos locais.
+[th]
++ การตั้งค่ามีแท็บแล้ว: เกม (ประสิทธิภาพ, กราฟิก, บันทึกและสตรีมเมอร์, ขั้นสูง), การควบคุม (สัมผัส, คีย์บอร์ดและเมาส์, คอนโทรลเลอร์), การแสดงผล (ทั่วไป, สีและสไตล์, พื้นหลังและเอฟเฟกต์) และ Rust แต่ละแท็บเป็นหน้าสั้นๆ ไม่ต้องเลื่อนยาวเพื่อหาอะไรอีกต่อไป
+~ การค้นหาการตั้งค่าตอนนี้บอกตำแหน่งของแต่ละผลลัพธ์ เช่น การควบคุม › สัมผัส
+~ "แสดง FPS และ RAM" ย้ายไปที่ เกม › ประสิทธิภาพ ข้อมูลคอนโทรลเลอร์และเมาส์แยกเป็นแท็บของตัวเอง และข้อความช่วยเหลือกับข้อความแจ้งเกมแครชชี้ไปยังตำแหน่งใหม่แล้ว
+[vi]
++ Cài đặt giờ có các tab: Game (Hiệu năng, Đồ họa, Quay & Streamer, Nâng cao), Điều khiển (Cảm ứng, Bàn phím & chuột, Tay cầm), Giao diện (Chung, Màu sắc & kiểu, Hình nền & hiệu ứng) và Rust. Mỗi tab là một trang ngắn, không còn phải cuộn dài để tìm.
+~ Tìm kiếm trong cài đặt giờ cho biết vị trí của từng kết quả, ví dụ Điều khiển › Cảm ứng.
+~ "Hiện FPS và RAM" chuyển sang Game › Hiệu năng, thông tin tay cầm và chuột được tách vào tab riêng, và các thông báo trợ giúp và sự cố giờ chỉ đến vị trí mới.
+[zh]
++ 设置现在有标签页了：游戏（性能、图形、录屏与主播、高级）、控制（触控、键盘和鼠标、手柄）、显示（通用、颜色与风格、背景与特效）和 Rust。每个标签页是一个简短的页面，找东西不用再长时间滚动。
+~ 搜索设置时现在会显示每个结果所在的位置，例如 控制 › 触控。
+~ “显示 FPS 和内存”移到了 游戏 › 性能，手柄和鼠标的说明分到各自的标签页，帮助和崩溃提示也已指向新位置。

@@ -1,0 +1,17 @@
+# Halaman dan tab Pengaturan: Game (Performa, Grafis, Rekam & Streamer, Lanjutan), Kontrol (Sentuh, Keyboard & mouse,
+# Controller), Tampilan (Umum, Warna & gaya, Latar & efek), dan Rust. Nama tab juga dipakai sebagai letak di hasil pencarian.
+Rekam & Streamer	Recording at Streamer
+Sentuh	Touch
+Keyboard & mouse	Keyboard at mouse
+Warna & gaya	Kulay at estilo
+Latar & efek	Background at mga effect
+Grafis & performa	Graphics at performance
+Kontrol & lainnya	Mga control at iba pa
+Resolusi dan FPS	Resolution at FPS
+Vulkan dan Zink	Vulkan at Zink
+Mouse dan keyboard	Mouse at keyboard
+Kecepatan stick	Bilis ng stick
+Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di tab Sentuh.	Ginagamit ng stick ang Sensitivity ng camera at Sensitivity ng virtual cursor na itinakda sa tab na Touch.
+Buka Sentuh	Buksan ang Touch
+Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	Hindi kailangang i-on o i-set up. Gumagana agad ang physical mouse at keyboard. Kusang nagtatago ang mga on-screen button kapag gumagamit ng mouse.
+Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	Hindi kailangang i-on o i-set up. Isaksak ang controller (gamepad) at maglaro: ang kaliwang stick ay lumalakad, ang kanang stick ay tumitingin, A ay talon, RT ay umaatake, LT ay naglalagay/gumagamit, Y ay nagbubukas ng inventory, Start = Esc. Sa mga menu, ginagalaw ng stick ang cursor. Kusang nagtatago ang mga on-screen button kapag gumagamit ng controller. Kung may matukoy na controller mod (hal. Controlify), direktang ibinibigay sa mod ang controller.

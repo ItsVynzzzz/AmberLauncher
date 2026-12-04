@@ -27,7 +27,7 @@ import androidx.compose.foundation.clickable as foundationClickable
 
 /*
  * Penunjuk mouse fisik di launcher (layar utama, pengaturan, dialog), memakai pengaturan yang sama dengan
- * Pengaturan > Kontrol > Penunjuk kursor:
+ * Pengaturan > Kontrol > Keyboard & mouse > Penunjuk kursor:
  *  - gambar kustom bentuk Default (panah) dipakai sebagai penunjuk biasa;
  *  - gambar kustom bentuk Tangan dipakai di atas tombol dan baris yang bisa diklik;
  *  - gambar kustom bentuk Kursor Teks dipakai di atas kolom teks;

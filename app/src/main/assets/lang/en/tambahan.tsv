@@ -186,9 +186,9 @@ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru
 FPS rendah atau game patah-patah	Low FPS or choppy game
 Turunkan "Skala resolusi layar" di Pengaturan > Game: layar digambar lebih kasar tetapi jauh lebih ringan.	Lower "Screen resolution scale" in Settings > Game: the screen is drawn coarser but is much lighter on your phone.
 Di dalam game, kecilkan Render Distance dan Simulation Distance, dan matikan efek grafis yang berat.	In the game, reduce Render Distance and Simulation Distance, and turn off heavy graphics effects.
-Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Kontrol untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	Turn on "Show FPS and RAM" in Settings > Controls to see whether the problem is nearly full RAM or a busy processor.
+Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Game > Performa untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	Turn on "Show FPS and RAM" in Settings > Game > Performance to see whether the problem is nearly full RAM or a busy processor.
 Tutup aplikasi lain, dan beri HP waktu dingin bila terasa panas: HP yang panas menurunkan kecepatannya sendiri.	Close other apps, and let your phone cool down if it feels hot: a hot phone slows itself down.
-Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan; latar yang bergerak memakai tenaga HP.	Turn off "Animate GIFs and videos" and "Home screen effect" in Settings > Display; moving backgrounds use up your phone's power.
+Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan > Latar & efek; latar yang bergerak memakai tenaga HP.	Turn off "Animate GIFs and videos" and "Home screen effect" in Settings > Display > Background & effects; moving backgrounds use up your phone's power.
 Pakai latar foto biasa, bukan video atau GIF besar.	Use a regular photo as the background, not a large video or GIF.
 Unduhan gagal atau terputus	The download failed or was interrupted
 Tekan UNDUH lagi. Hanya file yang kurang yang diunduh ulang, jadi tidak mulai dari nol.	Tap DOWNLOAD again. Only the missing files are downloaded again, so it does not start from zero.

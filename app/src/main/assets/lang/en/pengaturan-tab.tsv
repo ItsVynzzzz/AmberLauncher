@@ -1,0 +1,16 @@
+# Halaman dan tab Pengaturan: Game (Performa, Grafis, Rekam & Streamer, Lanjutan), Kontrol (Sentuh, Keyboard & mouse,
+# Controller), Tampilan (Umum, Warna & gaya, Latar & efek), dan Rust. Nama tab juga dipakai sebagai letak di hasil pencarian.
+Rekam & Streamer	Recording & Streamer
+Sentuh	Touch
+Warna & gaya	Colors & style
+Latar & efek	Background & effects
+Grafis & performa	Graphics & performance
+Kontrol & lainnya	Controls & more
+Resolusi dan FPS	Resolution and FPS
+Vulkan dan Zink	Vulkan and Zink
+Mouse dan keyboard	Mouse and keyboard
+Kecepatan stick	Stick speed
+Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di tab Sentuh.	The stick uses the Camera sensitivity and Virtual cursor sensitivity set in the Touch tab.
+Buka Sentuh	Open Touch
+Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	No need to turn anything on or set anything up. A physical mouse and keyboard work right away. On-screen buttons hide by themselves when a mouse is used.
+Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	No need to turn anything on or set anything up. Plug in a controller (gamepad) and play: left stick walks, right stick looks, A jumps, RT attacks, LT places/uses, Y opens the inventory, Start = Esc. In menus the stick moves the cursor. On-screen buttons hide by themselves when a controller is used. If a controller mod (e.g. Controlify) is detected, the controller is handed straight to the mod.

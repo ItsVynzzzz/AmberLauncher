@@ -188,9 +188,9 @@ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru
 FPS rendah atau game patah-patah	FPS bajos o juego entrecortado
 Turunkan "Skala resolusi layar" di Pengaturan > Game: layar digambar lebih kasar tetapi jauh lebih ringan.	Baja "Escala de resolución de pantalla" en Ajustes > Juego: la pantalla se dibuja con menos detalle, pero pesa mucho menos.
 Di dalam game, kecilkan Render Distance dan Simulation Distance, dan matikan efek grafis yang berat.	Dentro del juego, reduce Render Distance y Simulation Distance, y desactiva los efectos gráficos pesados.
-Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Kontrol untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	Activa "Mostrar FPS y RAM" en Ajustes > Controles para ver si el problema es que casi no queda RAM o que el procesador está saturado.
+Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Game > Performa untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	Activa "Mostrar FPS y RAM" en Ajustes > Juego > Rendimiento para ver si el problema es que casi no queda RAM o que el procesador está saturado.
 Tutup aplikasi lain, dan beri HP waktu dingin bila terasa panas: HP yang panas menurunkan kecepatannya sendiri.	Cierra otras aplicaciones y deja que el teléfono se enfríe si está caliente: un teléfono caliente se ralentiza solo.
-Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan; latar yang bergerak memakai tenaga HP.	Desactiva "Animar GIF y vídeos" y "Efecto en la pantalla de inicio" en Ajustes > Apariencia; los fondos en movimiento consumen energía del teléfono.
+Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan > Latar & efek; latar yang bergerak memakai tenaga HP.	Desactiva "Animar GIF y vídeos" y "Efecto en la pantalla de inicio" en Ajustes > Apariencia > Fondo y efectos; los fondos en movimiento consumen energía del teléfono.
 Pakai latar foto biasa, bukan video atau GIF besar.	Usa una foto normal como fondo, no un vídeo o un GIF grande.
 Unduhan gagal atau terputus	La descarga falló o se interrumpió
 Tekan UNDUH lagi. Hanya file yang kurang yang diunduh ulang, jadi tidak mulai dari nol.	Pulsa DESCARGAR otra vez. Solo se vuelven a descargar los archivos que faltan, así que no empieza desde cero.

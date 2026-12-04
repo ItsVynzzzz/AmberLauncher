@@ -654,7 +654,7 @@ private fun sourceDetail(source: CrashSource): String = when (source) {
         "Log menunjukkan memori yang dijatahkan untuk game sudah habis. Ini bukan berarti RAM HP kurang. " +
             "Biasanya karena jarak render terlalu jauh, terlalu banyak mod, atau shader. Coba kurangi " +
             "jarak render, kurangi mod, atau matikan shader. Kalau RAM HP masih lega, alokasi RAM game " +
-            "boleh dinaikkan sedikit di Pengaturan > Memori."
+            "boleh dinaikkan sedikit di Pengaturan > Game > Performa."
     CrashSource.KILLED ->
         "Proses game dimatikan paksa, dan log tidak menyebut sebabnya. Ini belum tentu karena RAM: bisa " +
             "juga karena aplikasi ditutup dari daftar aplikasi terbaru, dimatikan penghemat baterai, " +
@@ -662,7 +662,7 @@ private fun sourceDetail(source: CrashSource): String = when (source) {
             "Kalau terus terulang, salin log untuk AI."
     CrashSource.GRAPHICS ->
         "Game berhenti di bagian grafis atau pustaka bawaan HP. Penyebab umumnya renderer yang kurang " +
-            "cocok dengan HP ini. Coba ganti renderer di Pengaturan > Grafis. Kalau semua renderer gagal, " +
+            "cocok dengan HP ini. Coba ganti renderer di Pengaturan > Game > Grafis. Kalau semua renderer gagal, " +
             "barulah mungkin masalahnya ada di launcher."
     CrashSource.GAME_OR_MODS ->
         "Game mengalami error saat berjalan. Paling sering karena mod yang tidak cocok dengan versi game " +

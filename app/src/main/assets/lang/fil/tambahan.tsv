@@ -190,9 +190,9 @@ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru
 FPS rendah atau game patah-patah	Mababang FPS o putol-putol na game
 Turunkan "Skala resolusi layar" di Pengaturan > Game: layar digambar lebih kasar tetapi jauh lebih ringan.	Ibaba ang "Scale ng resolution ng screen" sa Mga Setting > Game: mas magaspang ang pagkaguhit ng screen pero mas magaan ito nang malaki.
 Di dalam game, kecilkan Render Distance dan Simulation Distance, dan matikan efek grafis yang berat.	Sa loob ng game, paliitin ang Render Distance at Simulation Distance, at patayin ang mabibigat na graphics effect.
-Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Kontrol untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	I-on ang "Ipakita ang FPS at RAM" sa Mga Setting > Controls para makita kung ubos na ang RAM o abala na ang processor.
+Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Game > Performa untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	I-on ang "Ipakita ang FPS at RAM" sa Mga Setting > Game > Performance para makita kung ubos na ang RAM o abala na ang processor.
 Tutup aplikasi lain, dan beri HP waktu dingin bila terasa panas: HP yang panas menurunkan kecepatannya sendiri.	Isara ang ibang app, at hayaang lumamig ang phone kapag mainit: bumabagal ang mainit na phone.
-Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan; latar yang bergerak memakai tenaga HP.	I-off ang "I-animate ang mga GIF at video" at "Epekto sa home" sa Mga Setting > Display; kumakain ng lakas ng phone ang gumagalaw na background.
+Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan > Latar & efek; latar yang bergerak memakai tenaga HP.	I-off ang "I-animate ang mga GIF at video" at "Epekto sa home" sa Mga Setting > Display > Background at mga effect; kumakain ng lakas ng phone ang gumagalaw na background.
 Pakai latar foto biasa, bukan video atau GIF besar.	Gumamit ng karaniwang larawan bilang background, hindi malaking video o GIF.
 Unduhan gagal atau terputus	Nabigo o naputol ang download
 Tekan UNDUH lagi. Hanya file yang kurang yang diunduh ulang, jadi tidak mulai dari nol.	Pindutin ulit ang I-DOWNLOAD. Ang mga kulang na file lang ang ida-download ulit, kaya hindi ito nagsisimula sa zero.

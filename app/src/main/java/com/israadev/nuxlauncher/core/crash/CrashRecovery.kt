@@ -248,7 +248,7 @@ object CrashRecovery {
                             if (own?.ramMb != null) {
                                 "Memberi ruang lebih bagi HP. Bisa dinaikkan lagi di Ubah instance > Pengaturan instance."
                             } else {
-                                "Memberi ruang lebih bagi HP. Bisa dinaikkan lagi di Pengaturan > Memori."
+                                "Memberi ruang lebih bagi HP. Bisa dinaikkan lagi di Pengaturan > Game > Performa."
                             },
                             target.toString()
                         )
@@ -395,7 +395,7 @@ object CrashRecovery {
         return RecoveryOption(
             RecoveryAction.RESET_RENDERER,
             "Coba renderer $name",
-            "Renderer sekarang tampaknya bermasalah di HP ini. Bisa diganti lagi di Pengaturan > Grafis.",
+            "Renderer sekarang tampaknya bermasalah di HP ini. Bisa diganti lagi di Pengaturan > Game > Grafis.",
             alt.id
         )
     }

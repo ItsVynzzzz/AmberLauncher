@@ -1,0 +1,18 @@
+# Halaman dan tab Pengaturan: Game (Performa, Grafis, Rekam & Streamer, Lanjutan), Kontrol (Sentuh, Keyboard & mouse,
+# Controller), Tampilan (Umum, Warna & gaya, Latar & efek), dan Rust. Nama tab juga dipakai sebagai letak di hasil pencarian.
+Rekam & Streamer	Quay & Streamer
+Sentuh	Cảm ứng
+Keyboard & mouse	Bàn phím & chuột
+Controller	Tay cầm
+Warna & gaya	Màu sắc & kiểu
+Latar & efek	Hình nền & hiệu ứng
+Grafis & performa	Đồ họa & hiệu năng
+Kontrol & lainnya	Điều khiển & khác
+Resolusi dan FPS	Độ phân giải và FPS
+Vulkan dan Zink	Vulkan và Zink
+Mouse dan keyboard	Chuột và bàn phím
+Kecepatan stick	Tốc độ cần gạt
+Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di tab Sentuh.	Cần gạt dùng Độ nhạy camera và Độ nhạy con trỏ ảo được đặt ở tab Cảm ứng.
+Buka Sentuh	Mở Cảm ứng
+Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	Không cần bật hay cài đặt gì. Chuột và bàn phím vật lý dùng được ngay. Nút trên màn hình tự ẩn khi dùng chuột.
+Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	Không cần bật hay cài đặt gì. Cắm tay cầm (gamepad) rồi chơi: cần trái để đi, cần phải xoay camera, A nhảy, RT đánh, LT đặt/dùng, Y mở túi đồ, Start = Esc. Trong menu, cần gạt di chuyển con trỏ. Nút trên màn hình tự ẩn khi dùng tay cầm. Nếu phát hiện mod tay cầm (ví dụ Controlify), tay cầm được giao thẳng cho mod.

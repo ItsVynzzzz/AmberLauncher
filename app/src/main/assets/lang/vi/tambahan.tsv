@@ -188,9 +188,9 @@ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru
 FPS rendah atau game patah-patah	FPS thấp hoặc game giật
 Turunkan "Skala resolusi layar" di Pengaturan > Game: layar digambar lebih kasar tetapi jauh lebih ringan.	Giảm "Tỷ lệ độ phân giải màn hình" trong Cài đặt > Game: hình được vẽ thô hơn nhưng nhẹ hơn nhiều.
 Di dalam game, kecilkan Render Distance dan Simulation Distance, dan matikan efek grafis yang berat.	Trong game, hãy giảm Render Distance và Simulation Distance, và tắt các hiệu ứng đồ họa nặng.
-Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Kontrol untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	Bật "Hiện FPS và RAM" trong Cài đặt > Điều khiển để xem vấn đề là RAM gần hết hay bộ xử lý đang quá tải.
+Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Game > Performa untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	Bật "Hiện FPS và RAM" trong Cài đặt > Game > Hiệu năng để xem vấn đề là RAM gần hết hay bộ xử lý đang quá tải.
 Tutup aplikasi lain, dan beri HP waktu dingin bila terasa panas: HP yang panas menurunkan kecepatannya sendiri.	Đóng các ứng dụng khác, và để điện thoại nguội bớt nếu thấy nóng: điện thoại nóng sẽ tự giảm tốc độ.
-Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan; latar yang bergerak memakai tenaga HP.	Tắt "Phát chuyển động GIF và video" và "Hiệu ứng ở màn hình chính" trong Cài đặt > Giao diện; nền chuyển động tốn pin của điện thoại.
+Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan > Latar & efek; latar yang bergerak memakai tenaga HP.	Tắt "Phát chuyển động GIF và video" và "Hiệu ứng ở màn hình chính" trong Cài đặt > Giao diện > Hình nền & hiệu ứng; nền chuyển động tốn pin của điện thoại.
 Pakai latar foto biasa, bukan video atau GIF besar.	Dùng ảnh thường làm nền, không dùng video hay GIF lớn.
 Unduhan gagal atau terputus	Tải xuống thất bại hoặc bị gián đoạn
 Tekan UNDUH lagi. Hanya file yang kurang yang diunduh ulang, jadi tidak mulai dari nol.	Nhấn TẢI XUỐNG lần nữa. Chỉ các file còn thiếu được tải lại, nên không phải bắt đầu từ đầu.

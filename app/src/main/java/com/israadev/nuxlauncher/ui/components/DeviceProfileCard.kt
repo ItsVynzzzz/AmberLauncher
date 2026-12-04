@@ -27,7 +27,7 @@ import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.theme.NuxColors
 
 /**
- * Kartu "Optimasi HP RAM kecil" di Pengaturan > Memori: pilihan mode GC untuk HP yang RAM-nya
+ * Kartu "Optimasi HP RAM kecil" di Pengaturan > Game > Performa: pilihan mode GC untuk HP yang RAM-nya
  * kecil. Tidak ada lagi kartu khusus satu model HP; semua HP mendapat kartu yang sama. Di HP RAM
  * besar fungsi ini tidak menggambar apa pun, jadi Pengaturan tampil seperti biasa.
  */

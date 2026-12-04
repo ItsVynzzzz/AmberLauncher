@@ -1,0 +1,18 @@
+# Halaman dan tab Pengaturan: Game (Performa, Grafis, Rekam & Streamer, Lanjutan), Kontrol (Sentuh, Keyboard & mouse,
+# Controller), Tampilan (Umum, Warna & gaya, Latar & efek), dan Rust. Nama tab juga dipakai sebagai letak di hasil pencarian.
+Rekam & Streamer	录屏与主播
+Sentuh	触控
+Keyboard & mouse	键盘和鼠标
+Controller	手柄
+Warna & gaya	颜色与风格
+Latar & efek	背景与特效
+Grafis & performa	图形与性能
+Kontrol & lainnya	控制与其他
+Resolusi dan FPS	分辨率与 FPS
+Vulkan dan Zink	Vulkan 与 Zink
+Mouse dan keyboard	鼠标和键盘
+Kecepatan stick	摇杆速度
+Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di tab Sentuh.	摇杆使用在“触控”标签页中设置的视角灵敏度和虚拟光标灵敏度。
+Buka Sentuh	打开触控
+Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	无需开启或设置。实体鼠标和键盘即插即用。使用鼠标时，屏幕按键会自动隐藏。
+Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	无需开启或设置。插上手柄（gamepad）即可游玩：左摇杆移动，右摇杆转动视角，A 跳跃，RT 攻击，LT 放置/使用，Y 打开物品栏，Start = Esc。在菜单中，摇杆用于移动光标。使用手柄时，屏幕按键会自动隐藏。如果检测到手柄模组（例如 Controlify），手柄会直接交给该模组处理。

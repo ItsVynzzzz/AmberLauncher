@@ -1,0 +1,18 @@
+# Halaman dan tab Pengaturan: Game (Performa, Grafis, Rekam & Streamer, Lanjutan), Kontrol (Sentuh, Keyboard & mouse,
+# Controller), Tampilan (Umum, Warna & gaya, Latar & efek), dan Rust. Nama tab juga dipakai sebagai letak di hasil pencarian.
+Rekam & Streamer	บันทึกและสตรีมเมอร์
+Sentuh	สัมผัส
+Keyboard & mouse	คีย์บอร์ดและเมาส์
+Controller	คอนโทรลเลอร์
+Warna & gaya	สีและสไตล์
+Latar & efek	พื้นหลังและเอฟเฟกต์
+Grafis & performa	กราฟิกและประสิทธิภาพ
+Kontrol & lainnya	การควบคุมและอื่นๆ
+Resolusi dan FPS	ความละเอียดและ FPS
+Vulkan dan Zink	Vulkan และ Zink
+Mouse dan keyboard	เมาส์และคีย์บอร์ด
+Kecepatan stick	ความเร็วสติ๊ก
+Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di tab Sentuh.	สติ๊กใช้ความไวกล้องและความไวเคอร์เซอร์เสมือนที่ตั้งไว้ในแท็บสัมผัส
+Buka Sentuh	เปิดสัมผัส
+Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	ไม่ต้องเปิดหรือตั้งค่าอะไร เมาส์และคีย์บอร์ดจริงใช้ได้ทันที ปุ่มบนหน้าจอจะซ่อนเองเมื่อใช้เมาส์
+Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	ไม่ต้องเปิดหรือตั้งค่าอะไร เสียบคอนโทรลเลอร์ (เกมแพด) แล้วเล่นได้เลย: สติ๊กซ้ายเดิน สติ๊กขวามองรอบๆ A กระโดด RT โจมตี LT วาง/ใช้ Y เปิดช่องเก็บของ Start = Esc ในเมนูสติ๊กจะขยับเคอร์เซอร์ ปุ่มบนหน้าจอจะซ่อนเองเมื่อใช้คอนโทรลเลอร์ หากตรวจพบ Mod คอนโทรลเลอร์ (เช่น Controlify) คอนโทรลเลอร์จะถูกส่งให้ Mod โดยตรง

@@ -192,9 +192,9 @@ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru
 FPS rendah atau game patah-patah	FPS 低或游戏卡顿
 Turunkan "Skala resolusi layar" di Pengaturan > Game: layar digambar lebih kasar tetapi jauh lebih ringan.	在 设置 > 游戏 中调低“屏幕分辨率缩放”：画面会更粗糙，但负担轻得多。
 Di dalam game, kecilkan Render Distance dan Simulation Distance, dan matikan efek grafis yang berat.	在游戏中调小 Render Distance 和 Simulation Distance，并关闭较重的画面效果。
-Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Kontrol untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	在 设置 > 控制 中打开“显示 FPS 和内存”，查看问题是内存快用完还是处理器太忙。
+Nyalakan "Tampilkan FPS dan RAM" di Pengaturan > Game > Performa untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.	在 设置 > 游戏 > 性能 中打开“显示 FPS 和内存”，查看问题是内存快用完还是处理器太忙。
 Tutup aplikasi lain, dan beri HP waktu dingin bila terasa panas: HP yang panas menurunkan kecepatannya sendiri.	关闭其他应用；如果手机发烫，让它先降温：过热的手机会自动降速。
-Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan; latar yang bergerak memakai tenaga HP.	在 设置 > 显示 中关闭“让 GIF 和视频动起来”和“主页特效”；动态背景会消耗手机电量。
+Matikan "Gerakkan GIF dan video" dan "Efek di beranda" di Pengaturan > Tampilan > Latar & efek; latar yang bergerak memakai tenaga HP.	在 设置 > 显示 > 背景与特效 中关闭“让 GIF 和视频动起来”和“主页特效”；动态背景会消耗手机电量。
 Pakai latar foto biasa, bukan video atau GIF besar.	使用普通照片作为背景，不要用大的视频或 GIF。
 Unduhan gagal atau terputus	下载失败或被中断
 Tekan UNDUH lagi. Hanya file yang kurang yang diunduh ulang, jadi tidak mulai dari nol.	再次点击“下载”。只会重新下载缺少的文件，所以不用从头开始。

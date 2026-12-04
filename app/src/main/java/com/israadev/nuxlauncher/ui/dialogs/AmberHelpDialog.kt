@@ -50,14 +50,14 @@ private val HELP_TOPICS = listOf(
         listOf(
             "Turunkan \"Skala resolusi layar\" di Pengaturan > Game: layar digambar lebih kasar tetapi jauh lebih ringan.",
             "Di dalam game, kecilkan Render Distance dan Simulation Distance, dan matikan efek grafis yang berat.",
-            "Nyalakan \"Tampilkan FPS dan RAM\" di Pengaturan > Kontrol untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.",
+            "Nyalakan \"Tampilkan FPS dan RAM\" di Pengaturan > Game > Performa untuk melihat apakah masalahnya RAM yang hampir habis atau prosesor yang terlalu sibuk.",
             "Tutup aplikasi lain, dan beri HP waktu dingin bila terasa panas: HP yang panas menurunkan kecepatannya sendiri."
         )
     ),
     HelpTopic(
         "Launcher terasa berat",
         listOf(
-            "Matikan \"Gerakkan GIF dan video\" dan \"Efek di beranda\" di Pengaturan > Tampilan; latar yang bergerak memakai tenaga HP.",
+            "Matikan \"Gerakkan GIF dan video\" dan \"Efek di beranda\" di Pengaturan > Tampilan > Latar & efek; latar yang bergerak memakai tenaga HP.",
             "Pakai latar foto biasa, bukan video atau GIF besar."
         )
     ),

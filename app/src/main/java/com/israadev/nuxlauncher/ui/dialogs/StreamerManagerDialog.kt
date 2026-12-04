@@ -622,7 +622,7 @@ private fun ImagePicker(image: String, importing: Boolean, onPick: (() -> Unit)?
             Text(
                 text = when {
                     importing -> "Memproses gambar..."
-                    onPick == null -> "Gambar hanya bisa diganti dari layar utama: Pengaturan > Game > Mode streamer > Atur overlay."
+                    onPick == null -> "Gambar hanya bisa diganti dari layar utama: Pengaturan > Game > Rekam & Streamer > Atur overlay."
                     else -> "Foto atau logo. Dikecilkan otomatis supaya ringan."
                 },
                 color = Amber.TextDim,

@@ -7,7 +7,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 
 /**
- * Saklar preview ketikan di Pengaturan > Kontrol > Kontrol sentuh. Menulis lewat SettingsManager langsung,
+ * Saklar preview ketikan di Pengaturan > Kontrol > Sentuh > Kontrol sentuh. Menulis lewat SettingsManager langsung,
  * seperti MobileGluesCacheRow, jadi tidak menambah state di layar Pengaturan.
  */
 @Composable

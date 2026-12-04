@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
@@ -71,6 +72,13 @@ class SettingsFilter(val query: String)
 
 val LocalSettingsFilter = compositionLocalOf<SettingsFilter?> { null }
 
+/**
+ * Letak sebuah halaman pengaturan, ditulis dari sumber bahasa Indonesia dan dipisah " › " (mis. "Kontrol › Sentuh").
+ * Hanya dibaca saat mencari: hasil pencarian tidak punya judul kelompok, jadi tiap baris yang cocok menampilkan
+ * letaknya supaya pengguna tahu di mana pengaturan itu berada. Di luar pencarian tidak ada yang membacanya.
+ */
+val LocalSettingsPath = compositionLocalOf<String?> { null }
+
 private fun matchesFilter(filter: SettingsFilter, vararg texts: String?): Boolean {
     val q = filter.query.trim()
     if (q.isEmpty()) return false
@@ -84,7 +92,36 @@ fun SettingFrame(title: String, desc: String?, content: @Composable () -> Unit) 
     if (filter == null) {
         content()
     } else if (matchesFilter(filter, title, desc)) {
-        AmberCard { content() }
+        // Letak dibaca hanya di sini (baris yang cocok saat mencari), jadi layar biasa tidak ikut berlangganan.
+        val path = LocalSettingsPath.current
+        AmberCard {
+            if (path != null) {
+                // Tiap bagian letak lewat Text pembungkus, jadi ikut berganti bahasa tanpa menunggu penyusunan ulang.
+                Row(
+                    modifier = Modifier.padding(top = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    path.split(" › ").forEachIndexed { index, part ->
+                        if (index > 0) {
+                            androidx.compose.material3.Text(
+                                text = " › ",
+                                color = AmberUi.TextDim,
+                                fontSize = 11.sp,
+                                maxLines = 1
+                            )
+                        }
+                        Text(
+                            text = part,
+                            color = AmberUi.TextDim,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1
+                        )
+                    }
+                }
+            }
+            content()
+        }
     }
 }
 
@@ -155,6 +192,89 @@ fun SettingChip(
             fontSize = 12.sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1
+        )
+    }
+}
+
+/**
+ * Deretan tombol tab besar sama lebar di atas isi satu kategori pengaturan (mis. Kontrol: Sentuh, Keyboard & mouse,
+ * Controller). Dipakai supaya satu kategori yang isinya banyak terbagi jadi beberapa halaman pendek, dan pengguna
+ * cukup mengetuk tab, bukan menggulir panjang. Hanya tab yang aktif yang disusun, jadi layar juga lebih ringan dibuka.
+ * [showIcons] dimatikan di jendela sempit supaya nama tab tidak terpotong.
+ */
+@Composable
+fun SettingTabBar(
+    tabs: List<Pair<ImageVector, String>>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    showIcons: Boolean = true,
+    scrollable: Boolean = false
+) {
+    // Jendela sempit (Mode Desktop): tombol selebar isinya dan barisnya bisa digeser, supaya nama tab tidak terpotong.
+    val scroll = rememberScrollState()
+    Row(
+        modifier = if (scrollable) {
+            modifier.fillMaxWidth().horizontalScroll(scroll)
+        } else {
+            modifier.fillMaxWidth()
+        },
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        tabs.forEachIndexed { index, tab ->
+            SettingTabButton(
+                icon = tab.first,
+                label = tab.second,
+                selected = index == selected,
+                showIcon = showIcons,
+                onClick = { onSelect(index) },
+                modifier = if (scrollable) Modifier else Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingTabButton(
+    icon: ImageVector,
+    label: String,
+    selected: Boolean,
+    showIcon: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(21.dp)
+    Row(
+        modifier = modifier
+            .height(42.dp)
+            .clip(shape)
+            .background(if (selected) AmberUi.AccentBrush else SolidColor(AmberUi.GhostFill), shape)
+            .border(
+                1.dp,
+                if (selected) AmberUi.AccentEdge else AmberUi.OutlineStrong,
+                shape
+            )
+            .clickable { onClick() }
+            .padding(horizontal = 10.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (showIcon) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = if (selected) Color.White else AmberUi.AccentSoft,
+                modifier = Modifier.size(18.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+        }
+        Text(
+            text = label,
+            color = AmberUi.Text,
+            fontSize = 13.sp,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
     }
 }

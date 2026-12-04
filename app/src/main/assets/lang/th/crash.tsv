@@ -45,11 +45,11 @@ Jumlah mod: {0}	จำนวน Mod: {0}
 Daftar mod: {0}	รายชื่อ Mod: {0}
 Isi log crash:	เนื้อหาล็อกแครช:
 Turunkan RAM ke {0} MB	ลด RAM เหลือ {0} MB
-Memberi ruang lebih bagi HP. Bisa dinaikkan lagi di Pengaturan > Memori.	เพิ่มพื้นที่ว่างให้มือถือ เพิ่มกลับได้ที่ การตั้งค่า > หน่วยความจำ
+Memberi ruang lebih bagi HP. Bisa dinaikkan lagi di Pengaturan > Game > Performa.	เพิ่มพื้นที่ว่างให้มือถือ เพิ่มกลับได้ที่ การตั้งค่า > เกม > ประสิทธิภาพ
 Pakai renderer Otomatis	ใช้ renderer แบบอัตโนมัติ
 Renderer pilihanmu bisa jadi kurang cocok dengan HP ini. Otomatis memilih yang paling sesuai.	renderer ที่คุณเลือกอาจไม่เหมาะกับมือถือเครื่องนี้ โหมดอัตโนมัติจะเลือกอันที่เหมาะที่สุด
 Coba renderer {0}	ลอง renderer {0}
-Renderer sekarang tampaknya bermasalah di HP ini. Bisa diganti lagi di Pengaturan > Grafis.	renderer ปัจจุบันน่าจะมีปัญหาบนมือถือเครื่องนี้ เปลี่ยนอีกครั้งได้ที่ การตั้งค่า > กราฟิก
+Renderer sekarang tampaknya bermasalah di HP ini. Bisa diganti lagi di Pengaturan > Game > Grafis.	renderer ปัจจุบันน่าจะมีปัญหาบนมือถือเครื่องนี้ เปลี่ยนอีกครั้งได้ที่ การตั้งค่า > เกม > กราฟิก
 Matikan shader	ปิด shader
 Shader membebani GPU dan memori. Bisa dinyalakan lagi dari menu video game.	Shader ทำให้ GPU และหน่วยความจำทำงานหนัก เปิดกลับได้จากเมนูวิดีโอของเกม
 Nonaktifkan mod tersangka	ปิดใช้งาน Mod ที่น่าสงสัย
@@ -67,4 +67,4 @@ Pemulihan cepat	กู้คืนด่วน
 Ketuk untuk mencoba perbaikan yang paling mungkin membantu. Semuanya bisa dibatalkan.	แตะเพื่อลองวิธีแก้ที่น่าจะช่วยได้มากที่สุด ทุกอย่างย้อนกลับได้
 Perubahan sudah disimpan. Kembali ke launcher lalu jalankan game lagi.	บันทึกการเปลี่ยนแปลงแล้ว กลับไปที่ตัวเปิดเกมแล้วเริ่มเกมอีกครั้ง
 Sudah diterapkan	ใช้แล้ว
-Game berhenti di bagian grafis atau pustaka bawaan HP. Penyebab umumnya renderer yang kurang cocok dengan HP ini. Coba ganti renderer di Pengaturan > Grafis. Kalau semua renderer gagal, barulah mungkin masalahnya ada di launcher.	เกมหยุดทำงานในส่วนกราฟิกหรือไลบรารีที่มากับมือถือ สาเหตุที่พบบ่อยคือ renderer ไม่เหมาะกับมือถือเครื่องนี้ ลองเปลี่ยน renderer ที่ การตั้งค่า > กราฟิก หากทุก renderer ล้มเหลว จึงอาจเป็นปัญหาของตัวเปิดเกม
+Game berhenti di bagian grafis atau pustaka bawaan HP. Penyebab umumnya renderer yang kurang cocok dengan HP ini. Coba ganti renderer di Pengaturan > Game > Grafis. Kalau semua renderer gagal, barulah mungkin masalahnya ada di launcher.	เกมหยุดทำงานในส่วนกราฟิกหรือไลบรารีที่มากับมือถือ สาเหตุที่พบบ่อยคือ renderer ไม่เหมาะกับมือถือเครื่องนี้ ลองเปลี่ยน renderer ที่ การตั้งค่า > เกม > กราฟิก หากทุก renderer ล้มเหลว จึงอาจเป็นปัญหาของตัวเปิดเกม

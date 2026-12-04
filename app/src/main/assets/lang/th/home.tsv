@@ -1,6 +1,6 @@
 # Beranda dan sidebar
 Memproses berkas...	กำลังประมวลผลไฟล์...
-Video dipasang sebagai latar. Suara dan ambient diatur di Pengaturan > Tampilan	ตั้งวิดีโอเป็นพื้นหลังแล้ว เสียงและแสงบรรยากาศตั้งได้ที่ การตั้งค่า > การแสดงผล
+Video dipasang sebagai latar. Suara dan ambient diatur di Pengaturan > Tampilan > Latar & efek	ตั้งวิดีโอเป็นพื้นหลังแล้ว เสียงและแสงบรรยากาศตั้งได้ที่ การตั้งค่า > การแสดงผล > พื้นหลังและเอฟเฟกต์
 Latar belakang diganti	เปลี่ยนพื้นหลังแล้ว
 Terlalu besar: foto atau GIF maksimal 30 MB, video maksimal 200 MB dan resolusi 2560 px	ไฟล์ใหญ่เกินไป: รูปภาพหรือ GIF สูงสุด 30 MB, วิดีโอสูงสุด 200 MB และความละเอียด 2560 px
 Berkas tidak bisa dipakai. Pakai foto, GIF, atau video MP4 (H.264)	ใช้ไฟล์นี้ไม่ได้ ให้ใช้รูปภาพ, GIF หรือวิดีโอ MP4 (H.264)
@@ -27,7 +27,7 @@ Buat instance Minecraft pertamamu untuk mulai bermain.	สร้าง instance 
 TAMBAH	เพิ่ม
 Video tidak bisa diputar di HP ini, latar memakai gambar diam	มือถือเครื่องนี้เล่นวิดีโอไม่ได้ จึงใช้ภาพนิ่งเป็นพื้นหลังแทน
 LATAR BELAKANG	พื้นหลัง
-Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD 60 fps (MP4 H.264, maksimal 200 MB), tapi memakai baterai lebih banyak. Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan.	รูปภาพเบาที่สุด GIF เคลื่อนไหวได้โดยใช้ทรัพยากรน้อย วิดีโอลื่นที่สุดและเป็น HD 60 fps ได้ (MP4 H.264 สูงสุด 200 MB) แต่ใช้แบตเตอรี่มากกว่า เสียงวิดีโอ แสงบรรยากาศ และโหมดประหยัดแบตเตอรี่ตั้งได้ที่ การตั้งค่า > การแสดงผล
+Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD 60 fps (MP4 H.264, maksimal 200 MB), tapi memakai baterai lebih banyak. Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.	รูปภาพเบาที่สุด GIF เคลื่อนไหวได้โดยใช้ทรัพยากรน้อย วิดีโอลื่นที่สุดและเป็น HD 60 fps ได้ (MP4 H.264 สูงสุด 200 MB) แต่ใช้แบตเตอรี่มากกว่า เสียงวิดีโอ แสงบรรยากาศ และโหมดประหยัดแบตเตอรี่ตั้งได้ที่ การตั้งค่า > การแสดงผล > พื้นหลังและเอฟเฟกต์
 PILIH FOTO / GIF / VIDEO	เลือกรูปภาพ / GIF / วิดีโอ
 KEMBALI KE BAWAAN	คืนค่าเริ่มต้น
 PILIH INSTANCE	เลือก instance

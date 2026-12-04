@@ -187,7 +187,7 @@ data class LauncherSettings(
     val desktopWidgets: List<DesktopWidgetItem> = emptyList(),
 
     // Mode streamer: overlay (teks, gambar, link dengan kode QR, timer, overlay web) di atas game, dinyalakan dan
-    // dimatikan lewat panel kiri di menu dalam game. Bawaan mati. Daftar overlay diatur di Pengaturan > Game > Mode streamer.
+    // dimatikan lewat panel kiri di menu dalam game. Bawaan mati. Daftar overlay diatur di Pengaturan > Game > Rekam & Streamer.
     val streamerMode: Boolean = false,
     val streamerItems: List<StreamerItem> = emptyList(),
 

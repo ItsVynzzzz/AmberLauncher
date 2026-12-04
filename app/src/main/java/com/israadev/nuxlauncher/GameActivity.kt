@@ -738,7 +738,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
     /**
      * Kunci frekuensi layar selama game berjalan, mengikuti saklar "Kunci layar 60 Hz" di
-     * Pengaturan > Grafis (bawaan mati). Di layar 90/120 Hz, game di HP lemah jarang mencapai
+     * Pengaturan > Game > Performa (bawaan mati). Di layar 90/120 Hz, game di HP lemah jarang mencapai
      * frekuensi itu; pada 20/30/45 FPS ritme tampil di 90 Hz tidak rata (frame bergantian tampil
      * 1 dan 2 kali) dan terasa patah-patah. 60 Hz kelipatan 20/30 sehingga ritmenya rata, dan
      * sedikit lebih hemat panas. Bisa dinyalakan/dimatikan di Pengaturan untuk dibandingkan.

@@ -46,11 +46,11 @@ Daftar mod: {0}	Mod list: {0}
 Isi log crash:	Crash log contents:
 # Pemulihan crash sekali ketuk
 Turunkan RAM ke {0} MB	Lower RAM to {0} MB
-Memberi ruang lebih bagi HP. Bisa dinaikkan lagi di Pengaturan > Memori.	Gives the phone more room. You can raise it again in Settings > Memory.
+Memberi ruang lebih bagi HP. Bisa dinaikkan lagi di Pengaturan > Game > Performa.	Gives the phone more room. You can raise it again in Settings > Game > Performance.
 Pakai renderer Otomatis	Use the Auto renderer
 Renderer pilihanmu bisa jadi kurang cocok dengan HP ini. Otomatis memilih yang paling sesuai.	The renderer you chose may not suit this phone. Auto picks the best fit.
 Coba renderer {0}	Try the {0} renderer
-Renderer sekarang tampaknya bermasalah di HP ini. Bisa diganti lagi di Pengaturan > Grafis.	The current renderer seems to have problems on this phone. You can change it again in Settings > Graphics.
+Renderer sekarang tampaknya bermasalah di HP ini. Bisa diganti lagi di Pengaturan > Game > Grafis.	The current renderer seems to have problems on this phone. You can change it again in Settings > Game > Graphics.
 Matikan shader	Turn off shaders
 Shader membebani GPU dan memori. Bisa dinyalakan lagi dari menu video game.	Shaders put a heavy load on the GPU and memory. You can turn them back on from the game's video menu.
 Nonaktifkan mod tersangka	Disable suspect mods
@@ -68,4 +68,4 @@ Pemulihan cepat	Quick recovery
 Ketuk untuk mencoba perbaikan yang paling mungkin membantu. Semuanya bisa dibatalkan.	Tap to try the fixes most likely to help. Everything can be undone.
 Perubahan sudah disimpan. Kembali ke launcher lalu jalankan game lagi.	Changes are saved. Go back to the launcher and start the game again.
 Sudah diterapkan	Already applied
-Game berhenti di bagian grafis atau pustaka bawaan HP. Penyebab umumnya renderer yang kurang cocok dengan HP ini. Coba ganti renderer di Pengaturan > Grafis. Kalau semua renderer gagal, barulah mungkin masalahnya ada di launcher.	The game stopped in the graphics part or in a library built into the phone. A common cause is a renderer that does not suit this phone. Try changing the renderer in Settings > Graphics. Only if every renderer fails might the problem be in the launcher.
+Game berhenti di bagian grafis atau pustaka bawaan HP. Penyebab umumnya renderer yang kurang cocok dengan HP ini. Coba ganti renderer di Pengaturan > Game > Grafis. Kalau semua renderer gagal, barulah mungkin masalahnya ada di launcher.	The game stopped in the graphics part or in a library built into the phone. A common cause is a renderer that does not suit this phone. Try changing the renderer in Settings > Game > Graphics. Only if every renderer fails might the problem be in the launcher.

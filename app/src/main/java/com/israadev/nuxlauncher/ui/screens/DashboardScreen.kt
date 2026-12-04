@@ -268,7 +268,7 @@ fun DashboardScreen() {
                         hasVideoBg = bgVideoFile.exists()
                         bgVersion++
                         val msg = if (result == BgImportResult.VIDEO) {
-                            "Video dipasang sebagai latar. Suara dan ambient diatur di Pengaturan > Tampilan"
+                            "Video dipasang sebagai latar. Suara dan ambient diatur di Pengaturan > Tampilan > Latar & efek"
                         } else {
                             "Latar belakang diganti"
                         }
@@ -1820,7 +1820,7 @@ private fun BackgroundDialog(
             Text(
                 text = "Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD 60 fps " +
                     "(MP4 H.264, maksimal 200 MB), tapi memakai baterai lebih banyak. " +
-                    "Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan.",
+                    "Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.",
                 color = NuxColors.GrayNeutral,
                 fontSize = 12.sp,
                 lineHeight = 17.sp

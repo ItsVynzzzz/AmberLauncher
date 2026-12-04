@@ -45,11 +45,11 @@ Jumlah mod: {0}	模组数量：{0}
 Daftar mod: {0}	模组列表：{0}
 Isi log crash:	崩溃日志内容：
 Turunkan RAM ke {0} MB	将内存降至 {0} MB
-Memberi ruang lebih bagi HP. Bisa dinaikkan lagi di Pengaturan > Memori.	为手机留出更多空间。之后可以在“设置 > 内存”中重新调高。
+Memberi ruang lebih bagi HP. Bisa dinaikkan lagi di Pengaturan > Game > Performa.	为手机留出更多空间。之后可以在“设置 > 游戏 > 性能”中重新调高。
 Pakai renderer Otomatis	使用自动渲染器
 Renderer pilihanmu bisa jadi kurang cocok dengan HP ini. Otomatis memilih yang paling sesuai.	你选的渲染器可能与这部手机不太匹配。“自动”会选择最合适的。
 Coba renderer {0}	尝试 {0} 渲染器
-Renderer sekarang tampaknya bermasalah di HP ini. Bisa diganti lagi di Pengaturan > Grafis.	当前渲染器在这部手机上似乎有问题。之后可以在“设置 > 图形”中再次更换。
+Renderer sekarang tampaknya bermasalah di HP ini. Bisa diganti lagi di Pengaturan > Game > Grafis.	当前渲染器在这部手机上似乎有问题。之后可以在“设置 > 游戏 > 图形”中再次更换。
 Matikan shader	关闭光影
 Shader membebani GPU dan memori. Bisa dinyalakan lagi dari menu video game.	光影会给 GPU 和内存带来很大负担。之后可以在游戏的视频菜单中重新开启。
 Nonaktifkan mod tersangka	禁用可疑模组
@@ -67,4 +67,4 @@ Pemulihan cepat	快速恢复
 Ketuk untuk mencoba perbaikan yang paling mungkin membantu. Semuanya bisa dibatalkan.	点按以尝试最可能有帮助的修复。所有操作都可以撤销。
 Perubahan sudah disimpan. Kembali ke launcher lalu jalankan game lagi.	更改已保存。请返回启动器，然后重新启动游戏。
 Sudah diterapkan	已应用
-Game berhenti di bagian grafis atau pustaka bawaan HP. Penyebab umumnya renderer yang kurang cocok dengan HP ini. Coba ganti renderer di Pengaturan > Grafis. Kalau semua renderer gagal, barulah mungkin masalahnya ada di launcher.	游戏在图形部分或手机自带的库中停止了运行。常见原因是渲染器与这部手机不太匹配。请尝试在“设置 > 图形”中更换渲染器。只有所有渲染器都失败时，问题才可能出在启动器上。
+Game berhenti di bagian grafis atau pustaka bawaan HP. Penyebab umumnya renderer yang kurang cocok dengan HP ini. Coba ganti renderer di Pengaturan > Game > Grafis. Kalau semua renderer gagal, barulah mungkin masalahnya ada di launcher.	游戏在图形部分或手机自带的库中停止了运行。常见原因是渲染器与这部手机不太匹配。请尝试在“设置 > 游戏 > 图形”中更换渲染器。只有所有渲染器都失败时，问题才可能出在启动器上。

@@ -9,7 +9,7 @@ modnya muncul di layar Mod dalam keadaan mati; mengimpor berkas `.hnmod` yang sa
 
 | Berkas | Mod | Lisensi |
 |---|---|---|
-| `amber_lyrics-0.3.0.hnmod` | Amber Lyrics (lirik lagu di layar game, buatan Amber; lihat `docs/amber-lyrics.md`) | milik proyek ini |
+| `amber_lyrics-0.4.0.hnmod` | Amber Lyrics (lirik lagu di layar game, buatan Amber; lihat `docs/amber-lyrics.md`) | milik proyek ini |
 | `litematica-2.1.1.hnmod` | Litematica (port Horizon dari Horizonmatica) | MIT, berkas LICENSE dan NOTICE di dalam bundel |
 | `voice_chat-1.0.0.hnmod` | Voice Chat | MIT menurut `engine/Cargo.toml`; bundelnya tidak membawa berkas lisensi |
 

@@ -1,0 +1,49 @@
+# judul: Amber Lyrics: Kinetic typography dan efek mengayun saat kamera diputar
+[id]
++ Layout baru Kinetic typography untuk Amber Lyrics: kata-kata lirik ditumpuk rapat dengan huruf besar tebal seperti poster tipografi bergerak. Susunannya acak untuk tiap baris lirik, satu kata pendek kadang berdiri tegak di tepi seperti label, dan tumpukan terus bertambah ke bawah sementara baris lama hilang di atas.
++ Gaya siap pakai baru Kinetic typography (tombol Style). Untuk tampilan seperti contoh, atur Position ke Middle.
++ Tombol Hand sway (Off, Light, Normal, Strong): teks tertinggal sedikit saat kamera diputar lalu melenting kembali, seperti dipegang di tangan di depan layar. Kata yang lebih besar bergeser lebih jauh.
+~ Dua tombol "Collage: ..." dinamai ulang menjadi Word on its side dan Words stay karena kini dipakai Kinetic typography juga.
+~ Mod ini mengubah mesin Rust, jadi build berikutnya membuat rilis mesin baru dan peluncur akan mengunduhnya sekali.
+[en]
++ New Kinetic typography layout for Amber Lyrics: the words of the lyrics are stacked tight in big bold type like a moving typography poster. The arrangement is random for every lyric line, a short word sometimes stands on its side at the edge like a label, and the stack keeps growing downward while old rows leave at the top.
++ New ready-made style, Kinetic typography (Style button). For the look of the reference, set Position to Middle.
++ New Hand sway button (Off, Light, Normal, Strong): the text trails a little when the camera turns, then springs back, as if held in the hand in front of the view. Bigger words swing further.
+~ The two "Collage: ..." buttons are renamed Word on its side and Words stay, because Kinetic typography uses them too.
+~ This mod changes the Rust engine, so the next build makes a new engine release and the launcher will download it once.
+[es]
++ Nuevo diseño Kinetic typography para Amber Lyrics: las palabras de la letra se apilan muy juntas en letra grande y gruesa, como un cartel de tipografía en movimiento. La disposición es aleatoria en cada verso, a veces una palabra corta se pone de lado en el borde como una etiqueta, y la pila sigue creciendo hacia abajo mientras las filas viejas desaparecen arriba.
++ Nuevo estilo listo, Kinetic typography (botón Style). Para el aspecto de la referencia, pon Position en Middle.
++ Nuevo botón Hand sway (Off, Light, Normal, Strong): el texto se queda un poco atrás cuando giras la cámara y luego vuelve con un rebote, como si lo llevaras en la mano delante de la vista. Las palabras más grandes se mueven más.
+~ Los dos botones "Collage: ..." ahora se llaman Word on its side y Words stay, porque Kinetic typography también los usa.
+~ Este mod cambia el motor Rust, así que la siguiente compilación crea una versión nueva del motor y el lanzador la descargará una vez.
+[fil]
++ Bagong layout na Kinetic typography para sa Amber Lyrics: siksik na nakapatong ang mga salita ng lyrics sa malalaki at makapal na letra na parang gumagalaw na typography poster. Random ang ayos sa bawat linya ng lyrics, minsan may maikling salitang nakatayo sa gilid na parang label, at patuloy na lumalaki pababa ang stack habang nawawala sa itaas ang mga lumang hilera.
++ Bagong ready-made na istilong Kinetic typography (Style button). Para sa itsura ng reference, itakda ang Position sa Middle.
++ Bagong Hand sway button (Off, Light, Normal, Strong): bahagyang naiiwan ang teksto kapag umiikot ang camera, saka bumabalik na parang hawak sa kamay sa harap ng screen. Mas malayo ang galaw ng mas malalaking salita.
+~ Pinalitan ng Word on its side at Words stay ang pangalan ng dalawang "Collage: ..." button dahil ginagamit na rin ito ng Kinetic typography.
+~ Binabago ng mod na ito ang Rust engine, kaya gagawa ng bagong engine release ang susunod na build at isang beses itong ida-download ng launcher.
+[pt]
++ Novo layout Kinetic typography para o Amber Lyrics: as palavras da letra são empilhadas bem juntas em letras grandes e grossas, como um cartaz de tipografia em movimento. O arranjo é aleatório a cada verso, às vezes uma palavra curta fica de lado na borda como um rótulo, e a pilha continua crescendo para baixo enquanto as linhas antigas somem no topo.
++ Novo estilo pronto, Kinetic typography (botão Style). Para o visual da referência, defina Position como Middle.
++ Novo botão Hand sway (Off, Light, Normal, Strong): o texto fica um pouco para trás quando a câmera gira e depois volta com um balanço, como se fosse segurado na mão diante da vista. Palavras maiores se mexem mais.
+~ Os dois botões "Collage: ..." agora se chamam Word on its side e Words stay, porque o Kinetic typography também os usa.
+~ Este mod altera o motor Rust, então a próxima compilação cria uma nova versão do motor e o lançador a baixará uma vez.
+[th]
++ เลย์เอาต์ใหม่ Kinetic typography สำหรับ Amber Lyrics: คำในเนื้อเพลงถูกเรียงซ้อนชิดกันด้วยตัวอักษรใหญ่หนา เหมือนโปสเตอร์ไทโปกราฟีที่เคลื่อนไหว การจัดวางสุ่มใหม่ทุกบรรทัด บางครั้งคำสั้นๆ จะตั้งตรงอยู่ที่ขอบเหมือนป้ายกำกับ และกองคำจะต่อลงมาเรื่อยๆ ขณะที่แถวเก่าหายไปทางด้านบน
++ สไตล์สำเร็จรูปใหม่ Kinetic typography (ปุ่ม Style) หากต้องการหน้าตาเหมือนตัวอย่าง ให้ตั้ง Position เป็น Middle
++ ปุ่ม Hand sway ใหม่ (Off, Light, Normal, Strong): ข้อความจะตามหลังเล็กน้อยเมื่อหมุนกล้อง แล้วเด้งกลับ เหมือนถืออยู่ในมือตรงหน้าจอ คำที่ใหญ่กว่าจะขยับมากกว่า
+~ ปุ่ม "Collage: ..." สองปุ่มเปลี่ยนชื่อเป็น Word on its side และ Words stay เพราะ Kinetic typography ใช้ด้วย
+~ มอดนี้แก้ไขเอนจิน Rust ดังนั้นการบิลด์ครั้งถัดไปจะสร้างรุ่นเอนจินใหม่ และตัวเปิดเกมจะดาวน์โหลดหนึ่งครั้ง
+[vi]
++ Bố cục mới Kinetic typography cho Amber Lyrics: các từ trong lời bài hát được xếp chồng sát nhau bằng chữ to đậm như một áp phích kiểu chữ chuyển động. Cách sắp xếp ngẫu nhiên cho mỗi dòng lời, thỉnh thoảng một từ ngắn đứng dựng bên cạnh như nhãn, và chồng chữ cứ dài thêm xuống dưới trong khi các hàng cũ biến mất ở phía trên.
++ Kiểu dựng sẵn mới Kinetic typography (nút Style). Để có giao diện giống mẫu, hãy đặt Position là Middle.
++ Nút Hand sway mới (Off, Light, Normal, Strong): chữ hơi chậm lại khi xoay camera rồi bật về, như đang cầm trên tay trước màn hình. Từ càng lớn càng di chuyển nhiều.
+~ Hai nút "Collage: ..." được đổi tên thành Word on its side và Words stay vì Kinetic typography cũng dùng chúng.
+~ Mod này thay đổi động cơ Rust, nên bản dựng tiếp theo sẽ tạo bản động cơ mới và trình khởi chạy sẽ tải về một lần.
+[zh]
++ Amber Lyrics 新增 Kinetic typography 布局：歌词的单词以又大又粗的字体紧密堆叠，像动态字体海报。每一行歌词的排布都是随机的，偶尔会有一个短词像标签一样竖立在边上，文字堆会不断向下增长，旧的行则在顶部消失。
++ 新增现成样式 Kinetic typography（Style 按钮）。想要和参考图一样的效果，请把 Position 设为 Middle。
++ 新增 Hand sway 按钮（Off、Light、Normal、Strong）：转动镜头时文字会稍微滞后，然后弹回原位，就像拿在手里放在视野前方。越大的单词摆动越远。
+~ 两个 “Collage: ...” 按钮改名为 Word on its side 和 Words stay，因为 Kinetic typography 也会用到它们。
+~ 此模组修改了 Rust 引擎，因此下一次构建会生成新的引擎版本，启动器会下载一次。

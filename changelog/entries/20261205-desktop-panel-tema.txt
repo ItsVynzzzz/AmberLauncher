@@ -1,0 +1,25 @@
+# judul: Mode Desktop: panel Tema yang tumbuh dari taskbar
+[id]
++ Taskbar Mode Desktop kini punya tombol Tema (ikon palet, di sebelah Pengaturan). Ketuk untuk membuka panel yang tumbuh ke atas dari taskbar dan tetap menempel di bawah, lalu ganti aksen warna, gaya (Default atau Liquid Glass), Warna UI, tepi panel, dan kepekatan panel tanpa membuka Pengaturan. Hasilnya langsung terlihat di desktop dan sama dengan Pengaturan > Tampilan, jadi keduanya selalu sejalan.
++ Tombol Atur ulang tema di panel mengembalikan semua pengaturan tema ke bawaan sekaligus.
+[en]
++ The Desktop Mode taskbar now has a Theme button (palette icon, next to Settings). Tap it to open a panel that grows upward from the taskbar and stays attached at the bottom, then change the accent color, style (Default or Liquid Glass), UI color, panel edges and panel opacity without opening Settings. The result shows on the desktop right away and matches Settings > Display, so the two always stay in sync.
++ The Reset theme button in the panel puts every theme setting back to its default in one tap.
+[es]
++ La barra de tareas del Modo Escritorio ahora tiene un botón Tema (icono de paleta, junto a Ajustes). Tócalo para abrir un panel que crece hacia arriba desde la barra de tareas y queda unido abajo, y cambia el color de acento, el estilo (Default o Liquid Glass), el color de la interfaz, los bordes y la opacidad de los paneles sin abrir Ajustes. El resultado se ve al instante en el escritorio y coincide con Ajustes > Pantalla, así que ambos siempre van sincronizados.
++ El botón Restablecer tema del panel devuelve todos los ajustes de tema a su valor predeterminado de una vez.
+[fil]
++ May Tema button na ngayon ang taskbar ng Desktop Mode (icon ng palette, katabi ng Settings). I-tap ito para buksan ang panel na lumalaki pataas mula sa taskbar at nananatiling nakadikit sa ibaba, at palitan ang accent color, istilo (Default o Liquid Glass), kulay ng UI, mga gilid ng panel, at opacity ng panel nang hindi binubuksan ang Settings. Kita agad ang resulta sa desktop at kapareho ito ng Settings > Display, kaya laging magkasabay ang dalawa.
++ Ibinabalik ng button na I-reset ang tema sa panel ang lahat ng setting ng tema sa default sa isang tap.
+[pt]
++ A barra de tarefas do Modo Desktop agora tem um botão Tema (ícone de paleta, ao lado de Configurações). Toque nele para abrir um painel que cresce para cima a partir da barra de tarefas e fica preso embaixo, e mude a cor de destaque, o estilo (Default ou Liquid Glass), a cor da interface, as bordas e a opacidade dos painéis sem abrir as Configurações. O resultado aparece na hora na área de trabalho e é o mesmo de Configurações > Tela, então os dois ficam sempre em sincronia.
++ O botão Redefinir tema no painel devolve todas as configurações de tema ao padrão de uma só vez.
+[th]
++ แถบงานของโหมดเดสก์ท็อปมีปุ่มธีมแล้ว (ไอคอนจานสี อยู่ข้างการตั้งค่า) แตะเพื่อเปิดแผงที่ขยายขึ้นจากแถบงานและยึดติดอยู่ด้านล่าง แล้วเปลี่ยนสีเน้น สไตล์ (Default หรือ Liquid Glass) สีของ UI ขอบแผง และความทึบของแผงได้โดยไม่ต้องเปิดการตั้งค่า ผลลัพธ์เห็นบนเดสก์ท็อปทันทีและตรงกับการตั้งค่า > การแสดงผล ทั้งสองจึงตรงกันเสมอ
++ ปุ่มรีเซ็ตธีมในแผงจะคืนค่าธีมทั้งหมดเป็นค่าเริ่มต้นในครั้งเดียว
+[vi]
++ Thanh tác vụ của Chế độ Desktop giờ có nút Chủ đề (biểu tượng bảng màu, cạnh Cài đặt). Chạm để mở bảng mọc lên từ thanh tác vụ và dính ở phía dưới, rồi đổi màu nhấn, kiểu (Default hoặc Liquid Glass), màu UI, viền bảng và độ đậm của bảng mà không cần mở Cài đặt. Kết quả hiện ngay trên màn hình nền và giống Cài đặt > Hiển thị, nên hai nơi luôn đồng bộ.
++ Nút Đặt lại chủ đề trong bảng đưa mọi cài đặt chủ đề về mặc định chỉ với một lần chạm.
+[zh]
++ 桌面模式的任务栏现在有主题按钮（调色板图标，在设置旁边）。点按即可打开从任务栏向上展开、并贴在底部的面板，无需打开设置就能更换强调色、样式（Default 或 Liquid Glass）、界面颜色、面板边框和面板浓度。效果会立刻显示在桌面上，并且与设置 > 显示相同，两者始终保持同步。
++ 面板里的重置主题按钮可一次把所有主题设置恢复为默认值。

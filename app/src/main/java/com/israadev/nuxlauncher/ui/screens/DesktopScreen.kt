@@ -254,6 +254,8 @@ private class PopupBounds {
     var startButton: Rect? = null
     var clock: Rect? = null
     var clockButton: Rect? = null
+    var theme: Rect? = null
+    var themeButton: Rect? = null
 }
 
 private sealed interface MenuEntry
@@ -335,6 +337,7 @@ fun DesktopScreen(
     var menu by remember { mutableStateOf<DesktopMenu?>(null) }
     var startOpen by remember { mutableStateOf(false) }
     var clockOpen by remember { mutableStateOf(false) }
+    var themeOpen by remember { mutableStateOf(false) }
     // Jendela melayang (Pengelola Tugas dan Pengaturan): bukan panel sementara. Tetap terbuka saat menu lain
     // dibuka-tutup, bisa digeser, dan yang terakhir dibuka atau disentuh ada di atas.
     var taskOpen by remember { mutableStateOf(false) }
@@ -385,11 +388,12 @@ fun DesktopScreen(
         menu = null
         startOpen = false
         clockOpen = false
+        themeOpen = false
     }
 
     // Tombol Back sistem menutup menu yang terbuka dulu, lalu jendela yang paling atas, baru keluar seperti biasa.
-    BackHandler(enabled = menu != null || startOpen || clockOpen || taskOpen || settingsOpen || terminalOpen) {
-        if (menu != null || startOpen || clockOpen) {
+    BackHandler(enabled = menu != null || startOpen || clockOpen || themeOpen || taskOpen || settingsOpen || terminalOpen) {
+        if (menu != null || startOpen || clockOpen || themeOpen) {
             closePopups()
         } else {
             val tz = if (taskOpen) taskZ else -1
@@ -423,9 +427,9 @@ fun DesktopScreen(
                     while (true) {
                         val event = awaitPointerEvent(PointerEventPass.Initial)
                         if (event.type != PointerEventType.Press) continue
-                        if (menu == null && !startOpen && !clockOpen) continue
+                        if (menu == null && !startOpen && !clockOpen && !themeOpen) continue
                         val pos = event.changes.first().position + bounds.origin
-                        val rects = ArrayList<Rect>(4)
+                        val rects = ArrayList<Rect>(6)
                         if (menu != null) bounds.menu?.let { rects.add(it) }
                         if (startOpen) {
                             bounds.start?.let { rects.add(it) }
@@ -434,6 +438,10 @@ fun DesktopScreen(
                         if (clockOpen) {
                             bounds.clock?.let { rects.add(it) }
                             bounds.clockButton?.let { rects.add(it) }
+                        }
+                        if (themeOpen) {
+                            bounds.theme?.let { rects.add(it) }
+                            bounds.themeButton?.let { rects.add(it) }
                         }
                         if (rects.none { it.contains(pos) }) closePopups()
                     }
@@ -579,6 +587,7 @@ fun DesktopScreen(
                                     tipId = null
                                     startOpen = false
                                     clockOpen = false
+                                    themeOpen = false
                                     menu = DesktopMenu.ForWidget(item, Offset(slot.x, slot.y) + local)
                                 },
                                 onDragStart = {
@@ -643,6 +652,7 @@ fun DesktopScreen(
                                 tipId = null
                                 startOpen = false
                                 clockOpen = false
+                                themeOpen = false
                                 menu = DesktopMenu.ForInstance(inst, base + local)
                             },
                             onTip = { show -> tipId = if (show) inst.id else if (tipId == inst.id) null else tipId },
@@ -724,7 +734,7 @@ fun DesktopScreen(
         // Tooltip info ikon (muncul bila mouse diam di atas ikon beberapa saat).
         val tipInstance = visible.firstOrNull { it.id == tipId }
         val tipCell = if (tipInstance != null) resolved.icons[tipInstance.id] else null
-        if (tipInstance != null && tipCell != null && dragId == null && menu == null && !startOpen && !clockOpen) {
+        if (tipInstance != null && tipCell != null && dragId == null && menu == null && !startOpen && !clockOpen && !themeOpen) {
             val cell = cellOffset(tipCell)
             val tw = with(density) { TooltipWidth.toPx() }
             val th = with(density) { TooltipHeight.toPx() }
@@ -837,6 +847,7 @@ fun DesktopScreen(
             endInset = endInset,
             startOpen = startOpen,
             clockOpen = clockOpen,
+            themeOpen = themeOpen,
             taskOpen = taskOpen,
             settingsOpen = settingsOpen,
             terminalOpen = terminalOpen,
@@ -871,8 +882,15 @@ fun DesktopScreen(
                 tipId = null
                 clockOpen = open
             },
+            onTheme = {
+                val open = !themeOpen
+                closePopups()
+                tipId = null
+                themeOpen = open
+            },
             onStartBounds = { bounds.startButton = it },
             onClockBounds = { bounds.clockButton = it },
+            onThemeBounds = { bounds.themeButton = it },
             modifier = Modifier.align(Alignment.BottomCenter)
         )
 
@@ -911,6 +929,21 @@ fun DesktopScreen(
                     .padding(end = endInset + 8.dp, bottom = TaskbarHeight + 8.dp)
             ) {
                 ClockFlyout(modifier = Modifier.onGloballyPositioned { bounds.clock = it.boundsInRoot() })
+            }
+        }
+
+        // Panel Tema: tumbuh ke atas dari taskbar dan menempel di atasnya (tanpa celah), di dekat tombolnya di baki kanan.
+        if (themeOpen) {
+            ExpandUp(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = endInset + 8.dp, bottom = TaskbarHeight)
+            ) {
+                ThemeFlyout(
+                    width = minOf(ThemeFlyoutWidth, with(density) { screenW.toDp() } - startInset - endInset - 16.dp),
+                    maxHeight = with(density) { (screenH - taskbarPx).toDp() } - 16.dp,
+                    modifier = Modifier.onGloballyPositioned { bounds.theme = it.boundsInRoot() }
+                )
             }
         }
 
@@ -1514,6 +1547,7 @@ private fun Taskbar(
     endInset: Dp,
     startOpen: Boolean,
     clockOpen: Boolean,
+    themeOpen: Boolean,
     taskOpen: Boolean,
     settingsOpen: Boolean,
     terminalOpen: Boolean,
@@ -1524,8 +1558,10 @@ private fun Taskbar(
     onTerminal: () -> Unit,
     onSettings: () -> Unit,
     onClock: () -> Unit,
+    onTheme: () -> Unit,
     onStartBounds: (Rect) -> Unit,
     onClockBounds: (Rect) -> Unit,
+    onThemeBounds: (Rect) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -1605,6 +1641,12 @@ private fun Taskbar(
                 }
             }
         }
+        TaskbarButton(
+            active = themeOpen,
+            description = "Tema",
+            onClick = onTheme,
+            modifier = Modifier.onGloballyPositioned { onThemeBounds(it.boundsInRoot()) }
+        ) { TaskbarIcon(Icons.Outlined.Palette) }
         TaskbarButton(active = settingsOpen, description = "Pengaturan", onClick = onSettings) {
             TaskbarIcon(Icons.Outlined.Settings)
         }

@@ -1,0 +1,5 @@
+# judul: Pesan changelog di Discord lebih ringkas
+[id]
+~ Pesan changelog di Discord lebih ringkas: tiap butir hanya judulnya, jumlahnya dibatasi, dan ada ringkasan di atas.
+[en]
+~ The Discord changelog message is shorter: each item shows only its headline, the count per section is capped, and a summary sits on top.

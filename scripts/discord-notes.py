@@ -36,8 +36,19 @@ KIND_TITLE = {
     "id": {"new": "Baru", "improve": "Peningkatan", "fix": "Perbaikan"},
     "en": {"new": "New", "improve": "Improved", "fix": "Fixed"},
 }
-MORE = {"id": "dan %d butir lain, selengkapnya di halaman Release.",
-        "en": "and %d more, see the release page."}
+MORE = {"id": "+%d perubahan lain, selengkapnya di halaman Release",
+        "en": "+%d more changes on the release page"}
+SUMMARY = {"id": "%d perubahan: %s", "en": "%d changes: %s"}
+KIND_COUNT = {
+    "id": {"new": "baru", "improve": "peningkatan", "fix": "perbaikan"},
+    "en": {"new": "new", "improve": "improved", "fix": "fixed"},
+}
+EMOJI = {"new": "✨", "improve": "🔧", "fix": "🐞"}
+# Pesan Discord sengaja ringkas supaya sekali lihat terbaca di HP: tiap butir hanya judulnya (kalimat pertama,
+# dipotong sebelum titik dua), dan tiap bagian dibatasi. Isi lengkap ada di halaman Release.
+HEAD_LIMIT = 100
+MAX_PER_KIND = {"new": 5, "improve": 3, "fix": 4}
+SUMMARY_FROM = 7        # ringkasan jumlah di paling atas baru muncul bila perubahannya lebih banyak dari ini
 DESC_LIMIT = 3600       # batas Discord untuk deskripsi embed 4096; sisakan ruang
 COLOR = 0xFFBF00        # kuning amber
 
@@ -73,12 +84,46 @@ def load(paths, lang):
     return items, title
 
 
+CLAUSE_STARTERS = {"jadi", "sehingga", "supaya", "agar", "karena", "tanpa", "bukan", "tetapi", "tapi", "namun", "so", "because", "instead", "without", "but"}
+ABBREVIATIONS = ("mis.", "dll.", "dsb.", "dst.", "yg.", "dgn.", "no.", "e.g.", "i.e.", "etc.", "vs.")
+
+
+def first_sentence(text):
+    """Kalimat pertama; titik setelah singkatan (mis., dll., ...) tidak dianggap akhir kalimat."""
+    for m in re.finditer(r"(?<=[.!?])\s", text):
+        if text[:m.start()].lower().endswith(ABBREVIATIONS):
+            continue
+        return text[:m.start()]
+    return text
+
+
 def short(text, limit):
     text = " ".join(text.split())
-    first = re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0]
+    first = first_sentence(text)
     if len(first) <= limit:
         return first.rstrip(".")
     cut = first[:limit].rsplit(" ", 1)[0].rstrip(",;:- ")
+    return cut + "…"
+
+
+def headline(text, limit=HEAD_LIMIT):
+    """Judul satu butir untuk Discord: kalimat pertama, dipotong sebelum titik dua bila bagian depannya sudah cukup
+    jelas ("Fitur X: rinciannya..." menjadi "Fitur X"), dan dipotong di batas kata bila masih terlalu panjang."""
+    text = " ".join(text.split())
+    first = first_sentence(text)
+    front = first.split(": ", 1)[0]
+    head = front if ": " in first and len(front) >= 24 else first
+    head = head.rstrip(".")
+    if len(head) <= limit:
+        return head
+    # Lebih enak dipotong di koma bila yang sesudahnya anak kalimat penjelas ("..., jadi lebih hemat"), karena bagian
+    # depannya sudah utuh. Koma dalam daftar ("A, B, C") tidak dipotong supaya tidak menggantung.
+    comma = head[:limit + 1].rfind(", ")
+    if comma >= limit // 2:
+        after = head[comma + 2:].split(" ", 1)[0].lower()
+        if after in CLAUSE_STARTERS:
+            return head[:comma]
+    cut = head[:limit].rsplit(" ", 1)[0].rstrip(",;:- ")
     return cut + "…"
 
 
@@ -89,25 +134,31 @@ def commit_message(items, title):
 
 def embed(items, lang, version, jenis, url, commit):
     titles = KIND_TITLE.get(lang, KIND_TITLE["en"])
-    blocks, used, shown = [], 0, 0
+    counts = KIND_COUNT.get(lang, KIND_COUNT["en"])
+    blocks, shown = [], 0
     total = len(items)
     for kind in ("new", "improve", "fix"):
         lines = []
         for k, t in items:
             if k != kind:
                 continue
-            line = "• " + t
-            if used + len(line) + len(titles[kind]) + 8 > DESC_LIMIT:
+            if len(lines) >= MAX_PER_KIND[kind]:
                 break
-            lines.append(line)
-            used += len(line) + 1
-            shown += 1
+            lines.append("• " + headline(t))
         if lines:
-            blocks.append("**%s**\n%s" % (titles[kind], "\n".join(lines)))
-            used += len(titles[kind]) + 6
+            blocks.append("%s **%s**\n%s" % (EMOJI[kind], titles[kind], "\n".join(lines)))
+            shown += len(lines)
     desc = "\n\n".join(blocks)
-    if shown < total:
-        desc += "\n\n" + (MORE.get(lang) or MORE["en"]) % (total - shown)
+    hidden = total - shown
+    if hidden > 0:
+        more = (MORE.get(lang) or MORE["en"]) % hidden
+        desc += "\n\n" + ("[%s](%s)" % (more, url) if url else more)
+    if total >= SUMMARY_FROM:
+        parts = ["%d %s" % (n, counts[k]) for k in ("new", "improve", "fix")
+                 for n in [sum(1 for kk, _ in items if kk == k)] if n]
+        desc = "**" + (SUMMARY.get(lang) or SUMMARY["en"]) % (total, " · ".join(parts)) + "**\n\n" + desc
+    if len(desc) > DESC_LIMIT:
+        desc = desc[:DESC_LIMIT].rsplit("\n", 1)[0]
     if jenis == "rilis":
         name, foot = "AmberLauncher %s" % version, "Rilis"
     else:

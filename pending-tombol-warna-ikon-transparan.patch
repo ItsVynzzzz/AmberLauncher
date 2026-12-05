@@ -1,0 +1,1289 @@
+diff --git a/app/src/main/assets/lang/en/button-style.tsv b/app/src/main/assets/lang/en/button-style.tsv
+new file mode 100644
+index 0000000..165d224
+--- /dev/null
++++ b/app/src/main/assets/lang/en/button-style.tsv
+@@ -0,0 +1,10 @@
++# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
++Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	Set how the button looks: how visible it is, its color, its icon and how round its corners are.
++Hilang	Hidden
++Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	The lower it is, the more see-through the button gets. 0% = completely invisible but still touchable (shown as a dashed outline in the editor).
++Warna tombol:	Button color:
++Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	Colors the fill and outline of the button. Pick "Default" to go back to the original look.
++Nuansa:	Hue:
++Terang:	Brightness:
++Ikon tombol:	Button icon:
++Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	Pick a picture for this button, or "Aa" to show the button's name as text.
+diff --git a/app/src/main/assets/lang/es/button-style.tsv b/app/src/main/assets/lang/es/button-style.tsv
+new file mode 100644
+index 0000000..94e8b4f
+--- /dev/null
++++ b/app/src/main/assets/lang/es/button-style.tsv
+@@ -0,0 +1,10 @@
++# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
++Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	Ajusta el aspecto del botón: qué tan visible es, su color, su icono y qué tan redondas son las esquinas.
++Hilang	Oculto
++Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	Cuanto menor, más transparente se vuelve el botón. 0% = totalmente invisible pero se puede tocar (en el editor se ve como un borde discontinuo).
++Warna tombol:	Color del botón:
++Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	Colorea el relleno y el borde del botón. Elige "Predeterminado" para volver al aspecto original.
++Nuansa:	Tono:
++Terang:	Brillo:
++Ikon tombol:	Icono del botón:
++Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	Elige una imagen para este botón, o "Aa" para mostrar el nombre del botón como texto.
+diff --git a/app/src/main/assets/lang/fil/button-style.tsv b/app/src/main/assets/lang/fil/button-style.tsv
+new file mode 100644
+index 0000000..c545700
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/button-style.tsv
+@@ -0,0 +1,10 @@
++# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
++Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	Itakda ang itsura ng button: gaano ito kalinaw, ang kulay, ang icon, at gaano kabilog ang mga sulok.
++Hilang	Nakatago
++Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	Habang mas mababa, mas nagiging transparent ang button. 0% = hindi nakikita pero napipindot pa rin (makikita bilang putol-putol na balangkas sa editor).
++Warna tombol:	Kulay ng button:
++Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	Kinukulayan ang laman at balangkas ng button. Piliin ang "Default" para bumalik sa orihinal na itsura.
++Nuansa:	Hue:
++Terang:	Liwanag:
++Ikon tombol:	Icon ng button:
++Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	Pumili ng larawan para sa button na ito, o "Aa" para ipakita ang pangalan ng button bilang teksto.
+diff --git a/app/src/main/assets/lang/pt/button-style.tsv b/app/src/main/assets/lang/pt/button-style.tsv
+new file mode 100644
+index 0000000..b1e23d4
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/button-style.tsv
+@@ -0,0 +1,10 @@
++# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
++Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	Ajuste a aparência do botão: quão visível ele é, a cor, o ícone e o quanto os cantos são arredondados.
++Hilang	Oculto
++Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	Quanto menor, mais transparente o botão fica. 0% = totalmente invisível, mas ainda pode ser tocado (no editor aparece como um contorno tracejado).
++Warna tombol:	Cor do botão:
++Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	Colore o preenchimento e o contorno do botão. Escolha "Padrão" para voltar à aparência original.
++Nuansa:	Matiz:
++Terang:	Brilho:
++Ikon tombol:	Ícone do botão:
++Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	Escolha uma imagem para este botão, ou "Aa" para mostrar o nome do botão como texto.
+diff --git a/app/src/main/assets/lang/th/button-style.tsv b/app/src/main/assets/lang/th/button-style.tsv
+new file mode 100644
+index 0000000..fb03fc3
+--- /dev/null
++++ b/app/src/main/assets/lang/th/button-style.tsv
+@@ -0,0 +1,10 @@
++# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
++Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	ตั้งค่าหน้าตาของปุ่ม: ความชัด สี ไอคอน และความมนของมุม
++Hilang	ซ่อน
++Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	ยิ่งต่ำ ปุ่มยิ่งโปร่งใส 0% = มองไม่เห็นเลยแต่ยังแตะได้ (ในตัวแก้ไขจะแสดงเป็นเส้นประ)
++Warna tombol:	สีของปุ่ม:
++Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	ใส่สีให้พื้นและขอบของปุ่ม เลือก "ค่าเริ่มต้น" เพื่อกลับไปใช้หน้าตาเดิม
++Nuansa:	เฉดสี:
++Terang:	ความสว่าง:
++Ikon tombol:	ไอคอนของปุ่ม:
++Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	เลือกรูปสำหรับปุ่มนี้ หรือเลือก "Aa" เพื่อแสดงชื่อปุ่มเป็นข้อความ
+diff --git a/app/src/main/assets/lang/vi/button-style.tsv b/app/src/main/assets/lang/vi/button-style.tsv
+new file mode 100644
+index 0000000..3f60400
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/button-style.tsv
+@@ -0,0 +1,10 @@
++# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
++Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	Chỉnh giao diện của nút: độ rõ, màu sắc, biểu tượng và độ bo tròn của góc.
++Hilang	Ẩn
++Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	Càng thấp, nút càng trong suốt. 0% = hoàn toàn vô hình nhưng vẫn chạm được (trong trình chỉnh sửa hiện dưới dạng viền nét đứt).
++Warna tombol:	Màu của nút:
++Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	Tô màu phần nền và viền của nút. Chọn "Mặc định" để quay về giao diện ban đầu.
++Nuansa:	Sắc độ:
++Terang:	Độ sáng:
++Ikon tombol:	Biểu tượng của nút:
++Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	Chọn một hình cho nút này, hoặc "Aa" để hiển thị tên nút dưới dạng chữ.
+diff --git a/app/src/main/assets/lang/zh/button-style.tsv b/app/src/main/assets/lang/zh/button-style.tsv
+new file mode 100644
+index 0000000..bfdb6fb
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/button-style.tsv
+@@ -0,0 +1,10 @@
++# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
++Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	设置按钮的外观：清晰度、颜色、图标和圆角大小。
++Hilang	隐藏
++Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	数值越低，按钮越透明。0% = 完全看不见但仍可触摸（在编辑器中显示为虚线轮廓）。
++Warna tombol:	按钮颜色：
++Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	为按钮的填充和边框上色。选择“默认”可恢复原来的外观。
++Nuansa:	色相：
++Terang:	亮度：
++Ikon tombol:	按钮图标：
++Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	为此按钮选择一张图片，或选择“Aa”以将按钮名称显示为文字。
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutIO.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutIO.kt
+index bac870e..9daa872 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutIO.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutIO.kt
+@@ -111,6 +111,8 @@ object ControlLayoutIO {
+         o.addProperty("macroLoopDelayMs", b.macroLoopDelayMs)
+         o.addProperty("macroJitterPercent", b.macroJitterPercent)
+         o.addProperty("icon", b.icon)
++        // Warna sendiri ditulis sebagai teks "#RRGGBB" supaya mudah dibaca dan diubah tangan; tanpa warna = kolom tidak ada.
++        if (!b.isSystem && b.color != ControlLook.NO_COLOR) o.addProperty("color", ControlLook.hex(b.color))
+         o.addProperty("showMode", b.showMode)
+         return o
+     }
+@@ -212,7 +214,11 @@ object ControlLayoutIO {
+             yPercent = o.float("yPercent", d.yPercent, 0f, 100f),
+             widthDp = o.int("widthDp", d.widthDp, ControlLimits.MIN_SIZE_DP, maxW),
+             heightDp = o.int("heightDp", d.heightDp, ControlLimits.MIN_SIZE_DP, maxH),
+-            opacity = o.float("opacity", d.opacity, ControlLimits.MIN_OPACITY, 1f),
++            // Tombol sistem tidak boleh dibuat tak terlihat oleh layout orang lain; tombol biasa boleh sampai 0%.
++            opacity = o.float(
++                "opacity", d.opacity,
++                if (isSystem) ControlLimits.MIN_SAFE_OPACITY else ControlLimits.MIN_OPACITY, 1f
++            ),
+             cornerRadiusDp = o.int("cornerRadiusDp", d.cornerRadiusDp, 0, ControlLimits.MAX_JOYSTICK_DP / 2),
+             isToggle = o.bool("isToggle", d.isToggle),
+             isScroll = o.bool("isScroll", d.isScroll),
+@@ -227,6 +233,7 @@ object ControlLayoutIO {
+             macroComboKeys = o.intList("macroComboKeys", MAX_COMBO_KEYS),
+             macroTurboIntervalMs = o.long("macroTurboIntervalMs", d.macroTurboIntervalMs, MIN_TURBO_MS, MAX_TURBO_MS),
+             icon = o.str("icon", d.icon, MAX_ICON),
++            color = if (isSystem) ControlLook.NO_COLOR else o.color("color"),
+             showMode = showMode,
+             // Langkah makro dari berkas orang lain dirapikan: yang tak dikenal dibuang, angka dibatasi.
+             macroSteps = MacroScript.sanitize(o.strList("macroSteps", MacroScript.MAX_STEPS, MacroScript.MAX_TEXT + 16)),
+@@ -245,6 +252,24 @@ object ControlLayoutIO {
+         return e.asString.take(max)
+     }
+ 
++    /**
++     * Warna tombol: teks "#RRGGBB" (atau "#AARRGGBB", alfa diabaikan) atau bilangan ARGB. Selain itu dianggap tanpa warna.
++     * Hasilnya selalu beralfa penuh; 0 = warna bawaan.
++     */
++    private fun JsonObject.color(key: String): Int {
++        val e = get(key)
++        if (e == null || !e.isJsonPrimitive) return ControlLook.NO_COLOR
++        val p = e.asJsonPrimitive
++        if (p.isString) {
++            val t = p.asString.trim().removePrefix("#")
++            if (t.length != 6 && t.length != 8) return ControlLook.NO_COLOR
++            val rgb = t.toLongOrNull(16) ?: return ControlLook.NO_COLOR
++            return (rgb and 0xFFFFFFL).toInt() or (0xFF shl 24)
++        }
++        val v = num(key) ?: return ControlLook.NO_COLOR
++        return ControlLook.normalizeColor(v.toLong().toInt())
++    }
++
+     private fun JsonObject.bool(key: String, def: Boolean): Boolean {
+         val e = get(key)
+         if (e == null || !e.isJsonPrimitive) return def
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLimits.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLimits.kt
+index 6cc5073..3d99200 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLimits.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLimits.kt
+@@ -24,5 +24,12 @@ object ControlLimits {
+     /** Kebulatan sudut maksimum di slider editor. Joystick memakai diameter / 2 sendiri. */
+     const val MAX_CORNER_DP = 28
+ 
+-    const val MIN_OPACITY = 0.1f
++    /** Kejelasan terendah tombol biasa dan joystick: 0 = tidak terlihat, tapi tetap bisa disentuh. */
++    const val MIN_OPACITY = 0f
++
++    /**
++     * Kejelasan terendah yang masih menjamin tombol terlihat: dipakai tombol sistem (menu, FPS, keyboard), yang tidak boleh
++     * hilang dari layar, dan layout yang diimpor dari launcher lain (kepekatan dari sana tidak berarti "tidak terlihat").
++     */
++    const val MIN_SAFE_OPACITY = 0.1f
+ }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLook.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLook.kt
+new file mode 100644
+index 0000000..ae2bd51
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLook.kt
+@@ -0,0 +1,123 @@
++package com.israadev.nuxlauncher.core.controls
++
++import kotlin.math.floor
++import kotlin.math.max
++import kotlin.math.min
++import kotlin.math.roundToInt
++
++/**
++ * Aturan tampilan tombol kontrol yang dipakai bersama: gambar di game dan editor ([com.israadev.nuxlauncher.ui.control.ControlSkin]),
++ * terjemahan ke mesin Rust, dan pemilih warna di dialog. Murni logika (tanpa Android dan Compose) supaya mudah diuji.
++ */
++object ControlLook {
++    /**
++     * Kejelasan di bawah angka ini membuat seluruh tombol (isian, garis, ikon) memudar lurus sampai hilang di 0%.
++     * Angka ini sama dengan batas bawah lama (15%), jadi dari 15% ke atas tampilan persis seperti sebelum ada pilihan
++     * 0%, termasuk saat dikali "Opasitas tombol" di menu dalam game.
++     */
++    const val FADE_BELOW = 0.15f
++
++    /** Nilai [com.israadev.nuxlauncher.core.controls.models.CustomControlButton.color] untuk "warna bawaan". */
++    const val NO_COLOR = 0
++
++    /**
++     * Seberapa terlihat tombol, 0 (hilang, tapi tetap bisa disentuh) sampai 1 (tampilan penuh). Tombol sistem
++     * (menu, FPS, keyboard) tidak pernah memudar supaya menunya selalu terlihat.
++     */
++    fun fade(opacity: Float, isSystem: Boolean = false): Float =
++        if (isSystem || opacity.isNaN()) 1f else (opacity / FADE_BELOW).coerceIn(0f, 1f)
++
++    /** Warna yang tersimpan dibuat baku: 0 = bawaan, selain itu alfanya selalu penuh. */
++    fun normalizeColor(argb: Int): Int = if (argb == NO_COLOR) NO_COLOR else argb or (0xFF shl 24)
++
++    /** Warna terang (mis. kuning, putih): isi ikon di atasnya harus gelap supaya terbaca. */
++    fun isLight(argb: Int): Boolean {
++        val r = (argb shr 16) and 0xFF
++        val g = (argb shr 8) and 0xFF
++        val b = argb and 0xFF
++        return (0.299f * r + 0.587f * g + 0.114f * b) / 255f > 0.6f
++    }
++
++    /** Campuran [argb] dengan putih: [amount] 0 = tetap, 1 = putih. */
++    fun lighten(argb: Int, amount: Float): Int {
++        val t = amount.coerceIn(0f, 1f)
++        fun mix(c: Int): Int = (c + (255 - c) * t).roundToInt().coerceIn(0, 255)
++        val r = mix((argb shr 16) and 0xFF)
++        val g = mix((argb shr 8) and 0xFF)
++        val b = mix(argb and 0xFF)
++        return (0xFF shl 24) or (r shl 16) or (g shl 8) or b
++    }
++
++    /** Tulisan warna untuk ditampilkan, mis. "#EF5350". */
++    fun hex(argb: Int): String = "#" + (argb and 0xFFFFFF).toString(16).uppercase().padStart(6, '0')
++
++    /** Nuansa (0..360), kepekatan (0..1), dan terang (0..1) dari sebuah warna. */
++    fun toHsv(argb: Int): FloatArray {
++        val r = ((argb shr 16) and 0xFF) / 255f
++        val g = ((argb shr 8) and 0xFF) / 255f
++        val b = (argb and 0xFF) / 255f
++        val hi = max(r, max(g, b))
++        val lo = min(r, min(g, b))
++        val delta = hi - lo
++        val hue = when {
++            delta <= 0f -> 0f
++            hi == r -> 60f * (((g - b) / delta) % 6f)
++            hi == g -> 60f * ((b - r) / delta + 2f)
++            else -> 60f * ((r - g) / delta + 4f)
++        }
++        return floatArrayOf((hue + 360f) % 360f, if (hi <= 0f) 0f else delta / hi, hi)
++    }
++
++    /** Kebalikan [toHsv]; hasilnya selalu beralfa penuh. */
++    fun fromHsv(hue: Float, saturation: Float, value: Float): Int {
++        val h = (((hue % 360f) + 360f) % 360f) / 60f
++        val s = saturation.coerceIn(0f, 1f)
++        val v = value.coerceIn(0f, 1f)
++        val i = floor(h).toInt()
++        val f = h - i
++        val p = v * (1f - s)
++        val q = v * (1f - s * f)
++        val t = v * (1f - s * (1f - f))
++        val (r, g, b) = when (i % 6) {
++            0 -> Triple(v, t, p)
++            1 -> Triple(q, v, p)
++            2 -> Triple(p, v, t)
++            3 -> Triple(p, q, v)
++            4 -> Triple(t, p, v)
++            else -> Triple(v, p, q)
++        }
++        fun byte(x: Float): Int = (x * 255f).roundToInt().coerceIn(0, 255)
++        return (0xFF shl 24) or (byte(r) shl 16) or (byte(g) shl 8) or byte(b)
++    }
++
++    /** Pilihan warna cepat di dialog (setelah "bawaan"). */
++    val PALETTE: List<Int> = listOf(
++        0xFFEF5350, // merah
++        0xFFFF9800, // oranye
++        0xFFFFD60A, // kuning
++        0xFF66BB6A, // hijau
++        0xFF26C6DA, // tosca
++        0xFF42A5F5, // biru
++        0xFF7E57C2, // ungu
++        0xFFEC407A, // pink
++        0xFFFFFFFF, // putih
++        0xFF9E9E9E  // abu-abu
++    ).map { it.toInt() }
++
++    /** Semua nama ikon yang digambar oleh drawControlIcon. Nama lain (mis. dari layout orang lain) tampil sebagai teks. */
++    val ICONS_ALL: Set<String> = setOf(
++        "jump", "sneak", "attack", "use", "inventory", "chat", "pause", "keyboard", "eye", "close", "gear",
++        "sliders", "terminal", "power", "coffee", "external", "trash", "warning", "download", "copy", "share",
++        "record", "stop", "chev_up", "chev_down", "chev_left", "chev_right", "plus", "minus", "star", "heart",
++        "home", "bolt", "target"
++    )
++
++    /** Ikon yang ditawarkan di pemilih ikon dialog, berurutan seperti yang tampil (ikon khas launcher tidak ikut). */
++    val ICONS_PICKABLE: List<String> = listOf(
++        "jump", "sneak", "attack", "use", "inventory", "chat",
++        "pause", "keyboard", "eye", "gear", "sliders", "terminal",
++        "power", "record", "stop", "warning", "share", "close",
++        "chev_up", "chev_down", "chev_left", "chev_right", "plus", "minus",
++        "star", "heart", "home", "bolt", "target"
++    )
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ForeignLayoutConverter.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ForeignLayoutConverter.kt
+index 4406b23..3be0332 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ForeignLayoutConverter.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ForeignLayoutConverter.kt
+@@ -590,7 +590,7 @@ object ForeignLayoutConverter {
+             yPercent = yPercent.coerceIn(0f, 100f),
+             widthDp = w,
+             heightDp = h,
+-            opacity = opacity.coerceIn(ControlLimits.MIN_OPACITY, 1f),
++            opacity = opacity.coerceIn(ControlLimits.MIN_SAFE_OPACITY, 1f),
+             cornerRadiusDp = cornerDp.roundToInt().coerceIn(0, min(w.toFloat(), h.toFloat()).toInt() / 2),
+             isToggle = toggle && !isSystem && !action.isScroll,
+             isScroll = action.isScroll,
+@@ -623,7 +623,7 @@ object ForeignLayoutConverter {
+                 yPercent = yPercent.coerceIn(0f, 100f),
+                 widthDp = sideDp,
+                 heightDp = sideDp,
+-                opacity = opacity.coerceIn(ControlLimits.MIN_OPACITY, 1f),
++                opacity = opacity.coerceIn(ControlLimits.MIN_SAFE_OPACITY, 1f),
+                 cornerRadiusDp = sideDp / 2,
+                 isJoystick = true,
+                 autoSprint = autoSprint,
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/models/CustomControlButton.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/models/CustomControlButton.kt
+index 4259b7e..7d1713d 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/controls/models/CustomControlButton.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/models/CustomControlButton.kt
+@@ -16,8 +16,11 @@ data class CustomControlButton(
+     val yPercent: Float = 50f, // 0f - 100f
+     val widthDp: Int = 50,
+     val heightDp: Int = 48,
+-    val opacity: Float = 0.85f, // 0.1f - 1.0f
++    val opacity: Float = 0.85f, // 0f (tidak terlihat, tetap bisa disentuh) - 1.0f
+     val cornerRadiusDp: Int = 8,
++    // Warna sendiri (ARGB, alfa penuh) untuk badan tombol/joystick; 0 = warna bawaan (kaca gelap, garis putih,
++    // kuning saat ditekan). Layout lama tanpa kolom ini memakai nilai bawaan.
++    val color: Int = 0,
+     val isToggle: Boolean = false,
+     val isScroll: Boolean = false,
+     val isSystem: Boolean = false,
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt
+index b46740c..429ffbf 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt
+@@ -2,6 +2,7 @@ package com.israadev.nuxlauncher.core.horizon
+ 
+ import android.content.Context
+ import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
++import com.israadev.nuxlauncher.core.controls.ControlLook
+ import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+ import com.israadev.nuxlauncher.core.crash.LauncherLog
+@@ -80,7 +81,20 @@ object RustTouchLayout {
+     /** Posisi dan ukuran satu elemen: pusat (0..1 dari layar), ukuran dasar sebagai pecahan tinggi layar, rasio lebar/tinggi. */
+     private class Place(val x: Float, val y: Float, val size: Float, val wr: Float, val hr: Float)
+ 
+-    private class Joy(val place: Place, val opacity: Float, val autoSprint: Boolean, val inGame: Boolean, val inMenu: Boolean)
++    /**
++     * [tint] = warna sendiri tombol (ARGB, 0 = bawaan). [vis] = 0..1, seberapa terlihat tombol di bawah kepekatan terendah
++     * mesin ([ControlLook.fade]); mesin hanya menerima kepekatan 15% ke atas, jadi pudar sampai hilang dilakukan lewat
++     * alfa warna, bukan lewat kepekatan penempatan.
++     */
++    private class Joy(
++        val place: Place,
++        val opacity: Float,
++        val autoSprint: Boolean,
++        val inGame: Boolean,
++        val inMenu: Boolean,
++        val tint: Int = 0,
++        val vis: Float = 1f
++    )
+ 
+     private class Btn(
+         val label: String,
+@@ -95,7 +109,9 @@ object RustTouchLayout {
+         val inMenu: Boolean,
+         /** Makro yang dijalankan tombol ini (id tombol = nama makro di `amber-macros.json`), bila ada. */
+         val macroId: String = "",
+-        val macro: RustMacros.Def? = null
++        val macro: RustMacros.Def? = null,
++        val tint: Int = 0,
++        val vis: Float = 1f
+     )
+ 
+     private class Plan(val joy: Joy?, val buttons: List<Btn>, val scale: Float) {
+@@ -222,10 +238,15 @@ object RustTouchLayout {
+         for (b in buttons) {
+             val inGame = b.showMode != ControlShowMode.MENU
+             val inMenu = b.showMode != ControlShowMode.GAME
+-            val k = b.opacity.coerceIn(0.15f, 1f)
++            val k = engineOpacity(b.opacity)
+ 
+             if (b.isJoystick) {
+-                if (joy == null) joy = Joy(placeOf(b.xPercent, b.yPercent, b.widthDp.toFloat(), b.heightDp.toFloat(), heightDp), k, b.autoSprint, inGame, inMenu)
++                if (joy == null) {
++                    joy = Joy(
++                        placeOf(b.xPercent, b.yPercent, b.widthDp.toFloat(), b.heightDp.toFloat(), heightDp),
++                        k, b.autoSprint, inGame, inMenu, tintOf(b), visOf(b)
++                    )
++                }
+                 continue
+             }
+             if (b.isScroll) {
+@@ -233,8 +254,8 @@ object RustTouchLayout {
+                 val halfH = b.heightDp / 2f
+                 val up = placeOf(b.xPercent, b.yPercent - quarter(b, heightDp), b.widthDp.toFloat(), halfH, heightDp)
+                 val down = placeOf(b.xPercent, b.yPercent + quarter(b, heightDp), b.widthDp.toFloat(), halfH, heightDp)
+-                add(Btn("UP", listOf("mouse.scroll.up"), up, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu))
+-                add(Btn("DN", listOf("mouse.scroll.down"), down, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu))
++                add(Btn("UP", listOf("mouse.scroll.up"), up, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b)))
++                add(Btn("DN", listOf("mouse.scroll.down"), down, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b)))
+                 continue
+             }
+ 
+@@ -263,7 +284,7 @@ object RustTouchLayout {
+             label = labelOf(b),
+             keys = keys,
+             place = placeOf(b.xPercent, b.yPercent, b.widthDp.toFloat(), b.heightDp.toFloat(), heightDp),
+-            opacity = b.opacity.coerceIn(0.15f, 1f),
++            opacity = engineOpacity(b.opacity),
+             primary = !b.isSystem && b.heightDp >= 56,
+             cornerDp = b.cornerRadiusDp.toFloat(),
+             toggle = macro == null && (b.isToggle || (b.isMacro && b.macroType == "COMBO")),
+@@ -271,10 +292,22 @@ object RustTouchLayout {
+             inGame = b.showMode != ControlShowMode.MENU,
+             inMenu = b.showMode != ControlShowMode.GAME,
+             macroId = if (macro != null) b.id else "",
+-            macro = macro
++            macro = macro,
++            tint = tintOf(b),
++            vis = visOf(b)
+         )
+     }
+ 
++    /** Kepekatan penempatan untuk mesin: paling rendah 15% (sama dengan [ControlLook.FADE_BELOW]); yang lebih rendah dipudarkan lewat [visOf]. */
++    private fun engineOpacity(opacity: Float): Float =
++        if (opacity.isNaN()) 0.85f else opacity.coerceIn(ControlLook.FADE_BELOW, 1f)
++
++    /** Seberapa terlihat tombol ini (0 = hilang). Tombol sistem tidak pernah memudar. */
++    private fun visOf(b: CustomControlButton): Float = ControlLook.fade(b.opacity, b.isSystem)
++
++    /** Warna sendiri tombol ini (ARGB, 0 = bawaan). Tombol sistem selalu bawaan. */
++    private fun tintOf(b: CustomControlButton): Int = if (b.isSystem) 0 else ControlLook.normalizeColor(b.color)
++
+     /** Pergeseran vertikal (persen layar) dari pusat widget gulir ke pusat separuh atas/bawahnya. */
+     private fun quarter(b: CustomControlButton, heightDp: Float): Float = (b.heightDp / 4f) / heightDp * 100f
+ 
+@@ -403,7 +436,7 @@ object RustTouchLayout {
+         json.put("preset_id", "default")
+         json.put("active_profile", "default")
+         json.put("active_goy_preset", "default")
+-        json.put("joystick_style", joystickStyle(plan.joy?.opacity ?: 0.9f, plan.scale))
++        json.put("joystick_style", joystickStyle(plan.joy, plan.scale))
+ 
+         // Tiga baris tata letak (satu per mode) wajib lengkap; gaya Goy hanya memakai baris joystick.
+         val layouts = JSONArray()
+@@ -438,19 +471,41 @@ object RustTouchLayout {
+         return json
+     }
+ 
+-    /** Joystick berwarna kaca gelap dengan garis putih tipis dan kenop terang, seperti joystick Amber. */
+-    private fun joystickStyle(k: Float, scale: Float): JSONObject = JSONObject()
+-        .put("stick_stroke", round(1.5f * scale))
+-        .put("stick_stroke_color", argb(fade(0.34f + 0.30f * k, k), WHITE))
+-        .put("stick_color", argb(fade(0.12f + 0.08f * k, k), WHITE))
+-        .put("stick_opacity", 1.0)
+-        .put("stick_size", 0.36)
+-        .put("base_stroke", round(1.2f * scale))
+-        .put("base_stroke_color", argb(fade(0.16f + 0.12f * k, k), WHITE))
+-        .put("base_color", argb(fade(0.20f * (0.4f + 0.6f * k), k), BLACK))
+-        .put("base_opacity", 1.0)
+-        .put("base_roundness", 50.0)
+-        .put("move_area", "absolute-fixed")
++    /**
++     * Joystick berwarna kaca gelap dengan garis putih tipis dan kenop terang, seperti joystick Amber; dengan warna sendiri,
++     * isian dan garisnya memakai warna itu. Memudar sampai hilang mengikuti [Joy.vis].
++     */
++    private fun joystickStyle(joy: Joy?, scale: Float): JSONObject {
++        val k = joy?.opacity ?: 0.9f
++        val v = joy?.vis ?: 1f
++        val tint = joy?.tint ?: 0
++        val tinted = tint != 0
++        return JSONObject()
++            .put("stick_stroke", round(1.5f * scale))
++            .put(
++                "stick_stroke_color",
++                if (tinted) argb(fade(0.70f + 0.25f * k, k, v), tint) else argb(fade(0.34f + 0.30f * k, k, v), WHITE)
++            )
++            .put(
++                "stick_color",
++                if (tinted) argb(fade(0.28f + 0.20f * k, k, v), tint) else argb(fade(0.12f + 0.08f * k, k, v), WHITE)
++            )
++            .put("stick_opacity", 1.0)
++            .put("stick_size", 0.36)
++            .put("base_stroke", round(1.2f * scale))
++            .put(
++                "base_stroke_color",
++                if (tinted) argb(fade(0.60f + 0.30f * k, k, v), tint) else argb(fade(0.16f + 0.12f * k, k, v), WHITE)
++            )
++            .put(
++                "base_color",
++                if (tinted) argb(fade(0.30f * (0.4f + 0.6f * k), k, v), tint)
++                else argb(fade(0.20f * (0.4f + 0.6f * k), k, v), BLACK)
++            )
++            .put("base_opacity", 1.0)
++            .put("base_roundness", 50.0)
++            .put("move_area", "absolute-fixed")
++    }
+ 
+     /**
+      * Satu tombol Amber sebagai tombol statis mesin. Mesin mengalikan alfa warna dengan kepekatan tombol, jadi
+@@ -458,6 +513,11 @@ object RustTouchLayout {
+      */
+     private fun customButton(b: Btn, scale: Float): JSONObject {
+         val k = b.opacity
++        val v = b.vis
++        val tint = b.tint
++        val tinted = tint != 0
++        // Garis tepi saat ditekan atau aktif: kuning lembut bawaan, atau warna sendiri yang dicerahkan.
++        val soft = if (tinted) ControlLook.lighten(tint, 0.55f) else YELLOW_SOFT
+         val fillBase = if (b.primary) 0.30f else 0.22f
+         val edgeBase = if (b.primary) 0.22f else 0.16f
+         // Satu penempatan per mode mesin (tiga); isinya sama karena mode dikunci ke crosshair.
+@@ -473,12 +533,25 @@ object RustTouchLayout {
+             .put("stroke_roundness", round(min(b.cornerDp * scale, 50f)))
+             .put("roundness", round(min(b.cornerDp * scale, 50f)))
+             .put("shadow_size", 0.0)
+-            .put("stroke_color", argb(fade(edgeBase + 0.14f * k, k), WHITE))
+-            .put("button_color", argb(fade(fillBase * (0.4f + 0.6f * k), k), BLACK))
+-            .put("on_click_color", argb(fade(0.34f + 0.30f * k, k), YELLOW))
+-            .put("on_click_stroke_color", argb(fade(0.85f, k), YELLOW_SOFT))
+-            .put("on_toggle_color", argb(fade(0.18f, k), YELLOW))
+-            .put("on_toggle_stroke_color", argb(1f, YELLOW))
++            .put(
++                "stroke_color",
++                if (tinted) argb(fade(0.60f + 0.30f * k, k, v), tint) else argb(fade(edgeBase + 0.14f * k, k, v), WHITE)
++            )
++            .put(
++                "button_color",
++                if (tinted) argb(fade((if (b.primary) 0.44f else 0.36f) * (0.4f + 0.6f * k), k, v), tint)
++                else argb(fade(fillBase * (0.4f + 0.6f * k), k, v), BLACK)
++            )
++            .put(
++                "on_click_color",
++                if (tinted) argb(fade(0.50f + 0.35f * k, k, v), tint) else argb(fade(0.34f + 0.30f * k, k, v), YELLOW)
++            )
++            .put("on_click_stroke_color", argb(fade(if (tinted) 0.90f else 0.85f, k, v), soft))
++            .put(
++                "on_toggle_color",
++                if (tinted) argb(fade(0.28f, k, v), tint) else argb(fade(0.18f, k, v), YELLOW)
++            )
++            .put("on_toggle_stroke_color", argb(v, if (tinted) soft else YELLOW))
+             .put("visible_in_game", b.inGame)
+             .put("visible_in_menu", b.inMenu)
+         val layouts = JSONArray()
+@@ -487,7 +560,8 @@ object RustTouchLayout {
+             .put("key", b.keys[0])
+             .put("second_key", b.keys.getOrElse(1) { "" })
+             .put("third_key", b.keys.getOrElse(2) { "" })
+-            .put("custom_label", b.label)
++            // Mesin tidak punya warna tulisan sendiri: tombol yang hampir hilang juga dibuat tanpa nama supaya benar-benar tak terlihat.
++            .put("custom_label", if (v > 0.5f) b.label else "")
+             .put("always_visible", b.inMenu)
+             .put("layouts", layouts)
+     }
+@@ -500,8 +574,11 @@ object RustTouchLayout {
+             .put("width_ratio", round(wr))
+             .put("height_ratio", round(hr))
+ 
+-    /** Alfa yang dibagi kepekatan tombol (mesin mengalikannya lagi), dibatasi 0..1. */
+-    private fun fade(alpha: Float, opacity: Float): Float = (alpha / opacity).coerceIn(0f, 1f)
++    /**
++     * Alfa yang dibagi kepekatan tombol (mesin mengalikannya lagi), dibatasi 0..1. [vis] (0..1) memudarkan warnanya
++     * lebih jauh, sampai transparan penuh di 0.
++     */
++    private fun fade(alpha: Float, opacity: Float, vis: Float = 1f): Float = ((alpha * vis) / opacity).coerceIn(0f, 1f)
+ 
+     /** Warna ARGB tanpa tanda (0xAARRGGBB) sebagai Long, bentuk yang dibaca mesin (u32). */
+     private fun argb(alpha: Float, rgb: Int): Long =
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
+index 52200f3..8e9c5ba 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
+@@ -43,6 +43,7 @@ import com.israadev.nuxlauncher.FpsMode
+ import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+ import com.israadev.nuxlauncher.core.controls.ControlLimits
++import com.israadev.nuxlauncher.core.controls.ControlLook
+ import com.israadev.nuxlauncher.core.controls.JoystickLogic
+ import com.israadev.nuxlauncher.core.controls.MacroIO
+ import com.israadev.nuxlauncher.core.controls.MacroRegistry
+@@ -911,7 +912,7 @@ fun CustomVirtualJoystick(
+     Box(
+         modifier = modifier
+             .size(button.widthDp.dp)
+-            .drawBehind { drawControlJoystick(button.opacity, knobOffset, isTouching, sprint) }
++            .drawBehind { drawControlJoystick(button.opacity, knobOffset, isTouching, sprint, tint = ControlLook.normalizeColor(button.color)) }
+             .pointerInput(button.id) {
+                 awaitPointerEventScope {
+                     while (true) {
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlSkin.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlSkin.kt
+index 859514c..ee6d94d 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlSkin.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlSkin.kt
+@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Offset
+ import androidx.compose.ui.geometry.Size
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.Path
++import androidx.compose.ui.graphics.PathEffect
+ import androidx.compose.ui.graphics.StrokeCap
+ import androidx.compose.ui.graphics.StrokeJoin
+ import androidx.compose.ui.graphics.drawscope.DrawScope
+@@ -17,6 +18,7 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+ import androidx.compose.ui.graphics.nativeCanvas
+ import androidx.compose.ui.graphics.toArgb
+ import androidx.compose.ui.unit.dp
++import com.israadev.nuxlauncher.core.controls.ControlLook
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+ import kotlin.math.cos
+ import kotlin.math.max
+@@ -39,7 +41,12 @@ object ControlSkin {
+     val YellowSoft = Color(0xFFFFE566)
+ }
+ 
+-/** Ringkasan satu tombol untuk digambar. */
++/**
++ * Ringkasan satu tombol untuk digambar. [tint] = warna sendiri (ARGB, 0 = tampilan bawaan; tombol sistem selalu 0).
++ * [fade] = 0..1, seberapa terlihat tombol di bawah kepekatan terendah lama ([ControlLook.fade]); 0 = tidak digambar
++ * sama sekali. [guide] hanya dinyalakan editor: tombol yang pudar diberi garis putus-putus tipis supaya tetap bisa
++ * ditemukan dan disentuh; di dalam game tidak pernah menyala.
++ */
+ @Immutable
+ class SkinSpec(
+     val label: String,
+@@ -48,7 +55,10 @@ class SkinSpec(
+     val system: Boolean,
+     val opacity: Float,
+     val cornerDp: Float,
+-    val slash: Boolean = false
++    val slash: Boolean = false,
++    val tint: Int = 0,
++    val fade: Float = 1f,
++    val guide: Boolean = false
+ )
+ 
+ /** Nama "ikon" khusus untuk pil menu (gerigi + mata); digambar oleh [drawControlPill], bukan [drawControlIcon]. */
+@@ -72,11 +82,17 @@ fun CustomControlButton.isHideGuiButton(): Boolean = isSystem && systemAction ==
+ fun CustomControlButton.shownWidthDp(): Int =
+     if (isMenuPill()) maxOf(widthDp, heightDp * 2) else widthDp
+ 
+-fun skinSpecFor(b: CustomControlButton, iconOverride: String? = null, slash: Boolean = false): SkinSpec {
++fun skinSpecFor(
++    b: CustomControlButton,
++    iconOverride: String? = null,
++    slash: Boolean = false,
++    guide: Boolean = false
++): SkinSpec {
+     val icon = iconOverride ?: when {
+         // Tombol menu = pil dua bagian: gerigi (buka menu) di kiri, mata (sembunyikan UI) di kanan.
+         b.isMenuPill() -> PILL_ICON
+-        b.icon.isNotBlank() -> b.icon
++        // Nama ikon yang tidak dikenal (mis. dari layout orang lain) jatuh ke nama tombol, bukan kosong.
++        b.icon in ControlLook.ICONS_ALL -> b.icon
+         b.isSystem -> when (b.systemAction) {
+             "KEYBOARD" -> "keyboard"
+             "HIDE_GUI" -> "eye"
+@@ -93,10 +109,34 @@ fun skinSpecFor(b: CustomControlButton, iconOverride: String? = null, slash: Boo
+         system = b.isSystem,
+         opacity = b.opacity.coerceIn(0.1f, 1f),
+         cornerDp = b.cornerRadiusDp.toFloat(),
+-        slash = slash
++        slash = slash,
++        // Tombol sistem (menu, FPS, keyboard) tidak ikut warna dan pudar: harus selalu terlihat.
++        tint = if (b.isSystem) 0 else ControlLook.normalizeColor(b.color),
++        fade = ControlLook.fade(b.opacity, b.isSystem),
++        guide = guide && !b.isSystem
+     )
+ }
+ 
++private fun Color.faded(f: Float): Color = if (f >= 1f) this else copy(alpha = alpha * f)
++
++/** Warna ikon/nama saat tombol ditekan: gelap di atas isian terang (kuning bawaan, warna sendiri yang terang), putih di atas yang gelap. */
++private fun SkinSpec.pressedGlyph(): Color =
++    if (tint != 0 && !ControlLook.isLight(tint)) Color.White else ControlSkin.Ink
++
++/** Warna ikon/nama saat diam; di atas isian berwarna dibuat sedikit lebih tegas supaya tetap terbaca. */
++private fun SkinSpec.idleGlyph(): Color =
++    Color.White.copy(alpha = if (tint != 0) 0.60f + 0.35f * opacity else 0.45f + 0.40f * opacity)
++
++/**
++ * Warna ikon setelah dipudarkan. Di editor ([SkinSpec.guide]) ikon tombol yang sangat pudar tetap sedikit tampak, supaya
++ * tahu tombol mana itu; di game ikon ikut hilang bersama tombolnya.
++ */
++private fun SkinSpec.shownGlyph(c: Color): Color {
++    if (system || fade >= 1f) return c
++    val hint = if (guide) 0.40f * (1f - fade) else 0f
++    return c.copy(alpha = max(c.alpha * fade, hint))
++}
++
+ // Huruf bobot sedang dengan jarak antarhuruf sedikit renggang: lebih tenang daripada huruf tebal.
+ private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+     typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+@@ -115,11 +155,14 @@ fun DrawScope.drawControlButton(spec: SkinSpec, pressed: Boolean, selected: Bool
+     val w = size.width
+     val h = size.height
+     val k = spec.opacity
+-    val glyph = when {
+-        spec.system -> if (pressed) ControlSkin.Yellow else Color.White.copy(alpha = 0.58f + 0.32f * k)
+-        pressed -> ControlSkin.Ink
+-        else -> Color.White.copy(alpha = 0.45f + 0.40f * k)
+-    }
++    val glyph = spec.shownGlyph(
++        when {
++            spec.system -> if (pressed) ControlSkin.Yellow else Color.White.copy(alpha = 0.58f + 0.32f * k)
++            pressed -> spec.pressedGlyph()
++            else -> spec.idleGlyph()
++        }
++    )
++    if (glyph.alpha <= 0f) return
+     if (spec.icon.isNotEmpty()) {
+         val s = min(w, h) * (if (spec.primary) 0.52f else if (spec.system) 0.56f else 0.58f)
+         drawControlIcon(spec.icon, w / 2f, h / 2f, s, glyph, spec.slash)
+@@ -199,8 +242,8 @@ fun DrawScope.drawControlScroll(spec: SkinSpec, pressed: Boolean, selected: Bool
+ 
+     val w = size.width
+     val h = size.height
+-    val k = spec.opacity
+-    val glyph = if (pressed) ControlSkin.Ink else Color.White.copy(alpha = 0.45f + 0.40f * k)
++    val glyph = spec.shownGlyph(if (pressed) spec.pressedGlyph() else spec.idleGlyph())
++    if (glyph.alpha <= 0f) return
+     val s = min(w * 0.56f, h * 0.24f)
+     drawControlIcon("chev_up", w / 2f, h * 0.22f, s, glyph)
+     drawControlIcon("chev_down", w / 2f, h * 0.78f, s, glyph)
+@@ -236,15 +279,28 @@ private fun DrawScope.drawButtonBase(spec: SkinSpec, pressed: Boolean, selected:
+         return
+     }
+ 
++    // Tombol yang dipudarkan sampai 0% tidak digambar sama sekali (juga saat ditekan); tetap bisa disentuh.
++    // Tanda pilihan editor tidak ikut pudar, supaya tombol yang sedang diatur selalu terlihat.
++    val f = spec.fade
++    if (f <= 0f && !selected) {
++        if (spec.guide) drawGuideOutline(radius, 0.55f)
++        return
++    }
++    val tinted = spec.tint != 0
++    val tone = Color(spec.tint)
+     val fill = when {
+-        pressed -> ControlSkin.Yellow.copy(alpha = 0.34f + 0.30f * k)
+-        selected -> ControlSkin.Yellow.copy(alpha = 0.18f)
+-        else -> Color.Black.copy(alpha = (if (spec.primary) 0.30f else 0.22f) * (0.4f + 0.6f * k))
++        pressed -> (if (tinted) tone.copy(alpha = 0.50f + 0.35f * k) else ControlSkin.Yellow.copy(alpha = 0.34f + 0.30f * k)).faded(f)
++        selected && !tinted -> ControlSkin.Yellow.copy(alpha = 0.18f)
++        tinted -> tone.copy(alpha = (if (spec.primary) 0.44f else 0.36f) * (0.4f + 0.6f * k)).faded(f)
++        else -> Color.Black.copy(alpha = (if (spec.primary) 0.30f else 0.22f) * (0.4f + 0.6f * k)).faded(f)
+     }
+     val edge = when {
+-        pressed -> ControlSkin.YellowSoft.copy(alpha = 0.85f)
++        pressed -> (
++            if (tinted) Color(ControlLook.lighten(spec.tint, 0.55f)).copy(alpha = 0.90f) else ControlSkin.YellowSoft.copy(alpha = 0.85f)
++            ).faded(f)
+         selected -> ControlSkin.Yellow
+-        else -> Color.White.copy(alpha = (if (spec.primary) 0.22f else 0.16f) + 0.14f * k)
++        tinted -> tone.copy(alpha = 0.60f + 0.30f * k).faded(f)
++        else -> Color.White.copy(alpha = (if (spec.primary) 0.22f else 0.16f) + 0.14f * k).faded(f)
+     }
+     val sw = (if (selected) 2.2f else if (spec.primary) 1.3f else 1.2f).dp.toPx()
+ 
+@@ -256,6 +312,19 @@ private fun DrawScope.drawButtonBase(spec: SkinSpec, pressed: Boolean, selected:
+         cornerRadius = CornerRadius(max(radius - sw / 2f, 0f)),
+         style = Stroke(width = sw)
+     )
++    if (spec.guide && !selected && f < 1f) drawGuideOutline(radius, 0.55f * (1f - f))
++}
++
++/** Garis putus-putus tipis di tepi tombol yang pudar (hanya di editor, lihat [SkinSpec.guide]). */
++private fun DrawScope.drawGuideOutline(radius: Float, alpha: Float) {
++    val sw = 1.2f.dp.toPx()
++    drawRoundRect(
++        color = Color.White.copy(alpha = alpha),
++        topLeft = Offset(sw / 2f, sw / 2f),
++        size = Size(size.width - sw, size.height - sw),
++        cornerRadius = CornerRadius(max(radius - sw / 2f, 0f)),
++        style = Stroke(width = sw, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())))
++    )
+ }
+ 
+ private fun DrawScope.drawControlLabel(
+@@ -279,7 +348,8 @@ private fun DrawScope.drawControlLabel(
+ /**
+  * Ikon garis sederhana dalam kotak [s] berpusat di ([cx], [cy]). Nama: jump, sneak, attack, use,
+  * inventory, chat, pause, keyboard, eye, close, gear, sliders, terminal, power, coffee, external,
+- * trash, warning, download, copy, share, record, stop, chev_up, chev_down, chev_right.
++ * trash, warning, download, copy, share, record, stop, chev_up, chev_down, chev_left, chev_right,
++ * plus, minus, star, heart, home, bolt, target. Daftar yang sama ada di [ControlLook.ICONS_ALL].
+  */
+ fun DrawScope.drawControlIcon(name: String, cx: Float, cy: Float, s: Float, color: Color, slash: Boolean = false) {
+     val x0 = cx - s / 2f
+@@ -439,33 +509,95 @@ fun DrawScope.drawControlIcon(name: String, cx: Float, cy: Float, s: Float, colo
+         }
+         "stop" -> drawRoundRect(color, p(0.28f, 0.28f), Size(0.44f * s, 0.44f * s), CornerRadius(0.07f * s))
+         "chev_right" -> poly(false, floatArrayOf(0.38f, 0.22f, 0.66f, 0.50f, 0.38f, 0.78f))
++        "chev_left" -> poly(false, floatArrayOf(0.62f, 0.22f, 0.34f, 0.50f, 0.62f, 0.78f))
+         "chev_up" -> poly(false, floatArrayOf(0.22f, 0.62f, 0.5f, 0.34f, 0.78f, 0.62f))
+         "chev_down" -> poly(false, floatArrayOf(0.22f, 0.38f, 0.5f, 0.66f, 0.78f, 0.38f))
++        "plus" -> {
++            line(p(0.5f, 0.24f), p(0.5f, 0.76f))
++            line(p(0.24f, 0.5f), p(0.76f, 0.5f))
++        }
++        "minus" -> line(p(0.24f, 0.5f), p(0.76f, 0.5f))
++        "star" -> {
++            // Bintang lima sudut: sepuluh titik bergantian di lingkar luar dan dalam, mulai dari ujung atas.
++            val pts = FloatArray(20)
++            for (i in 0 until 10) {
++                val a = -Math.PI / 2.0 + i * (Math.PI / 5.0)
++                val r = if (i % 2 == 0) 0.36f else 0.15f
++                pts[2 * i] = 0.5f + cos(a).toFloat() * r
++                pts[2 * i + 1] = 0.54f + sin(a).toFloat() * r
++            }
++            poly(true, pts)
++        }
++        "heart" -> {
++            val path = Path()
++            path.moveTo(x0 + 0.50f * s, y0 + 0.82f * s)
++            path.cubicTo(x0 + 0.12f * s, y0 + 0.58f * s, x0 + 0.14f * s, y0 + 0.24f * s, x0 + 0.33f * s, y0 + 0.24f * s)
++            path.cubicTo(x0 + 0.43f * s, y0 + 0.24f * s, x0 + 0.49f * s, y0 + 0.31f * s, x0 + 0.50f * s, y0 + 0.38f * s)
++            path.cubicTo(x0 + 0.51f * s, y0 + 0.31f * s, x0 + 0.57f * s, y0 + 0.24f * s, x0 + 0.67f * s, y0 + 0.24f * s)
++            path.cubicTo(x0 + 0.86f * s, y0 + 0.24f * s, x0 + 0.88f * s, y0 + 0.58f * s, x0 + 0.50f * s, y0 + 0.82f * s)
++            path.close()
++            drawPath(path, color, style = stroke)
++        }
++        "home" -> {
++            poly(false, floatArrayOf(0.16f, 0.50f, 0.50f, 0.22f, 0.84f, 0.50f))
++            poly(false, floatArrayOf(0.27f, 0.44f, 0.27f, 0.78f, 0.73f, 0.78f, 0.73f, 0.44f))
++            poly(false, floatArrayOf(0.43f, 0.78f, 0.43f, 0.60f, 0.57f, 0.60f, 0.57f, 0.78f))
++        }
++        "bolt" -> poly(true, floatArrayOf(0.56f, 0.16f, 0.30f, 0.54f, 0.48f, 0.54f, 0.42f, 0.84f, 0.70f, 0.44f, 0.52f, 0.44f))
++        "target" -> {
++            // Bidik: cincin, titik tengah, dan empat garis pendek yang menembus cincin.
++            drawCircle(color, 0.24f * s, p(0.5f, 0.5f), style = stroke)
++            drawCircle(color, 0.04f * s, p(0.5f, 0.5f))
++            line(p(0.5f, 0.12f), p(0.5f, 0.30f))
++            line(p(0.5f, 0.70f), p(0.5f, 0.88f))
++            line(p(0.12f, 0.5f), p(0.30f, 0.5f))
++            line(p(0.70f, 0.5f), p(0.88f, 0.5f))
++        }
+     }
+ }
+ 
+ /**
+  * Joystick: alas kaca bulat, empat tanda arah, dan kenop. Saat disentuh kenop jadi kuning; saat
+  * kunci lari aktif (didorong sampai tepi) cincin luar kuning dan kenop berisi dua panah naik.
++ * [tint] = warna sendiri (ARGB, 0 = bawaan). Kepekatan di bawah batas lama memudarkan seluruh joystick sampai tidak
++ * digambar sama sekali di 0% ([ControlLook.fade]); [guide] (hanya editor) memberi garis putus-putus pada yang pudar.
+  */
+ fun DrawScope.drawControlJoystick(
+     opacity: Float,
+     knob: Offset,
+     touching: Boolean,
+     sprint: Boolean,
+-    selected: Boolean = false
++    selected: Boolean = false,
++    tint: Int = 0,
++    guide: Boolean = false
+ ) {
+-    val k = opacity.coerceIn(0.1f, 1f)
++    val f = ControlLook.fade(opacity)
+     val c = Offset(size.width / 2f, size.height / 2f)
+     val r = min(size.width, size.height) / 2f
++    if (f <= 0f && !selected) {
++        if (guide) drawJoystickGuide(c, r, 0.55f)
++        return
++    }
++    val k = opacity.coerceIn(0.1f, 1f)
+     val sw = (if (sprint || selected) 2.2f else 1.2f).dp.toPx()
++    val tinted = tint != 0
++    val tone = Color(tint)
++    val light = if (tinted) Color(ControlLook.lighten(tint, 0.55f)) else ControlSkin.YellowSoft
++    // Isian kenop yang ditekan: kuning bawaan, atau warna sendiri yang sedikit dicerahkan.
++    val knobHot = if (tinted) ControlLook.lighten(tint, 0.20f) else 0xFFFFD60A.toInt()
+ 
+-    drawCircle(color = Color.Black.copy(alpha = 0.20f * (0.4f + 0.6f * k)), radius = r, center = c)
++    drawCircle(
++        color = (if (tinted) tone.copy(alpha = 0.30f * (0.4f + 0.6f * k)) else Color.Black.copy(alpha = 0.20f * (0.4f + 0.6f * k))).faded(f),
++        radius = r,
++        center = c
++    )
+     drawCircle(
+         color = when {
+-            sprint || selected -> ControlSkin.Yellow
+-            touching -> Color.White.copy(alpha = 0.34f)
+-            else -> Color.White.copy(alpha = 0.16f + 0.12f * k)
++            selected -> ControlSkin.Yellow
++            sprint -> ControlSkin.Yellow.faded(f)
++            touching -> (if (tinted) light.copy(alpha = 0.70f) else Color.White.copy(alpha = 0.34f)).faded(f)
++            tinted -> tone.copy(alpha = 0.60f + 0.30f * k).faded(f)
++            else -> Color.White.copy(alpha = 0.16f + 0.12f * k).faded(f)
+         },
+         radius = r - sw / 2f,
+         center = c,
+@@ -473,7 +605,9 @@ fun DrawScope.drawControlJoystick(
+     )
+ 
+     // Empat tanda arah kecil di dekat tepi
+-    val tick = Color.White.copy(alpha = 0.16f + 0.22f * k)
++    val tick = (
++        if (tinted) light.copy(alpha = 0.45f + 0.35f * k) else Color.White.copy(alpha = 0.16f + 0.22f * k)
++        ).faded(f)
+     val tr = r * 0.80f
+     val ts = r * 0.07f
+     val tw = 1.3f.dp.toPx()
+@@ -494,12 +628,20 @@ fun DrawScope.drawControlJoystick(
+     val kr = r * 0.36f
+     val kc = c + knob
+     drawCircle(
+-        color = if (touching) ControlSkin.Yellow.copy(alpha = 0.40f + 0.30f * k) else Color.White.copy(alpha = 0.12f + 0.08f * k),
++        color = when {
++            touching -> Color(knobHot).copy(alpha = 0.40f + 0.30f * k)
++            tinted -> tone.copy(alpha = 0.28f + 0.20f * k)
++            else -> Color.White.copy(alpha = 0.12f + 0.08f * k)
++        }.faded(f),
+         radius = kr,
+         center = kc
+     )
+     drawCircle(
+-        color = if (touching) ControlSkin.YellowSoft.copy(alpha = 0.85f) else Color.White.copy(alpha = 0.34f + 0.30f * k),
++        color = when {
++            touching -> light.copy(alpha = 0.85f)
++            tinted -> tone.copy(alpha = 0.70f + 0.25f * k)
++            else -> Color.White.copy(alpha = 0.34f + 0.30f * k)
++        }.faded(f),
+         radius = kr - 0.75f.dp.toPx(),
+         center = kc,
+         style = Stroke(width = 1.5f.dp.toPx())
+@@ -508,7 +650,20 @@ fun DrawScope.drawControlJoystick(
+     // Kunci lari aktif: dua panah naik di dalam kenop (digambar setelah kenop supaya tidak tertutup)
+     if (sprint) {
+         val s = kr * 1.15f
+-        drawControlIcon("chev_up", kc.x, kc.y - s * 0.16f, s, ControlSkin.Ink)
+-        drawControlIcon("chev_up", kc.x, kc.y + s * 0.16f, s, ControlSkin.Ink)
++        val ink = (if (ControlLook.isLight(knobHot)) ControlSkin.Ink else Color.White).faded(f)
++        drawControlIcon("chev_up", kc.x, kc.y - s * 0.16f, s, ink)
++        drawControlIcon("chev_up", kc.x, kc.y + s * 0.16f, s, ink)
+     }
++    if (guide && !selected && f < 1f) drawJoystickGuide(c, r, 0.55f * (1f - f))
++}
++
++/** Lingkaran putus-putus tipis di tepi joystick yang pudar (hanya di editor). */
++private fun DrawScope.drawJoystickGuide(c: Offset, r: Float, alpha: Float) {
++    val sw = 1.2f.dp.toPx()
++    drawCircle(
++        color = Color.White.copy(alpha = alpha),
++        radius = r - sw / 2f,
++        center = c,
++        style = Stroke(width = sw, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())))
++    )
+ }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt
+index 44831c0..4c0f6da 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ControlButtonDialog.kt
+@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateFloatAsState
+ import androidx.compose.animation.core.tween
+ import androidx.compose.animation.fadeIn
+ import androidx.compose.animation.fadeOut
++import androidx.compose.foundation.Canvas
+ import androidx.compose.foundation.LocalIndication
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.border
+@@ -58,6 +59,7 @@ import androidx.compose.runtime.SideEffect
+ import androidx.compose.runtime.Stable
+ import androidx.compose.runtime.compositionLocalOf
+ import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableFloatStateOf
+ import androidx.compose.runtime.mutableIntStateOf
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.setValue
+@@ -76,10 +78,12 @@ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import com.israadev.nuxlauncher.core.controls.ControlLimits
++import com.israadev.nuxlauncher.core.controls.ControlLook
+ import com.israadev.nuxlauncher.core.controls.KeycodeCatalog
+ import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+ import com.israadev.nuxlauncher.ui.components.NuxDialog
++import com.israadev.nuxlauncher.ui.control.drawControlIcon
+ import com.israadev.nuxlauncher.ui.control.isMenuPill
+ import com.israadev.nuxlauncher.ui.i18n.Text
+ import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
+@@ -490,11 +494,17 @@ private fun StyleTab(button: CustomControlButton, onUpdate: ButtonUpdate) {
+             label = "Kejelasan tombol:",
+             valueText = "${(button.opacity * 100).roundToInt()}%",
+             value = button.opacity,
+-            range = 0.15f..1.0f,
++            // Tombol sistem (menu, FPS, keyboard) tidak boleh hilang, jadi batas bawahnya tetap 15%.
++            range = (if (button.isSystem) 0.15f else ControlLimits.MIN_OPACITY)..1.0f,
+             step = 0.05f,
+-            startLabel = "Samar",
++            startLabel = if (button.isSystem) "Samar" else "Hilang",
+             endLabel = "Jelas",
+-            hint = "Makin kecil, tombol makin tembus pandang. 100% = terlihat penuh."
++            hint = if (button.isSystem) {
++                "Makin kecil, tombol makin tembus pandang. 100% = terlihat penuh."
++            } else {
++                "Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh " +
++                    "(di editor tampil sebagai garis putus-putus)."
++            }
+         ) { v -> onUpdate { it.copy(opacity = (v * 100).roundToInt() / 100f) } }
+ 
+         // Joystick selalu bulat.
+@@ -513,9 +523,169 @@ private fun StyleTab(button: CustomControlButton, onUpdate: ButtonUpdate) {
+             Note("Joystick selalu berbentuk bulat.")
+         }
+     }
++    // Tombol sistem punya tampilan tetap (selalu terlihat); warna dan ikon hanya untuk tombol biasa.
++    if (!button.isSystem) {
++        ColorCard(button, onUpdate)
++        if (!button.isJoystick && !button.isScroll) IconCard(button, onUpdate)
++    }
+     SeeThroughTip()
+ }
+ 
++/** Kartu pilihan warna: tampilan bawaan, deretan warna cepat, lalu penggeser nuansa dan terang untuk warna sendiri. */
++@Composable
++private fun ColorCard(button: CustomControlButton, onUpdate: ButtonUpdate) {
++    // Nuansa, kepekatan, dan terang dipegang di sini (bukan dihitung ulang dari warna tersimpan) supaya penggeser
++    // tidak bergeser sendiri akibat pembulatan warna.
++    val seed = remember(button.id) {
++        ControlLook.toHsv(if (button.color != ControlLook.NO_COLOR) button.color else ControlLook.PALETTE[2])
++    }
++    var hue by remember(button.id) { mutableFloatStateOf(seed[0]) }
++    var sat by remember(button.id) { mutableFloatStateOf(seed[1]) }
++    var bright by remember(button.id) { mutableFloatStateOf(seed[2].coerceAtLeast(MIN_BRIGHT)) }
++    val current = ControlLook.normalizeColor(button.color)
++
++    fun pushColor() {
++        val argb = ControlLook.fromHsv(hue, sat, bright)
++        onUpdate { it.copy(color = argb) }
++    }
++
++    SettingCard {
++        SectionTitle("Warna tombol:")
++        Note("Mewarnai isian dan garis tepi tombol. Pilih \"Bawaan\" untuk kembali ke tampilan semula.")
++        Row(
++            modifier = Modifier.fillMaxWidth(),
++            horizontalArrangement = Arrangement.spacedBy(8.dp),
++            verticalAlignment = Alignment.CenterVertically
++        ) {
++            StyleChoiceChip("Bawaan", current == ControlLook.NO_COLOR) { onUpdate { it.copy(color = ControlLook.NO_COLOR) } }
++            if (current != ControlLook.NO_COLOR) {
++                Text(ControlLook.hex(current), fontSize = 11.sp, fontWeight = FontWeight.Black, color = GoldSoft)
++            }
++        }
++        ControlLook.PALETTE.chunked(5).forEach { row ->
++            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
++                row.forEach { argb ->
++                    val picked = current == argb
++                    Box(
++                        modifier = Modifier
++                            .weight(1f)
++                            .height(30.dp)
++                            .clip(FieldShape)
++                            .background(Color(argb), FieldShape)
++                            .border(if (picked) 2.dp else 1.dp, if (picked) Gold else LineDark, FieldShape)
++                            .clickable {
++                                val hsv = ControlLook.toHsv(argb)
++                                hue = hsv[0]
++                                sat = hsv[1]
++                                bright = hsv[2].coerceAtLeast(MIN_BRIGHT)
++                                onUpdate { it.copy(color = argb) }
++                            },
++                        contentAlignment = Alignment.Center
++                    ) {
++                        if (picked) {
++                            Icon(
++                                imageVector = Icons.Outlined.Check,
++                                contentDescription = null,
++                                tint = if (ControlLook.isLight(argb)) Ink else Color.White,
++                                modifier = Modifier.size(14.dp)
++                            )
++                        }
++                    }
++                }
++            }
++        }
++        if (current != ControlLook.NO_COLOR) {
++            StepSlider(
++                label = "Nuansa:",
++                valueText = "${hue.roundToInt()}°",
++                value = hue,
++                range = 0f..360f,
++                step = 5f
++            ) { v ->
++                hue = v
++                // Abu-abu dan putih tidak punya nuansa: beri warna dulu supaya geseran terlihat.
++                if (sat < 0.05f) sat = 0.75f
++                pushColor()
++            }
++            StepSlider(
++                label = "Terang:",
++                valueText = "${(bright * 100).roundToInt()}%",
++                value = bright,
++                range = MIN_BRIGHT..1f,
++                step = 0.05f
++            ) { v ->
++                bright = v
++                pushColor()
++            }
++        }
++    }
++}
++
++/** Batas gelap penggeser "Terang": warna hampir hitam hilang di balik layar game dan nuansanya tidak terbaca. */
++private const val MIN_BRIGHT = 0.25f
++
++/** Jumlah kotak ikon per baris di pemilih ikon. */
++private const val ICONS_PER_ROW = 6
++
++/** Kartu pilihan ikon: "Aa" memakai nama tombol sebagai tulisan, sisanya gambar. */
++@Composable
++private fun IconCard(button: CustomControlButton, onUpdate: ButtonUpdate) {
++    SettingCard {
++        SectionTitle("Ikon tombol:")
++        Note("Pilih gambar untuk tombol ini, atau \"Aa\" untuk menampilkan nama tombol sebagai tulisan.")
++        // Nama ikon yang tidak dikenal digambar sebagai nama tombol (lihat skinSpecFor), jadi dianggap "Aa".
++        val shownAsText = button.icon !in ControlLook.ICONS_ALL
++        (listOf("") + ControlLook.ICONS_PICKABLE).chunked(ICONS_PER_ROW).forEach { row ->
++            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
++                row.forEach { name ->
++                    IconTile(
++                        name = name,
++                        selected = if (name.isEmpty()) shownAsText else button.icon == name,
++                        modifier = Modifier.weight(1f)
++                    ) { onUpdate { it.copy(icon = name) } }
++                }
++                repeat(ICONS_PER_ROW - row.size) { Spacer(modifier = Modifier.weight(1f)) }
++            }
++        }
++    }
++}
++
++@Composable
++private fun IconTile(name: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
++    val tone = if (selected) Gold else Cream
++    Box(
++        modifier = modifier
++            .height(38.dp)
++            .clip(FieldShape)
++            .background(if (selected) Color(0x33FFD60A) else FieldDark, FieldShape)
++            .border(if (selected) 2.dp else 1.dp, if (selected) Gold else LineDark, FieldShape)
++            .clickable { onClick() },
++        contentAlignment = Alignment.Center
++    ) {
++        if (name.isEmpty()) {
++            Text("Aa", fontSize = 13.sp, fontWeight = FontWeight.Black, color = tone)
++        } else {
++            Canvas(modifier = Modifier.size(26.dp)) {
++                drawControlIcon(name, size.width / 2f, size.height / 2f, size.width, tone)
++            }
++        }
++    }
++}
++
++/** Pilihan kecil berbentuk kapsul dengan tanda terpilih (bingkai kuning). */
++@Composable
++private fun StyleChoiceChip(label: String, selected: Boolean, onClick: () -> Unit) {
++    Box(
++        modifier = Modifier
++            .background(if (selected) Color(0x33FFD60A) else FieldDark, RoundedCornerShape(6.dp))
++            .border(if (selected) 2.dp else 1.dp, if (selected) Gold else LineDark, RoundedCornerShape(6.dp))
++            .clickable { onClick() }
++            .padding(horizontal = 10.dp, vertical = 6.dp)
++    ) {
++        Text(label, fontSize = 11.sp, color = if (selected) Gold else GoldSoft, fontWeight = FontWeight.Bold, maxLines = 1)
++    }
++}
++
+ @Composable
+ private fun ActionTab(
+     button: CustomControlButton,
+@@ -892,7 +1062,7 @@ private fun TurboMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
+ private fun introFor(tab: ControlButtonTab): String = when (tab) {
+     ControlButtonTab.INFO -> "Nama tombol dan kapan tombol ini muncul di layar."
+     ControlButtonTab.SIZE -> "Atur seberapa besar tombol dan di mana letaknya di layar."
+-    ControlButtonTab.STYLE -> "Atur tampilan tombol: seberapa jelas terlihat dan seberapa bulat sudutnya."
++    ControlButtonTab.STYLE -> "Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya."
+     ControlButtonTab.ACTION -> "Tentukan apa yang terjadi saat tombol ini ditekan."
+     ControlButtonTab.MACRO -> "Satu tombol bisa menjalankan beberapa langkah sekaligus. Fitur lanjutan, boleh dilewati."
+ }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CustomGuiEditorScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CustomGuiEditorScreen.kt
+index 38c21fe..64a657e 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CustomGuiEditorScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CustomGuiEditorScreen.kt
+@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import androidx.compose.ui.window.Dialog
+ import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
++import com.israadev.nuxlauncher.core.controls.ControlLook
+ import com.israadev.nuxlauncher.core.controls.EditorGrid
+ import com.israadev.nuxlauncher.core.controls.MacroScript
+ import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
+@@ -204,7 +205,8 @@ fun CustomGuiEditorScreen(
+             val leftDp = with(density) { leftPx.toDp() }
+             val topDp = with(density) { topPx.toDp() }
+ 
+-            val spec = remember(btn) { skinSpecFor(btn) }
++            // guide = true: tombol yang dipudarkan (sampai 0%) tetap tampak sebagai garis putus-putus di editor saja.
++            val spec = remember(btn) { skinSpecFor(btn, guide = true) }
+ 
+             Box(
+                 modifier = Modifier
+@@ -213,7 +215,10 @@ fun CustomGuiEditorScreen(
+                     // Gambar yang sama persis dengan di dalam game (ControlSkin).
+                     .drawBehind {
+                         when {
+-                            btn.isJoystick -> drawControlJoystick(btn.opacity, Offset.Zero, false, false, isSelected)
++                            btn.isJoystick -> drawControlJoystick(
++                                btn.opacity, Offset.Zero, false, false, isSelected,
++                                tint = ControlLook.normalizeColor(btn.color), guide = true
++                            )
+                             btn.isScroll -> drawControlScroll(spec, false, isSelected)
+                             else -> drawControlButton(spec, false, isSelected)
+                         }
+diff --git a/changelog/entries/20261204-tombol-warna-ikon-transparan.txt b/changelog/entries/20261204-tombol-warna-ikon-transparan.txt
+new file mode 100644
+index 0000000..2716783
+--- /dev/null
++++ b/changelog/entries/20261204-tombol-warna-ikon-transparan.txt
+@@ -0,0 +1,41 @@
++# judul: Warna dan ikon tombol layar bisa diubah, kejelasan sampai 0%
++[id]
+++ Tab "Gaya" di pengaturan tombol punya pilihan warna (warna cepat, ditambah penggeser nuansa dan terang) dan pilihan ikon. Warna juga berlaku untuk joystick dan terlihat di mesin Rust; ikon di mesin Rust tetap tampil sebagai nama tombol.
+++ Kejelasan tombol bisa diturunkan sampai 0%: tombol tidak terlihat sama sekali tetapi tetap bisa disentuh. Di editor, tombol yang sangat pudar ditandai garis putus-putus supaya mudah ditemukan. Tombol menu, FPS, dan keyboard tetap punya batas bawah supaya tidak hilang dari layar.
+++ Ikon baru untuk tombol: panah kiri, plus, minus, bintang, hati, rumah, petir, dan bidik.
++~ Layout dari launcher lain yang memakai nama ikon tidak dikenal kini menampilkan nama tombolnya, tidak lagi kosong.
++[en]
+++ The "Style" tab in the button settings has a color picker (quick colors plus hue and brightness sliders) and an icon picker. Colors also apply to the joystick and show up on the Rust engine; icons there still appear as the button name.
+++ Button visibility can now go down to 0%: the button is completely invisible but can still be touched. In the editor, very faint buttons get a dashed outline so they are easy to find. The menu, FPS and keyboard buttons keep a lower limit so they never disappear from the screen.
+++ New button icons: left arrow, plus, minus, star, heart, home, lightning bolt, and crosshair.
++~ Layouts from other launchers that use unknown icon names now show the button's name instead of an empty button.
++[es]
+++ La pestaña "Estilo" de los ajustes del botón tiene un selector de color (colores rápidos más controles de tono y brillo) y un selector de icono. El color también se aplica al joystick y se ve en el motor Rust; allí los iconos siguen apareciendo como el nombre del botón.
+++ La visibilidad del botón ahora puede bajar hasta el 0%: el botón queda totalmente invisible pero se puede seguir tocando. En el editor, los botones muy tenues muestran un borde discontinuo para encontrarlos fácilmente. Los botones de menú, FPS y teclado mantienen un límite inferior para que nunca desaparezcan de la pantalla.
+++ Iconos nuevos para botones: flecha izquierda, más, menos, estrella, corazón, casa, rayo y mira.
++~ Los diseños de otros launchers con nombres de icono desconocidos ahora muestran el nombre del botón en lugar de un botón vacío.
++[fil]
+++ May color picker (mabilis na kulay at slider ng hue at liwanag) at icon picker na sa "Style" tab ng settings ng button. Sakop din ng kulay ang joystick at makikita ito sa Rust engine; sa icon doon, pangalan pa rin ng button ang lalabas.
+++ Maaari nang ibaba ang linaw ng button hanggang 0%: hindi na ito nakikita pero napipindot pa rin. Sa editor, ang mga napakalabong button ay may putol-putol na balangkas para madaling mahanap. Ang mga button ng menu, FPS, at keyboard ay may pinakamababang limitasyon para hindi sila mawala sa screen.
+++ Mga bagong icon ng button: kaliwang arrow, plus, minus, bituin, puso, bahay, kidlat, at crosshair.
++~ Ang mga layout mula sa ibang launcher na may hindi kilalang pangalan ng icon ay nagpapakita na ngayon ng pangalan ng button sa halip na walang laman.
++[pt]
+++ A aba "Estilo" nas configurações do botão tem um seletor de cor (cores rápidas mais controles de matiz e brilho) e um seletor de ícone. A cor também vale para o joystick e aparece no motor Rust; lá os ícones continuam aparecendo como o nome do botão.
+++ A visibilidade do botão agora pode ir até 0%: o botão fica totalmente invisível, mas ainda pode ser tocado. No editor, botões muito esmaecidos ganham um contorno tracejado para serem fáceis de encontrar. Os botões de menu, FPS e teclado mantêm um limite mínimo para nunca sumirem da tela.
+++ Novos ícones de botão: seta para a esquerda, mais, menos, estrela, coração, casa, raio e mira.
++~ Layouts de outros launchers com nomes de ícone desconhecidos agora mostram o nome do botão em vez de um botão vazio.
++[th]
+++ แท็บ "รูปแบบ" ในการตั้งค่าปุ่มมีตัวเลือกสี (สีด่วน พร้อมแถบเลื่อนเฉดสีและความสว่าง) และตัวเลือกไอคอน สีใช้กับจอยสติ๊กได้ด้วยและแสดงในเอนจิน Rust ส่วนไอคอนที่นั่นยังแสดงเป็นชื่อปุ่ม
+++ ความชัดของปุ่มลดได้ถึง 0% แล้ว: ปุ่มจะมองไม่เห็นเลยแต่ยังแตะได้ ในตัวแก้ไข ปุ่มที่จางมากจะมีเส้นประล้อมไว้ให้หาเจอง่าย ส่วนปุ่มเมนู FPS และคีย์บอร์ดยังมีขีดจำกัดต่ำสุดเพื่อไม่ให้หายไปจากหน้าจอ
+++ ไอคอนปุ่มใหม่: ลูกศรซ้าย บวก ลบ ดาว หัวใจ บ้าน สายฟ้า และเป้าเล็ง
++~ เลย์เอาต์จากแลนเชอร์อื่นที่ใช้ชื่อไอคอนที่ไม่รู้จัก จะแสดงชื่อปุ่มแทนที่จะเป็นปุ่มว่าง
++[vi]
+++ Tab "Kiểu dáng" trong cài đặt nút có bộ chọn màu (màu nhanh cùng thanh trượt sắc độ và độ sáng) và bộ chọn biểu tượng. Màu cũng áp dụng cho joystick và hiển thị trên engine Rust; biểu tượng ở đó vẫn hiện dưới dạng tên nút.
+++ Độ rõ của nút giờ có thể giảm xuống 0%: nút hoàn toàn vô hình nhưng vẫn chạm được. Trong trình chỉnh sửa, nút rất mờ có viền nét đứt để dễ tìm. Các nút menu, FPS và bàn phím vẫn có mức tối thiểu để không biến mất khỏi màn hình.
+++ Biểu tượng nút mới: mũi tên trái, dấu cộng, dấu trừ, ngôi sao, trái tim, ngôi nhà, tia chớp và tâm ngắm.
++~ Bố cục từ launcher khác dùng tên biểu tượng không nhận ra giờ hiện tên nút thay vì nút trống.
++[zh]
+++ 按钮设置的“样式”标签页新增颜色选择（快捷颜色加色相与亮度滑块）和图标选择。颜色也适用于摇杆，并在 Rust 引擎中生效；那里的图标仍显示为按钮名称。
+++ 按钮清晰度现在可以降到 0%：按钮完全不可见，但仍可触摸。在编辑器中，非常淡的按钮会带虚线轮廓，方便找到。菜单、FPS 和键盘按钮保留下限，不会从屏幕上消失。
+++ 新增按钮图标：左箭头、加号、减号、星星、爱心、房子、闪电和瞄准。
++~ 来自其他启动器、使用未知图标名称的布局，现在会显示按钮名称，而不是空按钮。
+
+# FIN part=1/1 files=18

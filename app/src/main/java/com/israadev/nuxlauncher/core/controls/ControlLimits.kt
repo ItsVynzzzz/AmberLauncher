@@ -24,5 +24,12 @@ object ControlLimits {
     /** Kebulatan sudut maksimum di slider editor. Joystick memakai diameter / 2 sendiri. */
     const val MAX_CORNER_DP = 28
 
-    const val MIN_OPACITY = 0.1f
+    /** Kejelasan terendah tombol biasa dan joystick: 0 = tidak terlihat, tapi tetap bisa disentuh. */
+    const val MIN_OPACITY = 0f
+
+    /**
+     * Kejelasan terendah yang masih menjamin tombol terlihat: dipakai tombol sistem (menu, FPS, keyboard), yang tidak boleh
+     * hilang dari layar, dan layout yang diimpor dari launcher lain (kepekatan dari sana tidak berarti "tidak terlihat").
+     */
+    const val MIN_SAFE_OPACITY = 0.1f
 }

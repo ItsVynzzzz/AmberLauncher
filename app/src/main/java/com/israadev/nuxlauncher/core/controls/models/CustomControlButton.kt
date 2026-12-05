@@ -16,8 +16,11 @@ data class CustomControlButton(
     val yPercent: Float = 50f, // 0f - 100f
     val widthDp: Int = 50,
     val heightDp: Int = 48,
-    val opacity: Float = 0.85f, // 0.1f - 1.0f
+    val opacity: Float = 0.85f, // 0f (tidak terlihat, tetap bisa disentuh) - 1.0f
     val cornerRadiusDp: Int = 8,
+    // Warna sendiri (ARGB, alfa penuh) untuk badan tombol/joystick; 0 = warna bawaan (kaca gelap, garis putih,
+    // kuning saat ditekan). Layout lama tanpa kolom ini memakai nilai bawaan.
+    val color: Int = 0,
     val isToggle: Boolean = false,
     val isScroll: Boolean = false,
     val isSystem: Boolean = false,

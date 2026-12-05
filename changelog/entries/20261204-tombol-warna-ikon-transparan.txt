@@ -1,0 +1,41 @@
+# judul: Warna dan ikon tombol layar bisa diubah, kejelasan sampai 0%
+[id]
++ Tab "Gaya" di pengaturan tombol punya pilihan warna (warna cepat, ditambah penggeser nuansa dan terang) dan pilihan ikon. Warna juga berlaku untuk joystick dan terlihat di mesin Rust; ikon di mesin Rust tetap tampil sebagai nama tombol.
++ Kejelasan tombol bisa diturunkan sampai 0%: tombol tidak terlihat sama sekali tetapi tetap bisa disentuh. Di editor, tombol yang sangat pudar ditandai garis putus-putus supaya mudah ditemukan. Tombol menu, FPS, dan keyboard tetap punya batas bawah supaya tidak hilang dari layar.
++ Ikon baru untuk tombol: panah kiri, plus, minus, bintang, hati, rumah, petir, dan bidik.
+~ Layout dari launcher lain yang memakai nama ikon tidak dikenal kini menampilkan nama tombolnya, tidak lagi kosong.
+[en]
++ The "Style" tab in the button settings has a color picker (quick colors plus hue and brightness sliders) and an icon picker. Colors also apply to the joystick and show up on the Rust engine; icons there still appear as the button name.
++ Button visibility can now go down to 0%: the button is completely invisible but can still be touched. In the editor, very faint buttons get a dashed outline so they are easy to find. The menu, FPS and keyboard buttons keep a lower limit so they never disappear from the screen.
++ New button icons: left arrow, plus, minus, star, heart, home, lightning bolt, and crosshair.
+~ Layouts from other launchers that use unknown icon names now show the button's name instead of an empty button.
+[es]
++ La pestaña "Estilo" de los ajustes del botón tiene un selector de color (colores rápidos más controles de tono y brillo) y un selector de icono. El color también se aplica al joystick y se ve en el motor Rust; allí los iconos siguen apareciendo como el nombre del botón.
++ La visibilidad del botón ahora puede bajar hasta el 0%: el botón queda totalmente invisible pero se puede seguir tocando. En el editor, los botones muy tenues muestran un borde discontinuo para encontrarlos fácilmente. Los botones de menú, FPS y teclado mantienen un límite inferior para que nunca desaparezcan de la pantalla.
++ Iconos nuevos para botones: flecha izquierda, más, menos, estrella, corazón, casa, rayo y mira.
+~ Los diseños de otros launchers con nombres de icono desconocidos ahora muestran el nombre del botón en lugar de un botón vacío.
+[fil]
++ May color picker (mabilis na kulay at slider ng hue at liwanag) at icon picker na sa "Style" tab ng settings ng button. Sakop din ng kulay ang joystick at makikita ito sa Rust engine; sa icon doon, pangalan pa rin ng button ang lalabas.
++ Maaari nang ibaba ang linaw ng button hanggang 0%: hindi na ito nakikita pero napipindot pa rin. Sa editor, ang mga napakalabong button ay may putol-putol na balangkas para madaling mahanap. Ang mga button ng menu, FPS, at keyboard ay may pinakamababang limitasyon para hindi sila mawala sa screen.
++ Mga bagong icon ng button: kaliwang arrow, plus, minus, bituin, puso, bahay, kidlat, at crosshair.
+~ Ang mga layout mula sa ibang launcher na may hindi kilalang pangalan ng icon ay nagpapakita na ngayon ng pangalan ng button sa halip na walang laman.
+[pt]
++ A aba "Estilo" nas configurações do botão tem um seletor de cor (cores rápidas mais controles de matiz e brilho) e um seletor de ícone. A cor também vale para o joystick e aparece no motor Rust; lá os ícones continuam aparecendo como o nome do botão.
++ A visibilidade do botão agora pode ir até 0%: o botão fica totalmente invisível, mas ainda pode ser tocado. No editor, botões muito esmaecidos ganham um contorno tracejado para serem fáceis de encontrar. Os botões de menu, FPS e teclado mantêm um limite mínimo para nunca sumirem da tela.
++ Novos ícones de botão: seta para a esquerda, mais, menos, estrela, coração, casa, raio e mira.
+~ Layouts de outros launchers com nomes de ícone desconhecidos agora mostram o nome do botão em vez de um botão vazio.
+[th]
++ แท็บ "รูปแบบ" ในการตั้งค่าปุ่มมีตัวเลือกสี (สีด่วน พร้อมแถบเลื่อนเฉดสีและความสว่าง) และตัวเลือกไอคอน สีใช้กับจอยสติ๊กได้ด้วยและแสดงในเอนจิน Rust ส่วนไอคอนที่นั่นยังแสดงเป็นชื่อปุ่ม
++ ความชัดของปุ่มลดได้ถึง 0% แล้ว: ปุ่มจะมองไม่เห็นเลยแต่ยังแตะได้ ในตัวแก้ไข ปุ่มที่จางมากจะมีเส้นประล้อมไว้ให้หาเจอง่าย ส่วนปุ่มเมนู FPS และคีย์บอร์ดยังมีขีดจำกัดต่ำสุดเพื่อไม่ให้หายไปจากหน้าจอ
++ ไอคอนปุ่มใหม่: ลูกศรซ้าย บวก ลบ ดาว หัวใจ บ้าน สายฟ้า และเป้าเล็ง
+~ เลย์เอาต์จากแลนเชอร์อื่นที่ใช้ชื่อไอคอนที่ไม่รู้จัก จะแสดงชื่อปุ่มแทนที่จะเป็นปุ่มว่าง
+[vi]
++ Tab "Kiểu dáng" trong cài đặt nút có bộ chọn màu (màu nhanh cùng thanh trượt sắc độ và độ sáng) và bộ chọn biểu tượng. Màu cũng áp dụng cho joystick và hiển thị trên engine Rust; biểu tượng ở đó vẫn hiện dưới dạng tên nút.
++ Độ rõ của nút giờ có thể giảm xuống 0%: nút hoàn toàn vô hình nhưng vẫn chạm được. Trong trình chỉnh sửa, nút rất mờ có viền nét đứt để dễ tìm. Các nút menu, FPS và bàn phím vẫn có mức tối thiểu để không biến mất khỏi màn hình.
++ Biểu tượng nút mới: mũi tên trái, dấu cộng, dấu trừ, ngôi sao, trái tim, ngôi nhà, tia chớp và tâm ngắm.
+~ Bố cục từ launcher khác dùng tên biểu tượng không nhận ra giờ hiện tên nút thay vì nút trống.
+[zh]
++ 按钮设置的“样式”标签页新增颜色选择（快捷颜色加色相与亮度滑块）和图标选择。颜色也适用于摇杆，并在 Rust 引擎中生效；那里的图标仍显示为按钮名称。
++ 按钮清晰度现在可以降到 0%：按钮完全不可见，但仍可触摸。在编辑器中，非常淡的按钮会带虚线轮廓，方便找到。菜单、FPS 和键盘按钮保留下限，不会从屏幕上消失。
++ 新增按钮图标：左箭头、加号、减号、星星、爱心、房子、闪电和瞄准。
+~ 来自其他启动器、使用未知图标名称的布局，现在会显示按钮名称，而不是空按钮。

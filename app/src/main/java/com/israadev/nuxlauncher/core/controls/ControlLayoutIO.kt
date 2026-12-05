@@ -111,6 +111,8 @@ object ControlLayoutIO {
         o.addProperty("macroLoopDelayMs", b.macroLoopDelayMs)
         o.addProperty("macroJitterPercent", b.macroJitterPercent)
         o.addProperty("icon", b.icon)
+        // Warna sendiri ditulis sebagai teks "#RRGGBB" supaya mudah dibaca dan diubah tangan; tanpa warna = kolom tidak ada.
+        if (!b.isSystem && b.color != ControlLook.NO_COLOR) o.addProperty("color", ControlLook.hex(b.color))
         o.addProperty("showMode", b.showMode)
         return o
     }
@@ -212,7 +214,11 @@ object ControlLayoutIO {
             yPercent = o.float("yPercent", d.yPercent, 0f, 100f),
             widthDp = o.int("widthDp", d.widthDp, ControlLimits.MIN_SIZE_DP, maxW),
             heightDp = o.int("heightDp", d.heightDp, ControlLimits.MIN_SIZE_DP, maxH),
-            opacity = o.float("opacity", d.opacity, ControlLimits.MIN_OPACITY, 1f),
+            // Tombol sistem tidak boleh dibuat tak terlihat oleh layout orang lain; tombol biasa boleh sampai 0%.
+            opacity = o.float(
+                "opacity", d.opacity,
+                if (isSystem) ControlLimits.MIN_SAFE_OPACITY else ControlLimits.MIN_OPACITY, 1f
+            ),
             cornerRadiusDp = o.int("cornerRadiusDp", d.cornerRadiusDp, 0, ControlLimits.MAX_JOYSTICK_DP / 2),
             isToggle = o.bool("isToggle", d.isToggle),
             isScroll = o.bool("isScroll", d.isScroll),
@@ -227,6 +233,7 @@ object ControlLayoutIO {
             macroComboKeys = o.intList("macroComboKeys", MAX_COMBO_KEYS),
             macroTurboIntervalMs = o.long("macroTurboIntervalMs", d.macroTurboIntervalMs, MIN_TURBO_MS, MAX_TURBO_MS),
             icon = o.str("icon", d.icon, MAX_ICON),
+            color = if (isSystem) ControlLook.NO_COLOR else o.color("color"),
             showMode = showMode,
             // Langkah makro dari berkas orang lain dirapikan: yang tak dikenal dibuang, angka dibatasi.
             macroSteps = MacroScript.sanitize(o.strList("macroSteps", MacroScript.MAX_STEPS, MacroScript.MAX_TEXT + 16)),
@@ -243,6 +250,24 @@ object ControlLayoutIO {
         val e = get(key)
         if (e == null || !e.isJsonPrimitive) return def
         return e.asString.take(max)
+    }
+
+    /**
+     * Warna tombol: teks "#RRGGBB" (atau "#AARRGGBB", alfa diabaikan) atau bilangan ARGB. Selain itu dianggap tanpa warna.
+     * Hasilnya selalu beralfa penuh; 0 = warna bawaan.
+     */
+    private fun JsonObject.color(key: String): Int {
+        val e = get(key)
+        if (e == null || !e.isJsonPrimitive) return ControlLook.NO_COLOR
+        val p = e.asJsonPrimitive
+        if (p.isString) {
+            val t = p.asString.trim().removePrefix("#")
+            if (t.length != 6 && t.length != 8) return ControlLook.NO_COLOR
+            val rgb = t.toLongOrNull(16) ?: return ControlLook.NO_COLOR
+            return (rgb and 0xFFFFFFL).toInt() or (0xFF shl 24)
+        }
+        val v = num(key) ?: return ControlLook.NO_COLOR
+        return ControlLook.normalizeColor(v.toLong().toInt())
     }
 
     private fun JsonObject.bool(key: String, def: Boolean): Boolean {

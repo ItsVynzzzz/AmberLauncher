@@ -43,6 +43,7 @@ import com.israadev.nuxlauncher.FpsMode
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
 import com.israadev.nuxlauncher.core.controls.ControlLimits
+import com.israadev.nuxlauncher.core.controls.ControlLook
 import com.israadev.nuxlauncher.core.controls.JoystickLogic
 import com.israadev.nuxlauncher.core.controls.MacroIO
 import com.israadev.nuxlauncher.core.controls.MacroRegistry
@@ -911,7 +912,7 @@ fun CustomVirtualJoystick(
     Box(
         modifier = modifier
             .size(button.widthDp.dp)
-            .drawBehind { drawControlJoystick(button.opacity, knobOffset, isTouching, sprint) }
+            .drawBehind { drawControlJoystick(button.opacity, knobOffset, isTouching, sprint, tint = ControlLook.normalizeColor(button.color)) }
             .pointerInput(button.id) {
                 awaitPointerEventScope {
                     while (true) {

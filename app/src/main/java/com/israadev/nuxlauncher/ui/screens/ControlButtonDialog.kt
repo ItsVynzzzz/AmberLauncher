@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -58,6 +59,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -76,10 +78,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.israadev.nuxlauncher.core.controls.ControlLimits
+import com.israadev.nuxlauncher.core.controls.ControlLook
 import com.israadev.nuxlauncher.core.controls.KeycodeCatalog
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
 import com.israadev.nuxlauncher.ui.components.NuxDialog
+import com.israadev.nuxlauncher.ui.control.drawControlIcon
 import com.israadev.nuxlauncher.ui.control.isMenuPill
 import com.israadev.nuxlauncher.ui.i18n.Text
 import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
@@ -490,11 +494,17 @@ private fun StyleTab(button: CustomControlButton, onUpdate: ButtonUpdate) {
             label = "Kejelasan tombol:",
             valueText = "${(button.opacity * 100).roundToInt()}%",
             value = button.opacity,
-            range = 0.15f..1.0f,
+            // Tombol sistem (menu, FPS, keyboard) tidak boleh hilang, jadi batas bawahnya tetap 15%.
+            range = (if (button.isSystem) 0.15f else ControlLimits.MIN_OPACITY)..1.0f,
             step = 0.05f,
-            startLabel = "Samar",
+            startLabel = if (button.isSystem) "Samar" else "Hilang",
             endLabel = "Jelas",
-            hint = "Makin kecil, tombol makin tembus pandang. 100% = terlihat penuh."
+            hint = if (button.isSystem) {
+                "Makin kecil, tombol makin tembus pandang. 100% = terlihat penuh."
+            } else {
+                "Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh " +
+                    "(di editor tampil sebagai garis putus-putus)."
+            }
         ) { v -> onUpdate { it.copy(opacity = (v * 100).roundToInt() / 100f) } }
 
         // Joystick selalu bulat.
@@ -513,7 +523,167 @@ private fun StyleTab(button: CustomControlButton, onUpdate: ButtonUpdate) {
             Note("Joystick selalu berbentuk bulat.")
         }
     }
+    // Tombol sistem punya tampilan tetap (selalu terlihat); warna dan ikon hanya untuk tombol biasa.
+    if (!button.isSystem) {
+        ColorCard(button, onUpdate)
+        if (!button.isJoystick && !button.isScroll) IconCard(button, onUpdate)
+    }
     SeeThroughTip()
+}
+
+/** Kartu pilihan warna: tampilan bawaan, deretan warna cepat, lalu penggeser nuansa dan terang untuk warna sendiri. */
+@Composable
+private fun ColorCard(button: CustomControlButton, onUpdate: ButtonUpdate) {
+    // Nuansa, kepekatan, dan terang dipegang di sini (bukan dihitung ulang dari warna tersimpan) supaya penggeser
+    // tidak bergeser sendiri akibat pembulatan warna.
+    val seed = remember(button.id) {
+        ControlLook.toHsv(if (button.color != ControlLook.NO_COLOR) button.color else ControlLook.PALETTE[2])
+    }
+    var hue by remember(button.id) { mutableFloatStateOf(seed[0]) }
+    var sat by remember(button.id) { mutableFloatStateOf(seed[1]) }
+    var bright by remember(button.id) { mutableFloatStateOf(seed[2].coerceAtLeast(MIN_BRIGHT)) }
+    val current = ControlLook.normalizeColor(button.color)
+
+    fun pushColor() {
+        val argb = ControlLook.fromHsv(hue, sat, bright)
+        onUpdate { it.copy(color = argb) }
+    }
+
+    SettingCard {
+        SectionTitle("Warna tombol:")
+        Note("Mewarnai isian dan garis tepi tombol. Pilih \"Bawaan\" untuk kembali ke tampilan semula.")
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            StyleChoiceChip("Bawaan", current == ControlLook.NO_COLOR) { onUpdate { it.copy(color = ControlLook.NO_COLOR) } }
+            if (current != ControlLook.NO_COLOR) {
+                Text(ControlLook.hex(current), fontSize = 11.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+            }
+        }
+        ControlLook.PALETTE.chunked(5).forEach { row ->
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { argb ->
+                    val picked = current == argb
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(30.dp)
+                            .clip(FieldShape)
+                            .background(Color(argb), FieldShape)
+                            .border(if (picked) 2.dp else 1.dp, if (picked) Gold else LineDark, FieldShape)
+                            .clickable {
+                                val hsv = ControlLook.toHsv(argb)
+                                hue = hsv[0]
+                                sat = hsv[1]
+                                bright = hsv[2].coerceAtLeast(MIN_BRIGHT)
+                                onUpdate { it.copy(color = argb) }
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (picked) {
+                            Icon(
+                                imageVector = Icons.Outlined.Check,
+                                contentDescription = null,
+                                tint = if (ControlLook.isLight(argb)) Ink else Color.White,
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        if (current != ControlLook.NO_COLOR) {
+            StepSlider(
+                label = "Nuansa:",
+                valueText = "${hue.roundToInt()}°",
+                value = hue,
+                range = 0f..360f,
+                step = 5f
+            ) { v ->
+                hue = v
+                // Abu-abu dan putih tidak punya nuansa: beri warna dulu supaya geseran terlihat.
+                if (sat < 0.05f) sat = 0.75f
+                pushColor()
+            }
+            StepSlider(
+                label = "Terang:",
+                valueText = "${(bright * 100).roundToInt()}%",
+                value = bright,
+                range = MIN_BRIGHT..1f,
+                step = 0.05f
+            ) { v ->
+                bright = v
+                pushColor()
+            }
+        }
+    }
+}
+
+/** Batas gelap penggeser "Terang": warna hampir hitam hilang di balik layar game dan nuansanya tidak terbaca. */
+private const val MIN_BRIGHT = 0.25f
+
+/** Jumlah kotak ikon per baris di pemilih ikon. */
+private const val ICONS_PER_ROW = 6
+
+/** Kartu pilihan ikon: "Aa" memakai nama tombol sebagai tulisan, sisanya gambar. */
+@Composable
+private fun IconCard(button: CustomControlButton, onUpdate: ButtonUpdate) {
+    SettingCard {
+        SectionTitle("Ikon tombol:")
+        Note("Pilih gambar untuk tombol ini, atau \"Aa\" untuk menampilkan nama tombol sebagai tulisan.")
+        // Nama ikon yang tidak dikenal digambar sebagai nama tombol (lihat skinSpecFor), jadi dianggap "Aa".
+        val shownAsText = button.icon !in ControlLook.ICONS_ALL
+        (listOf("") + ControlLook.ICONS_PICKABLE).chunked(ICONS_PER_ROW).forEach { row ->
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                row.forEach { name ->
+                    IconTile(
+                        name = name,
+                        selected = if (name.isEmpty()) shownAsText else button.icon == name,
+                        modifier = Modifier.weight(1f)
+                    ) { onUpdate { it.copy(icon = name) } }
+                }
+                repeat(ICONS_PER_ROW - row.size) { Spacer(modifier = Modifier.weight(1f)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun IconTile(name: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val tone = if (selected) Gold else Cream
+    Box(
+        modifier = modifier
+            .height(38.dp)
+            .clip(FieldShape)
+            .background(if (selected) Color(0x33FFD60A) else FieldDark, FieldShape)
+            .border(if (selected) 2.dp else 1.dp, if (selected) Gold else LineDark, FieldShape)
+            .clickable { onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        if (name.isEmpty()) {
+            Text("Aa", fontSize = 13.sp, fontWeight = FontWeight.Black, color = tone)
+        } else {
+            Canvas(modifier = Modifier.size(26.dp)) {
+                drawControlIcon(name, size.width / 2f, size.height / 2f, size.width, tone)
+            }
+        }
+    }
+}
+
+/** Pilihan kecil berbentuk kapsul dengan tanda terpilih (bingkai kuning). */
+@Composable
+private fun StyleChoiceChip(label: String, selected: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .background(if (selected) Color(0x33FFD60A) else FieldDark, RoundedCornerShape(6.dp))
+            .border(if (selected) 2.dp else 1.dp, if (selected) Gold else LineDark, RoundedCornerShape(6.dp))
+            .clickable { onClick() }
+            .padding(horizontal = 10.dp, vertical = 6.dp)
+    ) {
+        Text(label, fontSize = 11.sp, color = if (selected) Gold else GoldSoft, fontWeight = FontWeight.Bold, maxLines = 1)
+    }
 }
 
 @Composable
@@ -892,7 +1062,7 @@ private fun TurboMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
 private fun introFor(tab: ControlButtonTab): String = when (tab) {
     ControlButtonTab.INFO -> "Nama tombol dan kapan tombol ini muncul di layar."
     ControlButtonTab.SIZE -> "Atur seberapa besar tombol dan di mana letaknya di layar."
-    ControlButtonTab.STYLE -> "Atur tampilan tombol: seberapa jelas terlihat dan seberapa bulat sudutnya."
+    ControlButtonTab.STYLE -> "Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya."
     ControlButtonTab.ACTION -> "Tentukan apa yang terjadi saat tombol ini ditekan."
     ControlButtonTab.MACRO -> "Satu tombol bisa menjalankan beberapa langkah sekaligus. Fitur lanjutan, boleh dilewati."
 }

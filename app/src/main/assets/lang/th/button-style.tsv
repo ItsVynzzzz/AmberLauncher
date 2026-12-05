@@ -1,0 +1,10 @@
+# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
+Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	ตั้งค่าหน้าตาของปุ่ม: ความชัด สี ไอคอน และความมนของมุม
+Hilang	ซ่อน
+Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	ยิ่งต่ำ ปุ่มยิ่งโปร่งใส 0% = มองไม่เห็นเลยแต่ยังแตะได้ (ในตัวแก้ไขจะแสดงเป็นเส้นประ)
+Warna tombol:	สีของปุ่ม:
+Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	ใส่สีให้พื้นและขอบของปุ่ม เลือก "ค่าเริ่มต้น" เพื่อกลับไปใช้หน้าตาเดิม
+Nuansa:	เฉดสี:
+Terang:	ความสว่าง:
+Ikon tombol:	ไอคอนของปุ่ม:
+Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	เลือกรูปสำหรับปุ่มนี้ หรือเลือก "Aa" เพื่อแสดงชื่อปุ่มเป็นข้อความ

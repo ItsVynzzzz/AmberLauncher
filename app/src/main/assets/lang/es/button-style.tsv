@@ -1,0 +1,10 @@
+# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
+Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	Ajusta el aspecto del botón: qué tan visible es, su color, su icono y qué tan redondas son las esquinas.
+Hilang	Oculto
+Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	Cuanto menor, más transparente se vuelve el botón. 0% = totalmente invisible pero se puede tocar (en el editor se ve como un borde discontinuo).
+Warna tombol:	Color del botón:
+Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	Colorea el relleno y el borde del botón. Elige "Predeterminado" para volver al aspecto original.
+Nuansa:	Tono:
+Terang:	Brillo:
+Ikon tombol:	Icono del botón:
+Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	Elige una imagen para este botón, o "Aa" para mostrar el nombre del botón como texto.

@@ -1,0 +1,10 @@
+# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
+Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	Itakda ang itsura ng button: gaano ito kalinaw, ang kulay, ang icon, at gaano kabilog ang mga sulok.
+Hilang	Nakatago
+Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	Habang mas mababa, mas nagiging transparent ang button. 0% = hindi nakikita pero napipindot pa rin (makikita bilang putol-putol na balangkas sa editor).
+Warna tombol:	Kulay ng button:
+Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	Kinukulayan ang laman at balangkas ng button. Piliin ang "Default" para bumalik sa orihinal na itsura.
+Nuansa:	Hue:
+Terang:	Liwanag:
+Ikon tombol:	Icon ng button:
+Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	Pumili ng larawan para sa button na ito, o "Aa" para ipakita ang pangalan ng button bilang teksto.

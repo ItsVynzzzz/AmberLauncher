@@ -1,0 +1,10 @@
+# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
+Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	Chỉnh giao diện của nút: độ rõ, màu sắc, biểu tượng và độ bo tròn của góc.
+Hilang	Ẩn
+Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	Càng thấp, nút càng trong suốt. 0% = hoàn toàn vô hình nhưng vẫn chạm được (trong trình chỉnh sửa hiện dưới dạng viền nét đứt).
+Warna tombol:	Màu của nút:
+Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	Tô màu phần nền và viền của nút. Chọn "Mặc định" để quay về giao diện ban đầu.
+Nuansa:	Sắc độ:
+Terang:	Độ sáng:
+Ikon tombol:	Biểu tượng của nút:
+Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	Chọn một hình cho nút này, hoặc "Aa" để hiển thị tên nút dưới dạng chữ.

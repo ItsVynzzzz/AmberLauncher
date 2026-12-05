@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
+import com.israadev.nuxlauncher.core.controls.ControlLook
 import com.israadev.nuxlauncher.core.controls.EditorGrid
 import com.israadev.nuxlauncher.core.controls.MacroScript
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
@@ -204,7 +205,8 @@ fun CustomGuiEditorScreen(
             val leftDp = with(density) { leftPx.toDp() }
             val topDp = with(density) { topPx.toDp() }
 
-            val spec = remember(btn) { skinSpecFor(btn) }
+            // guide = true: tombol yang dipudarkan (sampai 0%) tetap tampak sebagai garis putus-putus di editor saja.
+            val spec = remember(btn) { skinSpecFor(btn, guide = true) }
 
             Box(
                 modifier = Modifier
@@ -213,7 +215,10 @@ fun CustomGuiEditorScreen(
                     // Gambar yang sama persis dengan di dalam game (ControlSkin).
                     .drawBehind {
                         when {
-                            btn.isJoystick -> drawControlJoystick(btn.opacity, Offset.Zero, false, false, isSelected)
+                            btn.isJoystick -> drawControlJoystick(
+                                btn.opacity, Offset.Zero, false, false, isSelected,
+                                tint = ControlLook.normalizeColor(btn.color), guide = true
+                            )
                             btn.isScroll -> drawControlScroll(spec, false, isSelected)
                             else -> drawControlButton(spec, false, isSelected)
                         }

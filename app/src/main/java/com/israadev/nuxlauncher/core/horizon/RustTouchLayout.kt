@@ -2,6 +2,7 @@ package com.israadev.nuxlauncher.core.horizon
 
 import android.content.Context
 import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
+import com.israadev.nuxlauncher.core.controls.ControlLook
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
 import com.israadev.nuxlauncher.core.crash.LauncherLog
@@ -80,7 +81,20 @@ object RustTouchLayout {
     /** Posisi dan ukuran satu elemen: pusat (0..1 dari layar), ukuran dasar sebagai pecahan tinggi layar, rasio lebar/tinggi. */
     private class Place(val x: Float, val y: Float, val size: Float, val wr: Float, val hr: Float)
 
-    private class Joy(val place: Place, val opacity: Float, val autoSprint: Boolean, val inGame: Boolean, val inMenu: Boolean)
+    /**
+     * [tint] = warna sendiri tombol (ARGB, 0 = bawaan). [vis] = 0..1, seberapa terlihat tombol di bawah kepekatan terendah
+     * mesin ([ControlLook.fade]); mesin hanya menerima kepekatan 15% ke atas, jadi pudar sampai hilang dilakukan lewat
+     * alfa warna, bukan lewat kepekatan penempatan.
+     */
+    private class Joy(
+        val place: Place,
+        val opacity: Float,
+        val autoSprint: Boolean,
+        val inGame: Boolean,
+        val inMenu: Boolean,
+        val tint: Int = 0,
+        val vis: Float = 1f
+    )
 
     private class Btn(
         val label: String,
@@ -95,7 +109,9 @@ object RustTouchLayout {
         val inMenu: Boolean,
         /** Makro yang dijalankan tombol ini (id tombol = nama makro di `amber-macros.json`), bila ada. */
         val macroId: String = "",
-        val macro: RustMacros.Def? = null
+        val macro: RustMacros.Def? = null,
+        val tint: Int = 0,
+        val vis: Float = 1f
     )
 
     private class Plan(val joy: Joy?, val buttons: List<Btn>, val scale: Float) {
@@ -222,10 +238,15 @@ object RustTouchLayout {
         for (b in buttons) {
             val inGame = b.showMode != ControlShowMode.MENU
             val inMenu = b.showMode != ControlShowMode.GAME
-            val k = b.opacity.coerceIn(0.15f, 1f)
+            val k = engineOpacity(b.opacity)
 
             if (b.isJoystick) {
-                if (joy == null) joy = Joy(placeOf(b.xPercent, b.yPercent, b.widthDp.toFloat(), b.heightDp.toFloat(), heightDp), k, b.autoSprint, inGame, inMenu)
+                if (joy == null) {
+                    joy = Joy(
+                        placeOf(b.xPercent, b.yPercent, b.widthDp.toFloat(), b.heightDp.toFloat(), heightDp),
+                        k, b.autoSprint, inGame, inMenu, tintOf(b), visOf(b)
+                    )
+                }
                 continue
             }
             if (b.isScroll) {
@@ -233,8 +254,8 @@ object RustTouchLayout {
                 val halfH = b.heightDp / 2f
                 val up = placeOf(b.xPercent, b.yPercent - quarter(b, heightDp), b.widthDp.toFloat(), halfH, heightDp)
                 val down = placeOf(b.xPercent, b.yPercent + quarter(b, heightDp), b.widthDp.toFloat(), halfH, heightDp)
-                add(Btn("UP", listOf("mouse.scroll.up"), up, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu))
-                add(Btn("DN", listOf("mouse.scroll.down"), down, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu))
+                add(Btn("UP", listOf("mouse.scroll.up"), up, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b)))
+                add(Btn("DN", listOf("mouse.scroll.down"), down, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b)))
                 continue
             }
 
@@ -263,7 +284,7 @@ object RustTouchLayout {
             label = labelOf(b),
             keys = keys,
             place = placeOf(b.xPercent, b.yPercent, b.widthDp.toFloat(), b.heightDp.toFloat(), heightDp),
-            opacity = b.opacity.coerceIn(0.15f, 1f),
+            opacity = engineOpacity(b.opacity),
             primary = !b.isSystem && b.heightDp >= 56,
             cornerDp = b.cornerRadiusDp.toFloat(),
             toggle = macro == null && (b.isToggle || (b.isMacro && b.macroType == "COMBO")),
@@ -271,9 +292,21 @@ object RustTouchLayout {
             inGame = b.showMode != ControlShowMode.MENU,
             inMenu = b.showMode != ControlShowMode.GAME,
             macroId = if (macro != null) b.id else "",
-            macro = macro
+            macro = macro,
+            tint = tintOf(b),
+            vis = visOf(b)
         )
     }
+
+    /** Kepekatan penempatan untuk mesin: paling rendah 15% (sama dengan [ControlLook.FADE_BELOW]); yang lebih rendah dipudarkan lewat [visOf]. */
+    private fun engineOpacity(opacity: Float): Float =
+        if (opacity.isNaN()) 0.85f else opacity.coerceIn(ControlLook.FADE_BELOW, 1f)
+
+    /** Seberapa terlihat tombol ini (0 = hilang). Tombol sistem tidak pernah memudar. */
+    private fun visOf(b: CustomControlButton): Float = ControlLook.fade(b.opacity, b.isSystem)
+
+    /** Warna sendiri tombol ini (ARGB, 0 = bawaan). Tombol sistem selalu bawaan. */
+    private fun tintOf(b: CustomControlButton): Int = if (b.isSystem) 0 else ControlLook.normalizeColor(b.color)
 
     /** Pergeseran vertikal (persen layar) dari pusat widget gulir ke pusat separuh atas/bawahnya. */
     private fun quarter(b: CustomControlButton, heightDp: Float): Float = (b.heightDp / 4f) / heightDp * 100f
@@ -403,7 +436,7 @@ object RustTouchLayout {
         json.put("preset_id", "default")
         json.put("active_profile", "default")
         json.put("active_goy_preset", "default")
-        json.put("joystick_style", joystickStyle(plan.joy?.opacity ?: 0.9f, plan.scale))
+        json.put("joystick_style", joystickStyle(plan.joy, plan.scale))
 
         // Tiga baris tata letak (satu per mode) wajib lengkap; gaya Goy hanya memakai baris joystick.
         val layouts = JSONArray()
@@ -438,19 +471,41 @@ object RustTouchLayout {
         return json
     }
 
-    /** Joystick berwarna kaca gelap dengan garis putih tipis dan kenop terang, seperti joystick Amber. */
-    private fun joystickStyle(k: Float, scale: Float): JSONObject = JSONObject()
-        .put("stick_stroke", round(1.5f * scale))
-        .put("stick_stroke_color", argb(fade(0.34f + 0.30f * k, k), WHITE))
-        .put("stick_color", argb(fade(0.12f + 0.08f * k, k), WHITE))
-        .put("stick_opacity", 1.0)
-        .put("stick_size", 0.36)
-        .put("base_stroke", round(1.2f * scale))
-        .put("base_stroke_color", argb(fade(0.16f + 0.12f * k, k), WHITE))
-        .put("base_color", argb(fade(0.20f * (0.4f + 0.6f * k), k), BLACK))
-        .put("base_opacity", 1.0)
-        .put("base_roundness", 50.0)
-        .put("move_area", "absolute-fixed")
+    /**
+     * Joystick berwarna kaca gelap dengan garis putih tipis dan kenop terang, seperti joystick Amber; dengan warna sendiri,
+     * isian dan garisnya memakai warna itu. Memudar sampai hilang mengikuti [Joy.vis].
+     */
+    private fun joystickStyle(joy: Joy?, scale: Float): JSONObject {
+        val k = joy?.opacity ?: 0.9f
+        val v = joy?.vis ?: 1f
+        val tint = joy?.tint ?: 0
+        val tinted = tint != 0
+        return JSONObject()
+            .put("stick_stroke", round(1.5f * scale))
+            .put(
+                "stick_stroke_color",
+                if (tinted) argb(fade(0.70f + 0.25f * k, k, v), tint) else argb(fade(0.34f + 0.30f * k, k, v), WHITE)
+            )
+            .put(
+                "stick_color",
+                if (tinted) argb(fade(0.28f + 0.20f * k, k, v), tint) else argb(fade(0.12f + 0.08f * k, k, v), WHITE)
+            )
+            .put("stick_opacity", 1.0)
+            .put("stick_size", 0.36)
+            .put("base_stroke", round(1.2f * scale))
+            .put(
+                "base_stroke_color",
+                if (tinted) argb(fade(0.60f + 0.30f * k, k, v), tint) else argb(fade(0.16f + 0.12f * k, k, v), WHITE)
+            )
+            .put(
+                "base_color",
+                if (tinted) argb(fade(0.30f * (0.4f + 0.6f * k), k, v), tint)
+                else argb(fade(0.20f * (0.4f + 0.6f * k), k, v), BLACK)
+            )
+            .put("base_opacity", 1.0)
+            .put("base_roundness", 50.0)
+            .put("move_area", "absolute-fixed")
+    }
 
     /**
      * Satu tombol Amber sebagai tombol statis mesin. Mesin mengalikan alfa warna dengan kepekatan tombol, jadi
@@ -458,6 +513,11 @@ object RustTouchLayout {
      */
     private fun customButton(b: Btn, scale: Float): JSONObject {
         val k = b.opacity
+        val v = b.vis
+        val tint = b.tint
+        val tinted = tint != 0
+        // Garis tepi saat ditekan atau aktif: kuning lembut bawaan, atau warna sendiri yang dicerahkan.
+        val soft = if (tinted) ControlLook.lighten(tint, 0.55f) else YELLOW_SOFT
         val fillBase = if (b.primary) 0.30f else 0.22f
         val edgeBase = if (b.primary) 0.22f else 0.16f
         // Satu penempatan per mode mesin (tiga); isinya sama karena mode dikunci ke crosshair.
@@ -473,12 +533,25 @@ object RustTouchLayout {
             .put("stroke_roundness", round(min(b.cornerDp * scale, 50f)))
             .put("roundness", round(min(b.cornerDp * scale, 50f)))
             .put("shadow_size", 0.0)
-            .put("stroke_color", argb(fade(edgeBase + 0.14f * k, k), WHITE))
-            .put("button_color", argb(fade(fillBase * (0.4f + 0.6f * k), k), BLACK))
-            .put("on_click_color", argb(fade(0.34f + 0.30f * k, k), YELLOW))
-            .put("on_click_stroke_color", argb(fade(0.85f, k), YELLOW_SOFT))
-            .put("on_toggle_color", argb(fade(0.18f, k), YELLOW))
-            .put("on_toggle_stroke_color", argb(1f, YELLOW))
+            .put(
+                "stroke_color",
+                if (tinted) argb(fade(0.60f + 0.30f * k, k, v), tint) else argb(fade(edgeBase + 0.14f * k, k, v), WHITE)
+            )
+            .put(
+                "button_color",
+                if (tinted) argb(fade((if (b.primary) 0.44f else 0.36f) * (0.4f + 0.6f * k), k, v), tint)
+                else argb(fade(fillBase * (0.4f + 0.6f * k), k, v), BLACK)
+            )
+            .put(
+                "on_click_color",
+                if (tinted) argb(fade(0.50f + 0.35f * k, k, v), tint) else argb(fade(0.34f + 0.30f * k, k, v), YELLOW)
+            )
+            .put("on_click_stroke_color", argb(fade(if (tinted) 0.90f else 0.85f, k, v), soft))
+            .put(
+                "on_toggle_color",
+                if (tinted) argb(fade(0.28f, k, v), tint) else argb(fade(0.18f, k, v), YELLOW)
+            )
+            .put("on_toggle_stroke_color", argb(v, if (tinted) soft else YELLOW))
             .put("visible_in_game", b.inGame)
             .put("visible_in_menu", b.inMenu)
         val layouts = JSONArray()
@@ -487,7 +560,8 @@ object RustTouchLayout {
             .put("key", b.keys[0])
             .put("second_key", b.keys.getOrElse(1) { "" })
             .put("third_key", b.keys.getOrElse(2) { "" })
-            .put("custom_label", b.label)
+            // Mesin tidak punya warna tulisan sendiri: tombol yang hampir hilang juga dibuat tanpa nama supaya benar-benar tak terlihat.
+            .put("custom_label", if (v > 0.5f) b.label else "")
             .put("always_visible", b.inMenu)
             .put("layouts", layouts)
     }
@@ -500,8 +574,11 @@ object RustTouchLayout {
             .put("width_ratio", round(wr))
             .put("height_ratio", round(hr))
 
-    /** Alfa yang dibagi kepekatan tombol (mesin mengalikannya lagi), dibatasi 0..1. */
-    private fun fade(alpha: Float, opacity: Float): Float = (alpha / opacity).coerceIn(0f, 1f)
+    /**
+     * Alfa yang dibagi kepekatan tombol (mesin mengalikannya lagi), dibatasi 0..1. [vis] (0..1) memudarkan warnanya
+     * lebih jauh, sampai transparan penuh di 0.
+     */
+    private fun fade(alpha: Float, opacity: Float, vis: Float = 1f): Float = ((alpha * vis) / opacity).coerceIn(0f, 1f)
 
     /** Warna ARGB tanpa tanda (0xAARRGGBB) sebagai Long, bentuk yang dibaca mesin (u32). */
     private fun argb(alpha: Float, rgb: Int): Long =

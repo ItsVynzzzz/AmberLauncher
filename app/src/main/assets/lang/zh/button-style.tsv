@@ -1,0 +1,10 @@
+# Dialog tombol: warna, ikon, dan kejelasan sampai 0%
+Atur tampilan tombol: seberapa jelas terlihat, warna, ikon, dan seberapa bulat sudutnya.	设置按钮的外观：清晰度、颜色、图标和圆角大小。
+Hilang	隐藏
+Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh (di editor tampil sebagai garis putus-putus).	数值越低，按钮越透明。0% = 完全看不见但仍可触摸（在编辑器中显示为虚线轮廓）。
+Warna tombol:	按钮颜色：
+Mewarnai isian dan garis tepi tombol. Pilih "Bawaan" untuk kembali ke tampilan semula.	为按钮的填充和边框上色。选择“默认”可恢复原来的外观。
+Nuansa:	色相：
+Terang:	亮度：
+Ikon tombol:	按钮图标：
+Pilih gambar untuk tombol ini, atau "Aa" untuk menampilkan nama tombol sebagai tulisan.	为此按钮选择一张图片，或选择“Aa”以将按钮名称显示为文字。

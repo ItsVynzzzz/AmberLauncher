@@ -197,17 +197,20 @@ fun ModsScreen(
     // Mode: "installed" (kelola isi instance) | "browse" (jelajah Modrinth)
     val mainMode = if (mode == ModsMode.MANAGE) "installed" else "browse"
 
-    // Mesin Rust (Horizon) hanya memakai Shader dan Resource Pack, dan hanya dari Modrinth
-    val rustInstance = StarlingEngine.isRust(selectedInstance?.loader)
+    // Mesin Rust (Horizon) memakai Mod, Shader, Resource Pack, dan World. Mod, Shader, dan Resource Pack punya
+    // katalog sendiri; World sama dengan world Java, jadi memakai alur yang sama dengan instance Java.
+    val rustEngine = StarlingEngine.isRust(selectedInstance?.loader)
     val starlingInstance = StarlingEngine.isEngine(selectedInstance?.loader)
 
-    // Item Type: "mods" | "modpacks" | "resourcepacks" | "shaderpacks" | "datapacks"
+    // Item Type: "mods" | "modpacks" | "resourcepacks" | "shaderpacks" | "datapacks" | "worlds"
     var activeTypeState by remember { mutableStateOf(initialType) }
-    val activeType = if (rustInstance && !HorizonContent.supports(activeTypeState)) {
+    val activeType = if (rustEngine && !HorizonContent.supports(activeTypeState) && activeTypeState != WorldInstaller.ITEM_TYPE) {
         HorizonContent.TYPE_SHADERS
     } else {
         activeTypeState
     }
+    // Jalur khusus mesin Rust (katalog Horizon, folder mesin). Di tab World nilainya false: pakai alur Java.
+    val rustInstance = rustEngine && activeType != WorldInstaller.ITEM_TYPE
 
     // World state for Datapacks
     var worlds by remember { mutableStateOf<List<WorldInfo>>(emptyList()) }
@@ -813,7 +816,7 @@ fun ModsScreen(
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(7.dp)
             ) {
-                MODS_TYPE_ITEMS.filter { !rustInstance || HorizonContent.supports(it.first) }.forEach { (typeId, typeLabel, typeIcon) ->
+                MODS_TYPE_ITEMS.filter { !rustEngine || HorizonContent.supports(it.first) || it.first == WorldInstaller.ITEM_TYPE }.forEach { (typeId, typeLabel, typeIcon) ->
                     AmberSideItem(
                         icon = typeIcon,
                         label = typeLabel,

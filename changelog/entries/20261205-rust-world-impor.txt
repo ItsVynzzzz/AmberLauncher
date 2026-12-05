@@ -1,0 +1,17 @@
+# judul: World bisa diimpor dan diunduh untuk instance Rust
+[id]
++ Instance Rust kini punya tab World di layar Mod: impor world .zip dari penyimpanan, unduh world dari CurseForge, lihat daftarnya, dan hapus. Format world Rust sama dengan world Java, dan world lama (1.8 sampai 26.2) diperbarui otomatis oleh mesin saat dibuka.
+[en]
++ Rust instances now have a World tab in the Mods screen: import a world .zip from storage, download worlds from CurseForge, see the list and delete them. Rust uses the same world format as Java, and older worlds (1.8 to 26.2) are upgraded automatically by the engine when opened.
+[es]
++ Las instancias Rust ahora tienen una pestaña Mundos en la pantalla de mods: importa un mundo .zip del almacenamiento, descarga mundos de CurseForge, mira la lista y bórralos. Rust usa el mismo formato de mundo que Java, y el motor actualiza solo los mundos antiguos (1.8 a 26.2) al abrirlos.
+[fil]
++ May tab na ng World ang mga Rust instance sa screen ng Mod: mag-import ng world .zip mula sa storage, mag-download ng mga world mula sa CurseForge, tingnan ang listahan at burahin ang mga ito. Pareho ang format ng world ng Rust at Java, at awtomatikong ina-upgrade ng engine ang mga lumang world (1.8 hanggang 26.2) kapag binuksan.
+[pt]
++ As instâncias Rust agora têm uma aba Mundos na tela de mods: importe um mundo .zip do armazenamento, baixe mundos do CurseForge, veja a lista e apague. O Rust usa o mesmo formato de mundo do Java, e o motor atualiza sozinho os mundos antigos (1.8 a 26.2) ao abri-los.
+[th]
++ อินสแตนซ์ Rust มีแท็บเวิลด์ในหน้าม็อดแล้ว: นำเข้าเวิลด์ .zip จากที่เก็บข้อมูล ดาวน์โหลดเวิลด์จาก CurseForge ดูรายการ และลบได้ รูปแบบเวิลด์ของ Rust เหมือนกับ Java และเอนจินจะอัปเกรดเวิลด์เก่า (1.8 ถึง 26.2) ให้เองเมื่อเปิด
+[vi]
++ Phiên bản Rust giờ có tab Thế giới trong màn hình Mod: nhập thế giới .zip từ bộ nhớ, tải thế giới từ CurseForge, xem danh sách và xóa. Rust dùng cùng định dạng thế giới với Java, và engine tự nâng cấp thế giới cũ (1.8 đến 26.2) khi mở.
+[zh]
++ Rust 实例的模组界面现在有“世界”标签页：可从存储导入世界 .zip，从 CurseForge 下载世界，查看列表和删除。Rust 的世界格式与 Java 相同，旧世界（1.8 到 26.2）在打开时由引擎自动升级。

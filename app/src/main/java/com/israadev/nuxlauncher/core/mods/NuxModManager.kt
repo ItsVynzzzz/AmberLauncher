@@ -143,9 +143,9 @@ object NuxModManager {
         itemType: String,
         worldName: String? = null
     ): List<InstalledModItem> = withContext(Dispatchers.IO) {
-        // World: tiap folder di saves yang punya level.dat (mesin Rust belum mendukung world)
+        // World: tiap folder di saves yang punya level.dat (instance Java dan mesin Rust sama-sama memakai format ini)
         if (itemType == WorldInstaller.ITEM_TYPE) {
-            return@withContext if (StarlingEngine.isRust(instance.loader)) emptyList() else listWorldItems(context, instance)
+            return@withContext listWorldItems(context, instance)
         }
         // Mesin Rust: shader dan resource pack ada di folder mesin, bukan di folder instance Java
         if (StarlingEngine.isRust(instance.loader)) {
@@ -321,6 +321,19 @@ object NuxModManager {
         item: InstalledModItem,
         worldName: String? = null
     ): Boolean = withContext(Dispatchers.IO) {
+        // World: folder di saves (Java dan Rust). Nama harus satu nama folder biasa, bukan path.
+        if (itemType == WorldInstaller.ITEM_TYPE) {
+            val name = item.originalFilename
+            if (name.isEmpty() || name == "." || name == ".." || name.contains('/') || name.contains('\\')) {
+                return@withContext false
+            }
+            return@withContext try {
+                val dir = File(File(worldGameDir(context, instance), "saves"), name)
+                dir.isDirectory && dir.deleteRecursively()
+            } catch (_: Exception) {
+                false
+            }
+        }
         if (StarlingEngine.isRust(instance.loader)) {
             return@withContext HorizonContent.delete(StarlingEngine.homeFor(context, instance.loader), itemType, item.originalFilename)
         }
@@ -486,7 +499,17 @@ object NuxModManager {
     // WORLD: daftar, impor .zip lokal, dan unduhan CurseForge ke folder saves
     // ---------------------------------------------------------------------------------------------
 
-    private const val MSG_WORLD_NO_ENGINE = "World belum didukung untuk instance mesin Rust."
+    /**
+     * Folder game tempat folder `saves` berada. Mesin Rust membaca world Java apa adanya (level.dat dan folder region berisi
+     * berkas .mca, world lama 1.8 sampai 26.2 di-upgrade seperti Minecraft asli), tetapi folder game-nya milik mesin, bukan folder
+     * instance Java.
+     */
+    private fun worldGameDir(context: Context, instance: Instance): File =
+        if (StarlingEngine.isRust(instance.loader)) {
+            HorizonContent.gameHome(StarlingEngine.homeFor(context, instance.loader))
+        } else {
+            InstanceManager.getInstanceGameDir(context, instance)
+        }
 
     /** Total ukuran berkas di dalam [dir] (kedalaman dibatasi supaya tautan simbolik yang berputar tidak membuat macet). */
     private fun folderSize(dir: File): Long =
@@ -494,7 +517,7 @@ object NuxModManager {
 
     /** Semua world di saves instance, yang terakhir dimainkan di atas. Tanggal terakhir dimainkan ada di kolom `version`. */
     private fun listWorldItems(context: Context, instance: Instance): List<InstalledModItem> {
-        val savesDir = File(InstanceManager.getInstanceGameDir(context, instance), "saves")
+        val savesDir = File(worldGameDir(context, instance), "saves")
         val dirs = savesDir.listFiles { f -> !f.name.startsWith(".") && WorldInstaller.isWorldDir(f) } ?: return emptyList()
         val format = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM, java.text.DateFormat.SHORT)
         return dirs.map { dir ->
@@ -533,11 +556,10 @@ object NuxModManager {
         fileName: String,
         onProgress: ((statusText: String, current: Int, total: Int) -> Unit)?
     ): Result<String> {
-        if (StarlingEngine.isRust(instance.loader)) return Result.failure(WorldImportException(MSG_WORLD_NO_ENGINE))
         if (!fileName.lowercase().endsWith(".zip")) {
             return Result.failure(IllegalArgumentException("File world harus berformat .zip"))
         }
-        val gameDir = InstanceManager.getInstanceGameDir(context, instance)
+        val gameDir = worldGameDir(context, instance)
         val job = currentCoroutineContext()[Job]
         var tempDir: File? = null
         return try {
@@ -574,7 +596,6 @@ object NuxModManager {
         version: ModrinthVersion,
         onProgress: (statusText: String) -> Unit
     ): Result<List<String>> {
-        if (StarlingEngine.isRust(instance.loader)) return Result.failure(WorldImportException(MSG_WORLD_NO_ENGINE))
         val file = version.files.firstOrNull { it.primary } ?: version.files.firstOrNull()
             ?: return Result.failure(WorldImportException("Versi ini tidak punya berkas untuk diunduh."))
         val fileName = SafePaths.fileName(file.filename)
@@ -590,7 +611,7 @@ object NuxModManager {
         }
         if (file.size > WorldInstaller.MAX_ARCHIVE_BYTES) return Result.failure(WorldImportException(WorldInstaller.MSG_ARCHIVE_TOO_BIG))
 
-        val gameDir = InstanceManager.getInstanceGameDir(context, instance)
+        val gameDir = worldGameDir(context, instance)
         val job = currentCoroutineContext()[Job]
         var tempDir: File? = null
         return try {
@@ -837,8 +858,10 @@ object NuxModManager {
         filterByLoader: Boolean = true,
         source: String = SOURCE_MODRINTH
     ): Result<ModrinthSearchResponse> = withContext(Dispatchers.IO) {
-        // Mesin Rust: Modrinth atau katalog Horizon, tanpa CurseForge dan tanpa saringan versi Minecraft
-        val engineSearch = StarlingEngine.isRust(instance?.loader)
+        // Mesin Rust: Modrinth atau katalog Horizon, tanpa CurseForge dan tanpa saringan versi Minecraft.
+        // World dikecualikan: Rust membaca world Java, jadi katalognya CurseForge seperti di instance Java.
+        val rustWorld = itemType == WorldInstaller.ITEM_TYPE && StarlingEngine.isRust(instance?.loader)
+        val engineSearch = StarlingEngine.isRust(instance?.loader) && !rustWorld
         // Mod untuk mesin Rust selalu dari katalog Horizon; shader dan resource pack dari Horizon bila sumber itu dipilih
         val horizonKind = if (engineSearch && (itemType == HorizonContent.TYPE_MODS || source == SOURCE_HORIZON)) {
             HorizonRegistry.kindFor(itemType)
@@ -856,16 +879,14 @@ object NuxModManager {
                 Result.failure(e)
             }
         }
-        if (itemType == WorldInstaller.ITEM_TYPE && engineSearch) {
-            return@withContext Result.failure(WorldImportException(MSG_WORLD_NO_ENGINE))
-        }
         // World hanya ada di CurseForge (Modrinth tidak punya jenis proyek world)
         if ((source == SOURCE_CURSEFORGE || itemType == WorldInstaller.ITEM_TYPE) && !engineSearch) {
             return@withContext CurseForgeApi.search(
                 queryText = query,
                 itemType = itemType,
                 instance = instance,
-                filterByGameVersion = filterByGameVersion,
+                // Rust memperbarui world lama (1.8 sampai 26.2) sendiri, jadi versi instance tidak menyaring world
+                filterByGameVersion = filterByGameVersion && !rustWorld,
                 page = page,
                 limit = limit,
                 sortIndex = sortIndex,
@@ -1009,7 +1030,8 @@ object NuxModManager {
     ): Result<List<ModrinthVersion>> = withContext(Dispatchers.IO) {
         // Mesin Rust: mod (dan shader/resource pack bila sumbernya Horizon) dari katalog Horizon, versi yang cocok
         // dengan versi game mesin
-        val horizonKind = if (StarlingEngine.isRust(instance?.loader) &&
+        val rustEngine = StarlingEngine.isRust(instance?.loader) && itemType != WorldInstaller.ITEM_TYPE
+        val horizonKind = if (rustEngine &&
             (itemType == HorizonContent.TYPE_MODS || source == SOURCE_HORIZON)
         ) {
             HorizonRegistry.kindFor(itemType)
@@ -1028,12 +1050,14 @@ object NuxModManager {
             }
         }
         // Mesin Rust: semua versi yang punya berkas .zip; yang mencantumkan versi game mesin diurutkan lebih dulu
-        if (StarlingEngine.isRust(instance?.loader)) {
+        if (rustEngine) {
             return@withContext getProjectVersions(projectId)
                 .map { HorizonContent.usableVersions(it, StarlingEngine.SUPPORTED_MC_VERSION) }
         }
         if (CurseForgeMapper.isCurseForgeId(projectId)) {
-            return@withContext CurseForgeApi.compatibleVersions(projectId, instance, itemType, filterByGameVersion)
+            // World untuk Rust: semua versi world boleh, mesin yang memperbaruinya
+            val anyVersion = !filterByGameVersion || (itemType == WorldInstaller.ITEM_TYPE && StarlingEngine.isRust(instance?.loader))
+            return@withContext CurseForgeApi.compatibleVersions(projectId, instance, itemType, !anyVersion)
         }
         val allVersResult = getProjectVersions(projectId)
         if (allVersResult.isFailure) return@withContext allVersResult

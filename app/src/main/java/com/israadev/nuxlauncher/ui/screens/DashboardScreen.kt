@@ -956,6 +956,9 @@ private fun HomeScene(
     var showAddAccount by remember { mutableStateOf(false) }
     var accountToDelete by remember { mutableStateOf<UserAccount?>(null) }
 
+    // Back saat menu akun terbuka: tutup menunya saja. Tanpa ini Back di Home langsung keluar dari launcher.
+    BackHandler(enabled = accountMenuOpen) { accountMenuOpen = false }
+
     Box(modifier = modifier) {
         // Gradien bawah dan kiri: teks putih terbaca di latar terang
         Box(

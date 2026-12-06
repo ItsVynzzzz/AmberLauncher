@@ -85,15 +85,24 @@ internal fun HomeAccountMenu(
                             .clip(RoundedCornerShape(8.dp))
                     )
                     Spacer(modifier = Modifier.width(14.dp))
-                    Text(
-                        text = acc.username,
-                        color = AmberUi.Text,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
+                    // Nama + tipe akun: dua akun boleh sama namanya (mis. Offline dan Ely.by), jadi tipenya
+                    // ditampilkan supaya pengguna tahu mana yang dipilih.
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = acc.username,
+                            color = AmberUi.Text,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 16.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = homeAccountTypeLabel(acc.safeAccountType),
+                            color = AmberUi.TextDim,
+                            fontSize = 12.sp,
+                            maxLines = 1
+                        )
+                    }
                     Box(
                         modifier = Modifier
                             .size(38.dp)
@@ -152,3 +161,9 @@ private fun Modifier.glassOrCard(shape: androidx.compose.ui.graphics.Shape): Mod
             .background(AmberUi.MenuCard, shape)
             .border(1.dp, AmberUi.Outline, shape)
     }
+
+private fun homeAccountTypeLabel(type: String): String = when (type) {
+    "microsoft" -> "Microsoft"
+    "elyby" -> "Ely.by"
+    else -> "Offline"
+}

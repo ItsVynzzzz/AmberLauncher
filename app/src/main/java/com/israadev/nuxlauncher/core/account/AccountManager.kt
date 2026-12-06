@@ -13,6 +13,11 @@ import java.util.UUID
 object AccountManager {
     private val gson = Gson()
 
+    // Akun yang terakhir dipilih pengguna diingat lewat id-nya, jadi tetap sama setelah launcher ditutup,
+    // dibuat ulang, atau dimatikan sistem saat game berjalan (proses game terpisah, RAM HP sering sempit).
+    private const val PREFS_NAME = "amber_account_prefs"
+    private const val KEY_SELECTED_ACCOUNT_ID = "selected_account_id"
+
     // Akun Minecraft (profil pemain di halaman Akun)
     private val _accounts = MutableStateFlow<List<UserAccount>>(emptyList())
     val accounts: StateFlow<List<UserAccount>> = _accounts.asStateFlow()
@@ -25,6 +30,32 @@ object AccountManager {
     }
 
     private var appContext: Context? = null
+
+    private fun loadSelectedAccountId(context: Context): String? {
+        return try {
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .getString(KEY_SELECTED_ACCOUNT_ID, null)
+                ?.takeIf { it.isNotBlank() }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun saveSelectedAccountId(id: String?) {
+        val context = appContext ?: return
+        try {
+            val editor = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
+            if (id.isNullOrBlank()) editor.remove(KEY_SELECTED_ACCOUNT_ID) else editor.putString(KEY_SELECTED_ACCOUNT_ID, id)
+            editor.apply()
+        } catch (_: Exception) {
+        }
+    }
+
+    /** Satu-satunya tempat yang mengganti akun aktif: memperbarui state sekaligus menyimpannya. */
+    private fun setCurrent(account: UserAccount?) {
+        _currentAccount.value = account
+        saveSelectedAccountId(account?.id)
+    }
 
     fun init(context: Context) {
         appContext = context.applicationContext
@@ -54,7 +85,14 @@ object AccountManager {
                 }
 
                 _accounts.value = cleanGameList
-                _currentAccount.value = cleanGameList.firstOrNull()
+                // Urutan pilihan: yang sedang aktif di memori (Activity dibuat ulang tanpa proses mati), lalu yang
+                // tersimpan dari pemakaian terakhir, dan baru yang pertama bila keduanya tidak ada lagi.
+                val inMemoryId = _currentAccount.value?.id
+                val savedId = loadSelectedAccountId(context)
+                val restored = cleanGameList.firstOrNull { inMemoryId != null && it.id == inMemoryId }
+                    ?: cleanGameList.firstOrNull { savedId != null && it.id == savedId }
+                    ?: cleanGameList.firstOrNull()
+                setCurrent(restored)
                 saveGameAccounts(context)
             } catch (e: Exception) {
                 e.printStackTrace()
@@ -82,7 +120,7 @@ object AccountManager {
         list.removeAll { it.id == account.id || (it.username.equals(account.username, ignoreCase = true) && it.safeAccountType == account.safeAccountType) }
         list.add(0, account)
         _accounts.value = list
-        _currentAccount.value = account
+        setCurrent(account)
         saveGameAccounts(context)
     }
 
@@ -101,21 +139,23 @@ object AccountManager {
             (_currentAccount.value?.username?.equals(account.username, ignoreCase = true) == true &&
              _currentAccount.value?.safeAccountType == account.safeAccountType)
         if (isCurrentMatch || _currentAccount.value == null) {
-            _currentAccount.value = account
+            setCurrent(account)
         }
         saveGameAccounts(context)
     }
 
     fun selectAccount(account: UserAccount) {
-        _currentAccount.value = account
+        setCurrent(account)
     }
 
     fun deleteAccount(context: Context, account: UserAccount) {
         val list = _accounts.value.toMutableList()
-        list.removeAll { it.id == account.id || it.username.equals(account.username, ignoreCase = true) }
+        // Cocokkan lewat id saja: dua akun boleh sama namanya (mis. Offline dan Ely.by), dan menghapus satu
+        // tidak boleh ikut menghapus yang lain.
+        list.removeAll { it.id == account.id }
         _accounts.value = list
-        if (_currentAccount.value?.id == account.id || _currentAccount.value?.username.equals(account.username, ignoreCase = true)) {
-            _currentAccount.value = list.firstOrNull()
+        if (_currentAccount.value?.id == account.id) {
+            setCurrent(list.firstOrNull())
         }
         saveGameAccounts(context)
     }

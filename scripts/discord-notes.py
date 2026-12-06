@@ -46,6 +46,10 @@ KIND_COUNT = {
 EMOJI = {"new": "✨", "improve": "🔧", "fix": "🐞"}
 # Pesan Discord sengaja ringkas supaya sekali lihat terbaca di HP: tiap butir hanya judulnya (kalimat pertama,
 # dipotong sebelum titik dua), dan tiap bagian dibatasi. Isi lengkap ada di halaman Release.
+CARD_NAME = {"id": {"rilis": "AmberLauncher %s", "uji": "Build uji %s"},
+             "en": {"rilis": "AmberLauncher %s", "uji": "Test build %s"}}
+CARD_FOOT = {"id": {"rilis": "Rilis", "uji": "Build uji, bukan rilis"},
+             "en": {"rilis": "Release", "uji": "Test build, not a release"}}
 HEAD_LIMIT = 100
 MAX_PER_KIND = {"new": 5, "improve": 3, "fix": 4}
 SUMMARY_FROM = 7        # ringkasan jumlah di paling atas baru muncul bila perubahannya lebih banyak dari ini
@@ -124,6 +128,9 @@ def headline(text, limit=HEAD_LIMIT):
         if after in CLAUSE_STARTERS:
             return head[:comma]
     cut = head[:limit].rsplit(" ", 1)[0].rstrip(",;:- ")
+    if cut.count("(") > cut.count(")"):
+        # Jangan berhenti di dalam tanda kurung yang belum tertutup: buang kurung itu dan isinya
+        cut = cut[:cut.rfind("(")].rstrip(",;:- ")
     return cut + "…"
 
 
@@ -159,10 +166,9 @@ def embed(items, lang, version, jenis, url, commit):
         desc = "**" + (SUMMARY.get(lang) or SUMMARY["en"]) % (total, " · ".join(parts)) + "**\n\n" + desc
     if len(desc) > DESC_LIMIT:
         desc = desc[:DESC_LIMIT].rsplit("\n", 1)[0]
-    if jenis == "rilis":
-        name, foot = "AmberLauncher %s" % version, "Rilis"
-    else:
-        name, foot = "Build uji %s" % version, "Build uji, bukan rilis"
+    names = CARD_NAME.get(lang, CARD_NAME["en"])
+    foots = CARD_FOOT.get(lang, CARD_FOOT["en"])
+    name, foot = names[jenis] % version, foots[jenis]
     if commit:
         foot += " · commit " + commit
     card = {
@@ -184,7 +190,7 @@ def main(argv=None):
     src.add_argument("--added-in", metavar="REV")
     src.add_argument("--since", metavar="TAG", help="kosong = semua catatan")
     ap.add_argument("--entries", default="changelog/entries")
-    ap.add_argument("--lang", default="id")
+    ap.add_argument("--lang", default="en", help="bahasa pesan Discord: en (bawaan) atau id")
     ap.add_argument("--version", default="")
     ap.add_argument("--jenis", choices=["rilis", "uji"], default="uji")
     ap.add_argument("--url", default="")
@@ -194,7 +200,8 @@ def main(argv=None):
     out.add_argument("--commit-message", action="store_true")
     a = ap.parse_args(argv)
 
-    items, title = load(files_for(a), a.lang)
+    # Pesan Discord memakai --lang (bawaan Inggris); judul commit tetap Indonesia seperti judul di catatan
+    items, title = load(files_for(a), "id" if a.commit_message else a.lang)
     if not items:
         print("Tidak ada catatan baru.", file=sys.stderr)
         return EMPTY

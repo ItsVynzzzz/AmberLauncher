@@ -1,0 +1,17 @@
+# judul: Rust: batu asah tidak lagi membuat game macet
+[id]
+~ Mesin Rust: memakai batu asah lalu memilih item tidak lagi membuat server internal crash. Sebelumnya karakter jadi diam di tempat, nama berubah jadi <player>, FPS anjlok, dan dunia kembali ke keadaan sebelum batu asah dipakai.
+[en]
+~ Rust engine: using a grindstone and then selecting an item no longer crashes the internal server. Before, the character got stuck in place, the name changed to <player>, FPS dropped, and the world rolled back to before the grindstone was used.
+[es]
+~ Motor Rust: usar una piedra de afilar y luego seleccionar un objeto ya no bloquea el servidor interno. Antes el personaje se quedaba inmóvil, el nombre cambiaba a <player>, los FPS caían y el mundo volvía al estado previo a usar la piedra de afilar.
+[fil]
+~ Rust engine: hindi na nagka-crash ang internal server kapag gumamit ng grindstone at pumili ng item. Dati, natitigil ang karakter, nagiging <player> ang pangalan, bumabagsak ang FPS, at bumabalik ang mundo sa bago gamitin ang grindstone.
+[pt]
+~ Motor Rust: usar uma pedra de amolar e depois selecionar um item não derruba mais o servidor interno. Antes o personagem ficava parado, o nome virava <player>, o FPS despencava e o mundo voltava ao estado anterior ao uso da pedra de amolar.
+[th]
+~ เอนจิน Rust: การใช้หินลับมีดแล้วเลือกไอเทมจะไม่ทำให้เซิร์ฟเวอร์ภายในล่มอีกต่อไป เดิมตัวละครจะค้างอยู่กับที่ ชื่อเปลี่ยนเป็น <player> FPS ตกลงมาก และโลกย้อนกลับไปก่อนใช้หินลับมีด
+[vi]
+~ Công cụ Rust: dùng bàn mài rồi chọn vật phẩm không còn làm máy chủ nội bộ sập nữa. Trước đây nhân vật bị đứng yên, tên đổi thành <player>, FPS tụt mạnh và thế giới quay về trạng thái trước khi dùng bàn mài.
+[zh]
+~ Rust 引擎：使用砂轮后选择物品不再导致内部服务器崩溃。此前角色会卡住不动，名字变成 <player>，帧率骤降，世界还会回到使用砂轮之前的状态。

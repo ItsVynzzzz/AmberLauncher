@@ -56,6 +56,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
 | 0011 | buka batas FPS (opsional, env `FIBRUS_UNLOCK_FPS`) |
 | 0012 | dok editor kontrol, makro, Keluar dari game menyimpan dunia |
 | 0013 | nama yang tampil: Rust |
+| 0014 | batu asah tidak lagi membuat server internal crash |
 
 Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
 

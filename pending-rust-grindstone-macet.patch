@@ -1,0 +1,66 @@
+diff --git a/changelog/entries/20261207-rust-grindstone-macet.txt b/changelog/entries/20261207-rust-grindstone-macet.txt
+new file mode 100644
+index 0000000..e5a4d6e
+--- /dev/null
++++ b/changelog/entries/20261207-rust-grindstone-macet.txt
+@@ -0,0 +1,17 @@
++# judul: Rust: batu asah tidak lagi membuat game macet
++[id]
++~ Mesin Rust: memakai batu asah lalu memilih item tidak lagi membuat server internal crash. Sebelumnya karakter jadi diam di tempat, nama berubah jadi <player>, FPS anjlok, dan dunia kembali ke keadaan sebelum batu asah dipakai.
++[en]
++~ Rust engine: using a grindstone and then selecting an item no longer crashes the internal server. Before, the character got stuck in place, the name changed to <player>, FPS dropped, and the world rolled back to before the grindstone was used.
++[es]
++~ Motor Rust: usar una piedra de afilar y luego seleccionar un objeto ya no bloquea el servidor interno. Antes el personaje se quedaba inmóvil, el nombre cambiaba a <player>, los FPS caían y el mundo volvía al estado previo a usar la piedra de afilar.
++[fil]
++~ Rust engine: hindi na nagka-crash ang internal server kapag gumamit ng grindstone at pumili ng item. Dati, natitigil ang karakter, nagiging <player> ang pangalan, bumabagsak ang FPS, at bumabalik ang mundo sa bago gamitin ang grindstone.
++[pt]
++~ Motor Rust: usar uma pedra de amolar e depois selecionar um item não derruba mais o servidor interno. Antes o personagem ficava parado, o nome virava <player>, o FPS despencava e o mundo voltava ao estado anterior ao uso da pedra de amolar.
++[th]
++~ เอนจิน Rust: การใช้หินลับมีดแล้วเลือกไอเทมจะไม่ทำให้เซิร์ฟเวอร์ภายในล่มอีกต่อไป เดิมตัวละครจะค้างอยู่กับที่ ชื่อเปลี่ยนเป็น <player> FPS ตกลงมาก และโลกย้อนกลับไปก่อนใช้หินลับมีด
++[vi]
++~ Công cụ Rust: dùng bàn mài rồi chọn vật phẩm không còn làm máy chủ nội bộ sập nữa. Trước đây nhân vật bị đứng yên, tên đổi thành <player>, FPS tụt mạnh và thế giới quay về trạng thái trước khi dùng bàn mài.
++[zh]
++~ Rust 引擎：使用砂轮后选择物品不再导致内部服务器崩溃。此前角色会卡住不动，名字变成 <player>，帧率骤降，世界还会回到使用砂轮之前的状态。
+diff --git a/docs/rust-engine.md b/docs/rust-engine.md
+index 77df389..18ec93a 100644
+--- a/docs/rust-engine.md
++++ b/docs/rust-engine.md
+@@ -56,6 +56,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
+ | 0011 | buka batas FPS (opsional, env `FIBRUS_UNLOCK_FPS`) |
+ | 0012 | dok editor kontrol, makro, Keluar dari game menyimpan dunia |
+ | 0013 | nama yang tampil: Rust |
++| 0014 | batu asah tidak lagi membuat server internal crash |
+ 
+ Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
+ 
+diff --git a/third_party/horizon-patches/amber7/0014-amber-grindstone-data.diff b/third_party/horizon-patches/amber7/0014-amber-grindstone-data.diff
+new file mode 100644
+index 0000000..f57c819
+--- /dev/null
++++ b/third_party/horizon-patches/amber7/0014-amber-grindstone-data.diff
+@@ -0,0 +1,23 @@
++diff --git a/crates/horizon-client/src/game/lan_stations.rs b/crates/horizon-client/src/game/lan_stations.rs
++index b18a64b..a133968 100644
++--- a/crates/horizon-client/src/game/lan_stations.rs
+++++ b/crates/horizon-client/src/game/lan_stations.rs
++@@ -136,7 +136,8 @@ impl Game<'_> {
++             };
++             let before = result_slot.map(|r| {
++                 let slots: Vec<_> = (0..=r).map(|s| gs.menu.slot(s).cloned()).collect();
++-                (slots, gs.menu.data[0])
+++                // The grindstone has no data slots: `data` is empty there.
+++                (slots, gs.menu.data.first().copied())
++             });
++             let mut undo = None;
++             let hook = gs.menu.anvil_hook;
++@@ -168,7 +169,7 @@ impl Game<'_> {
++             // A cancelled take runs no createResult: the inputs are untouched.
++             let recomputed = !cancelled
++                 && before.is_some_and(|(slots, cost)| {
++-                    cost != gs.menu.data[0]
+++                    cost != gs.menu.data.first().copied()
++                         || slots
++                             .iter()
++                             .enumerate()
+
+# FIN part=1/1 files=3

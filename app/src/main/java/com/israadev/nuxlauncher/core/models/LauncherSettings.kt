@@ -186,6 +186,16 @@ data class LauncherSettings(
     val desktopHiddenIcons: List<String> = emptyList(),
     val desktopWidgets: List<DesktopWidgetItem> = emptyList(),
 
+    // Taskbar Mode Desktop (diubah dari panel Personalisasi di taskbar). Tinggi dalam dp (40..64, kelipatan 4).
+    // desktopBarCenter: tombol Mulai dan pintasan di tengah taskbar (hanya di layar lebar). desktopBarFloating: taskbar
+    // jadi pil melayang dengan jarak ke tepi layar. Tiga yang terakhir menampilkan atau menyembunyikan isi baki kanan.
+    val desktopBarHeight: Int = 48,
+    val desktopBarCenter: Boolean = false,
+    val desktopBarFloating: Boolean = false,
+    val desktopShowRam: Boolean = true,
+    val desktopShowBattery: Boolean = true,
+    val desktopShowClock: Boolean = true,
+
     // Mode streamer: overlay (teks, gambar, link dengan kode QR, timer, overlay web) di atas game, dinyalakan dan
     // dimatikan lewat panel kiri di menu dalam game. Bawaan mati. Daftar overlay diatur di Pengaturan > Game > Rekam & Streamer.
     val streamerMode: Boolean = false,

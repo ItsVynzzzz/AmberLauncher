@@ -133,6 +133,7 @@ import androidx.compose.ui.unit.round
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.israadev.nuxlauncher.core.desktop.Cell
+import com.israadev.nuxlauncher.core.desktop.DesktopBar
 import com.israadev.nuxlauncher.core.desktop.DesktopGrid
 import com.israadev.nuxlauncher.core.desktop.DesktopIconPos
 import com.israadev.nuxlauncher.core.desktop.DesktopWidgetItem
@@ -192,7 +193,6 @@ import kotlinx.coroutines.withContext
 private val DesktopCellW = 88.dp
 private val DesktopCellH = 94.dp
 private val DesktopPad = 12.dp
-private val TaskbarHeight = 48.dp
 private val MenuWidth = 224.dp
 private val MenuItemHeight = 36.dp
 private val MenuSeparatorHeight = 9.dp
@@ -217,6 +217,21 @@ private data class LayoutState(
 )
 
 private fun LauncherSettings.layoutState() = LayoutState(desktopIcons, desktopHiddenIcons, desktopWidgets)
+
+/** Pilihan taskbar yang diamati desktop (hanya bidang setelan ini, jadi setelan lain tidak menyusun ulang taskbar). */
+private data class BarState(
+    val height: Int,
+    val center: Boolean,
+    val floating: Boolean,
+    val ram: Boolean,
+    val battery: Boolean,
+    val clock: Boolean
+)
+
+private fun LauncherSettings.barState() = BarState(
+    DesktopBar.height(desktopBarHeight), desktopBarCenter, desktopBarFloating,
+    desktopShowRam, desktopShowBattery, desktopShowClock
+)
 
 /** Aksi menu yang mengubah tata letak, disiapkan DesktopScreen supaya buildMenuEntries tidak perlu tahu cara menyimpannya. */
 private class LayoutActions(
@@ -296,6 +311,10 @@ fun DesktopScreen(
     var layout by remember { mutableStateOf(SettingsManager.settings.value.layoutState()) }
     LaunchedEffect(Unit) {
         SettingsManager.settings.map { it.layoutState() }.distinctUntilChanged().collect { layout = it }
+    }
+    var bar by remember { mutableStateOf(SettingsManager.settings.value.barState()) }
+    LaunchedEffect(Unit) {
+        SettingsManager.settings.map { it.barState() }.distinctUntilChanged().collect { bar = it }
     }
     fun commit(
         icons: List<DesktopIconPos> = layout.icons,
@@ -453,7 +472,10 @@ fun DesktopScreen(
         val baseCellW = with(density) { DesktopCellW.toPx() }
         val baseCellH = with(density) { DesktopCellH.toPx() }
         val pad = with(density) { DesktopPad.toPx() }
-        val taskbarPx = with(density) { TaskbarHeight.toPx() }
+        // Taskbar mengambil tinggi (dan jarak bawah bila melayang) dari layar; area ikon dan widget dihitung dari sisanya.
+        val barReserved = DesktopBar.reserved(bar.height, bar.floating).dp
+        val taskbarPx = with(density) { barReserved.toPx() }
+        val centerBar = DesktopBar.canCenter(bar.center, with(density) { screenW.toDp() }.value)
         val insetStartPx = with(density) { startInset.toPx() }
         val insetEndPx = with(density) { endInset.toPx() }
         val availW = screenW - insetStartPx - insetEndPx - pad * 2f
@@ -845,6 +867,8 @@ fun DesktopScreen(
         Taskbar(
             startInset = startInset,
             endInset = endInset,
+            bar = bar,
+            centerBar = centerBar,
             startOpen = startOpen,
             clockOpen = clockOpen,
             themeOpen = themeOpen,
@@ -899,7 +923,15 @@ fun DesktopScreen(
                 origin = TransformOrigin(0f, 1f),
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = startInset + 8.dp, bottom = TaskbarHeight + 8.dp)
+                    .padding(
+                        // Taskbar di tengah: menu terbuka tepat di atas tombol Mulai, bukan di tepi kiri layar.
+                        start = if (centerBar) {
+                            maxOf(startInset + 8.dp, with(density) { (bounds.startButton?.left ?: 0f).toDp() })
+                        } else {
+                            startInset + 8.dp
+                        },
+                        bottom = barReserved + 8.dp
+                    )
             ) {
                 StartMenu(
                     instances = ordered,
@@ -926,20 +958,22 @@ fun DesktopScreen(
                 origin = TransformOrigin(1f, 1f),
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(end = endInset + 8.dp, bottom = TaskbarHeight + 8.dp)
+                    .padding(end = endInset + 8.dp, bottom = barReserved + 8.dp)
             ) {
                 ClockFlyout(modifier = Modifier.onGloballyPositioned { bounds.clock = it.boundsInRoot() })
             }
         }
 
-        // Panel Tema: tumbuh ke atas dari taskbar dan menempel di atasnya (tanpa celah), di dekat tombolnya di baki kanan.
+        // Panel Personalisasi: tumbuh ke atas dari taskbar dan menempel di atasnya (tanpa celah; bila taskbar melayang, dengan
+        // jarak), di dekat tombolnya di baki kanan.
         if (themeOpen) {
             ExpandUp(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
-                    .padding(end = endInset + 8.dp, bottom = TaskbarHeight)
+                    .padding(end = endInset + 8.dp, bottom = if (bar.floating) barReserved + 8.dp else barReserved)
             ) {
                 ThemeFlyout(
+                    attached = !bar.floating,
                     width = minOf(ThemeFlyoutWidth, with(density) { screenW.toDp() } - startInset - endInset - 16.dp),
                     maxHeight = with(density) { (screenH - taskbarPx).toDp() } - 16.dp,
                     modifier = Modifier.onGloballyPositioned { bounds.theme = it.boundsInRoot() }
@@ -1545,6 +1579,8 @@ private fun MenuRow(item: MenuItem, onClick: () -> Unit) {
 private fun Taskbar(
     startInset: Dp,
     endInset: Dp,
+    bar: BarState,
+    centerBar: Boolean,
     startOpen: Boolean,
     clockOpen: Boolean,
     themeOpen: Boolean,
@@ -1564,61 +1600,103 @@ private fun Taskbar(
     onThemeBounds: (Rect) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
-    val freeRamMb = rememberDesktopFreeRamMb()
-    val battery = rememberBattery()
-    val now = rememberNowMinute()
-    val clock = remember(now) { timeText(context, now) }
-    val date = remember(now) { shortDate(now) }
     val edge = AmberUi.HomeGlassEdge
     // Gaya Liquid Glass: taskbar jadi kaca yang tembus ke wallpaper, sama dengan menu Mulai dan jendela. Gaya lain
     // (atau Android di bawah 12) tetap memakai isian polos dengan garis tipis di atas.
     val liquidBar = AmberUi.style == AmberStyle.LIQUID &&
         LocalGlassBackdrop.current != null &&
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    Row(
+    // Melayang: pil bersudut bulat dengan jarak ke tepi layar. Biasa: selebar layar dan menempel di bawah.
+    val floating = bar.floating
+    val shape = if (floating) RoundedCornerShape(18.dp) else RectangleShape
+    Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(TaskbarHeight)
+            .height(DesktopBar.reserved(bar.height, floating).dp)
             .then(
-                if (liquidBar) {
-                    Modifier.amberGlass(RectangleShape, AmberGlassKind.Home)
+                if (floating) {
+                    Modifier
+                        .padding(start = startInset + 8.dp, end = endInset + 8.dp, bottom = DesktopBar.FLOAT_MARGIN.dp)
+                        .clip(shape)
                 } else {
                     Modifier
+                }
+            )
+            .then(
+                when {
+                    liquidBar -> Modifier.amberGlass(shape, AmberGlassKind.Home)
+                    floating -> Modifier.background(AmberUi.HomeGlass, shape).border(1.dp, edge, shape)
+                    else -> Modifier
                         .background(AmberUi.HomeGlass)
                         .drawBehind { drawLine(edge, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }
                 }
             )
             .blockPointer()
-            .padding(start = startInset + 8.dp, end = endInset + 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(2.dp)
+            .padding(
+                start = if (floating) 8.dp else startInset + 8.dp,
+                end = if (floating) 8.dp else endInset + 8.dp
+            )
     ) {
-        TaskbarButton(
-            active = startOpen,
-            description = "Menu mulai",
-            onClick = onStart,
-            modifier = Modifier.onGloballyPositioned { onStartBounds(it.boundsInRoot()) }
-        ) { GemMark(Modifier.size(22.dp)) }
-        Box(
-            Modifier
-                .padding(horizontal = 6.dp)
-                .width(1.dp)
-                .height(22.dp)
-                .background(AmberUi.Border)
-        )
-        TaskbarButton(active = false, description = "Mod", onClick = onMods) { TaskbarIcon(Icons.Outlined.Extension) }
-        TaskbarButton(active = false, description = "Akun", onClick = onAccounts) { TaskbarIcon(Icons.Outlined.Person) }
-        TaskbarButton(active = terminalOpen, description = "Terminal", onClick = onTerminal) { TaskbarIcon(TerminalIcon) }
-
-        Spacer(Modifier.weight(1f))
-
-        // Baki kanan: RAM bebas (klik untuk membuka Pengelola Tugas), baterai, Pengaturan, jam.
+        // Tombol Mulai dan pintasan: di kiri, atau di tengah bila diminta dan layarnya cukup lebar.
         Row(
-            modifier = Modifier.padding(end = 6.dp),
+            modifier = Modifier.align(if (centerBar) Alignment.Center else Alignment.CenterStart),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(2.dp)
         ) {
+            TaskbarButton(
+                active = startOpen,
+                description = "Menu mulai",
+                onClick = onStart,
+                modifier = Modifier.onGloballyPositioned { onStartBounds(it.boundsInRoot()) }
+            ) { GemMark(Modifier.size(22.dp)) }
+            Box(
+                Modifier
+                    .padding(horizontal = 6.dp)
+                    .width(1.dp)
+                    .height(22.dp)
+                    .background(AmberUi.Border)
+            )
+            TaskbarButton(active = false, description = "Mod", onClick = onMods) { TaskbarIcon(Icons.Outlined.Extension) }
+            TaskbarButton(active = false, description = "Akun", onClick = onAccounts) { TaskbarIcon(Icons.Outlined.Person) }
+            TaskbarButton(active = terminalOpen, description = "Terminal", onClick = onTerminal) { TaskbarIcon(TerminalIcon) }
+        }
+
+        // Baki kanan: RAM bebas (klik untuk membuka Pengelola Tugas), baterai, Personalisasi, Pengaturan, jam.
+        // RAM, baterai, dan jam bisa disembunyikan; yang disembunyikan juga berhenti membaca datanya.
+        Row(
+            modifier = Modifier.align(Alignment.CenterEnd),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            if (bar.ram || bar.battery) {
+                TrayStatus(showRam = bar.ram, showBattery = bar.battery, taskOpen = taskOpen, onTaskManager = onTaskManager)
+            }
+            TaskbarButton(
+                active = themeOpen,
+                description = "Personalisasi",
+                onClick = onTheme,
+                modifier = Modifier.onGloballyPositioned { onThemeBounds(it.boundsInRoot()) }
+            ) { TaskbarIcon(Icons.Outlined.Palette) }
+            TaskbarButton(active = settingsOpen, description = "Pengaturan", onClick = onSettings) {
+                TaskbarIcon(Icons.Outlined.Settings)
+            }
+            if (bar.clock) {
+                ClockTray(active = clockOpen, onClick = onClock, onBounds = onClockBounds)
+            }
+        }
+    }
+}
+
+/** RAM bebas dan baterai di baki. Datanya hanya dibaca selama bagian itu tampil. */
+@Composable
+private fun TrayStatus(showRam: Boolean, showBattery: Boolean, taskOpen: Boolean, onTaskManager: () -> Unit) {
+    Row(
+        modifier = Modifier.padding(end = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        if (showRam) {
+            val freeRamMb = rememberDesktopFreeRamMb()
             val level = HomeInfo.ramLevel(freeRamMb)
             val ramTint = when (level) {
                 2 -> Color.White.copy(alpha = 0.85f)
@@ -1630,6 +1708,9 @@ private fun Taskbar(
                 Spacer(Modifier.width(4.dp))
                 Text(text = gbText(freeRamMb), color = ramTint, fontSize = 12.sp, maxLines = 1)
             }
+        }
+        if (showBattery) {
+            val battery = rememberBattery()
             if (battery.percent >= 0) {
                 Row(
                     modifier = Modifier.padding(horizontal = 6.dp),
@@ -1641,23 +1722,23 @@ private fun Taskbar(
                 }
             }
         }
-        TaskbarButton(
-            active = themeOpen,
-            description = "Tema",
-            onClick = onTheme,
-            modifier = Modifier.onGloballyPositioned { onThemeBounds(it.boundsInRoot()) }
-        ) { TaskbarIcon(Icons.Outlined.Palette) }
-        TaskbarButton(active = settingsOpen, description = "Pengaturan", onClick = onSettings) {
-            TaskbarIcon(Icons.Outlined.Settings)
-        }
-        ClockButton(
-            active = clockOpen,
-            time = clock,
-            date = date,
-            onClick = onClock,
-            modifier = Modifier.onGloballyPositioned { onClockBounds(it.boundsInRoot()) }
-        )
     }
+}
+
+/** Jam dan tanggal di ujung kanan. Pembaruan tiap menit hanya menyusun ulang bagian ini, bukan seluruh taskbar. */
+@Composable
+private fun ClockTray(active: Boolean, onClick: () -> Unit, onBounds: (Rect) -> Unit) {
+    val context = LocalContext.current
+    val now = rememberNowMinute()
+    val clock = remember(now) { timeText(context, now) }
+    val date = remember(now) { shortDate(now) }
+    ClockButton(
+        active = active,
+        time = clock,
+        date = date,
+        onClick = onClick,
+        modifier = Modifier.onGloballyPositioned { onBounds(it.boundsInRoot()) }
+    )
 }
 
 /** Tombol selebar isinya di baki taskbar (angka RAM): sorot saat disentuh mouse, garis kecil saat jendelanya terbuka. */

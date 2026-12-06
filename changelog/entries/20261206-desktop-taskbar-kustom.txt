@@ -1,0 +1,33 @@
+# judul: Mode Desktop: taskbar bisa dikustomisasi (tinggi, tengah, melayang, isi baki)
+[id]
++ Panel di taskbar Mode Desktop kini bernama Personalisasi dan punya dua tab: Tema dan Taskbar. Di tab Taskbar kamu bisa mengatur tinggi taskbar, menaruh tombol Mulai dan pintasan di kiri atau di tengah (seperti Windows 11), dan membuat taskbar melayang seperti pil dengan jarak ke tepi layar.
++ RAM, baterai, dan jam di baki taskbar kini bisa disembunyikan satu per satu untuk taskbar yang lebih bersih. Bagian yang disembunyikan juga berhenti membaca datanya, jadi sedikit lebih hemat. Pengelola Tugas tetap bisa dibuka dari menu Mulai.
+~ Area ikon dan widget otomatis menyesuaikan tinggi taskbar yang dipilih. Posisi tombol di tengah hanya berlaku di layar yang cukup lebar; di layar sempit tombol tetap di kiri.
+[en]
++ The panel on the Desktop Mode taskbar is now called Personalization and has two tabs: Theme and Taskbar. On the Taskbar tab you can set the taskbar height, put the Start button and shortcuts on the left or in the center (like Windows 11), and make the taskbar float like a pill with a gap from the screen edge.
++ RAM, battery and clock in the taskbar tray can now be hidden one by one for a cleaner taskbar. Hidden parts also stop reading their data, so it is slightly lighter. Task Manager can still be opened from the Start menu.
+~ The icon and widget area now follows the chosen taskbar height automatically. Centered buttons only apply on screens wide enough; on narrow screens the buttons stay on the left.
+[es]
++ El panel de la barra de tareas del Modo Escritorio ahora se llama Personalización y tiene dos pestañas: Tema y Barra de tareas. En la pestaña Barra de tareas puedes ajustar su altura, poner el botón Inicio y los accesos a la izquierda o al centro (como en Windows 11) y hacer que la barra flote como una píldora con separación del borde de la pantalla.
++ La RAM, la batería y el reloj de la bandeja ahora se pueden ocultar uno por uno para una barra más limpia. Lo que se oculta también deja de leer sus datos, así que es un poco más ligero. El Administrador de tareas se sigue abriendo desde el menú Inicio.
+~ El área de iconos y widgets se ajusta sola a la altura elegida. Los botones centrados solo se aplican en pantallas lo bastante anchas; en pantallas estrechas se quedan a la izquierda.
+[fil]
++ Ang panel sa taskbar ng Desktop Mode ay tinatawag nang Personalisasyon at may dalawang tab: Tema at Taskbar. Sa tab na Taskbar, maaari mong itakda ang taas ng taskbar, ilagay ang Start button at mga shortcut sa kaliwa o sa gitna (tulad ng Windows 11), at gawing lumulutang na pill ang taskbar na may agwat sa gilid ng screen.
++ Maaari nang itago nang isa-isa ang RAM, baterya, at orasan sa tray ng taskbar para mas malinis ang taskbar. Humihinto rin ang pagbabasa ng datos ng mga nakatagong bahagi, kaya medyo mas magaan. Mabubuksan pa rin ang Task Manager mula sa Start menu.
+~ Awtomatikong sumusunod ang lugar ng mga icon at widget sa napiling taas ng taskbar. Ang mga button sa gitna ay para lang sa sapat na lapad na screen; sa makitid na screen, nananatili ang mga button sa kaliwa.
+[pt]
++ O painel da barra de tarefas do Modo Desktop agora se chama Personalização e tem duas abas: Tema e Barra de tarefas. Na aba Barra de tarefas você ajusta a altura, coloca o botão Iniciar e os atalhos à esquerda ou no centro (como no Windows 11) e faz a barra flutuar como uma pílula, com espaço da borda da tela.
++ RAM, bateria e relógio da bandeja agora podem ser ocultados um a um para uma barra mais limpa. O que fica oculto também para de ler seus dados, então fica um pouco mais leve. O Gerenciador de Tarefas continua acessível pelo menu Iniciar.
+~ A área de ícones e widgets acompanha automaticamente a altura escolhida. Botões centralizados só valem em telas largas o bastante; em telas estreitas os botões ficam à esquerda.
+[th]
++ แผงบนแถบงานของโหมดเดสก์ท็อปเปลี่ยนชื่อเป็นปรับแต่งและมีสองแท็บ คือ ธีม และ แถบงาน ในแท็บแถบงานคุณตั้งความสูงของแถบงานได้ วางปุ่มเริ่มและทางลัดไว้ซ้ายหรือกึ่งกลาง (เหมือน Windows 11) และทำให้แถบงานลอยเป็นรูปแคปซูลที่มีช่องว่างจากขอบหน้าจอ
++ ตอนนี้ซ่อน RAM แบตเตอรี่ และนาฬิกาในถาดของแถบงานได้ทีละอย่างเพื่อให้แถบงานสะอาดขึ้น ส่วนที่ซ่อนจะหยุดอ่านข้อมูลด้วย จึงเบาขึ้นเล็กน้อย ยังเปิดตัวจัดการงานได้จากเมนูเริ่ม
+~ พื้นที่ไอคอนและวิดเจ็ตปรับตามความสูงแถบงานที่เลือกโดยอัตโนมัติ การวางปุ่มกึ่งกลางใช้ได้เฉพาะหน้าจอที่กว้างพอ ในหน้าจอแคบปุ่มจะอยู่ทางซ้าย
+[vi]
++ Bảng trên thanh tác vụ của Chế độ Desktop giờ có tên là Cá nhân hóa và có hai tab: Chủ đề và Thanh tác vụ. Ở tab Thanh tác vụ, bạn chỉnh được chiều cao thanh tác vụ, đặt nút Bắt đầu và lối tắt ở bên trái hoặc ở giữa (như Windows 11), và làm thanh tác vụ nổi như viên thuốc có khoảng cách với mép màn hình.
++ RAM, pin và đồng hồ ở khay thanh tác vụ giờ có thể ẩn từng thứ để thanh gọn hơn. Phần bị ẩn cũng ngừng đọc dữ liệu nên nhẹ hơn một chút. Vẫn mở được Trình quản lý tác vụ từ menu Bắt đầu.
+~ Vùng biểu tượng và widget tự điều chỉnh theo chiều cao thanh tác vụ đã chọn. Đặt nút ở giữa chỉ áp dụng trên màn hình đủ rộng; màn hình hẹp thì các nút vẫn ở bên trái.
+[zh]
++ 桌面模式任务栏上的面板现在叫“个性化”，分为“主题”和“任务栏”两个标签。在“任务栏”标签里，可以设置任务栏高度，把开始按钮和快捷方式放在左侧或居中（像 Windows 11），还能让任务栏像药丸一样悬浮，与屏幕边缘留出间距。
++ 任务栏托盘里的内存、电量和时钟现在可以逐项隐藏，让任务栏更简洁。被隐藏的部分也会停止读取数据，所以稍微更省资源。任务管理器仍可从开始菜单打开。
+~ 图标和小部件区域会自动跟随所选的任务栏高度。居中摆放只在足够宽的屏幕上生效；窄屏幕上按钮仍在左侧。

@@ -144,6 +144,10 @@ object HorizonMods {
             "Lirik lagu yang sedang diputar di HP, tampil di layar game dalam banyak gaya: dengan atau tanpa latar, ukuran dan warna bebas, sampai kolase kata acak. Mendeteksi lagu lewat siaran pemutar musik, tanpa izin apa pun (Spotify perlu Device Broadcast Status; lihat Pengaturan > Rust > Lirik). Pengaturannya ada di Options > Mods dalam game."
         ),
         Bundled(
+            "amber_minimap", "Amber Minimap",
+            "Peta kecil di sudut layar: warna tanah di sekitarmu seperti peta item di game, dengan panah posisi, penanda utara, dan koordinat. Sudut, ukuran, jarak, putar mengikuti arah pandang, dan bentuknya diatur di Options > Mods dalam game."
+        ),
+        Bundled(
             "litematica", "Litematica",
             "Mod komunitas (port Horizon). Pengaturannya ada di Options > Mods dalam game."
         ),

@@ -1,0 +1,5 @@
+# judul: Mod Amber Minimap: peta kecil di layar untuk instance Rust
+[id]
++ Instance Rust kini punya minimap: mod Amber Minimap menampilkan peta kecil tanah di sekitarmu di sudut layar, dengan panah posisi, penanda utara, dan koordinat. Mati sampai dihidupkan di layar Mod.
+[en]
++ Rust instances now have a minimap: the Amber Minimap mod shows a small map of the ground around you in a corner of the screen, with a position arrow, a north mark and coordinates. It is off until you turn it on in the Mods screen.

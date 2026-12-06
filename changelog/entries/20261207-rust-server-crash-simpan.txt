@@ -1,0 +1,17 @@
+# judul: Rust: dunia tetap tersimpan kalau server game crash
+[id]
+! Mesin Rust: kalau server dalam game crash, dunia dan pemain kini tetap disimpan, tidak lagi kembali ke simpanan lama.
+[en]
+! Rust engine: if the in-game server crashes, the world and players are now still saved instead of rolling back to the older save.
+[es]
+! Motor Rust: si el servidor del juego falla, el mundo y los jugadores ahora se guardan en lugar de volver a un guardado anterior.
+[fil]
+! Rust engine: kung mag-crash ang server sa loob ng laro, naise-save pa rin ang mundo at mga manlalaro, hindi na bumabalik sa lumang save.
+[pt]
+! Motor Rust: se o servidor do jogo travar, o mundo e os jogadores agora são salvos em vez de voltar a um salvamento antigo.
+[th]
+! เอนจิน Rust: หากเซิร์ฟเวอร์ในเกมล่ม โลกและผู้เล่นจะยังถูกบันทึก ไม่ย้อนกลับไปเป็นเซฟเก่าอีกต่อไป
+[vi]
+! Công cụ Rust: nếu máy chủ trong game gặp sự cố, thế giới và người chơi vẫn được lưu, không còn quay về bản lưu cũ.
+[zh]
+! Rust 引擎：游戏内服务器崩溃时，世界和玩家现在仍会被保存，不再回档到旧存档。

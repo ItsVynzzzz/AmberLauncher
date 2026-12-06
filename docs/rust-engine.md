@@ -57,6 +57,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
 | 0012 | dok editor kontrol, makro, Keluar dari game menyimpan dunia |
 | 0013 | nama yang tampil: Rust |
 | 0014 | batu asah tidak lagi membuat server internal crash |
+| 0015 | server internal yang crash menyimpan dunia dan pemain dulu |
 
 Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
 

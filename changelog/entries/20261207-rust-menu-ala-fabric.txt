@@ -1,0 +1,33 @@
+# judul: Rust: menu ala Minecraft/Fabric dengan layar Mods mirip Mod Menu
+[id]
++ Mesin Rust: tombol Mods di layar judul (menggantikan Realms) dan di menu jeda (menggantikan Report Bugs) langsung membuka daftar mod, seperti Mod Menu di Fabric.
+~ Mesin Rust: layar Mods berisi daftar mod yang bisa dicari di kiri, dan di kanan detail mod dengan tombol Configure... serta saklar aktif/nonaktif. Pengaturan Horizon ada di entri Horizon.
+~ Mesin Rust: Options kembali memakai susunan Minecraft biasa, tanpa tombol Horizon Settings dan Mods tambahan.
+[en]
++ Rust engine: a Mods button on the title screen (replacing Realms) and on the pause menu (replacing Report Bugs) opens the mod list directly, like Mod Menu on Fabric.
+~ Rust engine: the Mods screen shows a searchable mod list on the left and the picked mod's details on the right, with a Configure... button and an on/off switch. Horizon's settings are under the Horizon entry.
+~ Rust engine: Options is back to the regular Minecraft layout, without the extra Horizon Settings and Mods buttons.
+[es]
++ Motor Rust: un botón Mods en la pantalla de título (en lugar de Realms) y en el menú de pausa (en lugar de Report Bugs) abre la lista de mods directamente, como Mod Menu en Fabric.
+~ Motor Rust: la pantalla Mods muestra a la izquierda una lista de mods con búsqueda y a la derecha los detalles del mod elegido, con un botón Configure... y un interruptor de activar/desactivar. Los ajustes de Horizon están en la entrada Horizon.
+~ Motor Rust: Opciones vuelve a la disposición normal de Minecraft, sin los botones extra Horizon Settings y Mods.
+[fil]
++ Rust engine: ang Mods button sa title screen (kapalit ng Realms) at sa pause menu (kapalit ng Report Bugs) ay direktang nagbubukas ng listahan ng mod, tulad ng Mod Menu sa Fabric.
+~ Rust engine: ipinapakita ng Mods screen sa kaliwa ang listahan ng mod na may search, at sa kanan ang detalye ng napiling mod, kasama ang Configure... button at on/off switch. Nasa entry na Horizon ang mga setting ng Horizon.
+~ Rust engine: bumalik ang Options sa karaniwang layout ng Minecraft, walang dagdag na Horizon Settings at Mods button.
+[pt]
++ Motor Rust: um botão Mods na tela de título (no lugar de Realms) e no menu de pausa (no lugar de Report Bugs) abre direto a lista de mods, como o Mod Menu no Fabric.
+~ Motor Rust: a tela Mods mostra à esquerda uma lista de mods com busca e à direita os detalhes do mod escolhido, com um botão Configure... e um interruptor de ligar/desligar. As configurações do Horizon ficam na entrada Horizon.
+~ Motor Rust: Opções volta ao layout normal do Minecraft, sem os botões extras Horizon Settings e Mods.
+[th]
++ เอนจิน Rust: ปุ่ม Mods บนหน้าจอชื่อเกม (แทน Realms) และในเมนูหยุดเกม (แทน Report Bugs) เปิดรายการม็อดได้ทันที เหมือน Mod Menu ใน Fabric
+~ เอนจิน Rust: หน้าจอ Mods แสดงรายการม็อดที่ค้นหาได้ทางซ้าย และรายละเอียดของม็อดที่เลือกทางขวา พร้อมปุ่ม Configure... และสวิตช์เปิด/ปิด การตั้งค่าของ Horizon อยู่ในรายการ Horizon
+~ เอนจิน Rust: ตัวเลือกกลับมาใช้หน้าตาแบบ Minecraft ปกติ ไม่มีปุ่ม Horizon Settings และ Mods เพิ่มเข้ามาอีก
+[vi]
++ Công cụ Rust: nút Mods ở màn hình chính (thay cho Realms) và trong menu tạm dừng (thay cho Report Bugs) mở thẳng danh sách mod, giống Mod Menu trên Fabric.
+~ Công cụ Rust: màn hình Mods hiển thị danh sách mod có thể tìm kiếm ở bên trái và chi tiết mod đang chọn ở bên phải, kèm nút Configure... và công tắc bật/tắt. Cài đặt của Horizon nằm ở mục Horizon.
+~ Công cụ Rust: Tùy chọn trở lại bố cục Minecraft thông thường, không còn các nút Horizon Settings và Mods thêm vào.
+[zh]
++ Rust 引擎：标题界面（取代 Realms）和暂停菜单（取代 Report Bugs）新增 Mods 按钮，可直接打开模组列表，与 Fabric 上的 Mod Menu 类似。
+~ Rust 引擎：Mods 界面左侧是可搜索的模组列表，右侧是所选模组的详情，带有 Configure... 按钮和开关。Horizon 的设置位于 Horizon 条目下。
+~ Rust 引擎：选项恢复为原版 Minecraft 的布局，不再有额外的 Horizon Settings 和 Mods 按钮。

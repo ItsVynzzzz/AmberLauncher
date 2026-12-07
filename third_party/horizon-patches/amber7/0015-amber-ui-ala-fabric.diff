@@ -1,0 +1,1487 @@
+diff --git a/crates/horizon-client-render/src/options_ui.rs b/crates/horizon-client-render/src/options_ui.rs
+index 62d3b7e..decf347 100644
+--- a/crates/horizon-client-render/src/options_ui.rs
++++ b/crates/horizon-client-render/src/options_ui.rs
+@@ -1473,14 +1473,19 @@ fn set_filtering(s: &mut Settings, anisotropy_bit: i32, filtering: i32) {
+ /// a function it hooks.
+ const ON_A_PHONE: bool = cfg!(target_os = "android");
+ 
+-/// The Options page's entries, with Diagnostics on a phone. Apart from `OptionsUi::layout`:
+-/// horizon-mixins refuses to hook a function with a `#[cfg]` in it (E_UNSUPPORTED_CFG).
++/// The Options page's entries, with Diagnostics on a phone: it takes the place vanilla gives
++/// Telemetry Data, right before the last entry (Credits & Attribution). Apart from
++/// `OptionsUi::layout`: horizon-mixins refuses to hook a function with a `#[cfg]` in it
++/// (E_UNSUPPORTED_CFG).
+ fn with_diagnostics<const N: usize>(
+     entries: [(&'static str, Option<Page>); N],
+ ) -> Vec<(&'static str, Option<Page>)> {
+     let mut all = Vec::from(entries);
+     if ON_A_PHONE {
+-        all.push(("starling.diagnostics.title", Some(Page::Diagnostics)));
++        all.insert(
++            all.len().saturating_sub(1),
++            ("starling.diagnostics.title", Some(Page::Diagnostics)),
++        );
+     }
+     all
+ }
+@@ -1809,6 +1814,8 @@ enum Act {
+     ResetPadKey(&'static str),
+     ResetPadKeys,
+     ToggleMod(usize),
++    /// Mods page: pick this entry (0 the game itself, `i + 1` the installed mod `i`).
++    PickMod(usize),
+     /// Pick `s.shader_packs[i]`, or turn it off when it is the pick (None: Off).
+     PickShaderPack(Option<usize>),
+     /// The next profile of the chosen pack, on the Shader Packs page.
+@@ -2223,6 +2230,9 @@ pub struct OptionsUi {
+     /// game's options on a phone (`offer_catalog`). The menus before the game can't show it.
+     catalog_buttons: bool,
+     skin: SkinPage,
++    /// The Mods page's picked entry: 0 is the game itself, `i + 1` is `mods.installed[i]`. It
++    /// stays picked when Configure's page is left, as Mod Menu keeps its selection.
++    pub(crate) mods_pick: usize,
+ }
+ /// The Skin Customization page: the name being typed and the skins to choose from, read from
+ /// beside options.txt when the page opens.
+@@ -2323,12 +2333,398 @@ impl Default for OptionsUi {
+             skin_cloud: Default::default(),
+             catalog_buttons: false,
+             skin: SkinPage::default(),
++            mods_pick: 0,
+         }
+     }
+ }
+ /// The longest line of a Mods page note, in characters: about a button's width.
+ const NOTE_CHARS: usize = 52;
+ 
++/// How tall an entry of the Mods list is: a tile, the name, and a line under it.
++const MOD_ENTRY_H: f32 = 28.0;
++
++/// Where the Mods page's two panes sit in a window `w` wide, each as `(x, width)`: the list on the
++/// left, then the details of the picked entry on the right. A gap holds the list's scrollbar.
++fn mods_panes(w: f32) -> ((f32, f32), (f32, f32)) {
++    let total = (w - 16.0).clamp(120.0, 420.0);
++    let list = (total * 0.4).floor();
++    let gap = 12.0;
++    let x = ((w - total) / 2.0).floor();
++    ((x, list), (x + list + gap, total - list - gap))
++}
++
++/// How many characters of the font's average width fit a pane `width` pixels wide.
++fn pane_chars(width: f32) -> usize {
++    (((width - 8.0) / 6.0).floor() as usize).max(8)
++}
++
++/// `text` cut to `max` characters, with "..." when it was longer.
++fn clip_chars(text: &str, max: usize) -> String {
++    if text.chars().count() <= max {
++        return text.to_owned();
++    }
++    let head: String = text.chars().take(max.saturating_sub(3)).collect();
++    format!("{}...", head.trim_end())
++}
++
++/// One entry of the Mods list: the game itself, then each installed mod.
++struct ModEntry {
++    name: String,
++    version: Option<String>,
++    description: String,
++    /// What the tile's colour comes from.
++    id: String,
++}
++impl ModEntry {
++    /// What the search box matches.
++    fn haystack(&self) -> String {
++        format!("{} {} {}", self.name, self.id, self.description).to_lowercase()
++    }
++}
++
++/// Entry `pick` of the Mods list: 0 is the game itself, `i + 1` is `mods.installed[i]`.
++fn mod_entry(s: &Settings, pick: usize) -> ModEntry {
++    let Some(installed) = pick.checked_sub(1).and_then(|i| s.mods.installed.get(i)) else {
++        return ModEntry {
++            name: lang::get("horizon.mods.game.name"),
++            version: Some(format!(
++                "{} {}",
++                lang::get("horizon.mods.game.version"),
++                horizon_core::VANILLA_VERSION
++            )),
++            description: lang::get("horizon.mods.game.description"),
++            id: "horizon".to_owned(),
++        };
++    };
++    // `Name 1.0`: the version is the last word when it starts with a digit.
++    let (name, version) = match installed.title.rsplit_once(' ') {
++        Some((name, version)) if version.starts_with(|c: char| c.is_ascii_digit()) => {
++            (name.to_owned(), Some(version.to_owned()))
++        }
++        _ => (installed.title.clone(), None),
++    };
++    ModEntry {
++        name,
++        version,
++        description: installed.description.clone(),
++        id: installed.id.clone(),
++    }
++}
++
++/// Draws an entry of the Mods list: a coloured tile with the name's first letter, the name, and
++/// under it the version and whether the mod is on. The picked entry has an outline.
++fn draw_mod_entry(
++    s: &Settings,
++    batch: &mut HudBatch,
++    atlas: &HudAtlas,
++    wd: &Widget,
++    pick: usize,
++    selected: bool,
++    hover: bool,
++) {
++    let entry = mod_entry(s, pick);
++    let installed = pick.checked_sub(1);
++    let on = installed.is_none_or(|i| s.mods.is_on(i));
++    let state = match installed.and_then(|i| s.mods.installed.get(i)) {
++        None => None,
++        Some(m) if m.problem.as_deref() == Some(crate::mod_list::NOT_BUILT) => {
++            Some(tr("horizon.mods.not_built").plain())
++        }
++        Some(m) if m.problem.is_some() => Some(tr("horizon.mods.stopped").plain()),
++        Some(m) if m.dev => Some(tr("horizon.mods.dev").plain()),
++        Some(_) => Some(on_off(on).plain()),
++    };
++    let second = [entry.version.clone(), state.map(|t| t.trim().to_owned())]
++        .into_iter()
++        .flatten()
++        .collect::<Vec<_>>()
++        .join(" \u{b7} ");
++    let label = entry.name.clone();
++    let rect = [wd.x, wd.y, wd.w, wd.h];
++    crate::widgets::record(&label, rect, true);
++    crate::widgets::narratable(|| {
++        crate::widgets::Narratable::button(label.clone(), rect, true).hovered(hover)
++    });
++    crate::widgets::widget_cursor(hover, true);
++    if selected {
++        batch.fill(atlas, wd.x, wd.y, wd.w, wd.h, 0xFFFFFFFF);
++        batch.fill(
++            atlas,
++            wd.x + 1.0,
++            wd.y + 1.0,
++            wd.w - 2.0,
++            wd.h - 2.0,
++            0xFF000000,
++        );
++    } else if hover {
++        batch.fill(atlas, wd.x, wd.y, wd.w, wd.h, 0x30FFFFFF);
++    }
++    // The tile: Mod Menu's placeholder icon, here a colour from the id and the first letter.
++    const TILES: [u32; 6] = [
++        0xFF4C8C3C, 0xFF3C6EA8, 0xFFA8623C, 0xFF8C4CA8, 0xFFA8A03C, 0xFF3CA8A0,
++    ];
++    let hash = entry
++        .id
++        .bytes()
++        .fold(7u32, |a, b| a.wrapping_mul(31).wrapping_add(u32::from(b)));
++    let colour = if installed.is_none() {
++        0xFF5B8C2A
++    } else {
++        TILES[hash as usize % TILES.len()]
++    };
++    let (tx, ty) = (wd.x + 4.0, wd.y + 4.0);
++    batch.fill(atlas, tx, ty, 20.0, 20.0, 0xFF000000);
++    batch.fill(atlas, tx + 1.0, ty + 1.0, 18.0, 18.0, colour);
++    let letter = entry
++        .name
++        .chars()
++        .find(|c| c.is_alphanumeric())
++        .map_or_else(|| "?".to_owned(), |c| c.to_uppercase().collect());
++    let letter = Text::literal(letter);
++    let lw = atlas.font.width_text(&letter);
++    batch.text_styled(
++        atlas,
++        &letter,
++        tx + ((20.0 - lw) / 2.0).floor(),
++        ty + 6.0,
++        u32::MAX,
++        true,
++    );
++    let room = wd.w - 32.0;
++    let name = crate::graphics_style::fit(atlas, &entry.name, room);
++    batch.text_styled(
++        atlas,
++        &Text::literal(name),
++        wd.x + 28.0,
++        wd.y + 5.0,
++        if on { 0xFFFFFFFF } else { 0xFFAAAAAA },
++        true,
++    );
++    if !second.is_empty() {
++        let second = crate::graphics_style::fit(atlas, &second, room);
++        batch.text_styled(
++            atlas,
++            &Text::literal(second),
++            wd.x + 28.0,
++            wd.y + 16.0,
++            0xFF808080,
++            true,
++        );
++    }
++}
++
++impl OptionsUi {
++    /// The Mods page's picked entry, kept inside the list when mods come or go.
++    fn picked_mod(&self, s: &Settings) -> usize {
++        self.mods_pick.min(s.mods.installed.len())
++    }
++    /// What the settings search box says while empty.
++    fn search_hint(&self) -> &'static str {
++        if self.page() == Page::Mods {
++            "horizon.mods.search"
++        } else {
++            "horizon.options.search"
++        }
++    }
++    /// The Mods page's list: the game first, then the installed mods by name, narrowed by the
++    /// search box (name, id and description).
++    fn mod_list_rows(&self, s: &Settings) -> Vec<Row> {
++        let query = self.settings_search.value.trim().to_lowercase();
++        let mut picks: Vec<(usize, String)> = (0..=s.mods.installed.len())
++            .map(|pick| (pick, mod_entry(s, pick)))
++            .filter(|(_, entry)| query.is_empty() || entry.haystack().contains(&query))
++            .map(|(pick, entry)| (pick, entry.name.to_lowercase()))
++            .collect();
++        picks.sort_by(|a, b| (a.0 != 0, &a.1).cmp(&(b.0 != 0, &b.1)));
++        let mut rows: Vec<Row> = picks
++            .into_iter()
++            .map(|(pick, _)| Row::ModEntry(pick))
++            .collect();
++        if rows.is_empty() {
++            rows.push(Row::PaneNote("horizon.mods.no_match"));
++        } else if s.mods.installed.is_empty() {
++            rows.push(Row::PaneNote("horizon.mods.empty"));
++        }
++        rows
++    }
++    /// The right pane of the Mods page: the picked entry's name and version, its Configure and
++    /// on/off buttons, what keeps it from running, and its description. They do not scroll.
++    fn mod_details(&self, s: &Settings, out: &mut Vec<Widget>, w: f32, top: f32, bottom: f32) {
++        let (_, (x, width)) = mods_panes(w);
++        let pick = self.picked_mod(s);
++        let entry = mod_entry(s, pick);
++        let chars = pane_chars(width);
++        let line = |y: f32, text: String, color: u32| Widget {
++            x,
++            y,
++            w: width,
++            h: 9.0,
++            kind: WKind::Text {
++                text: Text::literal(text),
++                color,
++                centered: false,
++            },
++            list: false,
++            row: 0,
++        };
++        let mut y = top + 4.0;
++        out.push(line(y, clip_chars(&entry.name, chars), u32::MAX));
++        y += 11.0;
++        if let Some(version) = &entry.version {
++            out.push(line(y, clip_chars(version, chars), 0xFFA0A0A0));
++        }
++        y += 14.0;
++        let half = ((width - 4.0) / 2.0).floor();
++        let mut buttons = Vec::new();
++        let mut warnings: Vec<(String, u32)> = Vec::new();
++        match pick
++            .checked_sub(1)
++            .and_then(|i| s.mods.installed.get(i).map(|m| (i, m)))
++        {
++            None => {
++                buttons.push(button(
++                    0.0,
++                    0.0,
++                    width,
++                    tr("horizon.mods.configure"),
++                    Act::Push(Page::Horizon),
++                ));
++                if cfg!(target_os = "android") {
++                    buttons.clear();
++                    buttons.push(button(
++                        0.0,
++                        0.0,
++                        half,
++                        tr("horizon.mods.configure"),
++                        Act::Push(Page::Horizon),
++                    ));
++                    buttons.push(button(
++                        0.0,
++                        0.0,
++                        half,
++                        Text::literal("Rust Extras"),
++                        Act::Push(Page::StarlingExtra),
++                    ));
++                }
++            }
++            Some((i, installed)) => {
++                let on = s.mods.is_on(i);
++                let not_built = installed.problem.as_deref() == Some(crate::mod_list::NOT_BUILT);
++                let compiled_here = not_built && installed.native.is_some();
++                let has_settings = installed.native.as_ref().is_some_and(|page| {
++                    !page.keys.is_empty() || !page.buttons.is_empty() || !page.sliders.is_empty()
++                });
++                let configure = button(
++                    0.0,
++                    0.0,
++                    half,
++                    tr("horizon.mods.configure"),
++                    Act::ModSettings(i),
++                );
++                buttons.push(if has_settings && !compiled_here {
++                    configure
++                } else {
++                    inactive(configure)
++                });
++                let toggle = button(
++                    0.0,
++                    0.0,
++                    half,
++                    tr("horizon.mods.enabled").append(on_off(on)),
++                    Act::ToggleMod(i),
++                );
++                let dead = installed.dev || installed.id.is_empty();
++                buttons.push(if dead { inactive(toggle) } else { toggle });
++                if compiled_here {
++                    if on {
++                        warnings.push((
++                            format!(
++                                "\u{26a0} {}",
++                                lang::get("starling.mods.native.not_compiled")
++                            ),
++                            0xFFFFFF55,
++                        ));
++                    } else {
++                        warnings.push((lang::get(crate::mod_list::NOT_BUILT_TIP), 0xFFFFFF55));
++                    }
++                } else if not_built {
++                    warnings.push((lang::get(crate::mod_list::NOT_BUILT_TIP), 0xFFFF5555));
++                } else if let Some(problem) = &installed.problem {
++                    warnings.push((problem.clone(), 0xFFFF5555));
++                }
++            }
++        }
++        let mut bx = x;
++        for mut b in buttons {
++            b.x = bx;
++            b.y = y;
++            bx += b.w + 4.0;
++            out.push(b);
++        }
++        y += 26.0;
++        // Android: which game runs and what can be done about it. It belongs to the game and to
++        // the mods installed by hand, whose build is not the bundled one.
++        let manual = pick
++            .checked_sub(1)
++            .and_then(|i| s.mods.installed.get(i))
++            .is_some_and(|m| m.native.is_some() && !starling_extra_mod(&m.id));
++        if let Some(game) = s.mods.native_game.as_ref().filter(|_| pick == 0 || manual) {
++            let mut lines = Vec::new();
++            for (text, warning) in &game.lines {
++                let color = if *warning {
++                    rgba(255, 85, 85, 255)
++                } else {
++                    0xFFA0A0A0
++                };
++                lines.extend(wrap_words(text, chars).into_iter().map(|l| (l, color)));
++            }
++            // The buttons keep their room; the lines give way to them.
++            let rows = game.buttons.len().div_ceil(2) as f32;
++            let room = ((bottom - y - rows * 24.0 - 2.0) / 10.0).floor().max(0.0) as usize;
++            for (text, color) in lines.into_iter().take(room) {
++                out.push(line(y, text, color));
++                y += 10.0;
++            }
++            y += 4.0;
++            for pair in game.buttons.chunks(2) {
++                for (k, (label, act)) in pair.iter().enumerate() {
++                    // Two to a row; the one left over takes the row.
++                    let w = if pair.len() == 2 { half } else { width };
++                    out.push(button(
++                        x + k as f32 * (half + 4.0),
++                        y,
++                        w,
++                        Text::literal(label.clone()),
++                        Act::NativeGame(*act),
++                    ));
++                }
++                y += 24.0;
++            }
++            y += 4.0;
++        }
++        let room = ((bottom - y - 2.0) / 10.0).floor().max(0.0) as usize;
++        let lines = warnings
++            .iter()
++            .flat_map(|(text, color)| {
++                wrap_words(text, chars)
++                    .into_iter()
++                    .map(move |l| (l, *color))
++            })
++            .chain(std::iter::once((String::new(), 0)).filter(|_| !warnings.is_empty()))
++            .chain(
++                wrap_words(&entry.description, chars)
++                    .into_iter()
++                    .map(|l| (l, 0xFFC0C0C0)),
++            );
++        for (text, color) in lines.take(room) {
++            if !text.is_empty() {
++                out.push(line(y, text, color));
++            }
++            y += 10.0;
++        }
++    }
++}
++
+ /// `text` in lines of at most `max` characters, broken between words.
+ fn wrap_words(text: &str, max: usize) -> Vec<String> {
+     let mut lines = Vec::new();
+@@ -2687,6 +3083,10 @@ enum Row {
+     Canvas(u32),
+     /// A line of red text: what was refused.
+     Warning(String),
++    /// The Mods list's entry (`mod_entry`): 0 the game itself, `i + 1` the installed mod `i`.
++    ModEntry(usize),
++    /// A line of grey text in the Mods list's pane, by lang key.
++    PaneNote(&'static str),
+ }
+ /// A widget's tooltip (`setTooltip`), unwrapped: drawn while hovered, and
+ /// its narration's hint.
+@@ -2921,7 +3321,10 @@ impl OptionsUi {
+     }
+     fn settings_search_active(&self) -> bool {
+         self.settings_search.focused
+-            && matches!(self.page(), Page::Video | Page::Controls | Page::KeyBinds)
++            && matches!(
++                self.page(),
++                Page::Video | Page::Controls | Page::KeyBinds | Page::Mods
++            )
+     }
+     /// Whether a text field shown now has the focus: the language and settings searches, the
+     /// pack search, or Skin Customization's name.
+@@ -3258,7 +3661,10 @@ impl OptionsUi {
+         self.focus = None;
+         self.focus_from_keyboard = false;
+         self.can_change_value = false;
+-        if matches!(page, Page::Video | Page::Controls | Page::KeyBinds) {
++        if matches!(
++            page,
++            Page::Video | Page::Controls | Page::KeyBinds | Page::Mods
++        ) {
+             self.settings_search.set_value("");
+             self.settings_search.focused = false;
+         }
+@@ -3372,6 +3778,11 @@ impl OptionsUi {
+         }
+     }
+     fn scrollbar_x(&self, width: f32) -> f32 {
++        if self.page() == Page::Mods {
++            // Right after the list, which fills only the left pane.
++            let ((x, w), _) = mods_panes(width);
++            return x + w + 2.0;
++        }
+         (width / 2.0).floor()
+             + match self.page() {
+                 Page::KeyBinds | Page::PadBinds => 178.0,
+@@ -3627,10 +4038,7 @@ impl OptionsUi {
+                         open("horizon.pages.open.shader_packs", Page::ShaderPacks),
+                         Some(open("horizon.pages.open.controller", Page::Controller)),
+                     ),
+-                    Row::Buttons(
+-                        open("horizon.pages.open.extras", Page::Extras),
+-                        Some(open("horizon.pages.open.mods", Page::Mods)),
+-                    ),
++                    Row::Buttons(open("horizon.pages.open.extras", Page::Extras), None),
+                     Row::Buttons(
+                         open(
+                             "horizon.pages.open.split_setup",
+@@ -4185,37 +4593,7 @@ impl OptionsUi {
+                 rows
+             }
+             Page::Font => pairs(&[Opt::ForceUnicode, Opt::JapaneseGlyphs]),
+-            Page::Mods => {
+-                let mut rows = Vec::new();
+-                if cfg!(target_os = "android") {
+-                    rows.push(Row::Buttons(
+-                        button(
+-                            0.0,
+-                            0.0,
+-                            310.0,
+-                            Text::literal("Rust Extras"),
+-                            Act::Push(Page::StarlingExtra),
+-                        ),
+-                        None,
+-                    ));
+-                }
+-                // Manual native mods still need access to the build status. Bundled mods have
+-                // their own page, where the same status is shown beside their toggles.
+-                if s.mods
+-                    .installed
+-                    .iter()
+-                    .any(|m| m.native.is_some() && !starling_extra_mod(&m.id))
+-                {
+-                    rows.extend(native_game_rows(s));
+-                }
+-                let mods = installed_mod_rows(s, false, None);
+-                if mods.is_empty() {
+-                    rows.push(Row::Header("horizon.mods.empty"));
+-                } else {
+-                    rows.extend(mods);
+-                }
+-                rows
+-            }
++            Page::Mods => self.mod_list_rows(s),
+             Page::StarlingExtra => {
+                 let mut rows = vec![
+                     Row::Buttons(
+@@ -4692,8 +5070,17 @@ impl OptionsUi {
+         let mut rows = ListRows::default();
+         let page = self.page();
+         let cx = (w / 2.0).floor();
+-        if matches!(page, Page::Video | Page::Controls | Page::KeyBinds) {
+-            self.settings_search.x = cx - 100.0;
++        if matches!(
++            page,
++            Page::Video | Page::Controls | Page::KeyBinds | Page::Mods
++        ) {
++            let (x, width) = if page == Page::Mods {
++                mods_panes(w).0
++            } else {
++                (cx - 100.0, 200.0)
++            };
++            self.settings_search.x = x;
++            self.settings_search.width = width;
+             self.settings_search.y = 17.0;
+         }
+         let done = |y: f32| button(cx - 100.0, y, 200.0, tr("gui.done"), Act::Done);
+@@ -4738,11 +5125,12 @@ impl OptionsUi {
+                         (!self.split_guest).then_some(Page::Packs),
+                     ),
+                     ("options.accessibility", Some(Page::Accessibility)),
+-                    // Vanilla's Telemetry Data and Credits slots: Horizon's
+-                    // settings and its mods, as a mod adds its button here.
+-                    // Credits & Attribution (WinScreen's credits) follows them.
+-                    ("horizon.pages.open.horizon_settings", Some(Page::Horizon)),
+-                    ("horizon.pages.open.mods", Some(Page::Mods)),
++                    // Vanilla's own grid, as a Fabric player knows it: mods are not in
++                    // Options. The title and pause menus' Mods button opens the Mods page
++                    // (Mod Menu's list), whose first entry holds Horizon's settings behind
++                    // its Configure button. Diagnostics takes Telemetry Data's slot on a
++                    // phone (`with_diagnostics`); Credits & Attribution (WinScreen's
++                    // credits) is last.
+                     ("options.credits_and_attribution", Some(Page::Credits)),
+                 ];
+                 let entries = with_diagnostics(entries);
+@@ -5202,12 +5590,12 @@ impl OptionsUi {
+             // Drawn by `pack_screen`.
+             Page::Packs => {}
+             _ => {
+-                if matches!(page, Page::Video | Page::Controls) {
++                if matches!(page, Page::Video | Page::Controls | Page::Mods) {
+                     top = 38.0;
+                 }
+                 out.push(Widget {
+                     x: 0.0,
+-                    y: if matches!(page, Page::Video | Page::Controls) {
++                    y: if matches!(page, Page::Video | Page::Controls | Page::Mods) {
+                         4.0
+                     } else {
+                         12.0
+@@ -5223,6 +5611,9 @@ impl OptionsUi {
+                     list: false,
+                     row: 0,
+                 });
++                if page == Page::Mods {
++                    self.mod_details(s, &mut out, w, top, bottom);
++                }
+                 let list_start = out.len();
+                 let mut y = top + 2.0 - self.scroll;
+                 for row in self.list_rows(s) {
+@@ -5429,6 +5820,35 @@ impl OptionsUi {
+                             });
+                             y += 16.0;
+                         }
++                        Row::ModEntry(pick) => {
++                            let ((x, width), _) = mods_panes(w);
++                            let name = mod_entry(s, pick).name;
++                            let mut entry =
++                                button(x, y + 2.0, width, Text::literal(name), Act::PickMod(pick));
++                            entry.h = MOD_ENTRY_H;
++                            out.push(entry);
++                            y += MOD_ENTRY_H + 2.0;
++                        }
++                        Row::PaneNote(key) => {
++                            let ((x, width), _) = mods_panes(w);
++                            for line in wrap_words(&lang::get(key), pane_chars(width)) {
++                                out.push(Widget {
++                                    x: x + 4.0,
++                                    y: y + 4.0,
++                                    w: width,
++                                    h: 9.0,
++                                    kind: WKind::Text {
++                                        text: Text::literal(line),
++                                        color: 0xFFA0A0A0,
++                                        centered: false,
++                                    },
++                                    list: false,
++                                    row: 0,
++                                });
++                                y += 10.0;
++                            }
++                            y += 6.0;
++                        }
+                     }
+                     rows.end(&mut out, y);
+                 }
+@@ -5554,7 +5974,13 @@ impl OptionsUi {
+         } else {
+             155.0
+         };
+-        let hovered_row = (in_list && (cursor.0 - (w / 2.0).floor()).abs() < half)
++        let (centre, half) = if self.page() == Page::Mods {
++            let ((x, width), _) = mods_panes(w);
++            (x + width / 2.0, width / 2.0)
++        } else {
++            ((w / 2.0).floor(), half)
++        };
++        let hovered_row = (in_list && (cursor.0 - centre).abs() < half)
+             .then(|| {
+                 self.row_bands
+                     .iter()
+@@ -5765,7 +6191,7 @@ impl OptionsUi {
+                     label,
+                     active,
+                     icon,
+-                    ..
++                    act,
+                 } => {
+                     match icon.as_deref().filter(|i| atlas.sprites.contains_key(*i)) {
+                         Some(icon) => {
+@@ -5773,7 +6199,21 @@ impl OptionsUi {
+                         }
+                         None => {
+                             let label = fitted.as_ref().map_or(label, |f| &f.0);
+-                            ui::button(batch, atlas, wd.x, wd.y, wd.w, wd.h, label, *active, hover);
++                            if let Act::PickMod(pick) = act {
++                                draw_mod_entry(
++                                    s,
++                                    batch,
++                                    atlas,
++                                    wd,
++                                    *pick,
++                                    self.picked_mod(s) == *pick,
++                                    hover,
++                                );
++                            } else {
++                                ui::button(
++                                    batch, atlas, wd.x, wd.y, wd.w, wd.h, label, *active, hover,
++                                );
++                            }
+                         }
+                     }
+                     crate::widgets::last_narratable(|n| {
+@@ -5939,7 +6379,10 @@ impl OptionsUi {
+             }
+             self.language_search = search;
+         }
+-        if matches!(self.page(), Page::Video | Page::Controls | Page::KeyBinds) {
++        if matches!(
++            self.page(),
++            Page::Video | Page::Controls | Page::KeyBinds | Page::Mods
++        ) {
+             let mut search = self.settings_search.clone();
+             if self.focus == Some(FocusId::Search) {
+                 search.focused = true;
+@@ -5949,13 +6392,13 @@ impl OptionsUi {
+             crate::widgets::last_narratable(|n| {
+                 n.order = -1;
+                 if let crate::widgets::What::EditBox { message, .. } = &mut n.what {
+-                    *message = tr("horizon.options.search").plain();
++                    *message = tr(self.search_hint()).plain();
+                 }
+             });
+             if search.value.is_empty() && !search.focused {
+                 batch.text_styled(
+                     atlas,
+-                    &tr("horizon.options.search").with_color(text::GRAY).italic(),
++                    &tr(self.search_hint()).with_color(text::GRAY).italic(),
+                     search.text_x(),
+                     search.text_y(),
+                     u32::MAX,
+@@ -6126,7 +6569,12 @@ impl OptionsUi {
+         if !right && self.painting() && self.painter.press(x, y, drag) {
+             return events;
+         }
+-        if !drag && matches!(self.page(), Page::Video | Page::Controls | Page::KeyBinds) {
++        if !drag
++            && matches!(
++                self.page(),
++                Page::Video | Page::Controls | Page::KeyBinds | Page::Mods
++            )
++        {
+             let search = &mut self.settings_search;
+             search.focused = ui::hovered((x, y), search.x, search.y, search.width, search.height);
+             if search.focused {
+@@ -6440,6 +6888,7 @@ impl OptionsUi {
+                         }
+                         Act::NativeButton(i, b) => self.native_button_action(s, i, b, &mut events),
+                         Act::NativeGame(act) => events.push(Event::NativeGame(act)),
++                        Act::PickMod(pick) => self.mods_pick = pick,
+                         Act::OpenModFolder => events.push(Event::OpenModFolder),
+                         Act::OpenCatalog(shelf) => events.push(Event::OpenCatalog(shelf)),
+                         Act::OpenShaderPackFolder => events.push(Event::OpenShaderPackFolder),
+@@ -7674,6 +8123,7 @@ impl OptionsUi {
+                         }
+                         Act::NativeButton(i, b) => self.native_button_action(s, i, b, &mut events),
+                         Act::NativeGame(act) => events.push(Event::NativeGame(act)),
++                        Act::PickMod(pick) => self.mods_pick = pick,
+                         Act::OpenModFolder => events.push(Event::OpenModFolder),
+                         Act::OpenCatalog(shelf) => events.push(Event::OpenCatalog(shelf)),
+                         Act::PickShaderPack(i) => {
+@@ -8262,24 +8712,28 @@ mod tests {
+         }
+     }
+ 
++    /// The widget of a button doing `act`, as `(x, y, w, active)`.
++    fn button_of(widgets: &[Widget], want: Act) -> Option<(f32, f32, f32, bool)> {
++        widgets.iter().find_map(|w| match &w.kind {
++            WKind::Button { act, active, .. } if *act == want => Some((w.x, w.y, w.w, *active)),
++            _ => None,
++        })
++    }
++
+     #[test]
+-    fn classic_mods_page_toggles_mods_and_keeps_dev_and_invalid_entries_inactive() {
++    fn the_mods_page_lists_the_game_then_the_mods_and_toggles_the_picked_one() {
+         let atlas = atlas();
+         let mut s = Settings::default();
+         let mut ui = OptionsUi::default();
+         let size = (480.0, 240.0);
+-        assert!(ui.layout(&s, size.0, size.1).0.iter().any(|w| {
+-            matches!(
+-                w.kind,
+-                WKind::Button {
+-                    active: true,
+-                    act: Act::Push(Page::Mods),
+-                    ..
+-                }
+-            )
+-        }));
++        // Options holds no button for it: the title and pause menus open the page.
++        assert!(button_of(&ui.layout(&s, size.0, size.1).0, Act::Push(Page::Mods)).is_none());
+         ui.show(Page::Mods);
+         let empty = ui.layout(&s, size.0, size.1).0;
++        // Only the game is listed, picked, and its Configure opens Horizon's settings.
++        assert!(button_of(&empty, Act::PickMod(0)).is_some());
++        assert!(button_of(&empty, Act::PickMod(1)).is_none());
++        assert!(button_of(&empty, Act::Push(Page::Horizon)).is_some_and(|b| b.3));
+         assert!(empty.iter().any(|w| {
+             matches!(&w.kind, WKind::Text { text, .. } if text.plain() == "horizon.mods.empty")
+         }));
+@@ -8325,32 +8779,50 @@ mod tests {
+                 native: None,
+             });
+         }
++        // The game first, then the mods by name: "" (the invalid one), "dev", "normal".
+         let (widgets, ..) = ui.layout(&s, size.0, size.1);
+-        let rows: Vec<_> = widgets
++        let order: Vec<usize> = widgets
+             .iter()
+-            .filter(|w| {
+-                matches!(
+-                    w.kind,
+-                    WKind::Button {
+-                        act: Act::ToggleMod(_),
+-                        ..
+-                    }
+-                )
++            .filter_map(|w| match w.kind {
++                WKind::Button {
++                    act: Act::PickMod(pick),
++                    ..
++                } => Some(pick),
++                _ => None,
+             })
+             .collect();
+-        assert_eq!(rows.len(), 3);
+-        for (i, row) in rows.iter().enumerate() {
++        assert_eq!(order, [0, 3, 2, 1]);
++        // Picking an entry shows its toggle, which only the plain mod lets be pressed.
++        for pick in [1, 2, 3] {
++            let (x, y, ..) = button_of(&widgets, Act::PickMod(pick)).unwrap();
++            assert_eq!(
++                ui.click(
++                    &mut s,
++                    &atlas,
++                    x + 1.0,
++                    y + 1.0,
++                    size,
++                    [480, 240],
++                    false,
++                    false
++                ),
++                vec![Event::ButtonClick]
++            );
++            assert_eq!(ui.mods_pick, pick);
++            let (widgets, ..) = ui.layout(&s, size.0, size.1);
++            let (x, y, _, active) = button_of(&widgets, Act::ToggleMod(pick - 1)).unwrap();
++            assert_eq!(active, pick == 1);
+             let events = ui.click(
+                 &mut s,
+                 &atlas,
+-                row.x + 1.0,
+-                row.y + 1.0,
++                x + 1.0,
++                y + 1.0,
+                 size,
+                 [480, 240],
+                 false,
+                 false,
+             );
+-            if i == 0 {
++            if pick == 1 {
+                 assert!(events.contains(&Event::Changed));
+                 assert!(events.contains(&Event::ButtonClick));
+             } else {
+@@ -8361,12 +8833,15 @@ mod tests {
+         assert!(s.mods.is_on(1));
+         assert!(!s.mods.is_on(2));
+         assert_eq!(s.mods.serialize(), "mod.normal:true\n");
+-        let row = rows[0];
++        // The pick stays when the page is left for a mod's settings and come back to.
++        ui.mods_pick = 1;
++        let (widgets, ..) = ui.layout(&s, size.0, size.1);
++        let (x, y, ..) = button_of(&widgets, Act::ToggleMod(0)).unwrap();
+         ui.click(
+             &mut s,
+             &atlas,
+-            row.x + 1.0,
+-            row.y + 1.0,
++            x + 1.0,
++            y + 1.0,
+             size,
+             [480, 240],
+             false,
+@@ -8377,6 +8852,51 @@ mod tests {
+         assert_eq!(ui.page(), Page::Main);
+     }
+ 
++    #[test]
++    fn the_mods_search_narrows_the_list_by_name_and_description() {
++        let mut s = Settings::default();
++        for (id, title, description) in [
++            ("zoom", "Zoom 2.0.0", "Zooms in."),
++            ("jade", "Jade 1.0", "Shows what the crosshair is on."),
++        ] {
++            s.mods.installed.push(crate::mod_list::Installed {
++                id: id.into(),
++                title: title.into(),
++                description: description.into(),
++                problem: None,
++                dev: false,
++                native: None,
++            });
++        }
++        let mut ui = OptionsUi::default();
++        ui.show(Page::Mods);
++        let picks = |ui: &mut OptionsUi| -> Vec<usize> {
++            ui.layout(&s, 480.0, 240.0)
++                .0
++                .iter()
++                .filter_map(|w| match w.kind {
++                    WKind::Button {
++                        act: Act::PickMod(pick),
++                        ..
++                    } => Some(pick),
++                    _ => None,
++                })
++                .collect()
++        };
++        assert_eq!(picks(&mut ui), [0, 2, 1]);
++        // The name, in any case; the game's own entry gives way when it does not match.
++        ui.settings_search.set_value("ZOO");
++        assert_eq!(picks(&mut ui), [1]);
++        // The description is searched too.
++        ui.settings_search.set_value("crosshair");
++        assert_eq!(picks(&mut ui), [2]);
++        ui.settings_search.set_value("nothing like it");
++        assert!(picks(&mut ui).is_empty());
++        assert!(ui.layout(&s, 480.0, 240.0).0.iter().any(|w| {
++            matches!(&w.kind, WKind::Text { text, .. } if text.plain() == "horizon.mods.no_match")
++        }));
++    }
++
+     #[cfg(target_os = "android")]
+     #[test]
+     fn starling_extra_routes_bundled_mods_by_side_and_keeps_manual_mods_separate() {
+@@ -8613,6 +9133,8 @@ mod tests {
+             }),
+         });
+         ui.show(Page::Mods);
++        // Picked, the mod shows its Configure button.
++        ui.mods_pick = 1;
+         let (widgets, ..) = ui.layout(&s, size.0, size.1);
+         let settings = widgets
+             .iter()
+@@ -8621,11 +9143,12 @@ mod tests {
+                     w.kind,
+                     WKind::Button {
+                         act: Act::ModSettings(0),
++                        active: true,
+                         ..
+                     }
+                 )
+             })
+-            .expect("a native mod's row has a Settings button");
++            .expect("a picked native mod has a Configure button");
+         let events = ui.click(
+             &mut s,
+             &atlas,
+@@ -8639,6 +9162,9 @@ mod tests {
+         // Its labels were made with the list, maybe in another language.
+         assert_eq!(events.last(), Some(&Event::NativeSettings(0)));
+         assert_eq!(ui.page(), Page::NativeMod(0));
++        // Leaving its settings lands on the Mods page with the mod still picked.
++        ui.back(&mut s);
++        assert_eq!((ui.page(), ui.mods_pick), (Page::Mods, 1));
+     }
+ 
+     #[test]
+@@ -8767,7 +9293,7 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn native_mod_without_settings_has_only_a_full_width_toggle() {
++    fn native_mod_without_settings_has_a_greyed_configure_and_a_toggle() {
+         let atlas = atlas();
+         let mut s = Settings::default();
+         let mut ui = OptionsUi::default();
+@@ -8780,14 +9306,24 @@ mod tests {
+             native: Some(crate::mod_list::NativePage::default()),
+         });
+         ui.show(Page::Mods);
++        ui.mods_pick = 1;
+         let (widgets, ..) = ui.layout(&s, 480.0, 240.0);
+-        assert!(!widgets.iter().any(|w| matches!(
+-            w.kind,
+-            WKind::Button {
+-                act: Act::ModSettings(_),
+-                ..
+-            }
+-        )));
++        // Like Mod Menu's, the button is there and does nothing.
++        let (x, y, _, active) = button_of(&widgets, Act::ModSettings(0)).unwrap();
++        assert!(!active);
++        assert!(
++            ui.click(
++                &mut s,
++                &atlas,
++                x + 1.0,
++                y + 1.0,
++                (480.0, 240.0),
++                [480, 240],
++                false,
++                false
++            )
++            .is_empty()
++        );
+         let toggle = widgets
+             .iter()
+             .find(|w| {
+@@ -8800,7 +9336,9 @@ mod tests {
+                 )
+             })
+             .unwrap();
+-        assert_eq!(toggle.w, 310.0);
++        // The two buttons share the right pane's width.
++        let (_, (_, pane)) = mods_panes(480.0);
++        assert_eq!(toggle.w, ((pane - 4.0) / 2.0).floor());
+         let events = ui.click(
+             &mut s,
+             &atlas,
+@@ -8819,7 +9357,7 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn the_mods_page_says_which_game_runs_above_the_mods_and_its_buttons_act() {
++    fn the_mods_page_says_which_game_runs_beside_the_mods_and_its_buttons_act() {
+         use crate::mod_list::{NativeGame, NativeGameAct};
+         let atlas = atlas();
+         let mut s = Settings::default();
+@@ -8847,97 +9385,92 @@ mod tests {
+             native: Some(crate::mod_list::NativePage::default()),
+         });
+         ui.show(Page::Mods);
+-        let (widgets, ..) = ui.layout(&s, size.0, size.1);
+-        // Each line in pieces that fit a button's width, red for the build that no longer loads.
+-        let lines = |color: u32| -> Vec<String> {
+-            widgets
+-                .iter()
+-                .filter_map(|w| match &w.kind {
+-                    WKind::Text { text, color: c, .. } if *c == color => Some(text.plain()),
+-                    _ => None,
+-                })
+-                .filter(|line| !line.is_empty())
+-                .collect()
+-        };
+-        let grey = lines(0xFFA0A0A0);
+-        let red = lines(rgba(255, 85, 85, 255));
+-        assert!(grey.len() > 1 && red.len() > 1, "{grey:?} {red:?}");
+-        for line in wrap_words(old, NOTE_CHARS) {
+-            assert!(
+-                line.chars().count() <= NOTE_CHARS && red.contains(&line),
+-                "{line}"
++        let (_, (_, pane)) = mods_panes(size.0);
++        let half = ((pane - 4.0) / 2.0).floor();
++        let chars = pane_chars(pane);
++        // The game's own entry, picked first, carries the status.
++        for pick in [0, 1] {
++            ui.mods_pick = pick;
++            let (widgets, ..) = ui.layout(&s, size.0, size.1);
++            // Each line in pieces that fit the pane, red for the build that no longer loads.
++            let lines = |color: u32| -> Vec<String> {
++                widgets
++                    .iter()
++                    .filter_map(|w| match &w.kind {
++                        WKind::Text { text, color: c, .. } if *c == color => Some(text.plain()),
++                        _ => None,
++                    })
++                    .filter(|line| !line.is_empty())
++                    .collect()
++            };
++            let grey = lines(0xFFA0A0A0);
++            let red = lines(rgba(255, 85, 85, 255));
++            assert!(grey.len() > 1 && red.len() > 1, "{pick}: {grey:?} {red:?}");
++            for line in wrap_words(old, chars) {
++                assert!(
++                    line.chars().count() <= chars && red.contains(&line),
++                    "{pick}: {line}"
++                );
++            }
++            assert!(grey.join(" ").contains(now), "{pick}: {grey:?}");
++            let old_words = old.split_whitespace().collect::<Vec<_>>().join(" ");
++            assert!(red.join(" ").contains(&old_words), "{pick}: {red:?}");
++            let shown = |act: NativeGameAct| {
++                widgets
++                    .iter()
++                    .find(|w| {
++                        matches!(w.kind, WKind::Button { act: Act::NativeGame(a), .. } if a == act)
++                    })
++                    .unwrap_or_else(|| panic!("{pick}: {act:?}'s button"))
++            };
++            // Two to a row.
++            assert_eq!(shown(NativeGameAct::Compile).w, half);
++            let without = shown(NativeGameAct::PlayWithout);
++            assert_eq!(without.w, half);
++            let (x, y) = (without.x + 1.0, without.y + 1.0);
++            let events = ui.click(&mut s, &atlas, x, y, size, [480, 400], false, false);
++            assert_eq!(
++                events.last(),
++                Some(&Event::NativeGame(NativeGameAct::PlayWithout))
+             );
+         }
+-        assert!(grey.join(" ").contains(now), "{grey:?}");
+-        let old_words = old.split_whitespace().collect::<Vec<_>>().join(" ");
+-        assert!(red.join(" ").contains(&old_words), "{red:?}");
+-        let shown = |act: NativeGameAct| {
+-            widgets
+-                .iter()
+-                .find(
+-                    |w| matches!(w.kind, WKind::Button { act: Act::NativeGame(a), .. } if a == act),
+-                )
+-                .unwrap_or_else(|| panic!("{act:?}'s button"))
+-        };
+-        // Two to a row; the one left over takes the row.
+-        assert_eq!(shown(NativeGameAct::Compile).w, 150.0);
+-        let without = shown(NativeGameAct::PlayWithout);
+-        assert_eq!(without.w, 150.0);
+-        let (x, y) = (without.x + 1.0, without.y + 1.0);
+-        let events = ui.click(&mut s, &atlas, x, y, size, [480, 400], false, false);
+-        assert_eq!(
+-            events.last(),
+-            Some(&Event::NativeGame(NativeGameAct::PlayWithout))
+-        );
+-        // Above the mods. The mod is chosen and not in this game: its row is a ticked box, without
+-        // "(Not built)" after it, and beside it a warning that presses nothing (Compile is the
+-        // page's, at the top).
+-        // The row's toggle (where, how wide, its label) and the button beside it, if any.
+-        let row = |widgets: &[Widget]| {
+-            let toggle = widgets
++        // The mod is on and not in this game: Configure does nothing, and a yellow warning says
++        // why, where the page tells it (Compile is above).
++        let yellow = |ui: &mut OptionsUi, s: &Settings| -> Vec<String> {
++            ui.layout(s, size.0, size.1)
++                .0
+                 .iter()
+-                .find_map(|w| match &w.kind {
+-                    WKind::Button {
+-                        label,
+-                        act: Act::ToggleMod(0),
+-                        ..
+-                    } => Some(([w.x, w.y, w.w], label.plain())),
++                .filter_map(|w| match &w.kind {
++                    WKind::Text { text, color, .. } if *color == 0xFFFFFF55 => Some(text.plain()),
+                     _ => None,
+                 })
+-                .expect("the mod's row");
+-            let side = widgets.iter().find_map(|w| match &w.kind {
+-                WKind::Button {
+-                    act: Act::NativeButton(0, 0),
+-                    ..
+-                } => Some([w.x, w.y, w.w]),
+-                _ => None,
+-            });
+-            (toggle, side)
++                .collect()
+         };
+-        let ((toggle, label), warning) = row(&widgets);
+-        assert!(toggle[1] > without.y);
+-        assert!(label.starts_with('\u{2611}'), "{label}");
++        let (widgets, ..) = ui.layout(&s, size.0, size.1);
++        assert!(!button_of(&widgets, Act::ModSettings(0)).unwrap().3);
++        let warning = yellow(&mut ui, &s);
+         assert!(
+-            !label.contains(&tr("horizon.mods.not_built").plain()),
+-            "{label}"
++            warning.first().is_some_and(|l| l.starts_with('\u{26a0}')),
++            "{warning:?}"
+         );
+-        let warning = warning.expect("the warning beside the row");
+-        assert_eq!(
+-            (toggle[2], warning[2], warning[1]),
+-            (150.0, 150.0, toggle[1])
++        // Not chosen, it has nothing to compile: the warning gives way to why it is not there.
++        let (x, y, ..) = button_of(&widgets, Act::ToggleMod(0)).unwrap();
++        ui.click(
++            &mut s,
++            &atlas,
++            x + 1.0,
++            y + 1.0,
++            size,
++            [480, 400],
++            false,
++            false,
+         );
+-        let (x, y) = (warning[0] + 1.0, warning[1] + 1.0);
+-        let events = ui.click(&mut s, &atlas, x, y, size, [480, 400], false, false);
+-        assert!(!events.contains(&Event::NativeButton(0, 0)), "{events:?}");
+-        // Not chosen, it has nothing to compile: the row is the box alone.
+-        let (x, y) = (toggle[0] + 1.0, toggle[1] + 1.0);
+-        ui.click(&mut s, &atlas, x, y, size, [480, 400], false, false);
+         assert!(!s.mods.is_on(0));
+-        let (widgets, ..) = ui.layout(&s, size.0, size.1);
+-        let ((toggle, label), warning) = row(&widgets);
+-        assert!(label.starts_with('\u{2610}'), "{label}");
+-        assert!(warning.is_none());
+-        assert_eq!(toggle[2], 310.0);
++        let tip = yellow(&mut ui, &s);
++        assert!(
++            !tip.is_empty() && !tip[0].starts_with('\u{26a0}'),
++            "{tip:?}"
++        );
+     }
+ 
+     #[test]
+@@ -8955,8 +9488,10 @@ mod tests {
+         });
+         let mut tapped = OptionsUi::default();
+         tapped.show(Page::Mods);
++        tapped.mods_pick = 1;
+         let mut never = OptionsUi::default();
+         never.show(Page::Mods);
++        never.mods_pick = 1;
+         let (widgets, ..) = tapped.layout(&s, size.0, size.1);
+         let toggle = widgets
+             .iter()
+@@ -8974,10 +9509,22 @@ mod tests {
+         tapped.click(&mut s, &atlas, x, y, size, [480, 400], false, false);
+         // The finger went away (the game draws with no pointer then).
+         let away = (-10_000.0, -10_000.0);
++        // With the English texts, vanilla's ON and OFF among them: a key too wide for its button
++        // would scroll with the time.
++        struct Vanilla;
++        impl crate::lang::ResourceSource for Vanilla {
++            fn read(&self, path: &str) -> Option<Vec<u8>> {
++                (path == "assets/minecraft/lang/en_us.json")
++                    .then(|| br#"{"options.on":"ON","options.off":"OFF"}"#.to_vec())
++            }
++        }
+         let drawn = |ui: &mut OptionsUi| {
+-            let mut batch = HudBatch::new([480, 400]);
+-            ui.draw(&s, &mut batch, &atlas, away);
+-            batch.vertices
++            lang::scoped(lang::Language::load(&[&Vanilla], "en_us"), || {
++                let mut batch = HudBatch::new([480, 400]);
++                ui.draw(&s, &mut batch, &atlas, away);
++                batch.vertices
++            })
++            .0
+         };
+         let plain = drawn(&mut never);
+         // A click's focus keeps the row's tooltip beside it, wherever the pointer went...
+@@ -9442,6 +9989,8 @@ mod tests {
+                 false,
+             )
+         };
++        // Horizon's settings are the game's entry on the Mods page.
++        ui.show(Page::Mods);
+         for page in [Page::Horizon, Page::Extras] {
+             assert_eq!(
+                 click(&mut ui, &mut s, Act::Push(page)),
+@@ -10270,7 +10819,7 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn horizon_settings_hang_off_options_and_reach_every_horizon_page() {
++    fn horizon_settings_hang_off_the_mods_page_and_reach_every_horizon_page() {
+         let s = Settings::default();
+         let mut ui = OptionsUi::default();
+         let pushes = |ui: &mut OptionsUi| -> Vec<Page> {
+@@ -10287,13 +10836,17 @@ mod tests {
+                 })
+                 .collect()
+         };
+-        // Vanilla's Options buttons, Horizon's two in the Telemetry and Credits slots, then
+-        // Credits & Attribution (WinScreen's credits).
++        // Vanilla's grid, as a Fabric player has it: Credits & Attribution (WinScreen's credits)
++        // last, and no button for Horizon's settings or the mods.
+         let main = pushes(&mut ui);
+         assert_eq!(
+             &main[main.len() - 3..],
+-            [Page::Horizon, Page::Mods, Page::Credits]
++            [Page::Packs, Page::Accessibility, Page::Credits]
+         );
++        assert!(!main.contains(&Page::Horizon) && !main.contains(&Page::Mods));
++        // They are on the Mods page: the game's own entry, picked first, configures Horizon.
++        ui.push(Page::Mods);
++        assert!(pushes(&mut ui).contains(&Page::Horizon));
+         ui.push(Page::Horizon);
+         assert_eq!(
+             pushes(&mut ui),
+@@ -10303,7 +10856,6 @@ mod tests {
+                 Page::ShaderPacks,
+                 Page::Controller,
+                 Page::Extras,
+-                Page::Mods,
+                 Page::SplitSetup,
+                 Page::Agent,
+             ]
+@@ -11322,7 +11874,9 @@ mod tests {
+                 let (widgets, ..) = ui.layout(&s, size.0, size.1);
+                 let footer: Vec<&Widget> = widgets
+                     .iter()
+-                    .filter(|w| !w.list && matches!(w.kind, WKind::Button { .. }))
++                    .filter(|w| {
++                        !w.list && matches!(w.kind, WKind::Button { .. }) && w.y == size.1 - 27.0
++                    })
+                     .collect();
+                 assert_eq!(footer.len(), 3, "{page:?} at {size:?}");
+                 let catalog = footer
+diff --git a/crates/horizon-client/assets/horizon/lang/en_us.json b/crates/horizon-client/assets/horizon/lang/en_us.json
+index cdeef43..6ade00c 100644
+--- a/crates/horizon-client/assets/horizon/lang/en_us.json
++++ b/crates/horizon-client/assets/horizon/lang/en_us.json
+@@ -94,6 +94,13 @@
+   "horizon.mods.dev": " (Dev)",
+   "horizon.mods.settings": "Settings",
+   "horizon.mods.open_folder": "Open Mod Folder",
++  "horizon.mods.search": "Search mods...",
++  "horizon.mods.configure": "Configure...",
++  "horizon.mods.enabled": "Enabled: ",
++  "horizon.mods.no_match": "No mods match your search.",
++  "horizon.mods.game.name": "Horizon",
++  "horizon.mods.game.version": "Minecraft",
++  "horizon.mods.game.description": "The game itself, rewritten in Rust. Configure opens Horizon's own settings: graphics, shader packs, controller and extras. Mods are listed on the left; pick one to turn it on or off and open its settings.",
+   "horizon.shader_packs.empty": "No shader packs: put them in the shaderpacks folder",
+   "horizon.shader_packs.kind_horizon": " (Horizon)",
+   "horizon.shader_options.open": "Shader Options...",
+diff --git a/crates/horizon-client/src/game.rs b/crates/horizon-client/src/game.rs
+index 35286e5..eab391b 100644
+--- a/crates/horizon-client/src/game.rs
++++ b/crates/horizon-client/src/game.rs
+@@ -12051,6 +12051,10 @@ impl Game<'_> {
+             Action::Quit if self.options.split_guest => {}
+             Action::Quit => event_loop.exit(),
+             Action::Options => self.open_options(true),
++            Action::Mods => {
++                self.open_options_at(true, horizon_client::options_ui::Page::Mods);
++                self.list_copied_native_mods();
++            }
+             Action::Accessibility => {
+                 self.open_options_at(true, horizon_client::options_ui::Page::Accessibility)
+             }
+diff --git a/crates/horizon-client/src/game/screens.rs b/crates/horizon-client/src/game/screens.rs
+index 1dcd877..2228cbe 100644
+--- a/crates/horizon-client/src/game/screens.rs
++++ b/crates/horizon-client/src/game/screens.rs
+@@ -115,13 +115,13 @@ fn pause_buttons(
+     v
+ }
+ 
+-/// The icon row: report bugs, feedback, friends, player reporting.
++/// The icon row: mods, feedback, friends, player reporting.
+ /// `FRIENDS_ICON` (vanilla's `CommonButtons.friends`) opens Horizon's
+-/// Play with Friends; the first two open their link through
+-/// `ConfirmLinkScreen`; player reporting opens `SocialInteractionsScreen`.
++/// Play with Friends; feedback opens its link through `ConfirmLinkScreen`;
++/// player reporting opens `SocialInteractionsScreen`. `MODS_ICON` is where vanilla has Report
++/// Bugs, as Mod Menu's default replaces it: it opens the Mods page of the options.
+ const FRIENDS_ICON: usize = 2;
+-/// `CommonLinks.SNAPSHOT_BUGS_FEEDBACK`, behind `PauseScreen.REPORT_BUGS`.
+-const BUGS_LINK: &str = "https://aka.ms/snapshotbugs?ref=game";
++const MODS_ICON: usize = 0;
+ /// `CommonLinks.RELEASE_FEEDBACK` / `SNAPSHOT_FEEDBACK`, by `WorldVersion.stable()`.
+ fn feedback_link() -> &'static str {
+     if horizon_core::version::STABLE {
+@@ -132,7 +132,7 @@ fn feedback_link() -> &'static str {
+ }
+ /// `PauseScreen.createPauseMenu`'s icon tooltips (`SpriteIconButton.withTootip`).
+ const ICON_LABELS: [&str; 4] = [
+-    "menu.reportBugs",
++    "horizon.pages.mods",
+     "menu.sendFeedback",
+     "gui.friends.open",
+     "menu.playerReporting",
+@@ -313,7 +313,7 @@ impl Game<'_> {
+             widgets::last_narratable_at(3 + i, |n| {
+                 let t = |key: &str| Text::translate(key, &[]).plain();
+                 let key = [
+-                    "menu.reportBugs",
++                    "horizon.pages.mods",
+                     "menu.sendFeedback",
+                     "",
+                     "menu.playerReporting",
+@@ -329,7 +329,15 @@ impl Game<'_> {
+             // SpriteIconButton.CenteredIcon: the 15x15 sprite at
+             // x + width / 2 - 15 / 2 in integer pixels, untinted even
+             // when the button is inactive.
+-            batch.sprite_scaled(atlas, sprite, x + 3.0, y + 3.0, 15.0, 15.0, u32::MAX);
++            if i == MODS_ICON {
++                // Four blocks: no sprite in the game's assets stands for mods.
++                let (bx, by) = (x + 4.0, y + 4.0);
++                for (dx, dy) in [(0.0, 0.0), (6.0, 0.0), (0.0, 6.0), (6.0, 6.0)] {
++                    batch.fill(atlas, bx + dx, by + dy, 5.0, 5.0, 0xFFFFFFFF);
++                }
++            } else {
++                batch.sprite_scaled(atlas, sprite, x + 3.0, y + 3.0, 15.0, 15.0, u32::MAX);
++            }
+             if hover {
+                 tooltip = Some(if i == FRIENDS_ICON {
+                     Text::literal(horizon_client::friends_screen::title())
+@@ -366,8 +374,12 @@ impl Game<'_> {
+                 self.links_ui.scroll = 0.0;
+                 self.screen = Screen::ServerLinks;
+             }
++            // Mod Menu's button where Report Bugs is: the options' Mods page.
++            12 => {
++                self.open_options_at(false, horizon_client::options_ui::Page::Mods);
++                self.list_copied_native_mods();
++            }
+             // ConfirmLinkScreen.confirmLink(this, CommonLinks...) on the pause screen.
+-            12 => self.confirm_trusted_link(BUGS_LINK, Screen::Paused),
+             13 => self.confirm_trusted_link(feedback_link(), Screen::Paused),
+             // PauseScreen: `new SocialInteractionsScreen(this)`.
+             15 => self.open_social(true),
+@@ -883,9 +895,9 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn pause_icons_report_bugs_and_feedback_are_active_like_vanilla() {
++    fn pause_icons_mods_and_feedback_are_active_like_vanilla() {
+         use super::{FRIENDS_ICON, icon_active};
+-        // PauseScreen.createPauseMenu: the bug and feedback buttons are live,
++        // PauseScreen.createPauseMenu: the bug (here Mods) and feedback buttons are live,
+         // friends follows its list, player reporting opens the social screen.
+         assert!(icon_active(0, false) && icon_active(1, false) && icon_active(3, false));
+         assert!(icon_active(FRIENDS_ICON, true) && !icon_active(FRIENDS_ICON, false));
+diff --git a/crates/horizon-client/src/game/startup_menu.rs b/crates/horizon-client/src/game/startup_menu.rs
+index ebf580a..5eacf73 100644
+--- a/crates/horizon-client/src/game/startup_menu.rs
++++ b/crates/horizon-client/src/game/startup_menu.rs
+@@ -947,6 +947,7 @@ impl Loading {
+         match action {
+             Action::Quit => event_loop.exit(),
+             Action::Options => self.open_menu_options(Page::Main),
++            Action::Mods => self.open_menu_options(Page::Mods),
+             Action::Accessibility => self.open_menu_options(Page::Accessibility),
+             Action::Language => self.open_menu_options(Page::Language),
+             Action::Sounds => self.open_menu_options(Page::Sound),
+diff --git a/crates/horizon-client/src/title.rs b/crates/horizon-client/src/title.rs
+index 0af9a54..629fe4e 100644
+--- a/crates/horizon-client/src/title.rs
++++ b/crates/horizon-client/src/title.rs
+@@ -368,6 +368,9 @@ pub enum Action {
+     None,
+     Quit,
+     Options,
++    /// The Mods button, where a Fabric player has Mod Menu's (and where vanilla has Minecraft
++    /// Realms, which Horizon does not have): the options' Mods page.
++    Mods,
+     Accessibility,
+     Language,
+     /// AccessibilityOnboardingScreen's Music & Sounds button.
+@@ -1727,8 +1730,8 @@ impl Title {
+                         cx - 100.0,
+                         y + 48.0,
+                         200.0,
+-                        &lang::get_or("menu.online", "Minecraft Realms"),
+-                        false,
++                        &lang::get_or("horizon.pages.mods", "Mods"),
++                        true,
+                         0,
+                     ),
+                     b(
+@@ -2419,7 +2422,7 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
+             ),
+             _ => Narratable::button(b.label.clone(), rect, b.enabled),
+         };
+-        // TitleScreen.init adds the icon row after Minecraft Realms and before
++        // TitleScreen.init adds the icon row after the third button (Realms, here Mods) and before
+         // Options... and Quit Game, which Horizon draws first.
+         narratable.order(match b.id {
+             5..=7 => 1,
+@@ -3540,6 +3543,7 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
+                 Action::None
+             }
+             (Mode::Main, Some(3)) => Action::Options,
++            (Mode::Main, Some(0)) => Action::Mods,
+             (Mode::Main, Some(7)) => Action::Accessibility,
+             (Mode::Main, Some(6)) => Action::Language,
+             (Mode::Select { worlds, selected }, Some(10)) => {
+diff --git a/crates/horizon-client/src/title/tests.rs b/crates/horizon-client/src/title/tests.rs
+index 04787ee..9f66a63 100644
+--- a/crates/horizon-client/src/title/tests.rs
++++ b/crates/horizon-client/src/title/tests.rs
+@@ -577,10 +577,8 @@ fn classic_navigation_buttons_sound_even_without_a_game_action() {
+         f.title.click(0.0, 0.0, (480.0, 262.0)),
+         (Action::None, false)
+     );
+-    assert_eq!(
+-        f.click_with_sound("Minecraft Realms"),
+-        (Action::None, false)
+-    );
++    // The third button is Mods, in the place Realms has in vanilla.
++    assert_eq!(f.click_with_sound("Mods"), (Action::Mods, true));
+     assert_eq!(f.click_with_sound("Singleplayer"), (Action::None, true));
+     assert_eq!(
+         f.click_with_sound("Play Selected World"),
+diff --git a/docs/README.md b/docs/README.md
+index 796a37e..c56e4f4 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -31,7 +31,7 @@ To play, use [the launcher](../launcher/README.md); the project site is [playhor
+ - [Opt-in data collection](telemetry.md): the consent, exactly what is sent, how it is stored and sent.
+ - [Benchmark report format](benchmark-report.md): the versioned JSON every benchmark writes (game, launcher, `tools/perf_bench.py`), the local log and, with consent, the upload.
+ - [Horizon APIs](api/README.md): every surface other programs build on (mods, shaders, agent control, servers, the launcher, data formats), each with its guide, generated reference, stability and changelog, and the [stability and versioning policy](api/stability.md).
+-- Menus: every screen is vanilla's (title, world list, create world, multiplayer, options, pause), except Horizon's graphics settings, drawn in the design system's Blocks palette. Horizon's own settings hang off vanilla's Options the way mods add theirs: **Horizon Settings...** and **Mods...** in the last two slots of the Options grid (Horizon Settings opens the graphics settings screen, at General or Advanced, and Controller Settings, Extras and Mods, each a vanilla options list), with Horizon Graphics and Advanced Graphics also at the top of Video Settings and Controller Settings at the bottom of Controls. The title screen's and pause menu's Friends buttons open Join a Friend and Play with Friends ([play-with-friends.md](play-with-friends.md)).
++- Menus: every screen is vanilla's (title, world list, create world, multiplayer, options, pause), except Horizon's graphics settings, drawn in the design system's Blocks palette. Options is vanilla's grid. Horizon's own settings hang off a **Mods** screen laid out like Mod Menu (a searchable list on the left, the picked entry's details with **Configure...** and its on/off switch on the right): the **Mods** button replaces Minecraft Realms on the title screen and Report Bugs on the pause menu, and its first entry, Horizon, opens the graphics settings screen (at General or Advanced), Controller Settings and Extras. Horizon Graphics and Advanced Graphics are also at the top of Video Settings and Controller Settings at the bottom of Controls. The title screen's and pause menu's Friends buttons open Join a Friend and Play with Friends ([play-with-friends.md](play-with-friends.md)).
+ 
+ ## Parity
+ 

@@ -48,3 +48,4 @@ index 0000000..7c94df2
 ++fn freecam_movement(game: &crate::game::Game<'_>, forward: &mut f32, strafe: &mut f32, jump: &mut bool, sneak: &mut bool) {
 ++    crate::game::umbx_freecam_glue::movement(game, forward, strafe, jump, sneak);
 ++}
+# FIN part=1/1 files=3

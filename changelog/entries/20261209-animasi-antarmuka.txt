@@ -1,0 +1,7 @@
+# judul: Animasi antarmuka yang ringan
+[id]
++ Animasi ringan di antarmuka: layar masuk pelan saat pindah, Home tersusun berurutan, dialog muncul seperti jendela, dan tombol mengecil sedikit saat ditekan.
++ Pengaturan > Tampilan > Animasi antarmuka bisa dimatikan; animasi juga mati sendiri bila animasi sistem dimatikan atau Penghemat Baterai menyala.
+[en]
++ Light interface animations: screens fade in when you switch, Home assembles in sequence, dialogs pop in like windows, and buttons shrink slightly when pressed.
++ Settings > Appearance > Interface animations can be turned off; they also switch off by themselves when system animations are disabled or Battery Saver is on.

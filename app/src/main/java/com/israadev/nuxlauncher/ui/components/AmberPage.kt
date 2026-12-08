@@ -128,9 +128,11 @@ fun AmberOverlay(
                             WindowInsets.displayCutout
                                 .union(WindowInsets.ime)
                                 .union(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-                        ),
-                    content = content
-                )
+                        )
+                ) {
+                    // Isinya (bukan tabir gelapnya) muncul pelan seperti jendela
+                    Box(modifier = Modifier.fillMaxSize().amberPop(), content = content)
+                }
             }
         }
     }
@@ -397,6 +399,7 @@ fun AmberActionPill(
         modifier = modifier
             .fillMaxWidth()
             .height(52.dp)
+            .amberPress()
             .clip(CircleShape)
             .then(
                 if (danger) {

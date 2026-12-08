@@ -1,5 +1,8 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.components.amberPress
+import com.israadev.nuxlauncher.ui.components.amberEnter
+import androidx.compose.runtime.key
 import com.israadev.nuxlauncher.ui.theme.AmberGlassKind
 import com.israadev.nuxlauncher.ui.theme.amberGlass
 import android.content.Context
@@ -660,10 +663,12 @@ fun DashboardScreen() {
 
                 // Mod, kelola konten, Buat Instance, Akun, dan Pengaturan: layar penuh dengan pil navigasi yang sama
                 // di kiri atas (kembali, Mod, Akun, Pengaturan).
-                else -> Box(
+                // key(currentTab): tiap pindah layar, layar baru masuk pelan (transparan ke penuh sambil naik sedikit)
+                else -> key(currentTab) { Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(start = leftInset, end = rightInset)
+                        .amberEnter(riseDp = 12.dp)
                 ) {
                     NuxReadable {
                         val openMods = {
@@ -737,7 +742,7 @@ fun DashboardScreen() {
                             )
                         }
                     }
-                }
+                } }
             }
             }
 
@@ -1040,13 +1045,14 @@ private fun HomeScene(
         ) {
             // ---- BARIS ATAS: pil pemain di kiri, satu tombol bulat Tentang di kanan ----
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().amberEnter(riseDp = (-10).dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 // Pil pemain (ketuk = menu akun cepat)
                 Row(
                     modifier = Modifier
                         .height(42.dp)
+                        .amberPress()
                         .clip(CircleShape)
                         .amberGlass(CircleShape)
                         .clickable {
@@ -1104,6 +1110,7 @@ private fun HomeScene(
                 Box(
                     modifier = Modifier
                         .size(43.dp)
+                        .amberPress()
                         .clip(CircleShape)
                         .amberGlass(CircleShape)
                         .clickable { onOpenAbout() },
@@ -1121,7 +1128,7 @@ private fun HomeScene(
             Spacer(modifier = Modifier.weight(1f))
 
             // ---- KIRI BAWAH: instance aktif, lalu navigasi + PLAY ----
-            Column(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.fillMaxWidth().amberEnter(delayMs = 60, riseDp = 14.dp)) {
                 if (instance != null) {
                     val javaLabel = remember(instance.id, instance.mcVersion, instance.javaRuntime, instance.loader) {
                         if (StarlingEngine.isEngine(instance.loader)) {
@@ -1388,6 +1395,7 @@ private fun HomeInstanceButton(
     Box(
         modifier = Modifier
             .size(32.dp)
+            .amberPress()
             .clip(CircleShape)
             .amberGlass(CircleShape)
             .clickable { onClick() },
@@ -1442,6 +1450,7 @@ private fun HomeNavBar(
                 modifier = Modifier
                     .width(itemWidth)
                     .fillMaxHeight()
+                    .amberPress()
                     .clip(CircleShape)
                     .background(if (isSelected) AmberUi.SurfaceRaised else Color.Transparent, CircleShape)
                     .border(

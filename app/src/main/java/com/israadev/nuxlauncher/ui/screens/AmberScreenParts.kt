@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.components.amberPress
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import com.israadev.nuxlauncher.ui.components.clickable
@@ -249,6 +250,7 @@ internal fun AmberSideItem(
         modifier = Modifier
             .fillMaxWidth()
             .height(44.dp)
+            .amberPress()
             .clip(CircleShape)
             .then(
                 if (selected) {
@@ -351,6 +353,7 @@ internal fun AmberPillButton(
         modifier = modifier
             .alpha(if (enabled) 1f else 0.4f)
             .height(40.dp)
+            .amberPress(enabled = enabled)
             .clip(CircleShape)
             .background(if (filled) AmberUi.AccentBrush else SolidColor(AmberUi.GhostFill), CircleShape)
             .border(1.dp, if (danger) AmberUi.Danger.copy(alpha = 0.6f) else if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong, CircleShape)

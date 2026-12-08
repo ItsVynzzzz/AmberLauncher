@@ -223,6 +223,7 @@ fun SettingsScreen(
     var panelOpacityPct by remember(currentSettings.panelOpacityPct) { mutableIntStateOf(currentSettings.panelOpacityPct) }
     var bgDim by remember(currentSettings.bgDim) { mutableIntStateOf(currentSettings.bgDim) }
     var snowOn by remember(currentSettings.snowEnabled) { mutableStateOf(currentSettings.snowEnabled) }
+    var uiAnim by remember(currentSettings.uiAnimations) { mutableStateOf(currentSettings.uiAnimations) }
     var homeEffect by remember(currentSettings.homeEffect) { mutableStateOf(normalizeHomeEffect(currentSettings.homeEffect)) }
     var snowAmount by remember(currentSettings.snowAmount) { mutableIntStateOf(currentSettings.snowAmount.coerceIn(10, 100)) }
     var homeSkinOn by remember(currentSettings.homeSkinPreview) { mutableStateOf(currentSettings.homeSkinPreview) }
@@ -301,6 +302,7 @@ fun SettingsScreen(
             panelOpacityPct = panelOpacityPct,
             bgDim = bgDim,
             snowEnabled = snowOn,
+            uiAnimations = uiAnim,
             homeEffect = homeEffect,
             snowAmount = snowAmount,
             homeSkinPreview = homeSkinOn,
@@ -1666,6 +1668,16 @@ fun SettingsScreen(
                                         commitSettings()
                                     }
                                 )
+                                SettingDivider()
+                                SettingSwitchRow(
+                                    title = "Animasi antarmuka",
+                                    desc = "Gerak halus saat pindah layar, membuka dialog, dan menekan tombol. Matiin kalo kamu merasa lag atau patah-patah.",
+                                    checked = uiAnim,
+                                    onCheckedChange = {
+                                        uiAnim = it
+                                        commitSettings()
+                                    }
+                                )
                                 if (snowOn) {
                                     SettingDivider()
                                     SettingChoiceRow(
@@ -1794,6 +1806,7 @@ fun SettingsScreen(
                         panelOpacityPct = reset.panelOpacityPct
                         bgDim = reset.bgDim
                         snowOn = reset.snowEnabled
+                        uiAnim = reset.uiAnimations
                         homeEffect = normalizeHomeEffect(reset.homeEffect)
                         snowAmount = reset.snowAmount
                         homeSkinOn = reset.homeSkinPreview

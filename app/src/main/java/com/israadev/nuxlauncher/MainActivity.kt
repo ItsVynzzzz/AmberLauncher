@@ -148,7 +148,10 @@ class MainActivity : ComponentActivity() {
                             // Setelah data dipindahkan, layar dibangun ulang supaya tidak memegang jalur folder lama
                             val dataEpoch by StorageMigrationRunner.epoch.collectAsState()
                             key(dataEpoch) {
-                                DashboardScreen()
+                                // Gerak halus antarmuka (bisa dimatikan di Pengaturan > Tampilan)
+                                com.israadev.nuxlauncher.ui.components.AmberMotionProvider {
+                                    DashboardScreen()
+                                }
                             }
                             AmberStorageIntro(
                                 initiallyVisible = showStorageIntro,

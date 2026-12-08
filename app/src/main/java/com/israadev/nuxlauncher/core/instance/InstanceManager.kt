@@ -413,6 +413,9 @@ object InstanceManager {
         inst.dirName?.takeIf { InstanceFolders.isSafe(it) } ?: inst.id
 
     /** Game, mesin, Forge, atau pemasangan sedang berjalan: folder instance sedang dipakai, jangan dipindah. */
+    /** Game (Java atau Rust) atau pemasangan sedang berjalan: berkas instance bisa sedang ditulis. */
+    fun isBusy(context: Context): Boolean = foldersBusy(context)
+
     private fun foldersBusy(context: Context): Boolean {
         if (com.israadev.nuxlauncher.core.download.InstallSession.active) return true
         return try {

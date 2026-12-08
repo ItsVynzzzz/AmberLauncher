@@ -5,6 +5,7 @@ import com.israadev.nuxlauncher.ui.theme.amberGlass
 import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
+import java.io.File
 import android.provider.OpenableColumns
 import com.israadev.nuxlauncher.ui.i18n.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -54,6 +55,7 @@ import com.israadev.nuxlauncher.core.mods.ModUpdater
 import com.israadev.nuxlauncher.core.mods.NuxModManager
 import com.israadev.nuxlauncher.core.mods.WorldInfo
 import com.israadev.nuxlauncher.core.mods.WorldInstaller
+import com.israadev.nuxlauncher.core.mods.WorldExporter
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.components.*
 import com.israadev.nuxlauncher.ui.theme.AmberUi
@@ -401,6 +403,28 @@ fun ModsScreen(
     }
 
     // File Picker for local addon import with strict extension filtering and modpack extraction
+    // Ekspor world: pemilih lokasi simpan, lalu world dibungkus .zip di sana (lihat WorldExporter)
+    var worldToExport by remember { mutableStateOf<InstalledModItem?>(null) }
+    var exportingWorld by remember { mutableStateOf<String?>(null) }
+    val exportPicker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/zip")
+    ) { uri: Uri? ->
+        val item = worldToExport
+        worldToExport = null
+        if (uri != null && item != null) {
+            exportingWorld = item.originalFilename
+            Toast.makeText(context, "Mengekspor world... bisa lama bila dunianya besar", Toast.LENGTH_LONG).show()
+            WorldExporter.export(context, File(item.filePath), uri) { result ->
+                exportingWorld = null
+                val message = when (result) {
+                    is WorldExporter.Result.Done -> "World diekspor."
+                    is WorldExporter.Result.Failed -> result.message
+                }
+                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
     val filePicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenMultipleDocuments()
     ) { uris: List<Uri>? ->
@@ -999,7 +1023,9 @@ fun ModsScreen(
                                 InstalledItemRow(
                                     item = item,
                                     deletable = !rustModItem || HorizonMods.removable(item),
-                                    subtitle = if (worldsTab) {
+                                    subtitle = if (worldsTab && exportingWorld == item.originalFilename) {
+                                        "Mengekspor..."
+                                    } else if (worldsTab) {
                                         // World: tanggal terakhir dimainkan (disimpan di kolom versi) dan ukuran folder
                                         if (item.version.isBlank()) formatBytes(item.sizeBytes)
                                         else "Terakhir dimainkan ${item.version} · ${formatBytes(item.sizeBytes)}"
@@ -1041,7 +1067,16 @@ fun ModsScreen(
                                             reloadInstalled()
                                         }
                                     },
-                                    onDelete = { itemToDelete = item }
+                                    onDelete = { itemToDelete = item },
+                                    // Hanya di tab World, dan tidak selagi ada ekspor yang berjalan
+                                    onExport = if (worldsTab && exportingWorld == null) {
+                                        {
+                                            worldToExport = item
+                                            exportPicker.launch(WorldExporter.suggestedFileName(item.name))
+                                        }
+                                    } else {
+                                        null
+                                    }
                                 )
                             }
                         }
@@ -2061,7 +2096,9 @@ private fun InstalledItemRow(
     deletable: Boolean = true,
     subtitle: String? = null,
     showToggle: Boolean = true,
-    updateText: String? = null
+    updateText: String? = null,
+    // Tombol ekspor (hanya untuk world); null = tidak ditampilkan
+    onExport: (() -> Unit)? = null
 ) {
     val shape = RoundedCornerShape(24.dp)
     Row(
@@ -2132,6 +2169,16 @@ private fun InstalledItemRow(
                     uncheckedThumbColor = AmberUi.TextDim,
                     uncheckedTrackColor = NuxColors.SurfaceElevated
                 )
+            )
+        }
+
+        if (onExport != null) {
+            ModsIconButton(
+                icon = Icons.Outlined.FileDownload,
+                description = "Ekspor",
+                onClick = onExport,
+                tint = AmberUi.AccentSoft,
+                ring = false
             )
         }
 

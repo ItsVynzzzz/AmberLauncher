@@ -1,0 +1,5 @@
+# judul: Ekspor world di tab World
+[id]
++ Tab World punya tombol Ekspor di tiap world: disimpan sebagai .zip ke lokasi pilihanmu, bisa diimpor lagi.
+[en]
++ The World tab has an Export button on every world: it saves a .zip to a location you choose, and can be imported again.

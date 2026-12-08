@@ -10,7 +10,7 @@ Status: **belum diuji di perangkat.**
 
 - Android 9 ke atas, arm64. APK 32-bit tidak membawa mesin ini.
 - Akun offline dan Microsoft diambil dari launcher. PLAY menulis `accounts/accounts.json` dan `horizon-args.txt` di `files/starling`.
-- World: format sama dengan world Java (`level.dat` dan folder `region` berisi berkas `.mca`; mesin memperbarui world 1.8 sampai 26.2 seperti Minecraft asli). Tab World di layar Mod memasang, mendaftar, dan menghapus world di `saves` folder game mesin (`HorizonContent.gameHome`), lewat `WorldInstaller` yang sama dengan instance Java. World buatan versi lebih baru dari 26.3, atau yang memakai blok dan mod Java, tidak bisa dibuka.
+- World: format sama dengan world Java (`level.dat` dan folder `region` berisi berkas `.mca`; mesin memperbarui world 1.8 sampai 26.2 seperti Minecraft asli). Tab World di layar Mod memasang, mendaftar, mengekspor (zip), dan menghapus world di `saves` folder game mesin (`HorizonContent.gameHome`), lewat `WorldInstaller` yang sama dengan instance Java. World buatan versi lebih baru dari 26.3, atau yang memakai blok dan mod Java, tidak bisa dibuka.
 - Berkas resmi Minecraft (sekitar 500 MiB) diunduh launcher lewat UNDUH (patokan: `assets/starling-pins.json`).
 - Setelah game disiapkan ke `files/starling/resources`, mesin menghapus unduhan itu (`files/starling/minecraft`). Jadi "terpasang" = penanda unduhan ada **atau** `resources/assets/minecraft/sounds.json` ada. Periksa ulang syarat ini tiap memperbarui mesin.
 - Pengaturan > Rust ditulis ke `android-launcher.json` dan `horizon-graphics.txt`. "Kontrol Amber" ditulis ke `horizon-touch.json`.

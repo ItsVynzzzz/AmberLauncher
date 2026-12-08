@@ -1,0 +1,17 @@
+# judul: Rust: Freecam+ kembali ada di daftar mod
+[id]
+! Mesin Rust: Freecam+ yang sempat hilang dari daftar mod kini muncul lagi, lengkap dengan kontrol layar sentuhnya.
+[en]
+! Rust engine: Freecam+, which had dropped out of the mod list, is back, with its touch controls.
+[es]
+! Motor Rust: Freecam+, que había desaparecido de la lista de mods, vuelve a aparecer, con sus controles táctiles.
+[fil]
+! Rust engine: bumalik na sa listahan ng mod ang Freecam+ na nawala, kasama ang touch controls nito.
+[pt]
+! Motor Rust: o Freecam+, que tinha sumido da lista de mods, voltou, com os controles de toque.
+[th]
+! เอนจิน Rust: Freecam+ ที่หายไปจากรายการม็อดกลับมาแล้ว พร้อมการควบคุมด้วยหน้าจอสัมผัส
+[vi]
+! Công cụ Rust: Freecam+ từng biến mất khỏi danh sách mod đã quay lại, kèm điều khiển cảm ứng.
+[zh]
+! Rust 引擎：曾从模组列表中消失的 Freecam+ 已恢复，并带有触屏控制。

@@ -62,6 +62,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
 | 0017 | "Edit tombol" membuka editor kontrol Amber di atas game (`AMBER_EDITOR`) |
 | 0018 | Freecam+ jalan di layar sentuh; tombol kustom tidak lagi terkirim dua kali ke mod |
 | 0019 | game tidak dijeda (dan tombol mesin tidak ikut tampil) saat editor kontrol Amber memegang fokus |
+| 0020 | melengkapi 0018: berkas hook gerak Freecam+ yang tertinggal, tanpanya mod ini gagal dikompilasi dan dibuang dari mesin |
 
 Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
 

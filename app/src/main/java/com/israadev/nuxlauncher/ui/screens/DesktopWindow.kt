@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.israadev.nuxlauncher.ui.components.clickable
+import com.israadev.nuxlauncher.ui.components.snowCap
 import com.israadev.nuxlauncher.ui.i18n.Text
 import com.israadev.nuxlauncher.ui.i18n.Tr
 import com.israadev.nuxlauncher.ui.theme.AmberGlassKind
@@ -143,6 +144,7 @@ internal fun WindowFrame(
         modifier = modifier
             .width(width)
             .height(height)
+            .snowCap(cornerRadius = 14.dp, depth = 7.dp, seed = 3)
             .clip(shape)
             .then(
                 if (liquid) {

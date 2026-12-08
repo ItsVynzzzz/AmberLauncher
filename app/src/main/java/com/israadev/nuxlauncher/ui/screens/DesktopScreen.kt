@@ -148,6 +148,8 @@ import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.components.HomeInfo
 import com.israadev.nuxlauncher.ui.components.clickable
 import com.israadev.nuxlauncher.ui.components.launcherPointer
+import com.israadev.nuxlauncher.ui.components.ChristmasMiniTree
+import com.israadev.nuxlauncher.ui.components.snowCap
 import com.israadev.nuxlauncher.ui.components.rememberIsResumed
 import com.israadev.nuxlauncher.ui.i18n.Text
 import com.israadev.nuxlauncher.ui.i18n.Toast
@@ -918,6 +920,14 @@ fun DesktopScreen(
             modifier = Modifier.align(Alignment.BottomCenter)
         )
 
+        // Pohon Natal mini berdiri di atas taskbar, di sisi kanan (di bawah pop-up, jadi pop-up menutupinya).
+        ChristmasMiniTree(
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = endInset + 96.dp, bottom = barReserved - 3.dp),
+            height = 36.dp
+        )
+
         if (startOpen) {
             PopIn(
                 origin = TransformOrigin(0f, 1f),
@@ -1617,9 +1627,10 @@ private fun Taskbar(
                 if (floating) {
                     Modifier
                         .padding(start = startInset + 8.dp, end = endInset + 8.dp, bottom = DesktopBar.FLOAT_MARGIN.dp)
+                        .snowCap(cornerRadius = 18.dp, depth = 6.dp, seed = 4)
                         .clip(shape)
                 } else {
-                    Modifier
+                    Modifier.snowCap(depth = 6.dp, seed = 4)
                 }
             )
             .then(
@@ -1992,6 +2003,7 @@ private fun StartMenu(
         modifier = modifier
             .width(332.dp)
             .heightIn(max = maxHeight.coerceAtLeast(200.dp))
+            .snowCap(cornerRadius = 18.dp, depth = 7.dp, seed = 5)
             .clip(shape)
             .amberGlass(shape, AmberGlassKind.Home)
             .blockPointer()

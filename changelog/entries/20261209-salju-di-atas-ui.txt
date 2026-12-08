@@ -1,0 +1,33 @@
+# judul: Salju menumpuk di atas UI dan pohon Natal mini di atas tombol
+[id]
++ Saat efek Salju menyala di musim Natal, salju kini menumpuk di tepi atas UI seperti salju di atas jendela: di tombol PLAY, bar navigasi, dan di Mode Desktop juga di jendela, taskbar, dan menu Mulai. Tidak ada pengaturan baru.
+~ Pohon Natal besar di belakang UI diganti pohon Natal mini yang berdiri di atas tombol PLAY (di Mode Desktop, di atas taskbar), supaya wallpaper tidak tertutup. Rangkaian lampu di tepi atas layar tetap ada.
+~ Hemat: bentuk tumpukan salju dihitung sekali per ukuran dan tidak ada animasi yang terus berjalan. Di luar musim Natal, atau saat efek Salju mati, tidak ada yang digambar.
+[en]
++ When the Snow effect is on during the Christmas season, snow now piles up on the top edges of the UI, like snow on a windowsill: on the PLAY button and the navigation bar, and in Desktop Mode also on windows, the taskbar and the Start menu. There is no new setting.
+~ The big Christmas tree behind the UI is replaced by a mini Christmas tree standing on the PLAY button (on top of the taskbar in Desktop Mode), so it no longer covers your wallpaper. The string of lights along the top edge stays.
+~ Built to be light: the snow shape is computed once per size and nothing keeps animating. Outside the Christmas season, or when the Snow effect is off, nothing is drawn.
+[es]
++ Con el efecto Nieve activado en la temporada navideña, la nieve ahora se acumula en los bordes superiores de la interfaz, como nieve sobre un alféizar: en el botón PLAY y la barra de navegación, y en el Modo Escritorio también en las ventanas, la barra de tareas y el menú Inicio. No hay ningún ajuste nuevo.
+~ El gran árbol de Navidad detrás de la interfaz se sustituye por un mini árbol de Navidad sobre el botón PLAY (sobre la barra de tareas en el Modo Escritorio), para que ya no tape tu fondo de pantalla. La tira de luces del borde superior se mantiene.
+~ Pensado para ser ligero: la forma de la nieve se calcula una vez por tamaño y nada se anima de forma continua. Fuera de la temporada navideña, o con el efecto Nieve apagado, no se dibuja nada.
+[fil]
++ Kapag naka-on ang epektong Niyebe sa panahon ng Pasko, naiipon na ngayon ang niyebe sa itaas na gilid ng UI, parang niyebe sa windowsill: sa PLAY button at navigation bar, at sa Desktop Mode pati sa mga window, taskbar, at Start menu. Walang bagong setting.
+~ Pinalitan ng mini Christmas tree na nakatayo sa ibabaw ng PLAY button (sa ibabaw ng taskbar sa Desktop Mode) ang malaking Christmas tree sa likod ng UI, kaya hindi na nito natatakpan ang wallpaper mo. Nananatili ang hilera ng ilaw sa itaas na gilid.
+~ Ginawang magaan: isang beses lang kinukwenta ang hugis ng niyebe bawat laki at walang patuloy na gumagalaw. Sa labas ng panahon ng Pasko, o kapag naka-off ang epektong Niyebe, walang iginuguhit.
+[pt]
++ Com o efeito Neve ligado na época de Natal, a neve agora se acumula nas bordas superiores da interface, como neve em um parapeito: no botão PLAY e na barra de navegação, e no Modo Desktop também nas janelas, na barra de tarefas e no menu Iniciar. Não há configuração nova.
+~ A árvore de Natal grande atrás da interface foi trocada por uma mini árvore de Natal em cima do botão PLAY (em cima da barra de tarefas no Modo Desktop), para não cobrir mais o seu papel de parede. O fio de luzes na borda superior continua.
+~ Feito para ser leve: o formato da neve é calculado uma vez por tamanho e nada fica animando o tempo todo. Fora da época de Natal, ou com o efeito Neve desligado, nada é desenhado.
+[th]
++ เมื่อเปิดเอฟเฟกต์หิมะในช่วงเทศกาลคริสต์มาส หิมะจะกองอยู่บนขอบด้านบนของ UI เหมือนหิมะบนขอบหน้าต่าง คือบนปุ่ม PLAY และแถบนำทาง และในโหมดเดสก์ท็อปยังกองบนหน้าต่าง แถบงาน และเมนูเริ่มด้วย ไม่มีการตั้งค่าใหม่
+~ ต้นคริสต์มาสใหญ่ด้านหลัง UI ถูกแทนที่ด้วยต้นคริสต์มาสขนาดเล็กที่ตั้งอยู่บนปุ่ม PLAY (บนแถบงานในโหมดเดสก์ท็อป) จะได้ไม่บังวอลเปเปอร์ของคุณ สายไฟที่ขอบด้านบนยังอยู่เหมือนเดิม
+~ ออกแบบให้เบา: รูปทรงของหิมะคำนวณครั้งเดียวต่อขนาดและไม่มีอะไรเคลื่อนไหวต่อเนื่อง นอกช่วงเทศกาลคริสต์มาส หรือเมื่อปิดเอฟเฟกต์หิมะ จะไม่วาดอะไรเลย
+[vi]
++ Khi bật hiệu ứng Tuyết vào mùa Giáng sinh, tuyết giờ đọng lại trên mép trên của giao diện như tuyết trên bậu cửa sổ: trên nút PLAY và thanh điều hướng, và trong Chế độ Desktop còn đọng trên cửa sổ, thanh tác vụ và menu Bắt đầu. Không có cài đặt mới.
+~ Cây thông Noel lớn phía sau giao diện được thay bằng cây thông Noel mini đứng trên nút PLAY (trên thanh tác vụ trong Chế độ Desktop), để không che hình nền của bạn nữa. Dây đèn ở mép trên màn hình vẫn giữ nguyên.
+~ Thiết kế nhẹ: hình dạng lớp tuyết chỉ tính một lần cho mỗi kích thước và không có gì chuyển động liên tục. Ngoài mùa Giáng sinh, hoặc khi tắt hiệu ứng Tuyết, sẽ không vẽ gì cả.
+[zh]
++ 在圣诞季开启雪花效果后，积雪现在会堆在界面的上边缘，就像窗台上的积雪：在 PLAY 按钮和导航栏上，在桌面模式下还会堆在窗口、任务栏和开始菜单上。没有新增设置。
+~ 界面后方的大圣诞树换成了站在 PLAY 按钮上的迷你圣诞树（桌面模式下站在任务栏上），不再遮挡你的壁纸。屏幕顶部边缘的彩灯串保持不变。
+~ 设计得很省资源：积雪的形状每种尺寸只计算一次，也没有持续运行的动画。圣诞季之外，或雪花效果关闭时，不会绘制任何内容。

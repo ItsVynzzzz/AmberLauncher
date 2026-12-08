@@ -153,10 +153,11 @@ import com.israadev.nuxlauncher.ui.components.AmbientSampler
 import com.israadev.nuxlauncher.ui.components.AmbientState
 import com.israadev.nuxlauncher.ui.components.HomeInfo
 import com.israadev.nuxlauncher.ui.components.HomeVideoLayer
-import com.israadev.nuxlauncher.core.desktop.DesktopBar
 import com.israadev.nuxlauncher.core.seasonal.ChristmasSeason
 import com.israadev.nuxlauncher.ui.components.ChristmasGarlandLayer
-import com.israadev.nuxlauncher.ui.components.ChristmasTreeLayer
+import com.israadev.nuxlauncher.ui.components.LocalChristmasDecor
+import com.israadev.nuxlauncher.ui.components.ChristmasMiniTree
+import com.israadev.nuxlauncher.ui.components.snowCap
 import com.israadev.nuxlauncher.ui.components.HOME_EFFECT_SNOW
 import com.israadev.nuxlauncher.ui.components.HomeEffectBackLayer
 import com.israadev.nuxlauncher.ui.components.HomeEffectFrontLayer
@@ -562,23 +563,6 @@ fun DashboardScreen() {
                 )
             }
 
-            // Pohon Natal di belakang UI, hanya di Home. Di Home biasa berdiri di ruang kosong di sebelah kiri kolom PLAY;
-            // di Mode Desktop berdiri di atas taskbar. Digambar sebelum salju supaya salju melintas di depannya.
-            if (christmasDecor && currentTab == "home") {
-                ChristmasTreeLayer(
-                    endPadding = if (launcherSettings.desktopMode) {
-                        rightInset + 12.dp
-                    } else {
-                        rightInset + (16 + HOME_MAIN_BUTTON_DP + 8).dp
-                    },
-                    bottomPadding = if (launcherSettings.desktopMode) {
-                        DesktopBar.reserved(launcherSettings.desktopBarHeight, launcherSettings.desktopBarFloating).dp
-                    } else {
-                        (16 + HOME_MAIN_BUTTON_HEIGHT_DP + 12).dp
-                    }
-                )
-            }
-
             // Efek pilihan (salju, sakura, daun, dan lainnya) di belakang semua UI: banyak di Home, sedikit dan redup di
             // layar lain (seperti di dalam ruangan).
             if (launcherSettings.snowEnabled) {
@@ -589,7 +573,11 @@ fun DashboardScreen() {
                 )
             }
 
-            CompositionLocalProvider(LocalGlassBackdrop provides (if (liquid) blurBackdrop else null)) {
+            CompositionLocalProvider(
+                LocalGlassBackdrop provides (if (liquid) blurBackdrop else null),
+                // Salju di tepi UI dan pohon mini: menyala bersama efek Salju di musim Natal, di semua tampilan.
+                LocalChristmasDecor provides christmasDecor
+            ) {
             when (currentTab) {
                 // Home: layar penuh tanpa sidebar dan kartu; navigasinya ada di bar bawah.
                 "home" -> NuxReadable {
@@ -1442,6 +1430,7 @@ private fun HomeNavBar(
     Row(
         modifier = modifier
             .height(61.dp)
+            .snowCap(cornerRadius = 30.dp, depth = 7.dp, seed = 1)
             .clip(CircleShape)
             .amberGlass(CircleShape)
             .padding(5.dp),
@@ -1514,6 +1503,7 @@ private fun HomeMainButton(
                 .height(60.dp)
                 .align(Alignment.TopCenter)
                 .offset(y = 4.dp - lift)
+                .snowCap(cornerRadius = 30.dp, depth = 8.dp, seed = 2)
                 .clip(CircleShape)
                 .background(AmberUi.AccentBrush, CircleShape)
                 .border(1.5.dp, AmberUi.AccentEdge, CircleShape),
@@ -1536,6 +1526,13 @@ private fun HomeMainButton(
                 maxLines = 1
             )
         }
+        // Pohon Natal mini berdiri di atas tombol (di sisi kanan, jauh dari figur skin di tengah kolom).
+        ChristmasMiniTree(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .offset(x = (-44).dp, y = (-31).dp),
+            height = 34.dp
+        )
     }
 }
 

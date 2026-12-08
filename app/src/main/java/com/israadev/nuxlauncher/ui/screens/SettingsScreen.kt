@@ -1684,7 +1684,7 @@ fun SettingsScreen(
                                         SettingDivider()
                                         SettingActionRow(
                                             title = "Hiasan Natal",
-                                            desc = "Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.",
+                                            desc = "Di bulan Desember, efek Salju dilengkapi salju yang menumpuk di tepi UI, pohon Natal mini, dan rangkaian lampu berkelip.",
                                             actionLabel = "Putar ulang",
                                             onClick = { ChristmasWelcomeState.replay() }
                                         )

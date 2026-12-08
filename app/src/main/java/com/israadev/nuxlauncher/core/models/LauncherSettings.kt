@@ -172,6 +172,8 @@ data class LauncherSettings(
     val snowAmount: Int = 60, // 10 - 100 (jumlah untuk semua efek beranda, bukan hanya salju)
     // Jenis efek beranda: snow, sakura, leaves, rain, fireflies, sparkle, embers, bubbles. snowEnabled = saklar utamanya.
     val homeEffect: String = "snow",
+    // Tahun musim Natal yang sambutannya (Merry Christmas + animasi tema baru) sudah ditampilkan; 0 = belum pernah.
+    val christmasUnlockYear: Int = 0,
 
     // Pratinjau skin akun aktif di Home (figur diam di kanan atas tombol PLAY, geser untuk memutar).
     // Digambar di kanvas tanpa animasi, tapi bisa dimatikan untuk HP yang sangat lemah.

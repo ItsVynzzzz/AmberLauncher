@@ -141,6 +141,10 @@ class MainActivity : ComponentActivity() {
                         ) {
                             // Pop-up pembaruan menunggu sampai dialog izin penyimpanan selesai (pembukaan pertama)
                             var introDone by remember { mutableStateOf(!showStorageIntro) }
+                            // Sambutan Natal (Merry Christmas + animasi tema baru) tampil dulu; pop-up lain menunggu sampai selesai.
+                            var welcomeDone by remember {
+                                mutableStateOf(!com.israadev.nuxlauncher.ui.components.ChristmasWelcomeState.pending(SettingsManager.settings.value))
+                            }
                             // Setelah data dipindahkan, layar dibangun ulang supaya tidak memegang jalur folder lama
                             val dataEpoch by StorageMigrationRunner.epoch.collectAsState()
                             key(dataEpoch) {
@@ -175,10 +179,14 @@ class MainActivity : ComponentActivity() {
                             val migrationIdle by remember {
                                 StorageMigrationRunner.state.map { it is StorageMigrationRunner.UiState.Idle }
                             }.collectAsState(initial = true)
-                            AmberUpdatePrompt(enabled = introDone && migrationIdle)
+                            AmberUpdatePrompt(enabled = introDone && migrationIdle && welcomeDone)
                             // Catatan "Yang baru" setelah pembaruan, menunggu dialog lain selesai dan tidak menumpuk di atas pop-up pembaruan
                             val updateOpen by com.israadev.nuxlauncher.core.update.UpdateManager.promptOpen.collectAsState()
-                            AmberWhatsNewPrompt(enabled = introDone && migrationIdle && !updateOpen)
+                            AmberWhatsNewPrompt(enabled = introDone && migrationIdle && !updateOpen && welcomeDone)
+                            com.israadev.nuxlauncher.ui.components.ChristmasWelcome(
+                                enabled = introDone && migrationIdle,
+                                onFinished = { welcomeDone = true }
+                            )
                         }
                         }
                         }

@@ -153,8 +153,14 @@ import com.israadev.nuxlauncher.ui.components.AmbientSampler
 import com.israadev.nuxlauncher.ui.components.AmbientState
 import com.israadev.nuxlauncher.ui.components.HomeInfo
 import com.israadev.nuxlauncher.ui.components.HomeVideoLayer
+import com.israadev.nuxlauncher.core.desktop.DesktopBar
+import com.israadev.nuxlauncher.core.seasonal.ChristmasSeason
+import com.israadev.nuxlauncher.ui.components.ChristmasGarlandLayer
+import com.israadev.nuxlauncher.ui.components.ChristmasTreeLayer
+import com.israadev.nuxlauncher.ui.components.HOME_EFFECT_SNOW
 import com.israadev.nuxlauncher.ui.components.HomeEffectBackLayer
 import com.israadev.nuxlauncher.ui.components.HomeEffectFrontLayer
+import com.israadev.nuxlauncher.ui.components.normalizeHomeEffect
 import com.israadev.nuxlauncher.ui.components.NuxButton
 import com.israadev.nuxlauncher.ui.components.NuxDialog
 import com.israadev.nuxlauncher.ui.components.NUX_NAV_ITEMS
@@ -494,6 +500,15 @@ fun DashboardScreen() {
         // Jarak kiri/kanan hanya selebar kamera (plus sedikit celah); navigasi sistem tidak dihitung.
         val (leftInset, rightInset) = rememberCameraSideInsets()
 
+        // Hiasan Natal (pohon dan rangkaian lampu) ikut saklar Efek di beranda > Salju, tanpa tombol baru: tampil hanya
+        // bila efek Salju yang menyala dan sedang musim Natal. Berlaku di semua tampilan (Default, Liquid Glass, Desktop).
+        val inChristmasSeason = remember {
+            val today = java.time.LocalDate.now()
+            ChristmasSeason.isActive(today.monthValue, today.dayOfMonth)
+        }
+        val christmasDecor = inChristmasSeason && launcherSettings.snowEnabled &&
+            normalizeHomeEffect(launcherSettings.homeEffect) == HOME_EFFECT_SNOW
+
         // Latar pilihan pengguna (foto/GIF/video, atau gambar bawaan) dan lapisan gelap tipisnya dipakai
         // di semua layar. Untuk gaya Liquid Glass, latar direkam lalu diburamkan sekali di sini dan
         // dipakai semua permukaan kaca (Android 12 ke atas; di bawah itu otomatis kembali ke Default).
@@ -544,6 +559,23 @@ fun DashboardScreen() {
                     modifier = Modifier
                         .fillMaxSize()
                         .background(scrim)
+                )
+            }
+
+            // Pohon Natal di belakang UI, hanya di Home. Di Home biasa berdiri di ruang kosong di sebelah kiri kolom PLAY;
+            // di Mode Desktop berdiri di atas taskbar. Digambar sebelum salju supaya salju melintas di depannya.
+            if (christmasDecor && currentTab == "home") {
+                ChristmasTreeLayer(
+                    endPadding = if (launcherSettings.desktopMode) {
+                        rightInset + 12.dp
+                    } else {
+                        rightInset + (16 + HOME_MAIN_BUTTON_DP + 8).dp
+                    },
+                    bottomPadding = if (launcherSettings.desktopMode) {
+                        DesktopBar.reserved(launcherSettings.desktopBarHeight, launcherSettings.desktopBarFloating).dp
+                    } else {
+                        (16 + HOME_MAIN_BUTTON_HEIGHT_DP + 12).dp
+                    }
                 )
             }
 
@@ -728,6 +760,12 @@ fun DashboardScreen() {
                     amount = launcherSettings.snowAmount,
                     indoor = currentTab != "home"
                 )
+            }
+
+            // Rangkaian lampu tipis di tepi atas (di atas UI, tidak menangkap sentuhan). Lebih tipis di layar selain Home
+            // dan di Mode Desktop, tempat tepi atasnya lebih ramai.
+            if (christmasDecor) {
+                ChristmasGarlandLayer(compact = currentTab != "home" || launcherSettings.desktopMode)
             }
         }
 

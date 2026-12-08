@@ -1678,6 +1678,17 @@ fun SettingsScreen(
                                             commitSettings()
                                         }
                                     )
+                                    if (homeEffect == HOME_EFFECT_SNOW) {
+                                        // Tanpa tombol saklar baru: hiasan Natal ikut efek Salju. Tombol "Putar ulang" hanya untuk
+                                        // melihat lagi sambutan Natal (suara + animasi tema baru).
+                                        SettingDivider()
+                                        SettingActionRow(
+                                            title = "Hiasan Natal",
+                                            desc = "Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.",
+                                            actionLabel = "Putar ulang",
+                                            onClick = { ChristmasWelcomeState.replay() }
+                                        )
+                                    }
                                     SettingDivider()
                                     SettingSliderRow(
                                         title = "Jumlah efek",

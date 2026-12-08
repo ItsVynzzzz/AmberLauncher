@@ -1,0 +1,33 @@
+# judul: Hiasan Natal: pohon Natal dan rangkaian lampu berkelip di semua tampilan
+[id]
++ Suasana Natal! Saat efek Salju menyala (Pengaturan > Tampilan > Latar & efek > Efek di beranda) di bulan Desember sampai 6 Januari, kini ada pohon Natal berhias lampu berkelip dan kado di Home, serta rangkaian lampu tipis yang berkelip di tepi atas layar. Tidak ada tombol baru: cukup nyalakan efek Salju.
+~ Hiasan Natal tampil di semua gaya tampilan (Default, Liquid Glass) dan di Mode Desktop. Di Mode Desktop pohonnya berdiri di atas taskbar, dan di layar selain Home rangkaian lampunya lebih tipis supaya tidak mengganggu.
+~ Dirancang hemat: pohon digambar sekali lalu dipakai ulang, kedipan lampu hanya ~20 kali per detik, tidak menangkap sentuhan, dan berhenti saat layar tidak tampil. Di luar musim Natal tidak ada yang tampil.
+[en]
++ Christmas is here! When the Snow effect is on (Settings > Display > Background & effects > Home screen effect) from December through January 6, Home now has a Christmas tree with twinkling lights and gifts, and a thin string of twinkling lights runs along the top edge of the screen. No new button: just turn on the Snow effect.
+~ The Christmas decorations show in every display style (Default, Liquid Glass) and in Desktop Mode. In Desktop Mode the tree stands on top of the taskbar, and on screens other than Home the light string is thinner so it stays out of the way.
+~ Built to be light: the tree is drawn once and reused, the lights update only ~20 times per second, they do not catch touches, and they stop when the screen is not shown. Outside the Christmas season nothing is shown.
+[es]
++ ¡Llega la Navidad! Con el efecto Nieve activado (Ajustes > Apariencia > Fondo y efectos > Efecto en la pantalla de inicio) de diciembre al 6 de enero, el Inicio muestra un árbol de Navidad con luces parpadeantes y regalos, y una fina tira de luces parpadea en el borde superior de la pantalla. Sin botones nuevos: solo activa el efecto Nieve.
+~ La decoración navideña aparece en todos los estilos (Default, Liquid Glass) y en el Modo Escritorio. En el Modo Escritorio el árbol se alza sobre la barra de tareas, y en las pantallas distintas del Inicio la tira de luces es más fina para no estorbar.
+~ Pensado para ser ligero: el árbol se dibuja una sola vez y se reutiliza, las luces se actualizan solo ~20 veces por segundo, no capturan toques y se detienen cuando la pantalla no se ve. Fuera de la temporada navideña no se muestra nada.
+[fil]
++ Pasko na! Kapag naka-on ang epektong Niyebe (Mga Setting > Display > Background at mga effect > Epekto sa home) mula Disyembre hanggang Enero 6, may Christmas tree na may kumikislap na ilaw at mga regalo na sa Home, at may manipis na hilera ng kumikislap na ilaw sa itaas na gilid ng screen. Walang bagong button: i-on lang ang epektong Niyebe.
+~ Lumalabas ang mga palamuting Pamasko sa lahat ng istilo (Default, Liquid Glass) at sa Desktop Mode. Sa Desktop Mode, nakatayo ang puno sa ibabaw ng taskbar, at sa mga screen na hindi Home ay mas manipis ang hilera ng ilaw para hindi makaabala.
+~ Ginawang magaan: isang beses lang iginuguhit ang puno at ginagamit muli, ~20 beses lang bawat segundo ina-update ang mga ilaw, hindi sila sumasalo ng pindot, at humihinto kapag hindi nakikita ang screen. Sa labas ng panahon ng Pasko, walang lalabas.
+[pt]
++ O Natal chegou! Com o efeito Neve ligado (Configurações > Aparência > Plano de fundo e efeitos > Efeito na tela inicial) de dezembro até 6 de janeiro, o Início ganha uma árvore de Natal com luzes piscando e presentes, e um fio fino de luzes piscando corre pela borda superior da tela. Sem botão novo: basta ligar o efeito Neve.
+~ A decoração de Natal aparece em todos os estilos (Default, Liquid Glass) e no Modo Desktop. No Modo Desktop a árvore fica em cima da barra de tarefas, e nas telas que não são o Início o fio de luzes é mais fino para não atrapalhar.
+~ Feito para ser leve: a árvore é desenhada uma vez e reutilizada, as luzes atualizam só ~20 vezes por segundo, não capturam toques e param quando a tela não está visível. Fora da época de Natal nada aparece.
+[th]
++ คริสต์มาสมาแล้ว! เมื่อเปิดเอฟเฟกต์หิมะ (การตั้งค่า > การแสดงผล > พื้นหลังและเอฟเฟกต์ > เอฟเฟกต์หน้าหลัก) ตั้งแต่เดือนธันวาคมถึง 6 มกราคม หน้าแรกจะมีต้นคริสต์มาสประดับไฟกะพริบและกล่องของขวัญ และมีสายไฟกะพริบบางๆ พาดตามขอบด้านบนของหน้าจอ ไม่มีปุ่มใหม่ แค่เปิดเอฟเฟกต์หิมะ
+~ การตกแต่งคริสต์มาสแสดงในทุกสไตล์ (Default, Liquid Glass) และในโหมดเดสก์ท็อป ในโหมดเดสก์ท็อปต้นไม้จะตั้งอยู่บนแถบงาน และในหน้าจออื่นที่ไม่ใช่หน้าแรก สายไฟจะบางลงเพื่อไม่ให้เกะกะ
+~ ออกแบบให้เบา: วาดต้นไม้ครั้งเดียวแล้วใช้ซ้ำ ไฟอัปเดตเพียง ~20 ครั้งต่อวินาที ไม่รับการสัมผัส และหยุดเมื่อหน้าจอไม่แสดง นอกช่วงเทศกาลคริสต์มาสจะไม่แสดงอะไร
+[vi]
++ Giáng sinh đến rồi! Khi bật hiệu ứng Tuyết (Cài đặt > Giao diện > Hình nền & hiệu ứng > Hiệu ứng ở màn hình chính) từ tháng 12 đến hết 6 tháng 1, màn hình chính có cây thông Noel với đèn nhấp nháy và các hộp quà, cùng một dây đèn mảnh nhấp nháy dọc mép trên màn hình. Không có nút mới: chỉ cần bật hiệu ứng Tuyết.
+~ Trang trí Giáng sinh hiển thị ở mọi kiểu giao diện (Default, Liquid Glass) và trong Chế độ Desktop. Trong Chế độ Desktop, cây đứng trên thanh tác vụ, còn ở các màn hình khác ngoài Home thì dây đèn mảnh hơn để không vướng.
+~ Thiết kế nhẹ: cây chỉ vẽ một lần rồi dùng lại, đèn chỉ cập nhật ~20 lần mỗi giây, không chặn thao tác chạm và dừng khi màn hình không hiển thị. Ngoài mùa Giáng sinh sẽ không hiện gì.
+[zh]
++ 圣诞节来啦！在 12 月到 1 月 6 日期间，只要开启雪花效果（设置 > 显示 > 背景与特效 > 主页特效），主页就会出现挂着闪烁彩灯和礼物的圣诞树，屏幕顶部边缘还有一串轻薄的闪烁彩灯。没有新增按钮：只需打开雪花效果。
+~ 圣诞装饰适用于所有显示风格（Default、Liquid Glass）和桌面模式。在桌面模式下圣诞树立在任务栏上方；在主页以外的界面，彩灯串更细，以免碍事。
+~ 设计得很省资源：圣诞树只绘制一次并重复使用，彩灯每秒仅更新约 20 次，不拦截触摸，屏幕不显示时会停止。圣诞季之外不会显示任何内容。

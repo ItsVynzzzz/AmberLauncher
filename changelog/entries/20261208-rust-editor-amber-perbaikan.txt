@@ -1,0 +1,41 @@
+# judul: Rust: perbaikan editor kontrol Amber di dalam game
+[id]
+~ Layout yang disimpan di editor kontrol Amber di dalam game Rust kini tidak tertimpa layout lama saat PLAY berikutnya.
+~ Editor di dalam game kini memuat preset kontrol instance (bukan layout global) bila instance punya preset sendiri.
+~ Menekan Pratinjau di editor di dalam game tidak lagi membuat game crash.
+~ Game tidak lagi masuk ke menu jeda saat editor terbuka, dan bilah sistem tidak muncul di atas editor.
+[en]
+~ A layout saved in the Amber control editor inside the Rust game is no longer overwritten by the old layout on the next PLAY.
+~ The in-game editor now loads the instance's control preset (not the global layout) when the instance has its own preset.
+~ Tapping Preview in the in-game editor no longer crashes the game.
+~ The game no longer goes to the pause menu while the editor is open, and the system bars no longer show over the editor.
+[es]
+~ Un diseño guardado en el editor de controles de Amber dentro del juego Rust ya no se sobrescribe con el diseño antiguo en el siguiente PLAY.
+~ El editor dentro del juego ahora carga el ajuste de controles de la instancia (no el diseño global) cuando la instancia tiene uno propio.
+~ Tocar Vista previa en el editor dentro del juego ya no cierra el juego por un error.
+~ El juego ya no pasa al menú de pausa mientras el editor está abierto, y las barras del sistema ya no aparecen sobre el editor.
+[fil]
+~ Ang layout na na-save sa control editor ng Amber sa loob ng larong Rust ay hindi na natatakpan ng lumang layout sa susunod na PLAY.
+~ Ang editor sa loob ng laro ay naglo-load na ng control preset ng instance (hindi ng global layout) kapag may sariling preset ang instance.
+~ Hindi na nagka-crash ang laro kapag pinindot ang Preview sa editor sa loob ng laro.
+~ Hindi na napupunta sa pause menu ang laro habang bukas ang editor, at hindi na lumalabas ang system bar sa ibabaw ng editor.
+[pt]
+~ Um layout salvo no editor de controles do Amber dentro do jogo Rust não é mais sobrescrito pelo layout antigo no próximo PLAY.
+~ O editor dentro do jogo agora carrega o preset de controles da instância (e não o layout global) quando a instância tem um próprio.
+~ Tocar em Pré-visualizar no editor dentro do jogo não faz mais o jogo travar.
+~ O jogo não vai mais para o menu de pausa enquanto o editor está aberto, e as barras do sistema não aparecem mais sobre o editor.
+[th]
+~ เลย์เอาต์ที่บันทึกในตัวแก้ไขการควบคุมของ Amber ในเกม Rust จะไม่ถูกเลย์เอาต์เก่าเขียนทับเมื่อกดเล่นครั้งถัดไปอีกต่อไป
+~ ตัวแก้ไขในเกมโหลดพรีเซ็ตการควบคุมของอินสแตนซ์ (ไม่ใช่เลย์เอาต์ส่วนกลาง) เมื่ออินสแตนซ์มีพรีเซ็ตของตัวเอง
+~ การกดดูตัวอย่างในตัวแก้ไขในเกมจะไม่ทำให้เกมแครชอีกต่อไป
+~ เกมจะไม่เข้าเมนูหยุดชั่วคราวขณะเปิดตัวแก้ไข และแถบระบบจะไม่ขึ้นทับตัวแก้ไข
+[vi]
+~ Bố cục đã lưu trong trình chỉnh điều khiển Amber trong game Rust không còn bị bố cục cũ ghi đè ở lần PLAY tiếp theo.
+~ Trình chỉnh trong game giờ tải preset điều khiển của instance (không phải bố cục chung) khi instance có preset riêng.
+~ Chạm Xem trước trong trình chỉnh trong game không còn làm game bị crash.
+~ Game không còn vào menu tạm dừng khi trình chỉnh đang mở, và thanh hệ thống không còn hiện đè lên trình chỉnh.
+[zh]
+~ 在 Rust 游戏内的 Amber 控制编辑器中保存的布局，下次点击开始游戏时不再被旧布局覆盖。
+~ 当实例有自己的控制预设时，游戏内编辑器现在加载该预设（而不是全局布局）。
+~ 在游戏内编辑器中点击预览不再导致游戏崩溃。
+~ 编辑器打开时游戏不再进入暂停菜单，系统栏也不再显示在编辑器上方。

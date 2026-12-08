@@ -6,11 +6,16 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Handler
 import android.os.Looper
+import android.view.KeyEvent
 import android.view.ViewGroup
 import android.view.WindowManager
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.OnBackPressedDispatcherOwner
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -36,6 +41,7 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.israadev.nuxlauncher.FpsMode
 import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
 import com.israadev.nuxlauncher.core.crash.LauncherLog
+import com.israadev.nuxlauncher.core.device.SystemBars
 import com.israadev.nuxlauncher.core.horizon.RustTouchLayout
 import com.israadev.nuxlauncher.core.horizon.StarlingEngine
 import com.israadev.nuxlauncher.core.settings.SettingsManager
@@ -171,7 +177,11 @@ object StarlingOverlay {
     private fun showEditor(activity: Activity, presetId: String, opened: Runnable, closed: Runnable) {
         editorShown = true
         // Layout yang diedit: preset instance bila ada, selain itu layout global (sama dengan yang ditulis ke mesin saat PLAY).
+        // Urutannya penting: sisa preset sesi sebelumnya dilepas dulu (init tidak menimpa layout selama ada preset), layout
+        // global dibaca ulang dari berkas (proses utama bisa menyimpannya setelah proses ini terakhir membacanya), baru
+        // preset instance dipakai.
         try {
+            ControlLayoutManager.useInstancePreset(activity, null)
             ControlLayoutManager.init(activity)
             ControlLayoutManager.useInstancePreset(activity, presetId.ifBlank { null })
         } catch (error: Throwable) {
@@ -203,22 +213,37 @@ object StarlingOverlay {
         var finished = false
         val compose = ComposeView(activity).apply {
             setContent {
-                CustomGuiEditorScreen(
-                    onNavigateBack = {
-                        if (!finished) {
-                            finished = true
-                            closeEditor(activity, closed)
-                        }
-                    },
-                    modifier = Modifier.fillMaxSize(),
-                    isIngame = true
-                )
+                // NativeActivity bukan ComponentActivity: tanpa ini BackHandler di editor (Pratinjau) melempar dan game crash.
+                CompositionLocalProvider(LocalOnBackPressedDispatcherOwner provides host) {
+                    CustomGuiEditorScreen(
+                        onNavigateBack = {
+                            if (!finished) {
+                                finished = true
+                                closeEditor(activity, closed)
+                            }
+                        },
+                        modifier = Modifier.fillMaxSize(),
+                        isIngame = true
+                    )
+                }
             }
         }
         editor.setCancelable(false)
+        // Tombol Kembali sistem menjalankan BackHandler milik editor (misalnya keluar dari Pratinjau); tidak menutup editor
+        // (yang ditutup dengan tombol SELESAI supaya perubahannya pasti tersimpan).
+        editor.setOnKeyListener { _, keyCode, event ->
+            if (keyCode == KeyEvent.KEYCODE_BACK) {
+                if (event.action == KeyEvent.ACTION_UP) host.onBackPressedDispatcher.onBackPressed()
+                true
+            } else {
+                false
+            }
+        }
         editor.setContentView(compose)
         try {
             editor.show()
+            // Jendela dialog tidak ikut mode layar penuh milik Activity: tanpa ini bilah sistem muncul dan layar game berubah ukuran.
+            SystemBars.hide(window)
         } catch (error: Throwable) {
             log("Jendela editor kontrol gagal ditampilkan: $error")
             host.stop()
@@ -444,10 +469,13 @@ object StarlingOverlay {
     }
 
     /** Pemilik siklus hidup untuk ComposeView di Activity bawaan sistem (NativeActivity bukan ComponentActivity). */
-    private class OverlayOwner : LifecycleOwner, SavedStateRegistryOwner, ViewModelStoreOwner {
+    private class OverlayOwner : LifecycleOwner, SavedStateRegistryOwner, ViewModelStoreOwner, OnBackPressedDispatcherOwner {
         private val registry = LifecycleRegistry(this)
         private val controller = SavedStateRegistryController.create(this)
         private val store = ViewModelStore()
+        private val backDispatcher = OnBackPressedDispatcher()
+
+        override val onBackPressedDispatcher: OnBackPressedDispatcher get() = backDispatcher
 
         override val lifecycle: Lifecycle get() = registry
         override val savedStateRegistry: SavedStateRegistry get() = controller.savedStateRegistry

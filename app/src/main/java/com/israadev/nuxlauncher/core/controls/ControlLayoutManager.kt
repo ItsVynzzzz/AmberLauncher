@@ -30,6 +30,9 @@ object ControlLayoutManager {
     }
 
     fun init(context: Context) {
+        // Selama sesi memakai preset instance, layout aktif adalah preset itu: membaca layout global di sini
+        // menimpanya (editor kontrol memanggil init lagi saat dibuka).
+        if (instancePresetId != null && _buttons.value.isNotEmpty()) return
         rememberMediaDir(context)
         val file = getLayoutFile(context)
         if (file.exists()) {

@@ -168,7 +168,9 @@ object RustTouchLayout {
             return
         }
 
-        val buttons = layout ?: ControlLayoutManager.buttons.value.ifEmpty {
+        // Layout global selalu dibaca ulang dari berkas: editor kontrol di dalam game (proses :rust) menyimpannya ke
+        // berkas tanpa memberi tahu proses ini, jadi salinan di memori bisa usang dan menimpa hasil editan saat PLAY.
+        val buttons = layout ?: run {
             ControlLayoutManager.init(context)
             ControlLayoutManager.buttons.value
         }

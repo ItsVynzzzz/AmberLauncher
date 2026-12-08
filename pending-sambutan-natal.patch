@@ -1,0 +1,1008 @@
+diff --git a/app/src/main/assets/lang/en/mode-natal.tsv b/app/src/main/assets/lang/en/mode-natal.tsv
+index 454acde..f5a3a5e 100644
+--- a/app/src/main/assets/lang/en/mode-natal.tsv
++++ b/app/src/main/assets/lang/en/mode-natal.tsv
+@@ -1,3 +1,11 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	Christmas decorations
+ Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	In December, the Snow effect comes with a Christmas tree and twinkling lights.
++# Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
++Merry Christmas	Merry Christmas
++Tema baru terbuka	New theme unlocked
++Tema Natal	Christmas theme
++Salju, pohon Natal, dan lampu berkelip di semua tampilan.	Snow, a Christmas tree and twinkling lights in every UI.
++Aktifkan	Turn on
++Sudah aktif	Already on
++Putar ulang	Replay
+diff --git a/app/src/main/assets/lang/es/mode-natal.tsv b/app/src/main/assets/lang/es/mode-natal.tsv
+index bf822c6..b75f162 100644
+--- a/app/src/main/assets/lang/es/mode-natal.tsv
++++ b/app/src/main/assets/lang/es/mode-natal.tsv
+@@ -1,3 +1,11 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	Decoración navideña
+ Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	En diciembre, el efecto Nieve incluye un árbol de Navidad y luces parpadeantes.
++# Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
++Merry Christmas	¡Feliz Navidad!
++Tema baru terbuka	Nuevo tema desbloqueado
++Tema Natal	Tema navideño
++Salju, pohon Natal, dan lampu berkelip di semua tampilan.	Nieve, árbol de Navidad y luces parpadeantes en todas las interfaces.
++Aktifkan	Activar
++Sudah aktif	Ya activado
++Putar ulang	Repetir
+diff --git a/app/src/main/assets/lang/fil/mode-natal.tsv b/app/src/main/assets/lang/fil/mode-natal.tsv
+index bcc1d6f..45a1154 100644
+--- a/app/src/main/assets/lang/fil/mode-natal.tsv
++++ b/app/src/main/assets/lang/fil/mode-natal.tsv
+@@ -1,3 +1,11 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	Palamuting Pamasko
+ Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	Tuwing Disyembre, may kasamang Christmas tree at kumikislap na ilaw ang epektong Niyebe.
++# Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
++Merry Christmas	Maligayang Pasko!
++Tema baru terbuka	Na-unlock ang bagong tema
++Tema Natal	Temang Pamasko
++Salju, pohon Natal, dan lampu berkelip di semua tampilan.	Niyebe, Christmas tree, at kumikislap na ilaw sa lahat ng UI.
++Aktifkan	I-on
++Sudah aktif	Naka-on na
++Putar ulang	Ulitin
+diff --git a/app/src/main/assets/lang/pt/mode-natal.tsv b/app/src/main/assets/lang/pt/mode-natal.tsv
+index 133a9b6..99a49bf 100644
+--- a/app/src/main/assets/lang/pt/mode-natal.tsv
++++ b/app/src/main/assets/lang/pt/mode-natal.tsv
+@@ -1,3 +1,11 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	Decoração de Natal
+ Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	Em dezembro, o efeito Neve vem com uma árvore de Natal e luzes piscando.
++# Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
++Merry Christmas	Feliz Natal!
++Tema baru terbuka	Novo tema desbloqueado
++Tema Natal	Tema de Natal
++Salju, pohon Natal, dan lampu berkelip di semua tampilan.	Neve, árvore de Natal e luzes piscando em todas as interfaces.
++Aktifkan	Ativar
++Sudah aktif	Já ativado
++Putar ulang	Repetir
+diff --git a/app/src/main/assets/lang/th/mode-natal.tsv b/app/src/main/assets/lang/th/mode-natal.tsv
+index 9464fdd..edae836 100644
+--- a/app/src/main/assets/lang/th/mode-natal.tsv
++++ b/app/src/main/assets/lang/th/mode-natal.tsv
+@@ -1,3 +1,11 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	การตกแต่งคริสต์มาส
+ Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	ในเดือนธันวาคม เอฟเฟกต์หิมะจะมีต้นคริสต์มาสและไฟกะพริบมาด้วย
++# Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
++Merry Christmas	สุขสันต์วันคริสต์มาส
++Tema baru terbuka	ปลดล็อกธีมใหม่แล้ว
++Tema Natal	ธีมคริสต์มาส
++Salju, pohon Natal, dan lampu berkelip di semua tampilan.	หิมะ ต้นคริสต์มาส และไฟกะพริบในทุกรูปแบบหน้าจอ
++Aktifkan	เปิดใช้
++Sudah aktif	เปิดใช้อยู่แล้ว
++Putar ulang	เล่นซ้ำ
+diff --git a/app/src/main/assets/lang/vi/mode-natal.tsv b/app/src/main/assets/lang/vi/mode-natal.tsv
+index 797e029..63c1bac 100644
+--- a/app/src/main/assets/lang/vi/mode-natal.tsv
++++ b/app/src/main/assets/lang/vi/mode-natal.tsv
+@@ -1,3 +1,11 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	Trang trí Giáng sinh
+ Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	Vào tháng 12, hiệu ứng Tuyết đi kèm cây thông Noel và đèn nhấp nháy.
++# Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
++Merry Christmas	Giáng sinh vui vẻ!
++Tema baru terbuka	Đã mở khóa chủ đề mới
++Tema Natal	Chủ đề Giáng sinh
++Salju, pohon Natal, dan lampu berkelip di semua tampilan.	Tuyết rơi, cây thông Noel và đèn nhấp nháy ở mọi giao diện.
++Aktifkan	Bật
++Sudah aktif	Đã bật
++Putar ulang	Phát lại
+diff --git a/app/src/main/assets/lang/zh/mode-natal.tsv b/app/src/main/assets/lang/zh/mode-natal.tsv
+index dac2dae..aa8d5ef 100644
+--- a/app/src/main/assets/lang/zh/mode-natal.tsv
++++ b/app/src/main/assets/lang/zh/mode-natal.tsv
+@@ -1,3 +1,11 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	圣诞装饰
+ Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	12 月份，雪花效果会附带圣诞树和闪烁的彩灯。
++# Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
++Merry Christmas	圣诞快乐
++Tema baru terbuka	新主题已解锁
++Tema Natal	圣诞主题
++Salju, pohon Natal, dan lampu berkelip di semua tampilan.	所有界面都有飘雪、圣诞树和闪烁的彩灯。
++Aktifkan	启用
++Sudah aktif	已启用
++Putar ulang	重播
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt
+index e0b258f..087dc80 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt
+@@ -141,6 +141,10 @@ class MainActivity : ComponentActivity() {
+                         ) {
+                             // Pop-up pembaruan menunggu sampai dialog izin penyimpanan selesai (pembukaan pertama)
+                             var introDone by remember { mutableStateOf(!showStorageIntro) }
++                            // Sambutan Natal (Merry Christmas + animasi tema baru) tampil dulu; pop-up lain menunggu sampai selesai.
++                            var welcomeDone by remember {
++                                mutableStateOf(!com.israadev.nuxlauncher.ui.components.ChristmasWelcomeState.pending(SettingsManager.settings.value))
++                            }
+                             // Setelah data dipindahkan, layar dibangun ulang supaya tidak memegang jalur folder lama
+                             val dataEpoch by StorageMigrationRunner.epoch.collectAsState()
+                             key(dataEpoch) {
+@@ -175,10 +179,14 @@ class MainActivity : ComponentActivity() {
+                             val migrationIdle by remember {
+                                 StorageMigrationRunner.state.map { it is StorageMigrationRunner.UiState.Idle }
+                             }.collectAsState(initial = true)
+-                            AmberUpdatePrompt(enabled = introDone && migrationIdle)
++                            AmberUpdatePrompt(enabled = introDone && migrationIdle && welcomeDone)
+                             // Catatan "Yang baru" setelah pembaruan, menunggu dialog lain selesai dan tidak menumpuk di atas pop-up pembaruan
+                             val updateOpen by com.israadev.nuxlauncher.core.update.UpdateManager.promptOpen.collectAsState()
+-                            AmberWhatsNewPrompt(enabled = introDone && migrationIdle && !updateOpen)
++                            AmberWhatsNewPrompt(enabled = introDone && migrationIdle && !updateOpen && welcomeDone)
++                            com.israadev.nuxlauncher.ui.components.ChristmasWelcome(
++                                enabled = introDone && migrationIdle,
++                                onFinished = { welcomeDone = true }
++                            )
+                         }
+                         }
+                         }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+index d8855f7..494f6c6 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+@@ -172,6 +172,8 @@ data class LauncherSettings(
+     val snowAmount: Int = 60, // 10 - 100 (jumlah untuk semua efek beranda, bukan hanya salju)
+     // Jenis efek beranda: snow, sakura, leaves, rain, fireflies, sparkle, embers, bubbles. snowEnabled = saklar utamanya.
+     val homeEffect: String = "snow",
++    // Tahun musim Natal yang sambutannya (Merry Christmas + animasi tema baru) sudah ditampilkan; 0 = belum pernah.
++    val christmasUnlockYear: Int = 0,
+ 
+     // Pratinjau skin akun aktif di Home (figur diam di kanan atas tombol PLAY, geser untuk memutar).
+     // Digambar di kanvas tanpa animasi, tapi bisa dimatikan untuk HP yang sangat lemah.
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/ChristmasChime.kt b/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/ChristmasChime.kt
+new file mode 100644
+index 0000000..3d6a4c5
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/ChristmasChime.kt
+@@ -0,0 +1,77 @@
++package com.israadev.nuxlauncher.core.seasonal
++
++import android.content.Context
++import android.media.AudioAttributes
++import android.media.AudioFormat
++import android.media.AudioManager
++import android.media.AudioTrack
++
++/**
++ * Memutar suara sambutan Natal ([ChristmasChimeSynth]). Tanpa izin apa pun, tanpa meminta fokus audio (musik yang
++ * sedang diputar tidak dijeda), mengikuti volume media, dan dilewati bila ponsel disetel senyap atau getar.
++ *
++ * Dibuat dua langkah supaya animasi bisa mulai tepat saat suara mulai: [prepare] (berat, jalankan di thread latar)
++ * menyusun suara dan [Prepared.play] hanya menekan tombol putar.
++ */
++object ChristmasChime {
++    class Prepared internal constructor(private val track: AudioTrack, private val lengthMs: Long) {
++        fun play() {
++            try {
++                track.play()
++            } catch (_: Throwable) {
++                release()
++                return
++            }
++            // Bebaskan pemutar setelah suaranya habis (tanpa menahan thread utama).
++            Thread({
++                try {
++                    Thread.sleep(lengthMs + 300L)
++                } catch (_: InterruptedException) {
++                }
++                release()
++            }, "amber-chime-release").apply { isDaemon = true }.start()
++        }
++
++        fun release() {
++            try {
++                track.release()
++            } catch (_: Throwable) {
++            }
++        }
++    }
++
++    /** Null bila tidak perlu/tidak bisa bersuara (mode senyap/getar, atau perangkat menolak). Tidak pernah melempar. */
++    fun prepare(context: Context): Prepared? {
++        return try {
++            val audio = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
++            if (audio != null && audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return null
++            val pcm = ChristmasChimeSynth.render()
++            val rate = ChristmasChimeSynth.SAMPLE_RATE
++            val bytes = pcm.size * 2
++            val track = AudioTrack.Builder()
++                .setAudioAttributes(
++                    AudioAttributes.Builder()
++                        .setUsage(AudioAttributes.USAGE_GAME)
++                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
++                        .build()
++                )
++                .setAudioFormat(
++                    AudioFormat.Builder()
++                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
++                        .setSampleRate(rate)
++                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
++                        .build()
++                )
++                .setBufferSizeInBytes(bytes)
++                .setTransferMode(AudioTrack.MODE_STATIC)
++                .build()
++            if (track.write(pcm, 0, pcm.size) <= 0) {
++                track.release()
++                return null
++            }
++            Prepared(track, (pcm.size * 1000L) / rate)
++        } catch (_: Throwable) {
++            null
++        }
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/ChristmasChimeSynth.kt b/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/ChristmasChimeSynth.kt
+new file mode 100644
+index 0000000..e8fd86b
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/ChristmasChimeSynth.kt
+@@ -0,0 +1,146 @@
++package com.israadev.nuxlauncher.core.seasonal
++
++import kotlin.math.PI
++import kotlin.math.abs
++import kotlin.math.cos
++import kotlin.math.exp
++import kotlin.math.ln
++import kotlin.math.sin
++
++/*
++ * Suara sambutan Natal dibuat sendiri (tanpa berkas audio, jadi tidak menambah ukuran aplikasi): nada lonceng dari
++ * beberapa nada harmonik yang meredup, melodi pembuka "Jingle Bells" (lagu domain publik), gemerincing lonceng kereta
++ * salju, lalu denting naik kecil saat gembok terbuka. Tanpa kelas Android supaya bisa diuji sebagai Kotlin biasa.
++ *
++ * Jadwal (detik sejak suara mulai) dipakai juga oleh animasi: akor akhir jatuh di ~2.5 dtk, denting buka gembok di ~3.9 dtk.
++ */
++object ChristmasChimeSynth {
++    const val SAMPLE_RATE = 22_050
++
++    /** Awal denting buka gembok (detik); animasi gembok dijadwalkan agar puncaknya jatuh sekitar 0,15 dtk sesudahnya. */
++    const val UNLOCK_AT = 3.85f
++
++    private const val MELODY_START = 0.25f
++    private const val QUARTER = 0.2f
++    private const val TAIL = 1.5f
++
++    // Nada (Hz).
++    private const val C5 = 523.25
++    private const val D5 = 587.33
++    private const val E5 = 659.25
++    private const val G5 = 783.99
++    private const val C6 = 1046.5
++    private const val E6 = 1318.5
++    private const val G6 = 1568.0
++    private const val C7 = 2093.0
++
++    private class Note(val atSec: Float, val freq: Double, val lengthSec: Float, val gain: Float)
++
++    /** Awal nada dalam hitungan ketukan (seperempat): E E E- | E E E- | E G C. D | E-. */
++    private val melody: List<Note> = run {
++        val seq = arrayOf(
++            doubleArrayOf(0.0, E5, 1.0), doubleArrayOf(1.0, E5, 1.0), doubleArrayOf(2.0, E5, 2.0),
++            doubleArrayOf(4.0, E5, 1.0), doubleArrayOf(5.0, E5, 1.0), doubleArrayOf(6.0, E5, 2.0),
++            doubleArrayOf(8.0, E5, 1.0), doubleArrayOf(9.0, G5, 1.0), doubleArrayOf(10.0, C5, 1.5), doubleArrayOf(11.5, D5, 0.5)
++        )
++        val list = ArrayList<Note>()
++        for (n in seq) list.add(Note(MELODY_START + (n[0] * QUARTER).toFloat(), n[1], (n[2] * QUARTER).toFloat(), 0.8f))
++        val endAt = MELODY_START + 12f * QUARTER
++        // Akor penutup C-E-G yang dibiarkan berdering.
++        list.add(Note(endAt, E5, 2.0f, 0.85f))
++        list.add(Note(endAt, C5, 2.0f, 0.55f))
++        list.add(Note(endAt, G5, 2.0f, 0.55f))
++        list
++    }
++
++    private val unlockArpeggio: List<Note> = listOf(
++        Note(UNLOCK_AT, C6, 0.3f, 0.45f),
++        Note(UNLOCK_AT + 0.07f, E6, 0.3f, 0.45f),
++        Note(UNLOCK_AT + 0.14f, G6, 0.3f, 0.45f),
++        Note(UNLOCK_AT + 0.21f, C7, 0.6f, 0.5f)
++    )
++
++    /** Panjang total dalam detik. */
++    val durationSec: Float = (UNLOCK_AT + 0.21f + 0.6f + TAIL)
++
++    // Rasio harmonik dan bobotnya untuk timbre lonceng (bagian atas meredup lebih cepat).
++    private val partialRatio = doubleArrayOf(1.0, 2.0, 2.76, 5.4)
++    private val partialAmp = doubleArrayOf(1.0, 0.5, 0.33, 0.15)
++
++    /** Membuat suara penuh: PCM 16-bit mono, puncaknya sekitar 70% skala penuh. */
++    fun render(sampleRate: Int = SAMPLE_RATE): ShortArray {
++        val total = (durationSec * sampleRate).toInt() + 1
++        val mix = FloatArray(total)
++
++        for (n in melody) addBell(mix, sampleRate, n)
++        for (n in unlockArpeggio) addBell(mix, sampleRate, n)
++        // Gemerincing lonceng kereta di awal, saat akor penutup, dan saat gembok terbuka.
++        addJingleNoise(mix, sampleRate, MELODY_START, 0.10f)
++        addJingleNoise(mix, sampleRate, MELODY_START + 12f * QUARTER, 0.12f)
++        addJingleNoise(mix, sampleRate, UNLOCK_AT + 0.21f, 0.12f)
++
++        var peak = 0f
++        for (v in mix) peak = maxOf(peak, abs(v))
++        val scale = if (peak > 0f) 0.7f * 32767f / peak else 0f
++        // Pelan-pelan hilang di ujung supaya tidak berklik.
++        val fade = (0.08f * sampleRate).toInt().coerceAtLeast(1)
++        val out = ShortArray(total)
++        for (i in 0 until total) {
++            val tailGain = if (i > total - fade) (total - i).toFloat() / fade else 1f
++            out[i] = (mix[i] * scale * tailGain).toInt().coerceIn(-32767, 32767).toShort()
++        }
++        return out
++    }
++
++    /** Satu nada lonceng: awal tajam (3 md), lalu meredup; masing-masing harmonik punya peredam sendiri. */
++    private fun addBell(mix: FloatArray, sampleRate: Int, note: Note) {
++        val start = (note.atSec * sampleRate).toInt()
++        // Nada lebih panjang berdering lebih lama; yang pendek tetap dibiarkan berdering sebentar (dering lonceng).
++        val ringSec = note.lengthSec + 0.9f
++        val count = minOf((ringSec * sampleRate).toInt(), mix.size - start)
++        if (count <= 0) return
++        val attack = (0.003f * sampleRate).toInt().coerceAtLeast(1)
++        // Peredam: amplitudenya turun ke ~0,1% dalam ringSec untuk dasar, lebih cepat untuk harmonik atas.
++        val baseDecay = ln(1000.0) / ringSec
++        for (p in partialRatio.indices) {
++            val freq = note.freq * partialRatio[p]
++            if (freq > sampleRate / 2.2) continue
++            val step = 2.0 * PI * freq / sampleRate
++            val cd = cos(step)
++            val sd = sin(step)
++            var c = 1.0
++            var s = 0.0
++            val decayPerSample = exp(-(baseDecay * (1.0 + 0.9 * p)) / sampleRate)
++            var env = 1.0
++            val amp = partialAmp[p] * note.gain
++            for (i in 0 until count) {
++                val a = if (i < attack) i.toFloat() / attack else 1f
++                mix[start + i] += (s * env * amp * a).toFloat()
++                // Putar fasor tanpa memanggil sin/cos tiap sampel.
++                val nc = c * cd - s * sd
++                s = s * cd + c * sd
++                c = nc
++                env *= decayPerSample
++            }
++        }
++    }
++
++    /** Semburan derau yang disaring ke frekuensi tinggi (selisih sampel) dan meredup cepat: bunyi gemerincing. */
++    private fun addJingleNoise(mix: FloatArray, sampleRate: Int, atSec: Float, gain: Float) {
++        val start = (atSec * sampleRate).toInt()
++        val count = minOf((0.16f * sampleRate).toInt(), mix.size - start)
++        if (count <= 1) return
++        var seed = 12345L + start
++        var prev = 0f
++        val decay = exp(-ln(100.0) / count)
++        var env = 1.0
++        for (i in 0 until count) {
++            seed = (seed * 1103515245L + 12345L) and 0x7fffffffL
++            val noise = (seed / 1073741824.0f) - 1f // -1..1
++            val hp = noise - prev
++            prev = noise
++            mix[start + i] += (hp * env * gain).toFloat()
++            env *= decay
++        }
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/ChristmasSeason.kt b/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/ChristmasSeason.kt
+index eedd44e..392d8a2 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/ChristmasSeason.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/ChristmasSeason.kt
+@@ -10,4 +10,7 @@ object ChristmasSeason {
+     /** [month] 1..12 dan [day] 1..31 (tanggal hari ini). */
+     fun isActive(month: Int, day: Int): Boolean =
+         month == 12 || (month == 1 && day in 1..LAST_JANUARY_DAY)
++
++    /** Tahun musim Natal: Januari masih termasuk musim yang dimulai Desember tahun sebelumnya. */
++    fun seasonYear(year: Int, month: Int): Int = if (month == 1) year - 1 else year
+ }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasDecor.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasDecor.kt
+index b58e354..726ed60 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasDecor.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasDecor.kt
+@@ -91,7 +91,7 @@ private fun rememberLightClock(): FloatState {
+ // ----- Cahaya lampu (dibuat sekali untuk seluruh proses) -----
+ 
+ /** Warna lampu: merah, emas, hijau mint, biru es, merah muda. Pohon memakai empat yang pertama. */
+-private val LightColors = arrayOf(
++internal val LightColors = arrayOf(
+     Color(0xFFFF5A5F),
+     Color(0xFFFFD166),
+     Color(0xFF7BE0AD),
+@@ -99,7 +99,7 @@ private val LightColors = arrayOf(
+     Color(0xFFFFB3C1)
+ )
+ 
+-private object LightGlows {
++internal object LightGlows {
+     val images: Array<ImageBitmap> by lazy { Array(LightColors.size) { lightGlowSprite(LightColors[it]) } }
+ }
+ 
+@@ -294,7 +294,7 @@ private fun renderTree(widthPx: Int, heightPx: Int): ImageBitmap {
+     return bitmap
+ }
+ 
+-private fun DrawScope.glow(image: ImageBitmap, cx: Float, cy: Float, diameter: Float, alpha: Float) {
++internal fun DrawScope.glow(image: ImageBitmap, cx: Float, cy: Float, diameter: Float, alpha: Float) {
+     val side = diameter.roundToInt()
+     if (side < 2 || alpha < 0.01f) return
+     drawImage(
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasWelcome.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasWelcome.kt
+new file mode 100644
+index 0000000..f8b9953
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasWelcome.kt
+@@ -0,0 +1,482 @@
++package com.israadev.nuxlauncher.ui.components
++
++import androidx.activity.compose.BackHandler
++import androidx.compose.foundation.Canvas
++import androidx.compose.foundation.gestures.detectTapGestures
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.size
++import androidx.compose.foundation.layout.widthIn
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.collectAsState
++import androidx.compose.runtime.derivedStateOf
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableFloatStateOf
++import androidx.compose.runtime.mutableIntStateOf
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberUpdatedState
++import androidx.compose.runtime.setValue
++import androidx.compose.runtime.withFrameNanos
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.geometry.CornerRadius
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.Rect
++import androidx.compose.ui.geometry.Size
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.CompositingStrategy
++import androidx.compose.ui.graphics.ImageBitmap
++import androidx.compose.ui.graphics.Path
++import androidx.compose.ui.graphics.Shadow
++import androidx.compose.ui.graphics.StrokeCap
++import androidx.compose.ui.graphics.StrokeJoin
++import androidx.compose.ui.graphics.drawscope.DrawScope
++import androidx.compose.ui.graphics.drawscope.Stroke
++import androidx.compose.ui.graphics.drawscope.rotate
++import androidx.compose.ui.graphics.drawscope.translate
++import androidx.compose.ui.graphics.graphicsLayer
++import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.text.TextStyle
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.text.style.TextAlign
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import com.israadev.nuxlauncher.core.models.LauncherSettings
++import com.israadev.nuxlauncher.core.seasonal.ChristmasChime
++import com.israadev.nuxlauncher.core.seasonal.ChristmasSeason
++import com.israadev.nuxlauncher.core.settings.SettingsManager
++import com.israadev.nuxlauncher.ui.i18n.Text
++import java.time.LocalDate
++import kotlin.math.PI
++import kotlin.math.cos
++import kotlin.math.min
++import kotlin.math.sin
++import kotlin.random.Random
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.withContext
++
++// =============================================================================
++// Sambutan Natal saat masuk launcher: (1) "Merry Christmas" dengan suara lonceng dan salju turun, lalu
++// (2) animasi "tema baru terbuka" (gembok terbuka) dengan tombol Aktifkan / Nanti. Tampil sekali per musim Natal.
++//
++// Ringan: seluruh animasi hanya memakai satu penghitung waktu yang dibaca di fase draw (graphicsLayer dan Canvas),
++// jadi tidak ada penyusunan ulang per frame; hanya berjalan ~5 detik, lalu seluruh lapisan dilepas. Cahaya memakai
++// gambar cahaya kecil yang sudah dibuat sekali ([LightGlows]).
++// =============================================================================
++
++/** Status sambutan Natal: kapan harus tampil dan permintaan putar ulang dari Pengaturan. */
++object ChristmasWelcomeState {
++    /** Naik satu tiap permintaan "Putar ulang" dari Pengaturan. */
++    val replayTick = MutableStateFlow(0)
++
++    fun replay() {
++        replayTick.value = replayTick.value + 1
++    }
++
++    /** Benar bila sedang musim Natal dan sambutan musim ini belum pernah ditampilkan. */
++    fun pending(settings: LauncherSettings, today: LocalDate = LocalDate.now()): Boolean =
++        ChristmasSeason.isActive(today.monthValue, today.dayOfMonth) &&
++            settings.christmasUnlockYear != ChristmasSeason.seasonYear(today.year, today.monthValue)
++}
++
++// ----- Jadwal animasi (detik sejak suara mulai; selaras dengan ChristmasChimeSynth) -----
++private const val T_GREET_IN = 0.30f
++private const val T_GREET_IN_END = 0.95f
++private const val T_GREET_OUT = 2.90f
++private const val T_GREET_OUT_END = 3.40f
++private const val T_BADGE_IN = 3.20f
++private const val T_BADGE_IN_END = 3.70f
++private const val T_LOCK_OPEN = 3.75f
++private const val T_LOCK_OPEN_END = 4.25f
++private const val T_BURST = 4.00f
++private const val T_TEXT_IN = 4.10f
++private const val T_TEXT_IN_END = 4.60f
++private const val T_BUTTONS = 4.60f
++private const val T_AUTO_CLOSE = 7.00f // hanya bila hiasan sudah aktif (tidak ada tombol yang perlu ditunggu)
++private const val EXIT_S = 0.40f
++
++private val Gold = Color(0xFFFFD166)
++private val GoldDeep = Color(0xFFE0A93B)
++
++private fun ramp(t: Float, a: Float, b: Float): Float = ((t - a) / (b - a)).coerceIn(0f, 1f)
++private fun smooth(x: Float): Float = x * x * (3f - 2f * x)
++private fun easeOut(x: Float): Float = 1f - (1f - x) * (1f - x)
++private fun backOut(x: Float): Float {
++    val c1 = 1.70158f
++    val c3 = c1 + 1f
++    val p = x - 1f
++    return 1f + c3 * p * p * p + c1 * p * p
++}
++
++/** Posisi acak yang tetap (dibuat sekali): salju turun, kilau di sekitar sapaan, dan ledakan saat gembok terbuka. */
++private class WelcomeParticles {
++    private val rnd = Random(2026)
++    private val twoPi = (2.0 * PI).toFloat()
++
++    val flakeCount = 44
++    val flakeX = FloatArray(flakeCount) { rnd.nextFloat() }
++    val flakeSpeed = FloatArray(flakeCount) { 0.05f + rnd.nextFloat() * 0.09f } // tinggi layar per detik
++    val flakePhase = FloatArray(flakeCount) { rnd.nextFloat() }
++    val flakeSize = FloatArray(flakeCount) { 1.2f + rnd.nextFloat() * 2.2f } // dp
++
++    val sparkCount = 26
++    val sparkAngle = FloatArray(sparkCount) { rnd.nextFloat() * twoPi }
++    val sparkRadius = FloatArray(sparkCount) { 0.35f + rnd.nextFloat() * 0.65f }
++    val sparkPhase = FloatArray(sparkCount) { rnd.nextFloat() * twoPi }
++    val sparkSize = FloatArray(sparkCount) { 10f + rnd.nextFloat() * 16f } // dp
++
++    val burstCount = 24
++    val burstAngle = FloatArray(burstCount) { (it / burstCount.toFloat()) * twoPi + (rnd.nextFloat() - 0.5f) * 0.25f }
++    val burstSpeed = FloatArray(burstCount) { 0.55f + rnd.nextFloat() * 0.45f }
++}
++
++/**
++ * Pasang di atas seluruh UI. [enabled] = layar pembuka (izin penyimpanan, pemindahan data) sudah selesai.
++ * [onFinished] dipanggil saat sambutan selesai atau memang tidak perlu tampil (dialog lain menunggu sampai itu).
++ */
++@Composable
++fun ChristmasWelcome(enabled: Boolean, onFinished: () -> Unit) {
++    val context = LocalContext.current
++    val currentOnFinished by rememberUpdatedState(onFinished)
++    val tick by ChristmasWelcomeState.replayTick.collectAsState()
++    var handledTick by remember { mutableIntStateOf(tick) }
++    var checked by remember { mutableStateOf(false) }
++    var active by remember { mutableStateOf(false) }
++
++    LaunchedEffect(enabled, tick) {
++        if (!enabled || active) return@LaunchedEffect
++        if (tick != handledTick) {
++            // Putar ulang dari Pengaturan: tampil kapan pun, tanpa mengubah catatan musim.
++            handledTick = tick
++            active = true
++            return@LaunchedEffect
++        }
++        if (!checked) {
++            checked = true
++            val settings = SettingsManager.settings.value
++            if (ChristmasWelcomeState.pending(settings)) {
++                val today = LocalDate.now()
++                // Dicatat sejak mulai, jadi hanya sekali per musim meski aplikasi ditutup di tengah animasi.
++                SettingsManager.updateSettings(
++                    context,
++                    settings.copy(christmasUnlockYear = ChristmasSeason.seasonYear(today.year, today.monthValue))
++                )
++                active = true
++            } else {
++                currentOnFinished()
++            }
++        }
++    }
++
++    if (active) {
++        WelcomeOverlay(onClosed = {
++            active = false
++            currentOnFinished()
++        })
++    }
++}
++
++@Composable
++private fun WelcomeOverlay(onClosed: () -> Unit) {
++    val context = LocalContext.current
++    val currentOnClosed by rememberUpdatedState(onClosed)
++    val decorOn = remember {
++        val s = SettingsManager.settings.value
++        s.snowEnabled && normalizeHomeEffect(s.homeEffect) == HOME_EFFECT_SNOW
++    }
++    val time = remember { mutableFloatStateOf(0f) }
++    val exitAt = remember { mutableFloatStateOf(-1f) }
++    val particles = remember { WelcomeParticles() }
++    val glows = LightGlows.images
++    val buttonsVisible by remember { derivedStateOf { time.floatValue >= T_BUTTONS } }
++
++    fun close() {
++        if (exitAt.floatValue < 0f) exitAt.floatValue = time.floatValue
++    }
++
++    BackHandler(enabled = true) { close() }
++
++    LaunchedEffect(Unit) {
++        // Suara disiapkan dulu di thread latar, lalu suara dan animasi mulai bersamaan.
++        val chime = withContext(Dispatchers.Default) { ChristmasChime.prepare(context) }
++        chime?.play()
++        var start = -1L
++        var done = false
++        while (!done) {
++            withFrameNanos { now ->
++                if (start < 0L) start = now
++                val t = (now - start) / 1_000_000_000f
++                time.floatValue = t
++                if (exitAt.floatValue < 0f && decorOn && t >= T_AUTO_CLOSE) exitAt.floatValue = t
++                if (exitAt.floatValue >= 0f && t - exitAt.floatValue >= EXIT_S) done = true
++            }
++        }
++        currentOnClosed()
++    }
++
++    Box(
++        modifier = Modifier
++            .fillMaxSize()
++            .graphicsLayer {
++                compositingStrategy = CompositingStrategy.ModulateAlpha
++                val e = exitAt.floatValue
++                alpha = if (e < 0f) 1f else 1f - smooth(ramp(time.floatValue, e, e + EXIT_S))
++            }
++            // Menelan sentuhan supaya UI di bawahnya tidak ikut tersentuh selama sambutan.
++            .pointerInput(Unit) { detectTapGestures { } }
++    ) {
++        // Latar gelap, salju turun, dan kilau di sekitar sapaan.
++        Canvas(Modifier.fillMaxSize()) {
++            val t = time.floatValue
++            drawBackdrop(t, particles, glows)
++        }
++
++        // 1) Sapaan.
++        Text(
++            text = "Merry Christmas",
++            modifier = Modifier
++                .align(Alignment.Center)
++                .padding(horizontal = 24.dp)
++                .graphicsLayer {
++                    compositingStrategy = CompositingStrategy.ModulateAlpha
++                    val t = time.floatValue
++                    val inP = ramp(t, T_GREET_IN, T_GREET_IN_END)
++                    val outP = smooth(ramp(t, T_GREET_OUT, T_GREET_OUT_END))
++                    alpha = smooth(inP) * (1f - outP)
++                    val s = 0.82f + 0.18f * backOut(inP)
++                    scaleX = s
++                    scaleY = s
++                    translationY = -outP * 28.dp.toPx()
++                },
++            color = Color(0xFFFFF1C9),
++            fontSize = 44.sp,
++            fontWeight = FontWeight.ExtraBold,
++            textAlign = TextAlign.Center,
++            letterSpacing = 1.sp,
++            maxLines = 2,
++            style = TextStyle(shadow = Shadow(color = Color(0xCCFFB347), offset = Offset.Zero, blurRadius = 28f))
++        )
++
++        // 2) Tema baru terbuka.
++        Column(
++            modifier = Modifier
++                .align(Alignment.Center)
++                .padding(horizontal = 24.dp)
++                .widthIn(max = 320.dp),
++            horizontalAlignment = Alignment.CenterHorizontally
++        ) {
++            Canvas(
++                modifier = Modifier
++                    .size(104.dp)
++                    .graphicsLayer {
++                        compositingStrategy = CompositingStrategy.ModulateAlpha
++                        val p = ramp(time.floatValue, T_BADGE_IN, T_BADGE_IN_END)
++                        alpha = smooth(p)
++                        val s = 0.7f + 0.3f * backOut(p)
++                        scaleX = s
++                        scaleY = s
++                    }
++            ) {
++                drawUnlockBadge(time.floatValue, glows, particles)
++            }
++            Spacer(Modifier.height(6.dp))
++            Text(
++                text = "Tema baru terbuka",
++                modifier = Modifier.graphicsLayer {
++                    compositingStrategy = CompositingStrategy.ModulateAlpha
++                    alpha = smooth(ramp(time.floatValue, T_TEXT_IN, T_TEXT_IN_END))
++                },
++                color = Gold,
++                fontSize = 13.sp,
++                fontWeight = FontWeight.SemiBold,
++                letterSpacing = 1.5.sp,
++                textAlign = TextAlign.Center,
++                maxLines = 1
++            )
++            Text(
++                text = "Tema Natal",
++                modifier = Modifier.graphicsLayer {
++                    compositingStrategy = CompositingStrategy.ModulateAlpha
++                    val p = ramp(time.floatValue, T_TEXT_IN, T_TEXT_IN_END)
++                    alpha = smooth(p)
++                    translationY = (1f - smooth(p)) * 10.dp.toPx()
++                },
++                color = Color(0xFFFFF6E0),
++                fontSize = 30.sp,
++                fontWeight = FontWeight.ExtraBold,
++                textAlign = TextAlign.Center,
++                maxLines = 1
++            )
++            Spacer(Modifier.height(4.dp))
++            Text(
++                text = "Salju, pohon Natal, dan lampu berkelip di semua tampilan.",
++                modifier = Modifier
++                    .fillMaxWidth()
++                    .graphicsLayer {
++                        compositingStrategy = CompositingStrategy.ModulateAlpha
++                        alpha = smooth(ramp(time.floatValue, T_TEXT_IN, T_TEXT_IN_END))
++                    },
++                color = Color(0xFFB9C0D4),
++                fontSize = 13.sp,
++                textAlign = TextAlign.Center,
++                maxLines = 2
++            )
++            Spacer(Modifier.height(16.dp))
++            // Ruang tombol dipesan dari awal supaya tata letak tidak bergeser saat tombol muncul.
++            Box(
++                modifier = Modifier
++                    .fillMaxWidth()
++                    .height(44.dp),
++                contentAlignment = Alignment.Center
++            ) {
++                if (buttonsVisible) {
++                    val fadeIn = Modifier.graphicsLayer {
++                        compositingStrategy = CompositingStrategy.ModulateAlpha
++                        alpha = smooth(ramp(time.floatValue, T_BUTTONS, T_BUTTONS + 0.35f))
++                    }
++                    if (decorOn) {
++                        Text(
++                            text = "Sudah aktif",
++                            modifier = fadeIn,
++                            color = Gold,
++                            fontSize = 14.sp,
++                            fontWeight = FontWeight.SemiBold
++                        )
++                    } else {
++                        Row(
++                            modifier = fadeIn.fillMaxWidth(),
++                            horizontalArrangement = Arrangement.spacedBy(10.dp)
++                        ) {
++                            AmberButton(
++                                text = "Aktifkan",
++                                onClick = {
++                                    val s = SettingsManager.settings.value
++                                    // Memakai saklar yang sudah ada (Efek layar Home > Salju); tanpa pengaturan baru.
++                                    SettingsManager.updateSettings(
++                                        context,
++                                        s.copy(snowEnabled = true, homeEffect = HOME_EFFECT_SNOW)
++                                    )
++                                    close()
++                                },
++                                modifier = Modifier.weight(1f),
++                                style = AmberButtonStyle.Primary
++                            )
++                            AmberButton(
++                                text = "Nanti",
++                                onClick = { close() },
++                                modifier = Modifier.weight(1f),
++                                style = AmberButtonStyle.Ghost
++                            )
++                        }
++                    }
++                }
++            }
++        }
++    }
++}
++
++/** Latar gelap yang muncul perlahan, cahaya emas di belakang sapaan, salju turun, dan kilau berkedip di sekitar sapaan. */
++private fun DrawScope.drawBackdrop(t: Float, p: WelcomeParticles, glows: Array<ImageBitmap>) {
++    val w = size.width
++    val h = size.height
++    val u = density
++    drawRect(Color(0xFF060A16), alpha = 0.9f * smooth(ramp(t, 0f, 0.5f)))
++
++    val greet = smooth(ramp(t, T_GREET_IN, T_GREET_IN_END)) * (1f - smooth(ramp(t, T_GREET_OUT, T_GREET_OUT_END)))
++    if (greet > 0.01f) {
++        glow(glows[1], w / 2f, h / 2f, min(w, h) * 1.1f, 0.30f * greet)
++        val rx = min(w * 0.42f, 220f * u)
++        val ry = 56f * u
++        for (i in 0 until p.sparkCount) {
++            val tw = 0.5f + 0.5f * sin(t * 2.6f + p.sparkPhase[i])
++            val x = w / 2f + cos(p.sparkAngle[i]) * rx * p.sparkRadius[i]
++            val y = h / 2f + sin(p.sparkAngle[i]) * ry * p.sparkRadius[i]
++            val a = greet * tw
++            glow(glows[i % glows.size], x, y, p.sparkSize[i] * u * (0.6f + 0.4f * tw), a)
++            drawCircle(Color.White, radius = 1.2f * u, center = Offset(x, y), alpha = a)
++        }
++    }
++
++    // Salju turun pelan sepanjang sambutan.
++    val fade = smooth(ramp(t, 0.1f, 0.8f))
++    for (i in 0 until p.flakeCount) {
++        val fall = (t * p.flakeSpeed[i] + p.flakePhase[i]) % 1f
++        val y = fall * (h + 24f * u) - 12f * u
++        val x = p.flakeX[i] * w + sin(t * 0.8f + p.flakePhase[i] * 6.28f) * 12f * u
++        drawCircle(Color.White, radius = p.flakeSize[i] * u, center = Offset(x, y), alpha = (0.35f + 0.4f * p.flakePhase[i]) * fade)
++    }
++}
++
++/** Gembok di lingkaran bercahaya: gelang gembok terangkat dan terayun terbuka, lalu cincin dan kilau meledak keluar. */
++private fun DrawScope.drawUnlockBadge(t: Float, glows: Array<ImageBitmap>, p: WelcomeParticles) {
++    val u = density
++    val cx = size.width / 2f
++    val cy = size.height / 2f
++    val center = Offset(cx, cy)
++
++    val burst = ramp(t, T_BURST, T_BURST + 1.0f)
++    val halo = 0.30f * (0.6f + 0.4f * sin(t * 2f)) + 0.35f * (1f - burst) * (if (t >= T_BURST) 1f else 0f)
++    glow(glows[1], cx, cy, 190f * u, halo.coerceIn(0f, 1f))
++
++    drawCircle(Color(0xFF101830), radius = 46f * u, center = center)
++    drawCircle(Gold, radius = 46f * u, center = center, style = Stroke(2.5f * u), alpha = 0.9f)
++
++    // Gembok.
++    val bodyW = 36f * u
++    val bodyH = 28f * u
++    val bodyTop = cy + 2f * u
++    val legX = 10.5f * u
++    val legH = 9f * u
++    val open = backOut(ramp(t, T_LOCK_OPEN, T_LOCK_OPEN_END))
++    val shackle = Path().apply {
++        moveTo(cx - legX, bodyTop + 4f * u)
++        lineTo(cx - legX, bodyTop - legH)
++        arcTo(Rect(cx - legX, bodyTop - legH - legX, cx + legX, bodyTop - legH + legX), 180f, 180f, false)
++        lineTo(cx + legX, bodyTop + 4f * u)
++    }
++    translate(top = -6f * u * open) {
++        rotate(degrees = 28f * open, pivot = Offset(cx + legX, bodyTop)) {
++            drawPath(
++                path = shackle,
++                color = Color(0xFFE6E9F2),
++                style = Stroke(width = 5f * u, cap = StrokeCap.Round, join = StrokeJoin.Round)
++            )
++        }
++    }
++    val corner = CornerRadius(6f * u)
++    drawRoundRect(Gold, topLeft = Offset(cx - bodyW / 2f, bodyTop), size = Size(bodyW, bodyH), cornerRadius = corner)
++    drawRoundRect(
++        GoldDeep,
++        topLeft = Offset(cx - bodyW / 2f, bodyTop + bodyH * 0.55f),
++        size = Size(bodyW, bodyH * 0.45f),
++        cornerRadius = corner
++    )
++    val hole = Color(0xFF3A2A0B)
++    drawCircle(hole, radius = 3.4f * u, center = Offset(cx, bodyTop + bodyH * 0.42f))
++    drawRect(hole, topLeft = Offset(cx - 1.4f * u, bodyTop + bodyH * 0.42f), size = Size(2.8f * u, 8f * u))
++
++    // Ledakan saat terbuka.
++    if (burst > 0f && burst < 1f) {
++        val e = easeOut(burst)
++        val fade = 1f - burst
++        drawCircle(Gold, radius = (46f + 60f * e) * u, center = center, style = Stroke(2.2f * u), alpha = 0.7f * fade)
++        for (i in 0 until p.burstCount) {
++            val r = (20f + (50f + 75f * p.burstSpeed[i]) * e) * u
++            val x = cx + cos(p.burstAngle[i]) * r
++            val y = cy + sin(p.burstAngle[i]) * r
++            glow(glows[i % glows.size], x, y, (10f + 8f * fade) * 1.8f * u, fade)
++            drawCircle(Color.White, radius = 1.4f * u * (fade + 0.3f), center = Offset(x, y), alpha = fade)
++        }
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index e6cb82a..48101e2 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+@@ -1679,23 +1679,15 @@ fun SettingsScreen(
+                                         }
+                                     )
+                                     if (homeEffect == HOME_EFFECT_SNOW) {
+-                                        // Tanpa tombol baru: hiasan Natal ikut efek Salju, jadi cukup diberi keterangan.
++                                        // Tanpa tombol saklar baru: hiasan Natal ikut efek Salju. Tombol "Putar ulang" hanya untuk
++                                        // melihat lagi sambutan Natal (suara + animasi tema baru).
+                                         SettingDivider()
+-                                        SettingFrame(
+-                                            "Hiasan Natal",
+-                                            "Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip."
+-                                        ) {
+-                                            Column(
+-                                                modifier = Modifier
+-                                                    .fillMaxWidth()
+-                                                    .padding(vertical = 10.dp)
+-                                            ) {
+-                                                SettingRowText(
+-                                                    title = "Hiasan Natal",
+-                                                    desc = "Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip."
+-                                                )
+-                                            }
+-                                        }
++                                        SettingActionRow(
++                                            title = "Hiasan Natal",
++                                            desc = "Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.",
++                                            actionLabel = "Putar ulang",
++                                            onClick = { ChristmasWelcomeState.replay() }
++                                        )
+                                     }
+                                     SettingDivider()
+                                     SettingSliderRow(
+diff --git a/changelog/entries/20261209-sambutan-natal.txt b/changelog/entries/20261209-sambutan-natal.txt
+new file mode 100644
+index 0000000..13d056a
+--- /dev/null
++++ b/changelog/entries/20261209-sambutan-natal.txt
+@@ -0,0 +1,41 @@
++# judul: Sambutan Natal: "Merry Christmas" dengan suara lonceng, lalu animasi tema baru terbuka
++[id]
+++ Saat membuka launcher di musim Natal (1 Desember sampai 6 Januari), muncul sambutan "Merry Christmas" lengkap dengan salju turun, kilau, dan suara lonceng. Setelah itu gembok terbuka dengan animasi "Tema baru terbuka: Tema Natal", dan kamu bisa memilih Aktifkan atau Nanti.
+++ Aktifkan hanya menyalakan efek Salju yang sudah ada (Pengaturan > Tampilan > Latar & efek > Efek di beranda), jadi tidak ada pengaturan baru. Kalau efek Salju sudah menyala, animasinya menutup sendiri.
+++ Ingin melihat lagi? Buka Pengaturan > Tampilan > Latar & efek > Efek di beranda > Hiasan Natal, lalu ketuk Putar ulang.
++~ Hanya tampil sekali per musim Natal. Suara memakai volume media, tidak menjeda musik yang sedang diputar, dan dilewati saat ponsel disetel senyap atau getar. Suaranya dibuat langsung oleh aplikasi, jadi ukuran aplikasi tidak bertambah. Pop-up pembaruan menunggu sampai sambutan selesai.
++[en]
+++ When you open the launcher during the Christmas season (December 1 to January 6), a "Merry Christmas" greeting appears with falling snow, sparkles and sleigh-bell music. Then a padlock unlocks in a "New theme unlocked: Christmas theme" animation, and you can choose Turn on or Later.
+++ Turn on simply switches on the existing Snow effect (Settings > Display > Background & effects > Home screen effect), so there is no new setting. If the Snow effect is already on, the animation closes by itself.
+++ Want to see it again? Open Settings > Display > Background & effects > Home screen effect > Christmas decorations, then tap Replay.
++~ It shows only once per Christmas season. The sound uses the media volume, does not pause music that is playing, and is skipped when the phone is on silent or vibrate. The sound is generated by the app itself, so the app size does not grow. Update pop-ups wait until the greeting is done.
++[es]
+++ Al abrir el launcher en temporada navideña (del 1 de diciembre al 6 de enero) aparece un saludo "Merry Christmas" con nieve cayendo, destellos y música de campanillas. Después un candado se abre en una animación "Nuevo tema desbloqueado: Tema navideño", y puedes elegir Activar o Más tarde.
+++ Activar solo enciende el efecto Nieve que ya existe (Ajustes > Apariencia > Fondo y efectos > Efecto en la pantalla de inicio), así que no hay ningún ajuste nuevo. Si el efecto Nieve ya está activado, la animación se cierra sola.
+++ ¿Quieres verlo otra vez? Abre Ajustes > Apariencia > Fondo y efectos > Efecto en la pantalla de inicio > Decoración navideña y toca Repetir.
++~ Solo se muestra una vez por temporada navideña. El sonido usa el volumen multimedia, no pausa la música que esté sonando y se omite con el teléfono en silencio o vibración. El sonido lo genera la propia app, así que el tamaño de la app no crece. Los avisos de actualización esperan a que termine el saludo.
++[fil]
+++ Kapag binuksan mo ang launcher sa panahon ng Pasko (Disyembre 1 hanggang Enero 6), lalabas ang pagbating "Merry Christmas" na may bumabagsak na niyebe, kislap, at tunog ng kampanilya. Pagkatapos, magbubukas ang isang padlock sa animasyong "Na-unlock ang bagong tema: Temang Pamasko", at puwede kang pumili ng I-on o Mamaya.
+++ Ino-on lang ng I-on ang epektong Niyebe na mayroon na (Mga Setting > Display > Background at mga effect > Epekto sa home), kaya walang bagong setting. Kung naka-on na ang epektong Niyebe, kusang magsasara ang animasyon.
+++ Gusto mong panoorin ulit? Buksan ang Mga Setting > Display > Background at mga effect > Epekto sa home > Palamuting Pamasko, tapos pindutin ang Ulitin.
++~ Isang beses lang ito lalabas bawat panahon ng Pasko. Sumusunod ang tunog sa media volume, hindi nito pinipigil ang tumutugtog na musika, at nilalaktawan kapag naka-silent o vibrate ang phone. Ang app mismo ang gumagawa ng tunog, kaya hindi lumalaki ang app. Maghihintay ang mga update pop-up hanggang matapos ang pagbati.
++[pt]
+++ Ao abrir o launcher na época de Natal (de 1º de dezembro a 6 de janeiro), aparece uma saudação "Merry Christmas" com neve caindo, brilhos e música de guizos. Depois um cadeado se abre numa animação "Novo tema desbloqueado: Tema de Natal", e você pode escolher Ativar ou Depois.
+++ Ativar apenas liga o efeito Neve que já existe (Configurações > Aparência > Plano de fundo e efeitos > Efeito na tela inicial), então não há configuração nova. Se o efeito Neve já estiver ligado, a animação se fecha sozinha.
+++ Quer ver de novo? Abra Configurações > Aparência > Plano de fundo e efeitos > Efeito na tela inicial > Decoração de Natal e toque em Repetir.
++~ Aparece só uma vez por época de Natal. O som usa o volume de mídia, não pausa a música que estiver tocando e é ignorado quando o celular está no silencioso ou vibrar. O som é gerado pelo próprio app, então o tamanho do app não aumenta. Os avisos de atualização esperam a saudação terminar.
++[th]
+++ เมื่อเปิดแลนเชอร์ในช่วงเทศกาลคริสต์มาส (1 ธันวาคมถึง 6 มกราคม) จะมีคำอวยพร "Merry Christmas" พร้อมหิมะโปรยปราย ประกายแสง และเสียงกระดิ่ง จากนั้นแม่กุญแจจะปลดล็อกในแอนิเมชัน "ปลดล็อกธีมใหม่แล้ว: ธีมคริสต์มาส" แล้วคุณเลือก เปิดใช้ หรือ ไว้ทีหลัง ได้
+++ เปิดใช้ จะเปิดเอฟเฟกต์หิมะที่มีอยู่เดิม (การตั้งค่า > การแสดงผล > พื้นหลังและเอฟเฟกต์ > เอฟเฟกต์หน้าหลัก) จึงไม่มีการตั้งค่าใหม่ ถ้าเปิดเอฟเฟกต์หิมะอยู่แล้ว แอนิเมชันจะปิดเอง
+++ อยากดูอีกครั้ง? ไปที่ การตั้งค่า > การแสดงผล > พื้นหลังและเอฟเฟกต์ > เอฟเฟกต์หน้าหลัก > การตกแต่งคริสต์มาส แล้วแตะ เล่นซ้ำ
++~ แสดงเพียงครั้งเดียวต่อหนึ่งฤดูคริสต์มาส เสียงใช้ระดับเสียงสื่อ ไม่หยุดเพลงที่กำลังเล่นอยู่ และจะข้ามเมื่อโทรศัพท์อยู่ในโหมดเงียบหรือสั่น เสียงสร้างขึ้นโดยแอปเอง ขนาดแอปจึงไม่เพิ่มขึ้น ป๊อปอัปอัปเดตจะรอจนกว่าคำอวยพรจะจบ
++[vi]
+++ Khi mở launcher vào mùa Giáng sinh (từ 1 tháng 12 đến hết 6 tháng 1), lời chúc "Merry Christmas" hiện ra cùng tuyết rơi, ánh lấp lánh và tiếng chuông xe tuyết. Sau đó một ổ khóa mở ra trong hoạt ảnh "Đã mở khóa chủ đề mới: Chủ đề Giáng sinh", và bạn có thể chọn Bật hoặc Để sau.
+++ Bật chỉ bật hiệu ứng Tuyết có sẵn (Cài đặt > Giao diện > Hình nền & hiệu ứng > Hiệu ứng ở màn hình chính), nên không có cài đặt mới. Nếu hiệu ứng Tuyết đã bật, hoạt ảnh tự đóng.
+++ Muốn xem lại? Mở Cài đặt > Giao diện > Hình nền & hiệu ứng > Hiệu ứng ở màn hình chính > Trang trí Giáng sinh, rồi chạm Phát lại.
++~ Chỉ hiện một lần mỗi mùa Giáng sinh. Âm thanh dùng âm lượng phương tiện, không tạm dừng nhạc đang phát và bị bỏ qua khi điện thoại ở chế độ im lặng hoặc rung. Âm thanh do chính ứng dụng tạo ra nên dung lượng ứng dụng không tăng. Các thông báo cập nhật sẽ chờ đến khi lời chúc kết thúc.
++[zh]
+++ 在圣诞季（12 月 1 日到 1 月 6 日）打开启动器时，会出现“Merry Christmas”祝福，伴有飘落的雪花、闪烁的光点和雪橇铃声。随后一把挂锁解锁，播放“新主题已解锁：圣诞主题”动画，你可以选择“启用”或“稍后”。
+++ “启用”只会打开已有的雪花效果（设置 > 显示 > 背景与特效 > 主页特效），所以没有新增设置。如果雪花效果已经开启，动画会自动关闭。
+++ 想再看一次？打开设置 > 显示 > 背景与特效 > 主页特效 > 圣诞装饰，然后点按“重播”。
++~ 每个圣诞季只显示一次。声音使用媒体音量，不会暂停正在播放的音乐，手机处于静音或振动模式时会跳过。声音由应用自己生成，所以应用体积不会增加。更新弹窗会等祝福结束后再出现。
+
+# FIN part=1/1 files=16

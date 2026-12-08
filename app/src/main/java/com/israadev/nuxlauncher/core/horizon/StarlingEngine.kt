@@ -80,6 +80,7 @@ object StarlingEngine {
     private const val EXTRA_DISCORD_RPC = "amber_discord_rpc"
     private const val EXTRA_MC_VERSION = "amber_mc_version"
     private const val EXTRA_INSTANCE_NAME = "amber_instance"
+    private const val EXTRA_CONTROL_PRESET = "amber_control_preset"
 
     private const val LIBRARY_FILE = "libstarling_android.so"
 
@@ -359,6 +360,10 @@ object StarlingEngine {
                 // Tombol MENU Amber membuka sidebar Amber yang digambar mesin (patch amber7/0007), bukan Esc.
                 amberMenu = amberControls()
             )
+            // Sensitivitas, ukuran tombol, dan pilihan lain yang juga ada di sidebar Rust: yang diubah di Amber ditulis ke
+            // mesin, yang diubah pemain di dalam game kemarin tersimpan ke Amber (setelah tata letak, supaya berkas asli
+            // mesin sudah dicadangkan).
+            if (amberControls()) RustControlSync.sync(context, push = true)
             // Warna UI mesin mengikuti aksen Amber.
             RustSettingsStore.syncTheme(context, SettingsManager.settings.value.accentColor)
             beginLogSession(context, instance)
@@ -384,6 +389,8 @@ object StarlingEngine {
                     )
                     .putExtra(EXTRA_MC_VERSION, SUPPORTED_MC_VERSION)
                     .putExtra(EXTRA_INSTANCE_NAME, instance.name)
+                    // Editor kontrol Amber di dalam game (patch amber7/0017) mengubah preset instance ini.
+                    .putExtra(EXTRA_CONTROL_PRESET, instance.controlPresetId.orEmpty())
                     // REORDER_TO_FRONT: bila mesin masih berjalan di latar, kembali ke sana, bukan membuka yang kedua.
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
                 // Tanpa animasi peralihan: layar mesin muncul seketika begitu siap.
@@ -426,6 +433,11 @@ object StarlingEngine {
             args.append("FIBRUS_NO_TOUCH_TEXTURES=1\n")
             args.append("AMBER_INSTANCE=").append(instance.name.replace('\n', ' ').replace('\r', ' ').trim()).append('\n')
             args.append("AMBER_MC_VERSION=").append(SUPPORTED_MC_VERSION).append('\n')
+            // "Edit tombol" di sidebar membuka editor kontrol Amber di atas game, bukan editor mesin (patch amber7/0017).
+            args.append("AMBER_EDITOR=1\n")
+            // Sidebar dalam bahasa Amber (patch amber7/0016): kata-katanya dari berkas terjemahan, hurufnya dari font sistem.
+            RustSidebarText.write(dir)?.let { args.append("AMBER_SIDEBAR_TEXT=").append(it.absolutePath).append('\n') }
+            RustSidebarText.fontSpec()?.let { args.append("AMBER_FONTS=").append(it).append('\n') }
         }
         // "Rekam performa" di Pengaturan > Rust: patch amber7/0004 memulai perekaman di peluncuran (laporan di performance/).
         if (RustSettingsStore.readNow(context).recordPerformance) args.append("AMBER_PERF_RECORD=1\n")

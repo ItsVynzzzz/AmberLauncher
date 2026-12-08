@@ -1,0 +1,21 @@
+# Sidebar Rust di dalam game dan nilai kontrol Rust yang disamakan dengan Amber (RustSidebarText, RustControlSync)
+Pointer	ตัวชี้
+Edit tombol	แก้ไขปุ่ม
+Pintasan	ทางลัด
+Resolusi 3D	ความละเอียด 3D
+Ukuran tombol	ขนาดปุ่ม
+Animasi game	แอนิเมชันเกม
+Balik sumbu Y	กลับแกน Y
+Mode kidal	โหมดถนัดซ้าย
+Lompat otomatis	กระโดดอัตโนมัติ
+Getar	สั่น
+Chat	แชท
+Buang	ทิ้ง
+Tukar	สลับ
+Ketuk lagi untuk keluar	แตะอีกครั้งเพื่อออก
+Kecepatan kamera berputar saat jari digeser. Disamakan dengan sidebar di dalam game Rust: yang diubah di salah satunya ikut berubah di yang lain. Berlaku di PLAY berikutnya.	ความเร็วที่กล้องหมุนเมื่อลากนิ้ว ซิงก์กับแถบข้างของ Rust ในเกม: แก้ที่ไหนอีกที่ก็เปลี่ยนตาม มีผลเมื่อกดเล่นครั้งถัดไป
+Skala semua tombol di layar Rust. Ikut berubah bila diubah dari sidebar di dalam game.	สเกลของปุ่มทั้งหมดบนหน้าจอ Rust เปลี่ยนตามด้วยเมื่อแก้จากแถบข้างในเกม
+Menggeser jari ke atas menunduk, ke bawah menengadah.	ลากนิ้วขึ้นเพื่อก้มมอง ลากลงเพื่อเงยมอง
+Menukar sisi kiri dan kanan tombol di layar.	สลับด้านซ้ายและขวาของปุ่มบนหน้าจอ
+Karakter melompat sendiri saat menabrak satu blok.	ตัวละครกระโดดเองเมื่อชนบล็อกหนึ่งชั้น
+Getaran singkat saat tombol di layar disentuh.	สั่นสั้นๆ เมื่อแตะปุ่มบนหน้าจอ

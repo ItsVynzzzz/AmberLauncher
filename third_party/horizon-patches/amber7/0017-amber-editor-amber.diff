@@ -1,0 +1,250 @@
+diff --git a/crates/horizon-client/src/amber_input.rs b/crates/horizon-client/src/amber_input.rs
+index 6d53e5b..a9baed1 100644
+--- a/crates/horizon-client/src/amber_input.rs
++++ b/crates/horizon-client/src/amber_input.rs
+@@ -6,8 +6,9 @@
+ //! Goy layout, to come back with the variable unset. The calls arrive on the UI thread (JNI, android_lib.rs); the game's
+ //! thread takes them once a frame and says what the screen is back through [`state`].
+ use std::collections::VecDeque;
+-use std::sync::atomic::{AtomicU32, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
+ use std::sync::{Mutex, OnceLock};
++use std::time::{Duration, Instant};
+ 
+ /// One thing the controls did.
+ pub enum Event {
+@@ -28,6 +29,80 @@ const MAX_QUEUED: usize = 2048;
+ static QUEUE: Mutex<VecDeque<Event>> = Mutex::new(VecDeque::new());
+ static STATE: AtomicU32 = AtomicU32::new(0);
+ 
++/// The player asked, in the sidebar, for the launcher's own control editor and the launcher has not shown it yet.
++/// Only in the state the launcher reads ([`bits`]).
++pub const EDIT: u32 = 8;
++
++/// How long the launcher has to show its editor before the engine opens its own.
++const EDIT_WAIT: Duration = Duration::from_secs(3);
++static EDIT_ASKED: Mutex<Option<Instant>> = Mutex::new(None);
++static EDITING: AtomicBool = AtomicBool::new(false);
++static RELOAD: AtomicBool = AtomicBool::new(false);
++
++/// The launcher can show its own control editor over the game (`AMBER_EDITOR`, in horizon-args.txt). It writes it
++/// together with the sidebar, so with Amber's controls the editor is Amber's and with the engine's own it is the engine's.
++pub fn editor_available() -> bool {
++    static ON: OnceLock<bool> = OnceLock::new();
++    *ON.get_or_init(|| std::env::var_os("AMBER_EDITOR").is_some())
++}
++
++/// The game's thread: the player asked for the control editor. False when the launcher has none to show (the engine
++/// opens its own); true when the launcher was asked, and the engine's buttons stay out of the way until it is done.
++pub fn request_editor() -> bool {
++    if !editor_available() {
++        return false;
++    }
++    if !EDITING.swap(true, Ordering::Relaxed) {
++        if let Ok(mut asked) = EDIT_ASKED.lock() {
++            *asked = Some(Instant::now());
++        }
++    }
++    true
++}
++
++/// The editor is open (or being asked for): the engine's own buttons are not drawn and take no touches.
++pub fn editing() -> bool {
++    EDITING.load(Ordering::Relaxed)
++}
++
++/// The UI thread: the launcher took the request and shows its editor.
++pub fn editor_opened() {
++    if let Ok(mut asked) = EDIT_ASKED.lock() {
++        *asked = None;
++    }
++}
++
++/// The UI thread: the editor is closed and the launcher wrote the layout to horizon-touch.json; the game reads it again.
++pub fn editor_closed() {
++    editor_opened();
++    RELOAD.store(true, Ordering::Relaxed);
++    EDITING.store(false, Ordering::Relaxed);
++}
++
++/// The game's thread, once a frame: true once when the launcher never took the request (the engine's own editor opens).
++pub fn editor_timed_out() -> bool {
++    let Ok(mut asked) = EDIT_ASKED.lock() else {
++        return false;
++    };
++    if asked.is_some_and(|at| at.elapsed() > EDIT_WAIT) {
++        *asked = None;
++        EDITING.store(false, Ordering::Relaxed);
++        return true;
++    }
++    false
++}
++
++/// The game's thread: true once after the editor closed, when the settings and buttons are to be read again.
++pub fn take_reload() -> bool {
++    RELOAD.swap(false, Ordering::Relaxed)
++}
++
++/// The UI thread: the screen's state ([`state`]) plus [`EDIT`] while the editor is asked for.
++pub fn bits() -> u32 {
++    let asked = EDIT_ASKED.lock().map(|asked| asked.is_some()).unwrap_or(false);
++    state() | if asked { EDIT } else { 0 }
++}
++
+ /// Amber's controls are on.
+ pub fn active() -> bool {
+     static ACTIVE: OnceLock<bool> = OnceLock::new();
+diff --git a/crates/horizon-client/src/android_lib.rs b/crates/horizon-client/src/android_lib.rs
+index 06a4c27..4dd4e8e 100644
+--- a/crates/horizon-client/src/android_lib.rs
++++ b/crates/horizon-client/src/android_lib.rs
+@@ -174,5 +174,24 @@ extern "system" fn Java_dev_horizon_android_GameActivity_nativeAmberState(
+     _env: *mut std::ffi::c_void,
+     _class: *mut std::ffi::c_void,
+ ) -> i32 {
+-    horizon_client::amber_input::state() as i32
++    horizon_client::amber_input::bits() as i32
++}
++
++/// `GameActivity.nativeAmberEditOpened`: the launcher showed its control editor (amber_input::EDIT), called on the UI thread.
++#[unsafe(no_mangle)]
++extern "system" fn Java_dev_horizon_android_GameActivity_nativeAmberEditOpened(
++    _env: *mut std::ffi::c_void,
++    _class: *mut std::ffi::c_void,
++) {
++    horizon_client::amber_input::editor_opened();
++}
++
++/// `GameActivity.nativeAmberEditClosed`: the launcher's editor is closed and its layout is in horizon-touch.json, called
++/// on the UI thread.
++#[unsafe(no_mangle)]
++extern "system" fn Java_dev_horizon_android_GameActivity_nativeAmberEditClosed(
++    _env: *mut std::ffi::c_void,
++    _class: *mut std::ffi::c_void,
++) {
++    horizon_client::amber_input::editor_closed();
+ }
+diff --git a/crates/horizon-client/src/game/mobile_controls.rs b/crates/horizon-client/src/game/mobile_controls.rs
+index 1189653..8902f95 100644
+--- a/crates/horizon-client/src/game/mobile_controls.rs
++++ b/crates/horizon-client/src/game/mobile_controls.rs
+@@ -200,8 +200,28 @@ impl Game<'_> {
+         self.mobile.controls.open_editor();
+         self.capture(false);
+     }
++    /// AmberLauncher: the launcher's control editor (horizon_client::amber_input). When it never shows, the engine's own
++    /// opens; when it closes, the settings and buttons it wrote to horizon-touch.json are read again.
++    fn amber_editor_frame(&mut self) {
++        use horizon_client::amber_input;
++        if amber_input::editor_timed_out() {
++            log::warn!("Amber's control editor was not shown in time; opening the engine's own");
++            self.mobile_open_editor();
++        }
++        if amber_input::take_reload() {
++            self.settings.touch = horizon_client::android_controls::Settings::load();
++            self.settings.touch.virtual_mouse_hidden = true;
++            self.mobile.controls.settings = self.settings.touch.clone();
++            self.mobile.controls.clear();
++            self.mobile
++                .ui
++                .refresh_presets_cache(self.mobile.controls.settings.control_style);
++            self.android_macro_reload();
++        }
++    }
+     pub(in crate::game) fn mobile_frame(&mut self, events: &dyn super::event_loop::EventLoopCtl) {
+         self.mobile_init();
++        self.amber_editor_frame();
+         // AmberLauncher: Amber's own controls play the game (amber_input.rs). The engine's buttons, hub and pop-up menu
+         // stay off, whatever the layout (the Bedrock one, or the Goy one); their code stays for when the variable is unset.
+         if horizon_client::amber_input::active() {
+@@ -365,6 +385,11 @@ impl Game<'_> {
+     }
+     pub(in crate::game) fn mobile_draw(&self, b: &mut HudBatch) {
+         use horizon_client::android_control_ui as ui;
++        // AmberLauncher: the launcher's control editor is over the game; the engine's buttons would only show through it.
++        if horizon_client::amber_input::editing() {
++            self.mobile.ui.draw_keyboard(b, &self.gui.atlas);
++            return;
++        }
+         // AmberLauncher: no button of the engine's, no hub, no pop-up menu (Amber's controls are the ones shown).
+         if horizon_client::amber_input::active() {
+             self.mobile.ui.draw_keyboard(b, &self.gui.atlas);
+@@ -428,6 +453,10 @@ impl Game<'_> {
+             }
+             return;
+         }
++        // AmberLauncher: the launcher's control editor takes the touches while it is open.
++        if horizon_client::amber_input::editing() {
++            return;
++        }
+         let [w, h] = self.touch_size();
+         let mut b = HudBatch::new([w, h]);
+         let p = [t.location.x as f32 / b.scale, t.location.y as f32 / b.scale];
+@@ -1408,7 +1437,13 @@ impl Game<'_> {
+             match menu_act {
+                 InGameMenuAction::Close => {}
+                 InGameMenuAction::OpenControlEditor => {
+-                    self.mobile.controls.open_editor();
++                    // With Amber's controls the launcher shows its own editor over the game (amber_input.rs); the
++                    // engine's editor opens when the launcher has none (the engine's own controls).
++                    if horizon_client::amber_input::request_editor() {
++                        self.android_release_touch_keys(true);
++                    } else {
++                        self.mobile.controls.open_editor();
++                    }
+                     self.android_sync_pointer();
+                 }
+                 InGameMenuAction::SetControlStyle(style) => {
+diff --git a/packaging/android/java/dev/horizon/android/GameActivity.java b/packaging/android/java/dev/horizon/android/GameActivity.java
+index 762ddbe..dd4bd44 100644
+--- a/packaging/android/java/dev/horizon/android/GameActivity.java
++++ b/packaging/android/java/dev/horizon/android/GameActivity.java
+@@ -26,11 +26,15 @@ public final class GameActivity extends StarlingActivity {
+     private static native void nativeAmberToken(String token, boolean down);
+     private static native void nativeAmberLook(float dx, float dy);
+     private static native int nativeAmberState();
++    // Editor kontrol Amber di atas game (amber_input.rs, patch amber7/0017).
++    private static native void nativeAmberEditOpened();
++    private static native void nativeAmberEditClosed();
+ 
+     @Override protected void onCreate(Bundle savedInstanceState) {
+         super.onCreate(savedInstanceState);
+         startDiscordPresence();
+         attachAmberControls();
++        attachAmberEditor();
+     }
+ 
+     // singleTask: bila mesin masih berjalan di latar, membukanya lagi datang lewat sini, bukan onCreate.
+@@ -88,6 +92,32 @@ public final class GameActivity extends StarlingActivity {
+         }
+     }
+ 
++    /**
++     * Editor kontrol Amber: bila horizon-args.txt memuat AMBER_EDITOR=1 (launcher menulisnya bersama sidebar Amber),
++     * tombol "Edit tombol" di sidebar membuka editor Amber di atas game, bukan editor mesin. Jendela editor baru
++     * dibuat saat mesin memintanya (bit EDIT di nativeAmberState) dan dilepas begitu ditutup.
++     */
++    private void attachAmberEditor() {
++        try {
++            java.io.File args = new java.io.File(getFilesDir(), "horizon-args.txt");
++            if (!args.isFile() || args.length() > 65536) return;
++            boolean wanted = false;
++            for (String line : java.nio.file.Files.readAllLines(args.toPath(), java.nio.charset.StandardCharsets.UTF_8)) {
++                if (line.trim().equals("AMBER_EDITOR=1")) wanted = true;
++            }
++            if (!wanted) return;
++            StarlingOverlay.INSTANCE.attachEditor(
++                this,
++                () -> nativeAmberState(),
++                () -> nativeAmberEditOpened(),
++                () -> nativeAmberEditClosed()
++            );
++        } catch (Throwable error) {
++            // Editor Amber gagal dipasang: permintaan "Edit tombol" tanpa jawaban dibuka mesin di editornya sendiri (~3 detik).
++            android.util.Log.e("AmberControls", "Editor Amber gagal dipasang", error);
++        }
++    }
++
+     private void startDiscordPresence() {
+         try {
+             if (!BuildConfig.HAS_DISCORD_SDK) return;

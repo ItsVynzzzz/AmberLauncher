@@ -24,6 +24,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.israadev.nuxlauncher.core.horizon.StarlingEngine
+import com.israadev.nuxlauncher.core.horizon.RustControlSync
 import com.israadev.nuxlauncher.core.horizon.RustPerformanceReport
 import com.israadev.nuxlauncher.core.horizon.RustSettingsStore
 import com.israadev.nuxlauncher.core.settings.SettingsManager
@@ -31,6 +32,8 @@ import com.israadev.nuxlauncher.ui.i18n.Text
 import com.israadev.nuxlauncher.ui.i18n.Toast
 import com.israadev.nuxlauncher.ui.theme.AmberUi
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Isi tab Rust di layar Pengaturan. Pengaturan mesin Rust berbeda dari jalur Java (Fabric, Forge, dan
@@ -39,11 +42,20 @@ import kotlin.math.roundToInt
  * berlaku pada PLAY berikutnya.
  */
 
-/** Membaca ulang config mesin dari berkas setiap tab dibuka. Tidak menggambar apa pun. */
+/**
+ * Membaca ulang config mesin dari berkas setiap tab dibuka. Tidak menggambar apa pun. Nilai kontrol yang pemain ubah
+ * dari sidebar di dalam game lebih dulu diambil ke Amber ([RustControlSync]), supaya tab ini menampilkannya.
+ */
 @Composable
 fun RustSettingsLoader() {
     val context = LocalContext.current
-    LaunchedEffect(Unit) { RustSettingsStore.reload(context) }
+    LaunchedEffect(Unit) {
+        withContext(Dispatchers.IO) {
+            SettingsManager.syncFromDisk()
+            RustControlSync.sync(context, push = false)
+        }
+        RustSettingsStore.reload(context)
+    }
 }
 
 /** Baris keterangan: judul + keterangan di kiri, nilai teks di kanan (tidak bisa diketuk). */
@@ -325,6 +337,71 @@ fun RustControlRows() {
             SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustControlHub = on))
         }
     )
+    // Nilai yang sama dengan sidebar di dalam game: diubah di sini atau di sana, keduanya ikut (RustControlSync).
+    if (launcher.rustAmberControls) {
+        SettingDivider()
+        SettingSliderRow(
+            title = "Sensitivitas kamera",
+            desc = "Kecepatan kamera berputar saat jari digeser. Disamakan dengan sidebar di dalam game Rust: yang diubah di salah satunya ikut berubah di yang lain. Berlaku di PLAY berikutnya.",
+            valueText = "${launcher.rustSensitivity}%",
+            value = launcher.rustSensitivity.toFloat(),
+            valueRange = 10f..300f,
+            steps = 57,
+            onValueChange = { raw ->
+                val percent = ((raw / 5f).roundToInt() * 5).coerceIn(10, 300)
+                SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustSensitivity = percent))
+            }
+        )
+        SettingDivider()
+        SettingSliderRow(
+            title = "Ukuran tombol",
+            desc = "Skala semua tombol di layar Rust. Ikut berubah bila diubah dari sidebar di dalam game.",
+            valueText = "${launcher.rustButtonScale}%",
+            value = launcher.rustButtonScale.toFloat(),
+            valueRange = 50f..200f,
+            steps = 29,
+            onValueChange = { raw ->
+                val percent = ((raw / 5f).roundToInt() * 5).coerceIn(50, 200)
+                SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustButtonScale = percent))
+            }
+        )
+        SettingDivider()
+        SettingSwitchRow(
+            title = "Balik sumbu Y",
+            desc = "Menggeser jari ke atas menunduk, ke bawah menengadah.",
+            checked = launcher.rustInvertY,
+            onCheckedChange = { on ->
+                SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustInvertY = on))
+            }
+        )
+        SettingDivider()
+        SettingSwitchRow(
+            title = "Mode kidal",
+            desc = "Menukar sisi kiri dan kanan tombol di layar.",
+            checked = launcher.rustLeftHanded,
+            onCheckedChange = { on ->
+                SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustLeftHanded = on))
+            }
+        )
+        SettingDivider()
+        SettingSwitchRow(
+            title = "Lompat otomatis",
+            desc = "Karakter melompat sendiri saat menabrak satu blok.",
+            checked = launcher.rustAutoJump,
+            onCheckedChange = { on ->
+                SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustAutoJump = on))
+            }
+        )
+        SettingDivider()
+        SettingSwitchRow(
+            title = "Getar",
+            desc = "Getaran singkat saat tombol di layar disentuh.",
+            checked = launcher.rustVibrate,
+            onCheckedChange = { on ->
+                SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustVibrate = on))
+            }
+        )
+    }
     SettingDivider()
     SettingChoiceRow(
         title = "Perangkat input",

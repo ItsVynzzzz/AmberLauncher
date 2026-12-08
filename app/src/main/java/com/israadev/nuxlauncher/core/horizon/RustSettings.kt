@@ -161,6 +161,30 @@ object RustSettingsStore {
         io.execute { write(file, next, reset = false) }
     }
 
+    /**
+     * Seperti [update] tetapi langsung: berkas dibaca, diubah, dan ditulis di thread pemanggil, dan hasilnya masuk ke
+     * [settings]. Dasarnya berkas (bukan keadaan di memori yang bisa usang), karena pemanggilnya ([RustControlSync])
+     * berjalan setelah game memakai berkas yang sama. Mengembalikan true bila ada yang berubah.
+     */
+    fun patchNow(context: Context, change: (RustSettings) -> RustSettings): Boolean {
+        val file = configFile(context.applicationContext)
+        return synchronized(fileLock) {
+            val current = try {
+                parse(readJson(file))
+            } catch (_: Exception) {
+                RustSettings()
+            }
+            val candidate = sanitize(change(current))
+            if (candidate == current) return@synchronized false
+            synchronized(lock) {
+                revision.incrementAndGet()
+                state.value = candidate
+            }
+            writeLocked(file, candidate, reset = false)
+            true
+        }
+    }
+
     /** Mengembalikan semua kunci milik tab Rust ke bawaan mesin (kuncinya dihapus dari berkas). */
     fun reset(context: Context) {
         val file = configFile(context.applicationContext)

@@ -208,6 +208,12 @@ class MainActivity : ComponentActivity() {
         // Game berjalan di proses lain dan bisa mengubah pengaturan (mis. overlay streamer yang diatur dari
         // menu di dalam game): baca ulang bila berkasnya berubah, supaya tidak tertimpa salinan lama di sini.
         bgExecutor.execute { try { SettingsManager.syncFromDisk() } catch (_: Throwable) {} }
+        // Sensitivitas, ukuran tombol, dan pilihan lain yang pemain ubah dari sidebar Rust di dalam game: ambil ke Amber
+        // (RustControlSync menyaring sendiri: hanya jalan bila "Kontrol Amber" menyala, tidak pernah melempar).
+        bgExecutor.execute {
+            try { SettingsManager.syncFromDisk() } catch (_: Throwable) {}
+            com.israadev.nuxlauncher.core.horizon.RustControlSync.sync(appCtx, push = false)
+        }
         // Muat ulang instance hanya bila izin penyimpanan baru saja berubah (bukan tiap kali
         // kembali ke aplikasi, mis. setelah memilih foto) dan tidak di thread utama.
         val granted = storageAccessGranted()

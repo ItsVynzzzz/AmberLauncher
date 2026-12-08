@@ -1,0 +1,395 @@
+diff --git a/crates/horizon-client/src/android_amber_sidebar.rs b/crates/horizon-client/src/android_amber_sidebar.rs
+index 9f9b9f1..68a66a8 100644
+--- a/crates/horizon-client/src/android_amber_sidebar.rs
++++ b/crates/horizon-client/src/android_amber_sidebar.rs
+@@ -22,6 +22,34 @@ pub fn active() -> bool {
+     *ACTIVE.get_or_init(|| std::env::var_os("AMBER_SIDEBAR").is_some_and(|value| value == "1"))
+ }
+ 
++/// The sidebar's words in the player's language. The launcher writes a file of `original<TAB>translation` lines
++/// (the originals are the texts as written in this file) and names it in `AMBER_SIDEBAR_TEXT`. A text with no
++/// line, or no file at all, stays as written here.
++fn tr(text: &'static str) -> &'static str {
++    static TABLE: OnceLock<std::collections::HashMap<String, &'static str>> = OnceLock::new();
++    let table = TABLE.get_or_init(|| {
++        let mut map = std::collections::HashMap::new();
++        let Some(path) = std::env::var_os("AMBER_SIDEBAR_TEXT") else {
++            return map;
++        };
++        let Ok(text) = std::fs::read_to_string(path) else {
++            return map;
++        };
++        for line in text.lines() {
++            let Some((from, to)) = line.split_once('\t') else {
++                continue;
++            };
++            let (from, to) = (from.trim(), to.trim());
++            if !from.is_empty() && !to.is_empty() && to.len() <= 200 && map.len() < 256 {
++                let leaked: &'static str = Box::leak(to.to_owned().into_boxed_str());
++                map.insert(from.to_owned(), leaked);
++            }
++        }
++        map
++    });
++    table.get(text).copied().unwrap_or(text)
++}
++
+ /// "Instance · version" under the title, from `AMBER_INSTANCE` and `AMBER_MC_VERSION`.
+ fn subtitle() -> &'static str {
+     static TEXT: OnceLock<String> = OnceLock::new();
+@@ -171,9 +199,9 @@ fn slider_text(which: Slider, v: f32) -> String {
+ 
+ fn slider_label(which: Slider) -> &'static str {
+     match which {
+-        Slider::Resolution => "Resolusi 3D",
+-        Slider::Sensitivity => "Sensitivitas kamera",
+-        Slider::ButtonScale => "Ukuran tombol",
++        Slider::Resolution => tr("Resolusi 3D"),
++        Slider::Sensitivity => tr("Sensitivitas kamera"),
++        Slider::ButtonScale => tr("Ukuran tombol"),
+     }
+ }
+ 
+@@ -203,11 +231,11 @@ fn slider_action(
+ 
+ fn toggle_label(t: Toggle) -> &'static str {
+     match t {
+-        Toggle::Animations => "Animasi game",
+-        Toggle::InvertY => "Balik sumbu Y",
+-        Toggle::LeftHanded => "Mode kidal",
+-        Toggle::AutoJump => "Lompat otomatis",
+-        Toggle::Vibrate => "Getar",
++        Toggle::Animations => tr("Animasi game"),
++        Toggle::InvertY => tr("Balik sumbu Y"),
++        Toggle::LeftHanded => tr("Mode kidal"),
++        Toggle::AutoJump => tr("Lompat otomatis"),
++        Toggle::Vibrate => tr("Getar"),
+     }
+ }
+ 
+@@ -263,7 +291,7 @@ fn draw_row(
+                     10.0,
+                     [cx - cell * 0.5, r[1] + 44.0, cell, 16.0],
+                     t.text_muted,
+-                    label,
++                    tr(label),
+                 );
+             }
+         }
+@@ -274,19 +302,14 @@ fn draw_row(
+                 r[0] + 4.0,
+                 r[1] + 4.0,
+                 t.text_muted,
+-                &label.to_uppercase(),
++                &tr(label).to_uppercase(),
+             );
+         }
+         Row::Toggle(tg) => {
+             ui.rounded(r[0], r[1], r[2], r[3], 12.0, t.surface);
+-            ui.text(
+-                Face::Medium,
+-                12.0,
+-                r[0] + 12.0,
+-                r[1] + (r[3] - 17.4) * 0.5,
+-                t.text_primary,
+-                toggle_label(*tg),
+-            );
++            // A translation can be longer than the original: keep it clear of the switch.
++            let name = ui.fit_text(Face::Medium, 12.0, toggle_label(*tg), r[2] - 12.0 - 58.0);
++            ui.text(Face::Medium, 12.0, r[0] + 12.0, r[1] + (r[3] - 17.4) * 0.5, t.text_primary, &name);
+             draw_switch(
+                 ui,
+                 r[0] + r[2] - 50.0,
+@@ -300,16 +323,10 @@ fn draw_row(
+             let value = slider_value(*which, s);
+             let frac = ((value - lo) / (hi - lo)).clamp(0.0, 1.0);
+             ui.rounded(r[0], r[1], r[2], r[3], 12.0, t.surface);
+-            ui.text(
+-                Face::Medium,
+-                12.0,
+-                r[0] + 12.0,
+-                r[1] + 5.0,
+-                t.text_primary,
+-                slider_label(*which),
+-            );
+             let text = slider_text(*which, value);
+             let tw = ui.measure(Face::Mono, 11.0, &text);
++            let name = ui.fit_text(Face::Medium, 12.0, slider_label(*which), r[2] - 12.0 - tw - 20.0);
++            ui.text(Face::Medium, 12.0, r[0] + 12.0, r[1] + 5.0, t.text_primary, &name);
+             ui.text(Face::Mono, 11.0, r[0] + r[2] - 12.0 - tw, r[1] + 6.0, t.text_muted, &text);
+             let (tx, tl) = (r[0] + 14.0, r[2] - 28.0);
+             let ty = r[1] + r[3] - 11.0;
+@@ -324,7 +341,7 @@ fn draw_row(
+                 let x = r[0] + c as f32 * (cell + 4.0);
+                 ui.rounded(x, r[1], cell, r[3], 12.0, t.surface);
+                 ui.border(x, r[1], cell, r[3], 12.0, t.border);
+-                ui.centered_fit(Face::Medium, 11.5, [x, r[1], cell, r[3]], t.text_primary, label);
++                ui.centered_fit(Face::Medium, 11.5, [x, r[1], cell, r[3]], t.text_primary, tr(label));
+             }
+         }
+     }
+@@ -379,7 +396,7 @@ impl TouchUi {
+         ui.stroke_rounded(px, py, pw, ph, 18.0, 1.2, t.border);
+ 
+         // Header: title, "instance · version", close.
+-        ui.text(Face::SemiBold, 16.0, px + 16.0, py + 7.0, t.text_primary, "Menu");
++        ui.text(Face::SemiBold, 16.0, px + 16.0, py + 7.0, t.text_primary, tr("Menu"));
+         let sub = subtitle();
+         if !sub.is_empty() {
+             let fitted = ui.fit_text(Face::Regular, 10.0, sub, pw - 74.0);
+@@ -428,7 +445,7 @@ impl TouchUi {
+             12.5,
+             e,
+             t.danger,
+-            if armed { "Ketuk lagi untuk keluar" } else { "Keluar dari game" },
++            if armed { tr("Ketuk lagi untuk keluar") } else { tr("Keluar dari game") },
+         );
+         ui.finish();
+     }
+diff --git a/crates/horizon-client/src/android_control_theme.rs b/crates/horizon-client/src/android_control_theme.rs
+index 6393c8e..3567e70 100644
+--- a/crates/horizon-client/src/android_control_theme.rs
++++ b/crates/horizon-client/src/android_control_theme.rs
+@@ -138,6 +138,50 @@ pub enum Icon {
+ 
+ struct Fonts {
+     faces: [FontRef<'static>; 4],
++    /// Phone fonts for the characters Geist has no glyph for (Thai, Chinese, ...), tried in order.
++    extra: Vec<Extra>,
++}
++/// One phone font from `AMBER_FONTS`, read the first time a character needs it.
++struct Extra {
++    path: std::path::PathBuf,
++    index: u32,
++    font: std::sync::OnceLock<Option<FontRef<'static>>>,
++}
++impl Extra {
++    fn font(&self) -> Option<&FontRef<'static>> {
++        self.font
++            .get_or_init(|| {
++                let bytes = std::fs::read(&self.path).ok()?;
++                if bytes.len() > 48 * 1024 * 1024 {
++                    return None;
++                }
++                let data: &'static [u8] = Box::leak(bytes.into_boxed_slice());
++                FontRef::try_from_slice_and_index(data, self.index).ok()
++            })
++            .as_ref()
++    }
++}
++/// `AMBER_FONTS`: font files separated by `:`, each optionally followed by `#index` for a font collection.
++fn extra_fonts() -> Vec<Extra> {
++    let Some(list) = std::env::var_os("AMBER_FONTS") else {
++        return Vec::new();
++    };
++    let list = list.to_string_lossy().into_owned();
++    list.split(':')
++        .filter(|entry| !entry.is_empty())
++        .take(8)
++        .map(|entry| {
++            let (path, index) = match entry.rsplit_once('#') {
++                Some((path, index)) => (path, index.parse().unwrap_or(0)),
++                None => (entry, 0),
++            };
++            Extra {
++                path: std::path::PathBuf::from(path),
++                index,
++                font: std::sync::OnceLock::new(),
++            }
++        })
++        .collect()
+ }
+ impl Fonts {
+     fn load() -> Self {
+@@ -149,8 +193,52 @@ impl Fonts {
+                 f(horizon_theme::fonts::GEIST_SEMIBOLD),
+                 f(horizon_theme::fonts::GEIST_MONO),
+             ],
++            extra: extra_fonts(),
+         }
+     }
++    /// The phone font (an index into `extra`) that draws `ch`, when `face` itself has no glyph for it.
++    fn fallback_for(&self, face: Face, ch: char) -> Option<usize> {
++        if self.extra.is_empty() || ch.is_whitespace() || ch.is_control() || self.face(face).glyph_id(ch).0 != 0 {
++            return None;
++        }
++        self.extra
++            .iter()
++            .position(|extra| extra.font().is_some_and(|font| font.glyph_id(ch).0 != 0))
++    }
++    /// The ab_glyph scale for an em size in pixels in a phone font.
++    fn extra_scale(font: &FontRef<'static>, px: f32) -> PxScale {
++        let upem = font.units_per_em().unwrap_or(1000.0);
++        PxScale::from(px * font.height_unscaled() / upem)
++    }
++    /// For one character: the font that draws it (`None` = the face itself, else an index into `extra`), its glyph,
++    /// its advance in pixels, and its kerning against `prev` (only within the same font).
++    fn step(
++        &self,
++        face: Face,
++        px: f32,
++        prev: Option<(Option<usize>, ab_glyph::GlyphId)>,
++        ch: char,
++    ) -> (Option<usize>, ab_glyph::GlyphId, f32, f32) {
++        if let Some(i) = self.fallback_for(face, ch)
++            && let Some(font) = self.extra[i].font()
++        {
++            let scaled = font.as_scaled(Self::extra_scale(font, px));
++            let id = font.glyph_id(ch);
++            let kern = match prev {
++                Some((Some(p), previous)) if p == i => scaled.kern(previous, id),
++                _ => 0.0,
++            };
++            return (Some(i), id, scaled.h_advance(id), kern);
++        }
++        let font = self.face(face);
++        let scaled = font.as_scaled(self.scale(face, px));
++        let id = font.glyph_id(ch);
++        let kern = match prev {
++            Some((None, previous)) => scaled.kern(previous, id),
++            _ => 0.0,
++        };
++        (None, id, scaled.h_advance(id), kern)
++    }
+     fn face(&self, f: Face) -> &FontRef<'static> {
+         &self.faces[f as usize]
+     }
+@@ -164,6 +252,8 @@ impl Fonts {
+ #[derive(Clone, Copy, PartialEq, Eq, Hash)]
+ enum Key {
+     Glyph(Face, u16, u16),
++    /// A glyph of a phone font: its index in `Fonts::extra`, the glyph and the size.
++    Extra(u8, u16, u16),
+     /// A quarter disc (`0`) or a quarter ring of `(radius_px, thickness_px)`.
+     Corner(u16, u16),
+     /// A supersampled vector icon at this pixel size.
+@@ -585,15 +675,34 @@ impl Cache {
+             h,
+         })
+     }
+-    fn glyph(&mut self, atlas: &HudAtlas, face: Face, id: ab_glyph::GlyphId, px: f32) -> Cached {
++    fn glyph(
++        &mut self,
++        atlas: &HudAtlas,
++        face: Face,
++        font: Option<usize>,
++        id: ab_glyph::GlyphId,
++        px: f32,
++    ) -> Cached {
+         let size = (px * 4.0).round() as u16;
+-        let key = Key::Glyph(face, id.0, size);
++        let key = match font {
++            None => Key::Glyph(face, id.0, size),
++            Some(i) => Key::Extra(i as u8, id.0, size),
++        };
+         if let Some(c) = self.entries.get(&key) {
+             return *c;
+         }
+-        let scale = self.fonts.scale(face, f32::from(size) / 4.0);
+-        let glyph = id.with_scale_and_position(scale, ab_glyph::point(0.0, 0.0));
+-        let made = match self.fonts.face(face).outline_glyph(glyph) {
++        let em = f32::from(size) / 4.0;
++        let outline = match font {
++            None => {
++                let glyph = id.with_scale_and_position(self.fonts.scale(face, em), ab_glyph::point(0.0, 0.0));
++                self.fonts.face(face).outline_glyph(glyph)
++            }
++            Some(i) => self.fonts.extra.get(i).and_then(|extra| extra.font()).and_then(|f| {
++                let glyph = id.with_scale_and_position(Fonts::extra_scale(f, em), ab_glyph::point(0.0, 0.0));
++                f.outline_glyph(glyph)
++            }),
++        };
++        let made = match outline {
+             Some(outline) => {
+                 let b = outline.px_bounds();
+                 let (w, h) = (b.width() as u32, b.height() as u32);
+@@ -839,24 +948,24 @@ impl<'a> Ui<'a> {
+         let px = (size * self.density * 4.0).round() / 4.0;
+         let max_px = width * self.density;
+         with_cache(self.atlas, |cache| {
+-            let font = cache.fonts.face(face);
+-            let scaled = font.as_scaled(cache.fonts.scale(face, px));
++            let fonts = &cache.fonts;
+             let mut total = 0.0;
+             let mut prev = None;
+             for ch in text.chars() {
+-                let id = font.glyph_id(ch);
+-                if let Some(p) = prev {
+-                    total += scaled.kern(p, id);
+-                }
+-                total += scaled.h_advance(id);
+-                prev = Some(id);
++                let (font, id, advance, kern) = fonts.step(face, px, prev, ch);
++                total += kern + advance;
++                prev = Some((font, id));
+             }
+             if total <= max_px {
+                 return text.to_owned();
+             }
+             crate::android_control_text::fit(text, max_px, |previous, ch| {
+-                let id = font.glyph_id(ch);
+-                previous.map_or(0.0, |p| scaled.kern(font.glyph_id(p), id)) + scaled.h_advance(id)
++                let before = previous.map(|p| {
++                    let (font, id, _, _) = fonts.step(face, px, None, p);
++                    (font, id)
++                });
++                let (_, _, advance, kern) = fonts.step(face, px, before, ch);
++                kern + advance
+             })
+         })
+     }
+@@ -1339,17 +1448,12 @@ impl<'a> Ui<'a> {
+     pub fn measure(&self, face: Face, size: f32, text: &str) -> f32 {
+         let px = (size * self.density * 4.0).round() / 4.0;
+         with_cache(self.atlas, |c| {
+-            let font = c.fonts.face(face);
+-            let scaled = font.as_scaled(c.fonts.scale(face, px));
+             let mut w = 0.0;
+             let mut prev = None;
+             for ch in text.chars() {
+-                let id = font.glyph_id(ch);
+-                if let Some(p) = prev {
+-                    w += scaled.kern(p, id);
+-                }
+-                w += scaled.h_advance(id);
+-                prev = Some(id);
++                let (font, id, advance, kern) = c.fonts.step(face, px, prev, ch);
++                w += kern + advance;
++                prev = Some((font, id));
+             }
+             w / self.density
+         })
+@@ -1388,21 +1492,16 @@ impl<'a> Ui<'a> {
+             let mut pen = x0;
+             let mut prev = None;
+             for ch in text.chars() {
+-                let (id, advance, kern) = {
+-                    let font = c.fonts.face(face);
+-                    let id = font.glyph_id(ch);
+-                    let f = font.as_scaled(scale);
+-                    (id, f.h_advance(id), prev.map_or(0.0, |p| f.kern(p, id)))
+-                };
++                let (font, id, advance, kern) = c.fonts.step(face, px, prev, ch);
+                 pen += kern;
+                 if real && !ch.is_whitespace() {
+-                    let g = c.glyph(atlas, face, id, px);
++                    let g = c.glyph(atlas, face, font, id, px);
+                     if let Some(rect) = g.rect {
+                         quads.push(((pen + g.left).round(), baseline + g.top, rect));
+                     }
+                 }
+                 pen += advance;
+-                prev = Some(id);
++                prev = Some((font, id));
+             }
+             (pen - x0) / density
+         });
+@@ -2670,7 +2769,7 @@ mod tests {
+             let glyph = cache.fonts.face(Face::Regular).glyph_id('A');
+             assert!(
+                 cache
+-                    .glyph(&atlas, Face::Regular, glyph, 16.0)
++                    .glyph(&atlas, Face::Regular, None, glyph, 16.0)
+                     .rect
+                     .is_some()
+             );

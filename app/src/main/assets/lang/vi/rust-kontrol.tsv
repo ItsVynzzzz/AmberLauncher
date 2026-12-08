@@ -1,0 +1,21 @@
+# Sidebar Rust di dalam game dan nilai kontrol Rust yang disamakan dengan Amber (RustSidebarText, RustControlSync)
+Pointer	Con trỏ
+Edit tombol	Sửa nút
+Pintasan	Phím tắt
+Resolusi 3D	Độ phân giải 3D
+Ukuran tombol	Kích thước nút
+Animasi game	Hiệu ứng game
+Balik sumbu Y	Đảo trục Y
+Mode kidal	Chế độ thuận tay trái
+Lompat otomatis	Tự động nhảy
+Getar	Rung
+Chat	Trò chuyện
+Buang	Vứt
+Tukar	Đổi
+Ketuk lagi untuk keluar	Chạm lần nữa để thoát
+Kecepatan kamera berputar saat jari digeser. Disamakan dengan sidebar di dalam game Rust: yang diubah di salah satunya ikut berubah di yang lain. Berlaku di PLAY berikutnya.	Tốc độ camera xoay khi kéo ngón tay. Được đồng bộ với thanh bên Rust trong game: đổi ở nơi nào thì nơi kia cũng đổi theo. Áp dụng ở lần PLAY tiếp theo.
+Skala semua tombol di layar Rust. Ikut berubah bila diubah dari sidebar di dalam game.	Tỷ lệ của mọi nút trên màn hình Rust. Cũng thay đổi khi bạn đổi từ thanh bên trong game.
+Menggeser jari ke atas menunduk, ke bawah menengadah.	Kéo lên sẽ nhìn xuống, kéo xuống sẽ nhìn lên.
+Menukar sisi kiri dan kanan tombol di layar.	Hoán đổi bên trái và bên phải của các nút trên màn hình.
+Karakter melompat sendiri saat menabrak satu blok.	Nhân vật tự nhảy khi gặp một khối chắn đường.
+Getaran singkat saat tombol di layar disentuh.	Rung ngắn khi chạm vào nút trên màn hình.

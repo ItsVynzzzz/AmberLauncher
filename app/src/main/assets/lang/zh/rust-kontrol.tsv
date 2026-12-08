@@ -1,0 +1,21 @@
+# Sidebar Rust di dalam game dan nilai kontrol Rust yang disamakan dengan Amber (RustSidebarText, RustControlSync)
+Pointer	指针
+Edit tombol	编辑按键
+Pintasan	快捷键
+Resolusi 3D	3D 分辨率
+Ukuran tombol	按键大小
+Animasi game	游戏动画
+Balik sumbu Y	反转 Y 轴
+Mode kidal	左手模式
+Lompat otomatis	自动跳跃
+Getar	振动
+Chat	聊天
+Buang	丢弃
+Tukar	交换
+Ketuk lagi untuk keluar	再点一次退出
+Kecepatan kamera berputar saat jari digeser. Disamakan dengan sidebar di dalam game Rust: yang diubah di salah satunya ikut berubah di yang lain. Berlaku di PLAY berikutnya.	手指滑动时视角转动的速度。与游戏内 Rust 侧边栏保持同步：在任一处修改，另一处会跟着改变。下次点击“开始游戏”时生效。
+Skala semua tombol di layar Rust. Ikut berubah bila diubah dari sidebar di dalam game.	Rust 屏幕上所有按键的缩放比例。在游戏内侧边栏修改时也会同步变化。
+Menggeser jari ke atas menunduk, ke bawah menengadah.	手指上滑为向下看，下滑为向上看。
+Menukar sisi kiri dan kanan tombol di layar.	交换屏幕按键的左右两侧。
+Karakter melompat sendiri saat menabrak satu blok.	角色遇到一格方块时会自动跳起。
+Getaran singkat saat tombol di layar disentuh.	触摸屏幕按键时短暂振动。

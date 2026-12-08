@@ -1,0 +1,49 @@
+# judul: Rust: editor kontrol Amber di dalam game, nilai kontrol tersimpan di Amber, sidebar multi bahasa
+[id]
++ Di Rust dengan Kontrol Amber menyala, tombol "Edit tombol" di sidebar kini membuka editor kontrol Amber (yang sama dengan di game Java), bukan editor bawaan mesin. Tata letak yang disimpan langsung dipakai tanpa keluar dari game. Dengan kontrol bawaan mesin, editor mesin tetap dipakai.
++ Sensitivitas kamera, ukuran tombol, balik sumbu Y, mode kidal, lompat otomatis, getar, resolusi 3D, dan animasi game kini tersimpan di Amber dan disamakan dua arah dengan sidebar di dalam game. Semuanya juga bisa diatur di Pengaturan > Rust.
++ Sidebar di dalam game Rust kini mengikuti bahasa Amber (Indonesia, English, Español, Filipino, Português, ไทย, Tiếng Việt, 中文), termasuk huruf Thai dan Mandarin dari font sistem.
+~ Mode kidal dan ukuran tombol tidak lagi dipaksa kembali ke bawaan setiap kali bermain.
+~ Perubahan ini menyentuh mesin Rust, jadi build berikutnya membuat rilis mesin baru dan peluncur akan mengunduhnya sekali.
+[en]
++ In Rust with Amber controls on, the "Edit buttons" button in the sidebar now opens the Amber control editor (the same one as in the Java game) instead of the engine's own editor. A saved layout is used right away without leaving the game. With the engine's own controls, the engine editor is still used.
++ Camera sensitivity, button size, invert Y axis, left-handed mode, auto jump, vibration, 3D resolution and game animations are now saved in Amber and kept in sync both ways with the sidebar in the game. They can also be set in Settings > Rust.
++ The sidebar inside the Rust game now follows the Amber language (Indonesian, English, Spanish, Filipino, Portuguese, Thai, Vietnamese, Chinese), including Thai and Chinese letters from the system font.
+~ Left-handed mode and button size are no longer forced back to the default every time you play.
+~ This change touches the Rust engine, so the next build makes a new engine release and the launcher will download it once.
+[es]
++ En Rust con los controles de Amber activados, el botón "Editar botones" de la barra lateral ahora abre el editor de controles de Amber (el mismo que en el juego Java) en lugar del editor del motor. El diseño guardado se usa al instante sin salir del juego. Con los controles propios del motor se sigue usando el editor del motor.
++ La sensibilidad de la cámara, el tamaño de los botones, invertir el eje Y, el modo zurdo, el salto automático, la vibración, la resolución 3D y las animaciones del juego ahora se guardan en Amber y se sincronizan en ambos sentidos con la barra lateral del juego. También se pueden ajustar en Ajustes > Rust.
++ La barra lateral dentro del juego Rust ahora sigue el idioma de Amber (indonesio, inglés, español, filipino, portugués, tailandés, vietnamita, chino), incluidas las letras tailandesas y chinas de la fuente del sistema.
+~ El modo zurdo y el tamaño de los botones ya no se fuerzan al valor por defecto cada vez que juegas.
+~ Este cambio afecta al motor Rust, así que la siguiente compilación crea una versión nueva del motor y el lanzador la descargará una vez.
+[fil]
++ Sa Rust na naka-on ang mga control ng Amber, ang button na "I-edit ang mga button" sa sidebar ay bubuksan na ang control editor ng Amber (kapareho ng nasa Java game) sa halip na ang editor ng engine. Agad na ginagamit ang na-save na layout nang hindi lumalabas sa laro. Kapag control ng engine ang gamit, editor ng engine pa rin ang gagamitin.
++ Ang sensitibidad ng camera, laki ng button, pagbaligtad ng Y axis, mode para sa kaliwete, auto jump, vibration, 3D resolution at mga animation ng laro ay naka-save na sa Amber at naka-sync nang dalawang direksyon sa sidebar sa loob ng laro. Maaari rin itong itakda sa Settings > Rust.
++ Ang sidebar sa loob ng larong Rust ay sumusunod na sa wika ng Amber (Indonesian, English, Spanish, Filipino, Portuguese, Thai, Vietnamese, Chinese), kasama ang mga letrang Thai at Chinese mula sa system font.
+~ Hindi na pinipilit pabalik sa default ang mode para sa kaliwete at laki ng button tuwing maglalaro.
+~ Ang pagbabagong ito ay nakakaapekto sa Rust engine, kaya gagawa ng bagong engine release ang susunod na build at isang beses itong ida-download ng launcher.
+[pt]
++ No Rust com os controles do Amber ligados, o botão "Editar botões" da barra lateral agora abre o editor de controles do Amber (o mesmo do jogo Java) em vez do editor do motor. O layout salvo é usado na hora, sem sair do jogo. Com os controles do próprio motor, o editor do motor continua sendo usado.
++ Sensibilidade da câmera, tamanho dos botões, inverter eixo Y, modo canhoto, pulo automático, vibração, resolução 3D e animações do jogo agora ficam salvos no Amber e sincronizados nos dois sentidos com a barra lateral dentro do jogo. Também dá para ajustar em Configurações > Rust.
++ A barra lateral dentro do jogo Rust agora segue o idioma do Amber (indonésio, inglês, espanhol, filipino, português, tailandês, vietnamita, chinês), incluindo letras tailandesas e chinesas da fonte do sistema.
+~ O modo canhoto e o tamanho dos botões não são mais forçados ao padrão toda vez que você joga.
+~ Esta mudança mexe no motor Rust, então a próxima compilação cria uma versão nova do motor e o launcher vai baixá-la uma vez.
+[th]
++ ใน Rust ที่เปิดการควบคุม Amber ปุ่ม "แก้ไขปุ่ม" ในแถบข้างจะเปิดตัวแก้ไขการควบคุมของ Amber (ตัวเดียวกับในเกม Java) แทนตัวแก้ไขของเอนจิน เลย์เอาต์ที่บันทึกจะถูกใช้ทันทีโดยไม่ต้องออกจากเกม หากใช้การควบคุมของเอนจินเอง ก็ยังใช้ตัวแก้ไขของเอนจินตามเดิม
++ ความไวกล้อง ขนาดปุ่ม กลับแกน Y โหมดถนัดซ้าย กระโดดอัตโนมัติ การสั่น ความละเอียด 3D และแอนิเมชันเกม ถูกบันทึกไว้ใน Amber และซิงก์สองทางกับแถบข้างในเกมแล้ว ตั้งค่าได้ที่ การตั้งค่า > Rust ด้วย
++ แถบข้างในเกม Rust ใช้ภาษาเดียวกับ Amber แล้ว (อินโดนีเซีย อังกฤษ สเปน ฟิลิปปินส์ โปรตุเกส ไทย เวียดนาม จีน) รวมถึงตัวอักษรไทยและจีนจากฟอนต์ของระบบ
+~ โหมดถนัดซ้ายและขนาดปุ่มจะไม่ถูกบังคับกลับเป็นค่าเริ่มต้นทุกครั้งที่เล่นอีกต่อไป
+~ การเปลี่ยนแปลงนี้แตะเอนจิน Rust ดังนั้นบิลด์ถัดไปจะสร้างรีลีสเอนจินใหม่ และตัวเปิดเกมจะดาวน์โหลดหนึ่งครั้ง
+[vi]
++ Trong Rust khi bật Điều khiển Amber, nút "Sửa nút" ở thanh bên giờ mở trình chỉnh điều khiển của Amber (giống trong game Java) thay vì trình chỉnh của engine. Bố cục đã lưu được dùng ngay mà không cần thoát game. Khi dùng điều khiển riêng của engine, vẫn dùng trình chỉnh của engine.
++ Độ nhạy camera, kích thước nút, đảo trục Y, chế độ thuận tay trái, tự động nhảy, rung, độ phân giải 3D và hiệu ứng game giờ được lưu trong Amber và đồng bộ hai chiều với thanh bên trong game. Cũng có thể chỉnh ở Cài đặt > Rust.
++ Thanh bên trong game Rust giờ theo ngôn ngữ của Amber (Indonesia, Anh, Tây Ban Nha, Philippines, Bồ Đào Nha, Thái, Việt, Trung), kể cả chữ Thái và chữ Hán từ phông chữ hệ thống.
+~ Chế độ thuận tay trái và kích thước nút không còn bị ép về mặc định mỗi lần chơi.
+~ Thay đổi này chạm vào engine Rust, nên bản build tiếp theo tạo bản phát hành engine mới và launcher sẽ tải về một lần.
+[zh]
++ 在开启 Amber 控制的 Rust 中，侧边栏的“编辑按键”现在会打开 Amber 控制编辑器（与 Java 游戏中的相同），而不是引擎自带的编辑器。保存的布局会立即生效，无需退出游戏。使用引擎自带控制时仍使用引擎编辑器。
++ 视角灵敏度、按键大小、反转 Y 轴、左手模式、自动跳跃、振动、3D 分辨率和游戏动画现在保存在 Amber 中，并与游戏内侧边栏双向同步。也可以在 设置 > Rust 中调整。
++ Rust 游戏内的侧边栏现在跟随 Amber 的语言（印尼语、英语、西班牙语、菲律宾语、葡萄牙语、泰语、越南语、中文），泰文和中文字符使用系统字体显示。
+~ 左手模式和按键大小不再每次游玩都被强制恢复为默认值。
+~ 此更改涉及 Rust 引擎，因此下一次构建会生成新的引擎版本，启动器会下载一次。

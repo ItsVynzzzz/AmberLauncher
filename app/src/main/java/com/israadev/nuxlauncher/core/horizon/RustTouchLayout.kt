@@ -423,8 +423,8 @@ object RustTouchLayout {
         json.put("control_style", "goy-control")
         json.put("mode", "crosshair")
         json.put("split_controls", true)
-        json.put("left_handed", false)
-        json.put("button_scale", 1.0)
+        // Mode kidal dan ukuran tombol tidak dipaksa lagi: itu nilai kontrol yang disamakan dua arah dengan Amber
+        // ([RustControlSync]); tata letak Amber tetap tepat karena nilai bawaannya netral (kanan, 100%).
         json.put("horizontal_margin", 0.0)
         json.put("vertical_margin", 0.0)
         json.put("dynamic_joystick", false)

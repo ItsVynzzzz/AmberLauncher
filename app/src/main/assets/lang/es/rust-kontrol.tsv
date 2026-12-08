@@ -1,0 +1,21 @@
+# Sidebar Rust di dalam game dan nilai kontrol Rust yang disamakan dengan Amber (RustSidebarText, RustControlSync)
+Pointer	Puntero
+Edit tombol	Editar botones
+Pintasan	Atajos
+Resolusi 3D	Resolución 3D
+Ukuran tombol	Tamaño de los botones
+Animasi game	Animaciones del juego
+Balik sumbu Y	Invertir eje Y
+Mode kidal	Modo zurdo
+Lompat otomatis	Salto automático
+Getar	Vibración
+Chat	Chat
+Buang	Tirar
+Tukar	Cambiar
+Ketuk lagi untuk keluar	Toca de nuevo para salir
+Kecepatan kamera berputar saat jari digeser. Disamakan dengan sidebar di dalam game Rust: yang diubah di salah satunya ikut berubah di yang lain. Berlaku di PLAY berikutnya.	Qué tan rápido gira la cámara al deslizar el dedo. Se sincroniza con la barra lateral de Rust dentro del juego: lo que cambies en uno se cambia también en el otro. Se aplica en el próximo PLAY.
+Skala semua tombol di layar Rust. Ikut berubah bila diubah dari sidebar di dalam game.	Escala de todos los botones en la pantalla de Rust. Cambia también si lo modificas desde la barra lateral dentro del juego.
+Menggeser jari ke atas menunduk, ke bawah menengadah.	Deslizar hacia arriba mira hacia abajo y deslizar hacia abajo mira hacia arriba.
+Menukar sisi kiri dan kanan tombol di layar.	Intercambia los lados izquierdo y derecho de los botones en pantalla.
+Karakter melompat sendiri saat menabrak satu blok.	El personaje salta solo al chocar con un bloque.
+Getaran singkat saat tombol di layar disentuh.	Una vibración breve al tocar un botón en pantalla.

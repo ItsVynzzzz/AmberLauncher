@@ -1,0 +1,837 @@
+diff --git a/app/src/main/assets/lang/en/mode-natal.tsv b/app/src/main/assets/lang/en/mode-natal.tsv
+index f5a3a5e..c45c774 100644
+--- a/app/src/main/assets/lang/en/mode-natal.tsv
++++ b/app/src/main/assets/lang/en/mode-natal.tsv
+@@ -1,6 +1,6 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	Christmas decorations
+-Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	In December, the Snow effect comes with a Christmas tree and twinkling lights.
++Di bulan Desember, efek Salju dilengkapi salju yang menumpuk di tepi UI, pohon Natal mini, dan rangkaian lampu berkelip.	In December, the Snow effect adds snow piling up on the edges of the UI, a mini Christmas tree, and twinkling lights.
+ # Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
+ Merry Christmas	Merry Christmas
+ Tema baru terbuka	New theme unlocked
+diff --git a/app/src/main/assets/lang/es/mode-natal.tsv b/app/src/main/assets/lang/es/mode-natal.tsv
+index b75f162..5cc2643 100644
+--- a/app/src/main/assets/lang/es/mode-natal.tsv
++++ b/app/src/main/assets/lang/es/mode-natal.tsv
+@@ -1,6 +1,6 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	Decoración navideña
+-Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	En diciembre, el efecto Nieve incluye un árbol de Navidad y luces parpadeantes.
++Di bulan Desember, efek Salju dilengkapi salju yang menumpuk di tepi UI, pohon Natal mini, dan rangkaian lampu berkelip.	En diciembre, el efecto Nieve añade nieve acumulada en los bordes de la interfaz, un mini árbol de Navidad y luces parpadeantes.
+ # Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
+ Merry Christmas	¡Feliz Navidad!
+ Tema baru terbuka	Nuevo tema desbloqueado
+diff --git a/app/src/main/assets/lang/fil/mode-natal.tsv b/app/src/main/assets/lang/fil/mode-natal.tsv
+index 45a1154..ffca9e2 100644
+--- a/app/src/main/assets/lang/fil/mode-natal.tsv
++++ b/app/src/main/assets/lang/fil/mode-natal.tsv
+@@ -1,6 +1,6 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	Palamuting Pamasko
+-Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	Tuwing Disyembre, may kasamang Christmas tree at kumikislap na ilaw ang epektong Niyebe.
++Di bulan Desember, efek Salju dilengkapi salju yang menumpuk di tepi UI, pohon Natal mini, dan rangkaian lampu berkelip.	Tuwing Disyembre, nagdaragdag ang epektong Niyebe ng niyebeng naiipon sa gilid ng UI, isang mini Christmas tree, at kumikislap na ilaw.
+ # Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
+ Merry Christmas	Maligayang Pasko!
+ Tema baru terbuka	Na-unlock ang bagong tema
+diff --git a/app/src/main/assets/lang/pt/mode-natal.tsv b/app/src/main/assets/lang/pt/mode-natal.tsv
+index 99a49bf..6431627 100644
+--- a/app/src/main/assets/lang/pt/mode-natal.tsv
++++ b/app/src/main/assets/lang/pt/mode-natal.tsv
+@@ -1,6 +1,6 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	Decoração de Natal
+-Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	Em dezembro, o efeito Neve vem com uma árvore de Natal e luzes piscando.
++Di bulan Desember, efek Salju dilengkapi salju yang menumpuk di tepi UI, pohon Natal mini, dan rangkaian lampu berkelip.	Em dezembro, o efeito Neve adiciona neve acumulada nas bordas da interface, uma mini árvore de Natal e luzes piscando.
+ # Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
+ Merry Christmas	Feliz Natal!
+ Tema baru terbuka	Novo tema desbloqueado
+diff --git a/app/src/main/assets/lang/th/mode-natal.tsv b/app/src/main/assets/lang/th/mode-natal.tsv
+index edae836..59cd103 100644
+--- a/app/src/main/assets/lang/th/mode-natal.tsv
++++ b/app/src/main/assets/lang/th/mode-natal.tsv
+@@ -1,6 +1,6 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	การตกแต่งคริสต์มาส
+-Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	ในเดือนธันวาคม เอฟเฟกต์หิมะจะมีต้นคริสต์มาสและไฟกะพริบมาด้วย
++Di bulan Desember, efek Salju dilengkapi salju yang menumpuk di tepi UI, pohon Natal mini, dan rangkaian lampu berkelip.	ในเดือนธันวาคม เอฟเฟกต์หิมะจะเพิ่มหิมะที่กองอยู่บนขอบของ UI ต้นคริสต์มาสขนาดเล็ก และไฟกะพริบ
+ # Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
+ Merry Christmas	สุขสันต์วันคริสต์มาส
+ Tema baru terbuka	ปลดล็อกธีมใหม่แล้ว
+diff --git a/app/src/main/assets/lang/vi/mode-natal.tsv b/app/src/main/assets/lang/vi/mode-natal.tsv
+index 63c1bac..0ead321 100644
+--- a/app/src/main/assets/lang/vi/mode-natal.tsv
++++ b/app/src/main/assets/lang/vi/mode-natal.tsv
+@@ -1,6 +1,6 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	Trang trí Giáng sinh
+-Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	Vào tháng 12, hiệu ứng Tuyết đi kèm cây thông Noel và đèn nhấp nháy.
++Di bulan Desember, efek Salju dilengkapi salju yang menumpuk di tepi UI, pohon Natal mini, dan rangkaian lampu berkelip.	Vào tháng 12, hiệu ứng Tuyết thêm tuyết đọng trên mép giao diện, một cây thông Noel mini và đèn nhấp nháy.
+ # Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
+ Merry Christmas	Giáng sinh vui vẻ!
+ Tema baru terbuka	Đã mở khóa chủ đề mới
+diff --git a/app/src/main/assets/lang/zh/mode-natal.tsv b/app/src/main/assets/lang/zh/mode-natal.tsv
+index aa8d5ef..098217d 100644
+--- a/app/src/main/assets/lang/zh/mode-natal.tsv
++++ b/app/src/main/assets/lang/zh/mode-natal.tsv
+@@ -1,6 +1,6 @@
+ # Hiasan Natal (pohon dan rangkaian lampu) yang ikut efek Salju
+ Hiasan Natal	圣诞装饰
+-Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.	12 月份，雪花效果会附带圣诞树和闪烁的彩灯。
++Di bulan Desember, efek Salju dilengkapi salju yang menumpuk di tepi UI, pohon Natal mini, dan rangkaian lampu berkelip.	12 月份，雪花效果会增加堆积在界面边缘的积雪、一棵迷你圣诞树和闪烁的彩灯。
+ # Sambutan Natal saat masuk launcher (Merry Christmas + animasi tema baru terbuka)
+ Merry Christmas	圣诞快乐
+ Tema baru terbuka	新主题已解锁
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/SnowDrift.kt b/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/SnowDrift.kt
+new file mode 100644
+index 0000000..09c3573
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/seasonal/SnowDrift.kt
+@@ -0,0 +1,57 @@
++package com.israadev.nuxlauncher.core.seasonal
++
++import kotlin.math.max
++import kotlin.math.min
++import kotlin.math.sin
++import kotlin.math.sqrt
++
++/*
++ * Bentuk tumpukan salju di tepi atas sebuah permukaan UI (tombol, bar, jendela, taskbar), seperti salju yang menumpuk di
++ * atas jendela. Hanya hitungan geometri, tanpa kelas Android, supaya bentuknya bisa diuji dan dipratinjau sebagai
++ * Kotlin biasa. Semua ukuran dalam piksel; [unit] = piksel per dp (gelombang gundukan ditentukan dalam dp supaya
++ * tampak sama di semua kepadatan layar).
++ *
++ * Sumbu y ke bawah. Titik (x, 0) adalah tepi atas permukaan; tumpukan duduk DI ATAS tepi itu (y negatif).
++ */
++object SnowDrift {
++    /** Jarak antar titik contoh sepanjang tepi, dalam dp. */
++    const val STEP_DP = 2.5f
++
++    /** Seberapa dalam tumpukan menyusup ke dalam permukaan (dp), supaya terlihat menempel, bukan melayang. */
++    const val OVERLAP_DP = 1.3f
++
++    /** Jumlah titik contoh untuk lebar [width] (px). */
++    fun sampleCount(width: Float, unit: Float): Int = max(2, (width / (STEP_DP * unit)).toInt() + 2)
++
++    /**
++     * Tinggi garis tepi atas permukaan di posisi [x]: 0 di bagian datar, melengkung turun di sudut bulat berjari-jari
++     * [radius] (pil: radius = setengah tinggi).
++     */
++    fun contourY(x: Float, width: Float, radius: Float): Float {
++        if (radius <= 0f) return 0f
++        val dist = min(x, width - x).coerceAtLeast(0f)
++        if (dist >= radius) return 0f
++        val dx = radius - dist
++        return radius - sqrt(max(radius * radius - dx * dx, 0f))
++    }
++
++    /** 0..1: tumpukan menipis ke nol menuju ujung supaya tidak menjuntai di sudut bulat. */
++    fun taper(x: Float, width: Float, radius: Float, unit: Float): Float {
++        val dist = min(x, width - x).coerceAtLeast(0f)
++        val start = if (radius > 0f) 0.3f * radius else 0f
++        val end = if (radius > 0f) 1.15f * radius else 9f * unit
++        if (end <= start) return 1f
++        val t = ((dist - start) / (end - start)).coerceIn(0f, 1f)
++        return t * t * (3f - 2f * t)
++    }
++
++    /** Ketebalan tumpukan (px) di posisi [x]; [seed] membuat tiap permukaan punya gundukan yang berbeda. */
++    fun thickness(x: Float, width: Float, radius: Float, depth: Float, unit: Float, seed: Int): Float {
++        val u = x / unit
++        val p1 = seed * 1.7f
++        val p2 = seed * 2.9f + 1.3f
++        var lump = 0.62f + 0.22f * sin(u * 0.14f + p1) + 0.16f * sin(u * 0.33f + p2) + 0.08f * sin(u * 0.71f + p1 * 2f)
++        lump = lump.coerceIn(0.3f, 1f)
++        return depth * lump * taper(x, width, radius, unit)
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasDecor.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasDecor.kt
+index 726ed60..a0366ac 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasDecor.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasDecor.kt
+@@ -48,17 +48,15 @@ import kotlin.math.sin
+ import androidx.compose.ui.graphics.Canvas as GfxCanvas
+ 
+ // =============================================================================
+-// HIASAN NATAL (pohon dan rangkaian lampu)
++// HIASAN NATAL: rangkaian lampu, cahaya lampu, dan penghitung waktu kedipan yang dipakai bersama
+ //
+ // Menempel di saklar Efek di beranda > Salju, jadi tidak ada tombol baru: tampil hanya bila efek Salju menyala dan
+ // sedang musim Natal (lihat ChristmasSeason). Dipasang DashboardScreen di atas semua tampilan (Default, Liquid Glass,
+-// dan Mode Desktop) lewat dua lapisan:
+-//  - ChristmasTreeLayer   : pohon Natal di belakang UI (hanya di Home), supaya tidak menutupi tombol.
+-//  - ChristmasGarlandLayer: rangkaian lampu tipis di tepi atas, di atas UI. Tidak menangkap sentuhan.
++// dan Mode Desktop). Berkas ini memuat rangkaian lampu di tepi atas (ChristmasGarlandLayer, di atas UI, tidak menangkap
++// sentuhan); salju yang menumpuk di tepi UI dan pohon mini ada di ChristmasSnow.kt.
+ //
+-// Hemat tenaga, sama seperti salju: pohon digambar SEKALI ke satu bitmap (jalur, gradasi, hiasan) lalu hanya bitmap itu
+-// yang digambar tiap frame; cahaya lampu memakai beberapa gambar cahaya kecil yang dibuat sekali dan dipakai ulang
+-// (tidak ada Brush atau objek baru per frame). Kedipan dihitung dari satu nilai waktu yang diperbarui ~20 kali per
++// Hemat tenaga, sama seperti salju: cahaya lampu memakai beberapa gambar cahaya kecil yang dibuat sekali dan dipakai
++// ulang (tidak ada Brush atau objek baru per frame). Kedipan dihitung dari satu nilai waktu yang diperbarui ~20 kali per
+ // detik (cukup untuk kedipan pelan), digambar hanya di fase draw pada lapisan GPU sendiri (UI di bawahnya tidak ikut
+ // digambar ulang), dan berhenti sendiri saat layar tidak tampil.
+ // =============================================================================
+@@ -67,7 +65,7 @@ private const val FRAME_NS = 50_000_000L // ~20 fps
+ 
+ /** Satu penghitung waktu (detik) untuk kedipan lampu. */
+ @Composable
+-private fun rememberLightClock(): FloatState {
++internal fun rememberLightClock(): FloatState {
+     val time = remember { mutableFloatStateOf(0f) }
+     LaunchedEffect(Unit) {
+         var startNs = -1L
+@@ -125,175 +123,6 @@ private fun lightGlowSprite(color: Color): ImageBitmap {
+     return bitmap
+ }
+ 
+-// ----- Pohon -----
+-// Digambar di kotak satuan 100 x 150, lalu diskalakan ke ukuran layar.
+-
+-private class Tier(val ya: Float, val yb: Float, val hw: Float)
+-
+-/** Dari tingkat paling bawah ke paling atas (digambar berurutan, yang atas menimpa yang bawah). */
+-private val Tiers = arrayOf(
+-    Tier(84f, 132f, 46f),
+-    Tier(60f, 108f, 38f),
+-    Tier(36f, 80f, 29f),
+-    Tier(14f, 50f, 20f)
+-)
+-
+-private class Bauble(val x: Float, val y: Float, val color: Color)
+-
+-private val Baubles = arrayOf(
+-    Bauble(38f, 128f, Color(0xFFE63946)), Bauble(62f, 126f, Color(0xFFF2C14E)), Bauble(50f, 118f, Color(0xFF4EA8DE)),
+-    Bauble(24f, 121f, Color(0xFFF2C14E)), Bauble(76f, 120f, Color(0xFFE63946)),
+-    Bauble(44f, 98f, Color(0xFFF2C14E)), Bauble(58f, 100f, Color(0xFFE63946)), Bauble(33f, 102f, Color(0xFF4EA8DE)),
+-    Bauble(68f, 103f, Color(0xFFFFB3C1)),
+-    Bauble(48f, 72f, Color(0xFFE63946)), Bauble(40f, 66f, Color(0xFFF2C14E)), Bauble(58f, 70f, Color(0xFF4EA8DE)),
+-    Bauble(50f, 44f, Color(0xFFF2C14E)), Bauble(44f, 38f, Color(0xFFE63946)), Bauble(55f, 42f, Color(0xFFFFB3C1))
+-)
+-
+-private val TreeLightX = floatArrayOf(18f, 30f, 45f, 58f, 72f, 84f, 26f, 40f, 52f, 64f, 75f, 36f, 50f, 62f, 42f, 58f, 50f)
+-private val TreeLightY = floatArrayOf(124f, 130f, 131f, 131f, 129f, 124f, 100f, 106f, 106f, 106f, 100f, 76f, 79f, 76f, 48f, 48f, 30f)
+-
+-/** Badan satu tingkat: segitiga dengan tepi bawah berlekuk (tiga lengkung). */
+-private fun tierPath(t: Tier): Path = Path().apply {
+-    moveTo(50f, t.ya)
+-    lineTo(50f + t.hw, t.yb)
+-    quadraticTo(50f + t.hw * 0.67f, t.yb + 7f, 50f + t.hw / 3f, t.yb)
+-    quadraticTo(50f, t.yb + 7f, 50f - t.hw / 3f, t.yb)
+-    quadraticTo(50f - t.hw * 0.67f, t.yb + 7f, 50f - t.hw, t.yb)
+-    close()
+-}
+-
+-/** Hanya tepi bawah berlekuk satu tingkat (garis salju). */
+-private fun fringePath(t: Tier): Path = Path().apply {
+-    moveTo(50f + t.hw, t.yb)
+-    quadraticTo(50f + t.hw * 0.67f, t.yb + 7f, 50f + t.hw / 3f, t.yb)
+-    quadraticTo(50f, t.yb + 7f, 50f - t.hw / 3f, t.yb)
+-    quadraticTo(50f - t.hw * 0.67f, t.yb + 7f, 50f - t.hw, t.yb)
+-}
+-
+-private fun starPath(cx: Float, cy: Float, outer: Float, inner: Float): Path {
+-    val path = Path()
+-    val pi = PI.toFloat()
+-    for (i in 0 until 10) {
+-        val a = -pi / 2f + i * pi / 5f
+-        val r = if (i % 2 == 0) outer else inner
+-        val x = cx + r * cos(a)
+-        val y = cy + r * sin(a)
+-        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
+-    }
+-    path.close()
+-    return path
+-}
+-
+-private fun DrawScope.drawGift(x: Float, y: Float, w: Float, h: Float, body: Color, ribbon: Color) {
+-    drawRect(body, Offset(x, y), Size(w, h))
+-    drawRect(Color.Black.copy(alpha = 0.16f), Offset(x, y + h * 0.62f), Size(w, h * 0.38f))
+-    drawRect(ribbon, Offset(x + w / 2f - 1.3f, y), Size(2.6f, h))
+-    drawRect(ribbon, Offset(x, y + h * 0.32f), Size(w, 2.4f))
+-    drawCircle(ribbon, 2.4f, Offset(x + w / 2f - 2.4f, y - 1.2f))
+-    drawCircle(ribbon, 2.4f, Offset(x + w / 2f + 2.4f, y - 1.2f))
+-}
+-
+-/** Seluruh bagian pohon yang tidak bergerak, dalam kotak satuan 100 x 150. */
+-private fun DrawScope.drawTreeUnits() {
+-    // Gundukan salju di kaki pohon.
+-    drawOval(
+-        brush = Brush.radialGradient(
+-            0f to Color.White.copy(alpha = 0.55f),
+-            1f to Color.Transparent,
+-            center = Offset(50f, 141f),
+-            radius = 44f
+-        ),
+-        topLeft = Offset(4f, 135f),
+-        size = Size(92f, 14f)
+-    )
+-    // Batang.
+-    drawRect(
+-        brush = Brush.verticalGradient(
+-            0f to Color(0xFF6B4423),
+-            1f to Color(0xFF3E2714),
+-            startY = 128f,
+-            endY = 140f
+-        ),
+-        topLeft = Offset(44f, 128f),
+-        size = Size(12f, 12f)
+-    )
+-    // Tingkat daun: gradasi hijau, bayangan di kedua sisi, dan garis salju di tepi bawah.
+-    val snowEdge = Stroke(width = 2.4f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+-    for (t in Tiers) {
+-        val body = tierPath(t)
+-        drawPath(
+-            path = body,
+-            brush = Brush.verticalGradient(
+-                0f to Color(0xFF2F9461),
+-                0.55f to Color(0xFF1B7048),
+-                1f to Color(0xFF0E4A31),
+-                startY = t.ya,
+-                endY = t.yb + 7f
+-            )
+-        )
+-        drawPath(
+-            path = body,
+-            brush = Brush.horizontalGradient(
+-                0f to Color.Black.copy(alpha = 0.20f),
+-                0.45f to Color.Black.copy(alpha = 0f),
+-                1f to Color.Black.copy(alpha = 0.28f),
+-                startX = 50f - t.hw,
+-                endX = 50f + t.hw
+-            )
+-        )
+-        drawPath(path = fringePath(t), color = Color.White.copy(alpha = 0.88f), style = snowEdge)
+-    }
+-    // Untaian manik emas di tiga tingkat bawah.
+-    val beads = Stroke(
+-        width = 1.7f,
+-        cap = StrokeCap.Round,
+-        pathEffect = PathEffect.dashPathEffect(floatArrayOf(0.1f, 3.6f))
+-    )
+-    for (k in 0..2) {
+-        val t = Tiers[k]
+-        val d = 0.58f
+-        val y = t.ya + d * (t.yb - t.ya)
+-        val swag = Path().apply {
+-            moveTo(50f - t.hw * d, y)
+-            quadraticTo(50f, y + 13f, 50f + t.hw * d, y)
+-        }
+-        drawPath(path = swag, color = Color(0xFFF2C14E).copy(alpha = 0.95f), style = beads)
+-    }
+-    // Bola hias dengan kilap kecil.
+-    for (b in Baubles) {
+-        drawCircle(b.color, 3.3f, Offset(b.x, b.y))
+-        drawCircle(Color.White.copy(alpha = 0.65f), 0.95f, Offset(b.x - 1f, b.y - 1.1f))
+-    }
+-    // Kado di kaki pohon.
+-    drawGift(10f, 129f, 20f, 13f, Color(0xFFC62F3B), Color(0xFFF2C14E))
+-    drawGift(70f, 132f, 18f, 10f, Color(0xFF2F6DB5), Color(0xFFF4F1E8))
+-    drawGift(31f, 135f, 11f, 7f, Color(0xFF2E8B57), Color(0xFFF2C14E))
+-    // Bintang di puncak (cahayanya digambar terpisah karena berdenyut).
+-    drawPath(
+-        path = starPath(50f, 9f, 9f, 4.1f),
+-        brush = Brush.verticalGradient(
+-            0f to Color(0xFFFFE08A),
+-            1f to Color(0xFFF2B134),
+-            startY = 0f,
+-            endY = 18f
+-        )
+-    )
+-}
+-
+-private fun renderTree(widthPx: Int, heightPx: Int): ImageBitmap {
+-    val bitmap = ImageBitmap(widthPx, heightPx)
+-    val canvas = GfxCanvas(bitmap)
+-    CanvasDrawScope().draw(
+-        Density(1f),
+-        LayoutDirection.Ltr,
+-        canvas,
+-        Size(widthPx.toFloat(), heightPx.toFloat())
+-    ) {
+-        scale(scaleX = widthPx / 100f, scaleY = heightPx / 150f, pivot = Offset.Zero) { drawTreeUnits() }
+-    }
+-    return bitmap
+-}
+-
+ internal fun DrawScope.glow(image: ImageBitmap, cx: Float, cy: Float, diameter: Float, alpha: Float) {
+     val side = diameter.roundToInt()
+     if (side < 2 || alpha < 0.01f) return
+@@ -305,62 +134,6 @@ internal fun DrawScope.glow(image: ImageBitmap, cx: Float, cy: Float, diameter:
+     )
+ }
+ 
+-/**
+- * Pohon Natal di belakang UI. [endPadding] dan [bottomPadding] = jarak kaki pohon dari sudut kanan bawah layar (supaya
+- * pohon berdiri di ruang kosong, bukan di belakang tombol). Tingginya mengikuti layar dan disembunyikan bila ruangnya
+- * terlalu sempit.
+- */
+-@Composable
+-fun ChristmasTreeLayer(
+-    endPadding: Dp,
+-    bottomPadding: Dp,
+-    modifier: Modifier = Modifier
+-) {
+-    val density = LocalDensity.current
+-    var screen by remember { mutableStateOf(IntSize.Zero) }
+-    Box(
+-        modifier = modifier
+-            .fillMaxSize()
+-            .onSizeChanged { screen = it }
+-    ) {
+-        if (screen.height > 0) {
+-            val d = density.density
+-            val screenDp = screen.height / d
+-            val heightDp = min(min(screenDp * 0.44f, 220f), screenDp - bottomPadding.value - 24f)
+-            if (heightDp >= 90f) {
+-                val heightPx = (heightDp * d).roundToInt()
+-                val widthPx = (heightPx * 100f / 150f).roundToInt()
+-                val image = remember(heightPx) { renderTree(widthPx, heightPx) }
+-                val glows = LightGlows.images
+-                val time = rememberLightClock()
+-                Canvas(
+-                    modifier = Modifier
+-                        .align(Alignment.BottomEnd)
+-                        .padding(end = endPadding, bottom = bottomPadding)
+-                        .size(width = (widthPx / d).dp, height = heightDp.dp)
+-                        .graphicsLayer { }
+-                ) {
+-                    drawImage(image)
+-                    val t = time.floatValue
+-                    val s = size.height / 150f
+-                    // Cahaya bintang berdenyut pelan.
+-                    glow(glows[1], 50f * s, 9f * s, 34f * s, 0.30f + 0.22f * sin(t * 1.3f))
+-                    // Lampu di dahan: tiap lampu berkedip dengan fasenya sendiri.
+-                    for (i in TreeLightX.indices) {
+-                        val x = TreeLightX[i] * s
+-                        val y = TreeLightY[i] * s
+-                        val a = 0.55f + 0.45f * sin(t * 2.1f + i * 1.9f)
+-                        glow(glows[i % 4], x, y, 13f * s, a * 0.55f)
+-                        val core = 0.55f + 0.45f * a
+-                        drawCircle(Color.White, radius = 1.25f * s, center = Offset(x, y), alpha = core)
+-                        drawCircle(LightColors[i % 4], radius = 0.9f * s, center = Offset(x, y), alpha = core)
+-                    }
+-                }
+-            }
+-        }
+-    }
+-}
+-
+ // ----- Rangkaian lampu di tepi atas -----
+ 
+ private const val GARLAND_SEGMENT_DP = 150f
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasSnow.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasSnow.kt
+new file mode 100644
+index 0000000..3d40c2c
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/ChristmasSnow.kt
+@@ -0,0 +1,202 @@
++package com.israadev.nuxlauncher.ui.components
++
++import androidx.compose.animation.core.Animatable
++import androidx.compose.animation.core.tween
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.foundation.layout.size
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.staticCompositionLocalOf
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.drawWithCache
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.Size
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.Path
++import androidx.compose.ui.graphics.StrokeJoin
++import androidx.compose.ui.graphics.drawscope.Stroke
++import androidx.compose.ui.graphics.graphicsLayer
++import androidx.compose.ui.unit.Dp
++import androidx.compose.ui.unit.dp
++import com.israadev.nuxlauncher.core.seasonal.SnowDrift
++import kotlin.math.PI
++import kotlin.math.cos
++import kotlin.math.min
++import kotlin.math.sin
++
++// =============================================================================
++// Suasana Natal di atas UI: salju yang menumpuk di tepi atas permukaan (tombol PLAY, bar navigasi, jendela, taskbar,
++// menu Mulai) dan pohon Natal mini yang berdiri di atas tombol. Tidak ada tombol baru: menyala bersama efek Salju
++// di musim Natal (DashboardScreen menyediakan [LocalChristmasDecor]); bila mati, semuanya tidak digambar sama sekali.
++//
++// Hemat tenaga: bentuk tumpukan dihitung sekali per ukuran (drawWithCache), lalu hanya digambar ulang bersama
++// permukaannya; tidak ada animasi berjalan. Pohon mini memakai satu penghitung waktu ~20 fps, digambar di fase draw
++// pada lapisan sendiri.
++// =============================================================================
++
++/** Benar bila hiasan Natal sedang aktif (efek Salju menyala di musim Natal). Disediakan oleh DashboardScreen. */
++val LocalChristmasDecor = staticCompositionLocalOf { false }
++
++private val SnowWhite = Color(0xFFF5F9FF)
++private val SnowShade = Color(0xFFCADCF1)
++
++/**
++ * Salju menumpuk di tepi atas permukaan ini. [cornerRadius] = jari-jari sudut atas permukaan (pil: setengah tinggi),
++ * [depth] = tebal tumpukan paling tebal, [seed] membuat gundukan tiap permukaan berbeda. Digambar DI ATAS isi dan boleh
++ * melewati tepi atas, jadi pasang SEBELUM `clip` pada rangkaian modifier. Muncul pelan sekali saat permukaan tampil.
++ * Tidak berpengaruh bila hiasan Natal mati.
++ */
++@Composable
++fun Modifier.snowCap(cornerRadius: Dp = 0.dp, depth: Dp = 7.dp, seed: Int = 0): Modifier {
++    if (!LocalChristmasDecor.current) return this
++    val fade = remember { Animatable(0f) }
++    LaunchedEffect(Unit) {
++        fade.animateTo(1f, tween(durationMillis = 1200, delayMillis = 250 + (seed and 3) * 150))
++    }
++    return this.drawWithCache {
++        val unit = density
++        val w = size.width
++        val r = min(cornerRadius.toPx(), min(size.width, size.height) / 2f)
++        val d = depth.toPx()
++        val n = SnowDrift.sampleCount(w, unit)
++        val step = w / (n - 1)
++        val overlap = SnowDrift.OVERLAP_DP * unit
++
++        // Tumpukan putih, lalu pita bayangan kebiruan di sisi bawahnya supaya terlihat tebal.
++        val snow = Path()
++        val shade = Path()
++        val tops = FloatArray(n)
++        val bottoms = FloatArray(n)
++        val thick = FloatArray(n)
++        for (i in 0 until n) {
++            val x = i * step
++            val c = SnowDrift.contourY(x, w, r)
++            val t = SnowDrift.thickness(x, w, r, d, unit, seed)
++            thick[i] = t
++            tops[i] = c - t
++            bottoms[i] = c + overlap * SnowDrift.taper(x, w, r, unit)
++        }
++        snow.moveTo(0f, tops[0])
++        for (i in 1 until n) snow.lineTo(i * step, tops[i])
++        for (i in n - 1 downTo 0) snow.lineTo(i * step, bottoms[i])
++        snow.close()
++        shade.moveTo(0f, bottoms[0] - thick[0] * 0.34f)
++        for (i in 1 until n) shade.lineTo(i * step, bottoms[i] - thick[i] * 0.34f)
++        for (i in n - 1 downTo 0) shade.lineTo(i * step, bottoms[i])
++        shade.close()
++
++        onDrawWithContent {
++            drawContent()
++            val a = fade.value
++            if (a > 0.01f) {
++                drawPath(snow, SnowWhite, alpha = a)
++                drawPath(shade, SnowShade, alpha = a * 0.85f)
++            }
++        }
++    }
++}
++
++// ----- Pohon mini -----
++// Digambar di kotak satuan 60 x 80, lalu diskalakan ke tinggi yang diminta.
++
++private fun starPath(cx: Float, cy: Float, outer: Float, inner: Float): Path {
++    val path = Path()
++    for (i in 0 until 10) {
++        val radius = if (i % 2 == 0) outer else inner
++        val angle = (-PI / 2 + i * PI / 5).toFloat()
++        val x = cx + cos(angle) * radius
++        val y = cy + sin(angle) * radius
++        if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
++    }
++    path.close()
++    return path
++}
++
++private class MiniTier(val apexY: Float, val baseY: Float, val halfWidth: Float, val color: Color)
++
++// Dari tingkat paling bawah ke paling atas (yang atas menimpa yang bawah).
++private val MiniTiers = arrayOf(
++    MiniTier(30f, 66f, 27f, Color(0xFF1F7A4C)),
++    MiniTier(18f, 50f, 20f, Color(0xFF2A9560)),
++    MiniTier(7f, 34f, 14f, Color(0xFF36AD72))
++)
++private val MiniLightX = floatArrayOf(26f, 33f, 24f, 37f, 21f, 40f)
++private val MiniLightY = floatArrayOf(28f, 40f, 47f, 55f, 62f, 63f)
++private val MiniBaubleX = floatArrayOf(23f, 38f, 22f, 34f)
++private val MiniBaubleY = floatArrayOf(42f, 58f, 60f, 26f)
++private val MiniBaubleR = floatArrayOf(2.1f, 2.3f, 2f, 1.8f)
++private val MiniBaubleColor = arrayOf(Color(0xFFFF5A5F), Color(0xFFFFD166), Color(0xFF6EC1FF), Color(0xFFFFB3C1))
++
++/**
++ * Pohon Natal mini (kira-kira setinggi tombol) dengan salju di dahan dan lampu berkelip. Tidak menangkap sentuhan.
++ * Letakkan di atas tombol; kaki pohon ada di tepi bawah kotaknya. Tidak digambar bila hiasan Natal mati.
++ */
++@Composable
++fun ChristmasMiniTree(modifier: Modifier = Modifier, height: Dp = 34.dp) {
++    if (!LocalChristmasDecor.current) return
++    val time = rememberLightClock()
++    val glows = LightGlows.images
++    Spacer(
++        modifier = modifier
++            .size(width = height * 0.75f, height = height)
++            .graphicsLayer { }
++            .drawWithCache {
++                val s = size.height / 80f
++                val cx = 30f * s
++                val tierPaths = Array(MiniTiers.size) { i ->
++                    val t = MiniTiers[i]
++                    Path().apply {
++                        moveTo(cx, t.apexY * s)
++                        lineTo(cx + t.halfWidth * s, t.baseY * s)
++                        lineTo(cx - t.halfWidth * s, t.baseY * s)
++                        close()
++                    }
++                }
++                // Salju di ujung atas tiap tingkat: segitiga kecil dengan tiga tetesan bundar di bawahnya.
++                val capPaths = Array(MiniTiers.size) { i ->
++                    val t = MiniTiers[i]
++                    val f = 0.42f
++                    val y = (t.apexY + f * (t.baseY - t.apexY)) * s
++                    val half = t.halfWidth * f * s
++                    Path().apply {
++                        moveTo(cx, t.apexY * s)
++                        lineTo(cx + half, y)
++                        lineTo(cx - half, y)
++                        close()
++                    }
++                }
++                val star = starPath(cx, 5.5f * s, 6.5f * s, 2.8f * s)
++                val trunk = Color(0xFF7A4B2A)
++                val gold = Color(0xFFFFD166)
++
++                onDrawBehind {
++                    drawRect(trunk, Offset(26f * s, 66f * s), Size(8f * s, 10f * s))
++                    for (i in MiniTiers.indices) {
++                        val t = MiniTiers[i]
++                        drawPath(tierPaths[i], t.color)
++                        drawPath(tierPaths[i], t.color, style = Stroke(width = 3f * s, join = StrokeJoin.Round))
++                        drawPath(capPaths[i], SnowWhite)
++                        val f = 0.42f
++                        val y = (t.apexY + f * (t.baseY - t.apexY)) * s
++                        val half = t.halfWidth * f * s
++                        val dr = half / 3f
++                        for (k in -1..1) drawCircle(SnowWhite, radius = dr, center = Offset(cx + k * (half * 2f / 3f), y))
++                    }
++                    for (i in MiniBaubleX.indices) {
++                        drawCircle(MiniBaubleColor[i], radius = MiniBaubleR[i] * s, center = Offset(MiniBaubleX[i] * s, MiniBaubleY[i] * s))
++                    }
++                    val tm = time.floatValue
++                    glow(glows[1], cx, 5.5f * s, 22f * s, 0.30f + 0.20f * sin(tm * 1.3f))
++                    drawPath(star, gold)
++                    for (i in MiniLightX.indices) {
++                        val x = MiniLightX[i] * s
++                        val y = MiniLightY[i] * s
++                        val a = 0.55f + 0.45f * sin(tm * 2.1f + i * 1.9f)
++                        glow(glows[i % 4], x, y, 12f * s, a * 0.6f)
++                        drawCircle(Color.White, radius = 1.1f * s, center = Offset(x, y), alpha = 0.55f + 0.45f * a)
++                    }
++                }
++            }
++    )
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
+index d219c92..744f8f8 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
+@@ -153,10 +153,11 @@ import com.israadev.nuxlauncher.ui.components.AmbientSampler
+ import com.israadev.nuxlauncher.ui.components.AmbientState
+ import com.israadev.nuxlauncher.ui.components.HomeInfo
+ import com.israadev.nuxlauncher.ui.components.HomeVideoLayer
+-import com.israadev.nuxlauncher.core.desktop.DesktopBar
+ import com.israadev.nuxlauncher.core.seasonal.ChristmasSeason
+ import com.israadev.nuxlauncher.ui.components.ChristmasGarlandLayer
+-import com.israadev.nuxlauncher.ui.components.ChristmasTreeLayer
++import com.israadev.nuxlauncher.ui.components.LocalChristmasDecor
++import com.israadev.nuxlauncher.ui.components.ChristmasMiniTree
++import com.israadev.nuxlauncher.ui.components.snowCap
+ import com.israadev.nuxlauncher.ui.components.HOME_EFFECT_SNOW
+ import com.israadev.nuxlauncher.ui.components.HomeEffectBackLayer
+ import com.israadev.nuxlauncher.ui.components.HomeEffectFrontLayer
+@@ -562,23 +563,6 @@ fun DashboardScreen() {
+                 )
+             }
+ 
+-            // Pohon Natal di belakang UI, hanya di Home. Di Home biasa berdiri di ruang kosong di sebelah kiri kolom PLAY;
+-            // di Mode Desktop berdiri di atas taskbar. Digambar sebelum salju supaya salju melintas di depannya.
+-            if (christmasDecor && currentTab == "home") {
+-                ChristmasTreeLayer(
+-                    endPadding = if (launcherSettings.desktopMode) {
+-                        rightInset + 12.dp
+-                    } else {
+-                        rightInset + (16 + HOME_MAIN_BUTTON_DP + 8).dp
+-                    },
+-                    bottomPadding = if (launcherSettings.desktopMode) {
+-                        DesktopBar.reserved(launcherSettings.desktopBarHeight, launcherSettings.desktopBarFloating).dp
+-                    } else {
+-                        (16 + HOME_MAIN_BUTTON_HEIGHT_DP + 12).dp
+-                    }
+-                )
+-            }
+-
+             // Efek pilihan (salju, sakura, daun, dan lainnya) di belakang semua UI: banyak di Home, sedikit dan redup di
+             // layar lain (seperti di dalam ruangan).
+             if (launcherSettings.snowEnabled) {
+@@ -589,7 +573,11 @@ fun DashboardScreen() {
+                 )
+             }
+ 
+-            CompositionLocalProvider(LocalGlassBackdrop provides (if (liquid) blurBackdrop else null)) {
++            CompositionLocalProvider(
++                LocalGlassBackdrop provides (if (liquid) blurBackdrop else null),
++                // Salju di tepi UI dan pohon mini: menyala bersama efek Salju di musim Natal, di semua tampilan.
++                LocalChristmasDecor provides christmasDecor
++            ) {
+             when (currentTab) {
+                 // Home: layar penuh tanpa sidebar dan kartu; navigasinya ada di bar bawah.
+                 "home" -> NuxReadable {
+@@ -1442,6 +1430,7 @@ private fun HomeNavBar(
+     Row(
+         modifier = modifier
+             .height(61.dp)
++            .snowCap(cornerRadius = 30.dp, depth = 7.dp, seed = 1)
+             .clip(CircleShape)
+             .amberGlass(CircleShape)
+             .padding(5.dp),
+@@ -1514,6 +1503,7 @@ private fun HomeMainButton(
+                 .height(60.dp)
+                 .align(Alignment.TopCenter)
+                 .offset(y = 4.dp - lift)
++                .snowCap(cornerRadius = 30.dp, depth = 8.dp, seed = 2)
+                 .clip(CircleShape)
+                 .background(AmberUi.AccentBrush, CircleShape)
+                 .border(1.5.dp, AmberUi.AccentEdge, CircleShape),
+@@ -1536,6 +1526,13 @@ private fun HomeMainButton(
+                 maxLines = 1
+             )
+         }
++        // Pohon Natal mini berdiri di atas tombol (di sisi kanan, jauh dari figur skin di tengah kolom).
++        ChristmasMiniTree(
++            modifier = Modifier
++                .align(Alignment.TopEnd)
++                .offset(x = (-44).dp, y = (-31).dp),
++            height = 34.dp
++        )
+     }
+ }
+ 
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DesktopScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DesktopScreen.kt
+index e1f47d4..e3200d1 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DesktopScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DesktopScreen.kt
+@@ -148,6 +148,8 @@ import com.israadev.nuxlauncher.core.settings.SettingsManager
+ import com.israadev.nuxlauncher.ui.components.HomeInfo
+ import com.israadev.nuxlauncher.ui.components.clickable
+ import com.israadev.nuxlauncher.ui.components.launcherPointer
++import com.israadev.nuxlauncher.ui.components.ChristmasMiniTree
++import com.israadev.nuxlauncher.ui.components.snowCap
+ import com.israadev.nuxlauncher.ui.components.rememberIsResumed
+ import com.israadev.nuxlauncher.ui.i18n.Text
+ import com.israadev.nuxlauncher.ui.i18n.Toast
+@@ -918,6 +920,14 @@ fun DesktopScreen(
+             modifier = Modifier.align(Alignment.BottomCenter)
+         )
+ 
++        // Pohon Natal mini berdiri di atas taskbar, di sisi kanan (di bawah pop-up, jadi pop-up menutupinya).
++        ChristmasMiniTree(
++            modifier = Modifier
++                .align(Alignment.BottomEnd)
++                .padding(end = endInset + 96.dp, bottom = barReserved - 3.dp),
++            height = 36.dp
++        )
++
+         if (startOpen) {
+             PopIn(
+                 origin = TransformOrigin(0f, 1f),
+@@ -1617,9 +1627,10 @@ private fun Taskbar(
+                 if (floating) {
+                     Modifier
+                         .padding(start = startInset + 8.dp, end = endInset + 8.dp, bottom = DesktopBar.FLOAT_MARGIN.dp)
++                        .snowCap(cornerRadius = 18.dp, depth = 6.dp, seed = 4)
+                         .clip(shape)
+                 } else {
+-                    Modifier
++                    Modifier.snowCap(depth = 6.dp, seed = 4)
+                 }
+             )
+             .then(
+@@ -1992,6 +2003,7 @@ private fun StartMenu(
+         modifier = modifier
+             .width(332.dp)
+             .heightIn(max = maxHeight.coerceAtLeast(200.dp))
++            .snowCap(cornerRadius = 18.dp, depth = 7.dp, seed = 5)
+             .clip(shape)
+             .amberGlass(shape, AmberGlassKind.Home)
+             .blockPointer()
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DesktopWindow.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DesktopWindow.kt
+index 0f595fd..edbb90b 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DesktopWindow.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DesktopWindow.kt
+@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
+ import androidx.compose.ui.unit.sp
+ import androidx.compose.ui.zIndex
+ import com.israadev.nuxlauncher.ui.components.clickable
++import com.israadev.nuxlauncher.ui.components.snowCap
+ import com.israadev.nuxlauncher.ui.i18n.Text
+ import com.israadev.nuxlauncher.ui.i18n.Tr
+ import com.israadev.nuxlauncher.ui.theme.AmberGlassKind
+@@ -143,6 +144,7 @@ internal fun WindowFrame(
+         modifier = modifier
+             .width(width)
+             .height(height)
++            .snowCap(cornerRadius = 14.dp, depth = 7.dp, seed = 3)
+             .clip(shape)
+             .then(
+                 if (liquid) {
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index 48101e2..46131e6 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+@@ -1684,7 +1684,7 @@ fun SettingsScreen(
+                                         SettingDivider()
+                                         SettingActionRow(
+                                             title = "Hiasan Natal",
+-                                            desc = "Di bulan Desember, efek Salju dilengkapi pohon Natal dan rangkaian lampu berkelip.",
++                                            desc = "Di bulan Desember, efek Salju dilengkapi salju yang menumpuk di tepi UI, pohon Natal mini, dan rangkaian lampu berkelip.",
+                                             actionLabel = "Putar ulang",
+                                             onClick = { ChristmasWelcomeState.replay() }
+                                         )
+diff --git a/changelog/entries/20261209-salju-di-atas-ui.txt b/changelog/entries/20261209-salju-di-atas-ui.txt
+new file mode 100644
+index 0000000..69e74d9
+--- /dev/null
++++ b/changelog/entries/20261209-salju-di-atas-ui.txt
+@@ -0,0 +1,33 @@
++# judul: Salju menumpuk di atas UI dan pohon Natal mini di atas tombol
++[id]
+++ Saat efek Salju menyala di musim Natal, salju kini menumpuk di tepi atas UI seperti salju di atas jendela: di tombol PLAY, bar navigasi, dan di Mode Desktop juga di jendela, taskbar, dan menu Mulai. Tidak ada pengaturan baru.
++~ Pohon Natal besar di belakang UI diganti pohon Natal mini yang berdiri di atas tombol PLAY (di Mode Desktop, di atas taskbar), supaya wallpaper tidak tertutup. Rangkaian lampu di tepi atas layar tetap ada.
++~ Hemat: bentuk tumpukan salju dihitung sekali per ukuran dan tidak ada animasi yang terus berjalan. Di luar musim Natal, atau saat efek Salju mati, tidak ada yang digambar.
++[en]
+++ When the Snow effect is on during the Christmas season, snow now piles up on the top edges of the UI, like snow on a windowsill: on the PLAY button and the navigation bar, and in Desktop Mode also on windows, the taskbar and the Start menu. There is no new setting.
++~ The big Christmas tree behind the UI is replaced by a mini Christmas tree standing on the PLAY button (on top of the taskbar in Desktop Mode), so it no longer covers your wallpaper. The string of lights along the top edge stays.
++~ Built to be light: the snow shape is computed once per size and nothing keeps animating. Outside the Christmas season, or when the Snow effect is off, nothing is drawn.
++[es]
+++ Con el efecto Nieve activado en la temporada navideña, la nieve ahora se acumula en los bordes superiores de la interfaz, como nieve sobre un alféizar: en el botón PLAY y la barra de navegación, y en el Modo Escritorio también en las ventanas, la barra de tareas y el menú Inicio. No hay ningún ajuste nuevo.
++~ El gran árbol de Navidad detrás de la interfaz se sustituye por un mini árbol de Navidad sobre el botón PLAY (sobre la barra de tareas en el Modo Escritorio), para que ya no tape tu fondo de pantalla. La tira de luces del borde superior se mantiene.
++~ Pensado para ser ligero: la forma de la nieve se calcula una vez por tamaño y nada se anima de forma continua. Fuera de la temporada navideña, o con el efecto Nieve apagado, no se dibuja nada.
++[fil]
+++ Kapag naka-on ang epektong Niyebe sa panahon ng Pasko, naiipon na ngayon ang niyebe sa itaas na gilid ng UI, parang niyebe sa windowsill: sa PLAY button at navigation bar, at sa Desktop Mode pati sa mga window, taskbar, at Start menu. Walang bagong setting.
++~ Pinalitan ng mini Christmas tree na nakatayo sa ibabaw ng PLAY button (sa ibabaw ng taskbar sa Desktop Mode) ang malaking Christmas tree sa likod ng UI, kaya hindi na nito natatakpan ang wallpaper mo. Nananatili ang hilera ng ilaw sa itaas na gilid.
++~ Ginawang magaan: isang beses lang kinukwenta ang hugis ng niyebe bawat laki at walang patuloy na gumagalaw. Sa labas ng panahon ng Pasko, o kapag naka-off ang epektong Niyebe, walang iginuguhit.
++[pt]
+++ Com o efeito Neve ligado na época de Natal, a neve agora se acumula nas bordas superiores da interface, como neve em um parapeito: no botão PLAY e na barra de navegação, e no Modo Desktop também nas janelas, na barra de tarefas e no menu Iniciar. Não há configuração nova.
++~ A árvore de Natal grande atrás da interface foi trocada por uma mini árvore de Natal em cima do botão PLAY (em cima da barra de tarefas no Modo Desktop), para não cobrir mais o seu papel de parede. O fio de luzes na borda superior continua.
++~ Feito para ser leve: o formato da neve é calculado uma vez por tamanho e nada fica animando o tempo todo. Fora da época de Natal, ou com o efeito Neve desligado, nada é desenhado.
++[th]
+++ เมื่อเปิดเอฟเฟกต์หิมะในช่วงเทศกาลคริสต์มาส หิมะจะกองอยู่บนขอบด้านบนของ UI เหมือนหิมะบนขอบหน้าต่าง คือบนปุ่ม PLAY และแถบนำทาง และในโหมดเดสก์ท็อปยังกองบนหน้าต่าง แถบงาน และเมนูเริ่มด้วย ไม่มีการตั้งค่าใหม่
++~ ต้นคริสต์มาสใหญ่ด้านหลัง UI ถูกแทนที่ด้วยต้นคริสต์มาสขนาดเล็กที่ตั้งอยู่บนปุ่ม PLAY (บนแถบงานในโหมดเดสก์ท็อป) จะได้ไม่บังวอลเปเปอร์ของคุณ สายไฟที่ขอบด้านบนยังอยู่เหมือนเดิม
++~ ออกแบบให้เบา: รูปทรงของหิมะคำนวณครั้งเดียวต่อขนาดและไม่มีอะไรเคลื่อนไหวต่อเนื่อง นอกช่วงเทศกาลคริสต์มาส หรือเมื่อปิดเอฟเฟกต์หิมะ จะไม่วาดอะไรเลย
++[vi]
+++ Khi bật hiệu ứng Tuyết vào mùa Giáng sinh, tuyết giờ đọng lại trên mép trên của giao diện như tuyết trên bậu cửa sổ: trên nút PLAY và thanh điều hướng, và trong Chế độ Desktop còn đọng trên cửa sổ, thanh tác vụ và menu Bắt đầu. Không có cài đặt mới.
++~ Cây thông Noel lớn phía sau giao diện được thay bằng cây thông Noel mini đứng trên nút PLAY (trên thanh tác vụ trong Chế độ Desktop), để không che hình nền của bạn nữa. Dây đèn ở mép trên màn hình vẫn giữ nguyên.
++~ Thiết kế nhẹ: hình dạng lớp tuyết chỉ tính một lần cho mỗi kích thước và không có gì chuyển động liên tục. Ngoài mùa Giáng sinh, hoặc khi tắt hiệu ứng Tuyết, sẽ không vẽ gì cả.
++[zh]
+++ 在圣诞季开启雪花效果后，积雪现在会堆在界面的上边缘，就像窗台上的积雪：在 PLAY 按钮和导航栏上，在桌面模式下还会堆在窗口、任务栏和开始菜单上。没有新增设置。
++~ 界面后方的大圣诞树换成了站在 PLAY 按钮上的迷你圣诞树（桌面模式下站在任务栏上），不再遮挡你的壁纸。屏幕顶部边缘的彩灯串保持不变。
++~ 设计得很省资源：积雪的形状每种尺寸只计算一次，也没有持续运行的动画。圣诞季之外，或雪花效果关闭时，不会绘制任何内容。
+
+# FIN part=1/1 files=15

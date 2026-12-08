@@ -145,7 +145,7 @@ object HorizonMods {
         ),
         Bundled(
             "amber_minimap", "Amber Minimap",
-            "Peta kecil di sudut layar: warna tanah di sekitarmu seperti peta item di game, dengan panah posisi, penanda utara, dan koordinat. Sudut, ukuran, jarak, putar mengikuti arah pandang, dan bentuknya diatur di Options > Mods dalam game."
+            "Minimap di sudut layar dengan warna seperti peta item, radar pemain, mob, dan item, waypoint di peta dan di dunia (titik kematian otomatis), mode gua, grid chunk, dan tombol zoom. Semuanya diatur di Options > Mods dalam game."
         ),
         Bundled(
             "litematica", "Litematica",

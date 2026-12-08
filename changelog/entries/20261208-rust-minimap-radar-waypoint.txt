@@ -1,0 +1,11 @@
+# judul: Amber Minimap: radar, waypoint, titik kematian, zoom, dan mode gua
+[id]
++ Amber Minimap kini punya radar pemain, mob, dan item di peta, dengan titik berwarna dan pilihan per jenis.
++ Waypoint: tambah dari tombol B atau halaman pengaturan, tampil di peta dan sebagai penanda di dunia dengan nama dan jarak. Titik kematian dibuat otomatis.
++ Tombol zoom dan pengaturan baru: mode gua, grid chunk, opasitas, dan koordinat Overworld di Nether. Tombol bisa dipasang ke tombol kustom di layar sentuh.
+~ Mod ini mengubah mesin Rust, jadi build berikutnya membuat rilis mesin baru dan peluncur akan mengunduhnya sekali.
+[en]
++ Amber Minimap now has a radar of players, mobs and items on the map, with coloured dots and a switch for each kind.
++ Waypoints: add one with the B key or from the settings page; they show on the map and as markers in the world with a name and distance. A death point is made automatically.
++ Zoom keys and new settings: cave mode, chunk grid, opacity and the matching Overworld coordinates in the Nether. The keys can be put on a custom touch button.
+~ This mod changes the Rust engine, so the next build makes a new engine release and the launcher downloads it once.

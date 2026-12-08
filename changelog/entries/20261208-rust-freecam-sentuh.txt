@@ -1,0 +1,25 @@
+# judul: Rust: Freecam+ jalan di layar sentuh
+[id]
+! Mesin Rust: Freecam+ kini bisa dipakai di layar sentuh. Joystick, tombol lompat dan jongkok menerbangkan kamera, dan pemain tetap diam.
+! Mesin Rust: tombol kustom yang mengirim tombol keyboard tidak lagi terkirim dua kali ke mod, jadi tombol toggle Freecam+ tidak langsung batal.
+[en]
+! Rust engine: Freecam+ now works on a touch screen. The stick, jump and sneak buttons fly the camera while your player stands still.
+! Rust engine: a custom button that sends a keyboard key no longer reaches mods twice, so Freecam+'s toggle key no longer cancels itself.
+[es]
+! Motor Rust: Freecam+ ya funciona en pantalla táctil. El joystick y los botones de salto y agacharse mueven la cámara y el jugador se queda quieto.
+! Motor Rust: un botón personalizado que envía una tecla de teclado ya no llega dos veces a los mods, así que la tecla de Freecam+ ya no se cancela sola.
+[fil]
+! Rust engine: gumagana na ang Freecam+ sa touch screen. Ang stick at ang mga button ng talon at yuko ang nagpapalipad ng camera habang nananatili ang manlalaro.
+! Rust engine: ang custom button na nagpapadala ng key ng keyboard ay hindi na dalawang beses na umaabot sa mga mod, kaya hindi na kusang nakakansela ang toggle key ng Freecam+.
+[pt]
+! Motor Rust: o Freecam+ agora funciona em tela sensível ao toque. O analógico e os botões de pular e agachar movem a câmera enquanto o jogador fica parado.
+! Motor Rust: um botão personalizado que envia uma tecla do teclado não chega mais duas vezes aos mods, então a tecla de alternar do Freecam+ não se cancela sozinha.
+[th]
+! เอนจิน Rust: Freecam+ ใช้งานบนหน้าจอสัมผัสได้แล้ว จอยสติ๊กและปุ่มกระโดดกับย่อตัวจะบินกล้อง ส่วนตัวผู้เล่นยืนนิ่ง
+! เอนจิน Rust: ปุ่มกำหนดเองที่ส่งปุ่มคีย์บอร์ดจะไม่ส่งถึงม็อดสองครั้งอีก ปุ่มสลับของ Freecam+ จึงไม่ยกเลิกตัวเอง
+[vi]
+! Công cụ Rust: Freecam+ giờ dùng được trên màn hình cảm ứng. Cần điều khiển, nút nhảy và nút cúi điều khiển camera còn nhân vật đứng yên.
+! Công cụ Rust: nút tùy chỉnh gửi phím bàn phím không còn đến mod hai lần, nên phím bật/tắt của Freecam+ không còn tự hủy.
+[zh]
+! Rust 引擎：Freecam+ 现在可在触屏上使用。摇杆以及跳跃、潜行按钮控制相机飞行，玩家本身保持不动。
+! Rust 引擎：发送键盘按键的自定义按钮不再向模组发送两次，因此 Freecam+ 的切换键不会自己取消。

@@ -1,0 +1,175 @@
+diff --git a/crates/horizon-client/src/game/mobile_controls.rs b/crates/horizon-client/src/game/mobile_controls.rs
+index 8902f95..18a513f 100644
+--- a/crates/horizon-client/src/game/mobile_controls.rs
++++ b/crates/horizon-client/src/game/mobile_controls.rs
+@@ -1061,7 +1061,7 @@ impl Game<'_> {
+         if self.debug_key(key, action) {
+             return;
+         }
+-        self.native_key_event(key, down, false);
++        // Once: a mod's toggle key (Freecam+'s) would flip on and straight off again.
+         self.native_key_event(key, down, false);
+         if self.screen == Screen::Options {
+             if down {
+diff --git a/native-mods/freecam_plus/mixins/freecam_plus/glue.rs b/native-mods/freecam_plus/mixins/freecam_plus/glue.rs
+index 1924f24..d8ea1b7 100644
+--- a/native-mods/freecam_plus/mixins/freecam_plus/glue.rs
++++ b/native-mods/freecam_plus/mixins/freecam_plus/glue.rs
+@@ -99,6 +99,18 @@ pub(super) fn mapped(
+     ControlFlow::Break(Ok(()))
+ }
+ 
++/// The game's movement input, read once a tick before the player acts on it: while the camera
++/// is detached the touch stick, its jump and sneak buttons and a controller fly the camera, and
++/// the player gets none of it (a keyboard's keys never reach here, `window` takes them).
++pub(super) fn movement(game: &Game<'_>, forward: &mut f32, strafe: &mut f32, jump: &mut bool, sneak: &mut bool) {
++    if !freecam::active() || !game.native_on(freecam::ID) {
++        return;
++    }
++    let sprint = game.physical_keys.contains(&KeyCode::ControlLeft) || game.keys.contains(&KeyCode::ControlLeft);
++    freecam::steer(*forward, *strafe, *jump, *sneak, sprint);
++    (*forward, *strafe, *jump, *sneak) = (0.0, 0.0, false, false);
++}
++
+ pub(super) fn turn(xo: f64, yo: f64) -> ControlFlow<()> {
+     if freecam::turn(xo, yo) { ControlFlow::Break(()) } else { ControlFlow::Continue(()) }
+ }
+@@ -143,6 +155,8 @@ pub(super) fn listed(mods: &mut Vec<super::native_hooks::NativeMod>) {
+ pub(super) fn page(game: &Game<'_>, mod_id: &str, buttons: &mut Vec<String>) {
+     if mod_id == freecam::ID {
+         buttons.extend(settings(game).labels());
++        // A way to start and stop it without a keyboard.
++        buttons.push(format!("Freecam: {}", if freecam::active() { "ON" } else { "OFF" }));
+     }
+ }
+ 
+@@ -150,6 +164,14 @@ pub(super) fn click(game: &mut Game<'_>, mod_id: &str, button: usize) {
+     if mod_id != freecam::ID {
+         return;
+     }
++    if button == 2 {
++        if freecam::active() {
++            exit(game);
++        } else if game.native_on(freecam::ID) {
++            enter(game);
++        }
++        return;
++    }
+     let mut settings = settings(game);
+     settings.click(button);
+     store(game, settings);
+diff --git a/native-mods/freecam_plus/mixins/freecam_plus/horizon-mixin.toml b/native-mods/freecam_plus/mixins/freecam_plus/horizon-mixin.toml
+index e948ba1..6f4d4af 100644
+--- a/native-mods/freecam_plus/mixins/freecam_plus/horizon-mixin.toml
++++ b/native-mods/freecam_plus/mixins/freecam_plus/horizon-mixin.toml
+@@ -38,6 +38,19 @@ bindings = [
+   { name = "game", ty = "&mut crate::game::Game<'_>", value = "&mut *self" },
+ ]
+ 
++[[injection]]
++id = "movement"
++kind = "HEAD"
++target = "horizon_client::game::native_hooks::Game<'_>::native_movement_input"
++helper = "hooks/movement.rs"
++bindings = [
++  { name = "game", ty = "&crate::game::Game<'_>", value = "&*self" },
++  { name = "forward", ty = "&mut f32", value = "&mut *forward" },
++  { name = "strafe", ty = "&mut f32", value = "&mut *strafe" },
++  { name = "jump", ty = "&mut bool", value = "&mut *jump" },
++  { name = "sneak", ty = "&mut bool", value = "&mut *sneak" },
++]
++
+ [[injection]]
+ id = "wheel"
+ kind = "HEAD"
+diff --git a/native-mods/freecam_plus/mixins/freecam_plus/runtime.rs b/native-mods/freecam_plus/mixins/freecam_plus/runtime.rs
+index c6c2c62..771a18c 100644
+--- a/native-mods/freecam_plus/mixins/freecam_plus/runtime.rs
++++ b/native-mods/freecam_plus/mixins/freecam_plus/runtime.rs
+@@ -2,7 +2,7 @@ use std::cell::RefCell;
+ 
+ pub const ID: &str = "freecam_plus";
+ pub const VERSION: &str = "1.0.1";
+-pub const DESCRIPTION: &str = "Fly the camera away from your body while your player stays perfectly still. WASD, Space and Shift move it, Ctrl goes faster and the mouse wheel changes the speed.";
++pub const DESCRIPTION: &str = "Fly the camera away from your body while your player stays perfectly still. WASD, Space and Shift move it, Ctrl goes faster and the mouse wheel changes the speed. On a touch screen the stick, jump and sneak buttons fly it; start and stop it with a button bound to the toggle key or the Freecam button here.";
+ pub const KEY: &str = "toggle";
+ pub const DEFAULT_KEY: &str = "key.keyboard.u";
+ pub const SPEEDS: [f64; 6] = [0.25, 0.5, 1.0, 1.5, 2.5, 4.0];
+@@ -65,6 +65,8 @@ struct State {
+     settings: Option<Settings>,
+     camera: Option<Camera>,
+     held: [bool; 7],
++    /// The touch stick and buttons, or a controller: what the game read this tick.
++    pad: [bool; 7],
+ }
+ 
+ thread_local! {
+@@ -87,11 +89,27 @@ pub fn start(eye: [f64; 3], yaw: f32, pitch: f32, view: u8) {
+     STATE.with_borrow_mut(|s| {
+         s.camera = Some(Camera { at: eye, previous: eye, yaw, pitch, view });
+         s.held = [false; 7];
++        s.pad = [false; 7];
+     });
+ }
+ 
+ pub fn stop() -> Option<u8> {
+-    STATE.with_borrow_mut(|s| s.camera.take().map(|c| c.view))
++    STATE.with_borrow_mut(|s| {
++        s.pad = [false; 7];
++        s.camera.take().map(|c| c.view)
++    })
++}
++
++/// The game's own movement input this tick (the touch stick and its buttons, a controller),
++/// which steers the camera instead of the player: the stick's tilt past a dead zone as the
++/// four keys, jump and sneak as Up and Down. Keys held on a keyboard keep their own state.
++pub fn steer(forward: f32, strafe: f32, jump: bool, sneak: bool, sprint: bool) {
++    const DEAD: f32 = 0.3;
++    STATE.with_borrow_mut(|s| {
++        if s.camera.is_some() {
++            s.pad = [forward > DEAD, forward < -DEAD, strafe > DEAD, strafe < -DEAD, jump, sneak, sprint];
++        }
++    });
+ }
+ 
+ pub fn hold(input: usize, down: bool) {
+@@ -114,7 +132,7 @@ pub fn turn(xo: f64, yo: f64) -> bool {
+ pub fn tick(solid: impl Fn([i32; 3]) -> bool) {
+     STATE.with_borrow_mut(|s| {
+         let speed = s.settings.map_or(DEFAULT_SPEED, |c| c.speed);
+-        let held = s.held;
++        let held: [bool; 7] = std::array::from_fn(|i| s.held[i] || s.pad[i]);
+         let Some(c) = s.camera.as_mut() else { return };
+         c.previous = c.at;
+         c.at = slide(c.at, motion(c.yaw, held, speed), &solid);
+@@ -240,4 +258,30 @@ mod tests {
+         assert!(!active());
+         assert_eq!(wheel(1.0), None);
+     }
++
++    #[test]
++    fn the_touch_stick_flies_the_camera_and_a_keyboard_still_does() {
++        steer(1.0, 0.0, false, false, false);
++        start([0.0, 64.0, 0.0], 0.0, 0.0, 0);
++        // Tilted past the dead zone forward, and the jump button: forward and up.
++        steer(0.9, 0.0, true, false, false);
++        set_settings(Settings { noclip: true, speed: 1.0 });
++        tick(|_| false);
++        let (at, _, _) = view(1.0).unwrap();
++        assert!(close(at, [0.0, 65.0, 1.0]), "{at:?}");
++        // A light touch of the stick is no input; a keyboard key held at the same time is.
++        steer(0.1, -0.2, false, false, false);
++        hold(LEFT, true);
++        tick(|_| false);
++        let (moved, _, _) = view(1.0).unwrap();
++        assert!(close([moved[0] - at[0], moved[1] - at[1], moved[2] - at[2]], [1.0, 0.0, 0.0]));
++        // Out of the camera, nothing is kept.
++        stop();
++        steer(1.0, 1.0, true, true, true);
++        start([0.0; 3], 0.0, 0.0, 0);
++        tick(|_| false);
++        assert!(close(view(1.0).unwrap().0, [0.0; 3]));
++        stop();
++        assert_eq!(wheel(1.0), None);
++    }
+ }

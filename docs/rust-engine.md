@@ -60,6 +60,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
 | 0015 | server internal yang crash menyimpan dunia dan pemain dulu |
 | 0016 | sidebar dalam bahasa Amber: kamus (`AMBER_SIDEBAR_TEXT`) dan font cadangan (`AMBER_FONTS`) |
 | 0017 | "Edit tombol" membuka editor kontrol Amber di atas game (`AMBER_EDITOR`) |
+| 0018 | Freecam+ jalan di layar sentuh; tombol kustom tidak lagi terkirim dua kali ke mod |
 
 Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
 

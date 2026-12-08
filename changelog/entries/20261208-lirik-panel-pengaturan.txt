@@ -1,0 +1,41 @@
+# judul: Amber Lyrics punya panel pengaturan sendiri (tombol K) dengan slider dan penjelasan Spotify
+[id]
++ Panel pengaturan baru untuk Amber Lyrics yang dibuka dengan tombol K saat bermain, dengan tampilan modern buatan mod sendiri (bukan tombol Minecraft): halaman Utama, Gaya, Teks, Gerak, dan Posisi, lengkap dengan slider, sakelar, titik warna, dan pratinjau langsung memakai lirik contoh.
++ Halaman Utama menampilkan lagu yang sedang diputar dan status liriknya, serta kartu "Mod ini butuh Spotify" yang menjelaskan cara menyalakan Device Broadcast Status. Panelnya bisa berbahasa Indonesia atau Inggris.
++ Tombol pembuka panel bisa diganti langsung di panel (halaman Posisi, bagian Panel key) kalau K sudah dipakai mod lain.
+~ Mod ini mengubah mesin Rust, jadi build berikutnya membuat rilis mesin baru dan peluncur akan mengunduhnya sekali.
+[en]
++ New settings panel for Amber Lyrics, opened with the K key while playing, with a modern look drawn by the mod itself (not Minecraft buttons): Home, Styles, Text, Motion and Place pages, with sliders, switches, color dots and a live preview that uses a sample lyric.
++ The Home page shows the song that is playing and the state of its lyrics, and a "This mod needs Spotify" card that explains how to turn on Device Broadcast Status. The panel speaks Indonesian or English.
++ The key that opens the panel can be changed in the panel itself (Place page, Panel key) when K is used by another mod.
+~ This mod changes the Rust engine, so the next build makes a new engine release and the launcher will download it once.
+[es]
++ Nuevo panel de ajustes para Amber Lyrics, que se abre con la tecla K mientras juegas, con un aspecto moderno dibujado por el propio mod (no botones de Minecraft): páginas Inicio, Estilos, Texto, Movimiento y Posición, con deslizadores, interruptores, puntos de color y una vista previa en vivo con una letra de ejemplo.
++ La página de inicio muestra la canción que suena y el estado de su letra, y una tarjeta «Este mod necesita Spotify» que explica cómo activar Device Broadcast Status. El panel habla indonesio o inglés.
++ La tecla que abre el panel se puede cambiar en el propio panel (página Posición, Panel key) si otro mod usa la K.
+~ Este mod cambia el motor Rust, así que la siguiente compilación crea una versión nueva del motor y el lanzador la descargará una vez.
+[fil]
++ Bagong settings panel para sa Amber Lyrics na binubuksan gamit ang K key habang naglalaro, na may modernong itsura na iginuhit mismo ng mod (hindi mga Minecraft button): mga pahinang Home, Styles, Text, Motion at Place, may slider, switch, mga kulay na tuldok at live preview na gumagamit ng sample na lyric.
++ Ipinapakita ng Home page ang kantang tumutugtog at ang estado ng lyrics nito, at isang card na "Kailangan ng mod na ito ang Spotify" na nagpapaliwanag kung paano i-on ang Device Broadcast Status. Indonesian o English ang wika ng panel.
++ Maaaring palitan sa mismong panel ang key na nagbubukas nito (Place page, Panel key) kung ginagamit ng ibang mod ang K.
+~ Binabago ng mod na ito ang Rust engine, kaya gagawa ng bagong engine release ang susunod na build at isang beses itong ida-download ng launcher.
+[pt]
++ Novo painel de configurações do Amber Lyrics, aberto com a tecla K durante o jogo, com um visual moderno desenhado pelo próprio mod (sem botões do Minecraft): páginas Início, Estilos, Texto, Movimento e Posição, com controles deslizantes, interruptores, bolinhas de cor e uma pré-visualização ao vivo com uma letra de exemplo.
++ A página Início mostra a música que está tocando e o estado da letra, e um cartão «Este mod precisa do Spotify» que explica como ativar o Device Broadcast Status. O painel fala indonésio ou inglês.
++ A tecla que abre o painel pode ser trocada no próprio painel (página Posição, Panel key) quando a K é usada por outro mod.
+~ Este mod altera o motor Rust, então a próxima compilação cria uma nova versão do motor e o lançador a baixará uma vez.
+[th]
++ แผงตั้งค่าใหม่สำหรับ Amber Lyrics เปิดด้วยปุ่ม K ขณะเล่น หน้าตาทันสมัยที่มอดวาดเอง (ไม่ใช่ปุ่มของ Minecraft) มีหน้า หลัก สไตล์ ข้อความ การเคลื่อนไหว และตำแหน่ง พร้อมแถบเลื่อน สวิตช์ จุดสี และตัวอย่างสดที่ใช้เนื้อเพลงตัวอย่าง
++ หน้าหลักแสดงเพลงที่กำลังเล่นและสถานะเนื้อเพลง พร้อมการ์ด "มอดนี้ต้องใช้ Spotify" ที่อธิบายวิธีเปิด Device Broadcast Status แผงใช้ภาษาอินโดนีเซียหรืออังกฤษได้
++ เปลี่ยนปุ่มที่เปิดแผงได้ในแผงเอง (หน้าตำแหน่ง ส่วน Panel key) หากปุ่ม K ถูกมอดอื่นใช้อยู่
+~ มอดนี้แก้ไขเอนจิน Rust ดังนั้นการบิลด์ครั้งถัดไปจะสร้างรุ่นเอนจินใหม่ และตัวเปิดเกมจะดาวน์โหลดหนึ่งครั้ง
+[vi]
++ Bảng cài đặt mới cho Amber Lyrics, mở bằng phím K khi đang chơi, giao diện hiện đại do chính mod vẽ (không phải nút của Minecraft): các trang Chính, Kiểu, Chữ, Chuyển động và Vị trí, có thanh trượt, công tắc, chấm màu và bản xem trước trực tiếp dùng lời mẫu.
++ Trang Chính hiển thị bài đang phát và trạng thái lời bài hát, cùng thẻ «Mod này cần Spotify» giải thích cách bật Device Broadcast Status. Bảng dùng được tiếng Indonesia hoặc tiếng Anh.
++ Có thể đổi phím mở bảng ngay trong bảng (trang Vị trí, mục Panel key) khi phím K đã bị mod khác dùng.
+~ Mod này thay đổi động cơ Rust, nên bản dựng tiếp theo sẽ tạo bản động cơ mới và trình khởi chạy sẽ tải về một lần.
+[zh]
++ Amber Lyrics 新增设置面板，游戏中按 K 键打开，外观现代，由模组自己绘制（不是 Minecraft 的按钮）：包含主页、样式、文字、动效和位置页面，配有滑块、开关、色点，以及使用示例歌词的实时预览。
++ 主页显示正在播放的歌曲和歌词状态，并有一张“此模组需要 Spotify”的卡片，说明如何开启 Device Broadcast Status。面板支持印尼语和英语。
++ 如果 K 键已被其他模组占用，可以直接在面板里更换打开面板的按键（位置页面，Panel key）。
+~ 此模组修改了 Rust 引擎，因此下一次构建会生成新的引擎版本，启动器会下载一次。

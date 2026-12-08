@@ -2,7 +2,7 @@
 
 Mod native untuk mesin Rust yang menampilkan **lirik tersinkron** dari lagu yang sedang diputar di HP, langsung di layar game. Mod ini **ditulis sendiri untuk proyek ini** dan tidak memakai kode mod Java mana pun. Mod Fabric seperti LyricsZymu tidak bisa dijalankan di mesin Rust (tidak ada JVM), dan lisensinya (All Rights Reserved) tidak mengizinkan kodenya dipindahkan tanpa izin penulisnya, jadi ini fitur baru yang terpisah, bukan port.
 
-Status: **eksperimental.** Sisi mod (parser LRC, sinkronisasi, tata letak, pembacaan berkas) lolos 51 uji unit di mesin pembangun dan terpasang bersih di atas sumber mesin yang dipatok, dan ikut lolos `cargo check` bersama mod lain. Yang belum pernah diuji di perangkat: pengambilan lirik langsung dari lrclib.net, pendengar siaran Android (aturannya diuji dengan 13 skenario di mesin pembangun, bukan di HP), dan tampilan di layar game (huruf, animasi, kolase, dan Kinetic typography hanya dilihat lewat penggambar perangkat lunak di mesin pembangun; efek Hand sway baru diuji lewat perhitungan, belum dilihat bergerak di layar).
+Status: **eksperimental.** Sisi mod (parser LRC, sinkronisasi, tata letak, pembacaan berkas) lolos 67 uji unit di mesin pembangun dan terpasang bersih di atas sumber mesin yang dipatok, dan ikut lolos `cargo check` bersama mod lain. Yang belum pernah diuji di perangkat: pengambilan lirik langsung dari lrclib.net, pendengar siaran Android (aturannya diuji dengan 13 skenario di mesin pembangun, bukan di HP), dan tampilan di layar game (huruf, animasi, kolase, dan Kinetic typography hanya dilihat lewat penggambar perangkat lunak di mesin pembangun; efek Hand sway baru diuji lewat perhitungan, belum dilihat bergerak di layar). Panel pengaturan (tombol K) juga baru diuji lewat perhitungan dan penggambar perangkat lunak, belum dibuka di perangkat.
 
 ## Cara kerja
 
@@ -51,15 +51,29 @@ Ditulis Amber, boleh juga ditulis alat lain (misalnya saat menguji):
 
 ## Menyalakan
 
-1. Bangun APK lewat **Build APK** seperti biasa. Mod ini adalah `community-mods/amber_lyrics-0.4.0.hnmod`; build mesin mengompilasinya ke dalam mesin bersama mod komunitas lain.
+1. Bangun APK lewat **Build APK** seperti biasa. Mod ini adalah `community-mods/amber_lyrics-0.5.0.hnmod`; build mesin mengompilasinya ke dalam mesin bersama mod komunitas lain.
 2. Di layar **Mod** (atau menu Options > Mods di dalam game), hidupkan **Amber Lyrics**. Bawaannya mati.
 3. **Spotify:** buka pengaturan aplikasi Spotify dan hidupkan **Device Broadcast Status**. Tanpa itu Spotify tidak mengirim siaran
    dan aplikasi lain tidak bisa mengetahui lagunya. Pemutar lain tidak perlu diatur, asal mengirim siaran musik standar.
 4. Masuk game, lalu ganti lagu atau tekan putar/jeda sekali.
 
+## Panel pengaturan (tombol K)
+
+Selain halaman mod di Options, Amber Lyrics punya panel pengaturan sendiri yang digambar oleh mod (bukan tombol-tombol Minecraft). Saat bermain di dunia, tekan **K** untuk membukanya; tekan K lagi atau **Esc** untuk menutup. Panelnya berbahasa Indonesia atau Inggris (tombol ID dan EN di pojok kanan atas).
+
+- **Utama:** lagu yang sedang diputar, status lirik (mencari, ditemukan, belum ada lirik tersinkron, tidak ada internet), dan kartu **"Mod ini butuh Spotify"** berisi tiga langkah menyalakan Device Broadcast Status.
+- **Gaya:** gaya siap pakai.
+- **Teks:** huruf, besar kecil huruf, ukuran (slider), kejelasan (slider), warna (titik warna), cahaya, bayangan, dan kotak latar.
+- **Gerak:** susunan (dengan penjelasan singkat tiap susunan), cara muncul, kata berdiri miring, berapa lama kata bertahan (slider), dan Hand sway (slider).
+- **Posisi:** rata, letak, penyelarasan waktu (slider), baris berikutnya, judul lagu, dan **tombol panel**.
+
+Pratinjau langsung (lirik contoh yang memakai susunan dan gaya yang sedang dipilih) tampil di sisi kanan; di layar sempit ia ada di atas halaman. Setiap perubahan langsung tersimpan dan dipakai lirik di game. Halaman yang panjang digulir dengan menggeser jari atau roda mouse; tombol panah kiri dan kanan di keyboard pindah halaman.
+
+**Mengganti tombol:** di halaman Posisi, bagian *Panel key*, ketuk **Ganti** lalu tekan tombol baru (Esc membatalkan). **Atur ulang** kembali ke tombol yang dipilih di Options > Controls (bawaannya K). Kalau K sudah dipakai mod lain, pilih tombol lain di sini.
+
 ## Tampilan dan pengaturan
 
-Semua pengaturan ada di halaman mod (Options > Mods > Amber Lyrics, di dalam game) dan tersimpan sendiri-sendiri.
+Semua pengaturan ada di panel (tombol K, lihat di atas) dan juga di halaman mod (Options > Mods > Amber Lyrics, di dalam game), dan tersimpan sendiri-sendiri.
 
 **Gaya siap pakai** (tombol *Style*, ketuk untuk ganti ke gaya berikutnya):
 
@@ -124,7 +138,7 @@ Batasnya: font game (Pixel) adalah font piksel bawaan Minecraft, satu ukuran dan
 
 | Berkas | Isi |
 | --- | --- |
-| `community-mods/amber_lyrics-0.4.0.hnmod` | Mod native (bundel mixin) yang dikompilasi ke dalam mesin oleh build mesin (`scripts/community-mods.py`) |
+| `community-mods/amber_lyrics-0.5.0.hnmod` | Mod native (bundel mixin) yang dikompilasi ke dalam mesin oleh build mesin (`scripts/community-mods.py`) |
 | `core/horizon/NowPlayingBridge.kt` | Memasang pendengar siaran di proses `:rust` dan menulis `now_playing.json` |
 | `core/horizon/NowPlayingBroadcast.kt` | Aturan membaca siaran (tanpa kelas Android) |
 | `NuxApplication.kt` | Memulai pendengar hanya di proses `:rust` |
@@ -133,6 +147,7 @@ Batasnya: font game (Pixel) adalah font piksel bawaan Minecraft, satu ukuran dan
 
 ## Batas yang perlu diketahui
 
+- Panel pengaturan hanya bisa dibuka saat bermain di dunia, bukan di menu judul. Sentuhan layar diperlakukan seperti mouse (ketuk menekan, geser menggulir); itu belum dicoba di HP.
 - Siaran hanya dikirim saat ada perubahan, jadi lirik baru muncul setelah lagu berganti atau diputar atau dijeda. Lagu yang sudah berjalan sebelum game dibuka belum diketahui sampai ada perubahan.
 - Hanya pemutar yang mengirim siaran yang terdeteksi. Spotify (dengan Device Broadcast Status hidup) didukung penuh. Siaran musik standar Android, Samsung Music, dan Amazon Music dibaca sebisanya karena isi siarannya tidak sama antarpemutar. Pemutar lain, termasuk yang hanya memakai sesi media, tidak terdeteksi.
 - Podcast Spotify: judul datang lewat siaran status dan panjangnya tidak dikirim; lirik tidak berlaku untuk podcast.

@@ -347,18 +347,24 @@ object StarlingEngine {
             val firstRun = !gameInstalled(context)
             dropForeignGameLibrary(context)
             StarlingSettingsSync.sync(context)
+            // Posisi, ukuran, dan kepekatan tombol yang diubah di editor mesin pada sesi sebelumnya disalin ke layout Amber
+            // lebih dulu; tanpa ini tata letak Amber yang lama menimpanya di bawah.
+            RustTouchLayout.pull(context, engineHome(context))
             // Kontrol Amber: tata letak Amber ditulis ke horizon-touch.json milik mesin, jadi mesin sendiri yang menggambar
             // dan memproses tombolnya (tanpa jendela Android tambahan di atas game). Dimatikan di Pengaturan Rust: berkas
             // mesin dikembalikan.
+            val presetLayout = ControlLayoutManager.presetButtons(context, instance.controlPresetId)
             RustTouchLayout.sync(
                 context,
                 amberControls(),
-                ControlLayoutManager.presetButtons(context, instance.controlPresetId),
+                presetLayout,
                 engineDir = engineHome(context),
                 // Pemutar makro Amber ada di mesin (patch amber7/0012).
                 macros = true,
                 // Tombol MENU Amber membuka sidebar Amber yang digambar mesin (patch amber7/0007), bukan Esc.
-                amberMenu = amberControls()
+                amberMenu = amberControls(),
+                // Hasil edit di editor mesin disalin balik ke preset ini (atau ke layout global bila tidak ada preset).
+                presetId = if (presetLayout != null) instance.controlPresetId else null
             )
             // Sensitivitas, ukuran tombol, dan pilihan lain yang juga ada di sidebar Rust: yang diubah di Amber ditulis ke
             // mesin, yang diubah pemain di dalam game kemarin tersimpan ke Amber (setelah tata letak, supaya berkas asli
@@ -389,7 +395,7 @@ object StarlingEngine {
                     )
                     .putExtra(EXTRA_MC_VERSION, SUPPORTED_MC_VERSION)
                     .putExtra(EXTRA_INSTANCE_NAME, instance.name)
-                    // Editor kontrol Amber di dalam game (patch amber7/0017) mengubah preset instance ini.
+                    // Preset kontrol instance ini: editor Amber di dalam game (RustEditorActivity) mengubah preset ini.
                     .putExtra(EXTRA_CONTROL_PRESET, instance.controlPresetId.orEmpty())
                     // REORDER_TO_FRONT: bila mesin masih berjalan di latar, kembali ke sana, bukan membuka yang kedua.
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
@@ -433,7 +439,8 @@ object StarlingEngine {
             args.append("FIBRUS_NO_TOUCH_TEXTURES=1\n")
             args.append("AMBER_INSTANCE=").append(instance.name.replace('\n', ' ').replace('\r', ' ').trim()).append('\n')
             args.append("AMBER_MC_VERSION=").append(SUPPORTED_MC_VERSION).append('\n')
-            // "Edit tombol" di sidebar membuka editor kontrol Amber di atas game, bukan editor mesin (patch amber7/0017).
+            // "Edit tombol" di sidebar membuka editor kontrol Amber (RustEditorActivity, patch amber7/0017); tanpa ini mesin
+            // membuka editornya sendiri, yang hasil editnya disalin ke Amber oleh RustTouchLayout.pull.
             args.append("AMBER_EDITOR=1\n")
             // Sidebar dalam bahasa Amber (patch amber7/0016): kata-katanya dari berkas terjemahan, hurufnya dari font sistem.
             RustSidebarText.write(dir)?.let { args.append("AMBER_SIDEBAR_TEXT=").append(it.absolutePath).append('\n') }

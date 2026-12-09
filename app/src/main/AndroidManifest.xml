@@ -210,6 +210,17 @@
                 android:name="android.app.func_name"
                 android:value="starling_on_create" />
         </activity>
+        <!--
+            Editor kontrol Amber untuk game Rust ("Edit tombol" di sidebar). Proses :rust, satu proses dengan mesin, supaya
+            mesin bisa dikabari langsung; latar tembus pandang supaya game tetap terlihat di belakang editor.
+        -->
+        <activity
+            android:name=".starling.RustEditorActivity"
+            android:exported="false"
+            android:process=":rust"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|navigation|uiMode|smallestScreenSize|density|fontScale|locale|layoutDirection"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
         <!-- Memulai ulang game di proses baru (mis. setelah penyiapan pertama): kelas ini menunggu proses game berakhir. -->
         <activity
             android:name="dev.horizon.android.LauncherActivity"

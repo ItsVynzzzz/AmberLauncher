@@ -6,16 +6,13 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Handler
 import android.os.Looper
-import android.view.KeyEvent
 import android.view.ViewGroup
 import android.view.WindowManager
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.OnBackPressedDispatcherOwner
-import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -41,11 +38,7 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.israadev.nuxlauncher.FpsMode
 import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
 import com.israadev.nuxlauncher.core.crash.LauncherLog
-import com.israadev.nuxlauncher.core.device.SystemBars
-import com.israadev.nuxlauncher.core.horizon.RustTouchLayout
-import com.israadev.nuxlauncher.core.horizon.StarlingEngine
 import com.israadev.nuxlauncher.core.settings.SettingsManager
-import com.israadev.nuxlauncher.ui.screens.CustomGuiEditorScreen
 import com.israadev.nuxlauncher.ui.control.GameControlsLayer
 import com.israadev.nuxlauncher.ui.control.MouseControlMode
 import com.israadev.nuxlauncher.ui.control.SwitchableMouseLayout
@@ -77,10 +70,10 @@ object StarlingOverlay {
     private var dialog: Dialog? = null
     private var owner: OverlayOwner? = null
 
-    // Editor kontrol Amber di atas game (attachEditor). Semuanya diakses dari thread utama.
+    // Editor kontrol Amber (attachEditor): layar sendiri, [RustEditorActivity]. Semuanya diakses dari thread utama.
     private var editorHandler: Handler? = null
-    private var editorDialog: Dialog? = null
-    private var editorOwner: OverlayOwner? = null
+    private var editorOpenedCallback: Runnable? = null
+    private var editorClosedCallback: Runnable? = null
     private var editorShown = false
     private var editorBroken = false
 
@@ -139,20 +132,18 @@ object StarlingOverlay {
     }
 
     /**
-     * Editor kontrol Amber di atas mesin Rust (patch amber7/0017). Dipasang bersama sidebar Amber ("Kontrol Amber"
-     * menyala); mesin sendiri yang menggambar tombolnya, jadi tidak ada jendela Android permanen di atas game. Saat
-     * pemain mengetuk "Edit tombol" di sidebar, mesin menaikkan bit [EDIT] di [state]; jendela editor baru dibuat saat itu
-     * (editor yang sama dengan di game Java, [CustomGuiEditorScreen]), dan dilepas begitu pemain menutupnya. Tata letak
-     * yang disimpan ke preset instance (atau layout global) langsung ditulis ke berkas mesin dan [closed] memberi tahu
-     * mesin untuk membacanya lagi. [opened] memberi tahu mesin bahwa editor tampil; tanpa itu mesin membuka editornya
-     * sendiri setelah beberapa detik.
+     * Editor kontrol Amber untuk mesin Rust (patch amber7/0017). Dipasang bersama sidebar Amber ("Kontrol Amber"
+     * menyala); mesin sendiri yang menggambar tombolnya. Saat pemain mengetuk "Edit tombol" di sidebar, mesin menaikkan
+     * bit [EDIT] di [state]; layar editor ([RustEditorActivity], editor yang sama dengan di game Java) dibuka saat itu
+     * dan menutup sendiri begitu pemain menekan SELESAI. Itu Activity biasa (bukan jendela tambahan di atas game): tombol
+     * Kembali, fokus, papan ketik, dan penyimpanan berjalan seperti di layar Amber lainnya. [opened] memberi tahu mesin
+     * bahwa editor tampil (tanpa itu mesin membuka editornya sendiri setelah beberapa detik); [closed] memberi tahu
+     * mesin bahwa tata letak baru sudah ditulis ke berkasnya, supaya dibaca lagi.
      */
     fun attachEditor(activity: Activity, state: IntSupplier, opened: Runnable, closed: Runnable) {
         if (editorHandler != null) return
-        try {
-            SettingsManager.init(activity)
-        } catch (_: Throwable) {
-        }
+        editorOpenedCallback = opened
+        editorClosedCallback = closed
         val presetId = activity.intent?.getStringExtra("amber_control_preset").orEmpty()
         val handler = Handler(Looper.getMainLooper())
         editorHandler = handler
@@ -161,9 +152,11 @@ object StarlingOverlay {
                 if (editorHandler == null) return
                 try {
                     if (!editorShown && !editorBroken && (state.asInt and EDIT) != 0) {
-                        showEditor(activity, presetId, opened, closed)
+                        editorShown = true
+                        activity.startActivity(RustEditorActivity.launchIntent(activity, presetId))
                     }
                 } catch (error: Throwable) {
+                    editorShown = false
                     editorBroken = true
                     log("Editor kontrol Amber gagal dibuka: $error")
                 }
@@ -174,126 +167,27 @@ object StarlingOverlay {
         log("Editor kontrol Amber siap (preset instance: ${presetId.ifBlank { "global" }})")
     }
 
-    private fun showEditor(activity: Activity, presetId: String, opened: Runnable, closed: Runnable) {
-        editorShown = true
-        // Layout yang diedit: preset instance bila ada, selain itu layout global (sama dengan yang ditulis ke mesin saat PLAY).
-        // Urutannya penting: sisa preset sesi sebelumnya dilepas dulu (init tidak menimpa layout selama ada preset), layout
-        // global dibaca ulang dari berkas (proses utama bisa menyimpannya setelah proses ini terakhir membacanya), baru
-        // preset instance dipakai.
+    /** Dipanggil [RustEditorActivity] saat layarnya tampil: mesin berhenti menggambar tombol dan menjeda diri. */
+    internal fun editorStarted() {
         try {
-            ControlLayoutManager.useInstancePreset(activity, null)
-            ControlLayoutManager.init(activity)
-            ControlLayoutManager.useInstancePreset(activity, presetId.ifBlank { null })
+            editorOpenedCallback?.run()
         } catch (error: Throwable) {
-            log("Layout kontrol tidak terbaca: $error")
+            log("Mesin tidak dikabari editor sudah terbuka: $error")
         }
-        val host = OverlayOwner().also { it.start() }
-        val editor = Dialog(activity, android.R.style.Theme_Translucent_NoTitleBar_Fullscreen)
-        val window = editor.window
-        if (window == null) {
-            host.stop()
-            editorBroken = true
-            editorShown = false
-            return
-        }
-        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
-        // Berbeda dengan jendela kontrol: editor menerima sentuhan dan fokus (kolom teks, papan ketik) selama terbuka.
-        window.addFlags(
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
-        )
-        window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
-        window.attributes = window.attributes.also {
-            it.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
-        }
-        val decor = window.decorView
-        decor.setViewTreeLifecycleOwner(host)
-        decor.setViewTreeViewModelStoreOwner(host)
-        decor.setViewTreeSavedStateRegistryOwner(host)
-        var finished = false
-        val compose = ComposeView(activity).apply {
-            setContent {
-                // NativeActivity bukan ComponentActivity: tanpa ini BackHandler di editor (Pratinjau) melempar dan game crash.
-                CompositionLocalProvider(LocalOnBackPressedDispatcherOwner provides host) {
-                    CustomGuiEditorScreen(
-                        onNavigateBack = {
-                            if (!finished) {
-                                finished = true
-                                closeEditor(activity, closed)
-                            }
-                        },
-                        modifier = Modifier.fillMaxSize(),
-                        isIngame = true
-                    )
-                }
-            }
-        }
-        editor.setCancelable(false)
-        // Tombol Kembali sistem menjalankan BackHandler milik editor (misalnya keluar dari Pratinjau); tidak menutup editor
-        // (yang ditutup dengan tombol SELESAI supaya perubahannya pasti tersimpan).
-        editor.setOnKeyListener { _, keyCode, event ->
-            if (keyCode == KeyEvent.KEYCODE_BACK) {
-                if (event.action == KeyEvent.ACTION_UP) host.onBackPressedDispatcher.onBackPressed()
-                true
-            } else {
-                false
-            }
-        }
-        editor.setContentView(compose)
-        try {
-            editor.show()
-            // Jendela dialog tidak ikut mode layar penuh milik Activity: tanpa ini bilah sistem muncul dan layar game berubah ukuran.
-            SystemBars.hide(window)
-        } catch (error: Throwable) {
-            log("Jendela editor kontrol gagal ditampilkan: $error")
-            host.stop()
-            editorBroken = true
-            editorShown = false
-            return
-        }
-        editorDialog = editor
-        editorOwner = host
-        opened.run()
-        log("Editor kontrol Amber dibuka")
     }
 
-    /** Menutup editor, menulis tata letak yang disimpan ke berkas mesin (thread latar), lalu mengabari mesin. */
-    private fun closeEditor(activity: Activity, closed: Runnable) {
-        dismissEditor()
-        val layout = ControlLayoutManager.buttons.value
-        Thread {
-            try {
-                RustTouchLayout.sync(
-                    activity,
-                    true,
-                    layout,
-                    engineDir = StarlingEngine.engineHome(activity),
-                    macros = true,
-                    amberMenu = true
-                )
-            } catch (error: Throwable) {
-                log("Tata letak baru tidak ditulis ke mesin: $error")
-            }
-            // Mesin membaca berkasnya lagi dan menampilkan tombol baru; dikabari dari thread mana pun aman.
-            try {
-                closed.run()
-            } catch (error: Throwable) {
-                log("Mesin tidak dikabari editor sudah tertutup: $error")
-            }
-            Handler(Looper.getMainLooper()).post { editorShown = false }
-            log("Editor kontrol Amber ditutup, ${layout.size} tombol ditulis ke mesin")
-        }.start()
+    /** Dipanggil [RustEditorActivity] setelah tata letak barunya ditulis ke berkas mesin: mesin membacanya lagi. */
+    internal fun editorFinished() {
+        try {
+            editorClosedCallback?.run()
+        } catch (error: Throwable) {
+            log("Mesin tidak dikabari editor sudah tertutup: $error")
+        }
+        editorShown = false
     }
 
-    private fun dismissEditor() {
-        try {
-            editorDialog?.dismiss()
-        } catch (_: Throwable) {
-        }
-        editorDialog = null
-        editorOwner?.stop()
-        editorOwner = null
-    }
+    /** Catatan ke log launcher untuk [RustEditorActivity] (proses :rust yang tidak terlihat pemain). */
+    internal fun note(message: String) = log(message)
 
     /** Dicatat ke log launcher (bisa diekspor) dan logcat: lapisan ini jalan di proses :rust yang tidak terlihat pemain. */
     private fun log(message: String) {
@@ -310,7 +204,8 @@ object StarlingOverlay {
     fun detach() {
         editorHandler?.removeCallbacksAndMessages(null)
         editorHandler = null
-        dismissEditor()
+        editorOpenedCallback = null
+        editorClosedCallback = null
         editorShown = false
         CallbackBridge.sink = null
         StarlingInput.bridge = null

@@ -1,8 +1,11 @@
 package com.israadev.nuxlauncher.core.horizon
 
 import android.content.Context
+import com.israadev.nuxlauncher.core.controls.ControlLayoutIO
 import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
+import com.israadev.nuxlauncher.core.controls.ControlLimits
 import com.israadev.nuxlauncher.core.controls.ControlLook
+import com.israadev.nuxlauncher.core.controls.ControlPresetManager
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
 import com.israadev.nuxlauncher.core.crash.LauncherLog
@@ -12,6 +15,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -35,6 +39,11 @@ import kotlin.math.sqrt
  *   dan langkahnya ditulis ke `amber-macros.json` (lihat [RustMacros]). Kombo tombol tetap tombol biasa.
  * - Geser dari tombol serang/pakai/lompat hanya ikut memutar kamera bila pilihan itu menyala di Pengaturan Amber.
  *
+ * Tombol diedit di editor mesin ("Edit tombol" di sidebar, atau menu mesin): saat kembali ke launcher atau di PLAY berikutnya
+ * posisi, ukuran, dan kepekatan yang diubah di sana disalin balik ke layout Amber ([pull]), lewat catatan apa yang dikirim
+ * ke mesin (`amber-layout-applied.json`). Yang disalin hanya geometri tombol yang sudah ada; tombol baru atau yang dihapus di
+ * mesin, ganti tombol, dan label tidak ikut (layout Amber tetap sumbernya).
+ *
  * Hanya kunci yang diperlukan yang ditulis; kunci lain di berkas itu (sensitivitas, giroskop, dan seterusnya)
  * dibiarkan. Berkas aslinya disalin dulu ke `horizon-touch.amber-backup.json` dan dipulihkan saat pilihan ini
  * dimatikan. Tidak ada pekerjaan selain satu kali tulis berkas kecil per PLAY, dan setiap kegagalan hanya dicatat
@@ -46,6 +55,22 @@ object RustTouchLayout {
     private const val TOUCH_FILE = "horizon-touch.json"
     private const val BACKUP_FILE = "horizon-touch.amber-backup.json"
     private const val TEMP_FILE = "horizon-touch.amber-tmp"
+
+    /** Catatan apa yang dikirim ke mesin (per tombol: nilai di mesin dan nilai di Amber), dasar [pull]. */
+    private const val LAYOUT_RECORD = "amber-layout-applied.json"
+
+    /** Satu kali jalan: [sync] (PLAY) dan [pull] (kembali ke launcher) bisa datang dari dua thread. */
+    private val lock = Any()
+
+    // Selisih terkecil yang dianggap diubah pemain: berkas mesin dibulatkan tiga angka, jadi di bawah ini hanya derau.
+    private const val POS_EPS = 0.0015
+    private const val RATIO_EPS = 0.003
+
+    // Bagian tombol di catatan: utuh, separuh atas/bawah widget gulir, dan joystick.
+    private const val PART_WHOLE = 0
+    private const val PART_UP = 1
+    private const val PART_DOWN = 2
+    private const val PART_JOY = 3
 
     private const val CONTROLS = 14 // jumlah kontrol bawaan mesin (enum Control)
     private const val MOVE = 0 // indeks kontrol gerak (joystick) di mesin
@@ -93,7 +118,9 @@ object RustTouchLayout {
         val inGame: Boolean,
         val inMenu: Boolean,
         val tint: Int = 0,
-        val vis: Float = 1f
+        val vis: Float = 1f,
+        /** Id tombol Amber asalnya, untuk menyalin hasil edit di mesin ke tombol yang sama ([pull]). */
+        val amberId: String = ""
     )
 
     private class Btn(
@@ -111,7 +138,10 @@ object RustTouchLayout {
         val macroId: String = "",
         val macro: RustMacros.Def? = null,
         val tint: Int = 0,
-        val vis: Float = 1f
+        val vis: Float = 1f,
+        /** Id tombol Amber asalnya ([pull]) dan bagiannya (utuh, atau separuh widget gulir). */
+        val amberId: String = "",
+        val part: Int = PART_WHOLE
     )
 
     private class Plan(val joy: Joy?, val buttons: List<Btn>, val scale: Float) {
@@ -130,6 +160,7 @@ object RustTouchLayout {
      * untuk mesin tanpa pemutar makro Amber (Starling): tombol makro dilewati dan `amber-macros.json` tidak ditulis.
      * [amberMenu] = true untuk mesin dengan sidebar Amber (Starling, patch amber5/0007): tombol MENU Amber mengirim token
      * `amber.menu` (membuka sidebar di dalam mesin), bukan Esc.
+     * [presetId] = id preset yang tombolnya ada di [layout] (null = layout global): hasil edit di mesin disalin balik ke sana.
      */
     fun sync(
         context: Context,
@@ -137,10 +168,11 @@ object RustTouchLayout {
         layout: List<CustomControlButton>? = null,
         engineDir: File? = null,
         macros: Boolean = true,
-        amberMenu: Boolean = false
+        amberMenu: Boolean = false,
+        presetId: String? = null
     ) {
         try {
-            apply(context.applicationContext, enabled, layout, engineDir, macros, amberMenu)
+            synchronized(lock) { apply(context.applicationContext, enabled, layout, engineDir, macros, amberMenu, presetId) }
         } catch (e: Throwable) {
             LauncherLog.w(TAG, "Tata letak kontrol Amber tidak bisa diterapkan ke mesin Rust: ${e.message}", e)
         }
@@ -152,18 +184,19 @@ object RustTouchLayout {
         layout: List<CustomControlButton>?,
         engineDir: File?,
         macros: Boolean,
-        amberMenu: Boolean
+        amberMenu: Boolean,
+        presetId: String?
     ) {
         val home = engineDir ?: StarlingEngine.engineHome(context)
         val config = readObject(File(home, CONFIG_FILE))
-        val profile = config?.optInt("profile", 0) ?: 0
-        val dir = if (profile > 0) File(home, "profiles/profile-$profile") else home
+        val dir = touchDir(home, config)
         if (!dir.isDirectory && (!enabled || !dir.mkdirs())) return
 
         val touch = File(dir, TOUCH_FILE)
         val backup = File(dir, BACKUP_FILE)
         if (!enabled) {
             File(dir, RustMacros.FILE).delete()
+            File(dir, LAYOUT_RECORD).delete()
             restore(touch, backup)
             return
         }
@@ -187,8 +220,14 @@ object RustTouchLayout {
         if (macros) writeMacros(dir, plan.macros)
         val json = build(readObject(touch) ?: JSONObject(), plan)
         val text = json.toString(2)
-        if (touch.isFile && touch.readText() == text) return
-        writeAtomic(touch, text)
+        if (!(touch.isFile && touch.readText() == text)) writeAtomic(touch, text)
+        writeRecord(dir, plan, json, heightDp, presetId, buttons)
+    }
+
+    /** Folder data yang dibaca mesin: folder profil aktif (android-launcher.json) bila ada, selain itu folder utama. */
+    private fun touchDir(home: File, config: JSONObject?): File {
+        val profile = config?.optInt("profile", 0) ?: 0
+        return if (profile > 0) File(home, "profiles/profile-$profile") else home
     }
 
     /** Langkah makro untuk pemutar makro di mesin; tanpa makro, berkasnya dihapus. Ditulis hanya bila isinya berubah. */
@@ -215,6 +254,372 @@ object RustTouchLayout {
         }
         backup.delete()
     }
+
+    // ---- salin balik: editor mesin -> layout Amber ----
+
+    /**
+     * Satu tombol di catatan [LAYOUT_RECORD]: [e] = penempatan di tiga mode mesin (pusat x, pusat y, ukuran, rasio lebar,
+     * rasio tinggi, kepekatan; editor mesin hanya mengubah mode yang sedang aktif, jadi tiap mode dicatat sendiri) dan
+     * [a] = tombol Amber saat itu (xPercent, yPercent, lebar dp, tinggi dp, kepekatan). [index] =
+     * urutan di `custom_buttons` mesin (-1 untuk joystick), [sig] = tombol dan label yang ditulis (untuk mengenali tombol
+     * yang sama bila urutannya bergeser).
+     */
+    private class Rec(
+        val id: String,
+        val part: Int,
+        val index: Int,
+        val sig: String,
+        val e: List<DoubleArray>,
+        val a: DoubleArray
+    )
+
+    /** Satu tombol mesin yang berubah: nilai sekarang [now] dan catatannya [base] untuk mode yang sama. */
+    private class Change(val rec: Rec, val now: DoubleArray, val base: DoubleArray)
+
+    private fun signatureOf(c: JSONObject): String =
+        listOf(c.optString("key"), c.optString("second_key"), c.optString("third_key"), c.optString("custom_label"))
+            .joinToString("\u0001")
+
+    /** Pusat x, pusat y, ukuran, rasio lebar, rasio tinggi, dan kepekatan satu penempatan; null bila ada yang tidak terbaca. */
+    private fun placeValues(p: JSONObject?): DoubleArray? {
+        if (p == null) return null
+        val c = p.optJSONArray("center") ?: return null
+        if (c.length() < 2) return null
+        val v = doubleArrayOf(
+            c.optDouble(0), c.optDouble(1), p.optDouble("size"),
+            p.optDouble("width_ratio", 1.0), p.optDouble("height_ratio", 1.0), p.optDouble("opacity")
+        )
+        for (x in v) if (x.isNaN() || x.isInfinite()) return null
+        return v
+    }
+
+    /** Penempatan di tiga mode (baris `layouts` tombol atau slot joystick); mode yang tidak terbaca memakai mode pertama. */
+    private fun placeRows(rows: List<JSONObject?>): List<DoubleArray>? {
+        val first = placeValues(rows.getOrNull(0)) ?: return null
+        val out = ArrayList<DoubleArray>(3)
+        out.add(first)
+        for (m in 1 until 3) out.add(placeValues(rows.getOrNull(m)) ?: first)
+        return out
+    }
+
+    private fun numbers(v: DoubleArray): JSONArray {
+        val out = JSONArray()
+        for (x in v) out.put(if (x.isNaN() || x.isInfinite()) 0.0 else x)
+        return out
+    }
+
+    private fun amberValues(b: CustomControlButton): DoubleArray =
+        doubleArrayOf(b.xPercent.toDouble(), b.yPercent.toDouble(), b.widthDp.toDouble(), b.heightDp.toDouble(), b.opacity.toDouble())
+
+    private fun entryJson(id: String, part: Int, index: Int, sig: String, e: List<DoubleArray>, a: DoubleArray): JSONObject {
+        val rows = JSONArray()
+        for (row in e) rows.put(numbers(row))
+        return JSONObject()
+            .put("id", id)
+            .put("part", part)
+            .put("i", index)
+            .put("sig", sig)
+            .put("e", rows)
+            .put("a", numbers(a))
+    }
+
+    private fun readRec(o: JSONObject): Rec? {
+        val id = o.optString("id", "")
+        val e = o.optJSONArray("e")
+        val a = o.optJSONArray("a")
+        if (id.isEmpty() || e == null || a == null || e.length() != 3 || a.length() != 5) return null
+        val ev = ArrayList<DoubleArray>(3)
+        for (m in 0 until 3) {
+            val row = e.optJSONArray(m) ?: return null
+            if (row.length() != 6) return null
+            val v = DoubleArray(6) { row.optDouble(it) }
+            for (x in v) if (x.isNaN()) return null
+            ev.add(v)
+        }
+        val av = DoubleArray(5) { a.optDouble(it) }
+        for (x in av) if (x.isNaN()) return null
+        return Rec(id, o.optInt("part", PART_WHOLE), o.optInt("i", -1), o.optString("sig", ""), ev, av)
+    }
+
+    /**
+     * Mencatat apa yang baru dikirim ke mesin: untuk tiap tombol nilainya di berkas mesin dan di Amber. Dengan catatan ini
+     * [pull] tahu tombol mana yang diubah pemain di editor mesin, dan tombol mana yang diubah di Amber sesudahnya.
+     */
+    private fun writeRecord(
+        dir: File,
+        plan: Plan,
+        json: JSONObject,
+        heightDp: Float,
+        presetId: String?,
+        source: List<CustomControlButton>
+    ) {
+        val byId = HashMap<String, CustomControlButton>()
+        for (b in source) byId[b.id] = b
+        val out = JSONObject()
+            .put("v", 1)
+            .put("height", heightDp.toDouble())
+            .put("preset", presetId.orEmpty())
+            .put("count", plan.buttons.size)
+        val joy = plan.joy
+        if (joy != null) {
+            val b = byId[joy.amberId]
+            val layouts = json.optJSONArray("layouts")
+            val rows = placeRows((0 until 3).map { layouts?.optJSONArray(it)?.optJSONObject(MOVE) })
+            if (b != null && rows != null) out.put("joy", entryJson(joy.amberId, PART_JOY, -1, "", rows, amberValues(b)))
+        }
+        val customs = json.optJSONArray("custom_buttons")
+        val list = JSONArray()
+        for ((i, btn) in plan.buttons.withIndex()) {
+            val b = byId[btn.amberId] ?: continue
+            val c = customs?.optJSONObject(i) ?: continue
+            val l = c.optJSONArray("layouts")
+            val rows = placeRows((0 until 3).map { l?.optJSONObject(it) }) ?: continue
+            list.put(entryJson(btn.amberId, btn.part, i, signatureOf(c), rows, amberValues(b)))
+        }
+        out.put("buttons", list)
+        val file = File(dir, LAYOUT_RECORD)
+        val text = out.toString()
+        if (file.isFile && file.readText() == text) return
+        writeAtomic(file, text)
+    }
+
+    /**
+     * Menyalin hasil edit tombol di editor mesin ("Edit tombol" di sidebar Rust) ke layout Amber: posisi, ukuran, dan
+     * kepekatan tombol (juga joystick dan widget gulir) yang berubah sejak tata letak Amber dikirim ke mesin. Dipanggil saat
+     * kembali ke launcher dan tepat sebelum [sync] di PLAY berikutnya (kalau tidak, [sync] menimpa hasil editnya).
+     *
+     * Layout yang disalin: preset kontrol instance bila itu yang dikirim, selain itu layout global. Tombol yang di Amber juga
+     * berubah sejak dikirim tidak disentuh (Amber menang, lalu [sync] mengirimnya ke mesin). Tombol baru atau yang dihapus di
+     * mesin, ganti tombol, label, tombol tahan, dan makro tidak ikut disalin. Tidak pernah melempar; tanpa catatan
+     * ([LAYOUT_RECORD]) tidak melakukan apa pun. Panggil dari thread latar.
+     */
+    fun pull(context: Context, engineDir: File? = null) {
+        try {
+            synchronized(lock) { pullNow(context.applicationContext, engineDir) }
+        } catch (e: Throwable) {
+            LauncherLog.w(TAG, "Hasil edit tombol di mesin Rust tidak bisa disalin ke Amber: ${e.message}", e)
+        }
+    }
+
+    private fun pullNow(context: Context, engineDir: File?) {
+        val home = engineDir ?: StarlingEngine.engineHome(context)
+        val dir = touchDir(home, readObject(File(home, CONFIG_FILE)))
+        val record = readObject(File(dir, LAYOUT_RECORD)) ?: return
+        val engine = readObject(File(dir, TOUCH_FILE)) ?: return
+        if (engine.optString("control_style") != "goy-control") return
+        val height = record.optDouble("height", 0.0)
+        if (!(height >= 1.0)) return
+        val presetId = record.optString("preset", "")
+
+        val recs = ArrayList<Rec>()
+        record.optJSONObject("joy")?.let { readRec(it) }?.let { recs.add(it) }
+        val saved = record.optJSONArray("buttons")
+        if (saved != null) {
+            for (i in 0 until saved.length()) saved.optJSONObject(i)?.let { readRec(it) }?.let { recs.add(it) }
+        }
+        if (recs.isEmpty()) return
+
+        // Tombol mesin yang sama dengan tiap catatan (urutannya bisa bergeser bila pemain menghapus tombol).
+        val customs = engine.optJSONArray("custom_buttons") ?: JSONArray()
+        val matched = matchButtons(recs, customs, record.optInt("count", -1))
+        val layouts = engine.optJSONArray("layouts")
+
+        // Nilai sekarang di mesin; tiga mode punya penempatan sendiri, dipakai yang berbeda dari catatan.
+        val changed = LinkedHashMap<String, MutableList<Change>>()
+        val newE = HashMap<Rec, List<DoubleArray>>()
+        for (r in recs) {
+            val rows = ArrayList<JSONObject?>()
+            if (r.part == PART_JOY) {
+                for (m in 0 until 3) rows.add(layouts?.optJSONArray(m)?.optJSONObject(MOVE))
+            } else {
+                val j = matched[r] ?: continue
+                val l = customs.optJSONObject(j)?.optJSONArray("layouts")
+                for (m in 0 until 3) rows.add(l?.optJSONObject(m))
+            }
+            // Tiap mode dibandingkan dengan catatannya sendiri; yang pertama berubah dipakai.
+            var found: Change? = null
+            val current = ArrayList<DoubleArray>(3)
+            for (m in 0 until 3) {
+                val v = placeValues(rows[m])
+                current.add(v ?: r.e[m])
+                if (found == null && v != null && differs(r.e[m], v)) found = Change(r, v, r.e[m])
+            }
+            if (found != null) {
+                changed.getOrPut(r.id) { ArrayList() }.add(found)
+                newE[r] = current
+            }
+        }
+        if (changed.isEmpty()) return
+
+        val presets = ControlPresetManager.dir(context)
+        val list: List<CustomControlButton> = if (presetId.isNotBlank()) {
+            ControlPresetManager.read(presets, presetId) ?: return
+        } else {
+            ControlLayoutManager.init(context)
+            ControlLayoutManager.buttons.value
+        }
+        if (list.isEmpty()) return
+        val current = HashMap<String, CustomControlButton>()
+        for (b in list) current[b.id] = b
+
+        val updated = HashMap<String, CustomControlButton>()
+        val newA = HashMap<String, DoubleArray>()
+        val taken = HashSet<Rec>()
+        for ((id, group) in changed) {
+            val cur = current[id] ?: continue
+            // Diubah juga di Amber sejak dikirim: Amber menang.
+            if (amberChanged(cur, group[0].rec.a)) continue
+            val next = amberFrom(cur, group, height)
+            for (c in group) taken.add(c.rec)
+            newA[id] = amberValues(next)
+            if (next != cur) updated[id] = next
+        }
+        if (taken.isEmpty()) return
+
+        if (updated.isNotEmpty()) {
+            val result = ArrayList<CustomControlButton>(list.size)
+            for (b in list) result.add(updated[b.id] ?: b)
+            val ok = if (presetId.isNotBlank()) {
+                ControlPresetManager.overwrite(presets, presetId, ControlLayoutIO.toJson(result))
+            } else {
+                ControlLayoutManager.saveButtons(context, result)
+                true
+            }
+            if (!ok) {
+                LauncherLog.w(TAG, "Layout Amber tidak bisa disimpan; hasil edit di mesin tidak disalin", null)
+                return
+            }
+        }
+
+        // Catatan ikut diperbarui: yang baru disalin sekarang dianggap sudah sama di mesin dan Amber.
+        val out = JSONObject()
+            .put("v", 1)
+            .put("height", height)
+            .put("preset", presetId)
+            .put("count", record.optInt("count", -1))
+        val buttons = JSONArray()
+        for (r in recs) {
+            val entry = entryJson(r.id, r.part, r.index, r.sig, if (taken.contains(r)) newE[r] ?: r.e else r.e, newA[r.id] ?: r.a)
+            if (r.part == PART_JOY) out.put("joy", entry) else buttons.put(entry)
+        }
+        out.put("buttons", buttons)
+        writeAtomic(File(dir, LAYOUT_RECORD), out.toString())
+        LauncherLog.i(TAG, "Hasil edit di editor mesin disalin ke layout Amber: ${updated.size} tombol")
+    }
+
+    /**
+     * Tombol mesin (indeks di `custom_buttons`) untuk tiap catatan tombol. Urutan: yang tombol-dan-labelnya sama di urutan yang
+     * sama, lalu yang sama di mana saja, lalu (hanya bila jumlah tombol tidak berubah) yang di urutan yang sama walau
+     * tombolnya diganti di editor. Catatan tanpa pasangan (tombolnya dihapus di mesin) tidak ada di hasil.
+     */
+    private fun matchButtons(recs: List<Rec>, customs: JSONArray, pushedCount: Int): Map<Rec, Int> {
+        val n = customs.length()
+        val sigs = ArrayList<String?>(n)
+        for (i in 0 until n) sigs.add(customs.optJSONObject(i)?.let { signatureOf(it) })
+        val used = BooleanArray(n)
+        val out = HashMap<Rec, Int>()
+        val buttons = recs.filter { it.part != PART_JOY }
+        for (r in buttons) {
+            if (r.index in 0 until n && !used[r.index] && sigs[r.index] == r.sig) {
+                out[r] = r.index
+                used[r.index] = true
+            }
+        }
+        for (r in buttons) {
+            if (out.containsKey(r)) continue
+            var found = -1
+            for (i in 0 until n) {
+                if (!used[i] && sigs[i] == r.sig) {
+                    found = i
+                    break
+                }
+            }
+            if (found >= 0) {
+                out[r] = found
+                used[found] = true
+            }
+        }
+        if (pushedCount == n) {
+            for (r in buttons) {
+                if (out.containsKey(r)) continue
+                if (r.index in 0 until n && !used[r.index] && sigs[r.index] != null) {
+                    out[r] = r.index
+                    used[r.index] = true
+                }
+            }
+        }
+        return out
+    }
+
+    private fun moved(e: DoubleArray, n: DoubleArray): Boolean = abs(n[0] - e[0]) > POS_EPS || abs(n[1] - e[1]) > POS_EPS
+
+    private fun sized(e: DoubleArray, n: DoubleArray): Boolean =
+        abs(n[2] - e[2]) > POS_EPS || abs(n[3] - e[3]) > RATIO_EPS || abs(n[4] - e[4]) > RATIO_EPS
+
+    private fun faded(e: DoubleArray, n: DoubleArray): Boolean = abs(n[5] - e[5]) > RATIO_EPS
+
+    private fun differs(e: DoubleArray, n: DoubleArray): Boolean = moved(e, n) || sized(e, n) || faded(e, n)
+
+    /** Tombol Amber ini berbeda dari saat dikirim ke mesin (diubah di editor Amber sesudahnya). */
+    private fun amberChanged(b: CustomControlButton, a: DoubleArray): Boolean =
+        abs(b.xPercent - a[0]) > 0.05 || abs(b.yPercent - a[1]) > 0.05 ||
+            abs(b.widthDp - a[2]) > 0.5 || abs(b.heightDp - a[3]) > 0.5 || abs(b.opacity - a[4]) > 0.005
+
+    /**
+     * Tombol Amber [cur] dengan geometri dari hasil edit di mesin: kebalikan [placeOf]. Hanya bagian yang berubah yang
+     * diganti (posisi, ukuran, kepekatan), supaya bagian lain tidak bergeser oleh pembulatan. Widget gulir yang dibagi dua
+     * di mesin: separuh yang digeser menentukan pusat widget, dan tingginya dua kali tinggi separuh; bila kedua separuh
+     * berubah, hasilnya dirata-rata.
+     */
+    private fun amberFrom(cur: CustomControlButton, group: List<Change>, height: Double): CustomControlButton {
+        val xs = ArrayList<Double>()
+        val ys = ArrayList<Double>()
+        val ws = ArrayList<Double>()
+        val hs = ArrayList<Double>()
+        val os = ArrayList<Double>()
+        val quarter = cur.heightDp / 4.0 / height * 100.0
+        for (change in group) {
+            val r = change.rec
+            val n = change.now
+            val base = change.base
+            if (moved(base, n)) {
+                xs.add(n[0] * 100.0)
+                ys.add(n[1] * 100.0 + (if (r.part == PART_UP) quarter else if (r.part == PART_DOWN) -quarter else 0.0))
+            }
+            if (sized(base, n)) {
+                if (r.part == PART_JOY) {
+                    val d = n[2] * (n[3] + n[4]) / 2.0 * height
+                    ws.add(d)
+                    hs.add(d)
+                } else {
+                    ws.add(n[2] * n[3] * height)
+                    hs.add(n[2] * n[4] * height * (if (r.part == PART_UP || r.part == PART_DOWN) 2.0 else 1.0))
+                }
+            }
+            if (faded(base, n)) os.add(n[5])
+        }
+        var b = cur
+        if (xs.isNotEmpty()) b = b.copy(xPercent = percentOf(mean(xs)), yPercent = percentOf(mean(ys)))
+        if (ws.isNotEmpty()) {
+            val joy = cur.isJoystick
+            val w = mean(ws).roundToInt()
+                .coerceIn(if (joy) ControlLimits.MIN_JOYSTICK_DP else ControlLimits.MIN_SIZE_DP, if (joy) ControlLimits.MAX_JOYSTICK_DP else ControlLimits.MAX_WIDTH_DP)
+            val h = mean(hs).roundToInt()
+                .coerceIn(if (joy) ControlLimits.MIN_JOYSTICK_DP else ControlLimits.MIN_SIZE_DP, if (joy) ControlLimits.MAX_JOYSTICK_DP else ControlLimits.MAX_HEIGHT_DP)
+            b = b.copy(widthDp = w, heightDp = h)
+        }
+        if (os.isNotEmpty()) {
+            val o = (Math.round(mean(os).coerceIn(0.0, 1.0) * 100.0) / 100.0).toFloat()
+            // Tombol sistem (menu, FPS, keyboard) tidak boleh hilang dari layar.
+            b = b.copy(opacity = if (cur.isSystem) max(o, ControlLimits.MIN_SAFE_OPACITY) else o)
+        }
+        return b
+    }
+
+    private fun mean(v: List<Double>): Double = v.sum() / v.size
+
+    /** Persen layar dibulatkan ke sepersepuluh, di dalam 0..100. */
+    private fun percentOf(v: Double): Float = (Math.round(v.coerceIn(0.0, 100.0) * 10.0) / 10.0).toFloat()
 
     // ---- terjemahan tata letak ----
 
@@ -246,7 +651,7 @@ object RustTouchLayout {
                 if (joy == null) {
                     joy = Joy(
                         placeOf(b.xPercent, b.yPercent, b.widthDp.toFloat(), b.heightDp.toFloat(), heightDp),
-                        k, b.autoSprint, inGame, inMenu, tintOf(b), visOf(b)
+                        k, b.autoSprint, inGame, inMenu, tintOf(b), visOf(b), b.id
                     )
                 }
                 continue
@@ -256,8 +661,8 @@ object RustTouchLayout {
                 val halfH = b.heightDp / 2f
                 val up = placeOf(b.xPercent, b.yPercent - quarter(b, heightDp), b.widthDp.toFloat(), halfH, heightDp)
                 val down = placeOf(b.xPercent, b.yPercent + quarter(b, heightDp), b.widthDp.toFloat(), halfH, heightDp)
-                add(Btn("UP", listOf("mouse.scroll.up"), up, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b)))
-                add(Btn("DN", listOf("mouse.scroll.down"), down, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b)))
+                add(Btn("UP", listOf("mouse.scroll.up"), up, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b), amberId = b.id, part = PART_UP))
+                add(Btn("DN", listOf("mouse.scroll.down"), down, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b), amberId = b.id, part = PART_DOWN))
                 continue
             }
 
@@ -296,7 +701,8 @@ object RustTouchLayout {
             macroId = if (macro != null) b.id else "",
             macro = macro,
             tint = tintOf(b),
-            vis = visOf(b)
+            vis = visOf(b),
+            amberId = b.id
         )
     }
 

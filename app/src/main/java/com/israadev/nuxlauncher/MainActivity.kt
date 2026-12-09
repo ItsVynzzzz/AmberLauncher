@@ -221,8 +221,11 @@ class MainActivity : ComponentActivity() {
         bgExecutor.execute { try { SettingsManager.syncFromDisk() } catch (_: Throwable) {} }
         // Sensitivitas, ukuran tombol, dan pilihan lain yang pemain ubah dari sidebar Rust di dalam game: ambil ke Amber
         // (RustControlSync menyaring sendiri: hanya jalan bila "Kontrol Amber" menyala, tidak pernah melempar).
+        // Posisi, ukuran, dan kepekatan tombol yang diubah di editor mesin ("Edit tombol") ikut disalin ke layout Amber
+        // (RustTouchLayout.pull: tanpa catatan dari PLAY sebelumnya tidak melakukan apa pun, tidak pernah melempar).
         bgExecutor.execute {
             try { SettingsManager.syncFromDisk() } catch (_: Throwable) {}
+            com.israadev.nuxlauncher.core.horizon.RustTouchLayout.pull(appCtx)
             com.israadev.nuxlauncher.core.horizon.RustControlSync.sync(appCtx, push = false)
         }
         // Muat ulang instance hanya bila izin penyimpanan baru saja berubah (bukan tiap kali

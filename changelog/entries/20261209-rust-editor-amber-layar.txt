@@ -1,0 +1,25 @@
+# judul: Rust: editor tombol Amber jadi layar sendiri, hasil edit pasti tersimpan
+[id]
+~ "Edit tombol" di sidebar Rust (Kontrol Amber) kini membuka editor Amber sebagai layar sendiri, bukan jendela tambahan di atas game. Tombol Kembali, fokus, dan simpan jadi stabil.
++ Posisi, ukuran, dan transparansi tombol yang diubah di editor bawaan mesin (bila terbuka) kini otomatis disalin ke layout Amber saat kembali ke launcher atau PLAY berikutnya.
+[en]
+~ "Edit buttons" in the Rust sidebar (Amber controls) now opens the Amber editor as its own screen instead of a window over the game. The Back button, focus and saving are now stable.
++ Button position, size and opacity changed in the engine's built-in editor (when it opens) are now copied to the Amber layout automatically when you return to the launcher or on the next PLAY.
+[es]
+~ "Editar botones" en la barra lateral de Rust (controles de Amber) ahora abre el editor de Amber como pantalla propia en lugar de una ventana sobre el juego. El botón Atrás, el foco y el guardado ahora son estables.
++ La posición, el tamaño y la opacidad de los botones cambiados en el editor integrado del motor (cuando se abre) ahora se copian solos al diseño de Amber al volver al launcher o en el siguiente PLAY.
+[fil]
+~ Ang "I-edit ang mga button" sa sidebar ng Rust (Amber controls) ay nagbubukas na ng Amber editor bilang sariling screen sa halip na window sa ibabaw ng laro. Stable na ang Back button, focus, at pag-save.
++ Awtomatikong kinokopya sa Amber layout ang posisyon, laki, at opacity ng mga button na binago sa built-in editor ng engine (kapag nabuksan) kapag bumalik ka sa launcher o sa susunod na PLAY.
+[pt]
+~ "Editar botões" na barra lateral do Rust (controles do Amber) agora abre o editor do Amber como tela própria em vez de uma janela sobre o jogo. O botão Voltar, o foco e o salvamento agora são estáveis.
++ A posição, o tamanho e a opacidade dos botões alterados no editor integrado do motor (quando ele abre) agora são copiados sozinhos para o layout do Amber ao voltar ao launcher ou no próximo PLAY.
+[th]
+~ "แก้ไขปุ่ม" ในแถบด้านข้างของ Rust (การควบคุมของ Amber) เปิดตัวแก้ไขของ Amber เป็นหน้าจอของตัวเองแล้ว ไม่ใช่หน้าต่างซ้อนบนเกม ปุ่มย้อนกลับ โฟกัส และการบันทึกจึงเสถียรขึ้น
++ ตำแหน่ง ขนาด และความโปร่งใสของปุ่มที่เปลี่ยนในตัวแก้ไขในตัวของเอนจิน (เมื่อเปิดขึ้น) จะถูกคัดลอกไปยังเลย์เอาต์ของ Amber อัตโนมัติเมื่อกลับมาที่ตัวเปิดเกมหรือเมื่อกดเล่นครั้งถัดไป
+[vi]
+~ "Sửa nút" trong thanh bên Rust (điều khiển Amber) giờ mở trình chỉnh Amber thành màn hình riêng thay vì cửa sổ nằm trên game. Nút Quay lại, tiêu điểm và việc lưu giờ ổn định.
++ Vị trí, kích thước và độ trong suốt của nút đã đổi trong trình chỉnh tích hợp của engine (khi nó mở) được tự động chép sang bố cục Amber khi bạn quay lại launcher hoặc ở lần PLAY tiếp theo.
+[zh]
+~ Rust 侧边栏（Amber 控制）中的“编辑按钮”现在把 Amber 编辑器作为独立界面打开，而不是游戏上方的窗口。返回键、焦点和保存现在更稳定。
++ 在引擎内置编辑器（打开时）中更改的按钮位置、大小和不透明度，会在返回启动器或下次点击开始游戏时自动复制到 Amber 布局。

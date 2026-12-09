@@ -1,0 +1,5 @@
+# judul: Sambutan Natal lebih meriah
+[id]
+~ Sambutan Natal lebih meriah: sapaan muncul huruf demi huruf di bawah lampu dan bola gantung, lalu hadiah terbuka dengan bintang dan konfeti.
+[en]
+~ The Christmas welcome is more festive: the greeting appears letter by letter under string lights and hanging baubles, then a gift opens with a star and confetti.

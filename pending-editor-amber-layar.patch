@@ -1,0 +1,1053 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index af1d46c1fcf977ccf28377f45c16262e5a656514..1a98f1e3e98eef4a692999bb61f3eb146c98f1ad 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -210,6 +210,17 @@
+                 android:name="android.app.func_name"
+                 android:value="starling_on_create" />
+         </activity>
++        <!--
++            Editor kontrol Amber untuk game Rust ("Edit tombol" di sidebar). Proses :rust, satu proses dengan mesin, supaya
++            mesin bisa dikabari langsung; latar tembus pandang supaya game tetap terlihat di belakang editor.
++        -->
++        <activity
++            android:name=".starling.RustEditorActivity"
++            android:exported="false"
++            android:process=":rust"
++            android:screenOrientation="sensorLandscape"
++            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|navigation|uiMode|smallestScreenSize|density|fontScale|locale|layoutDirection"
++            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+         <!-- Memulai ulang game di proses baru (mis. setelah penyiapan pertama): kelas ini menunggu proses game berakhir. -->
+         <activity
+             android:name="dev.horizon.android.LauncherActivity"
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt
+index a6bb85a71ed18e10d9b8d1257b326a194f3b81aa..d0440dabcf4ff054c9674f54c3d7e15cf2266a1e 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/MainActivity.kt
+@@ -221,8 +221,11 @@ class MainActivity : ComponentActivity() {
+         bgExecutor.execute { try { SettingsManager.syncFromDisk() } catch (_: Throwable) {} }
+         // Sensitivitas, ukuran tombol, dan pilihan lain yang pemain ubah dari sidebar Rust di dalam game: ambil ke Amber
+         // (RustControlSync menyaring sendiri: hanya jalan bila "Kontrol Amber" menyala, tidak pernah melempar).
++        // Posisi, ukuran, dan kepekatan tombol yang diubah di editor mesin ("Edit tombol") ikut disalin ke layout Amber
++        // (RustTouchLayout.pull: tanpa catatan dari PLAY sebelumnya tidak melakukan apa pun, tidak pernah melempar).
+         bgExecutor.execute {
+             try { SettingsManager.syncFromDisk() } catch (_: Throwable) {}
++            com.israadev.nuxlauncher.core.horizon.RustTouchLayout.pull(appCtx)
+             com.israadev.nuxlauncher.core.horizon.RustControlSync.sync(appCtx, push = false)
+         }
+         // Muat ulang instance hanya bila izin penyimpanan baru saja berubah (bukan tiap kali
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt
+index 1fcfe413ac605e5fbe652122e3204bdaaeb77a78..78e127a2b2fee3b63ceed8e921164372faeffa19 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt
+@@ -1,8 +1,11 @@
+ package com.israadev.nuxlauncher.core.horizon
+ 
+ import android.content.Context
++import com.israadev.nuxlauncher.core.controls.ControlLayoutIO
+ import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
++import com.israadev.nuxlauncher.core.controls.ControlLimits
+ import com.israadev.nuxlauncher.core.controls.ControlLook
++import com.israadev.nuxlauncher.core.controls.ControlPresetManager
+ import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+ import com.israadev.nuxlauncher.core.crash.LauncherLog
+@@ -12,6 +15,7 @@ import org.json.JSONArray
+ import org.json.JSONObject
+ import java.io.File
+ import java.io.IOException
++import kotlin.math.abs
+ import kotlin.math.max
+ import kotlin.math.min
+ import kotlin.math.roundToInt
+@@ -35,6 +39,11 @@ import kotlin.math.sqrt
+  *   dan langkahnya ditulis ke `amber-macros.json` (lihat [RustMacros]). Kombo tombol tetap tombol biasa.
+  * - Geser dari tombol serang/pakai/lompat hanya ikut memutar kamera bila pilihan itu menyala di Pengaturan Amber.
+  *
++ * Tombol diedit di editor mesin ("Edit tombol" di sidebar, atau menu mesin): saat kembali ke launcher atau di PLAY berikutnya
++ * posisi, ukuran, dan kepekatan yang diubah di sana disalin balik ke layout Amber ([pull]), lewat catatan apa yang dikirim
++ * ke mesin (`amber-layout-applied.json`). Yang disalin hanya geometri tombol yang sudah ada; tombol baru atau yang dihapus di
++ * mesin, ganti tombol, dan label tidak ikut (layout Amber tetap sumbernya).
++ *
+  * Hanya kunci yang diperlukan yang ditulis; kunci lain di berkas itu (sensitivitas, giroskop, dan seterusnya)
+  * dibiarkan. Berkas aslinya disalin dulu ke `horizon-touch.amber-backup.json` dan dipulihkan saat pilihan ini
+  * dimatikan. Tidak ada pekerjaan selain satu kali tulis berkas kecil per PLAY, dan setiap kegagalan hanya dicatat
+@@ -47,6 +56,22 @@ object RustTouchLayout {
+     private const val BACKUP_FILE = "horizon-touch.amber-backup.json"
+     private const val TEMP_FILE = "horizon-touch.amber-tmp"
+ 
++    /** Catatan apa yang dikirim ke mesin (per tombol: nilai di mesin dan nilai di Amber), dasar [pull]. */
++    private const val LAYOUT_RECORD = "amber-layout-applied.json"
++
++    /** Satu kali jalan: [sync] (PLAY) dan [pull] (kembali ke launcher) bisa datang dari dua thread. */
++    private val lock = Any()
++
++    // Selisih terkecil yang dianggap diubah pemain: berkas mesin dibulatkan tiga angka, jadi di bawah ini hanya derau.
++    private const val POS_EPS = 0.0015
++    private const val RATIO_EPS = 0.003
++
++    // Bagian tombol di catatan: utuh, separuh atas/bawah widget gulir, dan joystick.
++    private const val PART_WHOLE = 0
++    private const val PART_UP = 1
++    private const val PART_DOWN = 2
++    private const val PART_JOY = 3
++
+     private const val CONTROLS = 14 // jumlah kontrol bawaan mesin (enum Control)
+     private const val MOVE = 0 // indeks kontrol gerak (joystick) di mesin
+     private const val MAX_CUSTOM = 32 // batas tombol kustom mesin
+@@ -93,7 +118,9 @@ object RustTouchLayout {
+         val inGame: Boolean,
+         val inMenu: Boolean,
+         val tint: Int = 0,
+-        val vis: Float = 1f
++        val vis: Float = 1f,
++        /** Id tombol Amber asalnya, untuk menyalin hasil edit di mesin ke tombol yang sama ([pull]). */
++        val amberId: String = ""
+     )
+ 
+     private class Btn(
+@@ -111,7 +138,10 @@ object RustTouchLayout {
+         val macroId: String = "",
+         val macro: RustMacros.Def? = null,
+         val tint: Int = 0,
+-        val vis: Float = 1f
++        val vis: Float = 1f,
++        /** Id tombol Amber asalnya ([pull]) dan bagiannya (utuh, atau separuh widget gulir). */
++        val amberId: String = "",
++        val part: Int = PART_WHOLE
+     )
+ 
+     private class Plan(val joy: Joy?, val buttons: List<Btn>, val scale: Float) {
+@@ -130,6 +160,7 @@ object RustTouchLayout {
+      * untuk mesin tanpa pemutar makro Amber (Starling): tombol makro dilewati dan `amber-macros.json` tidak ditulis.
+      * [amberMenu] = true untuk mesin dengan sidebar Amber (Starling, patch amber5/0007): tombol MENU Amber mengirim token
+      * `amber.menu` (membuka sidebar di dalam mesin), bukan Esc.
++     * [presetId] = id preset yang tombolnya ada di [layout] (null = layout global): hasil edit di mesin disalin balik ke sana.
+      */
+     fun sync(
+         context: Context,
+@@ -137,10 +168,11 @@ object RustTouchLayout {
+         layout: List<CustomControlButton>? = null,
+         engineDir: File? = null,
+         macros: Boolean = true,
+-        amberMenu: Boolean = false
++        amberMenu: Boolean = false,
++        presetId: String? = null
+     ) {
+         try {
+-            apply(context.applicationContext, enabled, layout, engineDir, macros, amberMenu)
++            synchronized(lock) { apply(context.applicationContext, enabled, layout, engineDir, macros, amberMenu, presetId) }
+         } catch (e: Throwable) {
+             LauncherLog.w(TAG, "Tata letak kontrol Amber tidak bisa diterapkan ke mesin Rust: ${e.message}", e)
+         }
+@@ -152,18 +184,19 @@ object RustTouchLayout {
+         layout: List<CustomControlButton>?,
+         engineDir: File?,
+         macros: Boolean,
+-        amberMenu: Boolean
++        amberMenu: Boolean,
++        presetId: String?
+     ) {
+         val home = engineDir ?: StarlingEngine.engineHome(context)
+         val config = readObject(File(home, CONFIG_FILE))
+-        val profile = config?.optInt("profile", 0) ?: 0
+-        val dir = if (profile > 0) File(home, "profiles/profile-$profile") else home
++        val dir = touchDir(home, config)
+         if (!dir.isDirectory && (!enabled || !dir.mkdirs())) return
+ 
+         val touch = File(dir, TOUCH_FILE)
+         val backup = File(dir, BACKUP_FILE)
+         if (!enabled) {
+             File(dir, RustMacros.FILE).delete()
++            File(dir, LAYOUT_RECORD).delete()
+             restore(touch, backup)
+             return
+         }
+@@ -187,8 +220,14 @@ object RustTouchLayout {
+         if (macros) writeMacros(dir, plan.macros)
+         val json = build(readObject(touch) ?: JSONObject(), plan)
+         val text = json.toString(2)
+-        if (touch.isFile && touch.readText() == text) return
+-        writeAtomic(touch, text)
++        if (!(touch.isFile && touch.readText() == text)) writeAtomic(touch, text)
++        writeRecord(dir, plan, json, heightDp, presetId, buttons)
++    }
++
++    /** Folder data yang dibaca mesin: folder profil aktif (android-launcher.json) bila ada, selain itu folder utama. */
++    private fun touchDir(home: File, config: JSONObject?): File {
++        val profile = config?.optInt("profile", 0) ?: 0
++        return if (profile > 0) File(home, "profiles/profile-$profile") else home
+     }
+ 
+     /** Langkah makro untuk pemutar makro di mesin; tanpa makro, berkasnya dihapus. Ditulis hanya bila isinya berubah. */
+@@ -216,6 +255,372 @@ object RustTouchLayout {
+         backup.delete()
+     }
+ 
++    // ---- salin balik: editor mesin -> layout Amber ----
++
++    /**
++     * Satu tombol di catatan [LAYOUT_RECORD]: [e] = penempatan di tiga mode mesin (pusat x, pusat y, ukuran, rasio lebar,
++     * rasio tinggi, kepekatan; editor mesin hanya mengubah mode yang sedang aktif, jadi tiap mode dicatat sendiri) dan
++     * [a] = tombol Amber saat itu (xPercent, yPercent, lebar dp, tinggi dp, kepekatan). [index] =
++     * urutan di `custom_buttons` mesin (-1 untuk joystick), [sig] = tombol dan label yang ditulis (untuk mengenali tombol
++     * yang sama bila urutannya bergeser).
++     */
++    private class Rec(
++        val id: String,
++        val part: Int,
++        val index: Int,
++        val sig: String,
++        val e: List<DoubleArray>,
++        val a: DoubleArray
++    )
++
++    /** Satu tombol mesin yang berubah: nilai sekarang [now] dan catatannya [base] untuk mode yang sama. */
++    private class Change(val rec: Rec, val now: DoubleArray, val base: DoubleArray)
++
++    private fun signatureOf(c: JSONObject): String =
++        listOf(c.optString("key"), c.optString("second_key"), c.optString("third_key"), c.optString("custom_label"))
++            .joinToString("\u0001")
++
++    /** Pusat x, pusat y, ukuran, rasio lebar, rasio tinggi, dan kepekatan satu penempatan; null bila ada yang tidak terbaca. */
++    private fun placeValues(p: JSONObject?): DoubleArray? {
++        if (p == null) return null
++        val c = p.optJSONArray("center") ?: return null
++        if (c.length() < 2) return null
++        val v = doubleArrayOf(
++            c.optDouble(0), c.optDouble(1), p.optDouble("size"),
++            p.optDouble("width_ratio", 1.0), p.optDouble("height_ratio", 1.0), p.optDouble("opacity")
++        )
++        for (x in v) if (x.isNaN() || x.isInfinite()) return null
++        return v
++    }
++
++    /** Penempatan di tiga mode (baris `layouts` tombol atau slot joystick); mode yang tidak terbaca memakai mode pertama. */
++    private fun placeRows(rows: List<JSONObject?>): List<DoubleArray>? {
++        val first = placeValues(rows.getOrNull(0)) ?: return null
++        val out = ArrayList<DoubleArray>(3)
++        out.add(first)
++        for (m in 1 until 3) out.add(placeValues(rows.getOrNull(m)) ?: first)
++        return out
++    }
++
++    private fun numbers(v: DoubleArray): JSONArray {
++        val out = JSONArray()
++        for (x in v) out.put(if (x.isNaN() || x.isInfinite()) 0.0 else x)
++        return out
++    }
++
++    private fun amberValues(b: CustomControlButton): DoubleArray =
++        doubleArrayOf(b.xPercent.toDouble(), b.yPercent.toDouble(), b.widthDp.toDouble(), b.heightDp.toDouble(), b.opacity.toDouble())
++
++    private fun entryJson(id: String, part: Int, index: Int, sig: String, e: List<DoubleArray>, a: DoubleArray): JSONObject {
++        val rows = JSONArray()
++        for (row in e) rows.put(numbers(row))
++        return JSONObject()
++            .put("id", id)
++            .put("part", part)
++            .put("i", index)
++            .put("sig", sig)
++            .put("e", rows)
++            .put("a", numbers(a))
++    }
++
++    private fun readRec(o: JSONObject): Rec? {
++        val id = o.optString("id", "")
++        val e = o.optJSONArray("e")
++        val a = o.optJSONArray("a")
++        if (id.isEmpty() || e == null || a == null || e.length() != 3 || a.length() != 5) return null
++        val ev = ArrayList<DoubleArray>(3)
++        for (m in 0 until 3) {
++            val row = e.optJSONArray(m) ?: return null
++            if (row.length() != 6) return null
++            val v = DoubleArray(6) { row.optDouble(it) }
++            for (x in v) if (x.isNaN()) return null
++            ev.add(v)
++        }
++        val av = DoubleArray(5) { a.optDouble(it) }
++        for (x in av) if (x.isNaN()) return null
++        return Rec(id, o.optInt("part", PART_WHOLE), o.optInt("i", -1), o.optString("sig", ""), ev, av)
++    }
++
++    /**
++     * Mencatat apa yang baru dikirim ke mesin: untuk tiap tombol nilainya di berkas mesin dan di Amber. Dengan catatan ini
++     * [pull] tahu tombol mana yang diubah pemain di editor mesin, dan tombol mana yang diubah di Amber sesudahnya.
++     */
++    private fun writeRecord(
++        dir: File,
++        plan: Plan,
++        json: JSONObject,
++        heightDp: Float,
++        presetId: String?,
++        source: List<CustomControlButton>
++    ) {
++        val byId = HashMap<String, CustomControlButton>()
++        for (b in source) byId[b.id] = b
++        val out = JSONObject()
++            .put("v", 1)
++            .put("height", heightDp.toDouble())
++            .put("preset", presetId.orEmpty())
++            .put("count", plan.buttons.size)
++        val joy = plan.joy
++        if (joy != null) {
++            val b = byId[joy.amberId]
++            val layouts = json.optJSONArray("layouts")
++            val rows = placeRows((0 until 3).map { layouts?.optJSONArray(it)?.optJSONObject(MOVE) })
++            if (b != null && rows != null) out.put("joy", entryJson(joy.amberId, PART_JOY, -1, "", rows, amberValues(b)))
++        }
++        val customs = json.optJSONArray("custom_buttons")
++        val list = JSONArray()
++        for ((i, btn) in plan.buttons.withIndex()) {
++            val b = byId[btn.amberId] ?: continue
++            val c = customs?.optJSONObject(i) ?: continue
++            val l = c.optJSONArray("layouts")
++            val rows = placeRows((0 until 3).map { l?.optJSONObject(it) }) ?: continue
++            list.put(entryJson(btn.amberId, btn.part, i, signatureOf(c), rows, amberValues(b)))
++        }
++        out.put("buttons", list)
++        val file = File(dir, LAYOUT_RECORD)
++        val text = out.toString()
++        if (file.isFile && file.readText() == text) return
++        writeAtomic(file, text)
++    }
++
++    /**
++     * Menyalin hasil edit tombol di editor mesin ("Edit tombol" di sidebar Rust) ke layout Amber: posisi, ukuran, dan
++     * kepekatan tombol (juga joystick dan widget gulir) yang berubah sejak tata letak Amber dikirim ke mesin. Dipanggil saat
++     * kembali ke launcher dan tepat sebelum [sync] di PLAY berikutnya (kalau tidak, [sync] menimpa hasil editnya).
++     *
++     * Layout yang disalin: preset kontrol instance bila itu yang dikirim, selain itu layout global. Tombol yang di Amber juga
++     * berubah sejak dikirim tidak disentuh (Amber menang, lalu [sync] mengirimnya ke mesin). Tombol baru atau yang dihapus di
++     * mesin, ganti tombol, label, tombol tahan, dan makro tidak ikut disalin. Tidak pernah melempar; tanpa catatan
++     * ([LAYOUT_RECORD]) tidak melakukan apa pun. Panggil dari thread latar.
++     */
++    fun pull(context: Context, engineDir: File? = null) {
++        try {
++            synchronized(lock) { pullNow(context.applicationContext, engineDir) }
++        } catch (e: Throwable) {
++            LauncherLog.w(TAG, "Hasil edit tombol di mesin Rust tidak bisa disalin ke Amber: ${e.message}", e)
++        }
++    }
++
++    private fun pullNow(context: Context, engineDir: File?) {
++        val home = engineDir ?: StarlingEngine.engineHome(context)
++        val dir = touchDir(home, readObject(File(home, CONFIG_FILE)))
++        val record = readObject(File(dir, LAYOUT_RECORD)) ?: return
++        val engine = readObject(File(dir, TOUCH_FILE)) ?: return
++        if (engine.optString("control_style") != "goy-control") return
++        val height = record.optDouble("height", 0.0)
++        if (!(height >= 1.0)) return
++        val presetId = record.optString("preset", "")
++
++        val recs = ArrayList<Rec>()
++        record.optJSONObject("joy")?.let { readRec(it) }?.let { recs.add(it) }
++        val saved = record.optJSONArray("buttons")
++        if (saved != null) {
++            for (i in 0 until saved.length()) saved.optJSONObject(i)?.let { readRec(it) }?.let { recs.add(it) }
++        }
++        if (recs.isEmpty()) return
++
++        // Tombol mesin yang sama dengan tiap catatan (urutannya bisa bergeser bila pemain menghapus tombol).
++        val customs = engine.optJSONArray("custom_buttons") ?: JSONArray()
++        val matched = matchButtons(recs, customs, record.optInt("count", -1))
++        val layouts = engine.optJSONArray("layouts")
++
++        // Nilai sekarang di mesin; tiga mode punya penempatan sendiri, dipakai yang berbeda dari catatan.
++        val changed = LinkedHashMap<String, MutableList<Change>>()
++        val newE = HashMap<Rec, List<DoubleArray>>()
++        for (r in recs) {
++            val rows = ArrayList<JSONObject?>()
++            if (r.part == PART_JOY) {
++                for (m in 0 until 3) rows.add(layouts?.optJSONArray(m)?.optJSONObject(MOVE))
++            } else {
++                val j = matched[r] ?: continue
++                val l = customs.optJSONObject(j)?.optJSONArray("layouts")
++                for (m in 0 until 3) rows.add(l?.optJSONObject(m))
++            }
++            // Tiap mode dibandingkan dengan catatannya sendiri; yang pertama berubah dipakai.
++            var found: Change? = null
++            val current = ArrayList<DoubleArray>(3)
++            for (m in 0 until 3) {
++                val v = placeValues(rows[m])
++                current.add(v ?: r.e[m])
++                if (found == null && v != null && differs(r.e[m], v)) found = Change(r, v, r.e[m])
++            }
++            if (found != null) {
++                changed.getOrPut(r.id) { ArrayList() }.add(found)
++                newE[r] = current
++            }
++        }
++        if (changed.isEmpty()) return
++
++        val presets = ControlPresetManager.dir(context)
++        val list: List<CustomControlButton> = if (presetId.isNotBlank()) {
++            ControlPresetManager.read(presets, presetId) ?: return
++        } else {
++            ControlLayoutManager.init(context)
++            ControlLayoutManager.buttons.value
++        }
++        if (list.isEmpty()) return
++        val current = HashMap<String, CustomControlButton>()
++        for (b in list) current[b.id] = b
++
++        val updated = HashMap<String, CustomControlButton>()
++        val newA = HashMap<String, DoubleArray>()
++        val taken = HashSet<Rec>()
++        for ((id, group) in changed) {
++            val cur = current[id] ?: continue
++            // Diubah juga di Amber sejak dikirim: Amber menang.
++            if (amberChanged(cur, group[0].rec.a)) continue
++            val next = amberFrom(cur, group, height)
++            for (c in group) taken.add(c.rec)
++            newA[id] = amberValues(next)
++            if (next != cur) updated[id] = next
++        }
++        if (taken.isEmpty()) return
++
++        if (updated.isNotEmpty()) {
++            val result = ArrayList<CustomControlButton>(list.size)
++            for (b in list) result.add(updated[b.id] ?: b)
++            val ok = if (presetId.isNotBlank()) {
++                ControlPresetManager.overwrite(presets, presetId, ControlLayoutIO.toJson(result))
++            } else {
++                ControlLayoutManager.saveButtons(context, result)
++                true
++            }
++            if (!ok) {
++                LauncherLog.w(TAG, "Layout Amber tidak bisa disimpan; hasil edit di mesin tidak disalin", null)
++                return
++            }
++        }
++
++        // Catatan ikut diperbarui: yang baru disalin sekarang dianggap sudah sama di mesin dan Amber.
++        val out = JSONObject()
++            .put("v", 1)
++            .put("height", height)
++            .put("preset", presetId)
++            .put("count", record.optInt("count", -1))
++        val buttons = JSONArray()
++        for (r in recs) {
++            val entry = entryJson(r.id, r.part, r.index, r.sig, if (taken.contains(r)) newE[r] ?: r.e else r.e, newA[r.id] ?: r.a)
++            if (r.part == PART_JOY) out.put("joy", entry) else buttons.put(entry)
++        }
++        out.put("buttons", buttons)
++        writeAtomic(File(dir, LAYOUT_RECORD), out.toString())
++        LauncherLog.i(TAG, "Hasil edit di editor mesin disalin ke layout Amber: ${updated.size} tombol")
++    }
++
++    /**
++     * Tombol mesin (indeks di `custom_buttons`) untuk tiap catatan tombol. Urutan: yang tombol-dan-labelnya sama di urutan yang
++     * sama, lalu yang sama di mana saja, lalu (hanya bila jumlah tombol tidak berubah) yang di urutan yang sama walau
++     * tombolnya diganti di editor. Catatan tanpa pasangan (tombolnya dihapus di mesin) tidak ada di hasil.
++     */
++    private fun matchButtons(recs: List<Rec>, customs: JSONArray, pushedCount: Int): Map<Rec, Int> {
++        val n = customs.length()
++        val sigs = ArrayList<String?>(n)
++        for (i in 0 until n) sigs.add(customs.optJSONObject(i)?.let { signatureOf(it) })
++        val used = BooleanArray(n)
++        val out = HashMap<Rec, Int>()
++        val buttons = recs.filter { it.part != PART_JOY }
++        for (r in buttons) {
++            if (r.index in 0 until n && !used[r.index] && sigs[r.index] == r.sig) {
++                out[r] = r.index
++                used[r.index] = true
++            }
++        }
++        for (r in buttons) {
++            if (out.containsKey(r)) continue
++            var found = -1
++            for (i in 0 until n) {
++                if (!used[i] && sigs[i] == r.sig) {
++                    found = i
++                    break
++                }
++            }
++            if (found >= 0) {
++                out[r] = found
++                used[found] = true
++            }
++        }
++        if (pushedCount == n) {
++            for (r in buttons) {
++                if (out.containsKey(r)) continue
++                if (r.index in 0 until n && !used[r.index] && sigs[r.index] != null) {
++                    out[r] = r.index
++                    used[r.index] = true
++                }
++            }
++        }
++        return out
++    }
++
++    private fun moved(e: DoubleArray, n: DoubleArray): Boolean = abs(n[0] - e[0]) > POS_EPS || abs(n[1] - e[1]) > POS_EPS
++
++    private fun sized(e: DoubleArray, n: DoubleArray): Boolean =
++        abs(n[2] - e[2]) > POS_EPS || abs(n[3] - e[3]) > RATIO_EPS || abs(n[4] - e[4]) > RATIO_EPS
++
++    private fun faded(e: DoubleArray, n: DoubleArray): Boolean = abs(n[5] - e[5]) > RATIO_EPS
++
++    private fun differs(e: DoubleArray, n: DoubleArray): Boolean = moved(e, n) || sized(e, n) || faded(e, n)
++
++    /** Tombol Amber ini berbeda dari saat dikirim ke mesin (diubah di editor Amber sesudahnya). */
++    private fun amberChanged(b: CustomControlButton, a: DoubleArray): Boolean =
++        abs(b.xPercent - a[0]) > 0.05 || abs(b.yPercent - a[1]) > 0.05 ||
++            abs(b.widthDp - a[2]) > 0.5 || abs(b.heightDp - a[3]) > 0.5 || abs(b.opacity - a[4]) > 0.005
++
++    /**
++     * Tombol Amber [cur] dengan geometri dari hasil edit di mesin: kebalikan [placeOf]. Hanya bagian yang berubah yang
++     * diganti (posisi, ukuran, kepekatan), supaya bagian lain tidak bergeser oleh pembulatan. Widget gulir yang dibagi dua
++     * di mesin: separuh yang digeser menentukan pusat widget, dan tingginya dua kali tinggi separuh; bila kedua separuh
++     * berubah, hasilnya dirata-rata.
++     */
++    private fun amberFrom(cur: CustomControlButton, group: List<Change>, height: Double): CustomControlButton {
++        val xs = ArrayList<Double>()
++        val ys = ArrayList<Double>()
++        val ws = ArrayList<Double>()
++        val hs = ArrayList<Double>()
++        val os = ArrayList<Double>()
++        val quarter = cur.heightDp / 4.0 / height * 100.0
++        for (change in group) {
++            val r = change.rec
++            val n = change.now
++            val base = change.base
++            if (moved(base, n)) {
++                xs.add(n[0] * 100.0)
++                ys.add(n[1] * 100.0 + (if (r.part == PART_UP) quarter else if (r.part == PART_DOWN) -quarter else 0.0))
++            }
++            if (sized(base, n)) {
++                if (r.part == PART_JOY) {
++                    val d = n[2] * (n[3] + n[4]) / 2.0 * height
++                    ws.add(d)
++                    hs.add(d)
++                } else {
++                    ws.add(n[2] * n[3] * height)
++                    hs.add(n[2] * n[4] * height * (if (r.part == PART_UP || r.part == PART_DOWN) 2.0 else 1.0))
++                }
++            }
++            if (faded(base, n)) os.add(n[5])
++        }
++        var b = cur
++        if (xs.isNotEmpty()) b = b.copy(xPercent = percentOf(mean(xs)), yPercent = percentOf(mean(ys)))
++        if (ws.isNotEmpty()) {
++            val joy = cur.isJoystick
++            val w = mean(ws).roundToInt()
++                .coerceIn(if (joy) ControlLimits.MIN_JOYSTICK_DP else ControlLimits.MIN_SIZE_DP, if (joy) ControlLimits.MAX_JOYSTICK_DP else ControlLimits.MAX_WIDTH_DP)
++            val h = mean(hs).roundToInt()
++                .coerceIn(if (joy) ControlLimits.MIN_JOYSTICK_DP else ControlLimits.MIN_SIZE_DP, if (joy) ControlLimits.MAX_JOYSTICK_DP else ControlLimits.MAX_HEIGHT_DP)
++            b = b.copy(widthDp = w, heightDp = h)
++        }
++        if (os.isNotEmpty()) {
++            val o = (Math.round(mean(os).coerceIn(0.0, 1.0) * 100.0) / 100.0).toFloat()
++            // Tombol sistem (menu, FPS, keyboard) tidak boleh hilang dari layar.
++            b = b.copy(opacity = if (cur.isSystem) max(o, ControlLimits.MIN_SAFE_OPACITY) else o)
++        }
++        return b
++    }
++
++    private fun mean(v: List<Double>): Double = v.sum() / v.size
++
++    /** Persen layar dibulatkan ke sepersepuluh, di dalam 0..100. */
++    private fun percentOf(v: Double): Float = (Math.round(v.coerceIn(0.0, 100.0) * 10.0) / 10.0).toFloat()
++
+     // ---- terjemahan tata letak ----
+ 
+     private fun plan(
+@@ -246,7 +651,7 @@ object RustTouchLayout {
+                 if (joy == null) {
+                     joy = Joy(
+                         placeOf(b.xPercent, b.yPercent, b.widthDp.toFloat(), b.heightDp.toFloat(), heightDp),
+-                        k, b.autoSprint, inGame, inMenu, tintOf(b), visOf(b)
++                        k, b.autoSprint, inGame, inMenu, tintOf(b), visOf(b), b.id
+                     )
+                 }
+                 continue
+@@ -256,8 +661,8 @@ object RustTouchLayout {
+                 val halfH = b.heightDp / 2f
+                 val up = placeOf(b.xPercent, b.yPercent - quarter(b, heightDp), b.widthDp.toFloat(), halfH, heightDp)
+                 val down = placeOf(b.xPercent, b.yPercent + quarter(b, heightDp), b.widthDp.toFloat(), halfH, heightDp)
+-                add(Btn("UP", listOf("mouse.scroll.up"), up, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b)))
+-                add(Btn("DN", listOf("mouse.scroll.down"), down, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b)))
++                add(Btn("UP", listOf("mouse.scroll.up"), up, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b), amberId = b.id, part = PART_UP))
++                add(Btn("DN", listOf("mouse.scroll.down"), down, k, false, b.cornerRadiusDp.toFloat(), false, false, inGame, inMenu, tint = tintOf(b), vis = visOf(b), amberId = b.id, part = PART_DOWN))
+                 continue
+             }
+ 
+@@ -296,7 +701,8 @@ object RustTouchLayout {
+             macroId = if (macro != null) b.id else "",
+             macro = macro,
+             tint = tintOf(b),
+-            vis = visOf(b)
++            vis = visOf(b),
++            amberId = b.id
+         )
+     }
+ 
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt
+index 221e23c8a2745ef0b2fe5e6658ee4f82a27d08e7..4a27dbf42c69428610d8e354c3065ced8dd11f11 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt
+@@ -347,18 +347,24 @@ object StarlingEngine {
+             val firstRun = !gameInstalled(context)
+             dropForeignGameLibrary(context)
+             StarlingSettingsSync.sync(context)
++            // Posisi, ukuran, dan kepekatan tombol yang diubah di editor mesin pada sesi sebelumnya disalin ke layout Amber
++            // lebih dulu; tanpa ini tata letak Amber yang lama menimpanya di bawah.
++            RustTouchLayout.pull(context, engineHome(context))
+             // Kontrol Amber: tata letak Amber ditulis ke horizon-touch.json milik mesin, jadi mesin sendiri yang menggambar
+             // dan memproses tombolnya (tanpa jendela Android tambahan di atas game). Dimatikan di Pengaturan Rust: berkas
+             // mesin dikembalikan.
++            val presetLayout = ControlLayoutManager.presetButtons(context, instance.controlPresetId)
+             RustTouchLayout.sync(
+                 context,
+                 amberControls(),
+-                ControlLayoutManager.presetButtons(context, instance.controlPresetId),
++                presetLayout,
+                 engineDir = engineHome(context),
+                 // Pemutar makro Amber ada di mesin (patch amber7/0012).
+                 macros = true,
+                 // Tombol MENU Amber membuka sidebar Amber yang digambar mesin (patch amber7/0007), bukan Esc.
+-                amberMenu = amberControls()
++                amberMenu = amberControls(),
++                // Hasil edit di editor mesin disalin balik ke preset ini (atau ke layout global bila tidak ada preset).
++                presetId = if (presetLayout != null) instance.controlPresetId else null
+             )
+             // Sensitivitas, ukuran tombol, dan pilihan lain yang juga ada di sidebar Rust: yang diubah di Amber ditulis ke
+             // mesin, yang diubah pemain di dalam game kemarin tersimpan ke Amber (setelah tata letak, supaya berkas asli
+@@ -389,7 +395,7 @@ object StarlingEngine {
+                     )
+                     .putExtra(EXTRA_MC_VERSION, SUPPORTED_MC_VERSION)
+                     .putExtra(EXTRA_INSTANCE_NAME, instance.name)
+-                    // Editor kontrol Amber di dalam game (patch amber7/0017) mengubah preset instance ini.
++                    // Preset kontrol instance ini: editor Amber di dalam game (RustEditorActivity) mengubah preset ini.
+                     .putExtra(EXTRA_CONTROL_PRESET, instance.controlPresetId.orEmpty())
+                     // REORDER_TO_FRONT: bila mesin masih berjalan di latar, kembali ke sana, bukan membuka yang kedua.
+                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
+@@ -433,7 +439,8 @@ object StarlingEngine {
+             args.append("FIBRUS_NO_TOUCH_TEXTURES=1\n")
+             args.append("AMBER_INSTANCE=").append(instance.name.replace('\n', ' ').replace('\r', ' ').trim()).append('\n')
+             args.append("AMBER_MC_VERSION=").append(SUPPORTED_MC_VERSION).append('\n')
+-            // "Edit tombol" di sidebar membuka editor kontrol Amber di atas game, bukan editor mesin (patch amber7/0017).
++            // "Edit tombol" di sidebar membuka editor kontrol Amber (RustEditorActivity, patch amber7/0017); tanpa ini mesin
++            // membuka editornya sendiri, yang hasil editnya disalin ke Amber oleh RustTouchLayout.pull.
+             args.append("AMBER_EDITOR=1\n")
+             // Sidebar dalam bahasa Amber (patch amber7/0016): kata-katanya dari berkas terjemahan, hurufnya dari font sistem.
+             RustSidebarText.write(dir)?.let { args.append("AMBER_SIDEBAR_TEXT=").append(it.absolutePath).append('\n') }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/starling/RustEditorActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/starling/RustEditorActivity.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..95377ced64f0d3d59b90652dcf6aad911dd35050
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/starling/RustEditorActivity.kt
+@@ -0,0 +1,115 @@
++package com.israadev.nuxlauncher.starling
++
++import android.content.Context
++import android.content.Intent
++import android.graphics.Color
++import android.graphics.drawable.ColorDrawable
++import android.os.Bundle
++import androidx.activity.ComponentActivity
++import androidx.activity.OnBackPressedCallback
++import androidx.activity.compose.setContent
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.ui.Modifier
++import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
++import com.israadev.nuxlauncher.core.device.SystemBars
++import com.israadev.nuxlauncher.core.horizon.RustTouchLayout
++import com.israadev.nuxlauncher.core.horizon.StarlingEngine
++import com.israadev.nuxlauncher.core.settings.SettingsManager
++import com.israadev.nuxlauncher.ui.screens.CustomGuiEditorScreen
++
++/**
++ * Editor kontrol Amber untuk game Rust: layar sendiri (Activity biasa) yang dibuka di atas game saat pemain mengetuk "Edit
++ * tombol" di sidebar Amber ([StarlingOverlay.attachEditor]). Editornya sama dengan di game Java ([CustomGuiEditorScreen]),
++ * jadi tombol Kembali, fokus, papan ketik, dan penyimpanan berjalan seperti di layar Amber lainnya; makro dan fitur Amber
++ * lain bisa diatur di sini. Berjalan di proses :rust, satu proses dengan mesin, supaya mesin bisa dikabari langsung.
++ *
++ * Tombol SELESAI menyimpan tata letak (preset kontrol instance bila ada, selain itu layout global) dan menutup layar; di
++ * [finish] tata letaknya ditulis ke berkas mesin ([RustTouchLayout.sync]) lalu mesin dikabari supaya membacanya lagi tanpa
++ * keluar dari game. Tombol Kembali sistem tidak menutup editor (supaya ubahan tidak hilang diam-diam); hanya SELESAI yang
++ * menutupnya, dan Kembali tetap keluar dari Pratinjau.
++ */
++class RustEditorActivity : ComponentActivity() {
++    private var closed = false
++
++    /** Preset instance yang benar-benar dipakai (null = layout global). */
++    private var presetId: String? = null
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++        try {
++            SettingsManager.init(this)
++        } catch (_: Throwable) {
++        }
++        val wanted = intent?.getStringExtra(EXTRA_PRESET).orEmpty()
++        // Urutannya penting: sisa preset sesi sebelumnya dilepas dulu (init tidak menimpa layout selama ada preset), layout
++        // global dibaca ulang dari berkas (proses utama bisa menyimpannya setelah proses ini terakhir membacanya), baru
++        // preset instance dipakai.
++        try {
++            ControlLayoutManager.useInstancePreset(this, null)
++            ControlLayoutManager.init(this)
++            if (wanted.isNotBlank() && ControlLayoutManager.useInstancePreset(this, wanted)) presetId = wanted
++        } catch (error: Throwable) {
++            StarlingOverlay.note("Layout kontrol tidak terbaca: $error")
++        }
++        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
++        SystemBars.hide(window)
++        // Kembali hanya keluar dari Pratinjau (BackHandler milik editor, lebih dulu dipanggil); sisanya ditelan di sini.
++        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
++            override fun handleOnBackPressed() {}
++        })
++        setContent {
++            CustomGuiEditorScreen(
++                onNavigateBack = { finish() },
++                modifier = Modifier.fillMaxSize(),
++                isIngame = true
++            )
++        }
++        StarlingOverlay.editorStarted()
++        StarlingOverlay.note("Editor kontrol Amber dibuka (preset instance: ${presetId ?: "global"})")
++    }
++
++    override fun onWindowFocusChanged(hasFocus: Boolean) {
++        super.onWindowFocusChanged(hasFocus)
++        if (hasFocus) SystemBars.hide(window)
++    }
++
++    override fun finish() {
++        closeOnce()
++        super.finish()
++    }
++
++    override fun onDestroy() {
++        closeOnce()
++        super.onDestroy()
++    }
++
++    /** Menulis tata letak yang tersimpan ke berkas mesin, lalu mengabari mesin; sekali saja walau dipanggil dua jalur. */
++    private fun closeOnce() {
++        if (closed) return
++        closed = true
++        val layout = ControlLayoutManager.buttons.value
++        try {
++            RustTouchLayout.sync(
++                applicationContext,
++                true,
++                layout,
++                engineDir = StarlingEngine.engineHome(applicationContext),
++                macros = true,
++                amberMenu = true,
++                presetId = presetId
++            )
++            StarlingOverlay.note("Editor kontrol Amber ditutup, ${layout.size} tombol ditulis ke mesin")
++        } catch (error: Throwable) {
++            StarlingOverlay.note("Tata letak baru tidak ditulis ke mesin: $error")
++        }
++        // Mesin membaca berkasnya lagi dan menampilkan tombol baru.
++        StarlingOverlay.editorFinished()
++    }
++
++    companion object {
++        private const val EXTRA_PRESET = "preset"
++
++        fun launchIntent(context: Context, presetId: String): Intent =
++            Intent(context, RustEditorActivity::class.java).putExtra(EXTRA_PRESET, presetId)
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingOverlay.kt b/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingOverlay.kt
+index 601ce30a94549148b6e86b51d02c88427fd677c4..ffb331431e276833ecea3f3e1fb9f53a4f604668 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingOverlay.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingOverlay.kt
+@@ -6,16 +6,13 @@ import android.graphics.Color
+ import android.graphics.drawable.ColorDrawable
+ import android.os.Handler
+ import android.os.Looper
+-import android.view.KeyEvent
+ import android.view.ViewGroup
+ import android.view.WindowManager
+ import androidx.activity.OnBackPressedDispatcher
+ import androidx.activity.OnBackPressedDispatcherOwner
+-import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+ import androidx.compose.foundation.layout.BoxWithConstraints
+ import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.runtime.Composable
+-import androidx.compose.runtime.CompositionLocalProvider
+ import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.getValue
+@@ -41,11 +38,7 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+ import com.israadev.nuxlauncher.FpsMode
+ import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
+ import com.israadev.nuxlauncher.core.crash.LauncherLog
+-import com.israadev.nuxlauncher.core.device.SystemBars
+-import com.israadev.nuxlauncher.core.horizon.RustTouchLayout
+-import com.israadev.nuxlauncher.core.horizon.StarlingEngine
+ import com.israadev.nuxlauncher.core.settings.SettingsManager
+-import com.israadev.nuxlauncher.ui.screens.CustomGuiEditorScreen
+ import com.israadev.nuxlauncher.ui.control.GameControlsLayer
+ import com.israadev.nuxlauncher.ui.control.MouseControlMode
+ import com.israadev.nuxlauncher.ui.control.SwitchableMouseLayout
+@@ -77,10 +70,10 @@ object StarlingOverlay {
+     private var dialog: Dialog? = null
+     private var owner: OverlayOwner? = null
+ 
+-    // Editor kontrol Amber di atas game (attachEditor). Semuanya diakses dari thread utama.
++    // Editor kontrol Amber (attachEditor): layar sendiri, [RustEditorActivity]. Semuanya diakses dari thread utama.
+     private var editorHandler: Handler? = null
+-    private var editorDialog: Dialog? = null
+-    private var editorOwner: OverlayOwner? = null
++    private var editorOpenedCallback: Runnable? = null
++    private var editorClosedCallback: Runnable? = null
+     private var editorShown = false
+     private var editorBroken = false
+ 
+@@ -139,20 +132,18 @@ object StarlingOverlay {
+     }
+ 
+     /**
+-     * Editor kontrol Amber di atas mesin Rust (patch amber7/0017). Dipasang bersama sidebar Amber ("Kontrol Amber"
+-     * menyala); mesin sendiri yang menggambar tombolnya, jadi tidak ada jendela Android permanen di atas game. Saat
+-     * pemain mengetuk "Edit tombol" di sidebar, mesin menaikkan bit [EDIT] di [state]; jendela editor baru dibuat saat itu
+-     * (editor yang sama dengan di game Java, [CustomGuiEditorScreen]), dan dilepas begitu pemain menutupnya. Tata letak
+-     * yang disimpan ke preset instance (atau layout global) langsung ditulis ke berkas mesin dan [closed] memberi tahu
+-     * mesin untuk membacanya lagi. [opened] memberi tahu mesin bahwa editor tampil; tanpa itu mesin membuka editornya
+-     * sendiri setelah beberapa detik.
++     * Editor kontrol Amber untuk mesin Rust (patch amber7/0017). Dipasang bersama sidebar Amber ("Kontrol Amber"
++     * menyala); mesin sendiri yang menggambar tombolnya. Saat pemain mengetuk "Edit tombol" di sidebar, mesin menaikkan
++     * bit [EDIT] di [state]; layar editor ([RustEditorActivity], editor yang sama dengan di game Java) dibuka saat itu
++     * dan menutup sendiri begitu pemain menekan SELESAI. Itu Activity biasa (bukan jendela tambahan di atas game): tombol
++     * Kembali, fokus, papan ketik, dan penyimpanan berjalan seperti di layar Amber lainnya. [opened] memberi tahu mesin
++     * bahwa editor tampil (tanpa itu mesin membuka editornya sendiri setelah beberapa detik); [closed] memberi tahu
++     * mesin bahwa tata letak baru sudah ditulis ke berkasnya, supaya dibaca lagi.
+      */
+     fun attachEditor(activity: Activity, state: IntSupplier, opened: Runnable, closed: Runnable) {
+         if (editorHandler != null) return
+-        try {
+-            SettingsManager.init(activity)
+-        } catch (_: Throwable) {
+-        }
++        editorOpenedCallback = opened
++        editorClosedCallback = closed
+         val presetId = activity.intent?.getStringExtra("amber_control_preset").orEmpty()
+         val handler = Handler(Looper.getMainLooper())
+         editorHandler = handler
+@@ -161,9 +152,11 @@ object StarlingOverlay {
+                 if (editorHandler == null) return
+                 try {
+                     if (!editorShown && !editorBroken && (state.asInt and EDIT) != 0) {
+-                        showEditor(activity, presetId, opened, closed)
++                        editorShown = true
++                        activity.startActivity(RustEditorActivity.launchIntent(activity, presetId))
+                     }
+                 } catch (error: Throwable) {
++                    editorShown = false
+                     editorBroken = true
+                     log("Editor kontrol Amber gagal dibuka: $error")
+                 }
+@@ -174,127 +167,28 @@ object StarlingOverlay {
+         log("Editor kontrol Amber siap (preset instance: ${presetId.ifBlank { "global" }})")
+     }
+ 
+-    private fun showEditor(activity: Activity, presetId: String, opened: Runnable, closed: Runnable) {
+-        editorShown = true
+-        // Layout yang diedit: preset instance bila ada, selain itu layout global (sama dengan yang ditulis ke mesin saat PLAY).
+-        // Urutannya penting: sisa preset sesi sebelumnya dilepas dulu (init tidak menimpa layout selama ada preset), layout
+-        // global dibaca ulang dari berkas (proses utama bisa menyimpannya setelah proses ini terakhir membacanya), baru
+-        // preset instance dipakai.
+-        try {
+-            ControlLayoutManager.useInstancePreset(activity, null)
+-            ControlLayoutManager.init(activity)
+-            ControlLayoutManager.useInstancePreset(activity, presetId.ifBlank { null })
+-        } catch (error: Throwable) {
+-            log("Layout kontrol tidak terbaca: $error")
+-        }
+-        val host = OverlayOwner().also { it.start() }
+-        val editor = Dialog(activity, android.R.style.Theme_Translucent_NoTitleBar_Fullscreen)
+-        val window = editor.window
+-        if (window == null) {
+-            host.stop()
+-            editorBroken = true
+-            editorShown = false
+-            return
+-        }
+-        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+-        window.clearFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+-        // Berbeda dengan jendela kontrol: editor menerima sentuhan dan fokus (kolom teks, papan ketik) selama terbuka.
+-        window.addFlags(
+-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN
+-        )
+-        window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+-        window.attributes = window.attributes.also {
+-            it.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+-        }
+-        val decor = window.decorView
+-        decor.setViewTreeLifecycleOwner(host)
+-        decor.setViewTreeViewModelStoreOwner(host)
+-        decor.setViewTreeSavedStateRegistryOwner(host)
+-        var finished = false
+-        val compose = ComposeView(activity).apply {
+-            setContent {
+-                // NativeActivity bukan ComponentActivity: tanpa ini BackHandler di editor (Pratinjau) melempar dan game crash.
+-                CompositionLocalProvider(LocalOnBackPressedDispatcherOwner provides host) {
+-                    CustomGuiEditorScreen(
+-                        onNavigateBack = {
+-                            if (!finished) {
+-                                finished = true
+-                                closeEditor(activity, closed)
+-                            }
+-                        },
+-                        modifier = Modifier.fillMaxSize(),
+-                        isIngame = true
+-                    )
+-                }
+-            }
+-        }
+-        editor.setCancelable(false)
+-        // Tombol Kembali sistem menjalankan BackHandler milik editor (misalnya keluar dari Pratinjau); tidak menutup editor
+-        // (yang ditutup dengan tombol SELESAI supaya perubahannya pasti tersimpan).
+-        editor.setOnKeyListener { _, keyCode, event ->
+-            if (keyCode == KeyEvent.KEYCODE_BACK) {
+-                if (event.action == KeyEvent.ACTION_UP) host.onBackPressedDispatcher.onBackPressed()
+-                true
+-            } else {
+-                false
+-            }
+-        }
+-        editor.setContentView(compose)
++    /** Dipanggil [RustEditorActivity] saat layarnya tampil: mesin berhenti menggambar tombol dan menjeda diri. */
++    internal fun editorStarted() {
+         try {
+-            editor.show()
+-            // Jendela dialog tidak ikut mode layar penuh milik Activity: tanpa ini bilah sistem muncul dan layar game berubah ukuran.
+-            SystemBars.hide(window)
++            editorOpenedCallback?.run()
+         } catch (error: Throwable) {
+-            log("Jendela editor kontrol gagal ditampilkan: $error")
+-            host.stop()
+-            editorBroken = true
+-            editorShown = false
+-            return
++            log("Mesin tidak dikabari editor sudah terbuka: $error")
+         }
+-        editorDialog = editor
+-        editorOwner = host
+-        opened.run()
+-        log("Editor kontrol Amber dibuka")
+-    }
+-
+-    /** Menutup editor, menulis tata letak yang disimpan ke berkas mesin (thread latar), lalu mengabari mesin. */
+-    private fun closeEditor(activity: Activity, closed: Runnable) {
+-        dismissEditor()
+-        val layout = ControlLayoutManager.buttons.value
+-        Thread {
+-            try {
+-                RustTouchLayout.sync(
+-                    activity,
+-                    true,
+-                    layout,
+-                    engineDir = StarlingEngine.engineHome(activity),
+-                    macros = true,
+-                    amberMenu = true
+-                )
+-            } catch (error: Throwable) {
+-                log("Tata letak baru tidak ditulis ke mesin: $error")
+-            }
+-            // Mesin membaca berkasnya lagi dan menampilkan tombol baru; dikabari dari thread mana pun aman.
+-            try {
+-                closed.run()
+-            } catch (error: Throwable) {
+-                log("Mesin tidak dikabari editor sudah tertutup: $error")
+-            }
+-            Handler(Looper.getMainLooper()).post { editorShown = false }
+-            log("Editor kontrol Amber ditutup, ${layout.size} tombol ditulis ke mesin")
+-        }.start()
+     }
+ 
+-    private fun dismissEditor() {
++    /** Dipanggil [RustEditorActivity] setelah tata letak barunya ditulis ke berkas mesin: mesin membacanya lagi. */
++    internal fun editorFinished() {
+         try {
+-            editorDialog?.dismiss()
+-        } catch (_: Throwable) {
++            editorClosedCallback?.run()
++        } catch (error: Throwable) {
++            log("Mesin tidak dikabari editor sudah tertutup: $error")
+         }
+-        editorDialog = null
+-        editorOwner?.stop()
+-        editorOwner = null
++        editorShown = false
+     }
+ 
++    /** Catatan ke log launcher untuk [RustEditorActivity] (proses :rust yang tidak terlihat pemain). */
++    internal fun note(message: String) = log(message)
++
+     /** Dicatat ke log launcher (bisa diekspor) dan logcat: lapisan ini jalan di proses :rust yang tidak terlihat pemain. */
+     private fun log(message: String) {
+         try {
+@@ -310,7 +204,8 @@ object StarlingOverlay {
+     fun detach() {
+         editorHandler?.removeCallbacksAndMessages(null)
+         editorHandler = null
+-        dismissEditor()
++        editorOpenedCallback = null
++        editorClosedCallback = null
+         editorShown = false
+         CallbackBridge.sink = null
+         StarlingInput.bridge = null
+diff --git a/changelog/entries/20261209-rust-editor-amber-layar.txt b/changelog/entries/20261209-rust-editor-amber-layar.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..a62d87bde106272f813508b114791f3cf2b4f80b
+--- /dev/null
++++ b/changelog/entries/20261209-rust-editor-amber-layar.txt
+@@ -0,0 +1,25 @@
++# judul: Rust: editor tombol Amber jadi layar sendiri, hasil edit pasti tersimpan
++[id]
++~ "Edit tombol" di sidebar Rust (Kontrol Amber) kini membuka editor Amber sebagai layar sendiri, bukan jendela tambahan di atas game. Tombol Kembali, fokus, dan simpan jadi stabil.
+++ Posisi, ukuran, dan transparansi tombol yang diubah di editor bawaan mesin (bila terbuka) kini otomatis disalin ke layout Amber saat kembali ke launcher atau PLAY berikutnya.
++[en]
++~ "Edit buttons" in the Rust sidebar (Amber controls) now opens the Amber editor as its own screen instead of a window over the game. The Back button, focus and saving are now stable.
+++ Button position, size and opacity changed in the engine's built-in editor (when it opens) are now copied to the Amber layout automatically when you return to the launcher or on the next PLAY.
++[es]
++~ "Editar botones" en la barra lateral de Rust (controles de Amber) ahora abre el editor de Amber como pantalla propia en lugar de una ventana sobre el juego. El botón Atrás, el foco y el guardado ahora son estables.
+++ La posición, el tamaño y la opacidad de los botones cambiados en el editor integrado del motor (cuando se abre) ahora se copian solos al diseño de Amber al volver al launcher o en el siguiente PLAY.
++[fil]
++~ Ang "I-edit ang mga button" sa sidebar ng Rust (Amber controls) ay nagbubukas na ng Amber editor bilang sariling screen sa halip na window sa ibabaw ng laro. Stable na ang Back button, focus, at pag-save.
+++ Awtomatikong kinokopya sa Amber layout ang posisyon, laki, at opacity ng mga button na binago sa built-in editor ng engine (kapag nabuksan) kapag bumalik ka sa launcher o sa susunod na PLAY.
++[pt]
++~ "Editar botões" na barra lateral do Rust (controles do Amber) agora abre o editor do Amber como tela própria em vez de uma janela sobre o jogo. O botão Voltar, o foco e o salvamento agora são estáveis.
+++ A posição, o tamanho e a opacidade dos botões alterados no editor integrado do motor (quando ele abre) agora são copiados sozinhos para o layout do Amber ao voltar ao launcher ou no próximo PLAY.
++[th]
++~ "แก้ไขปุ่ม" ในแถบด้านข้างของ Rust (การควบคุมของ Amber) เปิดตัวแก้ไขของ Amber เป็นหน้าจอของตัวเองแล้ว ไม่ใช่หน้าต่างซ้อนบนเกม ปุ่มย้อนกลับ โฟกัส และการบันทึกจึงเสถียรขึ้น
+++ ตำแหน่ง ขนาด และความโปร่งใสของปุ่มที่เปลี่ยนในตัวแก้ไขในตัวของเอนจิน (เมื่อเปิดขึ้น) จะถูกคัดลอกไปยังเลย์เอาต์ของ Amber อัตโนมัติเมื่อกลับมาที่ตัวเปิดเกมหรือเมื่อกดเล่นครั้งถัดไป
++[vi]
++~ "Sửa nút" trong thanh bên Rust (điều khiển Amber) giờ mở trình chỉnh Amber thành màn hình riêng thay vì cửa sổ nằm trên game. Nút Quay lại, tiêu điểm và việc lưu giờ ổn định.
+++ Vị trí, kích thước và độ trong suốt của nút đã đổi trong trình chỉnh tích hợp của engine (khi nó mở) được tự động chép sang bố cục Amber khi bạn quay lại launcher hoặc ở lần PLAY tiếp theo.
++[zh]
++~ Rust 侧边栏（Amber 控制）中的“编辑按钮”现在把 Amber 编辑器作为独立界面打开，而不是游戏上方的窗口。返回键、焦点和保存现在更稳定。
+++ 在引擎内置编辑器（打开时）中更改的按钮位置、大小和不透明度，会在返回启动器或下次点击开始游戏时自动复制到 Amber 布局。
+diff --git a/docs/rust-engine.md b/docs/rust-engine.md
+index 61030f846474e3eeee1bd5de58b1bcf5b91e18cb..c39f9dfe420b2437a39bd23fc89630f9a54b45fd 100644
+--- a/docs/rust-engine.md
++++ b/docs/rust-engine.md
+@@ -59,7 +59,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
+ | 0014 | batu asah tidak lagi membuat server internal crash |
+ | 0015 | server internal yang crash menyimpan dunia dan pemain dulu |
+ | 0016 | sidebar dalam bahasa Amber: kamus (`AMBER_SIDEBAR_TEXT`) dan font cadangan (`AMBER_FONTS`) |
+-| 0017 | "Edit tombol" membuka editor kontrol Amber di atas game (`AMBER_EDITOR`) |
++| 0017 | "Edit tombol" membuka editor kontrol Amber (`AMBER_EDITOR`, layar `RustEditorActivity`) |
+ | 0018 | Freecam+ jalan di layar sentuh; tombol kustom tidak lagi terkirim dua kali ke mod |
+ | 0019 | game tidak dijeda (dan tombol mesin tidak ikut tampil) saat editor kontrol Amber memegang fokus |
+ | 0020 | melengkapi 0018: berkas hook gerak Freecam+ yang tertinggal, tanpanya mod ini gagal dikompilasi dan dibuang dari mesin |
+@@ -70,7 +70,8 @@ Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynz
+ 
+ Hanya berlaku bila "Kontrol Amber" menyala (Pengaturan > Rust). Dengan kontrol bawaan mesin tidak ada yang berubah: sidebar tidak ada dan "Edit tombol" memakai editor mesin.
+ 
+-- **Editor.** Tombol "Edit tombol" di sidebar menaikkan bit `EDIT` di keadaan layar (`amber_input.rs`, dibaca `GameActivity.nativeAmberState`). `StarlingOverlay.attachEditor` melihat bit itu, membuka `CustomGuiEditorScreen(isIngame = true)` di jendela terpisah di atas game, dan mengabari mesin (`nativeAmberEditOpened`). Selama terbuka, mesin tidak menggambar tombolnya dan mengabaikan sentuhan. Saat editor ditutup, launcher menulis tata letak yang tersimpan (preset instance, atau layout global) ke `horizon-touch.json` lewat `RustTouchLayout.sync` lalu memanggil `nativeAmberEditClosed`; mesin membaca berkas itu lagi tanpa keluar dari game. Bila editor Amber tidak tampil dalam ±3 detik, mesin membuka editornya sendiri. Jendela editor mengambil fokus (untuk papan ketik), yang bagi mesin berarti game kehilangan fokus: selama editor terbuka mesin tidak menjeda game (`amber_input::editing`, patch 0019). Layout global selalu dibaca ulang dari berkas saat PLAY (`RustTouchLayout`), karena editor di proses `:rust` menyimpannya tanpa memberi tahu proses launcher.
++- **Editor.** Tombol "Edit tombol" di sidebar menaikkan bit `EDIT` di keadaan layar (`amber_input.rs`, dibaca `GameActivity.nativeAmberState`). `StarlingOverlay.attachEditor` melihat bit itu dan membuka `RustEditorActivity` (Activity biasa di proses `:rust`, tema tembus pandang supaya game tetap terlihat) yang menampilkan `CustomGuiEditorScreen(isIngame = true)`, editor yang sama dengan di game Java: makro dan fitur Amber lain diatur di sini. Bukan lagi jendela (`Dialog`) tambahan di atas game: jendela itu penyebab tombol Kembali, fokus, dan penyimpanan rewel. Layar ini mengabari mesin (`nativeAmberEditOpened`); selama terbuka mesin tidak menggambar tombolnya, mengabaikan sentuhan, dan tidak menjeda game (`amber_input::editing`, patch 0019). Tombol SELESAI menyimpan (preset kontrol instance, atau layout global) lalu menutup layar; di `finish()` `RustTouchLayout.sync` menulis tata letak itu ke `horizon-touch.json` dan `nativeAmberEditClosed` membuat mesin membacanya lagi tanpa keluar dari game. Kembali sistem tidak menutup editor (ubahan tidak hilang diam-diam), hanya keluar dari Pratinjau. Layout global selalu dibaca ulang dari berkas saat editor dibuka dan saat PLAY (`RustTouchLayout`), karena proses `:rust` menyimpannya tanpa memberi tahu proses launcher. Bila layar editor Amber tidak tampil dalam ±3 detik, mesin membuka editornya sendiri; hasil editnya (posisi, ukuran, kepekatan) disalin balik ke Amber oleh `RustTouchLayout.pull`, lihat di bawah.
++- **Salin balik dari editor mesin.** Tiap PLAY dan tiap penutupan editor Amber, `RustTouchLayout.sync` mencatat ke `amber-layout-applied.json` (di folder yang sama dengan `horizon-touch.json`) apa yang dikirim ke mesin per tombol: penempatan di tiga mode mesin, nilai tombol Amber, id tombol Amber, tombol+label (untuk mengenali tombol bila urutannya bergeser), id preset atau kosong untuk layout global, dan tinggi layar dp. `RustTouchLayout.pull` (saat kembali ke launcher di `MainActivity.onResume`, dan tepat sebelum `sync` di PLAY berikutnya) membandingkan `horizon-touch.json` dengan catatan itu; tombol yang berubah (pusat, ukuran, rasio lebar/tinggi, kepekatan; editor mesin hanya mengubah mode yang aktif, jadi tiap mode dibandingkan dengan catatannya sendiri) dihitung balik lewat kebalikan `placeOf` dan disimpan ke preset instance atau layout global, lalu catatan diperbarui. Tombol yang di Amber juga berubah sejak dikirim tidak disentuh (Amber menang, lalu terkirim saat PLAY). Widget gulir hotbar (dua tombol UP/DN di mesin) dihitung dari separuh yang digeser. Tidak ikut disalin: tombol baru atau yang dihapus di editor mesin, ganti tombol, label, tombol tahan/tembus, dan makro. Mode kidal dan ukuran tombol tidak mempengaruhi: mesin menyimpan posisi tanpa cermin dan tanpa skala (keduanya dikenakan saat menggambar).
+ - **Nilai.** Sensitivitas kamera, ukuran tombol, balik sumbu Y, mode kidal, lompat otomatis, getar, resolusi 3D, dan animasi game disimpan di Amber (`LauncherSettings.rust*`, `RustSettings`) dan disamakan dua arah dengan `horizon-touch.json` oleh `RustControlSync`: dua pihak dibandingkan dengan catatan `amber-controls-applied.json` (nilai terakhir yang disamakan); yang berubah sejak catatan menang, dan bila Amber dan mesin sama-sama berubah, Amber menang. Disamakan saat PLAY (Amber -> mesin), saat kembali ke launcher dan saat tab Rust dibuka (mesin -> Amber). Mesin yang sedang berjalan hanya membaca berkas ini saat dibuka dan setelah editor ditutup, jadi nilai yang diubah di Amber berlaku di PLAY berikutnya.
+ - **Bahasa sidebar.** Mesin tidak punya kamus. Saat PLAY `RustSidebarText` menulis `amber-sidebar-text.tsv` (`Indonesia<TAB>terjemahan`, hanya yang berbeda) dari berkas terjemahan Amber dan `RustSidebarText.fontSpec` menunjuk font sistem untuk huruf yang tidak ada di font mesin (Thai, Mandarin, tanda baca Vietnam). Kata baru di sidebar: tambahkan ke `RustSidebarText.KEYS`, ke `android_amber_sidebar.rs`, dan ke `assets/lang/<bahasa>/rust-kontrol.tsv`.
+ 
+
+# FIN part=1/1 files=8

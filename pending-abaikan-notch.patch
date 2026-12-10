@@ -1,0 +1,227 @@
+diff --git a/app/src/main/assets/lang/en/abaikan-notch.tsv b/app/src/main/assets/lang/en/abaikan-notch.tsv
+new file mode 100644
+index 0000000..205a7c6
+--- /dev/null
++++ b/app/src/main/assets/lang/en/abaikan-notch.tsv
+@@ -0,0 +1,4 @@
++# Pengaturan "Abaikan notch" (Pengaturan dan menu dalam game)
++Abaikan notch	Ignore notch
++Layar game diperluas sampai ke bawah notch (poni kamera) supaya lebih penuh dan imersif. Matikan kalau sebagian layar game tertutup notch. Perubahan dari sini berlaku saat game dimulai; di menu dalam game perubahannya langsung.	Extends the game screen under the notch (camera cutout) so it feels fuller and more immersive. Turn it off if part of the game is hidden by the notch. A change made here applies when the game starts; in the in-game menu it applies right away.
++Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.	Extends the game screen under the notch. Turn it off if part of the game is hidden by the notch.
+diff --git a/app/src/main/assets/lang/es/abaikan-notch.tsv b/app/src/main/assets/lang/es/abaikan-notch.tsv
+new file mode 100644
+index 0000000..bff8bec
+--- /dev/null
++++ b/app/src/main/assets/lang/es/abaikan-notch.tsv
+@@ -0,0 +1,4 @@
++# Pengaturan "Abaikan notch" (Pengaturan dan menu dalam game)
++Abaikan notch	Ignorar notch
++Layar game diperluas sampai ke bawah notch (poni kamera) supaya lebih penuh dan imersif. Matikan kalau sebagian layar game tertutup notch. Perubahan dari sini berlaku saat game dimulai; di menu dalam game perubahannya langsung.	Extiende la pantalla del juego bajo el notch (el recorte de la cámara) para que se sienta más completa e inmersiva. Desactívalo si el notch tapa parte del juego. Un cambio hecho aquí se aplica al iniciar el juego; en el menú dentro del juego se aplica al instante.
++Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.	Extiende la pantalla del juego bajo el notch. Desactívalo si el notch tapa parte del juego.
+diff --git a/app/src/main/assets/lang/fil/abaikan-notch.tsv b/app/src/main/assets/lang/fil/abaikan-notch.tsv
+new file mode 100644
+index 0000000..85199f0
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/abaikan-notch.tsv
+@@ -0,0 +1,4 @@
++# Pengaturan "Abaikan notch" (Pengaturan dan menu dalam game)
++Abaikan notch	Huwag pansinin ang notch
++Layar game diperluas sampai ke bawah notch (poni kamera) supaya lebih penuh dan imersif. Matikan kalau sebagian layar game tertutup notch. Perubahan dari sini berlaku saat game dimulai; di menu dalam game perubahannya langsung.	Pinalalawak ang screen ng laro hanggang sa ilalim ng notch (camera cutout) para mas puno at mas immersive. I-off kung natatakpan ng notch ang bahagi ng laro. Ang pagbabago rito ay mag-aapply kapag nagsimula ang laro; sa in-game menu ay agad itong mag-aapply.
++Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.	Pinalalawak ang screen ng laro hanggang sa ilalim ng notch. I-off kung natatakpan ng notch ang bahagi ng laro.
+diff --git a/app/src/main/assets/lang/pt/abaikan-notch.tsv b/app/src/main/assets/lang/pt/abaikan-notch.tsv
+new file mode 100644
+index 0000000..5ef474e
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/abaikan-notch.tsv
+@@ -0,0 +1,4 @@
++# Pengaturan "Abaikan notch" (Pengaturan dan menu dalam game)
++Abaikan notch	Ignorar notch
++Layar game diperluas sampai ke bawah notch (poni kamera) supaya lebih penuh dan imersif. Matikan kalau sebagian layar game tertutup notch. Perubahan dari sini berlaku saat game dimulai; di menu dalam game perubahannya langsung.	Estende a tela do jogo por baixo do notch (o recorte da câmera) para ficar mais cheia e imersiva. Desative se o notch cobrir parte do jogo. Uma mudança feita aqui vale ao iniciar o jogo; no menu dentro do jogo vale na hora.
++Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.	Estende a tela do jogo por baixo do notch. Desative se o notch cobrir parte do jogo.
+diff --git a/app/src/main/assets/lang/th/abaikan-notch.tsv b/app/src/main/assets/lang/th/abaikan-notch.tsv
+new file mode 100644
+index 0000000..73201a9
+--- /dev/null
++++ b/app/src/main/assets/lang/th/abaikan-notch.tsv
+@@ -0,0 +1,4 @@
++# Pengaturan "Abaikan notch" (Pengaturan dan menu dalam game)
++Abaikan notch	ละเว้นรอยบากหน้าจอ (notch)
++Layar game diperluas sampai ke bawah notch (poni kamera) supaya lebih penuh dan imersif. Matikan kalau sebagian layar game tertutup notch. Perubahan dari sini berlaku saat game dimulai; di menu dalam game perubahannya langsung.	ขยายหน้าจอเกมให้ครอบคลุมใต้รอยบาก (ช่องกล้อง) เพื่อให้เต็มตาและสมจริงยิ่งขึ้น ปิดหากรอยบากบังส่วนของเกม การเปลี่ยนจากหน้านี้มีผลเมื่อเริ่มเกม ส่วนในเมนูระหว่างเล่นมีผลทันที
++Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.	ขยายหน้าจอเกมให้ครอบคลุมใต้รอยบาก ปิดหากรอยบากบังส่วนของเกม
+diff --git a/app/src/main/assets/lang/vi/abaikan-notch.tsv b/app/src/main/assets/lang/vi/abaikan-notch.tsv
+new file mode 100644
+index 0000000..aa7e837
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/abaikan-notch.tsv
+@@ -0,0 +1,4 @@
++# Pengaturan "Abaikan notch" (Pengaturan dan menu dalam game)
++Abaikan notch	Bỏ qua notch
++Layar game diperluas sampai ke bawah notch (poni kamera) supaya lebih penuh dan imersif. Matikan kalau sebagian layar game tertutup notch. Perubahan dari sini berlaku saat game dimulai; di menu dalam game perubahannya langsung.	Mở rộng màn hình game xuống dưới notch (lỗ camera) để đầy màn hình và chân thực hơn. Hãy tắt nếu notch che mất một phần game. Thay đổi ở đây có hiệu lực khi bắt đầu game; trong menu khi đang chơi thì có hiệu lực ngay.
++Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.	Mở rộng màn hình game xuống dưới notch. Hãy tắt nếu notch che mất một phần game.
+diff --git a/app/src/main/assets/lang/zh/abaikan-notch.tsv b/app/src/main/assets/lang/zh/abaikan-notch.tsv
+new file mode 100644
+index 0000000..394c832
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/abaikan-notch.tsv
+@@ -0,0 +1,4 @@
++# Pengaturan "Abaikan notch" (Pengaturan dan menu dalam game)
++Abaikan notch	忽略刘海
++Layar game diperluas sampai ke bawah notch (poni kamera) supaya lebih penuh dan imersif. Matikan kalau sebagian layar game tertutup notch. Perubahan dari sini berlaku saat game dimulai; di menu dalam game perubahannya langsung.	让游戏画面延伸到刘海（摄像头开孔）下方，更满屏、更沉浸。如果刘海遮住了部分游戏画面，请关闭。在此处修改会在下次启动游戏时生效；在游戏内菜单中修改则立即生效。
++Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.	让游戏画面延伸到刘海下方。如果刘海遮住了部分游戏画面，请关闭。
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index 7ee4f32..14652dd 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -527,11 +527,30 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+         LoggerBridge.append("▷ [In-Game Resolution] Dinamis diperbarui ke $newRatio% (${targetW}x${targetH})")
+     }
+ 
++    /** Mode notch jendela game sesuai pengaturan "Abaikan notch": diperluas ke bawah notch, atau dibatasi di luar notch. */
++    private fun cutoutMode(): Int =
++        if (SettingsManager.settings.value.ignoreNotch) {
++            WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
++        } else {
++            WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER
++        }
++
++    /** Dipanggil saat "Abaikan notch" diubah di menu dalam game: terapkan mode baru, lalu sesuaikan ukuran game dengan jendela. */
++    private fun onIgnoreNotchChanged() {
++        applyImmersiveFullscreen()
++        window.decorView.postDelayed({
++            try {
++                applyDynamicResolution(SettingsManager.settings.value.resolutionRatio)
++            } catch (_: Throwable) {
++            }
++        }, 400L)
++    }
++
+     private fun applyImmersiveFullscreen() {
+         try {
+             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                 val params = window.attributes
+-                params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
++                params.layoutInDisplayCutoutMode = cutoutMode()
+                 window.attributes = params
+             }
+             WindowCompat.setDecorFitsSystemWindows(window, false)
+@@ -624,7 +643,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+ 
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+             val params = window.attributes
+-            params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
++            params.layoutInDisplayCutoutMode = cutoutMode()
+             window.clearFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN)
+             window.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN)
+             window.attributes = params
+@@ -719,6 +738,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+                     onResolutionChange = { newRatio ->
+                         applyDynamicResolution(newRatio)
+                     },
++                    onIgnoreNotchChange = { onIgnoreNotchChanged() },
+                     onToggleRecord = { toggleRecording() },
+                     guiScaleProvider = { currentGuiScale() },
+                     onExit = {
+@@ -2018,6 +2038,7 @@ fun GameScreen(
+     useTextureView: Boolean = false,
+     onTextureViewReady: (TextureView) -> Unit = {},
+     onResolutionChange: (Int) -> Unit = {},
++    onIgnoreNotchChange: () -> Unit = {},
+     onToggleRecord: () -> Unit = {},
+     guiScaleProvider: () -> Int = { 0 },
+     onExit: () -> Unit
+@@ -2512,6 +2533,11 @@ fun GameScreen(
+             onShowFpsHudChange = { on ->
+                 SettingsManager.updateSettings(context, launcherSettings.copy(showFpsHud = on))
+             },
++            ignoreNotch = launcherSettings.ignoreNotch,
++            onIgnoreNotchChange = { on ->
++                SettingsManager.updateSettings(context, launcherSettings.copy(ignoreNotch = on))
++                onIgnoreNotchChange()
++            },
+             onOpenConsoleLog = {
+                 fpsMode = FpsMode.SHOW_LOG
+                 isConsoleVisible = true
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+index 63163b8..729496f 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+@@ -88,6 +88,8 @@ data class LauncherSettings(
+     val resolutionRatio: Int = 100, // 40% - 125%, kelipatan 5 (slider di Pengaturan dan menu dalam game)
+     val autoOptimizeMinecraft: Boolean = true,
+     val sustainedPerformanceMode: Boolean = false,
++    // true = layar game diperluas sampai ke bawah notch (poni kamera); false = game dibatasi di luar notch.
++    val ignoreNotch: Boolean = true,
+     val selectedRenderer: String = "auto", // "auto", "krypton", "mobileglues", "gl4es", "zink", "freedreno"
+     val vulkanDriver: String = "auto", // "auto", "system", "turnip", etc.
+     val graphicsApi: String = "DEFAULT", // "DEFAULT", "OPENGL", "VULKAN"
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt
+index 7ef1aab..f9cad5e 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt
+@@ -90,6 +90,8 @@ fun GameMenuSheet(
+     onFpsModeChange: (FpsMode) -> Unit,
+     showFpsHud: Boolean = true,
+     onShowFpsHudChange: (Boolean) -> Unit = {},
++    ignoreNotch: Boolean = true,
++    onIgnoreNotchChange: (Boolean) -> Unit = {},
+     onOpenConsoleLog: () -> Unit,
+     cursorSensitivity: Int,
+     onCursorSensitivityChange: (Int) -> Unit,
+@@ -364,6 +366,13 @@ fun GameMenuSheet(
+                             checked = fpsMode == FpsMode.PINNED,
+                             onChange = { on -> onFpsModeChange(if (on) FpsMode.PINNED else FpsMode.NORMAL) }
+                         )
++                        MenuDivider()
++                        MenuToggleRow(
++                            title = "Abaikan notch",
++                            subtitle = "Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.",
++                            checked = ignoreNotch,
++                            onChange = onIgnoreNotchChange
++                        )
+                     }
+ 
+                     SectionGap()
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index 7af3a84..1a979fd 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+@@ -642,6 +642,15 @@ fun SettingsScreen(
+                                         SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(showFpsHud = on))
+                                     }
+                                 )
++                                SettingDivider()
++                                SettingSwitchRow(
++                                    title = "Abaikan notch",
++                                    desc = "Layar game diperluas sampai ke bawah notch (poni kamera) supaya lebih penuh dan imersif. Matikan kalau sebagian layar game tertutup notch. Perubahan dari sini berlaku saat game dimulai; di menu dalam game perubahannya langsung.",
++                                    checked = currentSettings.ignoreNotch,
++                                    onCheckedChange = { on ->
++                                        SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(ignoreNotch = on))
++                                    }
++                                )
+                             }
+                         }
+ 
+diff --git a/changelog/entries/20261210-abaikan-notch.txt b/changelog/entries/20261210-abaikan-notch.txt
+new file mode 100644
+index 0000000..6573120
+--- /dev/null
++++ b/changelog/entries/20261210-abaikan-notch.txt
+@@ -0,0 +1,17 @@
++# judul: Pengaturan Abaikan notch untuk layar game
++[id]
+++ Pengaturan baru "Abaikan notch" di Pengaturan dan di menu dalam game. Hidup (bawaan): layar game diperluas sampai ke bawah notch seperti sebelumnya. Mati: game dibatasi di luar notch supaya tidak ada bagian yang tertutup. Di menu dalam game, perubahannya langsung diterapkan.
++[en]
+++ New "Ignore notch" setting in Settings and in the in-game menu. On (default): the game screen extends under the notch as before. Off: the game stays outside the notch so nothing is hidden. In the in-game menu the change applies right away.
++[es]
+++ Nuevo ajuste «Ignorar notch» en Ajustes y en el menú dentro del juego. Activado (por defecto): la pantalla del juego se extiende bajo el notch como antes. Desactivado: el juego queda fuera del notch para que nada quede tapado. En el menú dentro del juego el cambio se aplica al instante.
++[fil]
+++ Bagong setting na "Huwag pansinin ang notch" sa Settings at sa in-game menu. Naka-on (default): pinalalawak ang screen ng laro sa ilalim ng notch gaya ng dati. Naka-off: nasa labas ng notch ang laro para walang natatakpan. Sa in-game menu ay agad na nag-aapply ang pagbabago.
++[pt]
+++ Nova opção «Ignorar notch» em Configurações e no menu dentro do jogo. Ativada (padrão): a tela do jogo se estende por baixo do notch como antes. Desativada: o jogo fica fora do notch para que nada fique coberto. No menu dentro do jogo a mudança vale na hora.
++[th]
+++ ตัวเลือกใหม่ "ละเว้นรอยบากหน้าจอ (notch)" ในการตั้งค่าและในเมนูระหว่างเล่น เปิด (ค่าเริ่มต้น): หน้าจอเกมขยายไปใต้รอยบากเหมือนเดิม ปิด: เกมอยู่นอกรอยบากจะไม่มีส่วนใดถูกบัง ในเมนูระหว่างเล่นการเปลี่ยนมีผลทันที
++[vi]
+++ Tùy chọn mới "Bỏ qua notch" trong Cài đặt và trong menu khi đang chơi. Bật (mặc định): màn hình game mở rộng xuống dưới notch như trước. Tắt: game nằm ngoài notch để không bị che. Trong menu khi đang chơi, thay đổi có hiệu lực ngay.
++[zh]
+++ 新增“忽略刘海”设置，位于设置和游戏内菜单。开启（默认）：游戏画面像以前一样延伸到刘海下方。关闭：游戏保持在刘海之外，不会被遮挡。在游戏内菜单中修改会立即生效。
+# FIN part=1/1 files=12

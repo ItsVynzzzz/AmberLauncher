@@ -1,0 +1,17 @@
+# judul: Kontrol Amber tidak lagi tersembunyi sendiri di HP vivo
+[id]
+~ Di beberapa HP vivo, semua tombol layar tiba-tiba hilang dan hanya pil menu yang bisa disentuh. Penyebabnya: panel sentuh vivo mengirim sinyal tombol sendiri saat mendeteksi telapak atau banyak jari, dan itu dikira keyboard fisik. Kini hanya keyboard sungguhan yang menyembunyikan tombol layar.
+[en]
+~ On some vivo phones all on-screen buttons suddenly disappeared and only the menu pill could be touched. Cause: the vivo touch panel sends its own key signal when it detects a palm or many fingers, and it was mistaken for a physical keyboard. Now only a real keyboard hides the on-screen buttons.
+[es]
+~ En algunos teléfonos vivo todos los botones en pantalla desaparecían de golpe y solo se podía tocar la píldora del menú. Causa: el panel táctil de vivo envía su propia señal de tecla al detectar una palma o muchos dedos, y se tomaba por un teclado físico. Ahora solo un teclado real oculta los botones en pantalla.
+[fil]
+~ Sa ilang vivo phone, bigla na lang nawala ang lahat ng on-screen button at ang menu pill na lang ang mahahawakan. Sanhi: nagpapadala ng sariling key signal ang touch panel ng vivo kapag may natukoy na palad o maraming daliri, at napagkamalan itong physical keyboard. Ngayon, tunay na keyboard lang ang nagtatago ng on-screen buttons.
+[pt]
+~ Em alguns celulares vivo todos os botões na tela sumiam de repente e só a pílula do menu podia ser tocada. Causa: o painel de toque da vivo envia um sinal de tecla próprio ao detectar a palma ou muitos dedos, e isso era confundido com um teclado físico. Agora só um teclado de verdade esconde os botões na tela.
+[th]
+~ ในมือถือ vivo บางรุ่น ปุ่มบนหน้าจอทั้งหมดหายไปเองและแตะได้แค่ปุ่มเมนู สาเหตุคือแผงสัมผัสของ vivo ส่งสัญญาณปุ่มของตัวเองเมื่อตรวจพบฝ่ามือหรือหลายนิ้ว แล้วถูกเข้าใจว่าเป็นคีย์บอร์ดจริง ตอนนี้เฉพาะคีย์บอร์ดจริงเท่านั้นที่ซ่อนปุ่มบนหน้าจอ
+[vi]
+~ Trên một số điện thoại vivo, toàn bộ nút trên màn hình đột ngột biến mất và chỉ còn chạm được nút menu. Nguyên nhân: tấm cảm ứng của vivo tự gửi tín hiệu phím khi phát hiện lòng bàn tay hoặc nhiều ngón, và bị nhầm là bàn phím vật lý. Giờ chỉ bàn phím thật mới ẩn các nút trên màn hình.
+[zh]
+~ 在部分 vivo 手机上，屏幕按键会突然全部消失，只剩菜单按钮能点。原因：vivo 触摸屏检测到手掌或多指时会自己发送按键信号，被误认为实体键盘。现在只有真正的键盘才会隐藏屏幕按键。

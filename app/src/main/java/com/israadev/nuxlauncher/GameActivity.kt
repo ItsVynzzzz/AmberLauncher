@@ -1000,6 +1000,39 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
             !TouchCharInput.recentlyActive(SOFT_KEY_GRACE_MS)
 
     /**
+     * True bila perangkat pengirim tombol ini keyboard sungguhan (USB/Bluetooth), bukan bagian dari HP. Panel sentuh dan
+     * sensor sidik jari bawaan juga "mengirim tombol" lewat jalur keyboard: HP vivo mengirim KEYCODE_TS_LARGE_SUPPRESSION
+     * saat panel sentuhnya mendeteksi telapak atau banyak jari sekaligus. Dulu itu dianggap keyboard fisik dan seluruh
+     * tombol layar tersembunyi ("cuma bisa klik satu tombol": tinggal pil menu). Yang dihitung keyboard: bukan perangkat
+     * virtual, bukan panel sentuh, tombolnya dikenal game, dan perangkatnya keyboard berhuruf atau perangkat luar.
+     */
+    private fun isKeyboardDevice(event: KeyEvent): Boolean {
+        val device = event.device ?: return false
+        if (device.isVirtual) return false
+        if ((device.sources and InputDevice.SOURCE_TOUCHSCREEN) == InputDevice.SOURCE_TOUCHSCREEN) return false
+        if (EfficientAndroidLWJGLKeycode.getIndexByKey(event.keyCode) < 0) return false
+        if (device.keyboardType == InputDevice.KEYBOARD_TYPE_ALPHABETIC) return true
+        // Keypad atau remote tanpa huruf: hanya bila dicolok dari luar (perangkat bawaan HP bukan keyboard).
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && device.isExternal
+    }
+
+    /** Perangkat bawaan yang tombolnya diabaikan dicatat sekali per perangkat, supaya laporan "kontrol hilang" bisa ditelusuri. */
+    private val ignoredKeyDevices = HashSet<Int>()
+
+    private fun noteIgnoredKey(event: KeyEvent) {
+        if (!ignoredKeyDevices.add(event.deviceId)) return
+        try {
+            val device = event.device
+            LoggerBridge.append(
+                "▷ [Kontrol] Tombol dari perangkat bawaan diabaikan, tombol layar tetap tampil: " +
+                    "${KeyEvent.keyCodeToString(event.keyCode)}, device=${event.deviceId} ${device?.name ?: "?"} " +
+                    "(sumber=0x${Integer.toHexString(event.source)}, tipe keyboard=${device?.keyboardType ?: -1})"
+            )
+        } catch (_: Throwable) {
+        }
+    }
+
+    /**
      * Tombol bawaan HP (volume, daya, kamera) dan tombol media dari headset: datang dari "perangkat keyboard" milik
      * HP sendiri, tapi bukan tanda pengguna memakai keyboard fisik. Dulu menekan volume saja menyembunyikan semua
      * tombol layar.
@@ -1069,7 +1102,11 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         // termasuk (lihat isPhysicalKeyboardKey): dulu semua tombol di sini menyembunyikan kontrol, jadi tombol
         // sisa dari keyboard layar yang baru ditutup ikut menghilangkan seluruh kontrol.
         if (event.action == KeyEvent.ACTION_DOWN && isPhysicalKeyboardKey(event)) {
-            hideControlsFor("keyboard fisik (${KeyEvent.keyCodeToString(event.keyCode)}, device=${event.deviceId})")
+            if (isKeyboardDevice(event)) {
+                hideControlsFor("keyboard fisik (${KeyEvent.keyCodeToString(event.keyCode)}, device=${event.deviceId} ${event.device?.name ?: "?"})")
+            } else if (isControlVisibleState.value) {
+                noteIgnoredKey(event)
+            }
         }
 
         val index = EfficientAndroidLWJGLKeycode.getIndexByKey(event.keyCode)

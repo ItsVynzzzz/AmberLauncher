@@ -1,0 +1,17 @@
+# judul: Rust: arah layar, laju layar, dan hindari poni kini berlaku
+[id]
+! Pengaturan > Rust: pilihan Arah layar, Laju layar, dan Hindari poni sebelumnya tidak berefek di mesin Rust. Sekarang berlaku saat PLAY berikutnya.
+[en]
+! Settings > Rust: the Screen orientation, Refresh rate, and Avoid notch options had no effect in the Rust engine before. They now apply on the next PLAY.
+[es]
+! Ajustes > Rust: las opciones de orientación de pantalla, frecuencia de actualización y evitar la muesca no tenían efecto en el motor Rust. Ahora se aplican en el siguiente PLAY.
+[fil]
+! Settings > Rust: walang epekto dati sa Rust engine ang mga opsyon na Screen orientation, Refresh rate, at Avoid notch. Ipinapatupad na ang mga ito sa susunod na PLAY.
+[pt]
+! Configurações > Rust: as opções de orientação da tela, taxa de atualização e evitar o notch não tinham efeito no motor Rust. Agora valem no próximo PLAY.
+[th]
+! การตั้งค่า > Rust: ตัวเลือกทิศทางหน้าจอ อัตรารีเฟรช และเลี่ยงรอยบากเคยไม่มีผลกับเอนจิน Rust ตอนนี้มีผลเมื่อกด PLAY ครั้งถัดไป
+[vi]
+! Cài đặt > Rust: các tùy chọn hướng màn hình, tốc độ làm tươi và tránh tai thỏ trước đây không có tác dụng trong công cụ Rust. Giờ chúng có hiệu lực ở lần PLAY tiếp theo.
+[zh]
+! 设置 > Rust：屏幕方向、刷新率和避开刘海选项此前在 Rust 引擎中不起作用，现在会在下次 PLAY 时生效。

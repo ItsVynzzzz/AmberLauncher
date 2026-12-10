@@ -1,0 +1,17 @@
+# judul: Rust: kredit mesin ditambahkan
+[id]
++ Kredit mesin Rust di README dan situs kini menyebut Starling, Horizon, dan Starling Extras.
+[en]
++ The Rust engine credits in the README and the website now name Starling, Horizon, and Starling Extras.
+[es]
++ Los créditos del motor Rust en el README y en el sitio web ahora nombran a Starling, Horizon y Starling Extras.
+[fil]
++ Binabanggit na ng mga kredito ng Rust engine sa README at website ang Starling, Horizon, at Starling Extras.
+[pt]
++ Os créditos do motor Rust no README e no site agora citam Starling, Horizon e Starling Extras.
+[th]
++ เครดิตของเอนจิน Rust ใน README และเว็บไซต์ตอนนี้ระบุ Starling, Horizon และ Starling Extras
+[vi]
++ Phần ghi công công cụ Rust trong README và trang web giờ nêu Starling, Horizon và Starling Extras.
+[zh]
++ README 和网站中的 Rust 引擎致谢现在列出了 Starling、Horizon 和 Starling Extras。

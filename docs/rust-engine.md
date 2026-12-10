@@ -2,7 +2,7 @@
 
 Pilihan **Rust** di Buat Instance menjalankan Minecraft Java 26.3 yang ditulis ulang dalam Rust. Tidak ada JVM, `client.jar`, atau mod Fabric/Forge. Instance lama dari slot "Horizon" dijalankan mesin ini juga.
 
-Sumbernya fork [starling-extras](https://github.com/CihuyAkz/starling-extras) (MIT, turunan Horizon/Starling) pada commit yang dipatok, ditambah perubahan Amber. Nama "Starling" hanya ada di dalam kode (id loader, folder data, nama kelas), tidak ditampilkan di aplikasi. Berkas lisensi asli tetap ikut di APK.
+Mesin ini adalah [Starling](https://github.com/starling-client/starling) (dulu Horizon Android; MIT, JuanLuci dan Vasysik), turunan [Horizon](https://github.com/horizon-rust/horizon) (MIT, Ludovic Marie dan kontributor). Yang dibangun adalah salinan Starling di fork [starling-extras](https://github.com/CihuyAkz/starling-extras) pada commit yang dipatok (`horizon-engine.properties`), ditambah perubahan Amber; fork itu dikreditkan atas nama CihuyAkz di README dan situs, dan Amber sudah memodifikasinya cukup banyak. Kredit tampil untuk Starling, Horizon, dan Starling Extras di README dan situs; layar kredit di dalam game menyebut Starling dan Horizon. Nama "Starling" selain itu hanya ada di dalam kode (id loader, folder data, nama kelas). Berkas lisensi asli tetap ikut di APK.
 
 Status: **belum diuji di perangkat.**
 
@@ -13,7 +13,7 @@ Status: **belum diuji di perangkat.**
 - World: format sama dengan world Java (`level.dat` dan folder `region` berisi berkas `.mca`; mesin memperbarui world 1.8 sampai 26.2 seperti Minecraft asli). Tab World di layar Mod memasang, mendaftar, mengekspor (zip), dan menghapus world di `saves` folder game mesin (`HorizonContent.gameHome`), lewat `WorldInstaller` yang sama dengan instance Java. World buatan versi lebih baru dari 26.3, atau yang memakai blok dan mod Java, tidak bisa dibuka.
 - Berkas resmi Minecraft (sekitar 500 MiB) diunduh launcher lewat UNDUH (patokan: `assets/starling-pins.json`).
 - Setelah game disiapkan ke `files/starling/resources`, mesin menghapus unduhan itu (`files/starling/minecraft`). Jadi "terpasang" = penanda unduhan ada **atau** `resources/assets/minecraft/sounds.json` ada. Periksa ulang syarat ini tiap memperbarui mesin.
-- Pengaturan > Rust ditulis ke `android-launcher.json` dan `horizon-graphics.txt`. "Kontrol Amber" ditulis ke `horizon-touch.json`.
+- Pengaturan > Rust ditulis ke `android-launcher.json` dan `horizon-graphics.txt`. Enam pengaturan grafis mengalir dua arah (`StarlingSettingsSync`): ke game saat PLAY, dan dari game saat tab Rust dibuka, supaya kedua sisi menampilkan nilai yang sama. Bahasa game mengikuti bahasa Amber lewat `AMBER_LANG` di `horizon-args.txt`. Arah layar, laju layar, dan menghindari poni juga dikirim lewat `horizon-args.txt` dan diterapkan `GameActivity` (patch 0022; nilai bawaan tidak ditulis). Pilihan lain di tab itu belum dibaca mesin dan belum berefek: layar penuh imersif (mesin selalu menyembunyikan bilah sistem), rasio layar, perangkat input, anggaran cache, unggah chunk cepat, dan petunjuk performa. "Kontrol Amber" ditulis ke `horizon-touch.json`.
 
 ## Cara membangun
 
@@ -57,12 +57,15 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
 | 0012 | dok editor kontrol, makro, Keluar dari game menyimpan dunia |
 | 0013 | nama yang tampil: Rust |
 | 0014 | batu asah tidak lagi membuat server internal crash |
-| 0015 | server internal yang crash menyimpan dunia dan pemain dulu |
+| 0015 (dua berkas) | server internal yang crash menyimpan dunia dan pemain dulu; menu ala Minecraft/Fabric: Options biasa, tombol Mods (menggantikan Realms dan Report Bugs), layar Mods dua panel mirip Mod Menu |
 | 0016 | sidebar dalam bahasa Amber: kamus (`AMBER_SIDEBAR_TEXT`) dan font cadangan (`AMBER_FONTS`) |
 | 0017 | "Edit tombol" membuka editor kontrol Amber (`AMBER_EDITOR`, layar `RustEditorActivity`) |
 | 0018 | Freecam+ jalan di layar sentuh; tombol kustom tidak lagi terkirim dua kali ke mod |
 | 0019 | game tidak dijeda (dan tombol mesin tidak ikut tampil) saat editor kontrol Amber memegang fokus |
 | 0020 | melengkapi 0018: berkas hook gerak Freecam+ yang tertinggal, tanpanya mod ini gagal dikompilasi dan dibuang dari mesin |
+| 0021 | bahasa game mengikuti bahasa Amber (`AMBER_LANG`, sekali tiap bahasa Amber berubah) |
+| 0022 | arah layar, laju layar, dan hindari poni dari Pengaturan > Rust (`AMBER_ORIENTATION`, `AMBER_DISPLAY_HZ`, `AMBER_AVOID_CUTOUT`) dibaca `GameActivity` |
+| 0023 | layar judul: tombol Donate dan layar konfirmasinya dihapus |
 
 Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
 

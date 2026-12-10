@@ -1,0 +1,25 @@
+# judul: Rust: bahasa game mengikuti Amber dan pengaturan grafis sinkron dua arah
+[id]
++ Mesin Rust: bahasa di dalam game mengikuti bahasa Amber. Bila bahasa Amber diganti, game ikut berganti sekali; pilihan di layar Bahasa dalam game tetap berlaku sampai bahasa Amber diganti lagi.
+~ Pengaturan > Rust: pengaturan grafis yang diubah di dalam game (renderer, skala resolusi, pekerja chunk, hemat baterai, animasi, pemangkasan daun) kini tampil juga di launcher, jadi keduanya menunjukkan nilai yang sama. Perubahan di launcher yang belum dikirim tetap menang.
+[en]
++ Rust engine: the in-game language follows Amber's language. When Amber's language changes the game follows once; a language picked on the game's own Language screen stands until Amber's changes again.
+~ Settings > Rust: graphics settings changed inside the game (renderer, resolution scale, chunk workers, battery saver, animations, leaf culling) now show in the launcher too, so both display the same values. A launcher change that has not been sent yet still wins.
+[es]
++ Motor Rust: el idioma dentro del juego sigue el idioma de Amber. Cuando cambia el idioma de Amber, el juego lo sigue una vez; el idioma elegido en la pantalla de idioma del juego se mantiene hasta que cambie el de Amber.
+~ Ajustes > Rust: los ajustes gráficos cambiados dentro del juego (renderizador, escala de resolución, trabajadores de chunks, ahorro de batería, animaciones, recorte de hojas) ahora también se ven en el launcher, así que ambos muestran los mismos valores. Un cambio del launcher aún no enviado sigue ganando.
+[fil]
++ Rust engine: sumusunod ang wika sa loob ng laro sa wika ng Amber. Kapag nagbago ang wika ng Amber, susunod ang laro nang isang beses; ang wikang pinili sa sariling Language screen ng laro ay mananatili hanggang magbago ulit ang wika ng Amber.
+~ Settings > Rust: ang mga graphics setting na binago sa loob ng laro (renderer, resolution scale, chunk workers, battery saver, animations, leaf culling) ay lumalabas na rin sa launcher, kaya pareho ang ipinapakita ng dalawa. Mananaig pa rin ang pagbabago sa launcher na hindi pa naipapadala.
+[pt]
++ Motor Rust: o idioma dentro do jogo segue o idioma do Amber. Quando o idioma do Amber muda, o jogo o segue uma vez; o idioma escolhido na tela de idioma do jogo permanece até o do Amber mudar de novo.
+~ Configurações > Rust: as configurações gráficas alteradas dentro do jogo (renderizador, escala de resolução, trabalhadores de chunks, economia de bateria, animações, corte de folhas) agora também aparecem no launcher, então ambos mostram os mesmos valores. Uma mudança do launcher ainda não enviada continua prevalecendo.
+[th]
++ เอนจิน Rust: ภาษาในเกมตามภาษาของ Amber เมื่อเปลี่ยนภาษา Amber เกมจะเปลี่ยนตามหนึ่งครั้ง ภาษาที่เลือกในหน้าจอภาษาของเกมจะคงอยู่จนกว่าจะเปลี่ยนภาษา Amber อีกครั้ง
+~ การตั้งค่า > Rust: การตั้งค่ากราฟิกที่เปลี่ยนในเกม (เรนเดอเรอร์ สัดส่วนความละเอียด เวิร์กเกอร์ชังก์ ประหยัดแบตเตอรี่ แอนิเมชัน การตัดใบไม้) จะแสดงในแลงเชอร์ด้วย ทั้งสองจึงแสดงค่าเดียวกัน การเปลี่ยนในแลงเชอร์ที่ยังไม่ถูกส่งยังคงมีผลก่อน
+[vi]
++ Công cụ Rust: ngôn ngữ trong game theo ngôn ngữ của Amber. Khi ngôn ngữ Amber đổi, game đổi theo một lần; ngôn ngữ chọn trong màn hình Ngôn ngữ của game được giữ cho đến khi ngôn ngữ Amber đổi lần nữa.
+~ Cài đặt > Rust: các cài đặt đồ họa đã đổi trong game (trình kết xuất, tỷ lệ độ phân giải, luồng chunk, tiết kiệm pin, hoạt ảnh, cắt lá) giờ cũng hiện trong launcher, nên cả hai hiển thị cùng giá trị. Thay đổi ở launcher chưa được gửi vẫn được ưu tiên.
+[zh]
++ Rust 引擎：游戏内语言跟随 Amber 的语言。Amber 语言更改时游戏会跟随一次；在游戏自带语言界面中选择的语言会保持不变，直到 Amber 的语言再次更改。
+~ 设置 > Rust：在游戏内更改的图形设置（渲染器、分辨率缩放、区块线程、省电模式、动画、树叶裁剪）现在也会显示在启动器中，两边显示相同的值。启动器中尚未发送的更改仍然优先。

@@ -15,6 +15,7 @@ import com.israadev.nuxlauncher.core.models.Instance
 import com.israadev.nuxlauncher.core.models.UserAccount
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.i18n.Toast
+import com.israadev.nuxlauncher.ui.i18n.Tr
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -424,6 +425,18 @@ object StarlingEngine {
     /** Tombol layar Starling mengikuti tata letak Amber: pengaturan yang sama dengan "Kontrol Amber" mesin Rust (bawaan mati). */
     private fun amberControls(): Boolean = SettingsManager.settings.value.rustAmberControls
 
+    /** Kode bahasa Minecraft untuk bahasa yang dipakai Amber ([Tr.effective]); bahasa lain memakai Inggris. */
+    internal fun minecraftLanguage(amberLanguage: String): String = when (amberLanguage) {
+        Tr.ID -> "id_id"
+        Tr.ES -> "es_es"
+        Tr.VI -> "vi_vn"
+        Tr.PT -> "pt_br"
+        Tr.TH -> "th_th"
+        Tr.ZH -> "zh_cn"
+        Tr.FIL -> "fil_ph"
+        else -> "en_us"
+    }
+
     private fun writeLaunchFiles(context: Context, instance: Instance, account: UserAccount) {
         val dir = engineHome(context)
         if (!dir.isDirectory && !dir.mkdirs()) throw IOException("Folder data mesin tidak bisa dibuat")
@@ -431,6 +444,9 @@ object StarlingEngine {
         writeAccountsFile(dir, if (microsoft) null else account.username)
         val session = File(dir, SESSION_FILE)
         val args = StringBuilder("AMBER_EMBEDDED=1\n")
+        // Bahasa game mengikuti bahasa Amber (patch amber7/0021): mesin mengambilnya sekali tiap bahasa Amber berubah, jadi
+        // pilihan di layar Bahasa dalam game tetap berlaku sampai bahasa Amber diganti.
+        args.append("AMBER_LANG=").append(minecraftLanguage(Tr.effective)).append('\n')
         // Sidebar Amber di dalam mesin (patch amber7/0007): menggantikan tombol tiga garis dan menu cepat mesin. Menyala
         // bersama "Kontrol Amber". Nama instance dan versi tampil di bawah judul "Menu".
         if (amberControls()) {
@@ -448,6 +464,8 @@ object StarlingEngine {
         }
         // "Rekam performa" di Pengaturan > Rust: patch amber7/0004 memulai perekaman di peluncuran (laporan di performance/).
         if (RustSettingsStore.readNow(context).recordPerformance) args.append("AMBER_PERF_RECORD=1\n")
+        // Arah layar, laju layar, dan poni dari Pengaturan > Rust: GameActivity membacanya dari berkas ini (patch amber7/0022).
+        for (line in StarlingSettingsSync.displayArgs(RustSettingsStore.readNow(context))) args.append(line).append('\n')
         if (microsoft) {
             val json = JSONObject()
                 .put("name", account.username)

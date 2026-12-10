@@ -29,6 +29,10 @@ import org.json.JSONObject
  * Amber berubah sejak itu. Pada PLAY pertama (belum ada catatan), hanya pilihan yang berbeda dari bawaan Amber yang
  * ditulis, jadi pemain yang tidak pernah menyentuh tab itu tidak kehilangan apa pun di Starling. Kunci lain di berkas
  * (preset, HDR, shader, dan seterusnya) tidak disentuh.
+ *
+ * Arah sebaliknya ([adoptEngineChanges]): saat tab Rust dibuka, nilai yang pemain ubah di dalam game diambil ke pilihan
+ * Amber, jadi launcher dan game menampilkan nilai yang sama. Sebuah kunci diambil hanya bila nilai di game berbeda dari
+ * catatan di atas dan Amber sendiri belum mengubahnya sejak itu; perubahan Amber yang belum terkirim tetap menang.
  */
 object StarlingSettingsSync {
 
@@ -94,6 +98,112 @@ object StarlingSettingsSync {
         out.addAll(end, extra)
         val joined = out.joinToString("\n")
         return if (joined.endsWith("\n")) joined else "$joined\n"
+    }
+
+    /**
+     * Baris horizon-args.txt untuk pengaturan layar di Pengaturan > Rust yang dikerjakan activity mesin
+     * (GameActivity, patch amber7/0022): arah layar, laju layar, dan menghindari poni. Nilai bawaan tidak ditulis,
+     * jadi pemain yang tidak menyentuhnya mendapat perilaku mesin seperti sebelumnya.
+     */
+    internal fun displayArgs(s: RustSettings): List<String> {
+        val lines = ArrayList<String>()
+        if (s.orientation != "landscape" && s.orientation in RustSettingsStore.ORIENTATIONS) {
+            lines.add("AMBER_ORIENTATION=${s.orientation}")
+        }
+        if (s.displayHz in RustSettingsStore.DISPLAY_RATES && s.displayHz > 0) lines.add("AMBER_DISPLAY_HZ=${s.displayHz}")
+        if (s.avoidCutout) lines.add("AMBER_AVOID_CUTOUT=1")
+        return lines
+    }
+
+    /** Isi horizon-graphics.txt sebagai peta `kunci -> nilai` (baris `kunci:nilai`; untuk kunci ganda yang terakhir berlaku, seperti di mesin). */
+    internal fun parseGraphics(text: String): Map<String, String> {
+        val map = HashMap<String, String>()
+        for (line in text.split("\n")) {
+            val colon = line.indexOf(':')
+            if (colon > 0) map[line.substring(0, colon).trim()] = line.substring(colon + 1).trim()
+        }
+        return map
+    }
+
+    /**
+     * Arah sebaliknya dari [desired]: pilihan Amber [current] setelah nilai yang pemain ubah di dalam game ([engine], isi
+     * horizon-graphics.txt) diambil. Sebuah kunci diambil hanya bila nilai di game berbeda dari catatan terakhir
+     * ([applied], atau bawaan Amber bila belum ada catatan) DAN Amber sendiri belum mengubahnya sejak catatan itu.
+     * Nilai yang tidak dikenal diabaikan.
+     */
+    internal fun adopt(current: RustSettings, engine: Map<String, String>, applied: Map<String, String>?): RustSettings {
+        val defaults = desired(RustSettings())
+        val wanted = desired(current)
+        fun changed(key: String): String? {
+            val value = engine[key] ?: return null
+            val before = applied?.get(key) ?: defaults[key]
+            return if (value != before && wanted[key] == before) value else null
+        }
+        var next = current
+        when (changed("graphicsApi")) {
+            "vulkan" -> next = next.copy(renderer = "vulkan")
+            "opengl" -> next = next.copy(renderer = "open-gl")
+            "auto" -> next = next.copy(renderer = RustSettingsStore.RENDERER_COMPAT)
+        }
+        changed("resolutionScale")?.toIntOrNull()?.let { next = next.copy(renderScale = it.coerceIn(25, 100)) }
+        changed("workers")?.toIntOrNull()?.let { next = next.copy(workerLimit = it.coerceIn(0, 64)) }
+        // Hemat baterai di game menggantikan mode performa lain; dimatikan di game hanya melepas mode baterai.
+        when (changed("batteryMode")) {
+            "true" -> next = next.copy(perfMode = RustSettingsStore.PERF_BATTERY)
+            "false" -> if (next.perfMode == RustSettingsStore.PERF_BATTERY) {
+                next = next.copy(perfMode = RustSettingsStore.PERF_NORMAL)
+            }
+        }
+        when (changed("animatedTextures")) {
+            "true" -> next = next.copy(gameAnimationsOff = false)
+            "false" -> next = next.copy(gameAnimationsOff = true)
+        }
+        when (changed("leafCulling")) {
+            "solid" -> next = next.copy(leafCulling = true)
+            "off" -> next = next.copy(leafCulling = false)
+        }
+        return next
+    }
+
+    /**
+     * Pilihan Amber [current] setelah perubahan yang pemain buat di dalam game diambil ([adopt]); dipanggil saat tab Rust
+     * dibuka. Hanya membaca: pemanggil menyimpan hasilnya lalu memanggil [noteAdopted], supaya catatan tidak pernah
+     * mendahului pilihan Amber yang tersimpan. Berjalan di thread pemanggil (latar). Tidak pernah melempar: gagal
+     * berarti [current] dikembalikan apa adanya.
+     */
+    fun adoptEngineChanges(context: Context, current: RustSettings): RustSettings {
+        try {
+            val dir = HorizonContent.gameHome(StarlingEngine.engineHome(context.applicationContext))
+            val graphics = File(dir, GRAPHICS_FILE)
+            if (!graphics.isFile) return current
+            return adopt(current, parseGraphics(graphics.readText()), readApplied(File(dir, APPLIED_FILE)))
+        } catch (e: Exception) {
+            LauncherLog.w(TAG, "Perubahan di dalam game tidak diambil ke pengaturan Amber: ${e.message}", e)
+            return current
+        }
+    }
+
+    /**
+     * Mencatat nilai yang baru diambil ([adoptEngineChanges], dari [before] menjadi [after]) sebagai sudah diterapkan,
+     * jadi PLAY berikutnya tidak menimpanya dengan nilai Amber yang lama. Dipanggil setelah [after] tersimpan.
+     */
+    fun noteAdopted(context: Context, before: RustSettings, after: RustSettings) {
+        try {
+            if (before == after) return
+            val dir = HorizonContent.gameHome(StarlingEngine.engineHome(context.applicationContext))
+            if (!dir.isDirectory) return
+            val appliedFile = File(dir, APPLIED_FILE)
+            val was = desired(before)
+            val record = LinkedHashMap<String, String>(readApplied(appliedFile) ?: desired(RustSettings()))
+            for ((key, value) in desired(after)) {
+                if (value != was[key]) record[key] = value
+            }
+            val json = JSONObject()
+            for ((key, value) in record) json.put(key, value)
+            replace(dir, appliedFile, json.toString(2))
+        } catch (e: Exception) {
+            LauncherLog.w(TAG, "Nilai dari dalam game tidak dicatat: ${e.message}", e)
+        }
     }
 
     /**

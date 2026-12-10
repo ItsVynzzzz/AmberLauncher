@@ -117,9 +117,14 @@ object RustSettingsStore {
     /** Folder data mesin. Sama dengan [StarlingEngine.engineHome]; satu sumber agar tidak bisa berselisih. */
     private fun configFile(context: Context): File = File(StarlingEngine.engineHome(context), CONFIG_FILE)
 
-    /** Membaca ulang dari berkas (dipanggil saat tab dibuka). Hasilnya masuk ke [settings]. */
+    /**
+     * Membaca ulang dari berkas (dipanggil saat tab dibuka). Hasilnya masuk ke [settings]. Pengaturan grafis yang
+     * pemain ubah di dalam game ikut diambil ([StarlingSettingsSync.adoptEngineChanges]) dan disimpan, jadi launcher dan
+     * game menampilkan nilai yang sama.
+     */
     fun reload(context: Context) {
-        val file = configFile(context.applicationContext)
+        val app = context.applicationContext
+        val file = configFile(app)
         val startedAt = revision.get()
         io.execute {
             val loaded = try {
@@ -128,8 +133,17 @@ object RustSettingsStore {
                 LauncherLog.w(TAG, "Config mesin Rust tidak terbaca, memakai bawaan: ${e.message}", e)
                 RustSettings()
             }
+            val merged = StarlingSettingsSync.adoptEngineChanges(app, loaded)
+            var adopted = false
             synchronized(lock) {
-                if (revision.get() == startedAt) state.value = loaded
+                if (revision.get() == startedAt) {
+                    state.value = merged
+                    adopted = merged != loaded
+                }
+            }
+            if (adopted) {
+                write(file, merged, reset = false)
+                StarlingSettingsSync.noteAdopted(app, loaded, merged)
             }
         }
     }

@@ -1,0 +1,227 @@
+diff --git a/crates/horizon-client/src/game/agent.rs b/crates/horizon-client/src/game/agent.rs
+index edcb168..65f6914 100644
+--- a/crates/horizon-client/src/game/agent.rs
++++ b/crates/horizon-client/src/game/agent.rs
+@@ -673,7 +673,6 @@ impl Game<'_> {
+             }
+             Mode::Onboarding(_) => json!({ "mode": "accessibility-onboarding" }),
+             Mode::BanNotice(_) => json!({ "mode": "ban-notice" }),
+-            Mode::DonationConfirm => json!({ "mode": "donation-confirm" }),
+         }
+     }
+ 
+diff --git a/crates/horizon-client/src/title.rs b/crates/horizon-client/src/title.rs
+index 629fe4e..59ec485 100644
+--- a/crates/horizon-client/src/title.rs
++++ b/crates/horizon-client/src/title.rs
+@@ -361,7 +361,6 @@ pub enum Mode {
+     Onboarding(Onboarding),
+     /// `BanNoticeScreens`: a ConfirmLinkScreen `Gui.addInitialScreens` queued.
+     BanNotice(crate::ban_notice::Notice),
+-    DonationConfirm,
+ }
+ #[derive(Clone, Debug, PartialEq)]
+ pub enum Action {
+@@ -429,7 +428,6 @@ pub struct Title {
+     ban_queue: std::collections::VecDeque<crate::ban_notice::Notice>,
+     /// A ban notice's three buttons as last drawn (`ConfirmLinkScreen`'s row).
+     ban_buttons: Cell<[(f32, f32); 3]>,
+-    donation_buttons: Cell<[(f32, f32); 2]>,
+     backup: Option<mpsc::Receiver<Result<u64, String>>>,
+     backup_shown: Cell<bool>,
+     /// The backup a `BackupBeforeUpgrade` asked for opens its world when done; whether it
+@@ -733,7 +731,6 @@ impl Mode {
+             Self::MultiplayerWarning { .. } => "multiplayer_warning",
+             Self::Onboarding(_) => "onboarding",
+             Self::BanNotice(_) => "ban_notice",
+-            Self::DonationConfirm => "donation_confirm",
+             Self::Account(_) => "account",
+         }
+     }
+@@ -783,7 +780,6 @@ impl Title {
+             account_identity: None,
+             ban_queue: Default::default(),
+             ban_buttons: Cell::new([(0.0, 0.0); 3]),
+-            donation_buttons: Cell::new([(0.0, 0.0); 2]),
+             backup: None,
+             backup_shown: Cell::new(false),
+             backup_then_open: None,
+@@ -1777,14 +1773,6 @@ impl Title {
+                     button.icon = Some((icon, 15.0));
+                     buttons.push(button);
+                 }
+-                buttons.push(b(
+-                    4.0,
+-                    h - 34.0,
+-                    100.0,
+-                    &lang::get_or("horizon.title.donate", "Donate"),
+-                    true,
+-                    9,
+-                ));
+                 // Starling's account, where the game signs in itself: in the top left corner,
+                 // clear of the logo, so vanilla's buttons stay as they are.
+                 if crate::accounts::in_game() {
+@@ -2167,19 +2155,6 @@ impl Title {
+                     })
+                     .collect()
+             }
+-            Mode::DonationConfirm => {
+-                let positions = self.donation_buttons.get();
+-                [
+-                    (130, lang::get_or("chat.link.open", "Open in Browser")),
+-                    (131, lang::get_or("gui.cancel", "Cancel")),
+-                ]
+-                .into_iter()
+-                .enumerate()
+-                .map(|(i, (id, label))| {
+-                    b(positions[i].0, positions[i].1, 150.0, &label, true, id)
+-                })
+-                .collect()
+-            }
+             Mode::Backup { .. } => Vec::new(),
+             Mode::Account(screen) => screen
+                 .buttons(w, h)
+@@ -2304,16 +2279,6 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
+                     join(&[&notice.title().plain(), &notice.message(now).plain()]),
+                 )
+             }
+-            Mode::DonationConfirm => ScreenInfo::new(
+-                "donation_confirm",
+-                join(&[
+-                    &get("horizon.donate.confirm.title", "Open donation page?"),
+-                    &get(
+-                        "horizon.donate.confirm.message",
+-                        "You are about to open an external website in your browser. Continue?",
+-                    ),
+-                ]),
+-            ),
+             Mode::Delete { world } => ScreenInfo::new(
+                 "delete_world",
+                 join(&[
+@@ -3138,30 +3103,6 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
+                 self.ban_buttons
+                     .set([layout.buttons[0], layout.buttons[1], layout.buttons[2]]);
+             }
+-            Mode::DonationConfirm => {
+-                crate::ui::menu_background(batch, atlas, 0.0, 0.0, w, h, false);
+-                let title = Text::literal(lang::get_or(
+-                    "horizon.donate.confirm.title",
+-                    "Open donation page?",
+-                ));
+-                let message = Text::literal(lang::get_or(
+-                    "horizon.donate.confirm.message",
+-                    "You are about to open an external website in your browser. Continue?",
+-                ));
+-                let layout = crate::confirm_screen::Choice::new(
+-                    &atlas.font,
+-                    (w, h),
+-                    &title,
+-                    &message,
+-                    2,
+-                    150.0,
+-                );
+-                for (line, x, y) in &layout.lines {
+-                    batch.text_styled(atlas, line, *x, *y, u32::MAX, true);
+-                }
+-                self.donation_buttons
+-                    .set([layout.buttons[0], layout.buttons[1]]);
+-            }
+             Mode::Account(screen) => {
+                 screen.draw(atlas, batch, &mut self.caret.borrow_mut(), self.started)
+             }
+@@ -3513,18 +3454,6 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
+                 self.mode = Mode::Account(account::Screen::default());
+                 Action::None
+             }
+-            (Mode::Main, Some(9)) => {
+-                self.mode = Mode::DonationConfirm;
+-                Action::None
+-            }
+-            (Mode::DonationConfirm, Some(130)) => {
+-                self.mode = Mode::Main;
+-                Action::OpenUri(DONATION_URL.to_owned())
+-            }
+-            (Mode::DonationConfirm, Some(131)) => {
+-                self.mode = Mode::Main;
+-                Action::None
+-            }
+             (Mode::Account(screen), Some(id)) => {
+                 if screen.click(id, h) {
+                     self.mode = Mode::Main;
+@@ -4761,7 +4690,6 @@ Would you like to enable the Narrator or visit the Accessibility Settings?",
+             Mode::Onboarding(_) => self.onboarding_close(),
+             // ConfirmScreen.keyPressed: Escape answers no, which runs `next`.
+             Mode::BanNotice(_) => self.next_ban_notice(),
+-            Mode::DonationConfirm => self.mode = Mode::Main,
+             _ => self.mode = Mode::Main,
+         }
+     }
+@@ -4793,7 +4721,6 @@ fn wrapped(atlas: &HudAtlas, text: &str, width: f32) -> Vec<String> {
+         .map(|t| t.plain())
+         .collect()
+ }
+-const DONATION_URL: &str = "https://sociabuzz.com/cihuyakz/tribe";
+ const SEARCH: crate::clipboard::FieldId = ("world.search", 0);
+ const EDIT_NAME: crate::clipboard::FieldId = ("world.edit-name", 0);
+ const WORLD_NAME: crate::clipboard::FieldId = ("world.name", 0);
+@@ -4971,49 +4898,22 @@ mod classic_tests {
+     }
+ 
+     #[test]
+-    fn donate_requires_confirmation_before_opening_the_browser() {
++    fn the_corner_where_donate_used_to_be_opens_nothing() {
+         let mut title = Title::new(
+             PathBuf::new(),
+             Path::new("/nonexistent/horizon-test-resources"),
+         );
+-        let donate = title
+-            .buttons(427.0, 240.0)
+-            .into_iter()
+-            .find(|button| button.id == 9)
+-            .unwrap();
+-        assert_eq!((donate.x, donate.y, donate.w), (4.0, 206.0, 100.0));
+-        assert_eq!(
+-            title.click(donate.x + 5.0, donate.y + 5.0, (427.0, 240.0)),
+-            (Action::None, true)
+-        );
+-        assert!(matches!(title.mode, Mode::DonationConfirm));
+-
+-        title.donation_buttons.set([(60.0, 160.0), (214.0, 160.0)]);
+-        let cancel = title
+-            .buttons(427.0, 240.0)
+-            .into_iter()
+-            .find(|button| button.id == 131)
+-            .unwrap();
+-        assert_eq!(
+-            title.click(cancel.x + 5.0, cancel.y + 5.0, (427.0, 240.0)),
+-            (Action::None, true)
+-        );
+-        assert!(matches!(title.mode, Mode::Main));
+-
+-        assert_eq!(
+-            title.click(donate.x + 5.0, donate.y + 5.0, (427.0, 240.0)),
+-            (Action::None, true)
+-        );
+-        title.donation_buttons.set([(60.0, 160.0), (214.0, 160.0)]);
+-        let open = title
+-            .buttons(427.0, 240.0)
+-            .into_iter()
+-            .find(|button| button.id == 130)
+-            .unwrap();
+-        assert_eq!(
+-            title.click(open.x + 5.0, open.y + 5.0, (427.0, 240.0)),
+-            (Action::OpenUri(DONATION_URL.to_owned()), true)
++        let (w, h) = (427.0, 240.0);
++        // The bottom left corner, 100 wide and 20 tall, 34 above the bottom edge.
++        let (x, y) = (4.0 + 50.0, h - 34.0 + 10.0);
++        assert!(
++            title
++                .buttons(w, h)
++                .iter()
++                .all(|b| !(b.x <= x && x < b.x + b.w && b.y <= y && y < b.y + 20.0)),
++            "nothing is drawn where the Donate button was"
+         );
++        assert_eq!(title.click(x, y, (w, h)), (Action::None, false));
+         assert!(matches!(title.mode, Mode::Main));
+     }
+ 

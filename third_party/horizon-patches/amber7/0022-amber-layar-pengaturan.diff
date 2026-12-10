@@ -1,0 +1,88 @@
+diff --git a/packaging/android/java/dev/horizon/android/GameActivity.java b/packaging/android/java/dev/horizon/android/GameActivity.java
+index 1e6696b..28e82dd 100644
+--- a/packaging/android/java/dev/horizon/android/GameActivity.java
++++ b/packaging/android/java/dev/horizon/android/GameActivity.java
+@@ -31,7 +31,10 @@ public final class GameActivity extends StarlingActivity {
+     private static native void nativeAmberEditClosed();
+ 
+     @Override protected void onCreate(Bundle savedInstanceState) {
++        // Arah layar dari Pengaturan > Rust dipasang sebelum jendela dibuat, supaya tidak ada putaran layar di awal.
++        applyAmberOrientation();
+         super.onCreate(savedInstanceState);
++        applyAmberWindow();
+         startDiscordPresence();
+         attachAmberControls();
+         attachAmberEditor();
+@@ -58,6 +61,72 @@ public final class GameActivity extends StarlingActivity {
+         super.onDestroy();
+     }
+ 
++    /** Baris KEY=VALUE dari horizon-args.txt (ditulis launcher tiap PLAY). Kosong bila berkasnya tidak ada atau tidak terbaca. */
++    private java.util.Map<String, String> amberArgs() {
++        java.util.Map<String, String> values = new java.util.HashMap<>();
++        try {
++            java.io.File args = new java.io.File(getFilesDir(), "horizon-args.txt");
++            if (!args.isFile() || args.length() > 65536) return values;
++            for (String line : java.nio.file.Files.readAllLines(args.toPath(), java.nio.charset.StandardCharsets.UTF_8)) {
++                int equals = line.indexOf('=');
++                if (equals > 0) values.put(line.substring(0, equals).trim(), line.substring(equals + 1).trim());
++            }
++        } catch (Throwable ignored) {
++            // Tidak terbaca: pengaturan layar bawaan mesin tetap berlaku.
++        }
++        return values;
++    }
++
++    /**
++     * Arah layar dari Pengaturan > Rust (AMBER_ORIENTATION). Tanpa baris itu (arah bawaan, mendatar) manifest tetap
++     * berlaku: sensorLandscape. Nilai yang tidak dikenal diabaikan.
++     */
++    private void applyAmberOrientation() {
++        try {
++            String value = amberArgs().get("AMBER_ORIENTATION");
++            if (value == null) return;
++            int orientation;
++            switch (value) {
++                case "portrait": orientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT; break;
++                case "reverse-portrait": orientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_REVERSE_PORTRAIT; break;
++                case "reverse-landscape": orientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_REVERSE_LANDSCAPE; break;
++                case "auto": orientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR; break;
++                default: return;
++            }
++            setRequestedOrientation(orientation);
++        } catch (Throwable error) {
++            android.util.Log.w("AmberDisplay", "Arah layar tidak diterapkan", error);
++        }
++    }
++
++    /**
++     * Laju layar (AMBER_DISPLAY_HZ, 30 sampai 240) dan menghindari poni (AMBER_AVOID_CUTOUT=1) dari Pengaturan > Rust.
++     * Dipasang setelah StarlingActivity.onCreate, yang memberi jendela mode poni SHORT_EDGES.
++     */
++    private void applyAmberWindow() {
++        try {
++            java.util.Map<String, String> args = amberArgs();
++            android.view.WindowManager.LayoutParams attributes = getWindow().getAttributes();
++            boolean changed = false;
++            String hz = args.get("AMBER_DISPLAY_HZ");
++            if (hz != null) {
++                int rate = Integer.parseInt(hz);
++                if (rate >= 30 && rate <= 240) {
++                    attributes.preferredRefreshRate = rate;
++                    changed = true;
++                }
++            }
++            if ("1".equals(args.get("AMBER_AVOID_CUTOUT")) && android.os.Build.VERSION.SDK_INT >= 28) {
++                attributes.layoutInDisplayCutoutMode =
++                    android.view.WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER;
++                changed = true;
++            }
++            if (changed) getWindow().setAttributes(attributes);
++        } catch (Throwable error) {
++            android.util.Log.w("AmberDisplay", "Laju layar atau poni tidak diterapkan", error);
++        }
++    }
++
+     /**
+      * Kontrol Amber diminta bila horizon-args.txt (ditulis launcher tiap PLAY, dibaca mesin dari folder yang sama)
+      * memuat AMBER_CONTROLS=1. Intent tidak dipakai: LauncherActivity memulai ulang mesin (mis. setelah penyiapan

@@ -1,0 +1,159 @@
+diff --git a/crates/horizon-client/src/amber_lang.rs b/crates/horizon-client/src/amber_lang.rs
+new file mode 100644
+index 0000000..c1ae3da
+--- /dev/null
++++ b/crates/horizon-client/src/amber_lang.rs
+@@ -0,0 +1,123 @@
++//! AmberLauncher: the game's language follows the launcher's.
++//!
++//! The launcher writes `AMBER_LANG` (a Minecraft language code such as `id_id`, taken from the language it shows) into
++//! horizon-args.txt. The game takes it as its own language once per value: `amber-language.txt` in the game folder holds
++//! the value it took last, so a language the player picks on the game's own Language screen stands until the launcher's
++//! language changes again.
++use std::path::Path;
++
++/// The game folder's note of the launcher language the game has taken.
++const TAKEN: &str = "amber-language.txt";
++
++/// Minecraft's language codes: `language_region` in lower case, letters or digits (`en_us`, `fil_ph`, `es_419`).
++fn is_code(code: &str) -> bool {
++    let Some((language, region)) = code.split_once('_') else {
++        return false;
++    };
++    let part = |part: &str, digits: bool| {
++        (2..=3).contains(&part.len())
++            && part
++                .bytes()
++                .all(|b| b.is_ascii_lowercase() || (digits && b.is_ascii_digit()))
++    };
++    part(language, false) && part(region, true)
++}
++
++/// The language to switch to: the launcher's (`launcher`, the value of `AMBER_LANG`) when it is a language code the game
++/// has not taken yet (`taken`, the note in the game folder). `None` leaves the game's language as it is.
++pub fn to_take(launcher: Option<&str>, taken: Option<&str>) -> Option<String> {
++    let code = launcher?.trim();
++    (is_code(code) && taken.map(str::trim) != Some(code)).then(|| code.to_owned())
++}
++
++fn take(language: &mut String, folder: &Path, launcher: Option<&str>) -> bool {
++    let taken = std::fs::read_to_string(folder.join(TAKEN)).ok();
++    let Some(code) = to_take(launcher, taken.as_deref()) else {
++        return false;
++    };
++    if let Err(e) = std::fs::write(folder.join(TAKEN), &code) {
++        log::warn!("Amber: the launcher's language was not noted in {TAKEN}: {e}");
++    }
++    let changed = *language != code;
++    *language = code;
++    changed
++}
++
++/// Sets `language` to the launcher's when the launcher's has changed since the game took it, and notes it in `folder`
++/// (the game folder). True when `language` changed, so the caller saves the options. Nothing happens without `AMBER_LANG`.
++pub fn take_from_launcher(language: &mut String, folder: &Path) -> bool {
++    take(
++        language,
++        folder,
++        std::env::var("AMBER_LANG").ok().as_deref(),
++    )
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn a_language_code_is_taken_once_then_the_players_choice_stands() {
++        assert_eq!(to_take(Some("id_id"), None).as_deref(), Some("id_id"));
++        // Taken already: the Language screen's choice must not be undone at every start.
++        assert_eq!(to_take(Some("id_id"), Some("id_id")), None);
++        // The launcher's language changed since: the game follows it again.
++        assert_eq!(
++            to_take(Some("en_us"), Some("id_id")).as_deref(),
++            Some("en_us")
++        );
++        // A line ending the launcher or an editor left on either side is not part of the code.
++        assert_eq!(to_take(Some("fil_ph\n"), Some("fil_ph\n")), None);
++        assert_eq!(to_take(Some(" es_419 "), None).as_deref(), Some("es_419"));
++    }
++
++    #[test]
++    fn anything_but_a_language_code_is_left_alone() {
++        assert_eq!(to_take(None, None), None);
++        for bad in [
++            "", "id", "ID_ID", "id-id", "id_", "_id", "i_id", "id_i", "indo_id", "../x_yy",
++            "id_id\nx", "id_id=1",
++        ] {
++            assert_eq!(to_take(Some(bad), None), None, "{bad:?}");
++        }
++    }
++
++    #[test]
++    fn the_game_follows_the_launcher_only_when_the_launcher_changes() {
++        let folder =
++            std::env::temp_dir().join(format!("amber-language-test-{}", std::process::id()));
++        let _ = std::fs::remove_dir_all(&folder);
++        std::fs::create_dir_all(&folder).unwrap();
++        let mut language = "en_us".to_owned();
++
++        // First start: the launcher's language is taken and the options need saving.
++        assert!(take(&mut language, &folder, Some("id_id")));
++        assert_eq!(language, "id_id");
++
++        // The player picks another language in the game; the launcher still says id_id.
++        language = "es_es".to_owned();
++        assert!(!take(&mut language, &folder, Some("id_id")));
++        assert_eq!(language, "es_es");
++
++        // The launcher's language changes: the game follows it, and that is noted too.
++        assert!(take(&mut language, &folder, Some("vi_vn")));
++        assert_eq!(language, "vi_vn");
++        language = "th_th".to_owned();
++        assert!(!take(&mut language, &folder, Some("vi_vn")));
++        assert_eq!(language, "th_th");
++
++        // No launcher language (a desktop start): nothing changes.
++        assert!(!take(&mut language, &folder, None));
++        assert_eq!(language, "th_th");
++
++        // The game already speaks the launcher's language: noted, but nothing to save.
++        let mut same = "zh_cn".to_owned();
++        assert!(!take(&mut same, &folder, Some("zh_cn")));
++        assert_eq!(
++            std::fs::read_to_string(folder.join(TAKEN)).unwrap(),
++            "zh_cn"
++        );
++        let _ = std::fs::remove_dir_all(&folder);
++    }
++}
+diff --git a/crates/horizon-client/src/game.rs b/crates/horizon-client/src/game.rs
+index eab391b..a1639a9 100644
+--- a/crates/horizon-client/src/game.rs
++++ b/crates/horizon-client/src/game.rs
+@@ -22223,6 +22223,13 @@ pub fn run_with() -> Result<()> {
+             early_settings.horizon.resolution_scale
+         );
+     }
++    // AmberLauncher: the game's language follows the launcher's (amber_lang.rs). Nothing happens without AMBER_LANG.
++    if horizon_client::amber_lang::take_from_launcher(
++        &mut early_settings.language,
++        options_txt.parent().unwrap_or(std::path::Path::new(".")),
++    ) {
++        early_settings.save(&options_txt);
++    }
+     // Minecraft's constructor opens the narrator; a server has none.
+     if options.execution_role.is_client() {
+         narrator::start(&early_settings);
+diff --git a/crates/horizon-client/src/lib.rs b/crates/horizon-client/src/lib.rs
+index bca4f7a..ab5e8b2 100644
+--- a/crates/horizon-client/src/lib.rs
++++ b/crates/horizon-client/src/lib.rs
+@@ -6,6 +6,7 @@ pub use horizon_client_lib::*;
+ #[cfg(target_os = "android")]
+ pub mod android;
+ pub mod amber_input;
++pub mod amber_lang;
+ pub mod entry;
+ pub mod game;
+ pub mod mod_api;

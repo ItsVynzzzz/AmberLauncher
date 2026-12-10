@@ -122,7 +122,9 @@ AmberLauncher adalah turunan (fork) dari NUX Launcher, yang berbasis Zalith Laun
 
 | Proyek | Pembuat | Lisensi |
 |---|---|---|
-| [Horizon](https://github.com/horizon-rust/horizon) dan [port Android-nya](https://github.com/CihuyAkz/starling-extras) | Ludovic Marie, Vasysik, dan kontributor | MIT |
+| [Starling](https://github.com/starling-client/starling) (dulu Horizon Android; mesin Rust) | JuanLuci, Vasysik, dan kontributor | MIT |
+| [Horizon](https://github.com/horizon-rust/horizon) (dasar Starling) | Ludovic Marie dan kontributor Horizon | MIT |
+| [Starling Extras](https://github.com/CihuyAkz/starling-extras) (fork yang jadi sumber build, lalu dimodifikasi Amber) | CihuyAkz | MIT |
 | [MobileGlues](https://github.com/MobileGlues/MobileGlues) | Tim MobileGlues | LGPL-2.1 |
 | [GL4ES](https://github.com/ptitSeb/gl4es) | ptitSeb | MIT |
 | [LWJGL](https://github.com/LWJGL/lwjgl3) | Tim LWJGL | BSD-3-Clause |

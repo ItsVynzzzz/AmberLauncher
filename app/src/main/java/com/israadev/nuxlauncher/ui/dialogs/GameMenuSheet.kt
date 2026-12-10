@@ -90,6 +90,8 @@ fun GameMenuSheet(
     onFpsModeChange: (FpsMode) -> Unit,
     showFpsHud: Boolean = true,
     onShowFpsHudChange: (Boolean) -> Unit = {},
+    ignoreNotch: Boolean = true,
+    onIgnoreNotchChange: (Boolean) -> Unit = {},
     onOpenConsoleLog: () -> Unit,
     cursorSensitivity: Int,
     onCursorSensitivityChange: (Int) -> Unit,
@@ -363,6 +365,13 @@ fun GameMenuSheet(
                             subtitle = "Tetap tampil saat tombol layar disembunyikan",
                             checked = fpsMode == FpsMode.PINNED,
                             onChange = { on -> onFpsModeChange(if (on) FpsMode.PINNED else FpsMode.NORMAL) }
+                        )
+                        MenuDivider()
+                        MenuToggleRow(
+                            title = "Abaikan notch",
+                            subtitle = "Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.",
+                            checked = ignoreNotch,
+                            onChange = onIgnoreNotchChange
                         )
                     }
 

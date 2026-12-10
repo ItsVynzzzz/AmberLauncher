@@ -527,11 +527,30 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         LoggerBridge.append("▷ [In-Game Resolution] Dinamis diperbarui ke $newRatio% (${targetW}x${targetH})")
     }
 
+    /** Mode notch jendela game sesuai pengaturan "Abaikan notch": diperluas ke bawah notch, atau dibatasi di luar notch. */
+    private fun cutoutMode(): Int =
+        if (SettingsManager.settings.value.ignoreNotch) {
+            WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+        } else {
+            WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER
+        }
+
+    /** Dipanggil saat "Abaikan notch" diubah di menu dalam game: terapkan mode baru, lalu sesuaikan ukuran game dengan jendela. */
+    private fun onIgnoreNotchChanged() {
+        applyImmersiveFullscreen()
+        window.decorView.postDelayed({
+            try {
+                applyDynamicResolution(SettingsManager.settings.value.resolutionRatio)
+            } catch (_: Throwable) {
+            }
+        }, 400L)
+    }
+
     private fun applyImmersiveFullscreen() {
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 val params = window.attributes
-                params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                params.layoutInDisplayCutoutMode = cutoutMode()
                 window.attributes = params
             }
             WindowCompat.setDecorFitsSystemWindows(window, false)
@@ -624,7 +643,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val params = window.attributes
-            params.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            params.layoutInDisplayCutoutMode = cutoutMode()
             window.clearFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN)
             window.addFlags(WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN)
             window.attributes = params
@@ -719,6 +738,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                     onResolutionChange = { newRatio ->
                         applyDynamicResolution(newRatio)
                     },
+                    onIgnoreNotchChange = { onIgnoreNotchChanged() },
                     onToggleRecord = { toggleRecording() },
                     guiScaleProvider = { currentGuiScale() },
                     onExit = {
@@ -2055,6 +2075,7 @@ fun GameScreen(
     useTextureView: Boolean = false,
     onTextureViewReady: (TextureView) -> Unit = {},
     onResolutionChange: (Int) -> Unit = {},
+    onIgnoreNotchChange: () -> Unit = {},
     onToggleRecord: () -> Unit = {},
     guiScaleProvider: () -> Int = { 0 },
     onExit: () -> Unit
@@ -2548,6 +2569,11 @@ fun GameScreen(
             showFpsHud = launcherSettings.showFpsHud,
             onShowFpsHudChange = { on ->
                 SettingsManager.updateSettings(context, launcherSettings.copy(showFpsHud = on))
+            },
+            ignoreNotch = launcherSettings.ignoreNotch,
+            onIgnoreNotchChange = { on ->
+                SettingsManager.updateSettings(context, launcherSettings.copy(ignoreNotch = on))
+                onIgnoreNotchChange()
             },
             onOpenConsoleLog = {
                 fpsMode = FpsMode.SHOW_LOG

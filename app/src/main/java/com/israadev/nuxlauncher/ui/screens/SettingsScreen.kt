@@ -642,6 +642,15 @@ fun SettingsScreen(
                                         SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(showFpsHud = on))
                                     }
                                 )
+                                SettingDivider()
+                                SettingSwitchRow(
+                                    title = "Abaikan notch",
+                                    desc = "Layar game diperluas sampai ke bawah notch (poni kamera) supaya lebih penuh dan imersif. Matikan kalau sebagian layar game tertutup notch. Perubahan dari sini berlaku saat game dimulai; di menu dalam game perubahannya langsung.",
+                                    checked = currentSettings.ignoreNotch,
+                                    onCheckedChange = { on ->
+                                        SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(ignoreNotch = on))
+                                    }
+                                )
                             }
                         }
 

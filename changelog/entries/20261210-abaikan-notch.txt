@@ -1,0 +1,17 @@
+# judul: Pengaturan Abaikan notch untuk layar game
+[id]
++ Pengaturan baru "Abaikan notch" di Pengaturan dan di menu dalam game. Hidup (bawaan): layar game diperluas sampai ke bawah notch seperti sebelumnya. Mati: game dibatasi di luar notch supaya tidak ada bagian yang tertutup. Di menu dalam game, perubahannya langsung diterapkan.
+[en]
++ New "Ignore notch" setting in Settings and in the in-game menu. On (default): the game screen extends under the notch as before. Off: the game stays outside the notch so nothing is hidden. In the in-game menu the change applies right away.
+[es]
++ Nuevo ajuste «Ignorar notch» en Ajustes y en el menú dentro del juego. Activado (por defecto): la pantalla del juego se extiende bajo el notch como antes. Desactivado: el juego queda fuera del notch para que nada quede tapado. En el menú dentro del juego el cambio se aplica al instante.
+[fil]
++ Bagong setting na "Huwag pansinin ang notch" sa Settings at sa in-game menu. Naka-on (default): pinalalawak ang screen ng laro sa ilalim ng notch gaya ng dati. Naka-off: nasa labas ng notch ang laro para walang natatakpan. Sa in-game menu ay agad na nag-aapply ang pagbabago.
+[pt]
++ Nova opção «Ignorar notch» em Configurações e no menu dentro do jogo. Ativada (padrão): a tela do jogo se estende por baixo do notch como antes. Desativada: o jogo fica fora do notch para que nada fique coberto. No menu dentro do jogo a mudança vale na hora.
+[th]
++ ตัวเลือกใหม่ "ละเว้นรอยบากหน้าจอ (notch)" ในการตั้งค่าและในเมนูระหว่างเล่น เปิด (ค่าเริ่มต้น): หน้าจอเกมขยายไปใต้รอยบากเหมือนเดิม ปิด: เกมอยู่นอกรอยบากจะไม่มีส่วนใดถูกบัง ในเมนูระหว่างเล่นการเปลี่ยนมีผลทันที
+[vi]
++ Tùy chọn mới "Bỏ qua notch" trong Cài đặt và trong menu khi đang chơi. Bật (mặc định): màn hình game mở rộng xuống dưới notch như trước. Tắt: game nằm ngoài notch để không bị che. Trong menu khi đang chơi, thay đổi có hiệu lực ngay.
+[zh]
++ 新增“忽略刘海”设置，位于设置和游戏内菜单。开启（默认）：游戏画面像以前一样延伸到刘海下方。关闭：游戏保持在刘海之外，不会被遮挡。在游戏内菜单中修改会立即生效。

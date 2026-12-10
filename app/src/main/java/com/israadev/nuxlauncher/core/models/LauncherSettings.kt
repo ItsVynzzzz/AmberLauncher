@@ -88,6 +88,8 @@ data class LauncherSettings(
     val resolutionRatio: Int = 100, // 40% - 125%, kelipatan 5 (slider di Pengaturan dan menu dalam game)
     val autoOptimizeMinecraft: Boolean = true,
     val sustainedPerformanceMode: Boolean = false,
+    // true = layar game diperluas sampai ke bawah notch (poni kamera); false = game dibatasi di luar notch.
+    val ignoreNotch: Boolean = true,
     val selectedRenderer: String = "auto", // "auto", "krypton", "mobileglues", "gl4es", "zink", "freedreno"
     val vulkanDriver: String = "auto", // "auto", "system", "turnip", etc.
     val graphicsApi: String = "DEFAULT", // "DEFAULT", "OPENGL", "VULKAN"

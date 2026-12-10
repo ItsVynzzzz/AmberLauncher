@@ -1,0 +1,268 @@
+diff --git a/crates/horizon-client/src/amber_input.rs b/crates/horizon-client/src/amber_input.rs
+index a9baed1..c103b1e 100644
+--- a/crates/horizon-client/src/amber_input.rs
++++ b/crates/horizon-client/src/amber_input.rs
+@@ -6,7 +6,7 @@
+ //! Goy layout, to come back with the variable unset. The calls arrive on the UI thread (JNI, android_lib.rs); the game's
+ //! thread takes them once a frame and says what the screen is back through [`state`].
+ use std::collections::VecDeque;
+-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
+ use std::sync::{Mutex, OnceLock};
+ use std::time::{Duration, Instant};
+ 
+@@ -145,3 +145,96 @@ pub fn set_state(bits: u32) {
+ pub fn state() -> u32 {
+     STATE.load(Ordering::Relaxed)
+ }
++
++// ---- The game's thread is busy (amber7/0024) ----
++//
++// Android gives the game's window a touch and waits for the game's thread to take it. While that thread is inside one
++// long call (the hand-over from the loading screen takes seconds, a shader pack's pipelines can hold a frame for as
++// long) nobody takes it, and after five seconds the system asks the player to close the game. The launcher watches
++// [`busy_ms`] from the UI thread and keeps touches off the window while the thread is busy.
++//
++// A touch that arrives before the launcher reacts still waits for the whole call, so a job known to take seconds is
++// announced first ([`long_job_soon`]): the thread goes on with its frames, which take the touches already waiting,
++// while the launcher puts its guard up, and only then starts the job.
++
++/// Where the call the game's thread is in began, on [`clock_ms`]; 0 while it waits for the next one.
++static BUSY_SINCE: AtomicU64 = AtomicU64::new(0);
++/// How many jobs that are known to take seconds are running on the game's thread.
++static HEAVY: AtomicU32 = AtomicU32::new(0);
++/// Since when the game's thread has been announcing a long job, and when it last did (both on [`clock_ms`]; 0: it is not).
++static SOON_SINCE: AtomicU64 = AtomicU64::new(0);
++static SOON_SEEN: AtomicU64 = AtomicU64::new(0);
++/// What [`busy_ms`] says while a long job runs or is announced: the launcher need not wait to see how long it takes.
++const HEAVY_MS: u32 = 60_000;
++/// An announcement nobody repeats (the thread stopped waiting for the job) lapses after this long.
++const SOON_STALE_MS: u64 = 1_000;
++
++/// Milliseconds since the first call, never 0 (0 means "not busy" in [`BUSY_SINCE`]).
++fn clock_ms() -> u64 {
++    static START: OnceLock<Instant> = OnceLock::new();
++    START.get_or_init(Instant::now).elapsed().as_millis() as u64 + 1
++}
++
++/// Held while the game's thread is inside a call from the window system (an event, a frame, a resume).
++pub struct Busy(());
++
++/// The game's thread: a call from the window system begins. Drop the result when it returns.
++pub fn busy() -> Busy {
++    BUSY_SINCE.store(clock_ms(), Ordering::Relaxed);
++    Busy(())
++}
++
++impl Drop for Busy {
++    fn drop(&mut self) {
++        BUSY_SINCE.store(0, Ordering::Relaxed);
++    }
++}
++
++/// Held through a job on the game's thread that is known to take seconds.
++pub struct Heavy(());
++
++/// The game's thread: a job that takes seconds begins. Drop the result when it is done.
++pub fn heavy() -> Heavy {
++    HEAVY.fetch_add(1, Ordering::Relaxed);
++    Heavy(())
++}
++
++impl Drop for Heavy {
++    fn drop(&mut self) {
++        HEAVY.fetch_sub(1, Ordering::Relaxed);
++        SOON_SINCE.store(0, Ordering::Relaxed);
++        SOON_SEEN.store(0, Ordering::Relaxed);
++    }
++}
++
++/// The game's thread: a job that takes seconds is ready to start. Call it on every pass that would start it; it says
++/// `true` once `wait` has passed since the first of those passes, and the job may begin then. Until then the thread
++/// goes on with its frames (which take the touches waiting) and the launcher is told the job is coming.
++pub fn long_job_soon(wait: Duration) -> bool {
++    let now = clock_ms();
++    let seen = SOON_SEEN.swap(now, Ordering::Relaxed);
++    let mut since = SOON_SINCE.load(Ordering::Relaxed);
++    if since == 0 || seen == 0 || now.saturating_sub(seen) > SOON_STALE_MS {
++        since = now;
++        SOON_SINCE.store(now, Ordering::Relaxed);
++    }
++    now.saturating_sub(since) >= wait.as_millis() as u64
++}
++
++/// The UI thread: how long the game's thread has been inside one call, in milliseconds (0 when it is waiting for
++/// the next one; [`HEAVY_MS`] while a job known to take seconds runs or is announced).
++pub fn busy_ms() -> u32 {
++    let now = clock_ms();
++    if HEAVY.load(Ordering::Relaxed) > 0 {
++        return HEAVY_MS;
++    }
++    let seen = SOON_SEEN.load(Ordering::Relaxed);
++    if seen != 0 && now.saturating_sub(seen) <= SOON_STALE_MS {
++        return HEAVY_MS;
++    }
++    let since = BUSY_SINCE.load(Ordering::Relaxed);
++    if since == 0 {
++        return 0;
++    }
++    now.saturating_sub(since).min(u64::from(HEAVY_MS)) as u32
++}
+diff --git a/crates/horizon-client/src/android_lib.rs b/crates/horizon-client/src/android_lib.rs
+index 4dd4e8e..b754c93 100644
+--- a/crates/horizon-client/src/android_lib.rs
++++ b/crates/horizon-client/src/android_lib.rs
+@@ -177,6 +177,16 @@ extern "system" fn Java_dev_horizon_android_GameActivity_nativeAmberState(
+     horizon_client::amber_input::bits() as i32
+ }
+ 
++/// `GameActivity.nativeAmberBusy` (patch amber7/0024): how long the game's thread has been inside one call, in
++/// milliseconds, 0 while it waits for the next. The launcher keeps touches off the window while it is long, called on the UI thread.
++#[unsafe(no_mangle)]
++extern "system" fn Java_dev_horizon_android_GameActivity_nativeAmberBusy(
++    _env: *mut std::ffi::c_void,
++    _class: *mut std::ffi::c_void,
++) -> i32 {
++    horizon_client::amber_input::busy_ms() as i32
++}
++
+ /// `GameActivity.nativeAmberEditOpened`: the launcher showed its control editor (amber_input::EDIT), called on the UI thread.
+ #[unsafe(no_mangle)]
+ extern "system" fn Java_dev_horizon_android_GameActivity_nativeAmberEditOpened(
+diff --git a/crates/horizon-client/src/game.rs b/crates/horizon-client/src/game.rs
+index b95a8a5..ed44fd9 100644
+--- a/crates/horizon-client/src/game.rs
++++ b/crates/horizon-client/src/game.rs
+@@ -21922,24 +21922,30 @@ enum App {
+     Ready(Box<split::Split<'static>>),
+ }
+ impl ApplicationHandler for App {
++    // AmberLauncher (amber7/0024): `busy` tells the launcher this thread is inside a call, so it can keep touches
++    // off the window while the call lasts; Android would ask the player to close the game after five seconds.
+     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
++        let _busy = horizon_client::amber_input::busy();
+         match self {
+             App::Loading(loading) => loading.resumed(event_loop),
+             App::Ready(game) => game.resumed(event_loop),
+         }
+     }
+     fn window_event(&mut self, event_loop: &ActiveEventLoop, id: WindowId, event: WindowEvent) {
++        let _busy = horizon_client::amber_input::busy();
+         match self {
+             App::Loading(loading) => loading.window_event(event_loop, id, event),
+             App::Ready(game) => game.window_event(event_loop, id, event),
+         }
+     }
+     fn device_event(&mut self, event_loop: &ActiveEventLoop, id: DeviceId, event: DeviceEvent) {
++        let _busy = horizon_client::amber_input::busy();
+         if let App::Ready(game) = self {
+             game.device_event(event_loop, id, event);
+         }
+     }
+     fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {
++        let _busy = horizon_client::amber_input::busy();
+         enum Step {
+             Waiting,
+             Ready(Box<split::Split<'static>>),
+@@ -21962,6 +21968,10 @@ impl ApplicationHandler for App {
+                 match if loading.menu.reload_packs
+                     || loading.suspended
+                     || !loading.ready_for_handoff()
++                    // The hand-over takes seconds on this thread: it is announced first, and its frames go on
++                    // meanwhile (they take the touches that are waiting) while the launcher guards the window.
++                    || (matches!(loading.loaded, Some(Ok(_)))
++                        && !horizon_client::amber_input::long_job_soon(Duration::from_millis(300)))
+                 {
+                     None
+                 } else {
+@@ -21969,11 +21979,14 @@ impl ApplicationHandler for App {
+                 } {
+                     None => Step::Waiting,
+                     Some(Err(e)) => Step::Failed(e.into()),
+-                    Some(Ok(loaded)) => match loading.finish(loaded) {
+-                        Ok(Some(game)) => Step::Ready(Box::new(game)),
+-                        Ok(None) => Step::Done,
+-                        Err(e) => Step::Failed(e),
+-                    },
++                    Some(Ok(loaded)) => {
++                        let _heavy = horizon_client::amber_input::heavy();
++                        match loading.finish(loaded) {
++                            Ok(Some(game)) => Step::Ready(Box::new(game)),
++                            Ok(None) => Step::Done,
++                            Err(e) => Step::Failed(e),
++                        }
++                    }
+                 }
+             }
+         };
+@@ -21995,6 +22008,7 @@ impl ApplicationHandler for App {
+         }
+     }
+     fn suspended(&mut self, event_loop: &ActiveEventLoop) {
++        let _busy = horizon_client::amber_input::busy();
+         match self {
+             App::Loading(loading) => loading.suspended(),
+             App::Ready(game) => game.suspended(event_loop),
+diff --git a/packaging/android/java/dev/horizon/android/GameActivity.java b/packaging/android/java/dev/horizon/android/GameActivity.java
+index 28e82dd..c6140ac 100644
+--- a/packaging/android/java/dev/horizon/android/GameActivity.java
++++ b/packaging/android/java/dev/horizon/android/GameActivity.java
+@@ -6,6 +6,7 @@ import com.israadev.nuxlauncher.BuildConfig;
+ import com.israadev.nuxlauncher.discord.DiscordPresence;
+ import com.israadev.nuxlauncher.starling.StarlingBridge;
+ import com.israadev.nuxlauncher.starling.StarlingOverlay;
++import com.israadev.nuxlauncher.starling.StarlingTouchGuard;
+ import java.io.File;
+ 
+ /**
+@@ -29,6 +30,8 @@ public final class GameActivity extends StarlingActivity {
+     // Editor kontrol Amber di atas game (amber_input.rs, patch amber7/0017).
+     private static native void nativeAmberEditOpened();
+     private static native void nativeAmberEditClosed();
++    // Berapa lama thread game berada di satu panggilan, dalam milidetik (amber_input.rs, patch amber7/0024).
++    private static native int nativeAmberBusy();
+ 
+     @Override protected void onCreate(Bundle savedInstanceState) {
+         // Arah layar dari Pengaturan > Rust dipasang sebelum jendela dibuat, supaya tidak ada putaran layar di awal.
+@@ -38,6 +41,7 @@ public final class GameActivity extends StarlingActivity {
+         startDiscordPresence();
+         attachAmberControls();
+         attachAmberEditor();
++        attachTouchGuard();
+     }
+ 
+     // singleTask: bila mesin masih berjalan di latar, membukanya lagi datang lewat sini, bukan onCreate.
+@@ -58,6 +62,11 @@ public final class GameActivity extends StarlingActivity {
+         } catch (Throwable ignored) {
+             // Lapisan kontrol hanyalah pelengkap: apa pun yang terjadi, mesin harus tetap bisa ditutup.
+         }
++        try {
++            StarlingTouchGuard.INSTANCE.detach();
++        } catch (Throwable ignored) {
++            // Penahan sentuhan hanyalah pelengkap: apa pun yang terjadi, mesin harus tetap bisa ditutup.
++        }
+         super.onDestroy();
+     }
+ 
+@@ -187,6 +196,21 @@ public final class GameActivity extends StarlingActivity {
+         }
+     }
+ 
++    /**
++     * Penahan sentuhan (patch amber7/0024): selama thread game terjebak dalam satu panggilan yang lama (peralihan dari
++     * layar loading ke game, pembangunan shader), sentuhan tidak dibaca siapa pun dan setelah lima detik Android
++     * menawarkan menutup aplikasi. Selama itu jendela bening di atas game menelan sentuhan. Selalu dipasang, tidak
++     * bergantung pada kontrol Amber.
++     */
++    private void attachTouchGuard() {
++        try {
++            StarlingTouchGuard.INSTANCE.attach(this, () -> nativeAmberBusy());
++        } catch (Throwable error) {
++            // Gagal memasang penahan tidak boleh menjatuhkan mesin.
++            android.util.Log.e("AmberGuard", "Penahan sentuhan gagal dipasang", error);
++        }
++    }
++
+     private void startDiscordPresence() {
+         try {
+             if (!BuildConfig.HAS_DISCORD_SDK) return;

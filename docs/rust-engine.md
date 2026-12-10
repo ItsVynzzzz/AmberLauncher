@@ -66,8 +66,19 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
 | 0021 | bahasa game mengikuti bahasa Amber (`AMBER_LANG`, sekali tiap bahasa Amber berubah) |
 | 0022 | arah layar, laju layar, dan hindari poni dari Pengaturan > Rust (`AMBER_ORIENTATION`, `AMBER_DISPLAY_HZ`, `AMBER_AVOID_CUTOUT`) dibaca `GameActivity` |
 | 0023 | layar judul: tombol Donate dan layar konfirmasinya dihapus |
+| 0024 | penahan sentuhan: mesin melaporkan berapa lama thread game terjebak di satu panggilan (`nativeAmberBusy`) dan mengumumkan peralihan loading ke game 0,3 detik lebih dulu; launcher menelan sentuhan selama itu (`StarlingTouchGuard`) supaya Android tidak menampilkan "tidak ada tanggapan" |
 
 Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
+
+### Penahan sentuhan (patch 0024)
+
+Mesin membaca sentuhan di thread game-nya sendiri. Bila thread itu terjebak di satu panggilan yang lama (peralihan dari layar judul ke game bisa 7 detik di HP menengah, pemasangan paket shader juga lama), sentuhan menumpuk tak terbaca dan setelah 5 detik Android menampilkan "tidak ada tanggapan". Itu yang terjadi bila pemain mengetuk layar berulang kali saat game masih memuat.
+
+- `amber_input::busy()` (di `resumed`, `window_event`, `device_event`, `about_to_wait`, `suspended`) mencatat kapan sebuah panggilan mulai; `busy_ms()` menjawab sudah berapa lama, dibaca `GameActivity.nativeAmberBusy` dari thread UI.
+- Peralihan ke game diumumkan dulu (`long_job_soon`, 0,3 detik): mesin terus menggambar dan membaca sentuhan yang masuk, sementara launcher memasang penahan; baru lalu peralihan dimulai (`heavy()`). Tanpa aba-aba itu, sentuhan yang masuk beberapa milidetik sebelum penahan terpasang tetap menunggu di antrean jendela game dan memicu masalah yang sama.
+- `StarlingTouchGuard` (proses `:rust`) memasang jendela bening tak berfokus di atas game selama laporan mesin panjang (aba-aba, atau lebih dari 0,5 detik di satu panggilan), menelan sentuhan, dan menampilkan tulisan kecil setelah 1 detik. Dilepas setelah mesin bebas tiga kali berturut-turut, dan dilepas sendiri setelah 40 detik supaya Android tetap bisa menawarkan menutup aplikasi bila mesin macet sungguhan. Tanpa penahan, tidak ada lapisan tambahan di atas game: FPS tidak terpengaruh.
+- Keterbatasan: untuk macet yang tidak diumumkan, sentuhan yang masuk sebelum 0,5 detik pertama masih menunggu di antrean. Penahan menolong pemain yang mengetuk setelah layar terlihat beku, bukan yang jarinya sudah menyentuh layar sejak panggilan itu mulai.
+- Mesin lama tanpa fungsi `nativeAmberBusy`: penahan berhenti sendiri dan mesin berjalan seperti biasa.
 
 ### Kontrol Amber: editor, nilai, dan bahasa sidebar
 

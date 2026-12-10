@@ -1,0 +1,25 @@
+# judul: Mesin Rust tidak lagi memunculkan "tidak ada tanggapan" saat layar diketuk waktu game memuat
+[id]
+! Mesin Rust tidak lagi memunculkan "tidak ada tanggapan" kalau layar diketuk-ketuk saat game masih memuat. Sentuhan ditahan sebentar sampai game siap, ditandai tulisan kecil di layar.
+~ Penahan hanya ada saat game benar-benar sibuk, jadi FPS di dalam game tidak berubah.
+[en]
+! The Rust engine no longer shows "not responding" when you tap the screen while the game is still loading. Touch is held briefly until the game is ready, with a small note on screen.
+~ The hold only exists while the game is really busy, so in-game FPS is unchanged.
+[es]
+! El motor Rust ya no muestra "no responde" si tocas la pantalla mientras el juego sigue cargando. El toque se retiene un momento hasta que el juego esté listo, con una nota pequeña en pantalla.
+~ La retención solo existe mientras el juego está realmente ocupado, así que los FPS dentro del juego no cambian.
+[fil]
+! Hindi na lalabas ang "hindi tumutugon" sa Rust engine kapag tinapik ang screen habang naglo-load pa ang laro. Pansamantalang hinahawakan ang touch hanggang handa na ang laro, may maliit na paalala sa screen.
+~ Umiiral lang ang paghawak habang talagang abala ang laro, kaya hindi nagbabago ang FPS sa loob ng laro.
+[pt]
+! O motor Rust não mostra mais "não está respondendo" quando você toca na tela enquanto o jogo ainda carrega. O toque fica retido por um momento até o jogo ficar pronto, com um aviso pequeno na tela.
+~ A retenção só existe enquanto o jogo está realmente ocupado, então o FPS dentro do jogo não muda.
+[th]
+! เอนจิน Rust จะไม่แสดง "ไม่ตอบสนอง" อีกเมื่อแตะหน้าจอระหว่างที่เกมยังโหลดอยู่ การสัมผัสจะถูกพักไว้ครู่หนึ่งจนกว่าเกมจะพร้อม พร้อมข้อความเล็ก ๆ บนหน้าจอ
+~ การพักนี้มีเฉพาะตอนที่เกมยุ่งจริง ๆ เท่านั้น FPS ในเกมจึงไม่เปลี่ยน
+[vi]
+! Công cụ Rust không còn hiện "không phản hồi" khi bạn chạm màn hình lúc game đang tải. Thao tác chạm được giữ lại một lúc cho đến khi game sẵn sàng, kèm một dòng chữ nhỏ trên màn hình.
+~ Việc giữ chỉ xảy ra khi game thật sự bận, nên FPS trong game không đổi.
+[zh]
+! 游戏仍在加载时点按屏幕，Rust 引擎不再弹出“无响应”提示。触控会被暂时拦下，直到游戏就绪，屏幕上会有小提示。
+~ 只有在游戏真正繁忙时才会拦截，所以游戏内帧率不变。

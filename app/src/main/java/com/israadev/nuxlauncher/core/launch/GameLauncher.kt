@@ -161,6 +161,59 @@ object GameLauncher {
         }
     }
 
+    /**
+     * Mencocokkan jar game dengan SHA-1 resmi Mojang (dari berkas versi) sebelum game dijalankan. Jar yang
+     * isinya berbeda membuat JVM gagal memuat kelas Minecraft (mis. VerifyError) dan layar game tetap hitam.
+     * Bila tidak cocok, jar dihapus dan instance ditandai belum diunduh supaya tombol UNDUH mengambilnya lagi
+     * (unduhan baru selalu dicek SHA-1). Hasil cocok disimpan, jadi pengecekan penuh hanya sekali per jar.
+     */
+    private fun verifyClientJar(context: Context, instance: Instance, versionDir: File, detail: VersionDetail?) {
+        val jar = File(versionDir, "${instance.mcVersion}.jar")
+        val client = detail?.downloads?.client
+        val t0 = System.nanoTime()
+        val outcome = ClientJarVerifier.verify(jar, client?.sha1)
+        val ms = (System.nanoTime() - t0) / 1_000_000
+        when (outcome.verdict) {
+            ClientJarVerifier.Verdict.MATCH -> LauncherLog.event(
+                "Peluncuran",
+                "Jar game ${jar.name}: SHA-1 cocok dengan Mojang (${outcome.actualSha1}, " +
+                    (if (outcome.fromCache) "dari catatan sebelumnya" else "dicek $ms ms") + ")"
+            )
+            ClientJarVerifier.Verdict.UNKNOWN -> LauncherLog.event(
+                "Peluncuran",
+                "Jar game ${jar.name}: tidak dicek (sidik jari resmi tidak ada di berkas versi, atau jar tidak terbaca)"
+            )
+            ClientJarVerifier.Verdict.MISMATCH -> {
+                LauncherLog.e(
+                    "Peluncuran",
+                    "Jar game ${jar.name} tidak sama dengan yang dikeluarkan Mojang: SHA-1 ${outcome.actualSha1}, " +
+                        "seharusnya ${client?.sha1}, ukuran ${jar.length()} byte (resmi ${client?.size}). Jar dihapus."
+                )
+                jar.delete()
+                ClientJarVerifier.forget(jar)
+                InstanceManager.updateInstance(context, instance.copy(isDownloaded = false))
+                throw LaunchBlocked(
+                    "File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. " +
+                        "Tekan UNDUH pada instance ini untuk mengunduhnya lagi."
+                )
+            }
+        }
+    }
+
+    /** Versi build runtime Java dari berkas `release` bawaan JDK/JRE (mis. 25.0.5), atau "?" bila tidak terbaca. */
+    private fun runtimeBuild(runtimeHome: File): String {
+        return try {
+            val release = File(runtimeHome, "release")
+            if (!release.isFile) return "?"
+            release.readLines()
+                .firstOrNull { it.startsWith("JAVA_VERSION=") }
+                ?.substringAfter('=')?.trim()?.trim('"')
+                ?.takeIf { it.isNotEmpty() } ?: "?"
+        } catch (_: Exception) {
+            "?"
+        }
+    }
+
     private fun launchPrepared(context: Context, instance: Instance, account: UserAccount): Intent {
         val gameDir = InstanceManager.getInstanceGameDir(context, instance)
         val versionDir = File(InstanceManager.getVersionsDir(context), instance.mcVersion)
@@ -184,6 +237,8 @@ object GameLauncher {
         } else {
             LauncherLog.w("Peluncuran", "Berkas versi tidak ada: ${versionJson.absolutePath} (instance belum diunduh?)")
         }
+
+        verifyClientJar(context, instance, versionDir, versionDetail)
 
         val isFabric = instance.loader.equals("fabric", ignoreCase = true)
         var fabricProfile: com.israadev.nuxlauncher.core.models.FabricProfile? = null
@@ -409,7 +464,8 @@ object GameLauncher {
         }
         LauncherLog.event(
             "Peluncuran",
-            "Memulai game: runtime=$runtimeName (terpasang=${com.israadev.nuxlauncher.core.runtime.JavaRuntimeManager.isRuntimeInstalled(context, runtimeName)}), " +
+            "Memulai game: runtime=$runtimeName (terpasang=${com.israadev.nuxlauncher.core.runtime.JavaRuntimeManager.isRuntimeInstalled(context, runtimeName)}, " +
+                "build=${runtimeBuild(runtimeHome)}), " +
                 "LWJGL=$lwjglVersion, lwjglx=$needsLwjglx, wrapper=$useWrapper, classpath=${classpathEntries.size} berkas, " +
                 "mainClass=$mainClass, mod=${installedMods.size}"
         )

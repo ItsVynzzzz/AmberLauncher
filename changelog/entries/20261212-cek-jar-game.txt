@@ -1,0 +1,25 @@
+# judul: Jar game yang rusak kini terdeteksi sebelum main
+[id]
+! Layar hitam saat membuka game bisa disebabkan file game (jar Minecraft) yang rusak tetapi berukuran sama dengan aslinya. Kini file itu dicek sebelum main; bila rusak, dihapus dan tombol UNDUH muncul lagi untuk mengunduhnya ulang.
+~ Laporan sesi kini mencatat SHA-1 file game dan versi Java yang dipakai, jadi sebab crash lebih mudah dicari.
+[en]
+! A black screen on launch could be caused by a damaged Minecraft game file that still had the right size. The file is now checked before playing; if it is damaged it is removed and DOWNLOAD appears again to fetch it anew.
+~ Session reports now record the game file's SHA-1 and the Java version used, so crash causes are easier to track down.
+[es]
+! Una pantalla negra al iniciar podía deberse a un archivo del juego dañado que conservaba el tamaño correcto. Ahora se comprueba antes de jugar; si está dañado, se elimina y vuelve a aparecer DESCARGAR para obtenerlo de nuevo.
+~ Los informes de sesión ahora registran el SHA-1 del archivo del juego y la versión de Java usada, para localizar mejor la causa de los fallos.
+[fil]
+! Ang black screen sa pagbukas ng game ay maaaring dahil sa sirang game file na tama pa rin ang laki. Chine-check na ito bago maglaro; kung sira, buburahin ito at lalabas ulit ang I-DOWNLOAD para makuha itong muli.
+~ Itinatala na ng session report ang SHA-1 ng game file at ang gamit na bersyon ng Java, kaya mas madaling hanapin ang sanhi ng crash.
+[pt]
+! Uma tela preta ao abrir o jogo podia ser causada por um arquivo do jogo danificado que ainda tinha o tamanho certo. Agora ele é verificado antes de jogar; se estiver danificado, é apagado e BAIXAR volta a aparecer para baixá-lo de novo.
+~ Os relatórios de sessão agora registram o SHA-1 do arquivo do jogo e a versão do Java usada, facilitando encontrar a causa de falhas.
+[th]
+! หน้าจอดำตอนเปิดเกมอาจเกิดจากไฟล์เกมที่เสียหายแต่ขนาดยังตรงกับของจริง ตอนนี้ระบบตรวจไฟล์ก่อนเล่น ถ้าเสียหายจะลบทิ้งและปุ่มดาวน์โหลดจะกลับมาเพื่อโหลดใหม่
+~ รายงานเซสชันตอนนี้บันทึก SHA-1 ของไฟล์เกมและเวอร์ชัน Java ที่ใช้ ทำให้หาสาเหตุที่เกมค้างได้ง่ายขึ้น
+[vi]
+! Màn hình đen khi mở game có thể do file game bị hỏng nhưng vẫn đúng dung lượng. Nay file được kiểm tra trước khi chơi; nếu hỏng sẽ bị xóa và nút TẢI XUỐNG hiện lại để tải lại.
+~ Báo cáo phiên giờ ghi lại SHA-1 của file game và phiên bản Java đang dùng, giúp tìm nguyên nhân crash dễ hơn.
+[zh]
+! 启动游戏时黑屏，可能是游戏文件已损坏但大小仍与原文件一致。现在开始游戏前会先检查该文件；若已损坏，会将其删除并重新出现“下载”按钮以便重新下载。
+~ 会话报告现在会记录游戏文件的 SHA-1 和所用的 Java 版本，更容易查找崩溃原因。

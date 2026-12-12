@@ -445,3 +445,4 @@ Instalasi {0} belum lengkap: {~1}	Installation of {0} is incomplete: {1}
 [TouchController] {0} gagal ({1})	[TouchController] {0} failed ({1})
 [TouchController] {0} gagal ({1}); pengiriman dihentikan	[TouchController] {0} failed ({1}); sending stopped
 path mengandung '..': {0}	path contains '..': {0}
+File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. Tekan UNDUH pada instance ini untuk mengunduhnya lagi.	The game file is damaged (its contents do not match what Mojang published) and was deleted. Tap DOWNLOAD on this instance to download it again.

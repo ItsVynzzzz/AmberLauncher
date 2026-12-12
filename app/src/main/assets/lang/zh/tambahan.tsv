@@ -496,3 +496,4 @@ Totem Cepat	快速图腾
 [TouchController] {0} gagal ({1})	[TouchController] {0} 失败（{1}）
 [TouchController] {0} gagal ({1}); pengiriman dihentikan	[TouchController] {0} 失败（{1}）；已停止发送
 path mengandung '..': {0}	路径包含 '..'：{0}
+File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. Tekan UNDUH pada instance ini untuk mengunduhnya lagi.	游戏文件已损坏（内容与 Mojang 发布的不一致），已被删除。请点击此实例上的“下载”重新下载。

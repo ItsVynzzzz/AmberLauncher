@@ -492,3 +492,4 @@ Totem Cepat	Totem rápido
 [TouchController] {0} gagal ({1})	[TouchController] {0} falhou ({1})
 [TouchController] {0} gagal ({1}); pengiriman dihentikan	[TouchController] {0} falhou ({1}); o envio foi interrompido
 path mengandung '..': {0}	o caminho contém '..': {0}
+File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. Tekan UNDUH pada instance ini untuk mengunduhnya lagi.	O arquivo do jogo está danificado (o conteúdo não corresponde ao publicado pela Mojang) e foi apagado. Toque em BAIXAR nesta instância para baixá-lo novamente.

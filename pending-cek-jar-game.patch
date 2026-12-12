@@ -1,0 +1,251 @@
+diff --git a/app/src/main/assets/lang/en/tambahan.tsv b/app/src/main/assets/lang/en/tambahan.tsv
+index 64b31f5..c747aaf 100644
+--- a/app/src/main/assets/lang/en/tambahan.tsv
++++ b/app/src/main/assets/lang/en/tambahan.tsv
+@@ -445,3 +445,4 @@ Instalasi {0} belum lengkap: {~1}	Installation of {0} is incomplete: {1}
+ [TouchController] {0} gagal ({1})	[TouchController] {0} failed ({1})
+ [TouchController] {0} gagal ({1}); pengiriman dihentikan	[TouchController] {0} failed ({1}); sending stopped
+ path mengandung '..': {0}	path contains '..': {0}
++File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. Tekan UNDUH pada instance ini untuk mengunduhnya lagi.	The game file is damaged (its contents do not match what Mojang published) and was deleted. Tap DOWNLOAD on this instance to download it again.
+diff --git a/app/src/main/assets/lang/es/tambahan.tsv b/app/src/main/assets/lang/es/tambahan.tsv
+index 697fb70..3474744 100644
+--- a/app/src/main/assets/lang/es/tambahan.tsv
++++ b/app/src/main/assets/lang/es/tambahan.tsv
+@@ -495,3 +495,4 @@ Renderer {~0}	Renderer {0}
+ [TouchController] {0} gagal ({1})	[TouchController] {0} falló ({1})
+ [TouchController] {0} gagal ({1}); pengiriman dihentikan	[TouchController] {0} falló ({1}); se detuvo el envío
+ path mengandung '..': {0}	la ruta contiene '..': {0}
++File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. Tekan UNDUH pada instance ini untuk mengunduhnya lagi.	El archivo del juego está dañado (su contenido no coincide con el que publicó Mojang) y se eliminó. Pulsa DESCARGAR en esta instancia para descargarlo de nuevo.
+diff --git a/app/src/main/assets/lang/fil/tambahan.tsv b/app/src/main/assets/lang/fil/tambahan.tsv
+index 64fc49d..f4229b0 100644
+--- a/app/src/main/assets/lang/fil/tambahan.tsv
++++ b/app/src/main/assets/lang/fil/tambahan.tsv
+@@ -495,3 +495,4 @@ Totem Cepat	Mabilis na Totem
+ [TouchController] {0} gagal ({1})	[TouchController] nabigo ang {0} ({1})
+ [TouchController] {0} gagal ({1}); pengiriman dihentikan	[TouchController] nabigo ang {0} ({1}); huminto ang pagpapadala
+ path mengandung '..': {0}	may '..' ang path: {0}
++File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. Tekan UNDUH pada instance ini untuk mengunduhnya lagi.	Ang game file ay sira (hindi tugma ang laman nito sa inilabas ng Mojang) at nabura na. Pindutin ang I-DOWNLOAD sa instance na ito para i-download ulit.
+diff --git a/app/src/main/assets/lang/pt/tambahan.tsv b/app/src/main/assets/lang/pt/tambahan.tsv
+index ba74f5c..157e4fb 100644
+--- a/app/src/main/assets/lang/pt/tambahan.tsv
++++ b/app/src/main/assets/lang/pt/tambahan.tsv
+@@ -492,3 +492,4 @@ Totem Cepat	Totem rápido
+ [TouchController] {0} gagal ({1})	[TouchController] {0} falhou ({1})
+ [TouchController] {0} gagal ({1}); pengiriman dihentikan	[TouchController] {0} falhou ({1}); o envio foi interrompido
+ path mengandung '..': {0}	o caminho contém '..': {0}
++File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. Tekan UNDUH pada instance ini untuk mengunduhnya lagi.	O arquivo do jogo está danificado (o conteúdo não corresponde ao publicado pela Mojang) e foi apagado. Toque em BAIXAR nesta instância para baixá-lo novamente.
+diff --git a/app/src/main/assets/lang/th/tambahan.tsv b/app/src/main/assets/lang/th/tambahan.tsv
+index d177fe2..82daf58 100644
+--- a/app/src/main/assets/lang/th/tambahan.tsv
++++ b/app/src/main/assets/lang/th/tambahan.tsv
+@@ -492,3 +492,4 @@ Totem Cepat	Totem ด่วน
+ [TouchController] {0} gagal ({1})	[TouchController] {0} ล้มเหลว ({1})
+ [TouchController] {0} gagal ({1}); pengiriman dihentikan	[TouchController] {0} ล้มเหลว ({1}) หยุดการส่งแล้ว
+ path mengandung '..': {0}	พาธมี '..': {0}
++File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. Tekan UNDUH pada instance ini untuk mengunduhnya lagi.	ไฟล์เกมเสียหาย (เนื้อหาไม่ตรงกับที่ Mojang เผยแพร่) และถูกลบแล้ว กดดาวน์โหลดที่ instance นี้เพื่อดาวน์โหลดใหม่
+diff --git a/app/src/main/assets/lang/vi/tambahan.tsv b/app/src/main/assets/lang/vi/tambahan.tsv
+index cd6dd2f..243cf44 100644
+--- a/app/src/main/assets/lang/vi/tambahan.tsv
++++ b/app/src/main/assets/lang/vi/tambahan.tsv
+@@ -493,3 +493,4 @@ Renderer {~0}	Renderer {0}
+ [TouchController] {0} gagal ({1})	[TouchController] {0} thất bại ({1})
+ [TouchController] {0} gagal ({1}); pengiriman dihentikan	[TouchController] {0} thất bại ({1}); đã dừng gửi
+ path mengandung '..': {0}	đường dẫn chứa '..': {0}
++File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. Tekan UNDUH pada instance ini untuk mengunduhnya lagi.	File game bị hỏng (nội dung không khớp với bản Mojang phát hành) và đã bị xóa. Nhấn TẢI XUỐNG ở instance này để tải lại.
+diff --git a/app/src/main/assets/lang/zh/tambahan.tsv b/app/src/main/assets/lang/zh/tambahan.tsv
+index 7eafb41..55f0d41 100644
+--- a/app/src/main/assets/lang/zh/tambahan.tsv
++++ b/app/src/main/assets/lang/zh/tambahan.tsv
+@@ -496,3 +496,4 @@ Totem Cepat	快速图腾
+ [TouchController] {0} gagal ({1})	[TouchController] {0} 失败（{1}）
+ [TouchController] {0} gagal ({1}); pengiriman dihentikan	[TouchController] {0} 失败（{1}）；已停止发送
+ path mengandung '..': {0}	路径包含 '..'：{0}
++File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. Tekan UNDUH pada instance ini untuk mengunduhnya lagi.	游戏文件已损坏（内容与 Mojang 发布的不一致），已被删除。请点击此实例上的“下载”重新下载。
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/launch/ClientJarVerifier.kt b/app/src/main/java/com/israadev/nuxlauncher/core/launch/ClientJarVerifier.kt
+new file mode 100644
+index 0000000..24c258b
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/launch/ClientJarVerifier.kt
+@@ -0,0 +1,67 @@
++package com.israadev.nuxlauncher.core.launch
++
++import java.io.File
++import java.security.MessageDigest
++
++/**
++ * Memastikan jar game (`<versi>.jar`) sama persis dengan yang dikeluarkan Mojang sebelum game dijalankan.
++ *
++ * Pengunduh hanya mencocokkan SHA-1 saat berkas baru diunduh; berkas yang sudah ada dipakai ulang bila
++ * ukurannya sama. Jar yang berbeda isi tetapi sama ukuran (rusak, tertukar, atau sisa unduhan lama)
++ * lolos begitu saja, lalu JVM menolaknya dengan galat samar seperti VerifyError dan layar game hitam.
++ *
++ * Hasil cocok disimpan di berkas kecil di samping jar (ukuran, waktu ubah, dan sidik jari resmi), jadi
++ * menghitung SHA-1 puluhan MB hanya terjadi sekali per jar, bukan tiap PLAY.
++ */
++object ClientJarVerifier {
++    enum class Verdict { MATCH, MISMATCH, UNKNOWN }
++
++    class Outcome(val verdict: Verdict, val actualSha1: String?, val fromCache: Boolean)
++
++    private const val CACHE_SUFFIX = ".sha1ok"
++    private const val SHA1_HEX_LENGTH = 40
++
++    fun verify(jar: File, expectedSha1: String?): Outcome {
++        val wanted = expectedSha1?.trim()?.lowercase()
++            ?.takeIf { hash -> hash.length == SHA1_HEX_LENGTH && hash.all { it in '0'..'9' || it in 'a'..'f' } }
++            ?: return Outcome(Verdict.UNKNOWN, null, false)
++        if (!jar.isFile) return Outcome(Verdict.UNKNOWN, null, false)
++
++        val cache = cacheFile(jar)
++        val stamp = "${jar.length()}|${jar.lastModified()}|$wanted"
++        val cached = try { if (cache.isFile) cache.readText().trim() else null } catch (_: Exception) { null }
++        if (cached == stamp) return Outcome(Verdict.MATCH, wanted, true)
++
++        val actual = try {
++            sha1Of(jar)
++        } catch (_: Exception) {
++            return Outcome(Verdict.UNKNOWN, null, false)
++        }
++        return if (actual == wanted) {
++            try { cache.writeText(stamp) } catch (_: Exception) {}
++            Outcome(Verdict.MATCH, actual, false)
++        } else {
++            forget(jar)
++            Outcome(Verdict.MISMATCH, actual, false)
++        }
++    }
++
++    /** Menghapus catatan "sudah dicek" milik [jar]; dipanggil saat jar dibuang. */
++    fun forget(jar: File) {
++        try { cacheFile(jar).delete() } catch (_: Exception) {}
++    }
++
++    private fun cacheFile(jar: File) = File(jar.parentFile, jar.name + CACHE_SUFFIX)
++
++    private fun sha1Of(file: File): String {
++        val digest = MessageDigest.getInstance("SHA-1")
++        file.inputStream().use { input ->
++            val buffer = ByteArray(64 * 1024)
++            var read: Int
++            while (input.read(buffer).also { read = it } != -1) {
++                digest.update(buffer, 0, read)
++            }
++        }
++        return digest.digest().joinToString("") { "%02x".format(it) }
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/launch/GameLauncher.kt b/app/src/main/java/com/israadev/nuxlauncher/core/launch/GameLauncher.kt
+index 0b6215a..d05aeb2 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/launch/GameLauncher.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/launch/GameLauncher.kt
+@@ -161,6 +161,59 @@ object GameLauncher {
+         }
+     }
+ 
++    /**
++     * Mencocokkan jar game dengan SHA-1 resmi Mojang (dari berkas versi) sebelum game dijalankan. Jar yang
++     * isinya berbeda membuat JVM gagal memuat kelas Minecraft (mis. VerifyError) dan layar game tetap hitam.
++     * Bila tidak cocok, jar dihapus dan instance ditandai belum diunduh supaya tombol UNDUH mengambilnya lagi
++     * (unduhan baru selalu dicek SHA-1). Hasil cocok disimpan, jadi pengecekan penuh hanya sekali per jar.
++     */
++    private fun verifyClientJar(context: Context, instance: Instance, versionDir: File, detail: VersionDetail?) {
++        val jar = File(versionDir, "${instance.mcVersion}.jar")
++        val client = detail?.downloads?.client
++        val t0 = System.nanoTime()
++        val outcome = ClientJarVerifier.verify(jar, client?.sha1)
++        val ms = (System.nanoTime() - t0) / 1_000_000
++        when (outcome.verdict) {
++            ClientJarVerifier.Verdict.MATCH -> LauncherLog.event(
++                "Peluncuran",
++                "Jar game ${jar.name}: SHA-1 cocok dengan Mojang (${outcome.actualSha1}, " +
++                    (if (outcome.fromCache) "dari catatan sebelumnya" else "dicek $ms ms") + ")"
++            )
++            ClientJarVerifier.Verdict.UNKNOWN -> LauncherLog.event(
++                "Peluncuran",
++                "Jar game ${jar.name}: tidak dicek (sidik jari resmi tidak ada di berkas versi, atau jar tidak terbaca)"
++            )
++            ClientJarVerifier.Verdict.MISMATCH -> {
++                LauncherLog.e(
++                    "Peluncuran",
++                    "Jar game ${jar.name} tidak sama dengan yang dikeluarkan Mojang: SHA-1 ${outcome.actualSha1}, " +
++                        "seharusnya ${client?.sha1}, ukuran ${jar.length()} byte (resmi ${client?.size}). Jar dihapus."
++                )
++                jar.delete()
++                ClientJarVerifier.forget(jar)
++                InstanceManager.updateInstance(context, instance.copy(isDownloaded = false))
++                throw LaunchBlocked(
++                    "File game rusak (isinya tidak sama dengan yang dikeluarkan Mojang) dan sudah dihapus. " +
++                        "Tekan UNDUH pada instance ini untuk mengunduhnya lagi."
++                )
++            }
++        }
++    }
++
++    /** Versi build runtime Java dari berkas `release` bawaan JDK/JRE (mis. 25.0.5), atau "?" bila tidak terbaca. */
++    private fun runtimeBuild(runtimeHome: File): String {
++        return try {
++            val release = File(runtimeHome, "release")
++            if (!release.isFile) return "?"
++            release.readLines()
++                .firstOrNull { it.startsWith("JAVA_VERSION=") }
++                ?.substringAfter('=')?.trim()?.trim('"')
++                ?.takeIf { it.isNotEmpty() } ?: "?"
++        } catch (_: Exception) {
++            "?"
++        }
++    }
++
+     private fun launchPrepared(context: Context, instance: Instance, account: UserAccount): Intent {
+         val gameDir = InstanceManager.getInstanceGameDir(context, instance)
+         val versionDir = File(InstanceManager.getVersionsDir(context), instance.mcVersion)
+@@ -185,6 +238,8 @@ object GameLauncher {
+             LauncherLog.w("Peluncuran", "Berkas versi tidak ada: ${versionJson.absolutePath} (instance belum diunduh?)")
+         }
+ 
++        verifyClientJar(context, instance, versionDir, versionDetail)
++
+         val isFabric = instance.loader.equals("fabric", ignoreCase = true)
+         var fabricProfile: com.israadev.nuxlauncher.core.models.FabricProfile? = null
+ 
+@@ -409,7 +464,8 @@ object GameLauncher {
+         }
+         LauncherLog.event(
+             "Peluncuran",
+-            "Memulai game: runtime=$runtimeName (terpasang=${com.israadev.nuxlauncher.core.runtime.JavaRuntimeManager.isRuntimeInstalled(context, runtimeName)}), " +
++            "Memulai game: runtime=$runtimeName (terpasang=${com.israadev.nuxlauncher.core.runtime.JavaRuntimeManager.isRuntimeInstalled(context, runtimeName)}, " +
++                "build=${runtimeBuild(runtimeHome)}), " +
+                 "LWJGL=$lwjglVersion, lwjglx=$needsLwjglx, wrapper=$useWrapper, classpath=${classpathEntries.size} berkas, " +
+                 "mainClass=$mainClass, mod=${installedMods.size}"
+         )
+diff --git a/changelog/entries/20261212-cek-jar-game.txt b/changelog/entries/20261212-cek-jar-game.txt
+new file mode 100644
+index 0000000..d32d6a5
+--- /dev/null
++++ b/changelog/entries/20261212-cek-jar-game.txt
+@@ -0,0 +1,25 @@
++# judul: Jar game yang rusak kini terdeteksi sebelum main
++[id]
++! Layar hitam saat membuka game bisa disebabkan file game (jar Minecraft) yang rusak tetapi berukuran sama dengan aslinya. Kini file itu dicek sebelum main; bila rusak, dihapus dan tombol UNDUH muncul lagi untuk mengunduhnya ulang.
++~ Laporan sesi kini mencatat SHA-1 file game dan versi Java yang dipakai, jadi sebab crash lebih mudah dicari.
++[en]
++! A black screen on launch could be caused by a damaged Minecraft game file that still had the right size. The file is now checked before playing; if it is damaged it is removed and DOWNLOAD appears again to fetch it anew.
++~ Session reports now record the game file's SHA-1 and the Java version used, so crash causes are easier to track down.
++[es]
++! Una pantalla negra al iniciar podía deberse a un archivo del juego dañado que conservaba el tamaño correcto. Ahora se comprueba antes de jugar; si está dañado, se elimina y vuelve a aparecer DESCARGAR para obtenerlo de nuevo.
++~ Los informes de sesión ahora registran el SHA-1 del archivo del juego y la versión de Java usada, para localizar mejor la causa de los fallos.
++[fil]
++! Ang black screen sa pagbukas ng game ay maaaring dahil sa sirang game file na tama pa rin ang laki. Chine-check na ito bago maglaro; kung sira, buburahin ito at lalabas ulit ang I-DOWNLOAD para makuha itong muli.
++~ Itinatala na ng session report ang SHA-1 ng game file at ang gamit na bersyon ng Java, kaya mas madaling hanapin ang sanhi ng crash.
++[pt]
++! Uma tela preta ao abrir o jogo podia ser causada por um arquivo do jogo danificado que ainda tinha o tamanho certo. Agora ele é verificado antes de jogar; se estiver danificado, é apagado e BAIXAR volta a aparecer para baixá-lo de novo.
++~ Os relatórios de sessão agora registram o SHA-1 do arquivo do jogo e a versão do Java usada, facilitando encontrar a causa de falhas.
++[th]
++! หน้าจอดำตอนเปิดเกมอาจเกิดจากไฟล์เกมที่เสียหายแต่ขนาดยังตรงกับของจริง ตอนนี้ระบบตรวจไฟล์ก่อนเล่น ถ้าเสียหายจะลบทิ้งและปุ่มดาวน์โหลดจะกลับมาเพื่อโหลดใหม่
++~ รายงานเซสชันตอนนี้บันทึก SHA-1 ของไฟล์เกมและเวอร์ชัน Java ที่ใช้ ทำให้หาสาเหตุที่เกมค้างได้ง่ายขึ้น
++[vi]
++! Màn hình đen khi mở game có thể do file game bị hỏng nhưng vẫn đúng dung lượng. Nay file được kiểm tra trước khi chơi; nếu hỏng sẽ bị xóa và nút TẢI XUỐNG hiện lại để tải lại.
++~ Báo cáo phiên giờ ghi lại SHA-1 của file game và phiên bản Java đang dùng, giúp tìm nguyên nhân crash dễ hơn.
++[zh]
++! 启动游戏时黑屏，可能是游戏文件已损坏但大小仍与原文件一致。现在开始游戏前会先检查该文件；若已损坏，会将其删除并重新出现“下载”按钮以便重新下载。
++~ 会话报告现在会记录游戏文件的 SHA-1 和所用的 Java 版本，更容易查找崩溃原因。
+# FIN part=1/1 files=10

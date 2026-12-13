@@ -1,0 +1,307 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingBridge.kt b/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingBridge.kt
+index c937090..5a1c89d 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingBridge.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingBridge.kt
+@@ -15,6 +15,13 @@ interface StarlingBridge {
+     /** Keadaan layar mesin pada frame terakhir: bit 1 = berjalan, 2 = menu/layar terbuka, 4 = penunjuk ditangkap. */
+     fun state(): Int
+ 
++    /**
++     * Cara jari menggerakkan penunjuk di menu mesin (patch mesin amber7/0025): [slide] = geser seperti trackpad dan ketuk
++     * mengklik di tempat penunjuk; bila tidak, menu disentuh langsung. [speed] = kecepatan penunjuk (1,0 = sejauh jari
++     * bergeser). Mesin yang lebih lama tidak punya fungsi ini; panggilannya gagal dan menunya tetap disentuh langsung.
++     */
++    fun mouse(slide: Boolean, speed: Float) {}
++
+     /** Menutup mesin. */
+     fun exit()
+ }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingOverlay.kt b/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingOverlay.kt
+index ffb3314..2a94953 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingOverlay.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/starling/StarlingOverlay.kt
+@@ -268,6 +268,15 @@ object StarlingOverlay {
+             setTouchable(playing)
+         }
+         val mouseControlMode = if (settings.mouseControlMode == "CLICK") MouseControlMode.CLICK else MouseControlMode.SLIDE
++        // Mode mouse di menu (Slide/Click) dan kecepatan penunjuk dikirim ke mesin tiap berubah. `alive` ikut jadi kunci
++        // supaya dicoba lagi begitu mesin berjalan, bila panggilan pertama datang sebelum fungsi native siap.
++        LaunchedEffect(mouseControlMode, settings.cursorSensitivity, alive) {
++            try {
++                bridge.mouse(mouseControlMode == MouseControlMode.SLIDE, settings.cursorSensitivity / 100f)
++            } catch (error: Throwable) {
++                log("Mode mouse menu tidak terkirim ke mesin (mesin lama?): $error")
++            }
++        }
+ 
+         BoxWithConstraints(Modifier.fillMaxSize()) {
+             val screenWidth = constraints.maxWidth.toFloat()
+diff --git a/changelog/entries/20261214-rust-mode-mouse.txt b/changelog/entries/20261214-rust-mode-mouse.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..f388fb4795ab9aaa3004ea54aa92703570ceda3f
+GIT binary patch
+literal 4317
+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
+Y1|eB~Hr&{?89pRWvh}@er9-KH0QQj;$p8QV
+
+literal 0
+HcmV?d00001
+
+diff --git a/docs/rust-engine.md b/docs/rust-engine.md
+index 361203c..d96395d 100644
+--- a/docs/rust-engine.md
++++ b/docs/rust-engine.md
+@@ -67,6 +67,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
+ | 0022 | arah layar, laju layar, dan hindari poni dari Pengaturan > Rust (`AMBER_ORIENTATION`, `AMBER_DISPLAY_HZ`, `AMBER_AVOID_CUTOUT`) dibaca `GameActivity` |
+ | 0023 | layar judul: tombol Donate dan layar konfirmasinya dihapus |
+ | 0024 | penahan sentuhan: mesin melaporkan berapa lama thread game terjebak di satu panggilan (`nativeAmberBusy`) dan mengumumkan peralihan loading ke game 0,3 detik lebih dulu; launcher menelan sentuhan selama itu (`StarlingTouchGuard`) supaya Android tidak menampilkan "tidak ada tanggapan" |
++| 0025 | mode mouse di menu: pengaturan Slide (trackpad) atau Click (langsung) dan kecepatan kursor dikirim launcher (`nativeAmberMouse`); di Slide, mesin memakai kursor virtual bawaannya di menu (geser jari menggerakkan kursor, ketuk mengklik, tahan sebentar lalu geser menyeret) |
+ 
+ Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
+ 
+@@ -80,6 +81,17 @@ Mesin membaca sentuhan di thread game-nya sendiri. Bila thread itu terjebak di s
+ - Keterbatasan: untuk macet yang tidak diumumkan, sentuhan yang masuk sebelum 0,5 detik pertama masih menunggu di antrean. Penahan menolong pemain yang mengetuk setelah layar terlihat beku, bukan yang jarinya sudah menyentuh layar sejak panggilan itu mulai.
+ - Mesin lama tanpa fungsi `nativeAmberBusy`: penahan berhenti sendiri dan mesin berjalan seperti biasa.
+ 
++### Mode mouse di menu (patch 0025)
++
++Pengaturan "Mode mouse di menu" (Slide atau Click) dan sensitivitas kursor sama dengan yang dipakai game Java. Di mesin Rust, menu tidak melewati jendela Amber (sentuhan langsung ke mesin), jadi pilihan itu dikirim ke mesin dan mesin yang menerapkannya.
++
++- `StarlingOverlay` memanggil `StarlingBridge.mouse(slide, kecepatan)` tiap pilihan berubah (dan lagi begitu mesin berjalan); `GameActivity.nativeAmberMouse` meneruskannya ke `amber_input::set_mouse`.
++- Tiap frame, `amber_mouse_mode` (mobile_controls.rs) menerapkannya ke kursor virtual bawaan mesin: Slide menyalakannya di menu, Click mematikannya (sentuh langsung, seperti sebelumnya). Diulang tiap frame karena `mobile_init`, muat ulang editor, dan layar pengaturan mesin mengembalikan cara langsung. Tidak ada yang disimpan ke berkas; launcher mengirimnya lagi tiap game dimulai.
++- Di Slide, `amber_mouse_hold` menekan tombol kiri bila jari diam 0,4 detik di tempat yang sama, lalu melepasnya saat jari diangkat, sehingga slider dan scrollbar bisa diseret (di Java juga begitu). Ketukan biasa dan tahan tanpa geser tetap hanya satu klik.
++- Kursor digambar mesin (`draw_pointer`), bukan jendela Amber, jadi tidak ada lapisan tambahan di atas game: FPS tidak terpengaruh.
++- Seperti di Java, daftar di Slide digulir lewat scrollbar yang ditahan; menggulir dengan menggeser jari hanya ada di Click.
++- Mesin lama tanpa fungsi `nativeAmberMouse`: panggilan gagal dan dicatat, menu tetap disentuh langsung seperti sebelumnya.
++
+ ### Kontrol Amber: editor, nilai, dan bahasa sidebar
+ 
+ Hanya berlaku bila "Kontrol Amber" menyala (Pengaturan > Rust). Dengan kontrol bawaan mesin tidak ada yang berubah: sidebar tidak ada dan "Edit tombol" memakai editor mesin.
+diff --git a/third_party/horizon-patches/amber7/0025-amber-mode-mouse.diff b/third_party/horizon-patches/amber7/0025-amber-mode-mouse.diff
+new file mode 100644
+index 0000000..6b1e2e9
+--- /dev/null
++++ b/third_party/horizon-patches/amber7/0025-amber-mode-mouse.diff
+@@ -0,0 +1,179 @@
++diff --git a/crates/horizon-client/src/amber_input.rs b/crates/horizon-client/src/amber_input.rs
++index c103b1e..ef5492b 100644
++--- a/crates/horizon-client/src/amber_input.rs
+++++ b/crates/horizon-client/src/amber_input.rs
++@@ -146,6 +146,29 @@ pub fn state() -> u32 {
++     STATE.load(Ordering::Relaxed)
++ }
++ 
+++static MOUSE_SET: AtomicBool = AtomicBool::new(false);
+++static MOUSE_SLIDE: AtomicBool = AtomicBool::new(false);
+++static MOUSE_SPEED: AtomicU32 = AtomicU32::new(0);
+++
+++/// The UI thread: how a finger moves the pointer in menus (the launcher's "Mode mouse di menu", patch amber7/0025).
+++/// `slide`: the finger slides a pointer like a trackpad and a tap clicks where the pointer is; otherwise it touches the
+++/// menu directly. `speed`: how far the pointer goes for the finger's way, 1.0 being the finger's own distance.
+++pub fn set_mouse(slide: bool, speed: f32) {
+++    MOUSE_SPEED.store(speed.to_bits(), Ordering::Relaxed);
+++    MOUSE_SLIDE.store(slide, Ordering::Relaxed);
+++    MOUSE_SET.store(true, Ordering::Release);
+++}
+++
+++/// The game's thread, once a frame: what the launcher asked for with [`set_mouse`], `None` while it has not (an older
+++/// launcher, or one that has not said yet): the engine keeps its own way then.
+++pub fn mouse() -> Option<(bool, f32)> {
+++    if !MOUSE_SET.load(Ordering::Acquire) {
+++        return None;
+++    }
+++    let speed = f32::from_bits(MOUSE_SPEED.load(Ordering::Relaxed));
+++    Some((MOUSE_SLIDE.load(Ordering::Relaxed), speed))
+++}
+++
++ // ---- The game's thread is busy (amber7/0024) ----
++ //
++ // Android gives the game's window a touch and waits for the game's thread to take it. While that thread is inside one
++diff --git a/crates/horizon-client/src/android_control_ui.rs b/crates/horizon-client/src/android_control_ui.rs
++index 89e5794..d590ff5 100644
++--- a/crates/horizon-client/src/android_control_ui.rs
+++++ b/crates/horizon-client/src/android_control_ui.rs
++@@ -826,6 +826,13 @@ impl TouchUi {
++     pub fn relative_id(&self) -> Option<u64> {
++         self.relative.as_ref().map(|touch| touch.id)
++     }
+++    /// AmberLauncher (patch amber7/0025): the finger of a pointer gesture that has stayed in place for `hold` and holds no
+++    /// mouse button yet. Its owner presses the left button there, so a slider or a scrollbar can be dragged.
+++    pub fn relative_hold_due(&self, hold: Duration) -> Option<u64> {
+++        let touch = self.relative.as_ref()?;
+++        (!touch.dragged && !touch.right_sent && !self.mouse_held() && touch.since.elapsed() >= hold)
+++            .then_some(touch.id)
+++    }
++ 
++     /// false = LMB, true = RMB. A stationary hold clicks once, even before release.
++     pub fn relative_click(&mut self, clicks: bool) -> Option<bool> {
++diff --git a/crates/horizon-client/src/android_lib.rs b/crates/horizon-client/src/android_lib.rs
++index b754c93..106a201 100644
++--- a/crates/horizon-client/src/android_lib.rs
+++++ b/crates/horizon-client/src/android_lib.rs
++@@ -187,6 +187,19 @@ extern "system" fn Java_dev_horizon_android_GameActivity_nativeAmberBusy(
++     horizon_client::amber_input::busy_ms() as i32
++ }
++ 
+++/// `GameActivity.nativeAmberMouse` (patch amber7/0025): how a finger moves the pointer in menus, from the launcher's
+++/// "Mode mouse di menu" setting: `slide` is the trackpad way, `speed` the pointer's speed (1.0 = the finger's distance).
+++/// Called on the UI thread.
+++#[unsafe(no_mangle)]
+++extern "system" fn Java_dev_horizon_android_GameActivity_nativeAmberMouse(
+++    _env: *mut std::ffi::c_void,
+++    _class: *mut std::ffi::c_void,
+++    slide: jni::sys::jboolean,
+++    speed: f32,
+++) {
+++    horizon_client::amber_input::set_mouse(slide != 0, speed);
+++}
+++
++ /// `GameActivity.nativeAmberEditOpened`: the launcher showed its control editor (amber_input::EDIT), called on the UI thread.
++ #[unsafe(no_mangle)]
++ extern "system" fn Java_dev_horizon_android_GameActivity_nativeAmberEditOpened(
++diff --git a/crates/horizon-client/src/game/mobile_controls.rs b/crates/horizon-client/src/game/mobile_controls.rs
++index 6dadd20..8e2a901 100644
++--- a/crates/horizon-client/src/game/mobile_controls.rs
+++++ b/crates/horizon-client/src/game/mobile_controls.rs
++@@ -229,8 +229,13 @@ impl Game<'_> {
++         if horizon_client::amber_input::active() {
++             self.mobile.ui.hub_visible = false;
++             self.mobile.ui.floating_menu = false;
+++            self.amber_mouse_mode();
++             self.android_poll_keyboard();
++             self.amber_pump();
+++            if self.mobile.ui.virtual_mouse {
+++                self.android_virtual_mouse_clicks(events);
+++                self.amber_mouse_hold(events);
+++            }
++             if fibrus_pad::on() {
++                 self.fibrus_frame();
++             }
++@@ -398,6 +403,15 @@ impl Game<'_> {
++             if fibrus_pad::on() {
++                 self.fibrus_draw(b);
++             }
+++            // Slide mode in a menu (amber_mouse_mode): the pointer the finger slides.
+++            if self.mobile.ui.virtual_mouse {
+++                ui::draw_pointer(
+++                    b,
+++                    &self.gui.atlas,
+++                    self.cursor,
+++                    self.mobile.controls.settings.virtual_mouse_pointer_scale,
+++                );
+++            }
++             return;
++         }
++         if !self.has_touch()
++@@ -785,6 +799,47 @@ impl Game<'_> {
++         amber_input::set_state(state);
++     }
++ 
+++    /// The launcher's "Mode mouse di menu" (amber_input::mouse): in Slide the engine's own virtual mouse is on in menus (a
+++    /// finger slides a pointer like a trackpad, a tap clicks where it is), in Click the finger touches the menu directly, as
+++    /// the engine always did under Amber. Said again every frame: mobile_init, the editor's reload and the options screen
+++    /// all set the direct way back. Nothing is saved; the launcher says it each time the game starts.
+++    fn amber_mouse_mode(&mut self) {
+++        let Some((slide, speed)) = horizon_client::amber_input::mouse() else {
+++            return;
+++        };
+++        let speed = if speed.is_finite() {
+++            speed.clamp(0.25, 3.0)
+++        } else {
+++            1.0
+++        };
+++        let settings = &mut self.mobile.controls.settings;
+++        settings.virtual_mouse_enabled = slide;
+++        settings.virtual_mouse_hidden = !slide;
+++        settings.virtual_mouse_sensitivity = speed;
+++        self.mobile.ui.menu_direct_pointer = !slide;
+++    }
+++
+++    /// Slide mode: a finger that stays in place for a moment holds the left button where the pointer is, until it lifts, so
+++    /// a slider or a scrollbar can be dragged (a tap or a short hold still only clicks). The launcher's Java side does the same.
+++    fn amber_mouse_hold(&mut self, events: &dyn super::event_loop::EventLoopCtl) {
+++        const HOLD: std::time::Duration = std::time::Duration::from_millis(400);
+++        if !self.focused || !self.pad_in_menu() {
+++            return;
+++        }
+++        let Some(touch) = self.mobile.ui.relative_hold_due(HOLD) else {
+++            return;
+++        };
+++        let Some(window) = self.window.as_ref().map(|w| w.id()) else {
+++            return;
+++        };
+++        if self.mobile.ui.press_mouse(touch, false) {
+++            if let Err(error) = self.android_menu_mouse(events, window, false, true) {
+++                log::warn!("Hold left mouse button: {error}");
+++            }
+++            self.android_touch_haptic(10);
+++        }
+++    }
+++
++     /// The view's turn from Amber's look layer, fed the way an agent's `mouse-move` is (agent.rs). A finger is no captured
++     /// mouse: on a phone in its touch input mode `capture` never grabs the pointer, and each call makes the mouse skip its
++     /// next motion, so asking for the grab before each turn (what this did first) threw every turn away. The turn is added to
++diff --git a/packaging/android/java/dev/horizon/android/GameActivity.java b/packaging/android/java/dev/horizon/android/GameActivity.java
++index c6140ac..458c0bc 100644
++--- a/packaging/android/java/dev/horizon/android/GameActivity.java
+++++ b/packaging/android/java/dev/horizon/android/GameActivity.java
++@@ -32,6 +32,8 @@ public final class GameActivity extends StarlingActivity {
++     private static native void nativeAmberEditClosed();
++     // Berapa lama thread game berada di satu panggilan, dalam milidetik (amber_input.rs, patch amber7/0024).
++     private static native int nativeAmberBusy();
+++    // Cara jari menggerakkan penunjuk di menu: geser seperti trackpad atau sentuh langsung (amber_input.rs, patch amber7/0025).
+++    private static native void nativeAmberMouse(boolean slide, float speed);
++ 
++     @Override protected void onCreate(Bundle savedInstanceState) {
++         // Arah layar dari Pengaturan > Rust dipasang sebelum jendela dibuat, supaya tidak ada putaran layar di awal.
++@@ -162,6 +164,7 @@ public final class GameActivity extends StarlingActivity {
++                 @Override public void token(String name, boolean down) { nativeAmberToken(name, down); }
++                 @Override public void look(float dx, float dy) { nativeAmberLook(dx, dy); }
++                 @Override public int state() { return nativeAmberState(); }
+++                @Override public void mouse(boolean slide, float speed) { nativeAmberMouse(slide, speed); }
++                 @Override public void exit() { finishAndRemoveTask(); }
++             });
++         } catch (Throwable error) {
+
+
+# FIN part=1/1 files=5

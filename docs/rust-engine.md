@@ -67,6 +67,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
 | 0022 | arah layar, laju layar, dan hindari poni dari Pengaturan > Rust (`AMBER_ORIENTATION`, `AMBER_DISPLAY_HZ`, `AMBER_AVOID_CUTOUT`) dibaca `GameActivity` |
 | 0023 | layar judul: tombol Donate dan layar konfirmasinya dihapus |
 | 0024 | penahan sentuhan: mesin melaporkan berapa lama thread game terjebak di satu panggilan (`nativeAmberBusy`) dan mengumumkan peralihan loading ke game 0,3 detik lebih dulu; launcher menelan sentuhan selama itu (`StarlingTouchGuard`) supaya Android tidak menampilkan "tidak ada tanggapan" |
+| 0025 | mode mouse di menu: pengaturan Slide (trackpad) atau Click (langsung) dan kecepatan kursor dikirim launcher (`nativeAmberMouse`); di Slide, mesin memakai kursor virtual bawaannya di menu (geser jari menggerakkan kursor, ketuk mengklik, tahan sebentar lalu geser menyeret) |
 
 Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
 
@@ -79,6 +80,17 @@ Mesin membaca sentuhan di thread game-nya sendiri. Bila thread itu terjebak di s
 - `StarlingTouchGuard` (proses `:rust`) memasang jendela bening tak berfokus di atas game selama laporan mesin panjang (aba-aba, atau lebih dari 0,5 detik di satu panggilan), menelan sentuhan, dan menampilkan tulisan kecil setelah 1 detik. Dilepas setelah mesin bebas tiga kali berturut-turut, dan dilepas sendiri setelah 40 detik supaya Android tetap bisa menawarkan menutup aplikasi bila mesin macet sungguhan. Tanpa penahan, tidak ada lapisan tambahan di atas game: FPS tidak terpengaruh.
 - Keterbatasan: untuk macet yang tidak diumumkan, sentuhan yang masuk sebelum 0,5 detik pertama masih menunggu di antrean. Penahan menolong pemain yang mengetuk setelah layar terlihat beku, bukan yang jarinya sudah menyentuh layar sejak panggilan itu mulai.
 - Mesin lama tanpa fungsi `nativeAmberBusy`: penahan berhenti sendiri dan mesin berjalan seperti biasa.
+
+### Mode mouse di menu (patch 0025)
+
+Pengaturan "Mode mouse di menu" (Slide atau Click) dan sensitivitas kursor sama dengan yang dipakai game Java. Di mesin Rust, menu tidak melewati jendela Amber (sentuhan langsung ke mesin), jadi pilihan itu dikirim ke mesin dan mesin yang menerapkannya.
+
+- `StarlingOverlay` memanggil `StarlingBridge.mouse(slide, kecepatan)` tiap pilihan berubah (dan lagi begitu mesin berjalan); `GameActivity.nativeAmberMouse` meneruskannya ke `amber_input::set_mouse`.
+- Tiap frame, `amber_mouse_mode` (mobile_controls.rs) menerapkannya ke kursor virtual bawaan mesin: Slide menyalakannya di menu, Click mematikannya (sentuh langsung, seperti sebelumnya). Diulang tiap frame karena `mobile_init`, muat ulang editor, dan layar pengaturan mesin mengembalikan cara langsung. Tidak ada yang disimpan ke berkas; launcher mengirimnya lagi tiap game dimulai.
+- Di Slide, `amber_mouse_hold` menekan tombol kiri bila jari diam 0,4 detik di tempat yang sama, lalu melepasnya saat jari diangkat, sehingga slider dan scrollbar bisa diseret (di Java juga begitu). Ketukan biasa dan tahan tanpa geser tetap hanya satu klik.
+- Kursor digambar mesin (`draw_pointer`), bukan jendela Amber, jadi tidak ada lapisan tambahan di atas game: FPS tidak terpengaruh.
+- Seperti di Java, daftar di Slide digulir lewat scrollbar yang ditahan; menggulir dengan menggeser jari hanya ada di Click.
+- Mesin lama tanpa fungsi `nativeAmberMouse`: panggilan gagal dan dicatat, menu tetap disentuh langsung seperti sebelumnya.
 
 ### Kontrol Amber: editor, nilai, dan bahasa sidebar
 

@@ -268,6 +268,15 @@ object StarlingOverlay {
             setTouchable(playing)
         }
         val mouseControlMode = if (settings.mouseControlMode == "CLICK") MouseControlMode.CLICK else MouseControlMode.SLIDE
+        // Mode mouse di menu (Slide/Click) dan kecepatan penunjuk dikirim ke mesin tiap berubah. `alive` ikut jadi kunci
+        // supaya dicoba lagi begitu mesin berjalan, bila panggilan pertama datang sebelum fungsi native siap.
+        LaunchedEffect(mouseControlMode, settings.cursorSensitivity, alive) {
+            try {
+                bridge.mouse(mouseControlMode == MouseControlMode.SLIDE, settings.cursorSensitivity / 100f)
+            } catch (error: Throwable) {
+                log("Mode mouse menu tidak terkirim ke mesin (mesin lama?): $error")
+            }
+        }
 
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val screenWidth = constraints.maxWidth.toFloat()

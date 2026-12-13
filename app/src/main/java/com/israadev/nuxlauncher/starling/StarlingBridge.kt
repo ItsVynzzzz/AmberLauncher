@@ -15,6 +15,13 @@ interface StarlingBridge {
     /** Keadaan layar mesin pada frame terakhir: bit 1 = berjalan, 2 = menu/layar terbuka, 4 = penunjuk ditangkap. */
     fun state(): Int
 
+    /**
+     * Cara jari menggerakkan penunjuk di menu mesin (patch mesin amber7/0025): [slide] = geser seperti trackpad dan ketuk
+     * mengklik di tempat penunjuk; bila tidak, menu disentuh langsung. [speed] = kecepatan penunjuk (1,0 = sejauh jari
+     * bergeser). Mesin yang lebih lama tidak punya fungsi ini; panggilannya gagal dan menunya tetap disentuh langsung.
+     */
+    fun mouse(slide: Boolean, speed: Float) {}
+
     /** Menutup mesin. */
     fun exit()
 }

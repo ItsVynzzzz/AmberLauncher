@@ -1,0 +1,2325 @@
+diff --git a/app/src/main/assets/lang/en/rust-compile.tsv b/app/src/main/assets/lang/en/rust-compile.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..8c35901a19846dcf33c3f4d126c7454932a26d7c
+--- /dev/null
++++ b/app/src/main/assets/lang/en/rust-compile.tsv
+@@ -0,0 +1,39 @@
++# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
++Compile mod Rust	Compile Rust mod
++Berhenti menunggu	Stop waiting
++Oke	OK
++Compile	Compile
++Compile ulang	Compile again
++Pakai mesin bawaan	Use built-in engine
++Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	Done. The new engine is used the next time the game opens. Turn the mod on in the Installed list.
++Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	Native mods (.hnmod) are compiled into the engine, so they can't simply be installed on the phone. Import a .hnmod above, then compile it here.
++Mod yang akan dikompilasi: {0}	Mods to compile: {0}
++Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	Built for free on GitHub, takes 30 minutes to 2 hours, and you can leave it running. The mod and its log are public on GitHub, so only send mods you trust: their code runs inside the game.
++Mesin hasil compile aktif ({0} mod di dalamnya).	Compiled engine active ({0} mods inside).
++Mengunggah mod...	Uploading the mod...
++Menunggu giliran di GitHub...	Waiting for its turn on GitHub...
++Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	Building the engine and mod on GitHub... {0} minutes so far. You can leave it.
++Mengunduh mesin hasil compile... {0}%	Downloading the compiled engine... {0}%
++Memasang...	Installing...
++Sudah di mesin hasil Compile	Already in the compiled engine
++Tidak ada mod .hnmod untuk dikompilasi.	There is no .hnmod mod to compile.
++Paling banyak 8 mod sekali compile.	At most 8 mods per compile.
++Mod terlalu besar (maksimal 8 MB bersama-sama).	The mod is too big (8 MB maximum in total).
++Terlalu lama menunggu. Coba lagi nanti.	Waited too long. Try again later.
++Koneksi ke layanan compile terputus.	The connection to the compile service was lost.
++Jawaban server tidak lengkap.	The server's answer is incomplete.
++Jawaban server tidak dikenal.	The server's answer is not recognized.
++Jawaban server tidak masuk akal.	The server's answer doesn't make sense.
++Layanan compile belum diaktifkan di aplikasi ini.	The compile service is not enabled in this app.
++Compile gagal.	Compile failed.
++Tidak bisa menyiapkan folder mesin.	Couldn't prepare the engine folder.
++Pustaka yang diunduh lebih besar dari yang dijanjikan.	The downloaded library is bigger than promised.
++Unduhan pustaka terpotong. Coba lagi.	The library download was cut short. Try again.
++Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	The downloaded library doesn't match the server's record, so it was discarded.
++Pustaka yang diunduh bukan pustaka arm64 yang sah.	The downloaded library is not a valid arm64 library.
++Batas compile harianmu habis. Coba lagi besok.	Your daily compile limit is used up. Try again tomorrow.
++Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	Today's compile limit for all players has been reached. Try again tomorrow.
++Versi mesin tidak dikenal. Perbarui aplikasi.	Unknown engine version. Update the app.
++GitHub menolak memulai build. Coba lagi nanti.	GitHub refused to start the build. Try again later.
++Build terlalu lama dan dibatalkan. Coba lagi nanti.	The build took too long and was cancelled. Try again later.
++Pekerjaan tidak ditemukan. Kirim ulang modnya.	Job not found. Send the mod again.
+diff --git a/app/src/main/assets/lang/es/rust-compile.tsv b/app/src/main/assets/lang/es/rust-compile.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..d9718c2e742420d444b0d3933e47096b50b6a743
+--- /dev/null
++++ b/app/src/main/assets/lang/es/rust-compile.tsv
+@@ -0,0 +1,39 @@
++# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
++Compile mod Rust	Compilar mod de Rust
++Berhenti menunggu	Dejar de esperar
++Oke	Aceptar
++Compile	Compilar
++Compile ulang	Compilar de nuevo
++Pakai mesin bawaan	Usar el motor integrado
++Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	Listo. El motor nuevo se usa la próxima vez que abras el juego. Activa el mod en la lista de Instalados.
++Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	Los mods nativos (.hnmod) se compilan dentro del motor, así que no se pueden instalar sin más en el teléfono. Importa un .hnmod arriba y compílalo aquí.
++Mod yang akan dikompilasi: {0}	Mods a compilar: {0}
++Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	Se compila gratis en GitHub, tarda de 30 minutos a 2 horas y puedes dejarlo en segundo plano. El mod y su registro son públicos en GitHub, así que envía solo mods de confianza: su código se ejecuta dentro del juego.
++Mesin hasil compile aktif ({0} mod di dalamnya).	Motor compilado activo ({0} mods dentro).
++Mengunggah mod...	Subiendo el mod...
++Menunggu giliran di GitHub...	Esperando turno en GitHub...
++Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	Compilando el motor y el mod en GitHub... {0} minutos hasta ahora. Puedes dejarlo.
++Mengunduh mesin hasil compile... {0}%	Descargando el motor compilado... {0}%
++Memasang...	Instalando...
++Sudah di mesin hasil Compile	Ya está en el motor compilado
++Tidak ada mod .hnmod untuk dikompilasi.	No hay ningún mod .hnmod para compilar.
++Paling banyak 8 mod sekali compile.	Máximo 8 mods por compilación.
++Mod terlalu besar (maksimal 8 MB bersama-sama).	El mod es demasiado grande (máximo 8 MB en total).
++Terlalu lama menunggu. Coba lagi nanti.	Se esperó demasiado. Inténtalo más tarde.
++Koneksi ke layanan compile terputus.	Se perdió la conexión con el servicio de compilación.
++Jawaban server tidak lengkap.	La respuesta del servidor está incompleta.
++Jawaban server tidak dikenal.	No se reconoce la respuesta del servidor.
++Jawaban server tidak masuk akal.	La respuesta del servidor no tiene sentido.
++Layanan compile belum diaktifkan di aplikasi ini.	El servicio de compilación no está activado en esta app.
++Compile gagal.	La compilación falló.
++Tidak bisa menyiapkan folder mesin.	No se pudo preparar la carpeta del motor.
++Pustaka yang diunduh lebih besar dari yang dijanjikan.	La biblioteca descargada es más grande de lo prometido.
++Unduhan pustaka terpotong. Coba lagi.	La descarga de la biblioteca se cortó. Inténtalo de nuevo.
++Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	La biblioteca descargada no coincide con el registro del servidor, así que se descartó.
++Pustaka yang diunduh bukan pustaka arm64 yang sah.	La biblioteca descargada no es una biblioteca arm64 válida.
++Batas compile harianmu habis. Coba lagi besok.	Se agotó tu límite diario de compilaciones. Inténtalo mañana.
++Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	Se alcanzó el límite de compilaciones de hoy para todos los jugadores. Inténtalo mañana.
++Versi mesin tidak dikenal. Perbarui aplikasi.	Versión de motor desconocida. Actualiza la app.
++GitHub menolak memulai build. Coba lagi nanti.	GitHub rechazó iniciar la compilación. Inténtalo más tarde.
++Build terlalu lama dan dibatalkan. Coba lagi nanti.	La compilación tardó demasiado y se canceló. Inténtalo más tarde.
++Pekerjaan tidak ditemukan. Kirim ulang modnya.	Trabajo no encontrado. Envía el mod de nuevo.
+diff --git a/app/src/main/assets/lang/fil/rust-compile.tsv b/app/src/main/assets/lang/fil/rust-compile.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..7828c67ee99ed12c495ed6ba559b804a876c13c6
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/rust-compile.tsv
+@@ -0,0 +1,39 @@
++# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
++Compile mod Rust	I-compile ang Rust mod
++Berhenti menunggu	Itigil ang paghihintay
++Oke	OK
++Compile	I-compile
++Compile ulang	I-compile ulit
++Pakai mesin bawaan	Gamitin ang built-in na engine
++Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	Tapos na. Gagamitin ang bagong engine sa susunod na pagbukas ng laro. I-on ang mod sa listahan ng Naka-install.
++Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	Ang mga native mod (.hnmod) ay kinokompile sa loob ng engine, kaya hindi basta-basta mai-install sa phone. Mag-import ng .hnmod sa itaas, tapos i-compile dito.
++Mod yang akan dikompilasi: {0}	Mga mod na iko-compile: {0}
++Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	Libreng binubuo sa GitHub, aabot ng 30 minuto hanggang 2 oras, at puwede mo itong iwan. Pampubliko sa GitHub ang mod at ang log nito, kaya magpadala lang ng mod na pinagkakatiwalaan mo: tumatakbo ang code nito sa loob ng laro.
++Mesin hasil compile aktif ({0} mod di dalamnya).	Aktibo ang na-compile na engine ({0} mod sa loob).
++Mengunggah mod...	Ina-upload ang mod...
++Menunggu giliran di GitHub...	Naghihintay ng turn sa GitHub...
++Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	Binubuo ang engine at mod sa GitHub... {0} minuto na. Puwede mo itong iwan.
++Mengunduh mesin hasil compile... {0}%	Dina-download ang na-compile na engine... {0}%
++Memasang...	Ini-install...
++Sudah di mesin hasil Compile	Nasa na-compile na engine na
++Tidak ada mod .hnmod untuk dikompilasi.	Walang .hnmod na mod na iko-compile.
++Paling banyak 8 mod sekali compile.	Hanggang 8 mod lang bawat compile.
++Mod terlalu besar (maksimal 8 MB bersama-sama).	Masyadong malaki ang mod (8 MB ang pinakamalaki kapag pinagsama).
++Terlalu lama menunggu. Coba lagi nanti.	Masyadong matagal naghintay. Subukan ulit mamaya.
++Koneksi ke layanan compile terputus.	Naputol ang koneksyon sa compile service.
++Jawaban server tidak lengkap.	Kulang ang sagot ng server.
++Jawaban server tidak dikenal.	Hindi kilala ang sagot ng server.
++Jawaban server tidak masuk akal.	Walang saysay ang sagot ng server.
++Layanan compile belum diaktifkan di aplikasi ini.	Hindi naka-enable ang compile service sa app na ito.
++Compile gagal.	Nabigo ang compile.
++Tidak bisa menyiapkan folder mesin.	Hindi naihanda ang folder ng engine.
++Pustaka yang diunduh lebih besar dari yang dijanjikan.	Mas malaki ang na-download na library kaysa sa ipinangako.
++Unduhan pustaka terpotong. Coba lagi.	Naputol ang pag-download ng library. Subukan ulit.
++Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	Hindi tumutugma ang na-download na library sa tala ng server kaya itinapon.
++Pustaka yang diunduh bukan pustaka arm64 yang sah.	Hindi wastong arm64 library ang na-download.
++Batas compile harianmu habis. Coba lagi besok.	Naubos na ang daily compile limit mo. Subukan ulit bukas.
++Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	Naabot na ang compile limit ngayong araw para sa lahat ng manlalaro. Subukan ulit bukas.
++Versi mesin tidak dikenal. Perbarui aplikasi.	Hindi kilalang bersyon ng engine. I-update ang app.
++GitHub menolak memulai build. Coba lagi nanti.	Tinanggihan ng GitHub ang pagsisimula ng build. Subukan ulit mamaya.
++Build terlalu lama dan dibatalkan. Coba lagi nanti.	Masyadong natagalan ang build kaya kinansela. Subukan ulit mamaya.
++Pekerjaan tidak ditemukan. Kirim ulang modnya.	Hindi nakita ang trabaho. Ipadala ulit ang mod.
+diff --git a/app/src/main/assets/lang/pt/rust-compile.tsv b/app/src/main/assets/lang/pt/rust-compile.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..a2ae773c619b3bcc006d631c64f0b41ea652bd56
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/rust-compile.tsv
+@@ -0,0 +1,39 @@
++# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
++Compile mod Rust	Compilar mod do Rust
++Berhenti menunggu	Parar de esperar
++Oke	OK
++Compile	Compilar
++Compile ulang	Compilar de novo
++Pakai mesin bawaan	Usar o motor integrado
++Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	Pronto. O motor novo é usado na próxima vez que o jogo abrir. Ative o mod na lista de Instalados.
++Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	Mods nativos (.hnmod) são compilados dentro do motor, então não dá para simplesmente instalá-los no celular. Importe um .hnmod acima e compile aqui.
++Mod yang akan dikompilasi: {0}	Mods a compilar: {0}
++Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	Compilado de graça no GitHub, leva de 30 minutos a 2 horas e pode ficar em segundo plano. O mod e o log dele são públicos no GitHub, então envie só mods em que você confia: o código roda dentro do jogo.
++Mesin hasil compile aktif ({0} mod di dalamnya).	Motor compilado ativo ({0} mods dentro).
++Mengunggah mod...	Enviando o mod...
++Menunggu giliran di GitHub...	Esperando a vez no GitHub...
++Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	Compilando o motor e o mod no GitHub... {0} minutos até agora. Pode deixar.
++Mengunduh mesin hasil compile... {0}%	Baixando o motor compilado... {0}%
++Memasang...	Instalando...
++Sudah di mesin hasil Compile	Já está no motor compilado
++Tidak ada mod .hnmod untuk dikompilasi.	Não há nenhum mod .hnmod para compilar.
++Paling banyak 8 mod sekali compile.	No máximo 8 mods por compilação.
++Mod terlalu besar (maksimal 8 MB bersama-sama).	O mod é grande demais (máximo de 8 MB no total).
++Terlalu lama menunggu. Coba lagi nanti.	Esperou demais. Tente de novo mais tarde.
++Koneksi ke layanan compile terputus.	A conexão com o serviço de compilação caiu.
++Jawaban server tidak lengkap.	A resposta do servidor está incompleta.
++Jawaban server tidak dikenal.	A resposta do servidor não foi reconhecida.
++Jawaban server tidak masuk akal.	A resposta do servidor não faz sentido.
++Layanan compile belum diaktifkan di aplikasi ini.	O serviço de compilação não está ativado neste app.
++Compile gagal.	A compilação falhou.
++Tidak bisa menyiapkan folder mesin.	Não foi possível preparar a pasta do motor.
++Pustaka yang diunduh lebih besar dari yang dijanjikan.	A biblioteca baixada é maior que o prometido.
++Unduhan pustaka terpotong. Coba lagi.	O download da biblioteca foi interrompido. Tente de novo.
++Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	A biblioteca baixada não bate com o registro do servidor, então foi descartada.
++Pustaka yang diunduh bukan pustaka arm64 yang sah.	A biblioteca baixada não é uma biblioteca arm64 válida.
++Batas compile harianmu habis. Coba lagi besok.	Seu limite diário de compilações acabou. Tente amanhã.
++Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	O limite de compilações de hoje para todos os jogadores foi atingido. Tente amanhã.
++Versi mesin tidak dikenal. Perbarui aplikasi.	Versão de motor desconhecida. Atualize o app.
++GitHub menolak memulai build. Coba lagi nanti.	O GitHub recusou iniciar a compilação. Tente mais tarde.
++Build terlalu lama dan dibatalkan. Coba lagi nanti.	A compilação demorou demais e foi cancelada. Tente mais tarde.
++Pekerjaan tidak ditemukan. Kirim ulang modnya.	Trabalho não encontrado. Envie o mod de novo.
+diff --git a/app/src/main/assets/lang/th/rust-compile.tsv b/app/src/main/assets/lang/th/rust-compile.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..4532f6b18edfa1cef702f871f01280f4f9212d5e
+--- /dev/null
++++ b/app/src/main/assets/lang/th/rust-compile.tsv
+@@ -0,0 +1,39 @@
++# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
++Compile mod Rust	คอมไพล์ม็อด Rust
++Berhenti menunggu	เลิกรอ
++Oke	ตกลง
++Compile	คอมไพล์
++Compile ulang	คอมไพล์ใหม่
++Pakai mesin bawaan	ใช้เอนจินที่มาพร้อมแอป
++Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	เสร็จแล้ว เอนจินใหม่จะถูกใช้ตอนเปิดเกมครั้งถัดไป เปิดม็อดในรายการที่ติดตั้งแล้ว
++Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	ม็อดเนทีฟ (.hnmod) ถูกคอมไพล์รวมเข้าไปในเอนจิน จึงติดตั้งลงมือถือตรง ๆ ไม่ได้ นำเข้าไฟล์ .hnmod ด้านบน แล้วคอมไพล์ที่นี่
++Mod yang akan dikompilasi: {0}	ม็อดที่จะคอมไพล์: {0}
++Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	สร้างบน GitHub ฟรี ใช้เวลา 30 นาทีถึง 2 ชั่วโมง และปล่อยทิ้งไว้ได้ ม็อดและบันทึกของมันเป็นสาธารณะบน GitHub ส่งเฉพาะม็อดที่คุณไว้ใจ เพราะโค้ดของมันทำงานอยู่ในเกม
++Mesin hasil compile aktif ({0} mod di dalamnya).	เอนจินที่คอมไพล์แล้วกำลังใช้งาน (มี {0} ม็อดอยู่ข้างใน)
++Mengunggah mod...	กำลังอัปโหลดม็อด...
++Menunggu giliran di GitHub...	รอคิวบน GitHub...
++Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	กำลังสร้างเอนจินและม็อดบน GitHub... ผ่านไป {0} นาที ปล่อยทิ้งไว้ได้
++Mengunduh mesin hasil compile... {0}%	กำลังดาวน์โหลดเอนจินที่คอมไพล์แล้ว... {0}%
++Memasang...	กำลังติดตั้ง...
++Sudah di mesin hasil Compile	อยู่ในเอนจินที่คอมไพล์แล้ว
++Tidak ada mod .hnmod untuk dikompilasi.	ไม่มีม็อด .hnmod ให้คอมไพล์
++Paling banyak 8 mod sekali compile.	คอมไพล์ได้สูงสุด 8 ม็อดต่อครั้ง
++Mod terlalu besar (maksimal 8 MB bersama-sama).	ม็อดใหญ่เกินไป (รวมกันสูงสุด 8 MB)
++Terlalu lama menunggu. Coba lagi nanti.	รอนานเกินไป ลองใหม่ภายหลัง
++Koneksi ke layanan compile terputus.	การเชื่อมต่อกับบริการคอมไพล์ขาดหาย
++Jawaban server tidak lengkap.	คำตอบจากเซิร์ฟเวอร์ไม่ครบ
++Jawaban server tidak dikenal.	ไม่รู้จักคำตอบจากเซิร์ฟเวอร์
++Jawaban server tidak masuk akal.	คำตอบจากเซิร์ฟเวอร์ไม่สมเหตุสมผล
++Layanan compile belum diaktifkan di aplikasi ini.	แอปนี้ยังไม่เปิดใช้บริการคอมไพล์
++Compile gagal.	คอมไพล์ล้มเหลว
++Tidak bisa menyiapkan folder mesin.	เตรียมโฟลเดอร์เอนจินไม่ได้
++Pustaka yang diunduh lebih besar dari yang dijanjikan.	ไลบรารีที่ดาวน์โหลดใหญ่กว่าที่แจ้งไว้
++Unduhan pustaka terpotong. Coba lagi.	การดาวน์โหลดไลบรารีถูกตัดกลางคัน ลองใหม่
++Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	ไลบรารีที่ดาวน์โหลดไม่ตรงกับบันทึกของเซิร์ฟเวอร์ จึงทิ้งไป
++Pustaka yang diunduh bukan pustaka arm64 yang sah.	ไลบรารีที่ดาวน์โหลดไม่ใช่ไลบรารี arm64 ที่ถูกต้อง
++Batas compile harianmu habis. Coba lagi besok.	โควตาคอมไพล์รายวันของคุณหมดแล้ว ลองใหม่พรุ่งนี้
++Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	โควตาคอมไพล์ของวันนี้สำหรับผู้เล่นทุกคนเต็มแล้ว ลองใหม่พรุ่งนี้
++Versi mesin tidak dikenal. Perbarui aplikasi.	ไม่รู้จักเวอร์ชันเอนจิน โปรดอัปเดตแอป
++GitHub menolak memulai build. Coba lagi nanti.	GitHub ปฏิเสธการเริ่มสร้าง ลองใหม่ภายหลัง
++Build terlalu lama dan dibatalkan. Coba lagi nanti.	การสร้างใช้เวลานานเกินไปจึงถูกยกเลิก ลองใหม่ภายหลัง
++Pekerjaan tidak ditemukan. Kirim ulang modnya.	ไม่พบงาน ส่งม็อดอีกครั้ง
+diff --git a/app/src/main/assets/lang/vi/rust-compile.tsv b/app/src/main/assets/lang/vi/rust-compile.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..3fded463c9f9af15a56365bb5b4e9831d0254087
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/rust-compile.tsv
+@@ -0,0 +1,39 @@
++# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
++Compile mod Rust	Biên dịch mod Rust
++Berhenti menunggu	Ngừng chờ
++Oke	OK
++Compile	Biên dịch
++Compile ulang	Biên dịch lại
++Pakai mesin bawaan	Dùng engine tích hợp
++Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	Xong. Engine mới sẽ được dùng ở lần mở game tiếp theo. Hãy bật mod trong danh sách Đã cài.
++Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	Mod native (.hnmod) được biên dịch vào trong engine nên không thể cài thẳng lên điện thoại. Hãy nhập một file .hnmod ở trên rồi biên dịch tại đây.
++Mod yang akan dikompilasi: {0}	Mod sẽ biên dịch: {0}
++Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	Được dựng miễn phí trên GitHub, mất từ 30 phút đến 2 giờ và bạn có thể để đó. Mod và nhật ký của nó công khai trên GitHub, nên chỉ gửi mod bạn tin tưởng: mã của nó chạy bên trong game.
++Mesin hasil compile aktif ({0} mod di dalamnya).	Engine đã biên dịch đang dùng ({0} mod bên trong).
++Mengunggah mod...	Đang tải mod lên...
++Menunggu giliran di GitHub...	Đang chờ đến lượt trên GitHub...
++Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	Đang dựng engine và mod trên GitHub... đã {0} phút. Bạn có thể để đó.
++Mengunduh mesin hasil compile... {0}%	Đang tải engine đã biên dịch... {0}%
++Memasang...	Đang cài đặt...
++Sudah di mesin hasil Compile	Đã có trong engine đã biên dịch
++Tidak ada mod .hnmod untuk dikompilasi.	Không có mod .hnmod nào để biên dịch.
++Paling banyak 8 mod sekali compile.	Tối đa 8 mod mỗi lần biên dịch.
++Mod terlalu besar (maksimal 8 MB bersama-sama).	Mod quá lớn (tối đa 8 MB tổng cộng).
++Terlalu lama menunggu. Coba lagi nanti.	Chờ quá lâu. Hãy thử lại sau.
++Koneksi ke layanan compile terputus.	Mất kết nối tới dịch vụ biên dịch.
++Jawaban server tidak lengkap.	Phản hồi của máy chủ chưa đầy đủ.
++Jawaban server tidak dikenal.	Không nhận ra phản hồi của máy chủ.
++Jawaban server tidak masuk akal.	Phản hồi của máy chủ không hợp lý.
++Layanan compile belum diaktifkan di aplikasi ini.	Dịch vụ biên dịch chưa được bật trong ứng dụng này.
++Compile gagal.	Biên dịch thất bại.
++Tidak bisa menyiapkan folder mesin.	Không chuẩn bị được thư mục engine.
++Pustaka yang diunduh lebih besar dari yang dijanjikan.	Thư viện tải về lớn hơn đã hứa.
++Unduhan pustaka terpotong. Coba lagi.	Việc tải thư viện bị cắt ngang. Hãy thử lại.
++Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	Thư viện tải về không khớp với ghi nhận của máy chủ nên đã bị bỏ.
++Pustaka yang diunduh bukan pustaka arm64 yang sah.	Thư viện tải về không phải thư viện arm64 hợp lệ.
++Batas compile harianmu habis. Coba lagi besok.	Bạn đã dùng hết giới hạn biên dịch trong ngày. Hãy thử lại vào ngày mai.
++Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	Giới hạn biên dịch hôm nay của tất cả người chơi đã hết. Hãy thử lại vào ngày mai.
++Versi mesin tidak dikenal. Perbarui aplikasi.	Không nhận ra phiên bản engine. Hãy cập nhật ứng dụng.
++GitHub menolak memulai build. Coba lagi nanti.	GitHub từ chối bắt đầu bản dựng. Hãy thử lại sau.
++Build terlalu lama dan dibatalkan. Coba lagi nanti.	Bản dựng mất quá lâu và đã bị hủy. Hãy thử lại sau.
++Pekerjaan tidak ditemukan. Kirim ulang modnya.	Không tìm thấy tác vụ. Hãy gửi lại mod.
+diff --git a/app/src/main/assets/lang/zh/rust-compile.tsv b/app/src/main/assets/lang/zh/rust-compile.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..4645479e1ef82e280a634d70d3279995249aa3c6
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/rust-compile.tsv
+@@ -0,0 +1,39 @@
++# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
++Compile mod Rust	编译 Rust 模组
++Berhenti menunggu	不再等待
++Oke	确定
++Compile	编译
++Compile ulang	重新编译
++Pakai mesin bawaan	使用内置引擎
++Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	完成。新引擎会在下次打开游戏时使用。请在“已安装”列表中开启该模组。
++Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	原生模组（.hnmod）会被编译进引擎，所以不能直接安装到手机上。请在上方导入 .hnmod，然后在这里编译。
++Mod yang akan dikompilasi: {0}	将要编译的模组：{0}
++Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	在 GitHub 上免费构建，需要 30 分钟到 2 小时，可以放着不管。模组及其日志在 GitHub 上是公开的，所以只发送你信任的模组：它的代码会在游戏内运行。
++Mesin hasil compile aktif ({0} mod di dalamnya).	已启用编译后的引擎（内含 {0} 个模组）。
++Mengunggah mod...	正在上传模组...
++Menunggu giliran di GitHub...	正在 GitHub 上排队...
++Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	正在 GitHub 上构建引擎和模组... 已用 {0} 分钟。可以放着不管。
++Mengunduh mesin hasil compile... {0}%	正在下载编译好的引擎... {0}%
++Memasang...	正在安装...
++Sudah di mesin hasil Compile	已在编译后的引擎中
++Tidak ada mod .hnmod untuk dikompilasi.	没有可编译的 .hnmod 模组。
++Paling banyak 8 mod sekali compile.	每次编译最多 8 个模组。
++Mod terlalu besar (maksimal 8 MB bersama-sama).	模组太大（总计最多 8 MB）。
++Terlalu lama menunggu. Coba lagi nanti.	等待时间过长，请稍后再试。
++Koneksi ke layanan compile terputus.	与编译服务的连接中断了。
++Jawaban server tidak lengkap.	服务器的回复不完整。
++Jawaban server tidak dikenal.	无法识别服务器的回复。
++Jawaban server tidak masuk akal.	服务器的回复不合理。
++Layanan compile belum diaktifkan di aplikasi ini.	此应用尚未启用编译服务。
++Compile gagal.	编译失败。
++Tidak bisa menyiapkan folder mesin.	无法准备引擎文件夹。
++Pustaka yang diunduh lebih besar dari yang dijanjikan.	下载的库比承诺的大。
++Unduhan pustaka terpotong. Coba lagi.	库的下载被中断，请重试。
++Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	下载的库与服务器记录不符，已丢弃。
++Pustaka yang diunduh bukan pustaka arm64 yang sah.	下载的库不是有效的 arm64 库。
++Batas compile harianmu habis. Coba lagi besok.	你今天的编译次数已用完，请明天再试。
++Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	今天所有玩家的编译次数已达上限，请明天再试。
++Versi mesin tidak dikenal. Perbarui aplikasi.	未知的引擎版本，请更新应用。
++GitHub menolak memulai build. Coba lagi nanti.	GitHub 拒绝开始构建，请稍后再试。
++Build terlalu lama dan dibatalkan. Coba lagi nanti.	构建耗时过长已被取消，请稍后再试。
++Pekerjaan tidak ditemukan. Kirim ulang modnya.	找不到任务，请重新发送模组。
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/HorizonMods.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/HorizonMods.kt
+index a743b6d13227e927a87df423de2f605aeb7f8d75..91c7504f3df4def8ea653108cdd102bcbbf6d505 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/HorizonMods.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/HorizonMods.kt
+@@ -86,7 +86,8 @@ object HorizonMods {
+     // Keterangan satu baris di daftar Terpasang untuk berkas yang tidak bisa jalan di Rust.
+     private const val NOTE_WASM_DEAD = "Mod lama (WebAssembly): tidak jalan lagi, hapus saja"
+     private const val NOTE_NATIVE_OFF = "Tidak ada di mesin ini: tidak bisa dihidupkan"
+-    val ROW_NOTES = setOf(NOTE_WASM_DEAD, NOTE_NATIVE_OFF)
++    private const val NOTE_NATIVE_IN = "Sudah di mesin hasil Compile"
++    val ROW_NOTES = setOf(NOTE_WASM_DEAD, NOTE_NATIVE_OFF, NOTE_NATIVE_IN)
+ 
+     private val OUR_MESSAGES = setOf(
+         MSG_FORMAT, MSG_TOO_BIG, MSG_EXPANDED, MSG_NO_MANIFEST, MSG_BAD_MANIFEST, MSG_NO_CODE, MSG_WASM_BIG,
+@@ -232,26 +233,30 @@ object HorizonMods {
+             )
+         }
+         result.addAll(found.sortedBy { it.name.lowercase() })
+-        if (home.name == StarlingEngine.HOME_DIR) result.addAll(installedNative(game))
++        if (home.name == StarlingEngine.HOME_DIR) result.addAll(installedNative(game, RustCompile.activeMods(home), state))
+         return result
+     }
+ 
+-    /** Mod native (.hnmod) yang terpasang di [NATIVE_FOLDER]; tidak bisa dihidupkan dari Amber, hanya dihapus. */
+-    private fun installedNative(game: File): List<InstalledModItem> {
++    /**
++     * Mod native (.hnmod) yang terpasang di [NATIVE_FOLDER]. Yang belum ada di mesin tidak bisa dihidupkan, hanya dihapus;
++     * yang sudah masuk ke pustaka hasil Compile ([built]) bisa dihidupkan seperti modul bawaan.
++     */
++    private fun installedNative(game: File, built: Set<String>, state: ListState): List<InstalledModItem> {
+         val files = File(game, NATIVE_FOLDER).listFiles() ?: return emptyList()
+         return files
+             .filter { it.isFile && !it.name.startsWith(".") && it.name.endsWith(NATIVE_EXTENSION) }
+             .map { file ->
+                 val manifest = readNativeManifest(file)
++                val inEngine = manifest != null && manifest.id in built
+                 InstalledModItem(
+                     id = NATIVE_PREFIX + file.name,
+                     filename = file.name,
+                     originalFilename = NATIVE_PREFIX + file.name,
+                     name = manifest?.let { displayName(it.id) } ?: file.name.removeSuffix(NATIVE_EXTENSION),
+-                    description = if (manifest != null) NOTE_NATIVE_OFF else MSG_NATIVE_BAD,
++                    description = if (manifest == null) MSG_NATIVE_BAD else if (inEngine) NOTE_NATIVE_IN else NOTE_NATIVE_OFF,
+                     version = manifest?.version ?: "Lokal",
+                     category = "Mod",
+-                    isEnabled = false,
++                    isEnabled = inEngine && manifest != null && state.enabled.contains(manifest.id) && !state.disabled.contains(manifest.id),
+                     sizeBytes = file.length(),
+                     itemType = TYPE,
+                     filePath = file.absolutePath
+@@ -276,8 +281,17 @@ object HorizonMods {
+ 
+     /** Menghidupkan atau mematikan satu mod ([fileName] dari daftar Terpasang). Berlaku saat game dibuka lagi. */
+     fun setEnabled(home: File, fileName: String, on: Boolean) {
+-        // Mod native (.hnmod) tidak ada saklarnya: mod masuk ke game lewat build mesin Amber, bukan di HP.
+-        if (fileName.startsWith(NATIVE_PREFIX)) throw IOException(MSG_NATIVE_TOGGLE)
++        // Mod native (.hnmod) punya saklar hanya bila sudah masuk ke pustaka hasil Compile; selain itu mod masuk ke game
++        // lewat build mesin Amber, bukan di HP.
++        if (fileName.startsWith(NATIVE_PREFIX)) {
++            val native = fileName.removePrefix(NATIVE_PREFIX)
++            if (!HorizonContent.plainName(native) || !native.endsWith(NATIVE_EXTENSION)) throw IOException(MSG_NATIVE_TOGGLE)
++            val file = File(File(HorizonContent.gameHome(home), NATIVE_FOLDER), native)
++            val id = readNativeManifest(file)?.id
++            if (id == null || id !in RustCompile.activeMods(home)) throw IOException(MSG_NATIVE_TOGGLE)
++            writeEnabled(HorizonContent.gameHome(home), id, on)
++            return
++        }
+         val id = idOf(home, fileName) ?: throw IOException(MSG_NOT_FOUND)
+         if (on && home.name == StarlingEngine.HOME_DIR && hasWasm(home, fileName)) throw IOException(MSG_WASM_GONE)
+         writeEnabled(HorizonContent.gameHome(home), id, on)
+@@ -296,7 +310,16 @@ object HorizonMods {
+             val native = fileName.removePrefix(NATIVE_PREFIX)
+             if (!HorizonContent.plainName(native) || !native.endsWith(NATIVE_EXTENSION)) return false
+             val target = File(File(HorizonContent.gameHome(home), NATIVE_FOLDER), native)
+-            return target.isFile && target.delete()
++            // Mod yang sudah di pustaka hasil Compile dimatikan dulu: tanpa berkasnya tidak ada lagi saklar untuknya.
++            val id = if (target.isFile) readNativeManifest(target)?.id else null
++            val removed = target.isFile && target.delete()
++            if (removed && id != null && id in RustCompile.activeMods(home)) {
++                try {
++                    writeEnabled(HorizonContent.gameHome(home), id, false)
++                } catch (_: IOException) {
++                }
++            }
++            return removed
+         }
+         if (fileName.startsWith(BUILTIN) || !HorizonContent.plainName(fileName) || !fileName.endsWith(EXTENSION)) {
+             return false
+@@ -515,11 +538,13 @@ object HorizonMods {
+             val manifest = inspectNative(staged, name)
+             // Mod ini sudah dikompilasi ke dalam mesin (folder community-mods/): berkasnya tidak perlu disimpan, cukup
+             // dihidupkan. Versi yang jalan adalah versi yang ada di dalam mesin, bukan isi berkas yang diimpor.
+-            if (manifest.id in compiled) {
++            // Bila berkas mod itu sudah pernah disimpan (mod pemain yang dikompilasi lewat layanan Compile), berkas baru
++            // menggantikannya supaya Compile berikutnya membawa versi terbaru.
++            val dir = File(HorizonContent.gameHome(home), NATIVE_FOLDER)
++            if (manifest.id in compiled && !File(dir, manifest.id + NATIVE_EXTENSION).isFile) {
+                 writeEnabled(HorizonContent.gameHome(home), manifest.id, true)
+                 return Result.success(manifest.id)
+             }
+-            val dir = File(HorizonContent.gameHome(home), NATIVE_FOLDER)
+             if (!dir.isDirectory && !dir.mkdirs()) throw IOException(HorizonContent.MSG_SAVE)
+             val dest = File(dir, manifest.id + NATIVE_EXTENSION)
+             if (!HorizonContent.plainName(dest.name)) throw IOException(HorizonContent.MSG_NAME)
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustCompile.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustCompile.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..3d9df80f0fbd4770dd2e15f98f99fd0f2d5d39e3
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustCompile.kt
+@@ -0,0 +1,206 @@
++package com.israadev.nuxlauncher.core.horizon
++
++import android.content.Context
++import com.israadev.nuxlauncher.core.crash.LauncherLog
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.flow.MutableStateFlow
++import kotlinx.coroutines.flow.StateFlow
++import kotlinx.coroutines.launch
++import java.io.File
++import java.io.IOException
++import java.util.concurrent.CancellationException
++
++/**
++ * Compile mod native Rust lewat layanan GitHub (compile-service/README.md): mod `.hnmod` yang diimpor pemain dikirim ke
++ * gateway, GitHub Actions membangun mesin Amber yang sama + mod itu, dan pustakanya dipasang di `native/` (dipilih lewat
++ * `native/current`) supaya game memuatnya menggantikan pustaka bawaan APK. Tanpa alamat layanan di
++ * `assets/compile-service.txt` fitur ini tidak tampil.
++ *
++ * Pekerjaan berjalan di cakupan proses, bukan di layar: pemain boleh pindah layar. Mengulang Compile untuk mod yang sama
++ * menyambung ke pekerjaan yang sama di server (id-nya hash isi mod), jadi tidak ada yang perlu disimpan.
++ */
++internal object RustCompile {
++    /** Nama pustaka di folder build; dibaca NativeMods.java milik mesin. */
++    const val LIBRARY = "libhorizon_android.so"
++
++    /** Penanda build milik layanan ini (isinya id pekerjaan): build lain di native/ adalah sisa mesin lama dan dibuang. */
++    const val MARKER = "amber-compile"
++
++    private const val SERVICE_ASSET = "compile-service.txt"
++    private const val ENGINE_ASSET = "rust-engine-id.txt"
++    private const val TAG = "RustCompile"
++
++    sealed interface State {
++        object Idle : State
++        class Working(val step: RustCompileClient.Step) : State
++        class Done(val mods: List<String>) : State
++        class Failed(val message: String) : State
++    }
++
++    class Active(val job: String, val mods: List<String>)
++
++    private val _state = MutableStateFlow<State>(State.Idle)
++    val state: StateFlow<State> = _state
++
++    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
++
++    @Volatile
++    private var running: Job? = null
++
++    @Volatile
++    private var cancelRequested = false
++
++    /** Alamat gateway dari aset, atau null bila belum diisi (fitur mati). Hanya https. */
++    fun serviceUrl(context: Context): String? = try {
++        context.applicationContext.assets.open(SERVICE_ASSET).use { it.readBytes().toString(Charsets.UTF_8) }
++            .lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() && !it.startsWith("#") }
++            ?.takeIf { it.startsWith("https://") && it.length < 300 && ' ' !in it }
++            ?.trimEnd('/')
++    } catch (_: IOException) {
++        null
++    }
++
++    /** Id mesin di APK ini (assets/rust-engine-id.txt, ditulis scripts/fetch-horizon-engine.sh), null bila tidak ada. */
++    fun engineId(context: Context): String? = try {
++        context.applicationContext.assets.open(ENGINE_ASSET).use { it.readBytes().toString(Charsets.UTF_8) }.trim()
++            .takeIf { Regex("[0-9a-f]{12}-[a-z0-9]{1,20}-[0-9a-f]{8}").matches(it) }
++    } catch (_: IOException) {
++        null
++    }
++
++    fun available(context: Context): Boolean = serviceUrl(context) != null && engineId(context) != null
++
++    private fun nativeDir(context: Context): File = File(StarlingEngine.engineHome(context), "native")
++
++    private fun versionName(context: Context): String? = try {
++        context.packageManager.getPackageInfo(context.packageName, 0).versionName
++    } catch (_: Exception) {
++        null
++    }
++
++    private fun stamp(context: Context): String? = try {
++        context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime.toString()
++    } catch (_: Exception) {
++        null
++    }
++
++    private fun read(file: File): String? = try {
++        file.readText().trim().ifEmpty { null }
++    } catch (_: Exception) {
++        null
++    }
++
++    /** Mod `.hnmod` yang diimpor pemain (semuanya ikut dikirim: tiap compile membangun mesin dari awal). */
++    fun nativeFiles(home: File): List<File> =
++        (File(HorizonContent.gameHome(home), HorizonMods.NATIVE_FOLDER).listFiles() ?: emptyArray())
++            .filter { it.isFile && !it.name.startsWith(".") && it.name.endsWith(HorizonMods.NATIVE_EXTENSION) }
++            .sortedBy { it.name }
++
++    /**
++     * Build layanan yang sedang dipilih (`native/current`), dibaca dari berkas saja. null bila tidak ada, bukan milik
++     * layanan ini, atau rusak. Kecocokan dengan APK ini diurus [reconcile].
++     */
++    fun active(home: File): Active? {
++        val dir = File(home, "native")
++        val key = read(File(dir, "current")) ?: return null
++        if (key.contains('/') || key.startsWith(".")) return null
++        val build = File(dir, key)
++        val job = read(File(build, MARKER)) ?: return null
++        if (!File(build, LIBRARY).isFile) return null
++        val mods = try {
++            val array = org.json.JSONObject(File(build, "build.json").readText()).optJSONArray("mods") ?: return null
++            (0 until array.length()).mapNotNull { array.optJSONObject(it)?.optString("id")?.takeIf { id -> id.isNotEmpty() } }
++        } catch (_: Exception) {
++            return null
++        }
++        return Active(job, mods)
++    }
++
++    fun activeMods(home: File): Set<String> = active(home)?.mods?.toSet() ?: emptySet()
++
++    /**
++     * Menyamakan native/ dengan kenyataan, dipanggil sebelum game dibuka dan sebelum daftar mod dibuat. Pilihan dari
++     * mesin sebelumnya (bukan milik layanan ini) dilepas seperti dulu, supaya yang jalan pustaka bawaan APK. Build
++     * layanan yang dibuat untuk APK lain (versi, pemasangan, atau mesin berbeda) tidak akan dimuat game, jadi dibuang
++     * sekalian: pemain tinggal compile lagi.
++     */
++    fun reconcile(context: Context) {
++        try {
++            val dir = nativeDir(context)
++            val key = read(File(dir, "current")) ?: return
++            val build = File(dir, key)
++            val ours = !key.contains('/') && !key.startsWith(".") && File(build, MARKER).isFile
++            val valid = ours && File(build, LIBRARY).isFile &&
++                read(File(build, "for")) == versionName(context) &&
++                read(File(build, "apk")) == stamp(context) &&
++                read(File(build, "engine")) == engineId(context)
++            if (valid) return
++            File(dir, "current").delete()
++            if (ours) build.deleteRecursively()
++        } catch (e: Exception) {
++            LauncherLog.w(TAG, "Merapikan native/ gagal: ${e.message}", e)
++        }
++    }
++
++    /** Kembali ke pustaka bawaan APK: build hasil compile dibuang. */
++    fun clear(context: Context) {
++        try {
++            val dir = nativeDir(context)
++            val key = read(File(dir, "current"))
++            File(dir, "current").delete()
++            dir.listFiles()?.forEach { if (it.isDirectory && it.name.startsWith(RustCompileClient.KEY_PREFIX)) it.deleteRecursively() }
++            if (key != null) LauncherLog.i(TAG, "Pustaka hasil compile dibuang ($key)")
++        } catch (e: Exception) {
++            LauncherLog.w(TAG, "Membuang pustaka hasil compile gagal: ${e.message}", e)
++        }
++    }
++
++    /** Mulai compile semua mod `.hnmod` yang diimpor. Tidak berbuat apa-apa bila sudah berjalan. */
++    @Synchronized
++    fun start(context: Context) {
++        if (_state.value is State.Working) return
++        val app = context.applicationContext
++        val url = serviceUrl(app)
++        val engine = engineId(app)
++        val version = versionName(app)
++        val stampValue = stamp(app)
++        if (url == null || engine == null || version == null || stampValue == null) {
++            _state.value = State.Failed("Layanan compile belum diaktifkan di aplikasi ini.")
++            return
++        }
++        val home = StarlingEngine.engineHome(app)
++        val files = nativeFiles(home)
++        cancelRequested = false
++        _state.value = State.Working(RustCompileClient.Step.Upload)
++        running = scope.launch {
++            val client = RustCompileClient(url, engine, nativeDir(app), version, stampValue)
++            _state.value = try {
++                val built = client.run(files, { step -> _state.value = State.Working(step) }, { cancelRequested })
++                StarlingEngine.compiledNativeModsChanged()
++                LauncherLog.i(TAG, "Compile selesai: job ${built.job}, mod: ${built.mods.joinToString(",")}")
++                State.Done(built.mods)
++            } catch (_: CancellationException) {
++                State.Idle
++            } catch (e: RustCompileClient.Failure) {
++                LauncherLog.w(TAG, "Compile gagal: ${e.message}", e)
++                State.Failed(e.message ?: "Compile gagal.")
++            } catch (e: Exception) {
++                LauncherLog.w(TAG, "Compile gagal: ${e.message}", e)
++                State.Failed("Compile gagal: ${e.message ?: e.javaClass.simpleName}")
++            }
++        }
++    }
++
++    /** Berhenti menunggu. Pekerjaan di server jalan terus; mengulang Compile menyambung ke yang sama. */
++    fun cancel() {
++        cancelRequested = true
++    }
++
++    /** Menutup kartu hasil (Selesai atau Gagal) setelah pemain membacanya. */
++    fun dismiss() {
++        if (_state.value is State.Done || _state.value is State.Failed) _state.value = State.Idle
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustCompileClient.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustCompileClient.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..efa11b7131bc06151a654a937171d37aa18f35d9
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustCompileClient.kt
+@@ -0,0 +1,297 @@
++package com.israadev.nuxlauncher.core.horizon
++
++import org.json.JSONArray
++import org.json.JSONObject
++import java.io.ByteArrayOutputStream
++import java.io.File
++import java.io.IOException
++import java.net.HttpURLConnection
++import java.net.URL
++import java.security.MessageDigest
++import java.util.concurrent.CancellationException
++
++/**
++ * Klien layanan "Compile mod Rust" (compile-service/README.md): mengunggah mod `.hnmod`, menunggu GitHub Actions membangun
++ * mesin Amber + mod itu, mengunduh pustakanya, lalu memasangnya di `native/` supaya dimuat game menggantikan pustaka bawaan
++ * APK (NativeMods.java di mesin: `native/current` memilih folder build, `for` = versionName, `apk` = stamp pemasangan).
++ *
++ * Murni Java/Kotlin standar (tanpa Android), supaya bisa diuji di JVM. Memblokir: panggil dari thread latar.
++ */
++internal class RustCompileClient(
++    base: String,
++    private val engine: String,
++    private val nativeDir: File,
++    private val version: String,
++    private val stamp: String,
++    private val pollMs: Long = POLL_MS,
++    private val maxWaitMs: Long = MAX_WAIT_MS,
++) {
++    /** Kegagalan yang pesannya layak ditampilkan ke pemain (bahasa Indonesia). */
++    class Failure(message: String) : Exception(message)
++
++    /** Tahap yang sedang jalan, untuk teks kemajuan. */
++    sealed interface Step {
++        object Upload : Step
++        object Queued : Step
++        data class Building(val minutes: Int) : Step
++        data class Download(val percent: Int) : Step
++        object Install : Step
++    }
++
++    class Built(val job: String, val mods: List<String>)
++
++    private val base = base.trimEnd('/')
++
++    fun run(bundles: List<File>, onStep: (Step) -> Unit, cancelled: () -> Boolean): Built {
++        val body = bundlesBody(bundles)
++        onStep(Step.Upload)
++        var job = parseJob(
++            request("POST", "/v1/build?engine=$engine", body)
++        )
++        val started = System.currentTimeMillis()
++        var errors = 0
++        while (job.state == "queued" || job.state == "building") {
++            if (cancelled()) throw CancellationException()
++            onStep(if (job.state == "queued") Step.Queued else Step.Building(((job.seconds ?: 0) / 60).toInt()))
++            if (System.currentTimeMillis() - started > maxWaitMs) throw Failure("Terlalu lama menunggu. Coba lagi nanti.")
++            sleep(pollMs, cancelled)
++            try {
++                job = parseJob(request("GET", "/v1/job/${job.id}", null))
++                errors = 0
++            } catch (e: IOException) {
++                if (++errors >= MAX_POLL_ERRORS) throw Failure("Koneksi ke layanan compile terputus.")
++            }
++        }
++        if (job.state != "done") throw Failure(job.error ?: "Compile gagal.")
++        val sha = job.sha256 ?: throw Failure("Jawaban server tidak lengkap.")
++        val size = job.size ?: throw Failure("Jawaban server tidak lengkap.")
++        val mods = job.mods.ifEmpty { throw Failure("Jawaban server tidak lengkap.") }
++        download(job.id, sha, size, mods, onStep, cancelled)
++        return Built(job.id, mods)
++    }
++
++    // ------------------------------------------------------------------------------------------
++    // Permintaan
++    // ------------------------------------------------------------------------------------------
++
++    private class Job(
++        val id: String,
++        val state: String,
++        val error: String?,
++        val sha256: String?,
++        val size: Long?,
++        val mods: List<String>,
++        val seconds: Long?,
++    )
++
++    private fun parseJob(json: JSONObject): Job {
++        val id = json.optString("job")
++        if (!JOB_ID.matches(id)) throw Failure(json.optString("error").ifBlank { "Jawaban server tidak dikenal." })
++        val mods = ArrayList<String>()
++        json.optJSONObject("build")?.optJSONArray("mods")?.let { arr ->
++            for (i in 0 until arr.length()) {
++                val m = arr.optString(i)
++                if (MOD_ID.matches(m)) mods.add(m)
++            }
++        }
++        return Job(
++            id = id,
++            state = json.optString("state"),
++            error = json.optString("error").ifBlank { null },
++            sha256 = json.optString("sha256").ifBlank { null }?.lowercase(),
++            size = if (json.has("size")) json.optLong("size") else null,
++            mods = mods,
++            seconds = if (json.has("seconds")) json.optLong("seconds") else null,
++        )
++    }
++
++    /** Permintaan JSON ke gateway. Jawaban galat (4xx/5xx) yang punya `error` menjadi [Failure] dengan pesan itu. */
++    private fun request(method: String, path: String, body: ByteArray?): JSONObject {
++        val conn = open(path)
++        try {
++            conn.requestMethod = method
++            if (body != null) {
++                conn.doOutput = true
++                conn.setFixedLengthStreamingMode(body.size)
++                conn.setRequestProperty("Content-Type", "application/octet-stream")
++                conn.outputStream.use { it.write(body) }
++            }
++            val code = conn.responseCode
++            val text = (if (code < 400) conn.inputStream else conn.errorStream)?.use { it.readBytes().toString(Charsets.UTF_8) }.orEmpty()
++            val json = try {
++                JSONObject(text)
++            } catch (_: Exception) {
++                if (code >= 500) throw IOException("HTTP $code")
++                throw Failure("Layanan compile menjawab dengan format yang tidak dikenal (HTTP $code).")
++            }
++            // Gagal yang sudah berupa pekerjaan (mis. 502 dengan state failed) dibaca sebagai pekerjaan.
++            if (code >= 400 && !JOB_ID.matches(json.optString("job"))) {
++                val message = json.optString("error")
++                if (code >= 500 && message.isBlank()) throw IOException("HTTP $code")
++                throw Failure(message.ifBlank { "Layanan compile menolak permintaan (HTTP $code)." })
++            }
++            return json
++        } finally {
++            conn.disconnect()
++        }
++    }
++
++    private fun open(path: String): HttpURLConnection {
++        val conn = URL(base + path).openConnection() as HttpURLConnection
++        conn.connectTimeout = 20_000
++        conn.readTimeout = 40_000
++        conn.setRequestProperty("User-Agent", "AmberLauncher")
++        conn.setRequestProperty("Accept", "application/json")
++        return conn
++    }
++
++    // ------------------------------------------------------------------------------------------
++    // Unduh dan pasang
++    // ------------------------------------------------------------------------------------------
++
++    private fun download(job: String, sha: String, size: Long, mods: List<String>, onStep: (Step) -> Unit, cancelled: () -> Boolean) {
++        if (!SHA256.matches(sha) || size < MIN_LIB_BYTES || size > MAX_LIB_BYTES) throw Failure("Jawaban server tidak masuk akal.")
++        val key = KEY_PREFIX + job.take(12)
++        if (!nativeDir.isDirectory && !nativeDir.mkdirs()) throw Failure("Tidak bisa menyiapkan folder mesin.")
++        val part = File(nativeDir, ".$key.part")
++        part.delete()
++        try {
++            val conn = open("/v1/job/$job/lib")
++            val digest = MessageDigest.getInstance("SHA-256")
++            var got = 0L
++            try {
++                conn.connectTimeout = 30_000
++                conn.readTimeout = 60_000
++                if (conn.responseCode != 200) throw IOException("HTTP ${conn.responseCode}")
++                conn.inputStream.use { input ->
++                    part.outputStream().use { output ->
++                        val buffer = ByteArray(64 * 1024)
++                        var lastPercent = -1
++                        while (true) {
++                            if (cancelled()) throw CancellationException()
++                            val n = input.read(buffer)
++                            if (n < 0) break
++                            got += n
++                            if (got > size) throw Failure("Pustaka yang diunduh lebih besar dari yang dijanjikan.")
++                            digest.update(buffer, 0, n)
++                            output.write(buffer, 0, n)
++                            val percent = (got * 100 / size).toInt()
++                            if (percent != lastPercent) {
++                                lastPercent = percent
++                                onStep(Step.Download(percent))
++                            }
++                        }
++                    }
++                }
++            } finally {
++                conn.disconnect()
++            }
++            if (got != size) throw Failure("Unduhan pustaka terpotong. Coba lagi.")
++            val actual = digest.digest().joinToString("") { "%02x".format(it) }
++            if (actual != sha) throw Failure("Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.")
++            if (!isArm64Elf(part)) throw Failure("Pustaka yang diunduh bukan pustaka arm64 yang sah.")
++            onStep(Step.Install)
++            install(part, key, job, sha, mods)
++        } catch (e: IOException) {
++            throw Failure("Unduhan pustaka gagal: ${e.message ?: "koneksi terputus"}")
++        } finally {
++            part.delete()
++        }
++    }
++
++    /** Menyusun native/<key>/ seperti yang dibaca NativeMods.chosen(), lalu memilihnya lewat native/current. */
++    private fun install(lib: File, key: String, job: String, sha: String, mods: List<String>) {
++        val target = File(nativeDir, key)
++        target.deleteRecursively()
++        if (!target.mkdirs()) throw IOException("tidak bisa membuat folder build")
++        try {
++            if (!lib.renameTo(File(target, RustCompile.LIBRARY))) {
++                lib.copyTo(File(target, RustCompile.LIBRARY), overwrite = true)
++            }
++            File(target, "for").writeText(version)
++            File(target, "apk").writeText(stamp)
++            File(target, "engine").writeText(engine)
++            File(target, RustCompile.MARKER).writeText(job)
++            val modArray = JSONArray()
++            for (m in mods) modArray.put(JSONObject().put("id", m))
++            File(target, "build.json").writeText(
++                JSONObject()
++                    .put("job", job).put("engine", engine).put("sha256", sha)
++                    .put("built", System.currentTimeMillis() / 1000).put("mods", modArray).toString()
++            )
++            // Build layanan lain yang lebih lama dibuang; yang baru dipilih paling akhir.
++            nativeDir.listFiles()?.forEach {
++                if (it.isDirectory && it.name.startsWith(KEY_PREFIX) && it.name != key) it.deleteRecursively()
++            }
++            File(nativeDir, "starts").delete()
++            File(nativeDir, "notice").delete()
++            File(nativeDir, "current").writeText(key)
++        } catch (e: IOException) {
++            target.deleteRecursively()
++            throw e
++        }
++    }
++
++    // ------------------------------------------------------------------------------------------
++    // Bantuan
++    // ------------------------------------------------------------------------------------------
++
++    private fun sleep(ms: Long, cancelled: () -> Boolean) {
++        var left = ms
++        while (left > 0) {
++            if (cancelled()) throw CancellationException()
++            val step = minOf(left, 250L)
++            try {
++                Thread.sleep(step)
++            } catch (_: InterruptedException) {
++                throw CancellationException()
++            }
++            left -= step
++        }
++    }
++
++    companion object {
++        const val POLL_MS = 15_000L
++        const val MAX_WAIT_MS = 125L * 60_000L
++        private const val MAX_POLL_ERRORS = 6
++        private const val MAX_BUNDLES = 8
++        private const val MAX_BODY = 8 * 1024 * 1024
++        private const val MIN_LIB_BYTES = 1024L
++        private const val MAX_LIB_BYTES = 400L * 1024 * 1024
++        const val KEY_PREFIX = "svc-"
++        private val JOB_ID = Regex("[0-9a-f]{24}")
++        private val MOD_ID = Regex("[a-z0-9_]{1,64}")
++        private val SHA256 = Regex("[0-9a-f]{64}")
++
++        /** Badan permintaan: tiap bundel didahului panjangnya (u32 besar); sama dengan yang dibaca gateway. */
++        fun bundlesBody(files: List<File>): ByteArray {
++            if (files.isEmpty()) throw Failure("Tidak ada mod .hnmod untuk dikompilasi.")
++            if (files.size > MAX_BUNDLES) throw Failure("Paling banyak $MAX_BUNDLES mod sekali compile.")
++            val out = ByteArrayOutputStream()
++            for (file in files) {
++                val bytes = file.readBytes()
++                if (bytes.size < 30 || bytes[0] != 0x50.toByte() || bytes[1] != 0x4b.toByte()) {
++                    throw Failure("${file.name} bukan berkas .hnmod yang sah.")
++                }
++                out.write(
++                    byteArrayOf(
++                        (bytes.size ushr 24).toByte(), (bytes.size ushr 16).toByte(),
++                        (bytes.size ushr 8).toByte(), bytes.size.toByte()
++                    )
++                )
++                out.write(bytes)
++                if (out.size() > MAX_BODY) throw Failure("Mod terlalu besar (maksimal 8 MB bersama-sama).")
++            }
++            return out.toByteArray()
++        }
++
++        /** ELF 64-bit little-endian untuk arm64 (e_machine 0xB7). */
++        fun isArm64Elf(file: File): Boolean {
++            val head = ByteArray(20)
++            val read = file.inputStream().use { it.read(head) }
++            return read == 20 && head[0] == 0x7f.toByte() && head[1] == 'E'.code.toByte() && head[2] == 'L'.code.toByte() &&
++                head[3] == 'F'.code.toByte() && head[4] == 2.toByte() && head[5] == 1.toByte() &&
++                head[18] == 0xb7.toByte() && head[19] == 0.toByte()
++        }
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt
+index f955cd1d1eb40618d46b7f3fc6bfbe1a067448d1..d5a5423c6de14cc09960e20f2c74930a68789585 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/StarlingEngine.kt
+@@ -200,6 +200,11 @@ object StarlingEngine {
+      * boleh tampil sebagai saklar yang tidak berbuat apa-apa.
+      */
+     fun compiledNativeMods(context: Context): Set<String> {
++        // Pustaka hasil Compile (layanan GitHub) menggantikan pustaka APK dan memuat semua mod bawaan ditambah mod pemain:
++        // daftarnya yang berlaku selama build itu dipilih.
++        RustCompile.reconcile(context)
++        val built = RustCompile.activeMods(engineHome(context))
++        if (built.isNotEmpty()) return built
+         compiledNative?.let { return it }
+         val ids = try {
+             context.applicationContext.assets.open(COMPILED_NATIVE_ASSET).use { it.readBytes().toString(Charsets.UTF_8) }
+@@ -213,16 +218,19 @@ object StarlingEngine {
+         return ids
+     }
+ 
++    /** Dipanggil setelah Compile memasang pustaka baru: daftar mod yang berlaku dibaca ulang. */
++    fun compiledNativeModsChanged() {
++        compiledNative = null
++    }
++
+     /**
+      * Mesin milik Amber tidak memuat pustaka game dari server pembangun pihak ketiga (Compile di dalam game, sekarang
+-     * dimatikan oleh patch amber7): sisa pilihan dari mesin sebelumnya dibuang supaya yang jalan selalu pustaka bawaan
+-     * APK, yang memuat mod native hasil build Amber.
++     * dimatikan oleh patch amber7): sisa pilihan dari mesin sebelumnya dibuang supaya yang jalan pustaka bawaan APK
++     * (yang memuat mod native hasil build Amber) atau hasil Compile milik Amber sendiri ([RustCompile]) yang cocok
++     * dengan APK ini.
+      */
+     private fun dropForeignGameLibrary(context: Context) {
+-        try {
+-            File(engineHome(context), "native/current").delete()
+-        } catch (_: Exception) {
+-        }
++        RustCompile.reconcile(context)
+     }
+ 
+     /** Nama pemain offline untuk mesin: 1 sampai 16 huruf, angka, atau garis bawah (aturan akun offline Starling). */
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
+index 9e73738031358968e0c8b9f71c9d172feb284f12..0aab59c96cd5c176078efd408a5d09c7dc876fd5 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
+@@ -980,6 +980,10 @@ fun ModsScreen(
+                 if (rustInstance) {
+                     RustNotice(type = activeType, horizon = rustHorizon, starling = starlingInstance)
+                 }
++                // Compile mod native lewat layanan GitHub (hanya tampil bila alamat layanannya diisi di aplikasi).
++                if (rustMods && starlingInstance && mainMode == "installed") {
++                    RustCompileCard(refreshKey = installedItems, onChanged = { reloadInstalled() })
++                }
+ 
+                 // =====================================================================
+                 // DAFTAR
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/RustCompileCard.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/RustCompileCard.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b583edb5f341c8bf413ef048e531bd90bf3da1c
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/RustCompileCard.kt
+@@ -0,0 +1,144 @@
++package com.israadev.nuxlauncher.ui.screens
++
++import androidx.compose.foundation.background
++import androidx.compose.foundation.border
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.Spacer
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.collectAsState
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.remember
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import com.israadev.nuxlauncher.core.horizon.RustCompile
++import com.israadev.nuxlauncher.core.horizon.RustCompileClient
++import com.israadev.nuxlauncher.core.horizon.StarlingEngine
++import com.israadev.nuxlauncher.ui.components.AmberButton
++import com.israadev.nuxlauncher.ui.components.AmberButtonStyle
++import com.israadev.nuxlauncher.ui.i18n.Text
++import com.israadev.nuxlauncher.ui.i18n.Tr
++import com.israadev.nuxlauncher.ui.theme.AmberUi
++
++/**
++ * Kartu "Compile mod Rust" di layar Mod untuk instance Rust: mod `.hnmod` yang diimpor dikompilasi ke dalam mesin lewat
++ * layanan GitHub (compile-service/README.md). Tidak tampil bila alamat layanan belum diisi di aplikasi.
++ *
++ * [refreshKey] berubah tiap daftar Terpasang dimuat ulang (mod diimpor atau dihapus); [onChanged] dipanggil setelah
++ * Compile selesai atau mesin hasil compile dibuang, supaya daftar dimuat ulang.
++ */
++@Composable
++fun RustCompileCard(refreshKey: Any?, onChanged: () -> Unit) {
++    val context = LocalContext.current
++    if (!remember { RustCompile.available(context) }) return
++    val state by RustCompile.state.collectAsState()
++    val home = remember { StarlingEngine.engineHome(context) }
++    // Diperbarui saat daftar dimuat ulang atau status compile berubah.
++    val files = remember(refreshKey, state) { RustCompile.nativeFiles(home) }
++    val active = remember(refreshKey, state) { RustCompile.active(home) }
++
++    LaunchedEffect(state) {
++        if (state is RustCompile.State.Done) onChanged()
++    }
++
++    val shape = RoundedCornerShape(16.dp)
++    Column(
++        modifier = Modifier
++            .fillMaxWidth()
++            .padding(bottom = 10.dp)
++            .clip(shape)
++            .background(AmberUi.Surface, shape)
++            .border(1.dp, AmberUi.Outline, shape)
++            .padding(horizontal = 14.dp, vertical = 12.dp)
++    ) {
++        Text(
++            text = "Compile mod Rust",
++            color = AmberUi.Text,
++            fontSize = 14.sp,
++            fontWeight = FontWeight.Bold
++        )
++        Spacer(modifier = Modifier.height(4.dp))
++        when (val s = state) {
++            is RustCompile.State.Working -> {
++                Body(stepText(s.step))
++                Spacer(modifier = Modifier.height(10.dp))
++                AmberButton(text = "Berhenti menunggu", onClick = { RustCompile.cancel() }, style = AmberButtonStyle.Ghost)
++            }
++            is RustCompile.State.Done -> {
++                Body("Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.")
++                Spacer(modifier = Modifier.height(10.dp))
++                AmberButton(text = "Oke", onClick = { RustCompile.dismiss() })
++            }
++            is RustCompile.State.Failed -> {
++                Text(text = s.message, color = AmberUi.Danger, fontSize = 12.sp, lineHeight = 17.sp)
++                Spacer(modifier = Modifier.height(10.dp))
++                AmberButton(text = "Oke", onClick = { RustCompile.dismiss() }, style = AmberButtonStyle.Ghost)
++            }
++            RustCompile.State.Idle -> {
++                if (files.isEmpty()) {
++                    Body(
++                        "Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. " +
++                            "Impor mod .hnmod di atas, lalu kompilasi di sini."
++                    )
++                } else {
++                    Body(
++                        Tr.t("Mod yang akan dikompilasi: {0}").replace("{0}", files.joinToString(", ") { it.name.removeSuffix(".hnmod") })
++                    )
++                    Spacer(modifier = Modifier.height(4.dp))
++                    Body(
++                        "Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. " +
++                            "Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game."
++                    )
++                }
++                if (active != null) {
++                    Spacer(modifier = Modifier.height(4.dp))
++                    Body(Tr.t("Mesin hasil compile aktif ({0} mod di dalamnya).").replace("{0}", active.mods.size.toString()))
++                }
++                Spacer(modifier = Modifier.height(10.dp))
++                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
++                    if (files.isNotEmpty()) {
++                        AmberButton(
++                            text = if (active != null) "Compile ulang" else "Compile",
++                            onClick = { RustCompile.start(context) }
++                        )
++                    }
++                    if (active != null) {
++                        AmberButton(
++                            text = "Pakai mesin bawaan",
++                            onClick = {
++                                RustCompile.clear(context)
++                                StarlingEngine.compiledNativeModsChanged()
++                                onChanged()
++                            },
++                            style = AmberButtonStyle.Ghost
++                        )
++                    }
++                }
++            }
++        }
++    }
++}
++
++@Composable
++private fun Body(text: String) {
++    Text(text = text, color = AmberUi.TextDim, fontSize = 12.sp, lineHeight = 17.sp)
++}
++
++private fun stepText(step: RustCompileClient.Step): String = when (step) {
++    RustCompileClient.Step.Upload -> Tr.t("Mengunggah mod...")
++    RustCompileClient.Step.Queued -> Tr.t("Menunggu giliran di GitHub...")
++    is RustCompileClient.Step.Building -> Tr.t("Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.")
++        .replace("{0}", step.minutes.toString())
++    is RustCompileClient.Step.Download -> Tr.t("Mengunduh mesin hasil compile... {0}%").replace("{0}", step.percent.toString())
++    RustCompileClient.Step.Install -> Tr.t("Memasang...")
++}
+diff --git a/changelog/entries/20261214-compile-mod-rust.txt b/changelog/entries/20261214-compile-mod-rust.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..71dedbc8567766181a02b446749c11040160031c
+--- /dev/null
++++ b/changelog/entries/20261214-compile-mod-rust.txt
+@@ -0,0 +1,33 @@
++# judul: Compile mod Rust lewat GitHub, langsung dari HP
++[id]
+++ Di tab Rust > Mod, kini ada Compile mod Rust. Impor mod .hnmod, tekan Compile, dan mesin Rust beserta modmu dibangun gratis di GitHub lalu dipasang otomatis. Tidak perlu komputer.
++~ Pembangunan bisa 30 menit sampai 2 jam dan boleh ditinggal. Mod dan lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya.
++~ Hanya mod native Rust (.hnmod) yang bisa dikompilasi, bukan mod Java dari Modrinth. Setelah update aplikasi, kompilasi ulang modmu.
++[en]
+++ In Rust > Mods there is now Compile Rust mod. Import a .hnmod, tap Compile, and the Rust engine with your mods is built for free on GitHub and installed automatically. No computer needed.
++~ A build can take 30 minutes to 2 hours and you can leave it running. The mods and their logs are public on GitHub, so only send mods you trust.
++~ Only native Rust mods (.hnmod) can be compiled, not Java mods from Modrinth. After an app update, compile your mods again.
++[es]
+++ En Rust > Mods ahora hay Compilar mod de Rust. Importa un .hnmod, toca Compilar y el motor Rust con tus mods se compila gratis en GitHub y se instala solo. No necesitas computadora.
++~ Una compilación puede tardar de 30 minutos a 2 horas y puedes dejarla en segundo plano. Los mods y sus registros son públicos en GitHub, así que envía solo mods de confianza.
++~ Solo se pueden compilar mods nativos de Rust (.hnmod), no mods de Java de Modrinth. Tras actualizar la app, vuelve a compilar tus mods.
++[fil]
+++ Sa Rust > Mods ay mayroon nang Compile Rust mod. Mag-import ng .hnmod, pindutin ang Compile, at ang Rust engine kasama ng mga mod mo ay libreng bubuuin sa GitHub at awtomatikong i-i-install. Hindi kailangan ng computer.
++~ Puwedeng umabot ng 30 minuto hanggang 2 oras ang build at puwede mo itong iwan. Pampubliko sa GitHub ang mga mod at ang mga log nito, kaya magpadala lang ng mod na pinagkakatiwalaan mo.
++~ Mga native Rust mod (.hnmod) lang ang puwedeng i-compile, hindi ang mga Java mod mula sa Modrinth. Pagkatapos ng update ng app, i-compile ulit ang mga mod mo.
++[pt]
+++ Em Rust > Mods agora há Compilar mod do Rust. Importe um .hnmod, toque em Compilar e o motor Rust com seus mods é compilado de graça no GitHub e instalado automaticamente. Sem precisar de computador.
++~ Uma compilação pode levar de 30 minutos a 2 horas e pode ficar em segundo plano. Os mods e os logs deles são públicos no GitHub, então envie só mods em que você confia.
++~ Só mods nativos de Rust (.hnmod) podem ser compilados, não mods Java do Modrinth. Depois de atualizar o app, compile seus mods de novo.
++[th]
+++ ที่ Rust > ม็อด มีคอมไพล์ม็อด Rust แล้ว นำเข้าไฟล์ .hnmod แตะคอมไพล์ แล้วเอนจิน Rust พร้อมม็อดของคุณจะถูกสร้างบน GitHub ฟรีและติดตั้งให้อัตโนมัติ ไม่ต้องใช้คอมพิวเตอร์
++~ การสร้างอาจใช้เวลา 30 นาทีถึง 2 ชั่วโมง และปล่อยทิ้งไว้ได้ ม็อดและบันทึกของมันเป็นสาธารณะบน GitHub ส่งเฉพาะม็อดที่คุณไว้ใจ
++~ คอมไพล์ได้เฉพาะม็อดเนทีฟ Rust (.hnmod) ไม่ใช่ม็อด Java จาก Modrinth หลังอัปเดตแอปให้คอมไพล์ม็อดใหม่อีกครั้ง
++[vi]
+++ Trong Rust > Mod giờ có Biên dịch mod Rust. Nhập một file .hnmod, nhấn Biên dịch, và engine Rust cùng mod của bạn sẽ được dựng miễn phí trên GitHub rồi tự cài đặt. Không cần máy tính.
++~ Một lần dựng có thể mất từ 30 phút đến 2 giờ và bạn có thể để đó. Mod và nhật ký của chúng công khai trên GitHub, nên chỉ gửi mod bạn tin tưởng.
++~ Chỉ biên dịch được mod native Rust (.hnmod), không phải mod Java từ Modrinth. Sau khi cập nhật ứng dụng, hãy biên dịch lại mod của bạn.
++[zh]
+++ Rust > 模组 中新增了“编译 Rust 模组”。导入 .hnmod，点击“编译”，包含你模组的 Rust 引擎就会在 GitHub 上免费构建并自动安装，不需要电脑。
++~ 一次构建可能需要 30 分钟到 2 小时，可以放着不管。模组及其日志在 GitHub 上是公开的，所以只发送你信任的模组。
++~ 只能编译原生 Rust 模组（.hnmod），不能编译来自 Modrinth 的 Java 模组。应用更新后，请重新编译你的模组。
+diff --git a/compile-service/README.md b/compile-service/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..f0b17dc9367ffdadda7cb9714fd275080cc57115
+--- /dev/null
++++ b/compile-service/README.md
+@@ -0,0 +1,87 @@
++# Layanan "Compile mod Rust" Amber
++
++Mod native mesin Rust (`.hnmod`) adalah kode Rust yang ikut dikompilasi ke dalam pustaka mesin, jadi tidak bisa
++ditambahkan di HP begitu saja. Layanan ini membiarkan pemain mengompilasinya sendiri dari aplikasi, gratis, lewat
++GitHub Actions: pemain memilih `.hnmod`, aplikasi mengunggahnya, server membangun mesin Amber yang sama + mod itu, lalu
++aplikasi mengunduh pustaka hasilnya dan memakainya menggantikan pustaka bawaan APK.
++
++Tombol Compile di aplikasi baru muncul setelah alamat gateway diisi (langkah 4). Tanpa itu tidak ada yang berubah.
++
++## Cara kerjanya
++
++```
++Aplikasi ──POST mod──▶ Gateway (Cloudflare Worker) ──dispatch──▶ GitHub Actions (repo pembangun)
++   ▲                         │  ▲                                    │ 1. ambil mod dari gateway
++   │ cek status tiap 15 dtk  │  └── kabar "membangun"/"gagal" ───────┤ 2. periksa mod (aturan + crate)
++   │                         │                                       │ 3. build mesin Amber + mod (profil fast)
++   └── unduh libhorizon_android.so dari Release publik ◀─────────────┘ 4. terbit Release b-<job> (job `publish`)
++```
++
++- **Gateway** (`worker/worker.js`) hanya perantara kecil: menyimpan mod sebentar, menyuruh GitHub membangun, dan
++  menjawab status. Library tidak lewat gateway; ia terbit sebagai berkas Release publik dan aplikasi mengunduhnya dari sana.
++- **Workflow** (`workflows/compile.yml`) ada di repo pembangun. Logikanya ada di `scripts/amber-compile-job.py` dan
++  `scripts/build-horizon-engine.sh` (mode `HORIZON_ENGINE_LIB_ONLY`) milik AmberLauncher, jadi bisa diperbarui lewat patch.
++- Mod yang sama (isi sama, mesin sama) hanya dibangun sekali: permintaan berikutnya langsung dapat hasil yang ada.
++
++## Pemasangan (sekali, tanpa komputer)
++
++1. **Repo pembangun.** Buat repo **publik** baru di akunmu (mis. `AmberCompile`), dengan satu berkas apa saja (README) supaya
++   tidak kosong. Repo publik: menit GitHub Actions gratis dan tanpa batas. Lalu Add file > Create new file, namai
++   `.github`, ketik `/` (garis miring, otomatis jadi folder), `workflows`, `/` lagi, lalu `compile.yml`. Tempel isi
++   `compile-service/workflows/compile.yml` dan commit.
++   Bila repo AmberLauncher-mu bukan `ItsVynzzzz/AmberLauncher`, ganti `AMBER_REPO` di bagian `env:` berkas itu.
++2. **Token GitHub untuk gateway.** GitHub > Settings > Developer settings > Fine-grained personal access tokens > Generate.
++   Resource owner: akunmu. Repository access: *Only select repositories* > hanya repo pembangun. Permissions >
++   Repository > **Actions: Read and write** (hanya itu). Salin tokennya (dipakai di langkah 3).
++3. **Gateway di Cloudflare** (akun gratis, tanpa kartu):
++   - Workers & Pages > Create > Worker, namai `amber-compile`, Deploy, lalu Edit code: ganti seluruh isinya dengan
++     `compile-service/worker/worker.js` dan Deploy.
++   - Storage & Databases > KV > Create namespace `amber-compile-jobs`. Di Worker > Settings > Bindings > Add > KV
++     namespace: variable name **`JOBS`**, pilih namespace tadi.
++   - Worker > Settings > Variables and Secrets: tambah variabel teks `GH_REPO` = `akunmu/AmberCompile`, `GH_WORKFLOW` =
++     `compile.yml`, `GH_REF` = `main` (nama cabang bawaan repo pembangun), `DAILY_LIMIT` = `120`, `PER_IP_LIMIT` = `6`; dan dua
++     **Secret**: `GH_TOKEN` (token langkah 2) dan `RUNNER_SECRET` (karakter acak panjang, bebas; tidak perlu diingat).
++   - Buka alamat Worker (`https://amber-compile.NAMAKAMU.workers.dev/`): harus tampil `{"ok":true,"service":"amber-compile"}`.
++4. **Hidupkan di aplikasi.** Di repo AmberLauncher, buat/ubah `app/src/main/assets/compile-service.txt`, isi satu baris
++   berupa alamat Worker tadi (tanpa garis miring di akhir), commit, lalu build APK seperti biasa. Tombol "Compile mod" muncul
++   di layar Mod untuk instance Rust.
++
++Pengujian pertama: kirim satu mod kecil dan lihat tab Actions di repo pembangun. Waktu build pertama paling lama karena
++cache kompilasi masih kosong; sesudahnya lebih cepat (tergantung ukuran cache yang masih tersimpan, GitHub membuangnya
++bila 7 hari tak dipakai atau repo melewati 10 GB).
++
++## Batas dan perilaku
++
++- Kirim paling banyak 8 mod, total 8 MB, hanya `.hnmod`. Batas harian: 6 compile baru per alamat dan 120 untuk semua orang
++  (bisa diubah lewat variabel Worker). Permintaan yang sama dengan hasil yang sudah ada tidak dihitung.
++- Build memakai profil `fast` (tanpa LTO): jauh lebih cepat dibangun, tetapi pustakanya bisa sedikit lebih lambat daripada
++  mesin bawaan APK (profil `release`). Bila tak perlu mod tambahan, tak perlu compile.
++- Hasil terbit sebagai Release `b-<id>` di repo pembangun dan dihapus otomatis setelah 7 hari (aplikasi menyimpan
++  salinannya di HP). Hasilnya hanya berlaku untuk versi aplikasi yang sama dengan yang meminta: pembaruan aplikasi berarti
++  compile ulang. Bila versi mesin di server (cabang `AMBER_REF`) sudah berbeda dari aplikasi, build ditolak dengan pesan
++  jelas: perbarui aplikasi.
++- Satu run bisa memakan sampai 105 menit (batas keras). Lewat dari 110 menit gateway menganggapnya gagal.
++
++## Keamanan (baca sebelum membuka untuk umum)
++
++- **Mod adalah kode Rust yang berjalan di dalam game**, sama seperti bagian mesin. Aplikasi hanya mengunduh hasil untuk mod
++  yang pemain itu kirim sendiri (id pekerjaan = hash isi mod + mesin, dan gateway menolak hasil yang id atau mesinnya tak
++  cocok), tidak pernah "hasil orang lain". Release di repo pembangun tetap bisa dilihat publik; jangan menyuruh pemain
++  mengunduh pustaka dari sana secara manual.
++- **Runner.** Kode pihak ketiga hanya dijalankan di job `build`, yang tanpa izin dan tanpa rahasia. Job `publish`, satu-satunya
++  yang boleh menulis Release, tidak pernah menjalankan kode mod. Mod ditolak bila memakai `build.rs`, proc-macro, `include!`,
++  `env!`, `#[path]`, dependensi git/path, atau **crate yang belum ada di `Cargo.lock` mesin** (cegah crate asing berisi build
++  script berbahaya). Daftar crate boleh diperluas dengan memperbarui mesin.
++- **Token pekerjaan tampil di halaman run publik**, jadi laporan "membangun/gagal" dari runner hanya dipercaya untuk
++  tampilan kemajuan. Selesai atau tidaknya ditentukan HANYA oleh `status.json` di Release repo pembangun (yang hanya bisa dibuat
++  job `publish`), dan gateway mencocokkan id pekerjaan dan mesinnya. Penyerang yang membaca token paling banyak bisa
++  menggagalkan satu pekerjaan, bukan menukar hasilnya.
++- Mod dan lognya **publik** (repo pembangun publik). Beri tahu pemain di aplikasi (sudah ada di dialognya).
++- Batasi `GH_TOKEN` hanya ke repo pembangun dengan izin Actions saja; jangan pernah menaruhnya di repo atau di aplikasi.
++
++## Pengembangan
++
++- `node --test compile-service/worker/` menjalankan uji gateway (tanpa jaringan).
++- `scripts/amber-compile-job.py` bisa dicoba lokal: `split`, `check`, `engine-id`, `status`, `explain` (lihat docstring).
++- Mode build: `HORIZON_ENGINE_LIB_ONLY=1 HORIZON_ENGINE_REQUIRE_MODS="id1 id2" HORIZON_ENGINE_PROFILE=fast bash scripts/build-horizon-engine.sh`
++  menghasilkan `$HORIZON_ENGINE_WORK/out/libhorizon_android.so` dan `compiled.txt`.
+diff --git a/compile-service/worker/package.json b/compile-service/worker/package.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..327ee4676a926d1f9e41284dfa3b9e8ac45a43aa
+--- /dev/null
++++ b/compile-service/worker/package.json
+@@ -0,0 +1,5 @@
++{
++  "name": "amber-compile-gateway",
++  "private": true,
++  "type": "module"
++}
+diff --git a/compile-service/worker/worker.js b/compile-service/worker/worker.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..642bd0a4389a7a2f76a7239f8f98ae7282fa8e07
+--- /dev/null
++++ b/compile-service/worker/worker.js
+@@ -0,0 +1,287 @@
++// Gateway layanan "Compile mod Rust" Amber: Cloudflare Worker (module). Panduan: compile-service/README.md.
++//
++// Tugasnya kecil: menerima mod dari aplikasi, menyimpannya sebentar, menyuruh GitHub Actions di repo pembangun
++// (GH_REPO) mengompilasinya, lalu memberi tahu aplikasi kapan hasilnya siap dan dari mana diunduh. Library hasilnya TIDAK
++// lewat sini: ia terbit sebagai berkas Release publik di repo pembangun, dan aplikasi mengunduhnya dari sana.
++//
++// Keamanan: runner mengirim laporan "sedang membangun" atau "gagal" dengan token per-pekerjaan (HMAC), tapi token itu
++// tampil di halaman run yang publik, jadi laporan hanya dipercaya untuk kemajuan, tidak pernah untuk hasil. Hasil
++// ("selesai") HANYA diputuskan oleh status.json yang diterbitkan workflow sebagai berkas Release repo pembangun (hanya
++// workflow dengan izin menulis yang bisa membuatnya); SHA-256 dan ukuran library diambil dari sana.
++//
++// Butuh: KV `JOBS`; rahasia `GH_TOKEN` (token GitHub dengan izin Actions: write HANYA untuk repo pembangun) dan
++// `RUNNER_SECRET` (acak, panjang); variabel `GH_REPO` (pemilik/nama), `GH_WORKFLOW` (compile.yml), `GH_REF` (main),
++// `DAILY_LIMIT` (build baru sehari untuk semua orang), `PER_IP_LIMIT` (sehari per alamat). `RELEASE_BASE` dan `GITHUB_API`
++// hanya untuk pengujian lokal (bawaannya github.com dan api.github.com).
++
++const MAX_BODY = 8 * 1024 * 1024;
++const MAX_BUNDLES = 8;
++const JOB_TTL = 7 * 24 * 3600;
++const BUNDLE_TTL = 12 * 3600;
++const FAIL_REMEMBERED = 3600; // gagal: dicatat segini lama, lalu boleh dibangun lagi
++const MAX_RUNNING = 110 * 60; // lebih lama dari ini = dianggap hilang
++const ENGINE = /^[0-9a-f]{12}-[a-z0-9]{1,20}-[0-9a-f]{8}$/;
++const JOB = /^[0-9a-f]{24}$/;
++const MOD_ID = /^[a-z0-9_]{1,64}$/;
++
++const json = (status, body, headers = {}) =>
++  new Response(JSON.stringify(body), {
++    status,
++    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers },
++  });
++const fail = (status, error) => json(status, { error });
++
++const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
++const sha256 = async (data) => hex(await crypto.subtle.digest("SHA-256", data));
++const text = (s) => new TextEncoder().encode(s);
++
++async function hmac(secret, message) {
++  const key = await crypto.subtle.importKey("raw", text(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
++  return hex(await crypto.subtle.sign("HMAC", key, text(message)));
++}
++
++function sameText(a, b) {
++  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
++  let diff = 0;
++  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
++  return diff === 0;
++}
++
++const now = () => Math.floor(Date.now() / 1000);
++const tokenOf = (env, job) => hmac(env.RUNNER_SECRET, `job:${job}`).then((h) => h.slice(0, 40));
++
++async function runnerAllowed(request, env, job) {
++  const header = request.headers.get("authorization") || "";
++  const given = header.startsWith("Bearer ") ? header.slice(7) : "";
++  return sameText(given, await tokenOf(env, job));
++}
++
++/** Bundel dalam badan permintaan: [u32 besar][byte]... dan tiap satu berupa zip. null bila bentuknya salah. */
++function readBundles(bytes) {
++  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
++  const bundles = [];
++  let at = 0;
++  while (at < bytes.length) {
++    if (at + 4 > bytes.length || bundles.length >= MAX_BUNDLES) return null;
++    const size = view.getUint32(at);
++    at += 4;
++    if (size < 30 || at + size > bytes.length) return null;
++    const bundle = bytes.subarray(at, at + size);
++    if (!(bundle[0] === 0x50 && bundle[1] === 0x4b && bundle[2] === 0x03 && bundle[3] === 0x04)) return null;
++    bundles.push(bundle);
++    at += size;
++  }
++  return bundles.length ? bundles : null;
++}
++
++async function jobIdOf(engine, bundles) {
++  const sums = [];
++  for (const b of bundles) sums.push(await sha256(b));
++  sums.sort();
++  return (await sha256(text(`${engine}\n${sums.join("\n")}`))).slice(0, 24);
++}
++
++const releaseUrl = (env, job, name) => `${env.RELEASE_BASE || "https://github.com"}/${env.GH_REPO}/releases/download/b-${job}/${name}`;
++
++async function loadJob(env, id) {
++  const raw = await env.JOBS.get(`job:${id}`);
++  return raw ? JSON.parse(raw) : null;
++}
++const saveJob = (env, job) => env.JOBS.put(`job:${job.job}`, JSON.stringify(job), { expirationTtl: JOB_TTL });
++
++/** Isi job yang aman dikirim ke aplikasi. */
++function publicJob(job) {
++  const out = { job: job.job, state: job.state };
++  if (job.error) out.error = job.error;
++  if (job.state === "done") {
++    out.sha256 = job.sha256;
++    out.size = job.size;
++    out.build = job.build;
++  }
++  if (job.state === "building" && job.started) out.seconds = Math.max(0, now() - job.started);
++  return out;
++}
++
++/** status.json dari Release: satu-satunya bukti selesai. null bila belum ada atau tidak sah. */
++async function releaseStatus(env, job) {
++  let response;
++  try {
++    response = await fetch(releaseUrl(env, job.job, "status.json"), { redirect: "follow" });
++  } catch {
++    return null;
++  }
++  if (!response.ok) return null;
++  let s;
++  try {
++    s = JSON.parse(await response.text());
++  } catch {
++    return null;
++  }
++  if (!s || typeof s !== "object") return null;
++  const mods = Array.isArray(s.mods) ? s.mods : null;
++  if (
++    s.job !== job.job ||
++    s.engine !== job.engine ||
++    typeof s.sha256 !== "string" ||
++    !/^[0-9a-f]{64}$/.test(s.sha256) ||
++    !Number.isInteger(s.size) ||
++    s.size < 1024 ||
++    s.size > 400 * 1024 * 1024 ||
++    !mods ||
++    mods.length > 64 ||
++    !mods.every((m) => typeof m === "string" && MOD_ID.test(m))
++  ) {
++    return null;
++  }
++  return { sha256: s.sha256, size: s.size, mods };
++}
++
++/** Memperbarui pekerjaan yang sedang jalan: selesai (dari Release) atau terlalu lama. */
++async function refresh(env, job) {
++  if (job.state !== "queued" && job.state !== "building") return job;
++  const found = await releaseStatus(env, job);
++  if (found) {
++    job = {
++      ...job,
++      state: "done",
++      sha256: found.sha256,
++      size: found.size,
++      build: { mods: found.mods, engine: job.engine, built: now() },
++    };
++    await saveJob(env, job);
++    return job;
++  }
++  if (now() - job.created > MAX_RUNNING) {
++    job = { ...job, state: "failed", error: "Build terlalu lama dan dibatalkan. Coba lagi nanti.", failedAt: now() };
++    await saveJob(env, job);
++  }
++  return job;
++}
++
++async function counter(env, key, limit) {
++  const used = parseInt((await env.JOBS.get(key)) || "0", 10) || 0;
++  if (used >= limit) return false;
++  await env.JOBS.put(key, String(used + 1), { expirationTtl: 2 * 24 * 3600 });
++  return true;
++}
++
++async function dispatch(env, request, job) {
++  const origin = new URL(request.url).origin;
++  const response = await fetch(`${env.GITHUB_API || "https://api.github.com"}/repos/${env.GH_REPO}/actions/workflows/${env.GH_WORKFLOW}/dispatches`, {
++    method: "POST",
++    headers: {
++      authorization: `Bearer ${env.GH_TOKEN}`,
++      accept: "application/vnd.github+json",
++      "x-github-api-version": "2022-11-28",
++      "user-agent": "amber-compile-gateway",
++      "content-type": "application/json",
++    },
++    body: JSON.stringify({
++      ref: env.GH_REF || "main",
++      inputs: { job: job.job, engine: job.engine, gateway: origin, token: await tokenOf(env, job.job) },
++    }),
++  });
++  return response.status;
++}
++
++async function build(request, env) {
++  const url = new URL(request.url);
++  const engine = url.searchParams.get("engine") || "";
++  if (!ENGINE.test(engine)) return fail(400, "Versi mesin tidak dikenal. Perbarui aplikasi.");
++  const declared = parseInt(request.headers.get("content-length") || "0", 10);
++  if (declared > MAX_BODY) return fail(413, "Mod terlalu besar (maksimal 8 MB bersama-sama).");
++  const body = new Uint8Array(await request.arrayBuffer());
++  if (body.length > MAX_BODY) return fail(413, "Mod terlalu besar (maksimal 8 MB bersama-sama).");
++  const bundles = readBundles(body);
++  if (!bundles) return fail(400, "Berkas mod tidak sah: yang dikirim harus .hnmod (zip), paling banyak 8.");
++
++  const id = await jobIdOf(engine, bundles);
++  const known = await loadJob(env, id);
++  if (known) {
++    const current = await refresh(env, known);
++    const failedAgo = now() - (current.failedAt || 0);
++    // Yang sama dipakai ulang: selesai, sedang jalan, atau baru gagal. Gagal lama boleh dicoba lagi.
++    if (current.state !== "failed" || failedAgo < FAIL_REMEMBERED) return json(200, publicJob(current));
++  }
++
++  const ip = request.headers.get("cf-connecting-ip") || "unknown";
++  const day = new Date().toISOString().slice(0, 10);
++  const who = (await sha256(text(`${ip}|${env.RUNNER_SECRET}`))).slice(0, 16);
++  if (!(await counter(env, `rl:${day}:${who}`, parseInt(env.PER_IP_LIMIT || "6", 10)))) {
++    return fail(429, "Batas compile harianmu habis. Coba lagi besok.");
++  }
++  if (!(await counter(env, `rl:${day}:all`, parseInt(env.DAILY_LIMIT || "120", 10)))) {
++    return fail(429, "Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.");
++  }
++
++  await env.JOBS.put(`bundle:${id}`, body, { expirationTtl: BUNDLE_TTL });
++  const job = { job: id, engine, state: "queued", created: now() };
++  await saveJob(env, job);
++  let status = 0;
++  try {
++    status = await dispatch(env, request, job);
++  } catch {
++    status = 0;
++  }
++  if (status !== 204) {
++    const failed = { ...job, state: "failed", failedAt: now(), error: "GitHub menolak memulai build. Coba lagi nanti." };
++    await saveJob(env, failed);
++    await env.JOBS.delete(`bundle:${id}`);
++    return json(502, publicJob(failed));
++  }
++  return json(200, publicJob(job));
++}
++
++async function report(request, env, id) {
++  if (!(await runnerAllowed(request, env, id))) return fail(403, "Token tidak cocok.");
++  const job = await loadJob(env, id);
++  if (!job) return fail(404, "Pekerjaan tidak ada.");
++  let data;
++  try {
++    data = await request.json();
++  } catch {
++    return fail(400, "Laporan tidak terbaca.");
++  }
++  if (job.state === "queued" && data.state === "building") {
++    await saveJob(env, { ...job, state: "building", started: now() });
++  } else if ((job.state === "queued" || job.state === "building") && data.state === "failed") {
++    const message = String(data.error || "Build gagal.").replace(/[^\P{C}\n]/gu, "").slice(0, 600);
++    await saveJob(env, { ...job, state: "failed", failedAt: now(), error: message });
++  }
++  return json(200, { ok: true });
++}
++
++export default {
++  async fetch(request, env) {
++    const url = new URL(request.url);
++    const path = url.pathname.replace(/\/+$/, "") || "/";
++    try {
++      if (path === "/" && request.method === "GET") return json(200, { ok: true, service: "amber-compile" });
++      if (path === "/v1/build" && request.method === "POST") return await build(request, env);
++
++      let m = path.match(/^\/v1\/job\/([0-9a-f]{24})(\/lib)?$/);
++      if (m && request.method === "GET") {
++        const job = await loadJob(env, m[1]);
++        if (!job) return fail(404, "Pekerjaan tidak ditemukan. Kirim ulang modnya.");
++        const current = await refresh(env, job);
++        if (!m[2]) return json(200, publicJob(current));
++        if (current.state !== "done") return fail(409, "Library belum siap.");
++        return new Response(null, { status: 302, headers: { location: releaseUrl(env, current.job, "libhorizon_android.so") } });
++      }
++
++      m = path.match(/^\/v1\/bundle\/([0-9a-f]{24})$/);
++      if (m && request.method === "GET") {
++        if (!(await runnerAllowed(request, env, m[1]))) return fail(403, "Token tidak cocok.");
++        const bytes = await env.JOBS.get(`bundle:${m[1]}`, "arrayBuffer");
++        if (!bytes) return fail(404, "Mod sudah dihapus dari penyimpanan.");
++        return new Response(bytes, { headers: { "content-type": "application/octet-stream", "cache-control": "no-store" } });
++      }
++
++      m = path.match(/^\/v1\/report\/([0-9a-f]{24})$/);
++      if (m && request.method === "POST") return await report(request, env, m[1]);
++    } catch (error) {
++      return fail(500, "Gateway bermasalah: " + String((error && error.message) || error).slice(0, 120));
++    }
++    return fail(404, "Alamat tidak dikenal.");
++  },
++};
+diff --git a/compile-service/worker/worker.test.mjs b/compile-service/worker/worker.test.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..492f1a1166f0f4f609af2ec398d3d078cd0470bd
+--- /dev/null
++++ b/compile-service/worker/worker.test.mjs
+@@ -0,0 +1,257 @@
++// Uji gateway tanpa jaringan: node --test compile-service/worker/
++import assert from "node:assert/strict";
++import test from "node:test";
++import worker from "./worker.js";
++
++const ENGINE = "32961a037f41-amber7-0a1b2c3d";
++
++function fakeKv() {
++  const map = new Map();
++  return {
++    map,
++    async get(key, type) {
++      if (!map.has(key)) return null;
++      const value = map.get(key);
++      if (type === "arrayBuffer") return value.slice().buffer;
++      return typeof value === "string" ? value : new TextDecoder().decode(value);
++    },
++    async put(key, value) {
++      map.set(key, typeof value === "string" ? value : new Uint8Array(value));
++    },
++    async delete(key) {
++      map.delete(key);
++    },
++  };
++}
++
++const env = () => ({
++  JOBS: fakeKv(),
++  GH_TOKEN: "ghp_fake",
++  RUNNER_SECRET: "rahasia-panjang-acak",
++  GH_REPO: "o/AmberCompile",
++  GH_WORKFLOW: "compile.yml",
++  GH_REF: "main",
++  DAILY_LIMIT: "5",
++  PER_IP_LIMIT: "3",
++});
++
++// Mod palsu: awalan zip + isi yang berbeda-beda.
++function bundle(tag, size = 200) {
++  const b = new Uint8Array(size);
++  b.set([0x50, 0x4b, 0x03, 0x04]);
++  b.set(new TextEncoder().encode(tag), 8);
++  return b;
++}
++function body(...bundles) {
++  const parts = [];
++  for (const b of bundles) {
++    const head = new Uint8Array(4);
++    new DataView(head.buffer).setUint32(0, b.length);
++    parts.push(head, b);
++  }
++  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
++  let at = 0;
++  for (const p of parts) {
++    out.set(p, at);
++    at += p.length;
++  }
++  return out;
++}
++
++const post = (e, bytes, engine = ENGINE, ip = "1.1.1.1") =>
++  worker.fetch(
++    new Request(`https://gw.test/v1/build?engine=${engine}`, {
++      method: "POST",
++      body: bytes,
++      headers: { "cf-connecting-ip": ip },
++    }),
++    e,
++  );
++const get = (e, path, headers = {}) => worker.fetch(new Request(`https://gw.test${path}`, { headers }), e);
++
++// fetch global: GitHub dispatch dan status.json Release.
++function mockFetch({ dispatchStatus = 204, releases = {} } = {}) {
++  const calls = [];
++  globalThis.fetch = async (url, init = {}) => {
++    calls.push({ url: String(url), init });
++    if (String(url).includes("/dispatches")) return new Response(null, { status: dispatchStatus });
++    if (releases[String(url)] !== undefined) return new Response(releases[String(url)], { status: 200 });
++    return new Response("nope", { status: 404 });
++  };
++  return calls;
++}
++
++test("kesehatan", async () => {
++  const r = await get(env(), "/");
++  assert.equal(r.status, 200);
++  assert.equal((await r.json()).service, "amber-compile");
++});
++
++test("bentuk badan yang salah ditolak", async () => {
++  mockFetch();
++  const e = env();
++  assert.equal((await post(e, new Uint8Array(0))).status, 400);
++  assert.equal((await post(e, new Uint8Array([1, 2, 3]))).status, 400);
++  assert.equal((await post(e, body(new Uint8Array(100)))).status, 400); // bukan zip
++  assert.equal((await post(e, body(bundle("a")), "salah")).status, 400);
++  const nine = Array.from({ length: 9 }, (_, i) => bundle("m" + i));
++  assert.equal((await post(e, body(...nine))).status, 400);
++  const big = new Uint8Array(9 * 1024 * 1024);
++  assert.equal((await post(e, big)).status, 413);
++});
++
++test("build baru: dispatch, token, dan pekerjaan yang sama dipakai ulang", async () => {
++  const calls = mockFetch();
++  const e = env();
++  const first = await post(e, body(bundle("a"), bundle("b")));
++  assert.equal(first.status, 200);
++  const job = await first.json();
++  assert.equal(job.state, "queued");
++  assert.match(job.job, /^[0-9a-f]{24}$/);
++  const sent = calls.filter((c) => c.url.includes("/dispatches"));
++  assert.equal(sent.length, 1);
++  assert.match(sent[0].url, /repos\/o\/AmberCompile\/actions\/workflows\/compile\.yml\/dispatches$/);
++  const payload = JSON.parse(sent[0].init.body);
++  assert.equal(payload.ref, "main");
++  assert.equal(payload.inputs.job, job.job);
++  assert.equal(payload.inputs.engine, ENGINE);
++  assert.equal(payload.inputs.gateway, "https://gw.test");
++  assert.match(payload.inputs.token, /^[0-9a-f]{40}$/);
++  assert.equal(sent[0].init.headers.authorization, "Bearer ghp_fake");
++
++  // Urutan bundel tidak mengubah pekerjaan; permintaan kedua tidak men-dispatch lagi.
++  const again = await (await post(e, body(bundle("b"), bundle("a")))).json();
++  assert.equal(again.job, job.job);
++  assert.equal(calls.filter((c) => c.url.includes("/dispatches")).length, 1);
++  // Mesin lain = pekerjaan lain.
++  const other = await (await post(e, body(bundle("a"), bundle("b")), "32961a037f41-amber7-ffffffff")).json();
++  assert.notEqual(other.job, job.job);
++});
++
++test("runner: bundel hanya dengan token; laporan building lalu failed", async () => {
++  mockFetch();
++  const e = env();
++  const job = await (await post(e, body(bundle("x")))).json();
++  assert.equal((await get(e, `/v1/bundle/${job.job}`)).status, 403);
++  assert.equal((await get(e, `/v1/bundle/${job.job}`, { authorization: "Bearer salah" })).status, 403);
++
++  // Token benar diambil dari dispatch terakhir.
++  const calls = mockFetch();
++  const e2 = env();
++  const j2 = await (await post(e2, body(bundle("y")))).json();
++  const t2 = JSON.parse(calls.find((c) => c.url.includes("/dispatches")).init.body).inputs.token;
++  const ok = await get(e2, `/v1/bundle/${j2.job}`, { authorization: `Bearer ${t2}` });
++  assert.equal(ok.status, 200);
++  assert.deepEqual([...new Uint8Array(await ok.arrayBuffer())].slice(0, 8), [0, 0, 0, 200, 0x50, 0x4b, 3, 4]);
++  // Token pekerjaan lain tidak berlaku.
++  assert.equal((await get(e2, `/v1/bundle/${job.job}`, { authorization: `Bearer ${t2}` })).status, 403);
++
++  const rep = (state, extra = {}, auth = t2) =>
++    worker.fetch(
++      new Request(`https://gw.test/v1/report/${j2.job}`, {
++        method: "POST",
++        headers: { authorization: `Bearer ${auth}` },
++        body: JSON.stringify({ state, ...extra }),
++      }),
++      e2,
++    );
++  assert.equal((await rep("building", {}, "salah")).status, 403);
++  assert.equal((await rep("building")).status, 200);
++  const building = await (await get(e2, `/v1/job/${j2.job}`)).json();
++  assert.equal(building.state, "building");
++  assert.ok(building.seconds >= 0);
++  await rep("failed", { error: "Mod ditolak: build.rs\u0007\nbaris dua" });
++  const failed = await (await get(e2, `/v1/job/${j2.job}`)).json();
++  assert.equal(failed.state, "failed");
++  assert.equal(failed.error, "Mod ditolak: build.rs\nbaris dua");
++  // Gagal tidak bisa dibalik oleh laporan "building".
++  await rep("building");
++  assert.equal((await (await get(e2, `/v1/job/${j2.job}`)).json()).state, "failed");
++});
++
++test("selesai hanya dari status.json Release, dan lib dialihkan ke sana", async () => {
++  const calls = mockFetch();
++  const e = env();
++  const job = await (await post(e, body(bundle("z")))).json();
++  const base = `https://github.com/o/AmberCompile/releases/download/b-${job.job}`;
++  const sha = "a".repeat(64);
++  const good = { job: job.job, engine: ENGINE, sha256: sha, size: 50_000_000, mods: ["amber_lyrics", "z_mod"] };
++
++  // Belum ada Release: masih antre; lib belum siap.
++  assert.equal((await (await get(e, `/v1/job/${job.job}`)).json()).state, "queued");
++  assert.equal((await get(e, `/v1/job/${job.job}/lib`)).status, 409);
++
++  // status.json palsu (pekerjaan atau mesin lain, sha rusak, mod tidak sah) tidak diterima.
++  for (const bad of [
++    { ...good, job: "0".repeat(24) },
++    { ...good, engine: "32961a037f41-amber7-ffffffff" },
++    { ...good, sha256: "xyz" },
++    { ...good, size: 10 },
++    { ...good, mods: ["../x"] },
++  ]) {
++    mockFetch({ releases: { [`${base}/status.json`]: JSON.stringify(bad) } });
++    assert.equal((await (await get(e, `/v1/job/${job.job}`)).json()).state, "queued");
++  }
++  mockFetch({ releases: { [`${base}/status.json`]: "null" } });
++  assert.equal((await (await get(e, `/v1/job/${job.job}`)).json()).state, "queued");
++
++  mockFetch({ releases: { [`${base}/status.json`]: JSON.stringify(good) } });
++  const done = await (await get(e, `/v1/job/${job.job}`)).json();
++  assert.equal(done.state, "done");
++  assert.equal(done.sha256, sha);
++  assert.equal(done.size, 50_000_000);
++  assert.deepEqual(done.build.mods, ["amber_lyrics", "z_mod"]);
++
++  const lib = await get(e, `/v1/job/${job.job}/lib`);
++  assert.equal(lib.status, 302);
++  assert.equal(lib.headers.get("location"), `${base}/libhorizon_android.so`);
++
++  // Setelah selesai, meminta hal yang sama langsung mengembalikan hasilnya tanpa dispatch baru.
++  const calls2 = mockFetch();
++  const again = await (await post(e, body(bundle("z")))).json();
++  assert.equal(again.state, "done");
++  assert.equal(calls2.filter((c) => c.url.includes("/dispatches")).length, 0);
++  assert.ok(calls.length > 0);
++});
++
++test("dispatch ditolak GitHub: gagal dan bundel dihapus", async () => {
++  mockFetch({ dispatchStatus: 404 });
++  const e = env();
++  const r = await post(e, body(bundle("q")));
++  assert.equal(r.status, 502);
++  const j = await r.json();
++  assert.equal(j.state, "failed");
++  assert.equal(e.JOBS.map.has(`bundle:${j.job}`), false);
++});
++
++test("pekerjaan yang terlalu lama dianggap gagal", async () => {
++  mockFetch();
++  const e = env();
++  const job = await (await post(e, body(bundle("old")))).json();
++  const record = JSON.parse(e.JOBS.map.get(`job:${job.job}`));
++  record.created -= 3 * 3600;
++  e.JOBS.map.set(`job:${job.job}`, JSON.stringify(record));
++  const after = await (await get(e, `/v1/job/${job.job}`)).json();
++  assert.equal(after.state, "failed");
++  assert.match(after.error, /terlalu lama/);
++});
++
++test("batas harian per alamat dan untuk semua", async () => {
++  mockFetch();
++  const e = env();
++  for (let i = 0; i < 3; i++) assert.equal((await post(e, body(bundle("ip" + i)), ENGINE, "9.9.9.9")).status, 200);
++  assert.equal((await post(e, body(bundle("ip3")), ENGINE, "9.9.9.9")).status, 429);
++  // Permintaan yang sama (sudah ada) tidak dihitung.
++  assert.equal((await post(e, body(bundle("ip0")), ENGINE, "9.9.9.9")).status, 200);
++  // Alamat lain masih boleh sampai batas semua (5).
++  assert.equal((await post(e, body(bundle("o1")), ENGINE, "8.8.8.8")).status, 200);
++  assert.equal((await post(e, body(bundle("o2")), ENGINE, "8.8.8.8")).status, 200);
++  const all = await post(e, body(bundle("o3")), ENGINE, "7.7.7.7");
++  assert.equal(all.status, 429);
++});
++
++test("alamat tak dikenal dan job tak ada", async () => {
++  const e = env();
++  assert.equal((await get(e, "/v1/nope")).status, 404);
++  assert.equal((await get(e, `/v1/job/${"0".repeat(24)}`)).status, 404);
++});
+diff --git a/compile-service/worker/wrangler.toml b/compile-service/worker/wrangler.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..8175b679dc5bbf2a7abadd34ebce1714e257a337
+--- /dev/null
++++ b/compile-service/worker/wrangler.toml
+@@ -0,0 +1,18 @@
++# Contoh untuk `npx wrangler deploy`. Tanpa wrangler, tempel worker.js di editor Worker dasbor Cloudflare
++# (lihat compile-service/README.md). Ganti id KV dengan milikmu.
++name = "amber-compile"
++main = "worker.js"
++compatibility_date = "2026-01-01"
++
++[[kv_namespaces]]
++binding = "JOBS"
++id = "GANTI_DENGAN_ID_KV"
++
++[vars]
++GH_REPO = "PEMILIK/AmberCompile"
++GH_WORKFLOW = "compile.yml"
++GH_REF = "main"
++DAILY_LIMIT = "120"
++PER_IP_LIMIT = "6"
++
++# Rahasia (jangan ditulis di sini): npx wrangler secret put GH_TOKEN  dan  npx wrangler secret put RUNNER_SECRET
+diff --git a/compile-service/workflows/compile.yml b/compile-service/workflows/compile.yml
+new file mode 100644
+index 0000000000000000000000000000000000000000..4af18ae3e72fcda18f605694fd1000f1e00fd7e8
+--- /dev/null
++++ b/compile-service/workflows/compile.yml
+@@ -0,0 +1,176 @@
++# Layanan "Compile mod Rust" Amber: membangun mesin Rust Amber + mod milik pemain, lalu menerbitkan pustakanya.
++#
++# BERKAS INI UNTUK REPO PEMBANGUN, bukan repo AmberLauncher: salin ke berkas compile.yml di folder workflows (dalam folder .github) repo publik terpisah
++# (mis. AmberCompile) lewat editor web GitHub (Add file > Create new file). Dijalankan oleh gateway (compile-service/worker),
++# bukan dari tangan. Semua logikanya ada di scripts/ AmberLauncher (diambil saat berjalan), jadi berkas ini tidak perlu
++# diubah lagi. Panduan lengkap: compile-service/README.md.
++#
++# Pemisahan izin: job `build` menjalankan kode pihak ketiga (mod dan dependensinya) TANPA izin dan tanpa rahasia; hanya job
++# `publish`, yang tidak pernah menjalankan kode mod, boleh menulis Release.
++name: Compile mod Rust
++
++run-name: compile ${{ inputs.job }}
++
++on:
++  workflow_dispatch:
++    inputs:
++      job:
++        description: Id pekerjaan dari gateway
++        required: true
++      engine:
++        description: Id mesin di aplikasi pemain
++        required: true
++      gateway:
++        description: Alamat gateway (https)
++        required: true
++      token:
++        description: Token pekerjaan dari gateway
++        required: true
++
++permissions: {}
++
++concurrency:
++  group: compile-${{ inputs.job }}
++  cancel-in-progress: false
++
++env:
++  AMBER_REPO: ItsVynzzzz/AmberLauncher
++  AMBER_REF: main
++
++jobs:
++  build:
++    name: Bangun
++    runs-on: ubuntu-24.04
++    timeout-minutes: 105
++    permissions: {}
++    env:
++      JOB: ${{ inputs.job }}
++      ENGINE: ${{ inputs.engine }}
++      GATEWAY: ${{ inputs.gateway }}
++      TOKEN: ${{ inputs.token }}
++      HORIZON_TELEMETRY_URL: "off"
++    steps:
++      - name: Siapkan
++        run: |
++          case "$GATEWAY" in https://*) ;; *) echo "gateway harus https"; exit 1 ;; esac
++          [[ $JOB =~ ^[0-9a-f]{24}$ ]] || { echo "id pekerjaan tidak sah"; exit 1; }
++          cat > "$RUNNER_TEMP/report.sh" <<'EOS'
++          # report.sh STATE [PESAN]: kabar kemajuan ke gateway. Hanya untuk tampilan; hasil ditentukan Release.
++          python3 -I - "$1" "${2:-}" <<'PY' | curl -sS -m 20 -X POST -H "Authorization: Bearer $TOKEN" --data @- "$GATEWAY/v1/report/$JOB" > /dev/null || true
++          import json, sys
++          print(json.dumps({"state": sys.argv[1], "error": sys.argv[2]}))
++          PY
++          EOS
++          git clone --depth 1 --branch "$AMBER_REF" "https://github.com/$AMBER_REPO" "$RUNNER_TEMP/amber"
++          echo "AMBER=$RUNNER_TEMP/amber" >> "$GITHUB_ENV"
++          echo "REPORT=$RUNNER_TEMP/report.sh" >> "$GITHUB_ENV"
++
++      - name: Periksa mesin dan mod
++        run: |
++          fail() { bash "$REPORT" failed "$1"; echo "::error::$1"; exit 1; }
++          want="$(python3 -I "$AMBER/scripts/amber-compile-job.py" engine-id "$AMBER")" || fail "Server tidak bisa membaca versi mesinnya."
++          if [ "$want" != "$ENGINE" ]; then
++            fail "Mesin di server ($want) berbeda dari mesin di aplikasimu ($ENGINE). Perbarui aplikasi lalu coba lagi."
++          fi
++          curl -fsS -m 60 -H "Authorization: Bearer $TOKEN" "$GATEWAY/v1/bundle/$JOB" -o "$RUNNER_TEMP/bundle.bin" \
++            || fail "Mod sudah tidak ada di gateway. Kirim ulang."
++          python3 -I "$AMBER/scripts/amber-compile-job.py" split "$RUNNER_TEMP/bundle.bin" "$RUNNER_TEMP/mods" > /dev/null 2> "$RUNNER_TEMP/err.txt" \
++            || fail "$(head -c 400 "$RUNNER_TEMP/err.txt")"
++          src="$(sed -n 's/^source_repo=//p' "$AMBER/horizon-engine.properties" | tr -d '\r ')"
++          commit="$(sed -n 's/^commit=//p' "$AMBER/horizon-engine.properties" | tr -d '\r ')"
++          curl -fsSL -m 120 "https://raw.githubusercontent.com/${src#https://github.com/}/$commit/Cargo.lock" -o "$RUNNER_TEMP/Cargo.lock" \
++            || fail "Server tidak bisa mengambil Cargo.lock mesin."
++          python3 -I "$AMBER/scripts/amber-compile-job.py" check "$RUNNER_TEMP/mods" "$AMBER" "$RUNNER_TEMP/Cargo.lock" > /dev/null 2> "$RUNNER_TEMP/err.txt" \
++            || fail "$(head -c 500 "$RUNNER_TEMP/err.txt")"
++          echo "Mod diterima: $(tr '\n' ' ' < "$RUNNER_TEMP/mods/ids.txt")"
++          bash "$REPORT" building
++
++      # Eksporter tabel data proyek sumber dikompilasi dengan JDK yang dipatok proyek itu (Java 25).
++      - name: Pasang JDK 25
++        uses: actions/setup-java@v5
++        with:
++          distribution: temurin
++          java-version: 25
++
++      - name: Siapkan ruang disk
++        run: |
++          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost || true
++          sudo mkdir -p /mnt/horizon-engine
++          sudo chown "$USER" /mnt/horizon-engine
++          df -h / /mnt
++
++      # Hasil kompilasi dependensi crates.io dipakai ulang antar pekerjaan (kode mesinnya sendiri tetap dikompilasi).
++      - name: Pulihkan cache kompilasi
++        id: cache
++        uses: actions/cache/restore@v4
++        with:
++          path: /mnt/horizon-engine/target
++          key: compile-target-${{ inputs.engine }}
++
++      - name: Bangun mesin dengan mod
++        run: |
++          i=0
++          for f in "$RUNNER_TEMP"/mods/*.hnmod; do
++            i=$((i + 1))
++            cp "$f" "$AMBER/community-mods/zz-${JOB:0:8}-$i.hnmod"
++          done
++          export HORIZON_ENGINE_PROFILE=fast HORIZON_ENGINE_WORK=/mnt/horizon-engine HORIZON_ENGINE_LIB_ONLY=1
++          export HORIZON_ENGINE_REQUIRE_MODS="$(tr '\n' ' ' < "$RUNNER_TEMP/mods/ids.txt")"
++          if ! (cd "$AMBER" && bash scripts/build-horizon-engine.sh); then
++            msg="$(python3 -I "$AMBER/scripts/amber-compile-job.py" explain /mnt/horizon-engine/out/mod-log.txt)"
++            bash "$REPORT" failed "Kompilasi gagal: $msg"
++            exit 1
++          fi
++          mkdir -p result
++          cp /mnt/horizon-engine/out/libhorizon_android.so result/
++          python3 -I "$AMBER/scripts/amber-compile-job.py" status result/status.json "$JOB" "$ENGINE" \
++            result/libhorizon_android.so /mnt/horizon-engine/out/compiled.txt
++
++      - name: Simpan cache kompilasi
++        if: steps.cache.outputs.cache-hit != 'true'
++        continue-on-error: true
++        uses: actions/cache/save@v4
++        with:
++          path: /mnt/horizon-engine/target
++          key: compile-target-${{ inputs.engine }}
++
++      - name: Serahkan hasil
++        uses: actions/upload-artifact@v4
++        with:
++          name: result-${{ inputs.job }}
++          path: result/
++          retention-days: 1
++          if-no-files-found: error
++
++      - name: Lapor bila gagal tanpa pesan
++        if: failure()
++        run: bash "$REPORT" failed "Build gagal di server. Coba lagi nanti." || true
++
++  publish:
++    name: Terbitkan
++    needs: build
++    runs-on: ubuntu-24.04
++    timeout-minutes: 15
++    permissions:
++      contents: write
++    env:
++      JOB: ${{ inputs.job }}
++      GH_TOKEN: ${{ github.token }}
++    steps:
++      - name: Ambil hasil
++        uses: actions/download-artifact@v4
++        with:
++          name: result-${{ inputs.job }}
++          path: result
++
++      - name: Terbitkan Release
++        run: |
++          [[ $JOB =~ ^[0-9a-f]{24}$ ]] || exit 1
++          # Hanya dua berkas ini dan dengan nama tetap: status.json adalah satu-satunya bukti "selesai" bagi gateway.
++          gh release create "b-$JOB" result/libhorizon_android.so result/status.json \
++            --repo "$GITHUB_REPOSITORY" --prerelease --title "Hasil compile ${JOB:0:8}" \
++            --notes "Pustaka mesin Rust hasil compile. Dihapus otomatis setelah 7 hari."
++          # Bersih-bersih: hasil lama (lebih dari 7 hari) dihapus.
++          gh release list --repo "$GITHUB_REPOSITORY" --limit 300 --json tagName,createdAt \
++            --jq '.[] | select(.tagName | startswith("b-")) | select(.createdAt < (now - 7*86400 | todate)) | .tagName' \
++            | while read -r tag; do gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true; done
+diff --git a/docs/rust-engine.md b/docs/rust-engine.md
+index d96395dad8d32f18189ebc03b4418c9c3c0545af..b82567fb1cdd3743c8762eca4bea6441d60c3396 100644
+--- a/docs/rust-engine.md
++++ b/docs/rust-engine.md
+@@ -121,3 +121,22 @@ dan alasannya ditulis di `mod-log.txt`; daftar Mod di HP hanya menampilkan mod y
+ 
+ Isi sekarang: Amber Lyrics (`docs/amber-lyrics.md`), Litematica, dan Voice Chat. Voice Chat butuh `RECORD_AUDIO`: mesin
+ bawaan hanya menanyakannya untuk build dari server pembangun, jadi Amber menanyakannya saat modnya dinyalakan di layar Mod.
++
++## Compile mod Rust (`compile-service/`)
++
++Pemain yang mengimpor mod `.hnmod` sendiri bisa mengompilasinya ke dalam mesin lewat GitHub, tanpa komputer. Satu jalur:
++`RustCompileCard` (layar Mod, tab Terpasang) -> `RustCompile.start` -> `RustCompileClient` -> Cloudflare Worker
++(`compile-service/worker/`) -> GitHub Actions di repo pembangun terpisah (`compile-service/workflows/compile.yml`) ->
++Release `b-<job>` berisi `libhorizon_android.so` dan `status.json` -> diunduh dan dipasang di `files/starling/native/svc-<job12>/`.
++
++- Pemasangan memakai pemuat yang sudah ada (`NativeMods.java`): `native/current` menunjuk kunci `svc-...`, berisi `for`
++  (versionName), `apk` (stempel pasang), `engine` (isi aset `rust-engine-id.txt`), penanda `amber-compile`, dan
++  `build.json` (daftar mod). `RustCompile.reconcile` membuangnya bila APK atau id mesin berubah (pemain harus compile ulang).
++- `rust-engine-id.txt` ditulis `fetch-horizon-engine.sh` dari konfigurasi mesin (`<commit12>-<patch_set>-<hash patch>`)
++  dan dikirim ke Worker supaya build memakai mesin yang sama dengan APK.
++- `HORIZON_ENGINE_LIB_ONLY=1` di `build-horizon-engine.sh` membangun hanya pustaka (tanpa data dan APK) dan menulis
++  `compiled.txt`; `HORIZON_ENGINE_REQUIRE_MODS` menggagalkan build bila mod yang diminta jatuh. Profil `fast` (tanpa LTO).
++- `scripts/amber-compile-job.py` memeriksa kiriman di sisi runner: hanya `.hnmod`, maksimal 8 mod / 8 MB, dan semua
++  dependensi harus sudah ada di `Cargo.lock` mesin (tanpa build.rs, proc-macro, `include!`, `env!`, `#[path]`, git/path).
++- Fitur tersembunyi sampai `app/src/main/assets/compile-service.txt` (satu baris, URL https Worker) ada. Cara menyiapkan
++  repo pembangun, token, dan Worker: `compile-service/README.md`. Uji lokal: `node --test compile-service/worker/worker.test.mjs`.
+diff --git a/scripts/amber-compile-job.py b/scripts/amber-compile-job.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..85feb9e0d897159a8ac95f78af34d85d2d713cd0
+--- /dev/null
++++ b/scripts/amber-compile-job.py
+@@ -0,0 +1,180 @@
++#!/usr/bin/env python3
++"""Langkah-langkah job layanan "Compile mod Rust" (compile-service/README.md). Hanya pustaka standar Python.
++
++  amber-compile-job.py split BUNDEL.bin FOLDER
++      memecah badan permintaan aplikasi ([u32 besar][byte]...) menjadi FOLDER/01.hnmod, 02.hnmod, ...
++  amber-compile-job.py check FOLDER ROOT CARGO.lock
++      memeriksa tiap .hnmod: aturan community-mods.py (tanpa build.rs, proc-macro, include!, ...), id tidak bentrok dengan
++      mod komunitas yang sudah ada di ROOT/community-mods, dan SEMUA dependensi crates.io harus sudah ada di Cargo.lock
++      mesin (supaya kode pihak ketiga yang belum pernah ditinjau tidak ikut dikompilasi di runner). Mencetak id, satu per
++      baris, dan menulisnya ke FOLDER/ids.txt. Gagal: kode 2, alasannya satu baris di stderr.
++  amber-compile-job.py engine-id ROOT
++      id mesin yang akan dibangun ROOT: <12 digit commit>-<patch_set>-<hash patch>, sama dengan assets/rust-engine-id.txt
++      di APK (dibaca dari --print-tag build-horizon-engine.sh).
++  amber-compile-job.py status OUT JOB ENGINE LIB COMPILED.txt
++      menulis OUT (status.json): job, engine, sha256, ukuran, daftar mod di dalam pustaka.
++  amber-compile-job.py explain MOD-LOG.txt
++      ringkasan galat dari mod-log.txt untuk pemain (maksimal ~500 karakter).
++"""
++import hashlib
++import importlib.util
++import json
++import pathlib
++import re
++import struct
++import subprocess
++import sys
++import tempfile
++import tomllib
++import zipfile
++
++MAX_BUNDLES = 8
++MAX_BODY = 8 << 20
++ENGINE_ID = re.compile(r"[0-9a-f]{12}-[a-z0-9]{1,20}-[0-9a-f]{8}\Z")
++ID = re.compile(r"[a-z0-9_]{1,64}\Z")
++ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
++
++
++class Stop(Exception):
++    pass
++
++
++def split(body_file, folder):
++    data = pathlib.Path(body_file).read_bytes()
++    if not data or len(data) > MAX_BODY:
++        raise Stop("badan permintaan kosong atau terlalu besar")
++    folder = pathlib.Path(folder)
++    folder.mkdir(parents=True, exist_ok=True)
++    at, count = 0, 0
++    while at < len(data):
++        if at + 4 > len(data) or count >= MAX_BUNDLES:
++            raise Stop("susunan berkas tidak sah")
++        (size,) = struct.unpack_from(">I", data, at)
++        at += 4
++        if size < 30 or at + size > len(data) or data[at:at + 4] != b"PK\x03\x04":
++            raise Stop("berkas bukan zip .hnmod")
++        count += 1
++        (folder / f"{count:02d}.hnmod").write_bytes(data[at:at + size])
++        at += size
++    return count
++
++
++def community_module(root):
++    spec = importlib.util.spec_from_file_location("community_mods", pathlib.Path(root) / "scripts" / "community-mods.py")
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++def lock_names(lock_file):
++    lock = tomllib.loads(pathlib.Path(lock_file).read_text(encoding="utf-8"))
++    return {p["name"] for p in lock.get("package", [])}
++
++
++def crate_dependencies(crate_dir):
++    """Nama asli (package=) semua dependensi di semua Cargo.toml bundel, termasuk tabel target."""
++    found = set()
++    for manifest in pathlib.Path(crate_dir).rglob("Cargo.toml"):
++        data = tomllib.loads(manifest.read_text(encoding="utf-8"))
++        tables = [data] + list(data.get("target", {}).values())
++        for table in tables:
++            for name, spec in table.get("dependencies", {}).items():
++                found.add(spec.get("package", name) if isinstance(spec, dict) else name)
++    return found
++
++
++def check(folder, root, lock_file):
++    root = pathlib.Path(root)
++    module = community_module(root)
++    known = lock_names(lock_file)
++    reserved = set()
++    for existing in sorted((root / "community-mods").glob("*.hnmod")):
++        try:
++            with zipfile.ZipFile(existing) as z:
++                reserved.add(json.loads(z.read("horizon-native.json"))["id"])
++        except (OSError, KeyError, ValueError, zipfile.BadZipFile):
++            continue
++    ids = []
++    with tempfile.TemporaryDirectory() as tmp:
++        for archive in sorted(pathlib.Path(folder).glob("*.hnmod")):
++            try:
++                mod_id = module.unpack(archive, pathlib.Path(tmp), reserved)
++            except (module.Rejected, OSError, ValueError, KeyError, tomllib.TOMLDecodeError, UnicodeDecodeError) as error:
++                raise Stop(f"mod ditolak ({archive.name}): {error}") from error
++            except Exception as error:  # zip rusak dan sejenisnya
++                raise Stop(f"mod tidak terbaca ({archive.name}): {type(error).__name__}") from error
++            missing = sorted(d for d in crate_dependencies(pathlib.Path(tmp) / mod_id) if d not in known)
++            if missing:
++                raise Stop(
++                    f"mod '{mod_id}' memakai crate yang belum ada di mesin: {', '.join(missing[:5])}. "
++                    "Layanan publik hanya menerima crate yang sudah dipakai mesin."
++                )
++            reserved.add(mod_id)
++            ids.append(mod_id)
++    pathlib.Path(folder, "ids.txt").write_text("\n".join(ids) + "\n", encoding="utf-8")
++    return ids
++
++
++def engine_id(root):
++    out = subprocess.run(
++        ["bash", str(pathlib.Path(root) / "scripts" / "build-horizon-engine.sh"), "--print-tag"],
++        check=True, capture_output=True, text=True,
++    ).stdout.strip().splitlines()[-1]
++    m = re.match(r"rust-engine-([0-9a-f]{12})-([a-z0-9]{1,20})-([0-9a-f]{8})(?:-|\Z)", out)
++    if not m:
++        raise Stop(f"tag mesin tidak dikenal: {out}")
++    return "-".join(m.groups())
++
++
++def status(out, job, engine, lib, compiled):
++    if not re.fullmatch(r"[0-9a-f]{24}", job) or not ENGINE_ID.match(engine):
++        raise Stop("job atau id mesin tidak sah")
++    data = pathlib.Path(lib).read_bytes()
++    if data[:4] != b"\x7fELF" or data[18:20] != b"\xb7\x00":
++        raise Stop("pustaka bukan ELF arm64")
++    mods = pathlib.Path(compiled).read_text(encoding="utf-8").split()
++    if not mods or not all(ID.match(m) for m in mods):
++        raise Stop("daftar mod terkompilasi kosong atau tidak sah")
++    pathlib.Path(out).write_text(
++        json.dumps({"job": job, "engine": engine, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data), "mods": mods}),
++        encoding="utf-8",
++    )
++
++
++def explain(log_file):
++    try:
++        text = ANSI.sub("", pathlib.Path(log_file).read_text(encoding="utf-8", errors="replace"))
++    except OSError:
++        return "Build gagal sebelum mod sempat dikompilasi."
++    lines = [l.strip() for l in text.splitlines() if re.match(r"(error|Error|ERROR)|native_mods:|panicked", l)]
++    # Baris "error: could not compile" tidak berguna sendirian; yang berguna ada di baris sebelum dan sesudahnya.
++    useful = [l for l in lines if "could not compile" not in l and "aborting due to" not in l]
++    chosen = useful[:6] or lines[:3]
++    message = " | ".join(chosen) if chosen else "Build gagal tanpa pesan galat yang jelas."
++    return message[:500]
++
++
++def main(argv):
++    try:
++        if len(argv) == 4 and argv[1] == "split":
++            print(split(argv[2], argv[3]))
++        elif len(argv) == 5 and argv[1] == "check":
++            print("\n".join(check(argv[2], argv[3], argv[4])))
++        elif len(argv) == 3 and argv[1] == "engine-id":
++            print(engine_id(argv[2]))
++        elif len(argv) == 7 and argv[1] == "status":
++            status(*argv[2:])
++        elif len(argv) == 3 and argv[1] == "explain":
++            print(explain(argv[2]))
++        else:
++            print(__doc__, file=sys.stderr)
++            return 1
++    except Stop as error:
++        print(str(error), file=sys.stderr)
++        return 2
++    return 0
++
++
++if __name__ == "__main__":
++    sys.dont_write_bytecode = True
++    sys.exit(main(sys.argv))
+diff --git a/scripts/build-horizon-engine.sh b/scripts/build-horizon-engine.sh
+index 25bb3dd1f14c19465d83a742a6736ac4df6e1a8c..256916d4ab309f06df70c669690fdcabc936d219 100755
+--- a/scripts/build-horizon-engine.sh
++++ b/scripts/build-horizon-engine.sh
+@@ -514,6 +514,13 @@ if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS$COMMUNITY_IDS" ]; then
+     BAD="$(mod_suspects "$ATTEMPT_FROM")"
+     [ -n "$BAD" ] || break
+     echo "Mod yang disebut di galat, dibuang: $BAD" | tee -a "$PHASE_LOG"
++    # Layanan compile (HORIZON_ENGINE_REQUIRE_MODS): mod yang diminta pemain tidak boleh diam-diam hilang, dan membangun
++    # ulang tanpa mod itu hanya membuang waktu. Berhenti di sini; gagalnya dilaporkan di blok pustaka-saja di bawah.
++    for id in $BAD; do
++      case " ${HORIZON_ENGINE_REQUIRE_MODS:-} " in
++        *" $id "*) NATIVE_DROPPED="${NATIVE_DROPPED:-} $BAD"; break 2 ;;
++      esac
++    done
+     NEXT=""
+     for id in $NATIVE_TRY; do case " $BAD " in *" $id "*) ;; *) NEXT="$NEXT $id" ;; esac; done
+     NATIVE_TRY="${NEXT# }"
+@@ -536,6 +543,29 @@ if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS$COMMUNITY_IDS" ]; then
+   } > "$OUT/mod-log.txt"
+ fi
+ 
++# ---- 2c. Layanan compile (compile-service/README.md): hanya pustaka ----
++# HORIZON_ENGINE_LIB_ONLY=1: berhenti setelah pustaka dengan mod terkompilasi jadi (tanpa data, Java, paket, 32-bit, Release).
++# Hasil: $OUT/libhorizon_android.so (di-strip) dan $OUT/compiled.txt. HORIZON_ENGINE_REQUIRE_MODS = id yang HARUS ikut:
++# bila ada yang gagal, build gagal (bukan menerbitkan mesin tanpa mod itu).
++if [ -n "${HORIZON_ENGINE_LIB_ONLY:-}" ]; then
++  [ "$LIB_BUILT" = 1 ] || die "pustaka dengan mod tidak jadi dikompilasi (lihat mod-log.txt)."
++  for id in ${HORIZON_ENGINE_REQUIRE_MODS:-}; do
++    case " $NATIVE_COMPILED " in
++      *" $id "*) ;;
++      *) die "mod '$id' gagal dikompilasi (lihat mod-log.txt)." ;;
++    esac
++  done
++  phase 05-kemas "Strip pustaka (hanya pustaka)"
++  [ -f "$LIB" ] || die "pustaka tidak ada: $LIB"
++  cp "$LIB" "$OUT/libhorizon_android.so"
++  logged "$NDK_BIN/llvm-strip" --strip-unneeded "$OUT/libhorizon_android.so"
++  printf '%s\n' "$NATIVE_COMPILED" > "$OUT/compiled.txt"
++  echo "Pustaka: $(wc -c < "$OUT/libhorizon_android.so" | tr -d ' ') byte, mod di dalamnya: $NATIVE_COMPILED"
++  end_phase
++  PHASE="selesai"
++  exit 0
++fi
++
+ # ---- 3. Data ----
+ phase 03-data "3/6 Siapkan tabel data (unduh berkas Mojang sementara, jalankan eksporter)"
+ if [ "$LAYOUT" = starling ]; then
+diff --git a/scripts/fetch-horizon-engine.sh b/scripts/fetch-horizon-engine.sh
+index 0d96a7f1a7eb70822d1935742356834b88151343..d1da6813f62f02fe13e2c090f016b5c6e07410b1 100755
+--- a/scripts/fetch-horizon-engine.sh
++++ b/scripts/fetch-horizon-engine.sh
+@@ -342,6 +342,12 @@ done
+ mkdir -p "$STARLING_DIR"
+ unzip -q -o "$TMP/files.zip" -d "$STARLING_DIR"
+ cp "$TMP/LICENSE" "$TMP/THIRD_PARTY_NOTICES.md" "$LICENSE_DIR/"
++# Identitas mesin yang terpasang di APK ini: layanan compile (compile-service/) membangun mesin yang SAMA lalu
++# aplikasi menukar pustakanya, jadi aplikasi mengirim id ini dan server menolak bila mesinnya berbeda.
++if [ -n "$PATCH_SET" ]; then
++  mkdir -p "$STARLING_DIR/assets"
++  printf '%s\n' "${COMMIT:0:12}-$PATCH_SET-$PATCH_HASH" > "$STARLING_DIR/assets/rust-engine-id.txt"
++fi
+ chmod 644 "$SO_DEST"
+ printf '%s\n' "$WANT_STAMP" > "$STAMP"
+ say "terpasang ($ABI, commit ${COMMIT:0:12}, $PROFILE${PATCH_SET:+, perubahan Amber: $PATCH_SET})."
+# FIN part=1/1 files=24

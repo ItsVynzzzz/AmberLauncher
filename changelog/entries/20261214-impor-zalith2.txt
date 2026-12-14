@@ -1,0 +1,17 @@
+# judul: Impor kontrol dari Zalith 2 lebih utuh
+[id]
++ Impor layout kontrol dari Zalith 2 kini lebih utuh: layer beserta tombol pembuka/penutupnya (mis. tombol GUI), sudut tombol yang hanya sebagian bulat, warna dan transparansi tombol, tembus sentuhan (geser kamera dari tombol), kotak teks, serta tombol gulir naik dan turun yang terpisah.
+[en]
++ Importing control layouts from Zalith 2 is now more complete: layers and the buttons that open or close them (such as the GUI button), partly rounded button corners, button colors and transparency, touch pass-through (drag the camera from a button), text boxes, and separate scroll up and scroll down buttons.
+[es]
++ La importación de diseños de controles de Zalith 2 ahora es más completa: capas y los botones que las abren o cierran (como el botón GUI), esquinas de botón redondeadas solo en parte, colores y transparencia de los botones, paso de toque (mover la cámara desde un botón), cuadros de texto y botones de desplazamiento arriba y abajo por separado.
+[fil]
++ Mas kumpleto na ang pag-import ng control layout mula sa Zalith 2: mga layer at ang mga button na nagbubukas o nagsasara ng mga ito (gaya ng GUI button), mga sulok ng button na bahagyang bilog, kulay at transparency ng button, touch pass-through (ikot ng camera mula sa button), mga text box, at hiwalay na button para sa scroll pataas at pababa.
+[pt]
++ A importação de layouts de controle do Zalith 2 está mais completa: camadas e os botões que as abrem ou fecham (como o botão GUI), cantos de botão arredondados só em parte, cores e transparência dos botões, toque que atravessa (girar a câmera a partir de um botão), caixas de texto e botões de rolagem para cima e para baixo separados.
+[th]
++ การนำเข้าเลย์เอาต์ปุ่มควบคุมจาก Zalith 2 สมบูรณ์ขึ้น: เลเยอร์และปุ่มที่เปิดหรือปิดเลเยอร์ (เช่นปุ่ม GUI), มุมปุ่มที่โค้งเฉพาะบางมุม, สีและความโปร่งใสของปุ่ม, การสัมผัสทะลุปุ่ม (ลากเพื่อหมุนกล้องจากปุ่ม), กล่องข้อความ และปุ่มเลื่อนขึ้นกับเลื่อนลงที่แยกกัน
+[vi]
++ Việc nhập bố cục điều khiển từ Zalith 2 nay đầy đủ hơn: các lớp (layer) cùng nút mở hoặc đóng lớp (như nút GUI), góc nút chỉ bo tròn một phần, màu và độ trong suốt của nút, chạm xuyên qua nút (kéo để xoay camera từ nút), ô văn bản, và nút cuộn lên và cuộn xuống riêng biệt.
+[zh]
++ 从 Zalith 2 导入控制布局现在更完整：支持图层及开关图层的按钮（如 GUI 按钮）、仅部分圆角的按钮、按钮颜色和透明度、触摸穿透（从按钮拖动转动视角）、文本框，以及分开的向上和向下滚动按钮。

@@ -8,6 +8,7 @@ import com.israadev.nuxlauncher.core.controls.ControlLook
 import com.israadev.nuxlauncher.core.controls.ControlPresetManager
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+import com.israadev.nuxlauncher.core.controls.models.ScrollDirection
 import com.israadev.nuxlauncher.core.crash.LauncherLog
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.movtery.inputmap.keycodes.LwjglGlfwKeycode as Key
@@ -643,6 +644,9 @@ object RustTouchLayout {
         val system = ArrayList<CustomControlButton>()
 
         for (b in buttons) {
+            // Mesin tidak punya layer: tombol yang tersembunyi di awal, tombol yang hanya mengatur layer, dan kotak teks
+            // tidak dikirim (tombol di layer yang terlihat tetap ikut).
+            if (b.isLabel || b.layerOnly || (b.layer.isNotEmpty() && b.layerHidden)) continue
             val inGame = b.showMode != ControlShowMode.MENU
             val inMenu = b.showMode != ControlShowMode.GAME
             val k = engineOpacity(b.opacity)
@@ -695,7 +699,7 @@ object RustTouchLayout {
             primary = !b.isSystem && b.heightDp >= 56,
             cornerDp = b.cornerRadiusDp.toFloat(),
             toggle = macro == null && (b.isToggle || (b.isMacro && b.macroType == "COMBO")),
-            passthrough = lookDrag && !b.isSystem && !b.isMacro && (b.isMouseButton || b.keyCode == Key.GLFW_KEY_SPACE),
+            passthrough = !b.isSystem && !b.isMacro && (b.lookThrough || (lookDrag && (b.isMouseButton || b.keyCode == Key.GLFW_KEY_SPACE))),
             inGame = b.showMode != ControlShowMode.MENU,
             inMenu = b.showMode != ControlShowMode.GAME,
             macroId = if (macro != null) b.id else "",
@@ -747,6 +751,10 @@ object RustTouchLayout {
                 "CLOSE" -> listOf("key.keyboard.escape")
                 else -> emptyList() // FPS dan keyboard layar milik launcher, tidak ada di mesin
             }
+        }
+        // Gulir satu arah: roda mouse naik/turun (token yang sama dengan separuh widget gulir).
+        if (b.scrollDirection.isNotEmpty()) {
+            return listOf(if (ScrollDirection.isUp(b.scrollDirection)) "mouse.scroll.up" else "mouse.scroll.down")
         }
         if (b.isMacro) {
             if (b.macroType != "COMBO") return emptyList()

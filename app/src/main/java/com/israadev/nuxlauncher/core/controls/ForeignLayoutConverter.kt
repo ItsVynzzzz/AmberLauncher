@@ -1,11 +1,14 @@
 package com.israadev.nuxlauncher.core.controls
 
 import com.google.gson.JsonObject
+import com.israadev.nuxlauncher.core.controls.models.ControlCorners
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+import com.israadev.nuxlauncher.core.controls.models.ScrollDirection
 import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
 import java.util.Locale
 import java.util.UUID
+import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
@@ -18,10 +21,13 @@ import kotlin.math.roundToInt
  *
  * Yang ikut diubah: posisi, ukuran, kode tombol (termasuk beberapa tombol sekaligus jadi kombinasi),
  * klik mouse, scroll, tombol keyboard/menu/sembunyikan GUI, joystick, mode toggle, kapan tombol tampil, dan
- * makro teks chat dari Zalith 2. Yang tidak punya padanan di Amber dilewati dan dihitung: layer yang
- * tersembunyi dan tombol pengatur layer, mouse virtual, laci (isinya dibentangkan jadi tombol biasa), tombol
- * scroll kedua (Amber memakai satu tombol untuk naik dan turun), serta warna, bingkai, geser-untuk-tekan,
- * dan tembus sentuhan.
+ * makro teks chat dari Zalith 2. Dari Zalith 2 juga ikut: layer beserta tombol yang membuka/menutupnya,
+ * bentuk sudut (tiap sudut bisa bulat atau siku), warna dan tembus-pandang gaya tombol (tombol yang transparan
+ * penuh tetap bisa disentuh tapi tidak terlihat), tembus sentuhan (geser kamera dari tombol), kotak teks, dan
+ * tombol gulir naik/turun yang terpisah. Yang tidak punya padanan di Amber dilewati atau disederhanakan:
+ * layer tersembunyi yang tidak pernah dibuka tombol mana pun, mouse virtual, laci Pojav (isinya dibentangkan
+ * jadi tombol biasa), tombol scroll kedua dari Pojav (Amber memakai satu tombol untuk naik dan turun), serta
+ * bingkai, warna saat ditekan, warna dan gaya huruf, dan geser-untuk-tekan per tombol.
  *
  * Berkas orang lain tidak dipercaya: tidak ada refleksi dan tidak ada kelas yang dimuat dari berkas, setiap
  * kolom dicek tipenya, angka dibatasi ke rentang yang sama dengan editor, dan ungkapan posisi dihitung oleh
@@ -120,7 +126,8 @@ object ForeignLayoutConverter {
         val mouseButton: Int = 0,
         val isScroll: Boolean = false,
         val systemAction: String = "",
-        val command: String = ""
+        val command: String = "",
+        val scrollDirection: String = ""
     )
 
     fun detect(root: JsonObject): Source? {
@@ -411,57 +418,232 @@ object ForeignLayoutConverter {
 
     // ---- Zalith Launcher 2 ------------------------------------------------------------------------
 
+    private const val MAX_STYLES = 256
+    private const val EVENT_SWITCH_LAYER = "switch_layer"
+    private const val EVENT_SHOW_LAYER = "show_layer"
+    private const val EVENT_HIDE_LAYER = "hide_layer"
+
+    /** Tampilan dari gaya tombol Zalith 2 yang bisa ditiru Amber: sudut yang bulat, warna sendiri, kepekatan. */
+    private class ZLook(val cornerMask: Int, val cornerDp: Float, val tint: Int, val opacity: Float)
+
+    private val ZLOOK_BUTTON = ZLook(ControlCorners.ALL, 8f, 0, 0.85f)
+
+    /** Kotak teks tanpa gaya: hanya tulisan, tanpa latar. */
+    private val ZLOOK_TEXT = ZLook(ControlCorners.ALL, 8f, 0, 0f)
+
+    /** Layer tempat sebuah tombol berada: nama di Amber ("" = tanpa layer), tersembunyi di awal atau tidak, dan mode tampilnya. */
+    private class ZLayer(val key: String, val hidden: Boolean, val mode: String)
+
+    private class ZCtx(
+        val screen: Screen,
+        val acc: Acc,
+        val looks: Map<String, ZLook>,
+        /** uuid layer Zalith 2 ke nama layer di Amber. */
+        val layerKeys: Map<String, String>
+    )
+
     private fun convertZalith2(root: JsonObject, screen: Screen, acc: Acc) {
-        for (layer in root.objects("layers")) {
+        val layers = root.objects("layers")
+        // Layer baru diberi nama di Amber bila ada tombol yang membuka/menutupnya; layer yang tidak pernah diatur tombol
+        // lain cukup jadi tombol biasa. Layer tersembunyi yang tidak pernah dibuka tombol mana pun dilewati (tombolnya
+        // memang dimatikan pembuat layout).
+        val targeted = HashSet<String>()
+        for (layer in layers) for (n in layer.objects("normalButtons")) for (e in n.objects("clickEvents")) {
+            if (isLayerEvent(e.strOr("type"))) targeted.add(e.strOr("key"))
+        }
+        val ctx = ZCtx(screen, acc, zalithLooks(root), zalithLayerKeys(layers, targeted))
+        for (layer in layers) {
             val normals = layer.objects("normalButtons")
             val joysticks = layer.objects("joystickButtons")
-            if (layer.boolOr("hide", false)) {
-                // Layer yang disembunyikan biasanya dibuka lewat tombol lain; Amber tidak punya layer.
-                acc.skipped += normals.size + joysticks.size
+            val texts = layer.objects("textBoxes")
+            val hide = layer.boolOr("hide", false)
+            val uuid = layer.strOr("uuid")
+            val key = ctx.layerKeys[uuid] ?: ""
+            if (key.isEmpty() && (hide || uuid in targeted)) {
+                // Layer tersembunyi tanpa pembuka, atau melebihi batas jumlah layer.
+                acc.skipped += normals.size + joysticks.size + texts.size
                 continue
             }
-            val layerMode = zalithShowMode(layer.strOr("visibilityType"))
-            for (n in normals) zalithButton(n, layerMode, screen, acc)
-            for (j in joysticks) zalithJoystick(j, layerMode, screen, acc)
+            val zl = ZLayer(key, key.isNotEmpty() && hide, zalithShowMode(layer.strOr("visibilityType")))
+            for (n in normals) zalithButton(n, zl, ctx)
+            for (j in joysticks) zalithJoystick(j, zl, ctx)
+            for (t in texts) zalithTextBox(t, zl, ctx)
         }
     }
 
-    private fun zalithButton(o: JsonObject, layerMode: String, screen: Screen, acc: Acc) {
-        val action = zalithAction(o.objects("clickEvents"))
-        if (action == null || (action.isScroll && acc.scrollAdded)) {
-            acc.skipped++
+    private fun isLayerEvent(type: String): Boolean =
+        type == EVENT_SWITCH_LAYER || type == EVENT_SHOW_LAYER || type == EVENT_HIDE_LAYER
+
+    /** Nama layer di Amber tiap layer yang dipakai: nama dari Zalith 2, dibuat unik, paling banyak [ControlLayers.MAX_LAYERS]. */
+    private fun zalithLayerKeys(layers: List<JsonObject>, targeted: Set<String>): Map<String, String> {
+        val out = LinkedHashMap<String, String>()
+        val used = HashSet<String>()
+        for ((i, layer) in layers.withIndex()) {
+            val uuid = layer.strOr("uuid")
+            if (uuid.isEmpty() || uuid !in targeted) continue
+            if (out.size >= ControlLayers.MAX_LAYERS) break
+            val base = ControlLayers.cleanName(layer.strOr("name")).ifEmpty { "Layer ${i + 1}" }
+            var key = base
+            var n = 2
+            while (!used.add(key)) {
+                val suffix = " ${n++}"
+                key = base.take(ControlLayers.MAX_NAME - suffix.length) + suffix
+            }
+            out[uuid] = key
+        }
+        return out
+    }
+
+    /** Kejadian layer dari daftar klik sebuah tombol, dalam istilah Amber; yang menunjuk layer tak dikenal dibuang. */
+    private fun zalithLayerEvents(events: List<JsonObject>, layerKeys: Map<String, String>): List<String> {
+        val out = ArrayList<String>()
+        for (e in events) {
+            val kind = when (e.strOr("type")) {
+                EVENT_SWITCH_LAYER -> ControlLayers.SWITCH
+                EVENT_SHOW_LAYER -> ControlLayers.SHOW
+                EVENT_HIDE_LAYER -> ControlLayers.HIDE
+                else -> continue
+            }
+            val key = layerKeys[e.strOr("key")] ?: continue
+            out.add(kind + key)
+        }
+        return ControlLayers.cleanEvents(out)
+    }
+
+    /**
+     * Gaya tombol Zalith 2 (uuid ke tampilan). Tema gelap dipakai kecuali gaya "umum" yang memakai tema terang di
+     * kedua tema, sama seperti di Zalith 2.
+     */
+    private fun zalithLooks(root: JsonObject): Map<String, ZLook> {
+        val out = HashMap<String, ZLook>()
+        for (s in root.objects("styles")) {
+            if (out.size >= MAX_STYLES) break
+            val id = s.strOr("uuid")
+            if (id.isEmpty()) continue
+            val light = s.obj("lightStyle")
+            val dark = s.obj("darkStyle")
+            val cfg = (if (s.boolOr("commonStyle", true)) light ?: dark else dark ?: light) ?: continue
+            out[id] = zalithLook(cfg)
+        }
+        return out
+    }
+
+    private fun zalithLook(cfg: JsonObject): ZLook {
+        val alpha = cfg.floatOr("alpha", 1f).coerceIn(0f, 1f)
+        val bg = cfg.argbOrNull("backgroundColor")
+        val bgAlpha = if (bg == null) 0.5f else ((bg ushr 24) and 0xFF) / 255f
+        // Latar setengah transparan (bawaan Zalith 2) = tampilan bawaan Amber; makin transparan makin pudar, 0 = tak terlihat.
+        val base = if (bgAlpha >= 0.5f) 0.85f + 0.15f * (bgAlpha - 0.5f) / 0.5f else 0.85f * bgAlpha / 0.5f
+        val shown = base * alpha
+        val opacity = if (shown < 0.02f) 0f else shown.coerceIn(ControlLimits.MIN_SAFE_OPACITY, 1f)
+        val rgb = if (bg == null) 0 else bg and 0xFFFFFF
+        val tint = if (rgb == 0) 0 else (0xFF shl 24) or rgb
+        val r = cfg.obj("borderRadius")
+        if (r == null) return ZLook(ControlCorners.ALL, 8f, tint, opacity)
+        val tl = r.floatOr("topStart", 0f)
+        val tr = r.floatOr("topEnd", 0f)
+        val br = r.floatOr("bottomEnd", 0f)
+        val bl = r.floatOr("bottomStart", 0f)
+        var mask = 0
+        if (tl > 0f) mask = mask or ControlCorners.TOP_LEFT
+        if (tr > 0f) mask = mask or ControlCorners.TOP_RIGHT
+        if (br > 0f) mask = mask or ControlCorners.BOTTOM_RIGHT
+        if (bl > 0f) mask = mask or ControlCorners.BOTTOM_LEFT
+        val radius = max(max(tl, tr), max(br, bl)).coerceIn(0f, 100f)
+        return ZLook(mask, radius, tint, opacity)
+    }
+
+    private fun zalithName(o: JsonObject): String = o.obj("text")?.strOr("default") ?: o.strOr("text")
+
+    private fun zalithButton(o: JsonObject, layer: ZLayer, c: ZCtx) {
+        val events = o.objects("clickEvents")
+        val action = zalithAction(events)
+        val layerEvents = zalithLayerEvents(events, c.layerKeys)
+        if (action == null && layerEvents.isEmpty()) {
+            c.acc.skipped++
             return
         }
-        val size = zalithSize(o.obj("buttonSize"), screen)
-        val center = zalithCenter(o.obj("position"), size.first, size.second, screen)
+        val size = zalithSize(o.obj("buttonSize"), c.screen)
+        val center = zalithCenter(o.obj("position"), size.first, size.second, c.screen)
         val ownMode = zalithShowMode(o.strOr("visibilityType"))
-        val button = build(
-            name = o.obj("text")?.strOr("default") ?: "",
-            action = action,
+        // Tombol menu/keyboard bawaan launcher memakai tampilan Amber (tidak ikut gaya Zalith 2).
+        val look = if (action != null && action.systemAction.isNotEmpty()) ZLOOK_BUTTON
+        else c.looks[o.strOr("buttonStyle")] ?: ZLOOK_BUTTON
+        val name = zalithName(o).trim()
+        val built = build(
+            name = name.ifEmpty { if (action == null) "LAYER" else "" },
+            action = action ?: Action(),
             xPercent = center.first,
             yPercent = center.second,
             widthDp = size.first,
             heightDp = size.second,
-            opacity = 0.85f,
-            cornerDp = 8f,
+            opacity = look.opacity,
+            cornerDp = look.cornerDp,
             toggle = o.boolOr("isToggleable", false),
-            showMode = if (ownMode == ControlShowMode.ALWAYS) layerMode else ownMode
+            showMode = if (ownMode == ControlShowMode.ALWAYS) layer.mode else ownMode
         )
-        if (acc.add(button) && action.isScroll) acc.scrollAdded = true
+        // Tombol menu/keyboard bawaan launcher tidak ikut gaya, layer, atau tembus sentuhan: harus selalu terlihat dan terjangkau.
+        val button = if (built.isSystem) built else built.copy(
+            opacity = if (look.opacity < ControlLimits.MIN_SAFE_OPACITY) 0f else built.opacity,
+            cornerMask = look.cornerMask,
+            color = look.tint,
+            layer = layer.key,
+            layerHidden = layer.hidden,
+            layerEvents = layerEvents,
+            layerOnly = action == null,
+            lookThrough = o.boolOr("isPenetrable", false) && !built.isToggle && !built.isMacro &&
+                !built.isScroll && built.scrollDirection.isEmpty() && action != null
+        )
+        c.acc.add(button)
     }
 
-    private fun zalithJoystick(o: JsonObject, layerMode: String, screen: Screen, acc: Acc) {
+    private fun zalithTextBox(o: JsonObject, layer: ZLayer, c: ZCtx) {
+        val text = zalithName(o).trim()
+        if (text.isEmpty()) {
+            c.acc.skipped++
+            return
+        }
+        val size = zalithSize(o.obj("buttonSize"), c.screen)
+        val center = zalithCenter(o.obj("position"), size.first, size.second, c.screen)
+        val ownMode = zalithShowMode(o.strOr("visibilityType"))
+        val look = c.looks[o.strOr("buttonStyle")] ?: ZLOOK_TEXT
+        val built = build(
+            name = text,
+            action = Action(),
+            xPercent = center.first,
+            yPercent = center.second,
+            widthDp = size.first,
+            heightDp = size.second,
+            opacity = look.opacity,
+            cornerDp = look.cornerDp,
+            toggle = false,
+            showMode = if (ownMode == ControlShowMode.ALWAYS) layer.mode else ownMode
+        )
+        c.acc.add(
+            built.copy(
+                opacity = if (look.opacity < ControlLimits.MIN_SAFE_OPACITY) 0f else built.opacity,
+                cornerMask = look.cornerMask,
+                color = look.tint,
+                layer = layer.key,
+                layerHidden = layer.hidden,
+                isLabel = true
+            )
+        )
+    }
+
+    private fun zalithJoystick(o: JsonObject, layer: ZLayer, c: ZCtx) {
         val sidePx = if (o.strOr("sizeType") == "dp") {
             o.floatOr("sizeDp", 200f)
         } else {
-            o.floatOr("sizePercentage", 2500f) / 10000f * screen.h
+            o.floatOr("sizePercentage", 2500f) / 10000f * c.screen.h
         }
         val side = sidePx.roundToInt().coerceIn(ControlLimits.MIN_JOYSTICK_DP, ControlLimits.MAX_JOYSTICK_DP)
-        val center = zalithCenter(o.obj("position"), side.toFloat(), side.toFloat(), screen)
+        val center = zalithCenter(o.obj("position"), side.toFloat(), side.toFloat(), c.screen)
         val ownMode = zalithShowMode(o.strOr("visibilityType"))
         addJoystick(
-            acc, center.first, center.second, side, 0.85f, o.boolOr("canLock", false),
-            if (ownMode == ControlShowMode.ALWAYS) layerMode else ownMode
+            c.acc, center.first, center.second, side, 0.85f, o.boolOr("canLock", false),
+            if (ownMode == ControlShowMode.ALWAYS) layer.mode else ownMode,
+            layer.key, layer.hidden
         )
     }
 
@@ -528,8 +710,17 @@ object ForeignLayoutConverter {
     private fun zalithLauncherEvent(key: String): Action? = when {
         key == EVENT_KEYBOARD -> Action(systemAction = "KEYBOARD")
         key == EVENT_MENU -> Action(systemAction = "MENU")
-        key.startsWith(EVENT_SCROLL_PREFIX) -> Action(isScroll = true)
+        key.startsWith(EVENT_SCROLL_PREFIX) -> zalithScroll(key.removePrefix(EVENT_SCROLL_PREFIX))
         else -> mouseByName(key)
+    }
+
+    /** "up", "up.single", "down", "down.single" (sesudah awalan scroll_) jadi tombol gulir satu arah. */
+    private fun zalithScroll(dir: String): Action? = when (dir) {
+        "up" -> Action(scrollDirection = ScrollDirection.UP)
+        "up.single" -> Action(scrollDirection = ScrollDirection.UP_ONCE)
+        "down" -> Action(scrollDirection = ScrollDirection.DOWN)
+        "down.single" -> Action(scrollDirection = ScrollDirection.DOWN_ONCE)
+        else -> null
     }
 
     private fun mouseByName(key: String): Action? = when (key) {
@@ -553,6 +744,7 @@ object ForeignLayoutConverter {
         action.systemAction == "MENU" -> "MENU"
         action.systemAction == "HIDE_GUI" -> "GUI"
         action.isScroll -> "SCROLL"
+        action.scrollDirection.isNotEmpty() -> if (ScrollDirection.isUp(action.scrollDirection)) "UP" else "DOWN"
         action.isMouse -> when (action.mouseButton) {
             LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT -> "RMB"
             LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE -> "MMB"
@@ -592,8 +784,15 @@ object ForeignLayoutConverter {
             heightDp = h,
             opacity = opacity.coerceIn(ControlLimits.MIN_SAFE_OPACITY, 1f),
             cornerRadiusDp = cornerDp.roundToInt().coerceIn(0, min(w.toFloat(), h.toFloat()).toInt() / 2),
-            isToggle = toggle && !isSystem && !action.isScroll,
+            isToggle = toggle && !isSystem && !action.isScroll && action.scrollDirection.isEmpty(),
             isScroll = action.isScroll,
+            scrollDirection = action.scrollDirection,
+            // Gulir satu arah tanpa nama di Zalith 2 diberi panah supaya jelas arahnya.
+            icon = if (name.isBlank() && action.scrollDirection.isNotEmpty()) {
+                if (ScrollDirection.isUp(action.scrollDirection)) "chev_up" else "chev_down"
+            } else {
+                ""
+            },
             isSystem = isSystem,
             systemAction = action.systemAction,
             isMacro = isCombo || isCommand,
@@ -612,7 +811,9 @@ object ForeignLayoutConverter {
         sideDp: Int,
         opacity: Float,
         autoSprint: Boolean,
-        showMode: String
+        showMode: String,
+        layer: String = "",
+        layerHidden: Boolean = false
     ) {
         acc.add(
             CustomControlButton(
@@ -627,7 +828,9 @@ object ForeignLayoutConverter {
                 cornerRadiusDp = sideDp / 2,
                 isJoystick = true,
                 autoSprint = autoSprint,
-                showMode = if (ControlShowMode.isValid(showMode)) showMode else ControlShowMode.ALWAYS
+                showMode = if (ControlShowMode.isValid(showMode)) showMode else ControlShowMode.ALWAYS,
+                layer = layer,
+                layerHidden = layer.isNotEmpty() && layerHidden
             )
         )
     }
@@ -650,6 +853,22 @@ object ForeignLayoutConverter {
     }
 
     private fun JsonObject.floatOr(key: String, def: Float): Float = numOrNull(key)?.toFloat() ?: def
+
+    /**
+     * Warna Zalith 2 sebagai ARGB. Disimpan sebagai bilangan: biasanya 32 bit ARGB; format lama menaruh ARGB di
+     * 32 bit teratas (bila bagian itu tidak nol).
+     */
+    private fun JsonObject.argbOrNull(key: String): Int? {
+        val e = get(key)
+        if (e == null || !e.isJsonPrimitive || !e.asJsonPrimitive.isNumber) return null
+        val v = try {
+            e.asBigDecimal.toLong()
+        } catch (_: Exception) {
+            return null
+        }
+        val high = (v ushr 32) and 0xFFFFFFFFL
+        return if (high != 0L) (v ushr 32).toInt() else v.toInt()
+    }
 
     private fun JsonObject.boolOr(key: String, def: Boolean): Boolean {
         val e = get(key)

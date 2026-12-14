@@ -2,6 +2,7 @@ package com.israadev.nuxlauncher.ui.control
 
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.os.SystemClock
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -30,6 +31,7 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -41,7 +43,9 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import com.israadev.nuxlauncher.FpsMode
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
+import com.israadev.nuxlauncher.core.controls.models.ScrollDirection
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+import com.israadev.nuxlauncher.core.controls.ControlLayers
 import com.israadev.nuxlauncher.core.controls.ControlLimits
 import com.israadev.nuxlauncher.core.controls.ControlLook
 import com.israadev.nuxlauncher.core.controls.JoystickLogic
@@ -81,6 +85,10 @@ import kotlin.math.roundToInt
  * Dua mode tampil: tiap tombol biasa punya [CustomControlButton.showMode] (selalu / hanya saat main /
  * hanya saat menu). [inMenu] true bila game sedang menampilkan kursor (inventori, chat, jeda). Tombol
  * yang tidak cocok dengan mode saat ini tidak disusun sama sekali, jadi tidak membebani layar.
+ *
+ * Layer tombol (lihat [ControlLayers]): tombol yang berada di layer tersembunyi tidak disusun sama sekali. Himpunan layer
+ * tersembunyi hanya hidup selama lapisan ini ada (dimulai dari tanda tiap tombol) dan diubah oleh tombol yang punya
+ * kejadian layer. Tombol sistem tidak pernah punya layer.
  */
 @Composable
 fun GameControlsLayer(
@@ -113,6 +121,13 @@ fun GameControlsLayer(
     }
     // Ada pil menu: tombol "sembunyikan GUI" yang berdiri sendiri tidak digambar (fungsinya sudah ada di pil).
     val hasPill = buttons.any { it.isMenuPill() }
+    // Layer yang sedang tersembunyi. Dimulai ulang hanya bila tanda layer di tata letak berubah (bukan tiap tombol digeser).
+    val layerSeed = remember(buttons) { ControlLayers.initiallyHidden(buttons) }
+    val hiddenLayersState = remember(layerSeed) { mutableStateOf(layerSeed) }
+    val hiddenLayers = hiddenLayersState.value
+    val runLayerEvents = remember(hiddenLayersState) {
+        { events: List<String> -> hiddenLayersState.value = ControlLayers.apply(hiddenLayersState.value, events) }
+    }
     // Pengali kepekatan tombol layar dari menu dalam game ("Opasitas tombol"). derivedStateOf: tombol hanya disusun
     // ulang bila nilai ini berubah, bukan setiap kali pengaturan lain disimpan.
     val settingsState = SettingsManager.settings.collectAsState()
@@ -120,7 +135,8 @@ fun GameControlsLayer(
         derivedStateOf { settingsState.value.controlOpacityPercent.coerceIn(30, 100) / 100f }
     }
     buttons.forEach { source ->
-        key(source.id) {
+        // Kotak teks tidak membuat jendela sendiri saat tiap tombol jadi jendela: jendela menelan sentuhan di areanya.
+        if (ControlLayers.shown(source, hiddenLayers) && !(source.isLabel && buttonsAsWindows)) key(source.id) {
             // Tampilan FPS dan RAM lebih lebar dari tombol FPS lama; ukurannya diperlebar di sini saja,
             // tata letak yang tersimpan tidak berubah. Tombol biasa dan joystick mengalikan kepekatannya dengan
             // opasitas dari menu dalam game; tombol sistem (pil menu, FPS) tidak, supaya menunya selalu terlihat.
@@ -188,7 +204,7 @@ fun GameControlsLayer(
                     if (btn.isJoystick) {
                         CustomVirtualJoystick(button = btn, modifier = place)
                     } else {
-                        CustomVirtualButton(button = btn, modifier = place)
+                        CustomVirtualButton(button = btn, modifier = place, onLayerEvents = runLayerEvents)
                     }
                 }
             }
@@ -239,6 +255,10 @@ private fun PlacedAt(
  * perintahnya setengah terkirim. Karena itu pengetikan jalan di wadah sendiri, bukan di komposisi tombol.
  */
 private val macroTypingScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+
+/** Tombol gulir satu arah yang ditahan: jeda sebelum mulai mengulang, lalu jeda antar ulangan (ms). */
+private const val SCROLL_REPEAT_DELAY_MS = 350L
+private const val SCROLL_REPEAT_MS = 120L
 
 /** Menyalurkan langkah makro "Urutan Aksi" ke input game. */
 internal object BridgeMacroIO : MacroIO {
@@ -438,9 +458,12 @@ private fun SystemIconButton(
 @Composable
 fun CustomVirtualButton(
     button: CustomControlButton,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // Dipanggil saat tombol yang punya kejadian layer disentuh (lihat [ControlLayers]); hanya GameControlsLayer yang memakainya.
+    onLayerEvents: (List<String>) -> Unit = {}
 ) {
     var isPressed by remember { mutableStateOf(false) }
+    val runLayerEvents by rememberUpdatedState(onLayerEvents)
     val coroutineScope = rememberCoroutineScope()
     var turboJob by remember { mutableStateOf<Job?>(null) }
     val spec = remember(button) { skinSpecFor(button) }
@@ -483,6 +506,76 @@ fun CustomVirtualButton(
                 }
             }
         }
+    }
+
+    // Kotak teks: hanya tulisan, tanpa pengolah sentuhan, jadi sentuhan di atasnya langsung ke game di bawahnya.
+    if (button.isLabel) {
+        Box(
+            modifier = modifier
+                .size(width = button.widthDp.dp, height = button.heightDp.dp)
+                .drawBehind { drawControlButton(spec, false) }
+        )
+        return
+    }
+
+    // Kejadian layer (buka/tutup layer lain) dibaca di giliran awal sentuhan tanpa menelan sentuhannya, jadi tombol
+    // yang juga mengirim tombol atau klik tetap bekerja seperti biasa. Hanya jari pertama yang dihitung.
+    val layerGate = if (button.layerEvents.isEmpty()) {
+        Modifier
+    } else {
+        Modifier.pointerInput(button.id, button.layerEvents) {
+            awaitPointerEventScope {
+                while (true) {
+                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                    runLayerEvents(button.layerEvents)
+                    do {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                    } while (event.changes.any { it.pressed })
+                }
+            }
+        }
+    }
+
+    // Gulir hotbar satu arah (dari layout Zalith 2): sekali tiap sentuh, atau diulang selama ditahan.
+    if (button.scrollDirection.isNotEmpty()) {
+        val dy = if (ScrollDirection.isUp(button.scrollDirection)) 1.0 else -1.0
+        val once = ScrollDirection.isOnce(button.scrollDirection)
+        Box(
+            modifier = modifier
+                .size(width = button.widthDp.dp, height = button.heightDp.dp)
+                .drawBehind { drawControlButton(spec, isPressed) }
+                .then(layerGate)
+                .pointerInput(button.id, button.scrollDirection) {
+                    awaitEachGesture {
+                        val down = awaitFirstDown(requireUnconsumed = false)
+                        down.consume()
+                        isPressed = true
+                        CallbackBridge.sendScroll(0.0, dy)
+                        var deadline = SystemClock.uptimeMillis() + SCROLL_REPEAT_DELAY_MS
+                        try {
+                            while (true) {
+                                val event = if (once) {
+                                    awaitPointerEvent()
+                                } else {
+                                    withTimeoutOrNull((deadline - SystemClock.uptimeMillis()).coerceAtLeast(1L)) { awaitPointerEvent() }
+                                }
+                                if (event != null) {
+                                    val change = event.changes.firstFast { it.id == down.id } ?: break
+                                    change.consume()
+                                    if (!change.pressed) break
+                                }
+                                if (!once && SystemClock.uptimeMillis() >= deadline) {
+                                    CallbackBridge.sendScroll(0.0, dy)
+                                    deadline = SystemClock.uptimeMillis() + SCROLL_REPEAT_MS
+                                }
+                            }
+                        } finally {
+                            isPressed = false
+                        }
+                    }
+                }
+        )
+        return
     }
 
     if (button.isScroll) {
@@ -544,6 +637,8 @@ fun CustomVirtualButton(
     }
 
     fun sendPress(down: Boolean) {
+        // Tombol yang hanya mengatur layer tidak mengirim apa pun ke game.
+        if (button.layerOnly) return
         if (button.isMouseButton) {
             CallbackBridge.putMouseEvent(button.mouseButton, down)
         } else {
@@ -558,8 +653,8 @@ fun CustomVirtualButton(
 
     // Geser antar tombol (lihat ButtonSlide): tombol biasa mendaftar dengan posisinya di layar, dan cara
     // menekan/melepasnya (termasuk tampilan tertekan) dititipkan lewat setDown. Hanya tombol "tahan = aktif".
-    val slideTarget = remember(button.id, button.isMouseButton) {
-        ButtonSlide.Target(slideable = !button.isMouseButton)
+    val slideTarget = remember(button.id, button.isMouseButton, button.layerOnly) {
+        ButtonSlide.Target(slideable = !button.isMouseButton && !button.layerOnly)
     }
     val applyDown = rememberUpdatedState<(Boolean) -> Unit> { down ->
         isPressed = down
@@ -576,8 +671,9 @@ fun CustomVirtualButton(
     val base = modifier
         .size(width = button.widthDp.dp, height = button.heightDp.dp)
         .drawBehind { drawControlButton(spec, isPressed || (isSequence && MacroRegistry.isRunning(button.id))) }
+        .then(layerGate)
         .then(
-            if (simple && !button.isMouseButton) {
+            if (simple && !button.isMouseButton && !button.layerOnly) {
                 Modifier.onGloballyPositioned { c ->
                     slideTarget.origin = c.positionInRoot()
                     slideTarget.size = c.size.toSize()
@@ -589,7 +685,7 @@ fun CustomVirtualButton(
 
     Box(
         modifier = if (simple) {
-            base.pointerInput(button.id, button.isMouseButton, button.mouseButton, button.keyCode) {
+            base.pointerInput(button.id, button.isMouseButton, button.mouseButton, button.keyCode, button.lookThrough) {
                 val slop = 6.dp.toPx()
                 val slideInset = 4.dp.toPx()
                 awaitEachGesture {
@@ -598,7 +694,8 @@ fun CustomVirtualButton(
                     ButtonSlide.press(slideTarget)
                     // Dibaca tiap jari menyentuh tombol, jadi mengubah pengaturan langsung berlaku.
                     val settings = SettingsManager.settings.value
-                    val canLook = lookDrag && settings.buttonLookDrag
+                    // "Tembus sentuhan" (dari layout Zalith 2) memutar kamera tanpa menunggu pengaturan global.
+                    val canLook = (lookDrag && settings.buttonLookDrag) || button.lookThrough
                     // Tombol yang memutar kamera saat digeser (lompat/pukul bila "Geser kamera dari tombol" nyala)
                     // tidak ikut berpindah tombol: geserannya sudah punya arti lain.
                     val canSlide = settings.buttonSlide && slideTarget.slideable && !canLook

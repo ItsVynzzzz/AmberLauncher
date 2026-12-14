@@ -51,8 +51,51 @@ data class CustomControlButton(
     // Jeda antar putaran (ms) untuk mode ulang.
     val macroLoopDelayMs: Int = 0,
     // Variasi acak waktu jeda/tahan, 0..50 persen (membuat tombol terasa lebih manusiawi). Juga dipakai Turbo.
-    val macroJitterPercent: Int = 0
+    val macroJitterPercent: Int = 0,
+    // Layer (lapisan tombol, dikenal dari layout Zalith 2). Kosong = tombol tidak punya layer (selalu mengikuti showMode).
+    // Tombol dengan layer hanya tampil selama layernya tidak disembunyikan; layerHidden = layer ini tersembunyi saat game
+    // mulai. Tombol sistem tidak pernah punya layer. Layout lama tanpa kolom-kolom ini memakai nilai bawaan.
+    val layer: String = "",
+    val layerHidden: Boolean = false,
+    // Yang terjadi pada layer saat tombol ini disentuh: "SWITCH:nama" (buka/tutup), "SHOW:nama", "HIDE:nama" (lihat ControlLayers).
+    val layerEvents: List<String> = emptyList(),
+    // Tombol yang hanya mengatur layer: tidak mengirim tombol atau klik apa pun ke game.
+    val layerOnly: Boolean = false,
+    // Sudut mana yang dibulatkan (bit: kiri atas 1, kanan atas 2, kanan bawah 4, kiri bawah 8). Bawaan semua sudut.
+    // Radius tetap dari cornerRadiusDp.
+    val cornerMask: Int = ControlCorners.ALL,
+    // Sentuhan tombol ini juga memutar kamera bila digeser, tanpa menunggu "Geser kamera dari tombol" di Pengaturan
+    // (setara "tembus sentuhan" di Zalith 2). Hanya untuk tombol biasa (tahan = aktif).
+    val lookThrough: Boolean = false,
+    // Kotak teks: hanya tulisan di layar, tidak menerima sentuhan (sentuhan langsung ke game di bawahnya).
+    val isLabel: Boolean = false,
+    // Tombol gulir hotbar satu arah (beda dengan widget gulir isScroll yang punya dua setengah): "UP", "DOWN" (diulang
+    // selama ditahan), "UP_ONCE", "DOWN_ONCE" (sekali tiap sentuh). Kosong = bukan tombol gulir satu arah.
+    val scrollDirection: String = ""
 )
+
+/** Bit sudut untuk [CustomControlButton.cornerMask]. */
+object ControlCorners {
+    const val TOP_LEFT = 1
+    const val TOP_RIGHT = 2
+    const val BOTTOM_RIGHT = 4
+    const val BOTTOM_LEFT = 8
+    const val ALL = 15
+
+    fun clean(mask: Int): Int = mask and ALL
+}
+
+/** Nilai [CustomControlButton.scrollDirection]. */
+object ScrollDirection {
+    const val UP = "UP"
+    const val DOWN = "DOWN"
+    const val UP_ONCE = "UP_ONCE"
+    const val DOWN_ONCE = "DOWN_ONCE"
+
+    fun isValid(v: String): Boolean = v == UP || v == DOWN || v == UP_ONCE || v == DOWN_ONCE
+    fun isUp(v: String): Boolean = v == UP || v == UP_ONCE
+    fun isOnce(v: String): Boolean = v == UP_ONCE || v == DOWN_ONCE
+}
 
 /** Nilai [CustomControlButton.macroRunMode]. Nilai tak dikenal diperlakukan sebagai ONCE. */
 object MacroRunMode {

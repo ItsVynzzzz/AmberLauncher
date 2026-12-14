@@ -4,9 +4,11 @@ import com.google.gson.GsonBuilder
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
+import com.israadev.nuxlauncher.core.controls.models.ControlCorners
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
 import com.israadev.nuxlauncher.core.controls.models.MacroRunMode
+import com.israadev.nuxlauncher.core.controls.models.ScrollDirection
 import java.util.UUID
 import kotlin.math.roundToInt
 
@@ -114,6 +116,21 @@ object ControlLayoutIO {
         // Warna sendiri ditulis sebagai teks "#RRGGBB" supaya mudah dibaca dan diubah tangan; tanpa warna = kolom tidak ada.
         if (!b.isSystem && b.color != ControlLook.NO_COLOR) o.addProperty("color", ControlLook.hex(b.color))
         o.addProperty("showMode", b.showMode)
+        // Kolom tambahan hanya ditulis bila bukan nilai bawaan, supaya berkas layout biasa tetap ringkas.
+        if (b.layer.isNotEmpty()) {
+            o.addProperty("layer", b.layer)
+            if (b.layerHidden) o.addProperty("layerHidden", true)
+        }
+        if (b.layerEvents.isNotEmpty()) {
+            val ev = JsonArray()
+            for (e in b.layerEvents) ev.add(e)
+            o.add("layerEvents", ev)
+        }
+        if (b.layerOnly) o.addProperty("layerOnly", true)
+        if (b.cornerMask != ControlCorners.ALL) o.addProperty("cornerMask", b.cornerMask)
+        if (b.lookThrough) o.addProperty("lookThrough", true)
+        if (b.isLabel) o.addProperty("isLabel", true)
+        if (b.scrollDirection.isNotEmpty()) o.addProperty("scrollDirection", b.scrollDirection)
         return o
     }
 
@@ -142,7 +159,7 @@ object ControlLayoutIO {
             if (foreign != null) {
                 val r = ForeignLayoutConverter.convert(o, foreign, refWidthDp, refHeightDp, MAX_BUTTONS)
                 if (r.buttons.isEmpty()) return ImportResult.Failed(Reason.NO_BUTTONS)
-                return ImportResult.Ok(r.buttons, r.skipped, r.macroCommands, foreign.label)
+                return ImportResult.Ok(ControlLayers.fixUnreachable(r.buttons), r.skipped, r.macroCommands, foreign.label)
             }
             if (o.str("format", "", 32) != FORMAT) return ImportResult.Failed(Reason.NOT_LAYOUT)
             val b = o.get("buttons")
@@ -166,7 +183,7 @@ object ControlLayoutIO {
             out.add(b)
         }
         if (out.isEmpty()) return ImportResult.Failed(Reason.NO_BUTTONS)
-        return ImportResult.Ok(out, skipped, macros)
+        return ImportResult.Ok(ControlLayers.fixUnreachable(out), skipped, macros)
     }
 
     /** Tombol makro yang mengetik chat/perintah sendiri (makro Chat atau Urutan Aksi dengan langkah ketik). */
@@ -204,6 +221,20 @@ object ControlLayoutIO {
         var showMode = o.str("showMode", d.showMode, 8)
         if (isSystem || !ControlShowMode.isValid(showMode)) showMode = ControlShowMode.ALWAYS
 
+        // Layer: tombol sistem tidak pernah punya layer (menu harus selalu terjangkau); tombol yang hanya mengatur layer,
+        // kotak teks, dan gulir satu arah hanya berlaku untuk tombol biasa. Berkas orang lain tidak dipercaya.
+        val plain = !isSystem && !isJoystick
+        val layer = if (isSystem) "" else ControlLayers.cleanName(o.str("layer", "", ControlLayers.MAX_NAME + 8))
+        val layerEvents = if (plain && !o.bool("isLabel", false)) {
+            ControlLayers.cleanEvents(o.strList("layerEvents", ControlLayers.MAX_EVENTS * 2, ControlLayers.MAX_NAME + 16))
+        } else {
+            emptyList()
+        }
+        val isLabel = plain && o.bool("isLabel", false)
+        val isScroll = o.bool("isScroll", d.isScroll)
+        var scrollDirection = o.str("scrollDirection", "", 12)
+        if (!plain || isScroll || isLabel || !ScrollDirection.isValid(scrollDirection)) scrollDirection = ""
+
         return CustomControlButton(
             id = id,
             name = o.str("name", d.name, MAX_NAME),
@@ -221,7 +252,7 @@ object ControlLayoutIO {
             ),
             cornerRadiusDp = o.int("cornerRadiusDp", d.cornerRadiusDp, 0, ControlLimits.MAX_JOYSTICK_DP / 2),
             isToggle = o.bool("isToggle", d.isToggle),
-            isScroll = o.bool("isScroll", d.isScroll),
+            isScroll = isScroll,
             isSystem = isSystem,
             systemAction = systemAction,
             isJoystick = isJoystick,
@@ -240,7 +271,15 @@ object ControlLayoutIO {
             macroRunMode = runMode,
             macroRepeat = o.int("macroRepeat", d.macroRepeat, 1, MacroScript.MAX_REPEAT),
             macroLoopDelayMs = o.int("macroLoopDelayMs", d.macroLoopDelayMs, 0, MacroScript.MAX_LOOP_DELAY_MS),
-            macroJitterPercent = o.int("macroJitterPercent", d.macroJitterPercent, 0, MacroScript.MAX_JITTER)
+            macroJitterPercent = o.int("macroJitterPercent", d.macroJitterPercent, 0, MacroScript.MAX_JITTER),
+            layer = layer,
+            layerHidden = layer.isNotEmpty() && o.bool("layerHidden", d.layerHidden),
+            layerEvents = layerEvents,
+            layerOnly = plain && !isLabel && layerEvents.isNotEmpty() && o.bool("layerOnly", d.layerOnly),
+            cornerMask = ControlCorners.clean(o.int("cornerMask", d.cornerMask, 0, ControlCorners.ALL)),
+            lookThrough = plain && o.bool("lookThrough", d.lookThrough),
+            isLabel = isLabel,
+            scrollDirection = scrollDirection
         )
     }
 

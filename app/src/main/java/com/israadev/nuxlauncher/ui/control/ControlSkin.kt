@@ -5,6 +5,7 @@ import android.graphics.Typeface
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -12,6 +13,8 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.DrawStyle
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
@@ -19,6 +22,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import com.israadev.nuxlauncher.core.controls.ControlLook
+import com.israadev.nuxlauncher.core.controls.models.ControlCorners
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
 import kotlin.math.cos
 import kotlin.math.max
@@ -45,7 +49,8 @@ object ControlSkin {
  * Ringkasan satu tombol untuk digambar. [tint] = warna sendiri (ARGB, 0 = tampilan bawaan; tombol sistem selalu 0).
  * [fade] = 0..1, seberapa terlihat tombol di bawah kepekatan terendah lama ([ControlLook.fade]); 0 = tidak digambar
  * sama sekali. [guide] hanya dinyalakan editor: tombol yang pudar diberi garis putus-putus tipis supaya tetap bisa
- * ditemukan dan disentuh; di dalam game tidak pernah menyala.
+ * ditemukan dan disentuh; di dalam game tidak pernah menyala. [cornerMask] = sudut yang dibulatkan (lihat
+ * [ControlCorners]; bawaan semua). [textBox] = kotak teks: tulisannya selalu terlihat walau latarnya dipudarkan.
  */
 @Immutable
 class SkinSpec(
@@ -58,7 +63,9 @@ class SkinSpec(
     val slash: Boolean = false,
     val tint: Int = 0,
     val fade: Float = 1f,
-    val guide: Boolean = false
+    val guide: Boolean = false,
+    val cornerMask: Int = ControlCorners.ALL,
+    val textBox: Boolean = false
 )
 
 /** Nama "ikon" khusus untuk pil menu (gerigi + mata); digambar oleh [drawControlPill], bukan [drawControlIcon]. */
@@ -113,7 +120,9 @@ fun skinSpecFor(
         // Tombol sistem (menu, FPS, keyboard) tidak ikut warna dan pudar: harus selalu terlihat.
         tint = if (b.isSystem) 0 else ControlLook.normalizeColor(b.color),
         fade = ControlLook.fade(b.opacity, b.isSystem),
-        guide = guide && !b.isSystem
+        guide = guide && !b.isSystem,
+        cornerMask = if (b.isSystem) ControlCorners.ALL else ControlCorners.clean(b.cornerMask),
+        textBox = b.isLabel && !b.isSystem
     )
 }
 
@@ -125,14 +134,15 @@ private fun SkinSpec.pressedGlyph(): Color =
 
 /** Warna ikon/nama saat diam; di atas isian berwarna dibuat sedikit lebih tegas supaya tetap terbaca. */
 private fun SkinSpec.idleGlyph(): Color =
-    Color.White.copy(alpha = if (tint != 0) 0.60f + 0.35f * opacity else 0.45f + 0.40f * opacity)
+    if (textBox) Color.White.copy(alpha = 0.92f)
+    else Color.White.copy(alpha = if (tint != 0) 0.60f + 0.35f * opacity else 0.45f + 0.40f * opacity)
 
 /**
  * Warna ikon setelah dipudarkan. Di editor ([SkinSpec.guide]) ikon tombol yang sangat pudar tetap sedikit tampak, supaya
  * tahu tombol mana itu; di game ikon ikut hilang bersama tombolnya.
  */
 private fun SkinSpec.shownGlyph(c: Color): Color {
-    if (system || fade >= 1f) return c
+    if (system || textBox || fade >= 1f) return c
     val hint = if (guide) 0.40f * (1f - fade) else 0f
     return c.copy(alpha = max(c.alpha * fade, hint))
 }
@@ -304,15 +314,39 @@ private fun DrawScope.drawButtonBase(spec: SkinSpec, pressed: Boolean, selected:
     }
     val sw = (if (selected) 2.2f else if (spec.primary) 1.3f else 1.2f).dp.toPx()
 
-    drawRoundRect(color = fill, cornerRadius = CornerRadius(radius))
-    drawRoundRect(
-        color = edge,
-        topLeft = Offset(sw / 2f, sw / 2f),
-        size = Size(w - sw, h - sw),
-        cornerRadius = CornerRadius(max(radius - sw / 2f, 0f)),
-        style = Stroke(width = sw)
-    )
+    if (spec.cornerMask == ControlCorners.ALL) {
+        drawRoundRect(color = fill, cornerRadius = CornerRadius(radius))
+        drawRoundRect(
+            color = edge,
+            topLeft = Offset(sw / 2f, sw / 2f),
+            size = Size(w - sw, h - sw),
+            cornerRadius = CornerRadius(max(radius - sw / 2f, 0f)),
+            style = Stroke(width = sw)
+        )
+    } else {
+        // Hanya sebagian sudut yang bulat (mis. tombol di tepi layar dari layout Zalith 2).
+        drawMaskedRect(fill, radius, spec.cornerMask, 0f, Fill)
+        drawMaskedRect(edge, radius, spec.cornerMask, sw / 2f, Stroke(width = sw))
+    }
     if (spec.guide && !selected && f < 1f) drawGuideOutline(radius, 0.55f * (1f - f))
+}
+
+/** Persegi dengan hanya sudut yang ada di [mask] yang dibulatkan, dimasukkan [inset] dari tepi (untuk garis tepi). */
+private fun DrawScope.drawMaskedRect(color: Color, radius: Float, mask: Int, inset: Float, style: DrawStyle) {
+    val r = max(radius - inset, 0f)
+    fun corner(bit: Int) = if (mask and bit != 0) CornerRadius(r) else CornerRadius.Zero
+    val path = Path().apply {
+        addRoundRect(
+            RoundRect(
+                left = inset, top = inset, right = size.width - inset, bottom = size.height - inset,
+                topLeftCornerRadius = corner(ControlCorners.TOP_LEFT),
+                topRightCornerRadius = corner(ControlCorners.TOP_RIGHT),
+                bottomRightCornerRadius = corner(ControlCorners.BOTTOM_RIGHT),
+                bottomLeftCornerRadius = corner(ControlCorners.BOTTOM_LEFT)
+            )
+        )
+    }
+    drawPath(path, color, style = style)
 }
 
 /** Garis putus-putus tipis di tepi tombol yang pudar (hanya di editor, lihat [SkinSpec.guide]). */

@@ -1,0 +1,1103 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayers.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayers.kt
+new file mode 100644
+index 0000000..8f66f02
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayers.kt
+@@ -0,0 +1,106 @@
++package com.israadev.nuxlauncher.core.controls
++
++import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
++
++/**
++ * Layer (lapisan tombol) seperti di Zalith 2: sekelompok tombol yang bisa dibuka atau ditutup sekaligus lewat tombol
++ * lain (mis. tombol "GUI" yang menyembunyikan semua tombol, atau tombol tab yang membuka daftar tombol tambahan).
++ *
++ * Tiap tombol menyimpan nama layernya ([CustomControlButton.layer]) dan daftar kejadian layer yang dijalankan saat
++ * disentuh ([CustomControlButton.layerEvents]): "SWITCH:nama" membuka atau menutup, "SHOW:nama" memunculkan,
++ * "HIDE:nama" menyembunyikan. Yang berubah hanya himpunan nama layer yang sedang tersembunyi, dipegang lapisan
++ * tombol di layar selama game jalan (tidak disimpan), dan dimulai dari [initiallyHidden].
++ *
++ * Murni logika (tanpa Android) supaya mudah diuji. Berkas orang lain tidak dipercaya: nama dan jumlah dibatasi, dan
++ * [fixUnreachable] memastikan tidak ada layer yang tersembunyi selamanya karena tidak ada tombol yang bisa membukanya.
++ */
++object ControlLayers {
++    const val MAX_LAYERS = 16
++    const val MAX_NAME = 32
++    const val MAX_EVENTS = 8
++
++    const val SWITCH = "SWITCH:"
++    const val SHOW = "SHOW:"
++    const val HIDE = "HIDE:"
++
++    private val KINDS = listOf(SWITCH, SHOW, HIDE)
++
++    /** Nama layer yang rapi (tanpa spasi pinggir, dipotong), atau "" bila kosong. */
++    fun cleanName(raw: String): String = raw.trim().take(MAX_NAME)
++
++    /** Kejadian layer yang sah dalam bentuk rapi, atau null bila bentuknya salah atau nama layernya kosong. */
++    fun cleanEvent(raw: String): String? {
++        val kind = KINDS.firstOrNull { raw.startsWith(it) } ?: return null
++        val name = cleanName(raw.substring(kind.length))
++        return if (name.isEmpty()) null else kind + name
++    }
++
++    /** Daftar kejadian yang sudah dirapikan: yang tidak sah dibuang, tidak ada duplikat, paling banyak [MAX_EVENTS]. */
++    fun cleanEvents(raw: List<String>): List<String> {
++        val out = ArrayList<String>()
++        for (r in raw) {
++            val e = cleanEvent(r) ?: continue
++            if (e !in out) out.add(e)
++            if (out.size >= MAX_EVENTS) break
++        }
++        return out
++    }
++
++    /** Layer yang tersembunyi saat game mulai: layer yang ditandai tersembunyi oleh salah satu tombolnya. */
++    fun initiallyHidden(buttons: List<CustomControlButton>): Set<String> {
++        val out = LinkedHashSet<String>()
++        for (b in buttons) if (b.layer.isNotEmpty() && b.layerHidden) out.add(b.layer)
++        return out
++    }
++
++    /** Himpunan layer tersembunyi setelah [events] dijalankan berurutan. */
++    fun apply(hidden: Set<String>, events: List<String>): Set<String> {
++        if (events.isEmpty()) return hidden
++        val out = LinkedHashSet(hidden)
++        for (e in events) {
++            when {
++                e.startsWith(SWITCH) -> {
++                    val n = e.substring(SWITCH.length)
++                    if (!out.remove(n)) out.add(n)
++                }
++                e.startsWith(SHOW) -> out.remove(e.substring(SHOW.length))
++                e.startsWith(HIDE) -> out.add(e.substring(HIDE.length))
++            }
++        }
++        return out
++    }
++
++    /** Tombol ini tampil menurut layernya (mode tampil dan lainnya dicek terpisah). Tombol tanpa layer selalu lolos. */
++    fun shown(b: CustomControlButton, hidden: Set<String>): Boolean = b.layer.isEmpty() || b.layer !in hidden
++
++    /**
++     * Layer yang tersembunyi di awal tetapi tidak bisa dibuka tombol mana pun (tidak ada tombol yang tampil, langsung
++     * atau lewat layer lain yang bisa dibuka, yang punya "SWITCH" atau "SHOW" untuknya) dibuat tampil. Tanpa ini
++     * tombolnya hilang selamanya, mis. karena tombol pembukanya tidak ikut terimpor. Mengembalikan daftar yang sama
++     * bila tidak ada yang perlu diubah.
++     */
++    fun fixUnreachable(buttons: List<CustomControlButton>): List<CustomControlButton> {
++        val hidden = initiallyHidden(buttons)
++        if (hidden.isEmpty()) return buttons
++        val open = HashSet<String>()
++        for (b in buttons) if (b.layer.isNotEmpty() && b.layer !in hidden) open.add(b.layer)
++        var changed = true
++        while (changed) {
++            changed = false
++            for (b in buttons) {
++                if (b.layer.isNotEmpty() && b.layer !in open) continue
++                for (e in b.layerEvents) {
++                    val target = when {
++                        e.startsWith(SWITCH) -> e.substring(SWITCH.length)
++                        e.startsWith(SHOW) -> e.substring(SHOW.length)
++                        else -> continue
++                    }
++                    if (target in hidden && open.add(target)) changed = true
++                }
++            }
++        }
++        val stuck = hidden.filter { it !in open }.toSet()
++        if (stuck.isEmpty()) return buttons
++        return buttons.map { if (it.layer in stuck && it.layerHidden) it.copy(layerHidden = false) else it }
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutIO.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutIO.kt
+index 9daa872..731af6a 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutIO.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutIO.kt
+@@ -4,9 +4,11 @@ import com.google.gson.GsonBuilder
+ import com.google.gson.JsonArray
+ import com.google.gson.JsonObject
+ import com.google.gson.JsonParser
++import com.israadev.nuxlauncher.core.controls.models.ControlCorners
+ import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+ import com.israadev.nuxlauncher.core.controls.models.MacroRunMode
++import com.israadev.nuxlauncher.core.controls.models.ScrollDirection
+ import java.util.UUID
+ import kotlin.math.roundToInt
+ 
+@@ -114,6 +116,21 @@ object ControlLayoutIO {
+         // Warna sendiri ditulis sebagai teks "#RRGGBB" supaya mudah dibaca dan diubah tangan; tanpa warna = kolom tidak ada.
+         if (!b.isSystem && b.color != ControlLook.NO_COLOR) o.addProperty("color", ControlLook.hex(b.color))
+         o.addProperty("showMode", b.showMode)
++        // Kolom tambahan hanya ditulis bila bukan nilai bawaan, supaya berkas layout biasa tetap ringkas.
++        if (b.layer.isNotEmpty()) {
++            o.addProperty("layer", b.layer)
++            if (b.layerHidden) o.addProperty("layerHidden", true)
++        }
++        if (b.layerEvents.isNotEmpty()) {
++            val ev = JsonArray()
++            for (e in b.layerEvents) ev.add(e)
++            o.add("layerEvents", ev)
++        }
++        if (b.layerOnly) o.addProperty("layerOnly", true)
++        if (b.cornerMask != ControlCorners.ALL) o.addProperty("cornerMask", b.cornerMask)
++        if (b.lookThrough) o.addProperty("lookThrough", true)
++        if (b.isLabel) o.addProperty("isLabel", true)
++        if (b.scrollDirection.isNotEmpty()) o.addProperty("scrollDirection", b.scrollDirection)
+         return o
+     }
+ 
+@@ -142,7 +159,7 @@ object ControlLayoutIO {
+             if (foreign != null) {
+                 val r = ForeignLayoutConverter.convert(o, foreign, refWidthDp, refHeightDp, MAX_BUTTONS)
+                 if (r.buttons.isEmpty()) return ImportResult.Failed(Reason.NO_BUTTONS)
+-                return ImportResult.Ok(r.buttons, r.skipped, r.macroCommands, foreign.label)
++                return ImportResult.Ok(ControlLayers.fixUnreachable(r.buttons), r.skipped, r.macroCommands, foreign.label)
+             }
+             if (o.str("format", "", 32) != FORMAT) return ImportResult.Failed(Reason.NOT_LAYOUT)
+             val b = o.get("buttons")
+@@ -166,7 +183,7 @@ object ControlLayoutIO {
+             out.add(b)
+         }
+         if (out.isEmpty()) return ImportResult.Failed(Reason.NO_BUTTONS)
+-        return ImportResult.Ok(out, skipped, macros)
++        return ImportResult.Ok(ControlLayers.fixUnreachable(out), skipped, macros)
+     }
+ 
+     /** Tombol makro yang mengetik chat/perintah sendiri (makro Chat atau Urutan Aksi dengan langkah ketik). */
+@@ -204,6 +221,20 @@ object ControlLayoutIO {
+         var showMode = o.str("showMode", d.showMode, 8)
+         if (isSystem || !ControlShowMode.isValid(showMode)) showMode = ControlShowMode.ALWAYS
+ 
++        // Layer: tombol sistem tidak pernah punya layer (menu harus selalu terjangkau); tombol yang hanya mengatur layer,
++        // kotak teks, dan gulir satu arah hanya berlaku untuk tombol biasa. Berkas orang lain tidak dipercaya.
++        val plain = !isSystem && !isJoystick
++        val layer = if (isSystem) "" else ControlLayers.cleanName(o.str("layer", "", ControlLayers.MAX_NAME + 8))
++        val layerEvents = if (plain && !o.bool("isLabel", false)) {
++            ControlLayers.cleanEvents(o.strList("layerEvents", ControlLayers.MAX_EVENTS * 2, ControlLayers.MAX_NAME + 16))
++        } else {
++            emptyList()
++        }
++        val isLabel = plain && o.bool("isLabel", false)
++        val isScroll = o.bool("isScroll", d.isScroll)
++        var scrollDirection = o.str("scrollDirection", "", 12)
++        if (!plain || isScroll || isLabel || !ScrollDirection.isValid(scrollDirection)) scrollDirection = ""
++
+         return CustomControlButton(
+             id = id,
+             name = o.str("name", d.name, MAX_NAME),
+@@ -221,7 +252,7 @@ object ControlLayoutIO {
+             ),
+             cornerRadiusDp = o.int("cornerRadiusDp", d.cornerRadiusDp, 0, ControlLimits.MAX_JOYSTICK_DP / 2),
+             isToggle = o.bool("isToggle", d.isToggle),
+-            isScroll = o.bool("isScroll", d.isScroll),
++            isScroll = isScroll,
+             isSystem = isSystem,
+             systemAction = systemAction,
+             isJoystick = isJoystick,
+@@ -240,7 +271,15 @@ object ControlLayoutIO {
+             macroRunMode = runMode,
+             macroRepeat = o.int("macroRepeat", d.macroRepeat, 1, MacroScript.MAX_REPEAT),
+             macroLoopDelayMs = o.int("macroLoopDelayMs", d.macroLoopDelayMs, 0, MacroScript.MAX_LOOP_DELAY_MS),
+-            macroJitterPercent = o.int("macroJitterPercent", d.macroJitterPercent, 0, MacroScript.MAX_JITTER)
++            macroJitterPercent = o.int("macroJitterPercent", d.macroJitterPercent, 0, MacroScript.MAX_JITTER),
++            layer = layer,
++            layerHidden = layer.isNotEmpty() && o.bool("layerHidden", d.layerHidden),
++            layerEvents = layerEvents,
++            layerOnly = plain && !isLabel && layerEvents.isNotEmpty() && o.bool("layerOnly", d.layerOnly),
++            cornerMask = ControlCorners.clean(o.int("cornerMask", d.cornerMask, 0, ControlCorners.ALL)),
++            lookThrough = plain && o.bool("lookThrough", d.lookThrough),
++            isLabel = isLabel,
++            scrollDirection = scrollDirection
+         )
+     }
+ 
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ForeignLayoutConverter.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ForeignLayoutConverter.kt
+index 3be0332..2ee5c14 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ForeignLayoutConverter.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ForeignLayoutConverter.kt
+@@ -1,11 +1,14 @@
+ package com.israadev.nuxlauncher.core.controls
+ 
+ import com.google.gson.JsonObject
++import com.israadev.nuxlauncher.core.controls.models.ControlCorners
+ import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
++import com.israadev.nuxlauncher.core.controls.models.ScrollDirection
+ import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
+ import java.util.Locale
+ import java.util.UUID
++import kotlin.math.max
+ import kotlin.math.pow
+ import kotlin.math.roundToInt
+ 
+@@ -18,10 +21,13 @@ import kotlin.math.roundToInt
+  *
+  * Yang ikut diubah: posisi, ukuran, kode tombol (termasuk beberapa tombol sekaligus jadi kombinasi),
+  * klik mouse, scroll, tombol keyboard/menu/sembunyikan GUI, joystick, mode toggle, kapan tombol tampil, dan
+- * makro teks chat dari Zalith 2. Yang tidak punya padanan di Amber dilewati dan dihitung: layer yang
+- * tersembunyi dan tombol pengatur layer, mouse virtual, laci (isinya dibentangkan jadi tombol biasa), tombol
+- * scroll kedua (Amber memakai satu tombol untuk naik dan turun), serta warna, bingkai, geser-untuk-tekan,
+- * dan tembus sentuhan.
++ * makro teks chat dari Zalith 2. Dari Zalith 2 juga ikut: layer beserta tombol yang membuka/menutupnya,
++ * bentuk sudut (tiap sudut bisa bulat atau siku), warna dan tembus-pandang gaya tombol (tombol yang transparan
++ * penuh tetap bisa disentuh tapi tidak terlihat), tembus sentuhan (geser kamera dari tombol), kotak teks, dan
++ * tombol gulir naik/turun yang terpisah. Yang tidak punya padanan di Amber dilewati atau disederhanakan:
++ * layer tersembunyi yang tidak pernah dibuka tombol mana pun, mouse virtual, laci Pojav (isinya dibentangkan
++ * jadi tombol biasa), tombol scroll kedua dari Pojav (Amber memakai satu tombol untuk naik dan turun), serta
++ * bingkai, warna saat ditekan, warna dan gaya huruf, dan geser-untuk-tekan per tombol.
+  *
+  * Berkas orang lain tidak dipercaya: tidak ada refleksi dan tidak ada kelas yang dimuat dari berkas, setiap
+  * kolom dicek tipenya, angka dibatasi ke rentang yang sama dengan editor, dan ungkapan posisi dihitung oleh
+@@ -120,7 +126,8 @@ object ForeignLayoutConverter {
+         val mouseButton: Int = 0,
+         val isScroll: Boolean = false,
+         val systemAction: String = "",
+-        val command: String = ""
++        val command: String = "",
++        val scrollDirection: String = ""
+     )
+ 
+     fun detect(root: JsonObject): Source? {
+@@ -411,57 +418,232 @@ object ForeignLayoutConverter {
+ 
+     // ---- Zalith Launcher 2 ------------------------------------------------------------------------
+ 
++    private const val MAX_STYLES = 256
++    private const val EVENT_SWITCH_LAYER = "switch_layer"
++    private const val EVENT_SHOW_LAYER = "show_layer"
++    private const val EVENT_HIDE_LAYER = "hide_layer"
++
++    /** Tampilan dari gaya tombol Zalith 2 yang bisa ditiru Amber: sudut yang bulat, warna sendiri, kepekatan. */
++    private class ZLook(val cornerMask: Int, val cornerDp: Float, val tint: Int, val opacity: Float)
++
++    private val ZLOOK_BUTTON = ZLook(ControlCorners.ALL, 8f, 0, 0.85f)
++
++    /** Kotak teks tanpa gaya: hanya tulisan, tanpa latar. */
++    private val ZLOOK_TEXT = ZLook(ControlCorners.ALL, 8f, 0, 0f)
++
++    /** Layer tempat sebuah tombol berada: nama di Amber ("" = tanpa layer), tersembunyi di awal atau tidak, dan mode tampilnya. */
++    private class ZLayer(val key: String, val hidden: Boolean, val mode: String)
++
++    private class ZCtx(
++        val screen: Screen,
++        val acc: Acc,
++        val looks: Map<String, ZLook>,
++        /** uuid layer Zalith 2 ke nama layer di Amber. */
++        val layerKeys: Map<String, String>
++    )
++
+     private fun convertZalith2(root: JsonObject, screen: Screen, acc: Acc) {
+-        for (layer in root.objects("layers")) {
++        val layers = root.objects("layers")
++        // Layer baru diberi nama di Amber bila ada tombol yang membuka/menutupnya; layer yang tidak pernah diatur tombol
++        // lain cukup jadi tombol biasa. Layer tersembunyi yang tidak pernah dibuka tombol mana pun dilewati (tombolnya
++        // memang dimatikan pembuat layout).
++        val targeted = HashSet<String>()
++        for (layer in layers) for (n in layer.objects("normalButtons")) for (e in n.objects("clickEvents")) {
++            if (isLayerEvent(e.strOr("type"))) targeted.add(e.strOr("key"))
++        }
++        val ctx = ZCtx(screen, acc, zalithLooks(root), zalithLayerKeys(layers, targeted))
++        for (layer in layers) {
+             val normals = layer.objects("normalButtons")
+             val joysticks = layer.objects("joystickButtons")
+-            if (layer.boolOr("hide", false)) {
+-                // Layer yang disembunyikan biasanya dibuka lewat tombol lain; Amber tidak punya layer.
+-                acc.skipped += normals.size + joysticks.size
++            val texts = layer.objects("textBoxes")
++            val hide = layer.boolOr("hide", false)
++            val uuid = layer.strOr("uuid")
++            val key = ctx.layerKeys[uuid] ?: ""
++            if (key.isEmpty() && (hide || uuid in targeted)) {
++                // Layer tersembunyi tanpa pembuka, atau melebihi batas jumlah layer.
++                acc.skipped += normals.size + joysticks.size + texts.size
+                 continue
+             }
+-            val layerMode = zalithShowMode(layer.strOr("visibilityType"))
+-            for (n in normals) zalithButton(n, layerMode, screen, acc)
+-            for (j in joysticks) zalithJoystick(j, layerMode, screen, acc)
++            val zl = ZLayer(key, key.isNotEmpty() && hide, zalithShowMode(layer.strOr("visibilityType")))
++            for (n in normals) zalithButton(n, zl, ctx)
++            for (j in joysticks) zalithJoystick(j, zl, ctx)
++            for (t in texts) zalithTextBox(t, zl, ctx)
+         }
+     }
+ 
+-    private fun zalithButton(o: JsonObject, layerMode: String, screen: Screen, acc: Acc) {
+-        val action = zalithAction(o.objects("clickEvents"))
+-        if (action == null || (action.isScroll && acc.scrollAdded)) {
+-            acc.skipped++
++    private fun isLayerEvent(type: String): Boolean =
++        type == EVENT_SWITCH_LAYER || type == EVENT_SHOW_LAYER || type == EVENT_HIDE_LAYER
++
++    /** Nama layer di Amber tiap layer yang dipakai: nama dari Zalith 2, dibuat unik, paling banyak [ControlLayers.MAX_LAYERS]. */
++    private fun zalithLayerKeys(layers: List<JsonObject>, targeted: Set<String>): Map<String, String> {
++        val out = LinkedHashMap<String, String>()
++        val used = HashSet<String>()
++        for ((i, layer) in layers.withIndex()) {
++            val uuid = layer.strOr("uuid")
++            if (uuid.isEmpty() || uuid !in targeted) continue
++            if (out.size >= ControlLayers.MAX_LAYERS) break
++            val base = ControlLayers.cleanName(layer.strOr("name")).ifEmpty { "Layer ${i + 1}" }
++            var key = base
++            var n = 2
++            while (!used.add(key)) {
++                val suffix = " ${n++}"
++                key = base.take(ControlLayers.MAX_NAME - suffix.length) + suffix
++            }
++            out[uuid] = key
++        }
++        return out
++    }
++
++    /** Kejadian layer dari daftar klik sebuah tombol, dalam istilah Amber; yang menunjuk layer tak dikenal dibuang. */
++    private fun zalithLayerEvents(events: List<JsonObject>, layerKeys: Map<String, String>): List<String> {
++        val out = ArrayList<String>()
++        for (e in events) {
++            val kind = when (e.strOr("type")) {
++                EVENT_SWITCH_LAYER -> ControlLayers.SWITCH
++                EVENT_SHOW_LAYER -> ControlLayers.SHOW
++                EVENT_HIDE_LAYER -> ControlLayers.HIDE
++                else -> continue
++            }
++            val key = layerKeys[e.strOr("key")] ?: continue
++            out.add(kind + key)
++        }
++        return ControlLayers.cleanEvents(out)
++    }
++
++    /**
++     * Gaya tombol Zalith 2 (uuid ke tampilan). Tema gelap dipakai kecuali gaya "umum" yang memakai tema terang di
++     * kedua tema, sama seperti di Zalith 2.
++     */
++    private fun zalithLooks(root: JsonObject): Map<String, ZLook> {
++        val out = HashMap<String, ZLook>()
++        for (s in root.objects("styles")) {
++            if (out.size >= MAX_STYLES) break
++            val id = s.strOr("uuid")
++            if (id.isEmpty()) continue
++            val light = s.obj("lightStyle")
++            val dark = s.obj("darkStyle")
++            val cfg = (if (s.boolOr("commonStyle", true)) light ?: dark else dark ?: light) ?: continue
++            out[id] = zalithLook(cfg)
++        }
++        return out
++    }
++
++    private fun zalithLook(cfg: JsonObject): ZLook {
++        val alpha = cfg.floatOr("alpha", 1f).coerceIn(0f, 1f)
++        val bg = cfg.argbOrNull("backgroundColor")
++        val bgAlpha = if (bg == null) 0.5f else ((bg ushr 24) and 0xFF) / 255f
++        // Latar setengah transparan (bawaan Zalith 2) = tampilan bawaan Amber; makin transparan makin pudar, 0 = tak terlihat.
++        val base = if (bgAlpha >= 0.5f) 0.85f + 0.15f * (bgAlpha - 0.5f) / 0.5f else 0.85f * bgAlpha / 0.5f
++        val shown = base * alpha
++        val opacity = if (shown < 0.02f) 0f else shown.coerceIn(ControlLimits.MIN_SAFE_OPACITY, 1f)
++        val rgb = if (bg == null) 0 else bg and 0xFFFFFF
++        val tint = if (rgb == 0) 0 else (0xFF shl 24) or rgb
++        val r = cfg.obj("borderRadius")
++        if (r == null) return ZLook(ControlCorners.ALL, 8f, tint, opacity)
++        val tl = r.floatOr("topStart", 0f)
++        val tr = r.floatOr("topEnd", 0f)
++        val br = r.floatOr("bottomEnd", 0f)
++        val bl = r.floatOr("bottomStart", 0f)
++        var mask = 0
++        if (tl > 0f) mask = mask or ControlCorners.TOP_LEFT
++        if (tr > 0f) mask = mask or ControlCorners.TOP_RIGHT
++        if (br > 0f) mask = mask or ControlCorners.BOTTOM_RIGHT
++        if (bl > 0f) mask = mask or ControlCorners.BOTTOM_LEFT
++        val radius = max(max(tl, tr), max(br, bl)).coerceIn(0f, 100f)
++        return ZLook(mask, radius, tint, opacity)
++    }
++
++    private fun zalithName(o: JsonObject): String = o.obj("text")?.strOr("default") ?: o.strOr("text")
++
++    private fun zalithButton(o: JsonObject, layer: ZLayer, c: ZCtx) {
++        val events = o.objects("clickEvents")
++        val action = zalithAction(events)
++        val layerEvents = zalithLayerEvents(events, c.layerKeys)
++        if (action == null && layerEvents.isEmpty()) {
++            c.acc.skipped++
+             return
+         }
+-        val size = zalithSize(o.obj("buttonSize"), screen)
+-        val center = zalithCenter(o.obj("position"), size.first, size.second, screen)
++        val size = zalithSize(o.obj("buttonSize"), c.screen)
++        val center = zalithCenter(o.obj("position"), size.first, size.second, c.screen)
+         val ownMode = zalithShowMode(o.strOr("visibilityType"))
+-        val button = build(
+-            name = o.obj("text")?.strOr("default") ?: "",
+-            action = action,
++        // Tombol menu/keyboard bawaan launcher memakai tampilan Amber (tidak ikut gaya Zalith 2).
++        val look = if (action != null && action.systemAction.isNotEmpty()) ZLOOK_BUTTON
++        else c.looks[o.strOr("buttonStyle")] ?: ZLOOK_BUTTON
++        val name = zalithName(o).trim()
++        val built = build(
++            name = name.ifEmpty { if (action == null) "LAYER" else "" },
++            action = action ?: Action(),
+             xPercent = center.first,
+             yPercent = center.second,
+             widthDp = size.first,
+             heightDp = size.second,
+-            opacity = 0.85f,
+-            cornerDp = 8f,
++            opacity = look.opacity,
++            cornerDp = look.cornerDp,
+             toggle = o.boolOr("isToggleable", false),
+-            showMode = if (ownMode == ControlShowMode.ALWAYS) layerMode else ownMode
++            showMode = if (ownMode == ControlShowMode.ALWAYS) layer.mode else ownMode
++        )
++        // Tombol menu/keyboard bawaan launcher tidak ikut gaya, layer, atau tembus sentuhan: harus selalu terlihat dan terjangkau.
++        val button = if (built.isSystem) built else built.copy(
++            opacity = if (look.opacity < ControlLimits.MIN_SAFE_OPACITY) 0f else built.opacity,
++            cornerMask = look.cornerMask,
++            color = look.tint,
++            layer = layer.key,
++            layerHidden = layer.hidden,
++            layerEvents = layerEvents,
++            layerOnly = action == null,
++            lookThrough = o.boolOr("isPenetrable", false) && !built.isToggle && !built.isMacro &&
++                !built.isScroll && built.scrollDirection.isEmpty() && action != null
++        )
++        c.acc.add(button)
++    }
++
++    private fun zalithTextBox(o: JsonObject, layer: ZLayer, c: ZCtx) {
++        val text = zalithName(o).trim()
++        if (text.isEmpty()) {
++            c.acc.skipped++
++            return
++        }
++        val size = zalithSize(o.obj("buttonSize"), c.screen)
++        val center = zalithCenter(o.obj("position"), size.first, size.second, c.screen)
++        val ownMode = zalithShowMode(o.strOr("visibilityType"))
++        val look = c.looks[o.strOr("buttonStyle")] ?: ZLOOK_TEXT
++        val built = build(
++            name = text,
++            action = Action(),
++            xPercent = center.first,
++            yPercent = center.second,
++            widthDp = size.first,
++            heightDp = size.second,
++            opacity = look.opacity,
++            cornerDp = look.cornerDp,
++            toggle = false,
++            showMode = if (ownMode == ControlShowMode.ALWAYS) layer.mode else ownMode
++        )
++        c.acc.add(
++            built.copy(
++                opacity = if (look.opacity < ControlLimits.MIN_SAFE_OPACITY) 0f else built.opacity,
++                cornerMask = look.cornerMask,
++                color = look.tint,
++                layer = layer.key,
++                layerHidden = layer.hidden,
++                isLabel = true
++            )
+         )
+-        if (acc.add(button) && action.isScroll) acc.scrollAdded = true
+     }
+ 
+-    private fun zalithJoystick(o: JsonObject, layerMode: String, screen: Screen, acc: Acc) {
++    private fun zalithJoystick(o: JsonObject, layer: ZLayer, c: ZCtx) {
+         val sidePx = if (o.strOr("sizeType") == "dp") {
+             o.floatOr("sizeDp", 200f)
+         } else {
+-            o.floatOr("sizePercentage", 2500f) / 10000f * screen.h
++            o.floatOr("sizePercentage", 2500f) / 10000f * c.screen.h
+         }
+         val side = sidePx.roundToInt().coerceIn(ControlLimits.MIN_JOYSTICK_DP, ControlLimits.MAX_JOYSTICK_DP)
+-        val center = zalithCenter(o.obj("position"), side.toFloat(), side.toFloat(), screen)
++        val center = zalithCenter(o.obj("position"), side.toFloat(), side.toFloat(), c.screen)
+         val ownMode = zalithShowMode(o.strOr("visibilityType"))
+         addJoystick(
+-            acc, center.first, center.second, side, 0.85f, o.boolOr("canLock", false),
+-            if (ownMode == ControlShowMode.ALWAYS) layerMode else ownMode
++            c.acc, center.first, center.second, side, 0.85f, o.boolOr("canLock", false),
++            if (ownMode == ControlShowMode.ALWAYS) layer.mode else ownMode,
++            layer.key, layer.hidden
+         )
+     }
+ 
+@@ -528,10 +710,19 @@ object ForeignLayoutConverter {
+     private fun zalithLauncherEvent(key: String): Action? = when {
+         key == EVENT_KEYBOARD -> Action(systemAction = "KEYBOARD")
+         key == EVENT_MENU -> Action(systemAction = "MENU")
+-        key.startsWith(EVENT_SCROLL_PREFIX) -> Action(isScroll = true)
++        key.startsWith(EVENT_SCROLL_PREFIX) -> zalithScroll(key.removePrefix(EVENT_SCROLL_PREFIX))
+         else -> mouseByName(key)
+     }
+ 
++    /** "up", "up.single", "down", "down.single" (sesudah awalan scroll_) jadi tombol gulir satu arah. */
++    private fun zalithScroll(dir: String): Action? = when (dir) {
++        "up" -> Action(scrollDirection = ScrollDirection.UP)
++        "up.single" -> Action(scrollDirection = ScrollDirection.UP_ONCE)
++        "down" -> Action(scrollDirection = ScrollDirection.DOWN)
++        "down.single" -> Action(scrollDirection = ScrollDirection.DOWN_ONCE)
++        else -> null
++    }
++
+     private fun mouseByName(key: String): Action? = when (key) {
+         "GLFW_MOUSE_BUTTON_LEFT", "GLFW_MOUSE_BUTTON_1" ->
+             Action(isMouse = true, mouseButton = LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT)
+@@ -553,6 +744,7 @@ object ForeignLayoutConverter {
+         action.systemAction == "MENU" -> "MENU"
+         action.systemAction == "HIDE_GUI" -> "GUI"
+         action.isScroll -> "SCROLL"
++        action.scrollDirection.isNotEmpty() -> if (ScrollDirection.isUp(action.scrollDirection)) "UP" else "DOWN"
+         action.isMouse -> when (action.mouseButton) {
+             LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT -> "RMB"
+             LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE -> "MMB"
+@@ -592,8 +784,15 @@ object ForeignLayoutConverter {
+             heightDp = h,
+             opacity = opacity.coerceIn(ControlLimits.MIN_SAFE_OPACITY, 1f),
+             cornerRadiusDp = cornerDp.roundToInt().coerceIn(0, min(w.toFloat(), h.toFloat()).toInt() / 2),
+-            isToggle = toggle && !isSystem && !action.isScroll,
++            isToggle = toggle && !isSystem && !action.isScroll && action.scrollDirection.isEmpty(),
+             isScroll = action.isScroll,
++            scrollDirection = action.scrollDirection,
++            // Gulir satu arah tanpa nama di Zalith 2 diberi panah supaya jelas arahnya.
++            icon = if (name.isBlank() && action.scrollDirection.isNotEmpty()) {
++                if (ScrollDirection.isUp(action.scrollDirection)) "chev_up" else "chev_down"
++            } else {
++                ""
++            },
+             isSystem = isSystem,
+             systemAction = action.systemAction,
+             isMacro = isCombo || isCommand,
+@@ -612,7 +811,9 @@ object ForeignLayoutConverter {
+         sideDp: Int,
+         opacity: Float,
+         autoSprint: Boolean,
+-        showMode: String
++        showMode: String,
++        layer: String = "",
++        layerHidden: Boolean = false
+     ) {
+         acc.add(
+             CustomControlButton(
+@@ -627,7 +828,9 @@ object ForeignLayoutConverter {
+                 cornerRadiusDp = sideDp / 2,
+                 isJoystick = true,
+                 autoSprint = autoSprint,
+-                showMode = if (ControlShowMode.isValid(showMode)) showMode else ControlShowMode.ALWAYS
++                showMode = if (ControlShowMode.isValid(showMode)) showMode else ControlShowMode.ALWAYS,
++                layer = layer,
++                layerHidden = layer.isNotEmpty() && layerHidden
+             )
+         )
+     }
+@@ -651,6 +854,22 @@ object ForeignLayoutConverter {
+ 
+     private fun JsonObject.floatOr(key: String, def: Float): Float = numOrNull(key)?.toFloat() ?: def
+ 
++    /**
++     * Warna Zalith 2 sebagai ARGB. Disimpan sebagai bilangan: biasanya 32 bit ARGB; format lama menaruh ARGB di
++     * 32 bit teratas (bila bagian itu tidak nol).
++     */
++    private fun JsonObject.argbOrNull(key: String): Int? {
++        val e = get(key)
++        if (e == null || !e.isJsonPrimitive || !e.asJsonPrimitive.isNumber) return null
++        val v = try {
++            e.asBigDecimal.toLong()
++        } catch (_: Exception) {
++            return null
++        }
++        val high = (v ushr 32) and 0xFFFFFFFFL
++        return if (high != 0L) (v ushr 32).toInt() else v.toInt()
++    }
++
+     private fun JsonObject.boolOr(key: String, def: Boolean): Boolean {
+         val e = get(key)
+         if (e == null || !e.isJsonPrimitive) return def
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/models/CustomControlButton.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/models/CustomControlButton.kt
+index 7d1713d..57e4515 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/controls/models/CustomControlButton.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/models/CustomControlButton.kt
+@@ -51,9 +51,52 @@ data class CustomControlButton(
+     // Jeda antar putaran (ms) untuk mode ulang.
+     val macroLoopDelayMs: Int = 0,
+     // Variasi acak waktu jeda/tahan, 0..50 persen (membuat tombol terasa lebih manusiawi). Juga dipakai Turbo.
+-    val macroJitterPercent: Int = 0
++    val macroJitterPercent: Int = 0,
++    // Layer (lapisan tombol, dikenal dari layout Zalith 2). Kosong = tombol tidak punya layer (selalu mengikuti showMode).
++    // Tombol dengan layer hanya tampil selama layernya tidak disembunyikan; layerHidden = layer ini tersembunyi saat game
++    // mulai. Tombol sistem tidak pernah punya layer. Layout lama tanpa kolom-kolom ini memakai nilai bawaan.
++    val layer: String = "",
++    val layerHidden: Boolean = false,
++    // Yang terjadi pada layer saat tombol ini disentuh: "SWITCH:nama" (buka/tutup), "SHOW:nama", "HIDE:nama" (lihat ControlLayers).
++    val layerEvents: List<String> = emptyList(),
++    // Tombol yang hanya mengatur layer: tidak mengirim tombol atau klik apa pun ke game.
++    val layerOnly: Boolean = false,
++    // Sudut mana yang dibulatkan (bit: kiri atas 1, kanan atas 2, kanan bawah 4, kiri bawah 8). Bawaan semua sudut.
++    // Radius tetap dari cornerRadiusDp.
++    val cornerMask: Int = ControlCorners.ALL,
++    // Sentuhan tombol ini juga memutar kamera bila digeser, tanpa menunggu "Geser kamera dari tombol" di Pengaturan
++    // (setara "tembus sentuhan" di Zalith 2). Hanya untuk tombol biasa (tahan = aktif).
++    val lookThrough: Boolean = false,
++    // Kotak teks: hanya tulisan di layar, tidak menerima sentuhan (sentuhan langsung ke game di bawahnya).
++    val isLabel: Boolean = false,
++    // Tombol gulir hotbar satu arah (beda dengan widget gulir isScroll yang punya dua setengah): "UP", "DOWN" (diulang
++    // selama ditahan), "UP_ONCE", "DOWN_ONCE" (sekali tiap sentuh). Kosong = bukan tombol gulir satu arah.
++    val scrollDirection: String = ""
+ )
+ 
++/** Bit sudut untuk [CustomControlButton.cornerMask]. */
++object ControlCorners {
++    const val TOP_LEFT = 1
++    const val TOP_RIGHT = 2
++    const val BOTTOM_RIGHT = 4
++    const val BOTTOM_LEFT = 8
++    const val ALL = 15
++
++    fun clean(mask: Int): Int = mask and ALL
++}
++
++/** Nilai [CustomControlButton.scrollDirection]. */
++object ScrollDirection {
++    const val UP = "UP"
++    const val DOWN = "DOWN"
++    const val UP_ONCE = "UP_ONCE"
++    const val DOWN_ONCE = "DOWN_ONCE"
++
++    fun isValid(v: String): Boolean = v == UP || v == DOWN || v == UP_ONCE || v == DOWN_ONCE
++    fun isUp(v: String): Boolean = v == UP || v == UP_ONCE
++    fun isOnce(v: String): Boolean = v == UP_ONCE || v == DOWN_ONCE
++}
++
+ /** Nilai [CustomControlButton.macroRunMode]. Nilai tak dikenal diperlakukan sebagai ONCE. */
+ object MacroRunMode {
+     const val ONCE = "ONCE"
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt
+index 78e127a..eda643d 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustTouchLayout.kt
+@@ -8,6 +8,7 @@ import com.israadev.nuxlauncher.core.controls.ControlLook
+ import com.israadev.nuxlauncher.core.controls.ControlPresetManager
+ import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
++import com.israadev.nuxlauncher.core.controls.models.ScrollDirection
+ import com.israadev.nuxlauncher.core.crash.LauncherLog
+ import com.israadev.nuxlauncher.core.settings.SettingsManager
+ import com.movtery.inputmap.keycodes.LwjglGlfwKeycode as Key
+@@ -643,6 +644,9 @@ object RustTouchLayout {
+         val system = ArrayList<CustomControlButton>()
+ 
+         for (b in buttons) {
++            // Mesin tidak punya layer: tombol yang tersembunyi di awal, tombol yang hanya mengatur layer, dan kotak teks
++            // tidak dikirim (tombol di layer yang terlihat tetap ikut).
++            if (b.isLabel || b.layerOnly || (b.layer.isNotEmpty() && b.layerHidden)) continue
+             val inGame = b.showMode != ControlShowMode.MENU
+             val inMenu = b.showMode != ControlShowMode.GAME
+             val k = engineOpacity(b.opacity)
+@@ -695,7 +699,7 @@ object RustTouchLayout {
+             primary = !b.isSystem && b.heightDp >= 56,
+             cornerDp = b.cornerRadiusDp.toFloat(),
+             toggle = macro == null && (b.isToggle || (b.isMacro && b.macroType == "COMBO")),
+-            passthrough = lookDrag && !b.isSystem && !b.isMacro && (b.isMouseButton || b.keyCode == Key.GLFW_KEY_SPACE),
++            passthrough = !b.isSystem && !b.isMacro && (b.lookThrough || (lookDrag && (b.isMouseButton || b.keyCode == Key.GLFW_KEY_SPACE))),
+             inGame = b.showMode != ControlShowMode.MENU,
+             inMenu = b.showMode != ControlShowMode.GAME,
+             macroId = if (macro != null) b.id else "",
+@@ -748,6 +752,10 @@ object RustTouchLayout {
+                 else -> emptyList() // FPS dan keyboard layar milik launcher, tidak ada di mesin
+             }
+         }
++        // Gulir satu arah: roda mouse naik/turun (token yang sama dengan separuh widget gulir).
++        if (b.scrollDirection.isNotEmpty()) {
++            return listOf(if (ScrollDirection.isUp(b.scrollDirection)) "mouse.scroll.up" else "mouse.scroll.down")
++        }
+         if (b.isMacro) {
+             if (b.macroType != "COMBO") return emptyList()
+             val codes = if (b.macroComboKeys.isNotEmpty()) b.macroComboKeys else if (b.macroComboKey != 0) listOf(b.macroComboKey) else emptyList()
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
+index 8e9c5ba..e4e2e5f 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
+@@ -2,6 +2,7 @@ package com.israadev.nuxlauncher.ui.control
+ 
+ import android.graphics.Paint
+ import android.graphics.Typeface
++import android.os.SystemClock
+ import androidx.compose.foundation.gestures.awaitEachGesture
+ import androidx.compose.foundation.gestures.awaitFirstDown
+ import androidx.compose.foundation.gestures.detectTapGestures
+@@ -30,6 +31,7 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+ import androidx.compose.ui.graphics.graphicsLayer
+ import androidx.compose.ui.graphics.nativeCanvas
+ import androidx.compose.ui.graphics.toArgb
++import androidx.compose.ui.input.pointer.PointerEventPass
+ import androidx.compose.ui.input.pointer.pointerInput
+ import androidx.compose.ui.layout.onGloballyPositioned
+ import androidx.compose.ui.layout.positionInRoot
+@@ -41,7 +43,9 @@ import androidx.compose.ui.window.Popup
+ import androidx.compose.ui.window.PopupProperties
+ import com.israadev.nuxlauncher.FpsMode
+ import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
++import com.israadev.nuxlauncher.core.controls.models.ScrollDirection
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
++import com.israadev.nuxlauncher.core.controls.ControlLayers
+ import com.israadev.nuxlauncher.core.controls.ControlLimits
+ import com.israadev.nuxlauncher.core.controls.ControlLook
+ import com.israadev.nuxlauncher.core.controls.JoystickLogic
+@@ -81,6 +85,10 @@ import kotlin.math.roundToInt
+  * Dua mode tampil: tiap tombol biasa punya [CustomControlButton.showMode] (selalu / hanya saat main /
+  * hanya saat menu). [inMenu] true bila game sedang menampilkan kursor (inventori, chat, jeda). Tombol
+  * yang tidak cocok dengan mode saat ini tidak disusun sama sekali, jadi tidak membebani layar.
++ *
++ * Layer tombol (lihat [ControlLayers]): tombol yang berada di layer tersembunyi tidak disusun sama sekali. Himpunan layer
++ * tersembunyi hanya hidup selama lapisan ini ada (dimulai dari tanda tiap tombol) dan diubah oleh tombol yang punya
++ * kejadian layer. Tombol sistem tidak pernah punya layer.
+  */
+ @Composable
+ fun GameControlsLayer(
+@@ -113,6 +121,13 @@ fun GameControlsLayer(
+     }
+     // Ada pil menu: tombol "sembunyikan GUI" yang berdiri sendiri tidak digambar (fungsinya sudah ada di pil).
+     val hasPill = buttons.any { it.isMenuPill() }
++    // Layer yang sedang tersembunyi. Dimulai ulang hanya bila tanda layer di tata letak berubah (bukan tiap tombol digeser).
++    val layerSeed = remember(buttons) { ControlLayers.initiallyHidden(buttons) }
++    val hiddenLayersState = remember(layerSeed) { mutableStateOf(layerSeed) }
++    val hiddenLayers = hiddenLayersState.value
++    val runLayerEvents = remember(hiddenLayersState) {
++        { events: List<String> -> hiddenLayersState.value = ControlLayers.apply(hiddenLayersState.value, events) }
++    }
+     // Pengali kepekatan tombol layar dari menu dalam game ("Opasitas tombol"). derivedStateOf: tombol hanya disusun
+     // ulang bila nilai ini berubah, bukan setiap kali pengaturan lain disimpan.
+     val settingsState = SettingsManager.settings.collectAsState()
+@@ -120,7 +135,8 @@ fun GameControlsLayer(
+         derivedStateOf { settingsState.value.controlOpacityPercent.coerceIn(30, 100) / 100f }
+     }
+     buttons.forEach { source ->
+-        key(source.id) {
++        // Kotak teks tidak membuat jendela sendiri saat tiap tombol jadi jendela: jendela menelan sentuhan di areanya.
++        if (ControlLayers.shown(source, hiddenLayers) && !(source.isLabel && buttonsAsWindows)) key(source.id) {
+             // Tampilan FPS dan RAM lebih lebar dari tombol FPS lama; ukurannya diperlebar di sini saja,
+             // tata letak yang tersimpan tidak berubah. Tombol biasa dan joystick mengalikan kepekatannya dengan
+             // opasitas dari menu dalam game; tombol sistem (pil menu, FPS) tidak, supaya menunya selalu terlihat.
+@@ -188,7 +204,7 @@ fun GameControlsLayer(
+                     if (btn.isJoystick) {
+                         CustomVirtualJoystick(button = btn, modifier = place)
+                     } else {
+-                        CustomVirtualButton(button = btn, modifier = place)
++                        CustomVirtualButton(button = btn, modifier = place, onLayerEvents = runLayerEvents)
+                     }
+                 }
+             }
+@@ -240,6 +256,10 @@ private fun PlacedAt(
+  */
+ private val macroTypingScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+ 
++/** Tombol gulir satu arah yang ditahan: jeda sebelum mulai mengulang, lalu jeda antar ulangan (ms). */
++private const val SCROLL_REPEAT_DELAY_MS = 350L
++private const val SCROLL_REPEAT_MS = 120L
++
+ /** Menyalurkan langkah makro "Urutan Aksi" ke input game. */
+ internal object BridgeMacroIO : MacroIO {
+     override fun key(code: Int, down: Boolean) {
+@@ -438,9 +458,12 @@ private fun SystemIconButton(
+ @Composable
+ fun CustomVirtualButton(
+     button: CustomControlButton,
+-    modifier: Modifier = Modifier
++    modifier: Modifier = Modifier,
++    // Dipanggil saat tombol yang punya kejadian layer disentuh (lihat [ControlLayers]); hanya GameControlsLayer yang memakainya.
++    onLayerEvents: (List<String>) -> Unit = {}
+ ) {
+     var isPressed by remember { mutableStateOf(false) }
++    val runLayerEvents by rememberUpdatedState(onLayerEvents)
+     val coroutineScope = rememberCoroutineScope()
+     var turboJob by remember { mutableStateOf<Job?>(null) }
+     val spec = remember(button) { skinSpecFor(button) }
+@@ -485,6 +508,76 @@ fun CustomVirtualButton(
+         }
+     }
+ 
++    // Kotak teks: hanya tulisan, tanpa pengolah sentuhan, jadi sentuhan di atasnya langsung ke game di bawahnya.
++    if (button.isLabel) {
++        Box(
++            modifier = modifier
++                .size(width = button.widthDp.dp, height = button.heightDp.dp)
++                .drawBehind { drawControlButton(spec, false) }
++        )
++        return
++    }
++
++    // Kejadian layer (buka/tutup layer lain) dibaca di giliran awal sentuhan tanpa menelan sentuhannya, jadi tombol
++    // yang juga mengirim tombol atau klik tetap bekerja seperti biasa. Hanya jari pertama yang dihitung.
++    val layerGate = if (button.layerEvents.isEmpty()) {
++        Modifier
++    } else {
++        Modifier.pointerInput(button.id, button.layerEvents) {
++            awaitPointerEventScope {
++                while (true) {
++                    awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
++                    runLayerEvents(button.layerEvents)
++                    do {
++                        val event = awaitPointerEvent(PointerEventPass.Initial)
++                    } while (event.changes.any { it.pressed })
++                }
++            }
++        }
++    }
++
++    // Gulir hotbar satu arah (dari layout Zalith 2): sekali tiap sentuh, atau diulang selama ditahan.
++    if (button.scrollDirection.isNotEmpty()) {
++        val dy = if (ScrollDirection.isUp(button.scrollDirection)) 1.0 else -1.0
++        val once = ScrollDirection.isOnce(button.scrollDirection)
++        Box(
++            modifier = modifier
++                .size(width = button.widthDp.dp, height = button.heightDp.dp)
++                .drawBehind { drawControlButton(spec, isPressed) }
++                .then(layerGate)
++                .pointerInput(button.id, button.scrollDirection) {
++                    awaitEachGesture {
++                        val down = awaitFirstDown(requireUnconsumed = false)
++                        down.consume()
++                        isPressed = true
++                        CallbackBridge.sendScroll(0.0, dy)
++                        var deadline = SystemClock.uptimeMillis() + SCROLL_REPEAT_DELAY_MS
++                        try {
++                            while (true) {
++                                val event = if (once) {
++                                    awaitPointerEvent()
++                                } else {
++                                    withTimeoutOrNull((deadline - SystemClock.uptimeMillis()).coerceAtLeast(1L)) { awaitPointerEvent() }
++                                }
++                                if (event != null) {
++                                    val change = event.changes.firstFast { it.id == down.id } ?: break
++                                    change.consume()
++                                    if (!change.pressed) break
++                                }
++                                if (!once && SystemClock.uptimeMillis() >= deadline) {
++                                    CallbackBridge.sendScroll(0.0, dy)
++                                    deadline = SystemClock.uptimeMillis() + SCROLL_REPEAT_MS
++                                }
++                            }
++                        } finally {
++                            isPressed = false
++                        }
++                    }
++                }
++        )
++        return
++    }
++
+     if (button.isScroll) {
+         val density = LocalDensity.current
+         val thresholdPx = with(density) { 14.dp.toPx() }
+@@ -544,6 +637,8 @@ fun CustomVirtualButton(
+     }
+ 
+     fun sendPress(down: Boolean) {
++        // Tombol yang hanya mengatur layer tidak mengirim apa pun ke game.
++        if (button.layerOnly) return
+         if (button.isMouseButton) {
+             CallbackBridge.putMouseEvent(button.mouseButton, down)
+         } else {
+@@ -558,8 +653,8 @@ fun CustomVirtualButton(
+ 
+     // Geser antar tombol (lihat ButtonSlide): tombol biasa mendaftar dengan posisinya di layar, dan cara
+     // menekan/melepasnya (termasuk tampilan tertekan) dititipkan lewat setDown. Hanya tombol "tahan = aktif".
+-    val slideTarget = remember(button.id, button.isMouseButton) {
+-        ButtonSlide.Target(slideable = !button.isMouseButton)
++    val slideTarget = remember(button.id, button.isMouseButton, button.layerOnly) {
++        ButtonSlide.Target(slideable = !button.isMouseButton && !button.layerOnly)
+     }
+     val applyDown = rememberUpdatedState<(Boolean) -> Unit> { down ->
+         isPressed = down
+@@ -576,8 +671,9 @@ fun CustomVirtualButton(
+     val base = modifier
+         .size(width = button.widthDp.dp, height = button.heightDp.dp)
+         .drawBehind { drawControlButton(spec, isPressed || (isSequence && MacroRegistry.isRunning(button.id))) }
++        .then(layerGate)
+         .then(
+-            if (simple && !button.isMouseButton) {
++            if (simple && !button.isMouseButton && !button.layerOnly) {
+                 Modifier.onGloballyPositioned { c ->
+                     slideTarget.origin = c.positionInRoot()
+                     slideTarget.size = c.size.toSize()
+@@ -589,7 +685,7 @@ fun CustomVirtualButton(
+ 
+     Box(
+         modifier = if (simple) {
+-            base.pointerInput(button.id, button.isMouseButton, button.mouseButton, button.keyCode) {
++            base.pointerInput(button.id, button.isMouseButton, button.mouseButton, button.keyCode, button.lookThrough) {
+                 val slop = 6.dp.toPx()
+                 val slideInset = 4.dp.toPx()
+                 awaitEachGesture {
+@@ -598,7 +694,8 @@ fun CustomVirtualButton(
+                     ButtonSlide.press(slideTarget)
+                     // Dibaca tiap jari menyentuh tombol, jadi mengubah pengaturan langsung berlaku.
+                     val settings = SettingsManager.settings.value
+-                    val canLook = lookDrag && settings.buttonLookDrag
++                    // "Tembus sentuhan" (dari layout Zalith 2) memutar kamera tanpa menunggu pengaturan global.
++                    val canLook = (lookDrag && settings.buttonLookDrag) || button.lookThrough
+                     // Tombol yang memutar kamera saat digeser (lompat/pukul bila "Geser kamera dari tombol" nyala)
+                     // tidak ikut berpindah tombol: geserannya sudah punya arti lain.
+                     val canSlide = settings.buttonSlide && slideTarget.slideable && !canLook
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlSkin.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlSkin.kt
+index ee6d94d..fa387cb 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlSkin.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlSkin.kt
+@@ -5,6 +5,7 @@ import android.graphics.Typeface
+ import androidx.compose.runtime.Immutable
+ import androidx.compose.ui.geometry.CornerRadius
+ import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.RoundRect
+ import androidx.compose.ui.geometry.Size
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.Path
+@@ -12,6 +13,8 @@ import androidx.compose.ui.graphics.PathEffect
+ import androidx.compose.ui.graphics.StrokeCap
+ import androidx.compose.ui.graphics.StrokeJoin
+ import androidx.compose.ui.graphics.drawscope.DrawScope
++import androidx.compose.ui.graphics.drawscope.DrawStyle
++import androidx.compose.ui.graphics.drawscope.Fill
+ import androidx.compose.ui.graphics.drawscope.Stroke
+ import androidx.compose.ui.graphics.drawscope.clipRect
+ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+@@ -19,6 +22,7 @@ import androidx.compose.ui.graphics.nativeCanvas
+ import androidx.compose.ui.graphics.toArgb
+ import androidx.compose.ui.unit.dp
+ import com.israadev.nuxlauncher.core.controls.ControlLook
++import com.israadev.nuxlauncher.core.controls.models.ControlCorners
+ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+ import kotlin.math.cos
+ import kotlin.math.max
+@@ -45,7 +49,8 @@ object ControlSkin {
+  * Ringkasan satu tombol untuk digambar. [tint] = warna sendiri (ARGB, 0 = tampilan bawaan; tombol sistem selalu 0).
+  * [fade] = 0..1, seberapa terlihat tombol di bawah kepekatan terendah lama ([ControlLook.fade]); 0 = tidak digambar
+  * sama sekali. [guide] hanya dinyalakan editor: tombol yang pudar diberi garis putus-putus tipis supaya tetap bisa
+- * ditemukan dan disentuh; di dalam game tidak pernah menyala.
++ * ditemukan dan disentuh; di dalam game tidak pernah menyala. [cornerMask] = sudut yang dibulatkan (lihat
++ * [ControlCorners]; bawaan semua). [textBox] = kotak teks: tulisannya selalu terlihat walau latarnya dipudarkan.
+  */
+ @Immutable
+ class SkinSpec(
+@@ -58,7 +63,9 @@ class SkinSpec(
+     val slash: Boolean = false,
+     val tint: Int = 0,
+     val fade: Float = 1f,
+-    val guide: Boolean = false
++    val guide: Boolean = false,
++    val cornerMask: Int = ControlCorners.ALL,
++    val textBox: Boolean = false
+ )
+ 
+ /** Nama "ikon" khusus untuk pil menu (gerigi + mata); digambar oleh [drawControlPill], bukan [drawControlIcon]. */
+@@ -113,7 +120,9 @@ fun skinSpecFor(
+         // Tombol sistem (menu, FPS, keyboard) tidak ikut warna dan pudar: harus selalu terlihat.
+         tint = if (b.isSystem) 0 else ControlLook.normalizeColor(b.color),
+         fade = ControlLook.fade(b.opacity, b.isSystem),
+-        guide = guide && !b.isSystem
++        guide = guide && !b.isSystem,
++        cornerMask = if (b.isSystem) ControlCorners.ALL else ControlCorners.clean(b.cornerMask),
++        textBox = b.isLabel && !b.isSystem
+     )
+ }
+ 
+@@ -125,14 +134,15 @@ private fun SkinSpec.pressedGlyph(): Color =
+ 
+ /** Warna ikon/nama saat diam; di atas isian berwarna dibuat sedikit lebih tegas supaya tetap terbaca. */
+ private fun SkinSpec.idleGlyph(): Color =
+-    Color.White.copy(alpha = if (tint != 0) 0.60f + 0.35f * opacity else 0.45f + 0.40f * opacity)
++    if (textBox) Color.White.copy(alpha = 0.92f)
++    else Color.White.copy(alpha = if (tint != 0) 0.60f + 0.35f * opacity else 0.45f + 0.40f * opacity)
+ 
+ /**
+  * Warna ikon setelah dipudarkan. Di editor ([SkinSpec.guide]) ikon tombol yang sangat pudar tetap sedikit tampak, supaya
+  * tahu tombol mana itu; di game ikon ikut hilang bersama tombolnya.
+  */
+ private fun SkinSpec.shownGlyph(c: Color): Color {
+-    if (system || fade >= 1f) return c
++    if (system || textBox || fade >= 1f) return c
+     val hint = if (guide) 0.40f * (1f - fade) else 0f
+     return c.copy(alpha = max(c.alpha * fade, hint))
+ }
+@@ -304,17 +314,41 @@ private fun DrawScope.drawButtonBase(spec: SkinSpec, pressed: Boolean, selected:
+     }
+     val sw = (if (selected) 2.2f else if (spec.primary) 1.3f else 1.2f).dp.toPx()
+ 
+-    drawRoundRect(color = fill, cornerRadius = CornerRadius(radius))
+-    drawRoundRect(
+-        color = edge,
+-        topLeft = Offset(sw / 2f, sw / 2f),
+-        size = Size(w - sw, h - sw),
+-        cornerRadius = CornerRadius(max(radius - sw / 2f, 0f)),
+-        style = Stroke(width = sw)
+-    )
++    if (spec.cornerMask == ControlCorners.ALL) {
++        drawRoundRect(color = fill, cornerRadius = CornerRadius(radius))
++        drawRoundRect(
++            color = edge,
++            topLeft = Offset(sw / 2f, sw / 2f),
++            size = Size(w - sw, h - sw),
++            cornerRadius = CornerRadius(max(radius - sw / 2f, 0f)),
++            style = Stroke(width = sw)
++        )
++    } else {
++        // Hanya sebagian sudut yang bulat (mis. tombol di tepi layar dari layout Zalith 2).
++        drawMaskedRect(fill, radius, spec.cornerMask, 0f, Fill)
++        drawMaskedRect(edge, radius, spec.cornerMask, sw / 2f, Stroke(width = sw))
++    }
+     if (spec.guide && !selected && f < 1f) drawGuideOutline(radius, 0.55f * (1f - f))
+ }
+ 
++/** Persegi dengan hanya sudut yang ada di [mask] yang dibulatkan, dimasukkan [inset] dari tepi (untuk garis tepi). */
++private fun DrawScope.drawMaskedRect(color: Color, radius: Float, mask: Int, inset: Float, style: DrawStyle) {
++    val r = max(radius - inset, 0f)
++    fun corner(bit: Int) = if (mask and bit != 0) CornerRadius(r) else CornerRadius.Zero
++    val path = Path().apply {
++        addRoundRect(
++            RoundRect(
++                left = inset, top = inset, right = size.width - inset, bottom = size.height - inset,
++                topLeftCornerRadius = corner(ControlCorners.TOP_LEFT),
++                topRightCornerRadius = corner(ControlCorners.TOP_RIGHT),
++                bottomRightCornerRadius = corner(ControlCorners.BOTTOM_RIGHT),
++                bottomLeftCornerRadius = corner(ControlCorners.BOTTOM_LEFT)
++            )
++        )
++    }
++    drawPath(path, color, style = style)
++}
++
+ /** Garis putus-putus tipis di tepi tombol yang pudar (hanya di editor, lihat [SkinSpec.guide]). */
+ private fun DrawScope.drawGuideOutline(radius: Float, alpha: Float) {
+     val sw = 1.2f.dp.toPx()
+diff --git a/changelog/entries/20261214-impor-zalith2.txt b/changelog/entries/20261214-impor-zalith2.txt
+new file mode 100644
+index 0000000..04a9b32
+--- /dev/null
++++ b/changelog/entries/20261214-impor-zalith2.txt
+@@ -0,0 +1,17 @@
++# judul: Impor kontrol dari Zalith 2 lebih utuh
++[id]
+++ Impor layout kontrol dari Zalith 2 kini lebih utuh: layer beserta tombol pembuka/penutupnya (mis. tombol GUI), sudut tombol yang hanya sebagian bulat, warna dan transparansi tombol, tembus sentuhan (geser kamera dari tombol), kotak teks, serta tombol gulir naik dan turun yang terpisah.
++[en]
+++ Importing control layouts from Zalith 2 is now more complete: layers and the buttons that open or close them (such as the GUI button), partly rounded button corners, button colors and transparency, touch pass-through (drag the camera from a button), text boxes, and separate scroll up and scroll down buttons.
++[es]
+++ La importación de diseños de controles de Zalith 2 ahora es más completa: capas y los botones que las abren o cierran (como el botón GUI), esquinas de botón redondeadas solo en parte, colores y transparencia de los botones, paso de toque (mover la cámara desde un botón), cuadros de texto y botones de desplazamiento arriba y abajo por separado.
++[fil]
+++ Mas kumpleto na ang pag-import ng control layout mula sa Zalith 2: mga layer at ang mga button na nagbubukas o nagsasara ng mga ito (gaya ng GUI button), mga sulok ng button na bahagyang bilog, kulay at transparency ng button, touch pass-through (ikot ng camera mula sa button), mga text box, at hiwalay na button para sa scroll pataas at pababa.
++[pt]
+++ A importação de layouts de controle do Zalith 2 está mais completa: camadas e os botões que as abrem ou fecham (como o botão GUI), cantos de botão arredondados só em parte, cores e transparência dos botões, toque que atravessa (girar a câmera a partir de um botão), caixas de texto e botões de rolagem para cima e para baixo separados.
++[th]
+++ การนำเข้าเลย์เอาต์ปุ่มควบคุมจาก Zalith 2 สมบูรณ์ขึ้น: เลเยอร์และปุ่มที่เปิดหรือปิดเลเยอร์ (เช่นปุ่ม GUI), มุมปุ่มที่โค้งเฉพาะบางมุม, สีและความโปร่งใสของปุ่ม, การสัมผัสทะลุปุ่ม (ลากเพื่อหมุนกล้องจากปุ่ม), กล่องข้อความ และปุ่มเลื่อนขึ้นกับเลื่อนลงที่แยกกัน
++[vi]
+++ Việc nhập bố cục điều khiển từ Zalith 2 nay đầy đủ hơn: các lớp (layer) cùng nút mở hoặc đóng lớp (như nút GUI), góc nút chỉ bo tròn một phần, màu và độ trong suốt của nút, chạm xuyên qua nút (kéo để xoay camera từ nút), ô văn bản, và nút cuộn lên và cuộn xuống riêng biệt.
++[zh]
+++ 从 Zalith 2 导入控制布局现在更完整：支持图层及开关图层的按钮（如 GUI 按钮）、仅部分圆角的按钮、按钮颜色和透明度、触摸穿透（从按钮拖动转动视角）、文本框，以及分开的向上和向下滚动按钮。
+diff --git a/docs/rust-engine.md b/docs/rust-engine.md
+index b82567f..d8aee2b 100644
+--- a/docs/rust-engine.md
++++ b/docs/rust-engine.md
+@@ -98,6 +98,7 @@ Hanya berlaku bila "Kontrol Amber" menyala (Pengaturan > Rust). Dengan kontrol b
+ 
+ - **Editor.** Tombol "Edit tombol" di sidebar menaikkan bit `EDIT` di keadaan layar (`amber_input.rs`, dibaca `GameActivity.nativeAmberState`). `StarlingOverlay.attachEditor` melihat bit itu dan membuka `RustEditorActivity` (Activity biasa di proses `:rust`, tema tembus pandang supaya game tetap terlihat) yang menampilkan `CustomGuiEditorScreen(isIngame = true)`, editor yang sama dengan di game Java: makro dan fitur Amber lain diatur di sini. Bukan lagi jendela (`Dialog`) tambahan di atas game: jendela itu penyebab tombol Kembali, fokus, dan penyimpanan rewel. Layar ini mengabari mesin (`nativeAmberEditOpened`); selama terbuka mesin tidak menggambar tombolnya, mengabaikan sentuhan, dan tidak menjeda game (`amber_input::editing`, patch 0019). Tombol SELESAI menyimpan (preset kontrol instance, atau layout global) lalu menutup layar; di `finish()` `RustTouchLayout.sync` menulis tata letak itu ke `horizon-touch.json` dan `nativeAmberEditClosed` membuat mesin membacanya lagi tanpa keluar dari game. Kembali sistem tidak menutup editor (ubahan tidak hilang diam-diam), hanya keluar dari Pratinjau. Layout global selalu dibaca ulang dari berkas saat editor dibuka dan saat PLAY (`RustTouchLayout`), karena proses `:rust` menyimpannya tanpa memberi tahu proses launcher. Bila layar editor Amber tidak tampil dalam ±3 detik, mesin membuka editornya sendiri; hasil editnya (posisi, ukuran, kepekatan) disalin balik ke Amber oleh `RustTouchLayout.pull`, lihat di bawah.
+ - **Salin balik dari editor mesin.** Tiap PLAY dan tiap penutupan editor Amber, `RustTouchLayout.sync` mencatat ke `amber-layout-applied.json` (di folder yang sama dengan `horizon-touch.json`) apa yang dikirim ke mesin per tombol: penempatan di tiga mode mesin, nilai tombol Amber, id tombol Amber, tombol+label (untuk mengenali tombol bila urutannya bergeser), id preset atau kosong untuk layout global, dan tinggi layar dp. `RustTouchLayout.pull` (saat kembali ke launcher di `MainActivity.onResume`, dan tepat sebelum `sync` di PLAY berikutnya) membandingkan `horizon-touch.json` dengan catatan itu; tombol yang berubah (pusat, ukuran, rasio lebar/tinggi, kepekatan; editor mesin hanya mengubah mode yang aktif, jadi tiap mode dibandingkan dengan catatannya sendiri) dihitung balik lewat kebalikan `placeOf` dan disimpan ke preset instance atau layout global, lalu catatan diperbarui. Tombol yang di Amber juga berubah sejak dikirim tidak disentuh (Amber menang, lalu terkirim saat PLAY). Widget gulir hotbar (dua tombol UP/DN di mesin) dihitung dari separuh yang digeser. Tidak ikut disalin: tombol baru atau yang dihapus di editor mesin, ganti tombol, label, tombol tahan/tembus, dan makro. Mode kidal dan ukuran tombol tidak mempengaruhi: mesin menyimpan posisi tanpa cermin dan tanpa skala (keduanya dikenakan saat menggambar).
++- **Layer, kotak teks, gulir satu arah.** Layout Zalith 2 yang diimpor bisa membawa layer (lapisan tombol yang dibuka/ditutup tombol lain), kotak teks, dan tombol gulir naik/turun terpisah. Mesin tidak punya layer: `RustTouchLayout.plan` melewati tombol yang hanya mengatur layer, kotak teks, dan tombol di layer yang tersembunyi di awal; tombol di layer yang terlihat ikut seperti biasa. Gulir satu arah dikirim sebagai roda mouse naik/turun (token yang sama dengan separuh widget gulir), dan "tembus sentuhan" (`lookThrough`) menyalakan `passthrough` tombolnya. Di editor Amber semua layer tampil bersama (tidak ada pemilih layer), jadi tombol dari layer berbeda bisa bertumpuk.
+ - **Nilai.** Sensitivitas kamera, ukuran tombol, balik sumbu Y, mode kidal, lompat otomatis, getar, resolusi 3D, dan animasi game disimpan di Amber (`LauncherSettings.rust*`, `RustSettings`) dan disamakan dua arah dengan `horizon-touch.json` oleh `RustControlSync`: dua pihak dibandingkan dengan catatan `amber-controls-applied.json` (nilai terakhir yang disamakan); yang berubah sejak catatan menang, dan bila Amber dan mesin sama-sama berubah, Amber menang. Disamakan saat PLAY (Amber -> mesin), saat kembali ke launcher dan saat tab Rust dibuka (mesin -> Amber). Mesin yang sedang berjalan hanya membaca berkas ini saat dibuka dan setelah editor ditutup, jadi nilai yang diubah di Amber berlaku di PLAY berikutnya.
+ - **Bahasa sidebar.** Mesin tidak punya kamus. Saat PLAY `RustSidebarText` menulis `amber-sidebar-text.tsv` (`Indonesia<TAB>terjemahan`, hanya yang berbeda) dari berkas terjemahan Amber dan `RustSidebarText.fontSpec` menunjuk font sistem untuk huruf yang tidak ada di font mesin (Thai, Mandarin, tanda baca Vietnam). Kata baru di sidebar: tambahkan ke `RustSidebarText.KEYS`, ke `android_amber_sidebar.rs`, dan ke `assets/lang/<bahasa>/rust-kontrol.tsv`.
+ 
+
+# FIN part=1/1 files=9

@@ -1,9 +1,13 @@
 package com.israadev.nuxlauncher.core.launch
 
 import android.content.Context
+import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.InputStream
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
 
 object LwjglManager {
 
@@ -117,6 +121,7 @@ object LwjglManager {
         if (extractionComplete) {
             ensureSharedNatives(context, nativesDir)
             ensureSpirvCross(context, nativesDir)
+            ensureNoFfmVariants(targetDir)
             return nativesDir
         }
 
@@ -129,9 +134,85 @@ object LwjglManager {
 
         ensureSharedNatives(context, nativesDir)
         ensureSpirvCross(context, nativesDir)
+        ensureNoFfmVariants(targetDir)
 
         marker.createNewFile()
         return nativesDir
+    }
+
+    // Varian kelas LWJGL untuk Java 25 yang memanggil fungsi native lewat FFM (Foreign Function & Memory API Java).
+    private const val FFM_VARIANTS_DIR = "META-INF/versions/25/"
+
+    /**
+     * Di proses 32-bit, membuang varian FFM dari lwjgl.jar (LWJGL 3.4 ke atas).
+     *
+     * lwjgl.jar adalah jar multi-rilis: di Java 25 JVM otomatis memakai kelas di META-INF/versions/25, yang memanggil
+     * semua fungsi native lewat FFM. Java 25 di ARM 32-bit tidak punya native linker untuk FFM ("Platform does not
+     * support native linker"), jadi setiap panggilan native LWJGL gagal dan game macet di layar memuat. Tanpa varian itu
+     * LWJGL memakai kelas JNI biasa (lebih dari seribu metode native yang memang sudah ada di liblwjgl.so), yang
+     * dipakai juga di Java 21 ke bawah. Di APK 64-bit FFM berfungsi dan tidak diubah. Aman dipanggil berulang: bila
+     * varian sudah tidak ada, tidak ada yang ditulis. Dipanggil juga untuk hasil ekstraksi lama, karena penanda
+     * ekstraksi mencegah salinan baru dari APK setelah pembaruan aplikasi.
+     */
+    private fun ensureNoFfmVariants(targetDir: File) {
+        if (android.os.Process.is64Bit()) return
+        val jar = File(targetDir, "lwjgl.jar")
+        if (!jar.isFile) return
+        stripFfmVariants(jar)
+    }
+
+    /** Menulis ulang [jar] tanpa isi META-INF/versions/25. Mengembalikan true bila jar diubah. Tidak melempar galat. */
+    internal fun stripFfmVariants(jar: File): Boolean {
+        val tmp = File(jar.parentFile, jar.name + ".tmp")
+        return try {
+            val hasFfm = ZipFile(jar).use { zip ->
+                val entries = zip.entries()
+                var found = false
+                while (entries.hasMoreElements()) {
+                    if (entries.nextElement().name.startsWith(FFM_VARIANTS_DIR)) {
+                        found = true
+                        break
+                    }
+                }
+                found
+            }
+            if (!hasFfm) return false
+            ZipFile(jar).use { zin ->
+                ZipOutputStream(BufferedOutputStream(FileOutputStream(tmp), 64 * 1024)).use { out ->
+                    val entries = zin.entries()
+                    while (entries.hasMoreElements()) {
+                        val entry = entries.nextElement()
+                        if (entry.name.startsWith(FFM_VARIANTS_DIR)) continue
+                        val copy = ZipEntry(entry.name)
+                        copy.time = entry.time
+                        out.putNextEntry(copy)
+                        if (!entry.isDirectory) zin.getInputStream(entry).use { it.copyTo(out) }
+                        out.closeEntry()
+                    }
+                }
+            }
+            // Hasilnya harus bisa dibaca dan benar-benar bebas varian sebelum menggantikan jar asli
+            val clean = ZipFile(tmp).use { zip ->
+                val entries = zip.entries()
+                var ok = true
+                while (entries.hasMoreElements()) {
+                    if (entries.nextElement().name.startsWith(FFM_VARIANTS_DIR)) ok = false
+                }
+                ok
+            }
+            if (!clean) {
+                tmp.delete()
+                return false
+            }
+            if (!tmp.renameTo(jar)) {
+                jar.delete()
+                tmp.renameTo(jar)
+            }
+            true
+        } catch (_: Throwable) {
+            tmp.delete()
+            false
+        }
     }
 
     fun getLwjglJars(context: Context, lwjglVersion: String = "3.3.3", withLwjglx: Boolean = false): List<File> {

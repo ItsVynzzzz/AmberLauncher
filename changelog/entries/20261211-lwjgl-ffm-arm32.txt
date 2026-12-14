@@ -1,0 +1,5 @@
+# judul: Minecraft 26.x di HP 32-bit tidak macet lagi di layar memuat
+[id]
+! Minecraft 26.x di HP 32-bit yang macet saat memuat: LWJGL kini memakai jalur JNI, karena Java 25 di ARM 32-bit tidak mendukung FFM.
+[en]
+! Minecraft 26.x stuck on loading on 32-bit phones: LWJGL now uses its JNI path, because Java 25 on 32-bit ARM does not support FFM.

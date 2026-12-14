@@ -1,0 +1,39 @@
+# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
+Compile mod Rust	I-compile ang Rust mod
+Berhenti menunggu	Itigil ang paghihintay
+Oke	OK
+Compile	I-compile
+Compile ulang	I-compile ulit
+Pakai mesin bawaan	Gamitin ang built-in na engine
+Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	Tapos na. Gagamitin ang bagong engine sa susunod na pagbukas ng laro. I-on ang mod sa listahan ng Naka-install.
+Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	Ang mga native mod (.hnmod) ay kinokompile sa loob ng engine, kaya hindi basta-basta mai-install sa phone. Mag-import ng .hnmod sa itaas, tapos i-compile dito.
+Mod yang akan dikompilasi: {0}	Mga mod na iko-compile: {0}
+Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	Libreng binubuo sa GitHub, aabot ng 30 minuto hanggang 2 oras, at puwede mo itong iwan. Pampubliko sa GitHub ang mod at ang log nito, kaya magpadala lang ng mod na pinagkakatiwalaan mo: tumatakbo ang code nito sa loob ng laro.
+Mesin hasil compile aktif ({0} mod di dalamnya).	Aktibo ang na-compile na engine ({0} mod sa loob).
+Mengunggah mod...	Ina-upload ang mod...
+Menunggu giliran di GitHub...	Naghihintay ng turn sa GitHub...
+Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	Binubuo ang engine at mod sa GitHub... {0} minuto na. Puwede mo itong iwan.
+Mengunduh mesin hasil compile... {0}%	Dina-download ang na-compile na engine... {0}%
+Memasang...	Ini-install...
+Sudah di mesin hasil Compile	Nasa na-compile na engine na
+Tidak ada mod .hnmod untuk dikompilasi.	Walang .hnmod na mod na iko-compile.
+Paling banyak 8 mod sekali compile.	Hanggang 8 mod lang bawat compile.
+Mod terlalu besar (maksimal 8 MB bersama-sama).	Masyadong malaki ang mod (8 MB ang pinakamalaki kapag pinagsama).
+Terlalu lama menunggu. Coba lagi nanti.	Masyadong matagal naghintay. Subukan ulit mamaya.
+Koneksi ke layanan compile terputus.	Naputol ang koneksyon sa compile service.
+Jawaban server tidak lengkap.	Kulang ang sagot ng server.
+Jawaban server tidak dikenal.	Hindi kilala ang sagot ng server.
+Jawaban server tidak masuk akal.	Walang saysay ang sagot ng server.
+Layanan compile belum diaktifkan di aplikasi ini.	Hindi naka-enable ang compile service sa app na ito.
+Compile gagal.	Nabigo ang compile.
+Tidak bisa menyiapkan folder mesin.	Hindi naihanda ang folder ng engine.
+Pustaka yang diunduh lebih besar dari yang dijanjikan.	Mas malaki ang na-download na library kaysa sa ipinangako.
+Unduhan pustaka terpotong. Coba lagi.	Naputol ang pag-download ng library. Subukan ulit.
+Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	Hindi tumutugma ang na-download na library sa tala ng server kaya itinapon.
+Pustaka yang diunduh bukan pustaka arm64 yang sah.	Hindi wastong arm64 library ang na-download.
+Batas compile harianmu habis. Coba lagi besok.	Naubos na ang daily compile limit mo. Subukan ulit bukas.
+Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	Naabot na ang compile limit ngayong araw para sa lahat ng manlalaro. Subukan ulit bukas.
+Versi mesin tidak dikenal. Perbarui aplikasi.	Hindi kilalang bersyon ng engine. I-update ang app.
+GitHub menolak memulai build. Coba lagi nanti.	Tinanggihan ng GitHub ang pagsisimula ng build. Subukan ulit mamaya.
+Build terlalu lama dan dibatalkan. Coba lagi nanti.	Masyadong natagalan ang build kaya kinansela. Subukan ulit mamaya.
+Pekerjaan tidak ditemukan. Kirim ulang modnya.	Hindi nakita ang trabaho. Ipadala ulit ang mod.

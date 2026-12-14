@@ -1,0 +1,39 @@
+# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
+Compile mod Rust	Biên dịch mod Rust
+Berhenti menunggu	Ngừng chờ
+Oke	OK
+Compile	Biên dịch
+Compile ulang	Biên dịch lại
+Pakai mesin bawaan	Dùng engine tích hợp
+Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	Xong. Engine mới sẽ được dùng ở lần mở game tiếp theo. Hãy bật mod trong danh sách Đã cài.
+Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	Mod native (.hnmod) được biên dịch vào trong engine nên không thể cài thẳng lên điện thoại. Hãy nhập một file .hnmod ở trên rồi biên dịch tại đây.
+Mod yang akan dikompilasi: {0}	Mod sẽ biên dịch: {0}
+Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	Được dựng miễn phí trên GitHub, mất từ 30 phút đến 2 giờ và bạn có thể để đó. Mod và nhật ký của nó công khai trên GitHub, nên chỉ gửi mod bạn tin tưởng: mã của nó chạy bên trong game.
+Mesin hasil compile aktif ({0} mod di dalamnya).	Engine đã biên dịch đang dùng ({0} mod bên trong).
+Mengunggah mod...	Đang tải mod lên...
+Menunggu giliran di GitHub...	Đang chờ đến lượt trên GitHub...
+Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	Đang dựng engine và mod trên GitHub... đã {0} phút. Bạn có thể để đó.
+Mengunduh mesin hasil compile... {0}%	Đang tải engine đã biên dịch... {0}%
+Memasang...	Đang cài đặt...
+Sudah di mesin hasil Compile	Đã có trong engine đã biên dịch
+Tidak ada mod .hnmod untuk dikompilasi.	Không có mod .hnmod nào để biên dịch.
+Paling banyak 8 mod sekali compile.	Tối đa 8 mod mỗi lần biên dịch.
+Mod terlalu besar (maksimal 8 MB bersama-sama).	Mod quá lớn (tối đa 8 MB tổng cộng).
+Terlalu lama menunggu. Coba lagi nanti.	Chờ quá lâu. Hãy thử lại sau.
+Koneksi ke layanan compile terputus.	Mất kết nối tới dịch vụ biên dịch.
+Jawaban server tidak lengkap.	Phản hồi của máy chủ chưa đầy đủ.
+Jawaban server tidak dikenal.	Không nhận ra phản hồi của máy chủ.
+Jawaban server tidak masuk akal.	Phản hồi của máy chủ không hợp lý.
+Layanan compile belum diaktifkan di aplikasi ini.	Dịch vụ biên dịch chưa được bật trong ứng dụng này.
+Compile gagal.	Biên dịch thất bại.
+Tidak bisa menyiapkan folder mesin.	Không chuẩn bị được thư mục engine.
+Pustaka yang diunduh lebih besar dari yang dijanjikan.	Thư viện tải về lớn hơn đã hứa.
+Unduhan pustaka terpotong. Coba lagi.	Việc tải thư viện bị cắt ngang. Hãy thử lại.
+Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	Thư viện tải về không khớp với ghi nhận của máy chủ nên đã bị bỏ.
+Pustaka yang diunduh bukan pustaka arm64 yang sah.	Thư viện tải về không phải thư viện arm64 hợp lệ.
+Batas compile harianmu habis. Coba lagi besok.	Bạn đã dùng hết giới hạn biên dịch trong ngày. Hãy thử lại vào ngày mai.
+Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	Giới hạn biên dịch hôm nay của tất cả người chơi đã hết. Hãy thử lại vào ngày mai.
+Versi mesin tidak dikenal. Perbarui aplikasi.	Không nhận ra phiên bản engine. Hãy cập nhật ứng dụng.
+GitHub menolak memulai build. Coba lagi nanti.	GitHub từ chối bắt đầu bản dựng. Hãy thử lại sau.
+Build terlalu lama dan dibatalkan. Coba lagi nanti.	Bản dựng mất quá lâu và đã bị hủy. Hãy thử lại sau.
+Pekerjaan tidak ditemukan. Kirim ulang modnya.	Không tìm thấy tác vụ. Hãy gửi lại mod.

@@ -980,6 +980,10 @@ fun ModsScreen(
                 if (rustInstance) {
                     RustNotice(type = activeType, horizon = rustHorizon, starling = starlingInstance)
                 }
+                // Compile mod native lewat layanan GitHub (hanya tampil bila alamat layanannya diisi di aplikasi).
+                if (rustMods && starlingInstance && mainMode == "installed") {
+                    RustCompileCard(refreshKey = installedItems, onChanged = { reloadInstalled() })
+                }
 
                 // =====================================================================
                 // DAFTAR

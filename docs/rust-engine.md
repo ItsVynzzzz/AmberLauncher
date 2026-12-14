@@ -121,3 +121,22 @@ dan alasannya ditulis di `mod-log.txt`; daftar Mod di HP hanya menampilkan mod y
 
 Isi sekarang: Amber Lyrics (`docs/amber-lyrics.md`), Litematica, dan Voice Chat. Voice Chat butuh `RECORD_AUDIO`: mesin
 bawaan hanya menanyakannya untuk build dari server pembangun, jadi Amber menanyakannya saat modnya dinyalakan di layar Mod.
+
+## Compile mod Rust (`compile-service/`)
+
+Pemain yang mengimpor mod `.hnmod` sendiri bisa mengompilasinya ke dalam mesin lewat GitHub, tanpa komputer. Satu jalur:
+`RustCompileCard` (layar Mod, tab Terpasang) -> `RustCompile.start` -> `RustCompileClient` -> Cloudflare Worker
+(`compile-service/worker/`) -> GitHub Actions di repo pembangun terpisah (`compile-service/workflows/compile.yml`) ->
+Release `b-<job>` berisi `libhorizon_android.so` dan `status.json` -> diunduh dan dipasang di `files/starling/native/svc-<job12>/`.
+
+- Pemasangan memakai pemuat yang sudah ada (`NativeMods.java`): `native/current` menunjuk kunci `svc-...`, berisi `for`
+  (versionName), `apk` (stempel pasang), `engine` (isi aset `rust-engine-id.txt`), penanda `amber-compile`, dan
+  `build.json` (daftar mod). `RustCompile.reconcile` membuangnya bila APK atau id mesin berubah (pemain harus compile ulang).
+- `rust-engine-id.txt` ditulis `fetch-horizon-engine.sh` dari konfigurasi mesin (`<commit12>-<patch_set>-<hash patch>`)
+  dan dikirim ke Worker supaya build memakai mesin yang sama dengan APK.
+- `HORIZON_ENGINE_LIB_ONLY=1` di `build-horizon-engine.sh` membangun hanya pustaka (tanpa data dan APK) dan menulis
+  `compiled.txt`; `HORIZON_ENGINE_REQUIRE_MODS` menggagalkan build bila mod yang diminta jatuh. Profil `fast` (tanpa LTO).
+- `scripts/amber-compile-job.py` memeriksa kiriman di sisi runner: hanya `.hnmod`, maksimal 8 mod / 8 MB, dan semua
+  dependensi harus sudah ada di `Cargo.lock` mesin (tanpa build.rs, proc-macro, `include!`, `env!`, `#[path]`, git/path).
+- Fitur tersembunyi sampai `app/src/main/assets/compile-service.txt` (satu baris, URL https Worker) ada. Cara menyiapkan
+  repo pembangun, token, dan Worker: `compile-service/README.md`. Uji lokal: `node --test compile-service/worker/worker.test.mjs`.

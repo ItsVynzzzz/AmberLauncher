@@ -514,6 +514,13 @@ if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS$COMMUNITY_IDS" ]; then
     BAD="$(mod_suspects "$ATTEMPT_FROM")"
     [ -n "$BAD" ] || break
     echo "Mod yang disebut di galat, dibuang: $BAD" | tee -a "$PHASE_LOG"
+    # Layanan compile (HORIZON_ENGINE_REQUIRE_MODS): mod yang diminta pemain tidak boleh diam-diam hilang, dan membangun
+    # ulang tanpa mod itu hanya membuang waktu. Berhenti di sini; gagalnya dilaporkan di blok pustaka-saja di bawah.
+    for id in $BAD; do
+      case " ${HORIZON_ENGINE_REQUIRE_MODS:-} " in
+        *" $id "*) NATIVE_DROPPED="${NATIVE_DROPPED:-} $BAD"; break 2 ;;
+      esac
+    done
     NEXT=""
     for id in $NATIVE_TRY; do case " $BAD " in *" $id "*) ;; *) NEXT="$NEXT $id" ;; esac; done
     NATIVE_TRY="${NEXT# }"
@@ -534,6 +541,29 @@ if [ "$LAYOUT" = starling ] && [ -n "$NATIVE_MODS$COMMUNITY_IDS" ]; then
     echo
     sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' "$PHASE_LOG" | tail -n 3000
   } > "$OUT/mod-log.txt"
+fi
+
+# ---- 2c. Layanan compile (compile-service/README.md): hanya pustaka ----
+# HORIZON_ENGINE_LIB_ONLY=1: berhenti setelah pustaka dengan mod terkompilasi jadi (tanpa data, Java, paket, 32-bit, Release).
+# Hasil: $OUT/libhorizon_android.so (di-strip) dan $OUT/compiled.txt. HORIZON_ENGINE_REQUIRE_MODS = id yang HARUS ikut:
+# bila ada yang gagal, build gagal (bukan menerbitkan mesin tanpa mod itu).
+if [ -n "${HORIZON_ENGINE_LIB_ONLY:-}" ]; then
+  [ "$LIB_BUILT" = 1 ] || die "pustaka dengan mod tidak jadi dikompilasi (lihat mod-log.txt)."
+  for id in ${HORIZON_ENGINE_REQUIRE_MODS:-}; do
+    case " $NATIVE_COMPILED " in
+      *" $id "*) ;;
+      *) die "mod '$id' gagal dikompilasi (lihat mod-log.txt)." ;;
+    esac
+  done
+  phase 05-kemas "Strip pustaka (hanya pustaka)"
+  [ -f "$LIB" ] || die "pustaka tidak ada: $LIB"
+  cp "$LIB" "$OUT/libhorizon_android.so"
+  logged "$NDK_BIN/llvm-strip" --strip-unneeded "$OUT/libhorizon_android.so"
+  printf '%s\n' "$NATIVE_COMPILED" > "$OUT/compiled.txt"
+  echo "Pustaka: $(wc -c < "$OUT/libhorizon_android.so" | tr -d ' ') byte, mod di dalamnya: $NATIVE_COMPILED"
+  end_phase
+  PHASE="selesai"
+  exit 0
 fi
 
 # ---- 3. Data ----

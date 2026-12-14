@@ -1,0 +1,39 @@
+# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
+Compile mod Rust	Compile Rust mod
+Berhenti menunggu	Stop waiting
+Oke	OK
+Compile	Compile
+Compile ulang	Compile again
+Pakai mesin bawaan	Use built-in engine
+Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	Done. The new engine is used the next time the game opens. Turn the mod on in the Installed list.
+Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	Native mods (.hnmod) are compiled into the engine, so they can't simply be installed on the phone. Import a .hnmod above, then compile it here.
+Mod yang akan dikompilasi: {0}	Mods to compile: {0}
+Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	Built for free on GitHub, takes 30 minutes to 2 hours, and you can leave it running. The mod and its log are public on GitHub, so only send mods you trust: their code runs inside the game.
+Mesin hasil compile aktif ({0} mod di dalamnya).	Compiled engine active ({0} mods inside).
+Mengunggah mod...	Uploading the mod...
+Menunggu giliran di GitHub...	Waiting for its turn on GitHub...
+Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	Building the engine and mod on GitHub... {0} minutes so far. You can leave it.
+Mengunduh mesin hasil compile... {0}%	Downloading the compiled engine... {0}%
+Memasang...	Installing...
+Sudah di mesin hasil Compile	Already in the compiled engine
+Tidak ada mod .hnmod untuk dikompilasi.	There is no .hnmod mod to compile.
+Paling banyak 8 mod sekali compile.	At most 8 mods per compile.
+Mod terlalu besar (maksimal 8 MB bersama-sama).	The mod is too big (8 MB maximum in total).
+Terlalu lama menunggu. Coba lagi nanti.	Waited too long. Try again later.
+Koneksi ke layanan compile terputus.	The connection to the compile service was lost.
+Jawaban server tidak lengkap.	The server's answer is incomplete.
+Jawaban server tidak dikenal.	The server's answer is not recognized.
+Jawaban server tidak masuk akal.	The server's answer doesn't make sense.
+Layanan compile belum diaktifkan di aplikasi ini.	The compile service is not enabled in this app.
+Compile gagal.	Compile failed.
+Tidak bisa menyiapkan folder mesin.	Couldn't prepare the engine folder.
+Pustaka yang diunduh lebih besar dari yang dijanjikan.	The downloaded library is bigger than promised.
+Unduhan pustaka terpotong. Coba lagi.	The library download was cut short. Try again.
+Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	The downloaded library doesn't match the server's record, so it was discarded.
+Pustaka yang diunduh bukan pustaka arm64 yang sah.	The downloaded library is not a valid arm64 library.
+Batas compile harianmu habis. Coba lagi besok.	Your daily compile limit is used up. Try again tomorrow.
+Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	Today's compile limit for all players has been reached. Try again tomorrow.
+Versi mesin tidak dikenal. Perbarui aplikasi.	Unknown engine version. Update the app.
+GitHub menolak memulai build. Coba lagi nanti.	GitHub refused to start the build. Try again later.
+Build terlalu lama dan dibatalkan. Coba lagi nanti.	The build took too long and was cancelled. Try again later.
+Pekerjaan tidak ditemukan. Kirim ulang modnya.	Job not found. Send the mod again.

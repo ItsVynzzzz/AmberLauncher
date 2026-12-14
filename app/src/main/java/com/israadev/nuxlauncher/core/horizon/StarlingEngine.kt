@@ -200,6 +200,11 @@ object StarlingEngine {
      * boleh tampil sebagai saklar yang tidak berbuat apa-apa.
      */
     fun compiledNativeMods(context: Context): Set<String> {
+        // Pustaka hasil Compile (layanan GitHub) menggantikan pustaka APK dan memuat semua mod bawaan ditambah mod pemain:
+        // daftarnya yang berlaku selama build itu dipilih.
+        RustCompile.reconcile(context)
+        val built = RustCompile.activeMods(engineHome(context))
+        if (built.isNotEmpty()) return built
         compiledNative?.let { return it }
         val ids = try {
             context.applicationContext.assets.open(COMPILED_NATIVE_ASSET).use { it.readBytes().toString(Charsets.UTF_8) }
@@ -213,16 +218,19 @@ object StarlingEngine {
         return ids
     }
 
+    /** Dipanggil setelah Compile memasang pustaka baru: daftar mod yang berlaku dibaca ulang. */
+    fun compiledNativeModsChanged() {
+        compiledNative = null
+    }
+
     /**
      * Mesin milik Amber tidak memuat pustaka game dari server pembangun pihak ketiga (Compile di dalam game, sekarang
-     * dimatikan oleh patch amber7): sisa pilihan dari mesin sebelumnya dibuang supaya yang jalan selalu pustaka bawaan
-     * APK, yang memuat mod native hasil build Amber.
+     * dimatikan oleh patch amber7): sisa pilihan dari mesin sebelumnya dibuang supaya yang jalan pustaka bawaan APK
+     * (yang memuat mod native hasil build Amber) atau hasil Compile milik Amber sendiri ([RustCompile]) yang cocok
+     * dengan APK ini.
      */
     private fun dropForeignGameLibrary(context: Context) {
-        try {
-            File(engineHome(context), "native/current").delete()
-        } catch (_: Exception) {
-        }
+        RustCompile.reconcile(context)
     }
 
     /** Nama pemain offline untuk mesin: 1 sampai 16 huruf, angka, atau garis bawah (aturan akun offline Starling). */

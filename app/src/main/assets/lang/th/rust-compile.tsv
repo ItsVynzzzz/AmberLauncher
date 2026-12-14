@@ -1,0 +1,39 @@
+# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
+Compile mod Rust	คอมไพล์ม็อด Rust
+Berhenti menunggu	เลิกรอ
+Oke	ตกลง
+Compile	คอมไพล์
+Compile ulang	คอมไพล์ใหม่
+Pakai mesin bawaan	ใช้เอนจินที่มาพร้อมแอป
+Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	เสร็จแล้ว เอนจินใหม่จะถูกใช้ตอนเปิดเกมครั้งถัดไป เปิดม็อดในรายการที่ติดตั้งแล้ว
+Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	ม็อดเนทีฟ (.hnmod) ถูกคอมไพล์รวมเข้าไปในเอนจิน จึงติดตั้งลงมือถือตรง ๆ ไม่ได้ นำเข้าไฟล์ .hnmod ด้านบน แล้วคอมไพล์ที่นี่
+Mod yang akan dikompilasi: {0}	ม็อดที่จะคอมไพล์: {0}
+Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	สร้างบน GitHub ฟรี ใช้เวลา 30 นาทีถึง 2 ชั่วโมง และปล่อยทิ้งไว้ได้ ม็อดและบันทึกของมันเป็นสาธารณะบน GitHub ส่งเฉพาะม็อดที่คุณไว้ใจ เพราะโค้ดของมันทำงานอยู่ในเกม
+Mesin hasil compile aktif ({0} mod di dalamnya).	เอนจินที่คอมไพล์แล้วกำลังใช้งาน (มี {0} ม็อดอยู่ข้างใน)
+Mengunggah mod...	กำลังอัปโหลดม็อด...
+Menunggu giliran di GitHub...	รอคิวบน GitHub...
+Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	กำลังสร้างเอนจินและม็อดบน GitHub... ผ่านไป {0} นาที ปล่อยทิ้งไว้ได้
+Mengunduh mesin hasil compile... {0}%	กำลังดาวน์โหลดเอนจินที่คอมไพล์แล้ว... {0}%
+Memasang...	กำลังติดตั้ง...
+Sudah di mesin hasil Compile	อยู่ในเอนจินที่คอมไพล์แล้ว
+Tidak ada mod .hnmod untuk dikompilasi.	ไม่มีม็อด .hnmod ให้คอมไพล์
+Paling banyak 8 mod sekali compile.	คอมไพล์ได้สูงสุด 8 ม็อดต่อครั้ง
+Mod terlalu besar (maksimal 8 MB bersama-sama).	ม็อดใหญ่เกินไป (รวมกันสูงสุด 8 MB)
+Terlalu lama menunggu. Coba lagi nanti.	รอนานเกินไป ลองใหม่ภายหลัง
+Koneksi ke layanan compile terputus.	การเชื่อมต่อกับบริการคอมไพล์ขาดหาย
+Jawaban server tidak lengkap.	คำตอบจากเซิร์ฟเวอร์ไม่ครบ
+Jawaban server tidak dikenal.	ไม่รู้จักคำตอบจากเซิร์ฟเวอร์
+Jawaban server tidak masuk akal.	คำตอบจากเซิร์ฟเวอร์ไม่สมเหตุสมผล
+Layanan compile belum diaktifkan di aplikasi ini.	แอปนี้ยังไม่เปิดใช้บริการคอมไพล์
+Compile gagal.	คอมไพล์ล้มเหลว
+Tidak bisa menyiapkan folder mesin.	เตรียมโฟลเดอร์เอนจินไม่ได้
+Pustaka yang diunduh lebih besar dari yang dijanjikan.	ไลบรารีที่ดาวน์โหลดใหญ่กว่าที่แจ้งไว้
+Unduhan pustaka terpotong. Coba lagi.	การดาวน์โหลดไลบรารีถูกตัดกลางคัน ลองใหม่
+Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	ไลบรารีที่ดาวน์โหลดไม่ตรงกับบันทึกของเซิร์ฟเวอร์ จึงทิ้งไป
+Pustaka yang diunduh bukan pustaka arm64 yang sah.	ไลบรารีที่ดาวน์โหลดไม่ใช่ไลบรารี arm64 ที่ถูกต้อง
+Batas compile harianmu habis. Coba lagi besok.	โควตาคอมไพล์รายวันของคุณหมดแล้ว ลองใหม่พรุ่งนี้
+Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	โควตาคอมไพล์ของวันนี้สำหรับผู้เล่นทุกคนเต็มแล้ว ลองใหม่พรุ่งนี้
+Versi mesin tidak dikenal. Perbarui aplikasi.	ไม่รู้จักเวอร์ชันเอนจิน โปรดอัปเดตแอป
+GitHub menolak memulai build. Coba lagi nanti.	GitHub ปฏิเสธการเริ่มสร้าง ลองใหม่ภายหลัง
+Build terlalu lama dan dibatalkan. Coba lagi nanti.	การสร้างใช้เวลานานเกินไปจึงถูกยกเลิก ลองใหม่ภายหลัง
+Pekerjaan tidak ditemukan. Kirim ulang modnya.	ไม่พบงาน ส่งม็อดอีกครั้ง

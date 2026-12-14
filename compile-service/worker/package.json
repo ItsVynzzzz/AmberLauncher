@@ -1,0 +1,5 @@
+{
+  "name": "amber-compile-gateway",
+  "private": true,
+  "type": "module"
+}

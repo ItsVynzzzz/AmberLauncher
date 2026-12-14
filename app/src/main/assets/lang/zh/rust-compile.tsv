@@ -1,0 +1,39 @@
+# Compile mod Rust lewat layanan GitHub (RustCompile, RustCompileCard, compile-service/)
+Compile mod Rust	编译 Rust 模组
+Berhenti menunggu	不再等待
+Oke	确定
+Compile	编译
+Compile ulang	重新编译
+Pakai mesin bawaan	使用内置引擎
+Selesai. Mesin baru dipakai saat game dibuka lagi. Hidupkan modnya di daftar Terpasang.	完成。新引擎会在下次打开游戏时使用。请在“已安装”列表中开启该模组。
+Mod native (.hnmod) ikut dikompilasi ke dalam mesin, jadi tidak bisa langsung dipasang di HP. Impor mod .hnmod di atas, lalu kompilasi di sini.	原生模组（.hnmod）会被编译进引擎，所以不能直接安装到手机上。请在上方导入 .hnmod，然后在这里编译。
+Mod yang akan dikompilasi: {0}	将要编译的模组：{0}
+Dibangun gratis di GitHub, bisa 30 menit sampai 2 jam, dan boleh ditinggal. Mod beserta lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya: kodenya berjalan di dalam game.	在 GitHub 上免费构建，需要 30 分钟到 2 小时，可以放着不管。模组及其日志在 GitHub 上是公开的，所以只发送你信任的模组：它的代码会在游戏内运行。
+Mesin hasil compile aktif ({0} mod di dalamnya).	已启用编译后的引擎（内含 {0} 个模组）。
+Mengunggah mod...	正在上传模组...
+Menunggu giliran di GitHub...	正在 GitHub 上排队...
+Membangun mesin dan mod di GitHub... {0} menit berjalan. Boleh ditinggal.	正在 GitHub 上构建引擎和模组... 已用 {0} 分钟。可以放着不管。
+Mengunduh mesin hasil compile... {0}%	正在下载编译好的引擎... {0}%
+Memasang...	正在安装...
+Sudah di mesin hasil Compile	已在编译后的引擎中
+Tidak ada mod .hnmod untuk dikompilasi.	没有可编译的 .hnmod 模组。
+Paling banyak 8 mod sekali compile.	每次编译最多 8 个模组。
+Mod terlalu besar (maksimal 8 MB bersama-sama).	模组太大（总计最多 8 MB）。
+Terlalu lama menunggu. Coba lagi nanti.	等待时间过长，请稍后再试。
+Koneksi ke layanan compile terputus.	与编译服务的连接中断了。
+Jawaban server tidak lengkap.	服务器的回复不完整。
+Jawaban server tidak dikenal.	无法识别服务器的回复。
+Jawaban server tidak masuk akal.	服务器的回复不合理。
+Layanan compile belum diaktifkan di aplikasi ini.	此应用尚未启用编译服务。
+Compile gagal.	编译失败。
+Tidak bisa menyiapkan folder mesin.	无法准备引擎文件夹。
+Pustaka yang diunduh lebih besar dari yang dijanjikan.	下载的库比承诺的大。
+Unduhan pustaka terpotong. Coba lagi.	库的下载被中断，请重试。
+Pustaka yang diunduh tidak cocok dengan catatan server, dibuang.	下载的库与服务器记录不符，已丢弃。
+Pustaka yang diunduh bukan pustaka arm64 yang sah.	下载的库不是有效的 arm64 库。
+Batas compile harianmu habis. Coba lagi besok.	你今天的编译次数已用完，请明天再试。
+Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.	今天所有玩家的编译次数已达上限，请明天再试。
+Versi mesin tidak dikenal. Perbarui aplikasi.	未知的引擎版本，请更新应用。
+GitHub menolak memulai build. Coba lagi nanti.	GitHub 拒绝开始构建，请稍后再试。
+Build terlalu lama dan dibatalkan. Coba lagi nanti.	构建耗时过长已被取消，请稍后再试。
+Pekerjaan tidak ditemukan. Kirim ulang modnya.	找不到任务，请重新发送模组。

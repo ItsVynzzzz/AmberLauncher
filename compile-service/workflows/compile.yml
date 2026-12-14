@@ -1,0 +1,176 @@
+# Layanan "Compile mod Rust" Amber: membangun mesin Rust Amber + mod milik pemain, lalu menerbitkan pustakanya.
+#
+# BERKAS INI UNTUK REPO PEMBANGUN, bukan repo AmberLauncher: salin ke berkas compile.yml di folder workflows (dalam folder .github) repo publik terpisah
+# (mis. AmberCompile) lewat editor web GitHub (Add file > Create new file). Dijalankan oleh gateway (compile-service/worker),
+# bukan dari tangan. Semua logikanya ada di scripts/ AmberLauncher (diambil saat berjalan), jadi berkas ini tidak perlu
+# diubah lagi. Panduan lengkap: compile-service/README.md.
+#
+# Pemisahan izin: job `build` menjalankan kode pihak ketiga (mod dan dependensinya) TANPA izin dan tanpa rahasia; hanya job
+# `publish`, yang tidak pernah menjalankan kode mod, boleh menulis Release.
+name: Compile mod Rust
+
+run-name: compile ${{ inputs.job }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Id pekerjaan dari gateway
+        required: true
+      engine:
+        description: Id mesin di aplikasi pemain
+        required: true
+      gateway:
+        description: Alamat gateway (https)
+        required: true
+      token:
+        description: Token pekerjaan dari gateway
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: compile-${{ inputs.job }}
+  cancel-in-progress: false
+
+env:
+  AMBER_REPO: ItsVynzzzz/AmberLauncher
+  AMBER_REF: main
+
+jobs:
+  build:
+    name: Bangun
+    runs-on: ubuntu-24.04
+    timeout-minutes: 105
+    permissions: {}
+    env:
+      JOB: ${{ inputs.job }}
+      ENGINE: ${{ inputs.engine }}
+      GATEWAY: ${{ inputs.gateway }}
+      TOKEN: ${{ inputs.token }}
+      HORIZON_TELEMETRY_URL: "off"
+    steps:
+      - name: Siapkan
+        run: |
+          case "$GATEWAY" in https://*) ;; *) echo "gateway harus https"; exit 1 ;; esac
+          [[ $JOB =~ ^[0-9a-f]{24}$ ]] || { echo "id pekerjaan tidak sah"; exit 1; }
+          cat > "$RUNNER_TEMP/report.sh" <<'EOS'
+          # report.sh STATE [PESAN]: kabar kemajuan ke gateway. Hanya untuk tampilan; hasil ditentukan Release.
+          python3 -I - "$1" "${2:-}" <<'PY' | curl -sS -m 20 -X POST -H "Authorization: Bearer $TOKEN" --data @- "$GATEWAY/v1/report/$JOB" > /dev/null || true
+          import json, sys
+          print(json.dumps({"state": sys.argv[1], "error": sys.argv[2]}))
+          PY
+          EOS
+          git clone --depth 1 --branch "$AMBER_REF" "https://github.com/$AMBER_REPO" "$RUNNER_TEMP/amber"
+          echo "AMBER=$RUNNER_TEMP/amber" >> "$GITHUB_ENV"
+          echo "REPORT=$RUNNER_TEMP/report.sh" >> "$GITHUB_ENV"
+
+      - name: Periksa mesin dan mod
+        run: |
+          fail() { bash "$REPORT" failed "$1"; echo "::error::$1"; exit 1; }
+          want="$(python3 -I "$AMBER/scripts/amber-compile-job.py" engine-id "$AMBER")" || fail "Server tidak bisa membaca versi mesinnya."
+          if [ "$want" != "$ENGINE" ]; then
+            fail "Mesin di server ($want) berbeda dari mesin di aplikasimu ($ENGINE). Perbarui aplikasi lalu coba lagi."
+          fi
+          curl -fsS -m 60 -H "Authorization: Bearer $TOKEN" "$GATEWAY/v1/bundle/$JOB" -o "$RUNNER_TEMP/bundle.bin" \
+            || fail "Mod sudah tidak ada di gateway. Kirim ulang."
+          python3 -I "$AMBER/scripts/amber-compile-job.py" split "$RUNNER_TEMP/bundle.bin" "$RUNNER_TEMP/mods" > /dev/null 2> "$RUNNER_TEMP/err.txt" \
+            || fail "$(head -c 400 "$RUNNER_TEMP/err.txt")"
+          src="$(sed -n 's/^source_repo=//p' "$AMBER/horizon-engine.properties" | tr -d '\r ')"
+          commit="$(sed -n 's/^commit=//p' "$AMBER/horizon-engine.properties" | tr -d '\r ')"
+          curl -fsSL -m 120 "https://raw.githubusercontent.com/${src#https://github.com/}/$commit/Cargo.lock" -o "$RUNNER_TEMP/Cargo.lock" \
+            || fail "Server tidak bisa mengambil Cargo.lock mesin."
+          python3 -I "$AMBER/scripts/amber-compile-job.py" check "$RUNNER_TEMP/mods" "$AMBER" "$RUNNER_TEMP/Cargo.lock" > /dev/null 2> "$RUNNER_TEMP/err.txt" \
+            || fail "$(head -c 500 "$RUNNER_TEMP/err.txt")"
+          echo "Mod diterima: $(tr '\n' ' ' < "$RUNNER_TEMP/mods/ids.txt")"
+          bash "$REPORT" building
+
+      # Eksporter tabel data proyek sumber dikompilasi dengan JDK yang dipatok proyek itu (Java 25).
+      - name: Pasang JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Siapkan ruang disk
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost || true
+          sudo mkdir -p /mnt/horizon-engine
+          sudo chown "$USER" /mnt/horizon-engine
+          df -h / /mnt
+
+      # Hasil kompilasi dependensi crates.io dipakai ulang antar pekerjaan (kode mesinnya sendiri tetap dikompilasi).
+      - name: Pulihkan cache kompilasi
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: /mnt/horizon-engine/target
+          key: compile-target-${{ inputs.engine }}
+
+      - name: Bangun mesin dengan mod
+        run: |
+          i=0
+          for f in "$RUNNER_TEMP"/mods/*.hnmod; do
+            i=$((i + 1))
+            cp "$f" "$AMBER/community-mods/zz-${JOB:0:8}-$i.hnmod"
+          done
+          export HORIZON_ENGINE_PROFILE=fast HORIZON_ENGINE_WORK=/mnt/horizon-engine HORIZON_ENGINE_LIB_ONLY=1
+          export HORIZON_ENGINE_REQUIRE_MODS="$(tr '\n' ' ' < "$RUNNER_TEMP/mods/ids.txt")"
+          if ! (cd "$AMBER" && bash scripts/build-horizon-engine.sh); then
+            msg="$(python3 -I "$AMBER/scripts/amber-compile-job.py" explain /mnt/horizon-engine/out/mod-log.txt)"
+            bash "$REPORT" failed "Kompilasi gagal: $msg"
+            exit 1
+          fi
+          mkdir -p result
+          cp /mnt/horizon-engine/out/libhorizon_android.so result/
+          python3 -I "$AMBER/scripts/amber-compile-job.py" status result/status.json "$JOB" "$ENGINE" \
+            result/libhorizon_android.so /mnt/horizon-engine/out/compiled.txt
+
+      - name: Simpan cache kompilasi
+        if: steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: /mnt/horizon-engine/target
+          key: compile-target-${{ inputs.engine }}
+
+      - name: Serahkan hasil
+        uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ inputs.job }}
+          path: result/
+          retention-days: 1
+          if-no-files-found: error
+
+      - name: Lapor bila gagal tanpa pesan
+        if: failure()
+        run: bash "$REPORT" failed "Build gagal di server. Coba lagi nanti." || true
+
+  publish:
+    name: Terbitkan
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      JOB: ${{ inputs.job }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Ambil hasil
+        uses: actions/download-artifact@v4
+        with:
+          name: result-${{ inputs.job }}
+          path: result
+
+      - name: Terbitkan Release
+        run: |
+          [[ $JOB =~ ^[0-9a-f]{24}$ ]] || exit 1
+          # Hanya dua berkas ini dan dengan nama tetap: status.json adalah satu-satunya bukti "selesai" bagi gateway.
+          gh release create "b-$JOB" result/libhorizon_android.so result/status.json \
+            --repo "$GITHUB_REPOSITORY" --prerelease --title "Hasil compile ${JOB:0:8}" \
+            --notes "Pustaka mesin Rust hasil compile. Dihapus otomatis setelah 7 hari."
+          # Bersih-bersih: hasil lama (lebih dari 7 hari) dihapus.
+          gh release list --repo "$GITHUB_REPOSITORY" --limit 300 --json tagName,createdAt \
+            --jq '.[] | select(.tagName | startswith("b-")) | select(.createdAt < (now - 7*86400 | todate)) | .tagName' \
+            | while read -r tag; do gh release delete "$tag" --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true; done

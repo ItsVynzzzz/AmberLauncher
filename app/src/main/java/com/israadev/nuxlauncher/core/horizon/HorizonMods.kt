@@ -86,7 +86,8 @@ object HorizonMods {
     // Keterangan satu baris di daftar Terpasang untuk berkas yang tidak bisa jalan di Rust.
     private const val NOTE_WASM_DEAD = "Mod lama (WebAssembly): tidak jalan lagi, hapus saja"
     private const val NOTE_NATIVE_OFF = "Tidak ada di mesin ini: tidak bisa dihidupkan"
-    val ROW_NOTES = setOf(NOTE_WASM_DEAD, NOTE_NATIVE_OFF)
+    private const val NOTE_NATIVE_IN = "Sudah di mesin hasil Compile"
+    val ROW_NOTES = setOf(NOTE_WASM_DEAD, NOTE_NATIVE_OFF, NOTE_NATIVE_IN)
 
     private val OUR_MESSAGES = setOf(
         MSG_FORMAT, MSG_TOO_BIG, MSG_EXPANDED, MSG_NO_MANIFEST, MSG_BAD_MANIFEST, MSG_NO_CODE, MSG_WASM_BIG,
@@ -232,26 +233,30 @@ object HorizonMods {
             )
         }
         result.addAll(found.sortedBy { it.name.lowercase() })
-        if (home.name == StarlingEngine.HOME_DIR) result.addAll(installedNative(game))
+        if (home.name == StarlingEngine.HOME_DIR) result.addAll(installedNative(game, RustCompile.activeMods(home), state))
         return result
     }
 
-    /** Mod native (.hnmod) yang terpasang di [NATIVE_FOLDER]; tidak bisa dihidupkan dari Amber, hanya dihapus. */
-    private fun installedNative(game: File): List<InstalledModItem> {
+    /**
+     * Mod native (.hnmod) yang terpasang di [NATIVE_FOLDER]. Yang belum ada di mesin tidak bisa dihidupkan, hanya dihapus;
+     * yang sudah masuk ke pustaka hasil Compile ([built]) bisa dihidupkan seperti modul bawaan.
+     */
+    private fun installedNative(game: File, built: Set<String>, state: ListState): List<InstalledModItem> {
         val files = File(game, NATIVE_FOLDER).listFiles() ?: return emptyList()
         return files
             .filter { it.isFile && !it.name.startsWith(".") && it.name.endsWith(NATIVE_EXTENSION) }
             .map { file ->
                 val manifest = readNativeManifest(file)
+                val inEngine = manifest != null && manifest.id in built
                 InstalledModItem(
                     id = NATIVE_PREFIX + file.name,
                     filename = file.name,
                     originalFilename = NATIVE_PREFIX + file.name,
                     name = manifest?.let { displayName(it.id) } ?: file.name.removeSuffix(NATIVE_EXTENSION),
-                    description = if (manifest != null) NOTE_NATIVE_OFF else MSG_NATIVE_BAD,
+                    description = if (manifest == null) MSG_NATIVE_BAD else if (inEngine) NOTE_NATIVE_IN else NOTE_NATIVE_OFF,
                     version = manifest?.version ?: "Lokal",
                     category = "Mod",
-                    isEnabled = false,
+                    isEnabled = inEngine && manifest != null && state.enabled.contains(manifest.id) && !state.disabled.contains(manifest.id),
                     sizeBytes = file.length(),
                     itemType = TYPE,
                     filePath = file.absolutePath
@@ -276,8 +281,17 @@ object HorizonMods {
 
     /** Menghidupkan atau mematikan satu mod ([fileName] dari daftar Terpasang). Berlaku saat game dibuka lagi. */
     fun setEnabled(home: File, fileName: String, on: Boolean) {
-        // Mod native (.hnmod) tidak ada saklarnya: mod masuk ke game lewat build mesin Amber, bukan di HP.
-        if (fileName.startsWith(NATIVE_PREFIX)) throw IOException(MSG_NATIVE_TOGGLE)
+        // Mod native (.hnmod) punya saklar hanya bila sudah masuk ke pustaka hasil Compile; selain itu mod masuk ke game
+        // lewat build mesin Amber, bukan di HP.
+        if (fileName.startsWith(NATIVE_PREFIX)) {
+            val native = fileName.removePrefix(NATIVE_PREFIX)
+            if (!HorizonContent.plainName(native) || !native.endsWith(NATIVE_EXTENSION)) throw IOException(MSG_NATIVE_TOGGLE)
+            val file = File(File(HorizonContent.gameHome(home), NATIVE_FOLDER), native)
+            val id = readNativeManifest(file)?.id
+            if (id == null || id !in RustCompile.activeMods(home)) throw IOException(MSG_NATIVE_TOGGLE)
+            writeEnabled(HorizonContent.gameHome(home), id, on)
+            return
+        }
         val id = idOf(home, fileName) ?: throw IOException(MSG_NOT_FOUND)
         if (on && home.name == StarlingEngine.HOME_DIR && hasWasm(home, fileName)) throw IOException(MSG_WASM_GONE)
         writeEnabled(HorizonContent.gameHome(home), id, on)
@@ -296,7 +310,16 @@ object HorizonMods {
             val native = fileName.removePrefix(NATIVE_PREFIX)
             if (!HorizonContent.plainName(native) || !native.endsWith(NATIVE_EXTENSION)) return false
             val target = File(File(HorizonContent.gameHome(home), NATIVE_FOLDER), native)
-            return target.isFile && target.delete()
+            // Mod yang sudah di pustaka hasil Compile dimatikan dulu: tanpa berkasnya tidak ada lagi saklar untuknya.
+            val id = if (target.isFile) readNativeManifest(target)?.id else null
+            val removed = target.isFile && target.delete()
+            if (removed && id != null && id in RustCompile.activeMods(home)) {
+                try {
+                    writeEnabled(HorizonContent.gameHome(home), id, false)
+                } catch (_: IOException) {
+                }
+            }
+            return removed
         }
         if (fileName.startsWith(BUILTIN) || !HorizonContent.plainName(fileName) || !fileName.endsWith(EXTENSION)) {
             return false
@@ -515,11 +538,13 @@ object HorizonMods {
             val manifest = inspectNative(staged, name)
             // Mod ini sudah dikompilasi ke dalam mesin (folder community-mods/): berkasnya tidak perlu disimpan, cukup
             // dihidupkan. Versi yang jalan adalah versi yang ada di dalam mesin, bukan isi berkas yang diimpor.
-            if (manifest.id in compiled) {
+            // Bila berkas mod itu sudah pernah disimpan (mod pemain yang dikompilasi lewat layanan Compile), berkas baru
+            // menggantikannya supaya Compile berikutnya membawa versi terbaru.
+            val dir = File(HorizonContent.gameHome(home), NATIVE_FOLDER)
+            if (manifest.id in compiled && !File(dir, manifest.id + NATIVE_EXTENSION).isFile) {
                 writeEnabled(HorizonContent.gameHome(home), manifest.id, true)
                 return Result.success(manifest.id)
             }
-            val dir = File(HorizonContent.gameHome(home), NATIVE_FOLDER)
             if (!dir.isDirectory && !dir.mkdirs()) throw IOException(HorizonContent.MSG_SAVE)
             val dest = File(dir, manifest.id + NATIVE_EXTENSION)
             if (!HorizonContent.plainName(dest.name)) throw IOException(HorizonContent.MSG_NAME)

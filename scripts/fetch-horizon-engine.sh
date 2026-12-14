@@ -342,6 +342,12 @@ done
 mkdir -p "$STARLING_DIR"
 unzip -q -o "$TMP/files.zip" -d "$STARLING_DIR"
 cp "$TMP/LICENSE" "$TMP/THIRD_PARTY_NOTICES.md" "$LICENSE_DIR/"
+# Identitas mesin yang terpasang di APK ini: layanan compile (compile-service/) membangun mesin yang SAMA lalu
+# aplikasi menukar pustakanya, jadi aplikasi mengirim id ini dan server menolak bila mesinnya berbeda.
+if [ -n "$PATCH_SET" ]; then
+  mkdir -p "$STARLING_DIR/assets"
+  printf '%s\n' "${COMMIT:0:12}-$PATCH_SET-$PATCH_HASH" > "$STARLING_DIR/assets/rust-engine-id.txt"
+fi
 chmod 644 "$SO_DEST"
 printf '%s\n' "$WANT_STAMP" > "$STAMP"
 say "terpasang ($ABI, commit ${COMMIT:0:12}, $PROFILE${PATCH_SET:+, perubahan Amber: $PATCH_SET})."

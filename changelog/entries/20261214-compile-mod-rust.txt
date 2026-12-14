@@ -1,0 +1,33 @@
+# judul: Compile mod Rust lewat GitHub, langsung dari HP
+[id]
++ Di tab Rust > Mod, kini ada Compile mod Rust. Impor mod .hnmod, tekan Compile, dan mesin Rust beserta modmu dibangun gratis di GitHub lalu dipasang otomatis. Tidak perlu komputer.
+~ Pembangunan bisa 30 menit sampai 2 jam dan boleh ditinggal. Mod dan lognya publik di GitHub, jadi kirim hanya mod yang kamu percaya.
+~ Hanya mod native Rust (.hnmod) yang bisa dikompilasi, bukan mod Java dari Modrinth. Setelah update aplikasi, kompilasi ulang modmu.
+[en]
++ In Rust > Mods there is now Compile Rust mod. Import a .hnmod, tap Compile, and the Rust engine with your mods is built for free on GitHub and installed automatically. No computer needed.
+~ A build can take 30 minutes to 2 hours and you can leave it running. The mods and their logs are public on GitHub, so only send mods you trust.
+~ Only native Rust mods (.hnmod) can be compiled, not Java mods from Modrinth. After an app update, compile your mods again.
+[es]
++ En Rust > Mods ahora hay Compilar mod de Rust. Importa un .hnmod, toca Compilar y el motor Rust con tus mods se compila gratis en GitHub y se instala solo. No necesitas computadora.
+~ Una compilación puede tardar de 30 minutos a 2 horas y puedes dejarla en segundo plano. Los mods y sus registros son públicos en GitHub, así que envía solo mods de confianza.
+~ Solo se pueden compilar mods nativos de Rust (.hnmod), no mods de Java de Modrinth. Tras actualizar la app, vuelve a compilar tus mods.
+[fil]
++ Sa Rust > Mods ay mayroon nang Compile Rust mod. Mag-import ng .hnmod, pindutin ang Compile, at ang Rust engine kasama ng mga mod mo ay libreng bubuuin sa GitHub at awtomatikong i-i-install. Hindi kailangan ng computer.
+~ Puwedeng umabot ng 30 minuto hanggang 2 oras ang build at puwede mo itong iwan. Pampubliko sa GitHub ang mga mod at ang mga log nito, kaya magpadala lang ng mod na pinagkakatiwalaan mo.
+~ Mga native Rust mod (.hnmod) lang ang puwedeng i-compile, hindi ang mga Java mod mula sa Modrinth. Pagkatapos ng update ng app, i-compile ulit ang mga mod mo.
+[pt]
++ Em Rust > Mods agora há Compilar mod do Rust. Importe um .hnmod, toque em Compilar e o motor Rust com seus mods é compilado de graça no GitHub e instalado automaticamente. Sem precisar de computador.
+~ Uma compilação pode levar de 30 minutos a 2 horas e pode ficar em segundo plano. Os mods e os logs deles são públicos no GitHub, então envie só mods em que você confia.
+~ Só mods nativos de Rust (.hnmod) podem ser compilados, não mods Java do Modrinth. Depois de atualizar o app, compile seus mods de novo.
+[th]
++ ที่ Rust > ม็อด มีคอมไพล์ม็อด Rust แล้ว นำเข้าไฟล์ .hnmod แตะคอมไพล์ แล้วเอนจิน Rust พร้อมม็อดของคุณจะถูกสร้างบน GitHub ฟรีและติดตั้งให้อัตโนมัติ ไม่ต้องใช้คอมพิวเตอร์
+~ การสร้างอาจใช้เวลา 30 นาทีถึง 2 ชั่วโมง และปล่อยทิ้งไว้ได้ ม็อดและบันทึกของมันเป็นสาธารณะบน GitHub ส่งเฉพาะม็อดที่คุณไว้ใจ
+~ คอมไพล์ได้เฉพาะม็อดเนทีฟ Rust (.hnmod) ไม่ใช่ม็อด Java จาก Modrinth หลังอัปเดตแอปให้คอมไพล์ม็อดใหม่อีกครั้ง
+[vi]
++ Trong Rust > Mod giờ có Biên dịch mod Rust. Nhập một file .hnmod, nhấn Biên dịch, và engine Rust cùng mod của bạn sẽ được dựng miễn phí trên GitHub rồi tự cài đặt. Không cần máy tính.
+~ Một lần dựng có thể mất từ 30 phút đến 2 giờ và bạn có thể để đó. Mod và nhật ký của chúng công khai trên GitHub, nên chỉ gửi mod bạn tin tưởng.
+~ Chỉ biên dịch được mod native Rust (.hnmod), không phải mod Java từ Modrinth. Sau khi cập nhật ứng dụng, hãy biên dịch lại mod của bạn.
+[zh]
++ Rust > 模组 中新增了“编译 Rust 模组”。导入 .hnmod，点击“编译”，包含你模组的 Rust 引擎就会在 GitHub 上免费构建并自动安装，不需要电脑。
+~ 一次构建可能需要 30 分钟到 2 小时，可以放着不管。模组及其日志在 GitHub 上是公开的，所以只发送你信任的模组。
+~ 只能编译原生 Rust 模组（.hnmod），不能编译来自 Modrinth 的 Java 模组。应用更新后，请重新编译你的模组。

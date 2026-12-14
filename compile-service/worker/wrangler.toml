@@ -1,0 +1,18 @@
+# Contoh untuk `npx wrangler deploy`. Tanpa wrangler, tempel worker.js di editor Worker dasbor Cloudflare
+# (lihat compile-service/README.md). Ganti id KV dengan milikmu.
+name = "amber-compile"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "JOBS"
+id = "GANTI_DENGAN_ID_KV"
+
+[vars]
+GH_REPO = "PEMILIK/AmberCompile"
+GH_WORKFLOW = "compile.yml"
+GH_REF = "main"
+DAILY_LIMIT = "120"
+PER_IP_LIMIT = "6"
+
+# Rahasia (jangan ditulis di sini): npx wrangler secret put GH_TOKEN  dan  npx wrangler secret put RUNNER_SECRET

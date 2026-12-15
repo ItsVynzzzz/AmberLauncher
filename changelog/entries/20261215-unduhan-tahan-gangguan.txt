@@ -1,0 +1,7 @@
+# judul: Pemasangan game lebih tahan gangguan jaringan (galat stream was reset)
+[id]
+! Pemasangan game tidak lagi langsung gagal dengan "stream was reset: PROTOCOL_ERROR" di sebagian jaringan: langkah membaca konfigurasi versi kini mengulang dengan cara lain dan punya cadangan.
+~ Pesan galat sambungan terputus kini menjelaskan penyebab dan jalan keluarnya, dan Salin detail memuat nama server yang gagal.
+[en]
+! Installing a game no longer fails right away with "stream was reset: PROTOCOL_ERROR" on some networks: reading the version config now retries a different way and has a backup.
+~ The dropped-connection error now explains the likely cause and what to try, and the copy-details button includes the name of the failing server.

@@ -36,6 +36,9 @@ object FriendlyError {
                 "Server terlalu lama menjawab. Koneksi mungkin lambat atau tidak stabil; coba lagi."
             chain.any { it is SSLException } ->
                 "Sambungan aman ke server gagal. Periksa tanggal dan jam HP serta koneksi internet, lalu coba lagi."
+            chain.any { isHttp2Reset(it) } ->
+                "Sambungan diputus oleh server atau jaringan di tengah jalan, biasanya karena operator, VPN, atau DNS pribadi. " +
+                    "Coba ganti jaringan (Wi-Fi atau data seluler) atau matikan VPN, lalu coba lagi."
             chain.any { it is SocketException } ->
                 "Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diunduh ulang."
             chain.any { isOutOfSpace(it) } ->
@@ -48,6 +51,10 @@ object FriendlyError {
         }
         return Info(message, buildDetail(chain))
     }
+
+    /** OkHttp melempar StreamResetException ("stream was reset: PROTOCOL_ERROR") saat HTTP/2 direset di tengah jalan. */
+    private fun isHttp2Reset(t: Throwable): Boolean =
+        t.javaClass.simpleName == "StreamResetException" || t.message?.contains("stream was reset", ignoreCase = true) == true
 
     private fun isOutOfSpace(t: Throwable): Boolean {
         val m = t.message ?: return false

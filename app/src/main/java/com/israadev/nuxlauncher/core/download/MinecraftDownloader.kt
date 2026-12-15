@@ -17,6 +17,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
 import okhttp3.Request
 import java.io.File
 import java.io.FileOutputStream
@@ -57,6 +58,14 @@ class MinecraftDownloader(
         .followRedirects(true)
         .retryOnConnectionFailure(true)
         .build()
+
+    /**
+     * Cadangan bila HTTP/2 direset di tengah jalan ("stream was reset: PROTOCOL_ERROR"), yang terjadi di sebagian
+     * jaringan (operator, proxy, VPN). Berbagi kolam sambungan dan dispatcher dengan [client]; hanya dibuat bila perlu.
+     */
+    private val http1Client: OkHttpClient by lazy {
+        client.newBuilder().protocols(listOf(Protocol.HTTP_1_1)).build()
+    }
 
     /** Menghapus berkas sementara unduhan (`.part_`) yang sudah lama tidak disentuh, di semua folder [roots]. */
     private fun cleanStaleParts(vararg roots: File) {
@@ -101,7 +110,7 @@ class MinecraftDownloader(
                 ?: return@withContext Result.failure(IllegalStateException("Versi ${instance.mcVersion} tidak ditemukan di manifest Mojang"))
 
             onProgress(0.10f, "Membaca konfigurasi versi...")
-            val detailRes = MojangManifestService.getVersionDetail(versionItem.url)
+            val detailRes = MojangManifestService.getVersionDetail(versionItem.url, versionItem.sha1)
             val detail = detailRes.getOrNull() ?: return@withContext Result.failure(detailRes.exceptionOrNull()!!)
 
             val versionDir = File(InstanceManager.getVersionsDir(context), instance.mcVersion)
@@ -495,6 +504,10 @@ class MinecraftDownloader(
         var lastError: Exception? = null
         val tempFile = File(targetFile.parentFile, "${targetFile.name}.part_${System.nanoTime()}")
 
+        // Setelah satu kegagalan, sisa percobaan memakai HTTP/1.1: tiap permintaan punya sambungan sendiri, jadi galat
+        // reset HTTP/2 dari jaringan yang rewel tidak ikut terulang.
+        var useHttp1 = false
+
         for (candidateUrl in candidateUrls) {
             for (attempt in 1..retries) {
                 try {
@@ -502,7 +515,7 @@ class MinecraftDownloader(
                         .url(candidateUrl)
                         .header("User-Agent", "AmberLauncher/1.0 (Android)")
                         .build()
-                    val response = client.newCall(request).execute()
+                    val response = (if (useHttp1) http1Client else client).newCall(request).execute()
                     if (!response.isSuccessful) {
                         response.close()
                         throw IOException("Failed to download $candidateUrl: ${response.code}")
@@ -558,6 +571,7 @@ class MinecraftDownloader(
                     try { tempFile.delete() } catch (_: Exception) {}
                     // Isi yang salah tidak akan benar di percobaan ulang: langsung ke alamat berikutnya
                     if (e is HashMismatchException) break
+                    useHttp1 = true
                     if (attempt < retries) {
                         Thread.sleep(100L * attempt)
                     }

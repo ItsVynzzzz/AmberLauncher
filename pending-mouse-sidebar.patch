@@ -1,0 +1,411 @@
+diff --git a/app/src/main/assets/lang/en/rust-kontrol.tsv b/app/src/main/assets/lang/en/rust-kontrol.tsv
+index 57d04ea..ae1cbcc 100644
+--- a/app/src/main/assets/lang/en/rust-kontrol.tsv
++++ b/app/src/main/assets/lang/en/rust-kontrol.tsv
+@@ -10,6 +10,7 @@ Ukuran tombol	Button size
+ Animasi game	Game animations
+ Balik sumbu Y	Invert Y axis
+ Mode kidal	Left-handed mode
++Mouse geser jari	Finger-slide mouse
+ Lompat otomatis	Auto jump
+ Getar	Vibration
+ Chat	Chat
+diff --git a/app/src/main/assets/lang/es/rust-kontrol.tsv b/app/src/main/assets/lang/es/rust-kontrol.tsv
+index 6e36432c2baddd5cbdd38137a315f22aa669f937..9b4d3eb19d179572b3b3ca650d18786719650ad6 100644
+GIT binary patch
+delta 47
+zcmcc4{fm2p3!{>6era*4LV9X(YLP-#Vo@e%P-4m9&3Otbsl_>&Rf%~eshgb{r?3D3
+DvJnyb
+
+delta 12
+TcmeyxeVu!Q3*+W=#>p%IBCrIH
+
+diff --git a/app/src/main/assets/lang/fil/rust-kontrol.tsv b/app/src/main/assets/lang/fil/rust-kontrol.tsv
+index 5e7b068..b23eee6 100644
+--- a/app/src/main/assets/lang/fil/rust-kontrol.tsv
++++ b/app/src/main/assets/lang/fil/rust-kontrol.tsv
+@@ -7,6 +7,7 @@ Ukuran tombol	Laki ng button
+ Animasi game	Mga animation ng laro
+ Balik sumbu Y	Baligtarin ang Y axis
+ Mode kidal	Mode para sa kaliwete
++Mouse geser jari	Mouse na i-slide
+ Lompat otomatis	Auto jump
+ Getar	Vibration
+ Chat	Chat
+diff --git a/app/src/main/assets/lang/pt/rust-kontrol.tsv b/app/src/main/assets/lang/pt/rust-kontrol.tsv
+index 6e67e74a324615dd40105efedd5b096bb51cc4e1..741856b02e656d96aa2ac5f0ed4726b4997082c8 100644
+GIT binary patch
+delta 46
+xcmbQvy_0)`3!|cMera*4LV9X(YLP-#Vo@e1L?9)#I483zF|Q<bvom7|3jlq(5H<h+
+
+delta 12
+TcmdnVJ)L`l3*+WA#$Xlz9H0Zu
+
+diff --git a/app/src/main/assets/lang/th/rust-kontrol.tsv b/app/src/main/assets/lang/th/rust-kontrol.tsv
+index b1c35c293b54efc9b5b945b3a2b4881a6e3b64cf..e2923f6fb6f4dfd80cfe17668f526a2c37a97495 100644
+GIT binary patch
+delta 87
+zcmZn_xFE1$6Qh@Jera*4LV9X(YLP-#Vo@gNgPjczb}W3bW7C5js~+s^0dto=*s=Y=
+k&W;B=);`!V^TCcO4|aAw*s=V<jzwVZ76^CqM#c~}08y(n)Bpeg
+
+delta 12
+Tcmca0&?>ND6XWK;jKORGBE$sa
+
+diff --git a/app/src/main/assets/lang/vi/rust-kontrol.tsv b/app/src/main/assets/lang/vi/rust-kontrol.tsv
+index b034ed2617851b727d9b7836829170097a7ca18e..6a01fbb735b3c6eb00a61dcf8c157c495b960969 100644
+GIT binary patch
+delta 63
+zcmV-F0Kos`3zrPATLCgnZ*_BJAZKNBWpW^DVRC5+Luhs3yP0$#baKY9;k%=BAY$RV
+Vv2JG|ZfC=@ZXk4Fd9zvpiUdsf8(jbZ
+
+delta 12
+TcmbQv^MrdtG~?zz#!eOhAHoD~
+
+diff --git a/app/src/main/assets/lang/zh/rust-kontrol.tsv b/app/src/main/assets/lang/zh/rust-kontrol.tsv
+index ac093da141d8cefc10ffba86f049ad795926ca74..68394606280f52cf2f20be233dfa40b2e4579da5 100644
+GIT binary patch
+delta 48
+zcmV-00MGxa3e5_zF99P>Z*_BJAZKNBWpW^DVRC5+=822ujECmCk>!f0>Aaxkpog<A
+G0s8~>2^R_g
+
+delta 12
+TcmX@hwUTRtKI7(K#$U_;9-ahm
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustControlSync.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustControlSync.kt
+index 4859faf..fd4d184 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustControlSync.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustControlSync.kt
+@@ -22,12 +22,17 @@ import kotlin.math.roundToInt
+  * | `vibrate` | [LauncherSettings.rustVibrate] |
+  * | `disable_game_animations` | [RustSettings.gameAnimationsOff] |
+  * | `resolution_scale_percent` | [RustSettings.renderScale] |
++ * | `virtual_mouse_enabled` | [LauncherSettings.mouseControlMode] (`true` = "SLIDE", mouse yang digeser jari di menu; patch mesin amber7/0026) |
++ * | `virtual_mouse_sensitivity` (0,25 - 3,0) | [LauncherSettings.cursorSensitivity] (persen) |
+  *
+  * Aturan gabung per nilai (tiga pihak: Amber, mesin, dan catatan nilai yang terakhir disamakan di
+  * `amber-controls-applied.json`):
+  * - Amber berubah sejak catatan: nilai Amber menang (ditulis ke mesin bila [sync] dipanggil dengan `push`).
+  * - Selain itu, mesin berubah sejak catatan (pemain mengubahnya dari sidebar): nilainya masuk ke Amber.
+  * - Belum ada catatan: pembanding adalah bawaan Amber, jadi pemain yang belum pernah menyentuh keduanya tidak kehilangan apa pun.
++ *   Kecuali [MOUSE]: bawaan mesinnya (mati, sentuh langsung) berbeda dari bawaan Amber (Slide), jadi tanpa catatan pembandingnya
++ *   nilai mesin dan pilihan Amber yang menang di PLAY pertama; jika tidak, nilai bawaan mesin akan terbaca sebagai pilihan
++ *   pemain dan mengubah Pengaturan mouse Amber jadi Click.
+  *
+  * Mesin hanya dibaca saat dibuka dan setelah editor kontrol Amber ditutup, jadi nilai yang Amber tulis berlaku di PLAY
+  * berikutnya (mesin yang sudah berjalan bisa menimpanya bila pemain mengubah sesuatu dari sidebar sesudahnya).
+@@ -50,6 +55,8 @@ object RustControlSync {
+     private const val VIBRATE = "vibrate"
+     private const val ANIMATIONS_OFF = "disable_game_animations"
+     private const val RESOLUTION = "resolution_scale_percent"
++    private const val MOUSE = "virtual_mouse_enabled"
++    private const val MOUSE_SPEED = "virtual_mouse_sensitivity"
+ 
+     /** Hasil penggabungan: nilai yang masuk ke Amber, yang ditulis ke mesin, dan catatan baru. */
+     internal class Merged(
+@@ -67,7 +74,9 @@ object RustControlSync {
+         AUTO_JUMP to launcher.rustAutoJump.toString(),
+         VIBRATE to launcher.rustVibrate.toString(),
+         ANIMATIONS_OFF to rust.gameAnimationsOff.toString(),
+-        RESOLUTION to rust.renderScale.coerceIn(25, 100).toString()
++        RESOLUTION to rust.renderScale.coerceIn(25, 100).toString(),
++        MOUSE to (launcher.mouseControlMode != "CLICK").toString(),
++        MOUSE_SPEED to launcher.cursorSensitivity.coerceIn(25, 300).toString()
+     )
+ 
+     /** Nilai di `horizon-touch.json` yang ada dan terbaca; kunci yang tidak ada dilewati (mesin memakai bawaannya). */
+@@ -91,6 +100,9 @@ object RustControlSync {
+             val value = json.optInt(RESOLUTION, 0)
+             if (value > 0) out[RESOLUTION] = value.coerceIn(25, 100).toString()
+         }
++        percent(MOUSE_SPEED, 25, 300)
++        // Selalu ada: kunci yang tidak tertulis berarti bawaan mesin (mati), bukan "belum diketahui" (lihat [merge]).
++        out[MOUSE] = json.optBoolean(MOUSE, false).toString()
+         return out
+     }
+ 
+@@ -111,7 +123,9 @@ object RustControlSync {
+         val next = LinkedHashMap<String, String>()
+         for ((key, a) in amber) {
+             val e = engine[key]
+-            val before = record?.get(key) ?: defaults[key] ?: a
++            // Bawaan mesin untuk [MOUSE] beda dari bawaan Amber: tanpa catatan, nilai mesin dianggap belum disentuh pemain.
++            val untouched = if (key == MOUSE) e else defaults[key]
++            val before = record?.get(key) ?: untouched ?: a
+             when {
+                 a != before -> {
+                     if (push) {
+@@ -177,7 +191,9 @@ object RustControlSync {
+             rustInvertY = flag(INVERT_Y, launcher.rustInvertY),
+             rustLeftHanded = flag(LEFT_HANDED, launcher.rustLeftHanded),
+             rustAutoJump = flag(AUTO_JUMP, launcher.rustAutoJump),
+-            rustVibrate = flag(VIBRATE, launcher.rustVibrate)
++            rustVibrate = flag(VIBRATE, launcher.rustVibrate),
++            mouseControlMode = values[MOUSE]?.let { if (it == "true") "SLIDE" else "CLICK" } ?: launcher.mouseControlMode,
++            cursorSensitivity = int(MOUSE_SPEED, 25, 300, launcher.cursorSensitivity)
+         )
+         if (next != launcher) SettingsManager.updateSettings(app, next)
+         if (ANIMATIONS_OFF in values || RESOLUTION in values) {
+@@ -193,7 +209,7 @@ object RustControlSync {
+     private fun writeEngine(app: Context, touch: File, json: JSONObject, values: Map<String, String>) {
+         for ((key, value) in values) {
+             when (key) {
+-                SENSITIVITY, BUTTON_SCALE -> json.put(key, (value.toIntOrNull() ?: 100) / 100.0)
++                SENSITIVITY, BUTTON_SCALE, MOUSE_SPEED -> json.put(key, (value.toIntOrNull() ?: 100) / 100.0)
+                 RESOLUTION -> json.put(key, value.toIntOrNull() ?: 100)
+                 else -> json.put(key, value == "true")
+             }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustSidebarText.kt b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustSidebarText.kt
+index 28eff8d..312b55c 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustSidebarText.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/horizon/RustSidebarText.kt
+@@ -25,7 +25,7 @@ object RustSidebarText {
+     internal val KEYS = listOf(
+         "Menu", "Keyboard", "Pointer", "Edit tombol", "Log",
+         "Tampilan", "Resolusi 3D", "Animasi game",
+-        "Kontrol", "Sensitivitas kamera", "Ukuran tombol", "Balik sumbu Y", "Mode kidal", "Lompat otomatis", "Getar",
++        "Kontrol", "Mouse geser jari", "Sensitivitas kamera", "Ukuran tombol", "Balik sumbu Y", "Mode kidal", "Lompat otomatis", "Getar",
+         "Pintasan", "F3", "F5", "Chat", "Buang", "Tukar", "Jeda",
+         "Keluar dari game", "Ketuk lagi untuk keluar"
+     )
+diff --git a/changelog/entries/20261215-rust-mouse-sidebar.txt b/changelog/entries/20261215-rust-mouse-sidebar.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..6ade891c9ea20fddc293ce7c4cd4a0660b637acb
+GIT binary patch
+literal 5747
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/docs/rust-engine.md b/docs/rust-engine.md
+index d8aee2b..88c3de1 100644
+--- a/docs/rust-engine.md
++++ b/docs/rust-engine.md
+@@ -68,6 +68,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
+ | 0023 | layar judul: tombol Donate dan layar konfirmasinya dihapus |
+ | 0024 | penahan sentuhan: mesin melaporkan berapa lama thread game terjebak di satu panggilan (`nativeAmberBusy`) dan mengumumkan peralihan loading ke game 0,3 detik lebih dulu; launcher menelan sentuhan selama itu (`StarlingTouchGuard`) supaya Android tidak menampilkan "tidak ada tanggapan" |
+ | 0025 | mode mouse di menu: pengaturan Slide (trackpad) atau Click (langsung) dan kecepatan kursor dikirim launcher (`nativeAmberMouse`); di Slide, mesin memakai kursor virtual bawaannya di menu (geser jari menggerakkan kursor, ketuk mengklik, tahan sebentar lalu geser menyeret) |
++| 0026 | saklar "Mouse geser jari" di sidebar Rust (bagian Kontrol) dan tombol Pointer yang menyalakan hal yang sama; nilainya (`virtual_mouse_enabled`) dan kecepatan kursor disamakan dengan Pengaturan lewat `RustControlSync`; di Slide menu memakai kursor virtual bawaan mesin, tahan 0,4 detik lalu geser menyeret slider |
+ 
+ Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
+ 
+@@ -85,6 +86,8 @@ Mesin membaca sentuhan di thread game-nya sendiri. Bila thread itu terjebak di s
+ 
+ Pengaturan "Mode mouse di menu" (Slide atau Click) dan sensitivitas kursor sama dengan yang dipakai game Java. Di mesin Rust, menu tidak melewati jendela Amber (sentuhan langsung ke mesin), jadi pilihan itu dikirim ke mesin dan mesin yang menerapkannya.
+ 
++Catatan penting: semua yang ada di bagian ini hanya berjalan bila `AMBER_CONTROLS=1`, dan launcher tidak pernah menulis nilai itu ke `horizon-args.txt` (yang ditulis hanya `AMBER_SIDEBAR` dan kawan-kawannya bila "Kontrol Amber" menyala). Jadi `StarlingOverlay` dan `amber_input::active()` tidak aktif di build biasa, dan jalur ini tidak terlihat oleh pemain. Jalur yang benar-benar dipakai adalah sidebar yang digambar mesin; lihat patch 0026 di bawah. Kode 0025 dibiarkan (tidak mengganggu), dan bagian `amber_mouse_hold` dipakai ulang oleh 0026.
++
+ - `StarlingOverlay` memanggil `StarlingBridge.mouse(slide, kecepatan)` tiap pilihan berubah (dan lagi begitu mesin berjalan); `GameActivity.nativeAmberMouse` meneruskannya ke `amber_input::set_mouse`.
+ - Tiap frame, `amber_mouse_mode` (mobile_controls.rs) menerapkannya ke kursor virtual bawaan mesin: Slide menyalakannya di menu, Click mematikannya (sentuh langsung, seperti sebelumnya). Diulang tiap frame karena `mobile_init`, muat ulang editor, dan layar pengaturan mesin mengembalikan cara langsung. Tidak ada yang disimpan ke berkas; launcher mengirimnya lagi tiap game dimulai.
+ - Di Slide, `amber_mouse_hold` menekan tombol kiri bila jari diam 0,4 detik di tempat yang sama, lalu melepasnya saat jari diangkat, sehingga slider dan scrollbar bisa diseret (di Java juga begitu). Ketukan biasa dan tahan tanpa geser tetap hanya satu klik.
+@@ -92,6 +95,17 @@ Pengaturan "Mode mouse di menu" (Slide atau Click) dan sensitivitas kursor sama
+ - Seperti di Java, daftar di Slide digulir lewat scrollbar yang ditahan; menggulir dengan menggeser jari hanya ada di Click.
+ - Mesin lama tanpa fungsi `nativeAmberMouse`: panggilan gagal dan dicatat, menu tetap disentuh langsung seperti sebelumnya.
+ 
++### Mouse geser jari di sidebar (patch 0026)
++
++Sidebar yang digambar mesin (`android_amber_sidebar.rs`, aktif bila "Kontrol Amber" menyala) kini punya saklar "Mouse geser jari" di bagian Kontrol. Tombol bulat Pointer di baris atas sidebar memakai aksi yang sama dan berbingkai kuning saat menyala (sebelumnya tombol itu membalik nilai yang tidak pernah memunculkan kursor).
++
++- Saklar itu adalah `virtual_mouse_enabled` milik mesin. Di bawah sidebar Amber, `amber_mouse_sync` (mobile_controls.rs) menurunkan sisanya darinya: bila menyala, `virtual_mouse_hidden` dan `menu_direct_pointer` mati sehingga mesin menggambar kursor virtualnya di menu (geser jari menggerakkan kursor, ketuk mengklik); bila mati, menu disentuh langsung seperti sebelumnya. Dipanggil dari `mobile_options_apply`, `mobile_init`, muat ulang editor, dan saat saklar ditekan, karena tiga yang pertama tadinya memaksa sentuh langsung.
++- Di Slide, `amber_mouse_hold` (dari 0025) juga dijalankan di jalur gambar normal: jari diam 0,4 detik lalu digeser menahan tombol kiri, jadi slider dan scrollbar bisa diseret. Daftar digulir lewat scrollbar yang ditahan, seperti di Java.
++- Penyimpanan dan Pengaturan: `RustControlSync` membawa dua nilai baru, `virtual_mouse_enabled` (Pengaturan "Mode mouse di menu": Slide = menyala) dan `virtual_mouse_sensitivity` (Pengaturan "Sensitivitas kursor virtual", 25 sampai 300 persen). Saat PLAY nilai Amber dikirim ke `horizon-touch.json`; saat kembali ke launcher perubahan dari sidebar disalin balik ke Pengaturan. Bawaan mesin untuk mouse (mati) berbeda dari bawaan Amber (Slide), jadi pada sinkronisasi pertama nilai Amber yang dikirim, bukan dibaca sebagai perubahan pemain.
++- Saat saklar menyala, tombol "Mouse" bawaan mesin di bilah atas menu ikut muncul dan bisa menyembunyikan kursor sementara selama sesi itu. Itu perilaku mesin asal, dibiarkan.
++- Kecepatan kursor tidak punya penggeser di sidebar; ia mengikuti Pengaturan.
++- Bila "Kontrol Amber" mati, sidebar Amber tidak aktif dan mesin memakai menu bawaannya; tidak ada yang berubah.
++
+ ### Kontrol Amber: editor, nilai, dan bahasa sidebar
+ 
+ Hanya berlaku bila "Kontrol Amber" menyala (Pengaturan > Rust). Dengan kontrol bawaan mesin tidak ada yang berubah: sidebar tidak ada dan "Edit tombol" memakai editor mesin.
+diff --git a/third_party/horizon-patches/amber7/0026-amber-mouse-sidebar.diff b/third_party/horizon-patches/amber7/0026-amber-mouse-sidebar.diff
+new file mode 100644
+index 0000000..fc4cdaa
+--- /dev/null
++++ b/third_party/horizon-patches/amber7/0026-amber-mouse-sidebar.diff
+@@ -0,0 +1,133 @@
++diff --git a/crates/horizon-client/src/android_amber_sidebar.rs b/crates/horizon-client/src/android_amber_sidebar.rs
++index 68a66a8..e991b14 100644
++--- a/crates/horizon-client/src/android_amber_sidebar.rs
+++++ b/crates/horizon-client/src/android_amber_sidebar.rs
++@@ -80,6 +80,8 @@ enum Toggle {
++     LeftHanded,
++     AutoJump,
++     Vibrate,
+++    /// The finger-slid mouse in menus (patch amber7/0026), the same choice as "Mode mouse di menu" in the launcher.
+++    MouseSlide,
++ }
++ 
++ #[derive(Clone, Copy)]
++@@ -91,12 +93,13 @@ enum Row {
++     Keys(usize),
++ }
++ 
++-const ROWS: [Row; 14] = [
+++const ROWS: [Row; 15] = [
++     Row::Quick,
++     Row::Section("Tampilan"),
++     Row::Slider(Slider::Resolution),
++     Row::Toggle(Toggle::Animations),
++     Row::Section("Kontrol"),
+++    Row::Toggle(Toggle::MouseSlide),
++     Row::Slider(Slider::Sensitivity),
++     Row::Slider(Slider::ButtonScale),
++     Row::Toggle(Toggle::InvertY),
++@@ -236,6 +239,7 @@ fn toggle_label(t: Toggle) -> &'static str {
++         Toggle::LeftHanded => tr("Mode kidal"),
++         Toggle::AutoJump => tr("Lompat otomatis"),
++         Toggle::Vibrate => tr("Getar"),
+++        Toggle::MouseSlide => tr("Mouse geser jari"),
++     }
++ }
++ 
++@@ -246,6 +250,7 @@ fn toggle_on(t: Toggle, s: &crate::android_controls::Settings) -> bool {
++         Toggle::LeftHanded => s.left_handed,
++         Toggle::AutoJump => s.auto_jump,
++         Toggle::Vibrate => s.vibrate,
+++        Toggle::MouseSlide => s.virtual_mouse_enabled,
++     }
++ }
++ 
++@@ -256,6 +261,7 @@ fn toggle_action(t: Toggle) -> InGameMenuAction {
++         Toggle::LeftHanded => InGameMenuAction::ToggleLeftHanded,
++         Toggle::AutoJump => InGameMenuAction::ToggleAutoJump,
++         Toggle::Vibrate => InGameMenuAction::ToggleVibrate,
+++        Toggle::MouseSlide => InGameMenuAction::ToggleVirtualMouse,
++     }
++ }
++ 
++@@ -284,7 +290,9 @@ fn draw_row(
++             for (i, (icon, label)) in QUICK.iter().enumerate() {
++                 let cx = r[0] + cell * (i as f32 + 0.5);
++                 ui.rounded(cx - 19.0, r[1] + 2.0, 38.0, 38.0, 19.0, t.surface);
++-                ui.border(cx - 19.0, r[1] + 2.0, 38.0, 38.0, 19.0, t.border);
+++                // "Pointer" is the finger-slid mouse too: it lights up while that mouse is on.
+++                let lit = i == 1 && s.virtual_mouse_enabled;
+++                ui.border(cx - 19.0, r[1] + 2.0, 38.0, 38.0, 19.0, if lit { t.accent } else { t.border });
++                 ui.icon(*icon, cx - 9.0, r[1] + 11.0, 18.0, t.text_primary);
++                 ui.centered_fit(
++                     Face::Regular,
++diff --git a/crates/horizon-client/src/game/mobile_controls.rs b/crates/horizon-client/src/game/mobile_controls.rs
++index 8e2a901..d6c87f7 100644
++--- a/crates/horizon-client/src/game/mobile_controls.rs
+++++ b/crates/horizon-client/src/game/mobile_controls.rs
++@@ -164,6 +164,7 @@ impl Game<'_> {
++     pub(in crate::game) fn mobile_options_apply(&mut self) {
++         self.mobile.controls.settings = self.settings.touch.clone();
++         self.mobile.ui.menu_direct_pointer = self.settings.touch.virtual_mouse_hidden;
+++        self.amber_mouse_sync();
++         self.input_used(self.input_mode);
++         if let Err(e) = self.mobile.controls.settings.save() {
++             log::warn!("Controls settings: {e}");
++@@ -187,6 +188,7 @@ impl Game<'_> {
++         self.mobile.controls.settings.virtual_mouse_hidden = true;
++         self.mobile.ui.menu_direct_pointer = true;
++         self.mobile.ui.goy_in_game_mouse = false;
+++        self.amber_mouse_sync();
++         self.mobile
++             .ui
++             .refresh_presets_cache(self.mobile.controls.settings.control_style);
++@@ -214,6 +216,7 @@ impl Game<'_> {
++             self.settings.touch = horizon_client::android_controls::Settings::load();
++             self.settings.touch.virtual_mouse_hidden = true;
++             self.mobile.controls.settings = self.settings.touch.clone();
+++            self.amber_mouse_sync();
++             self.mobile.controls.clear();
++             self.mobile
++                 .ui
++@@ -363,6 +366,9 @@ impl Game<'_> {
++ 
++         self.android_custom_events();
++         self.android_virtual_mouse_clicks(events);
+++        if self.mobile.ui.virtual_mouse && horizon_client::android_amber_sidebar::active() {
+++            self.amber_mouse_hold(events);
+++        }
++         // GestureTouch records whether this finger began on a real inventory slot.
++         let inventory_right_click = self.focused;
++         if !self.mobile.ui.virtual_mouse
++@@ -819,6 +825,22 @@ impl Game<'_> {
++         self.mobile.ui.menu_direct_pointer = !slide;
++     }
++ 
+++    /// Amber's sidebar: the finger-slid mouse in menus follows `virtual_mouse_enabled` (its switch, saved in
+++    /// horizon-touch.json and kept in step with the launcher's "Mode mouse di menu" by RustControlSync). On, the finger
+++    /// slides a pointer like a trackpad; off, it touches the menu directly, as the engine always did. Called wherever the
+++    /// engine would set the direct way again (start, the editor's reload, the options screen, the switch itself).
+++    /// Without Amber's sidebar nothing changes.
+++    fn amber_mouse_sync(&mut self) {
+++        if !horizon_client::android_amber_sidebar::active() {
+++            return;
+++        }
+++        let slide = self.mobile.controls.settings.virtual_mouse_enabled;
+++        self.settings.touch.virtual_mouse_hidden = !slide;
+++        self.mobile.controls.settings.virtual_mouse_hidden = !slide;
+++        self.mobile.ui.menu_direct_pointer = !slide;
+++        self.mobile.ui.goy_in_game_mouse = false;
+++    }
+++
++     /// Slide mode: a finger that stays in place for a moment holds the left button where the pointer is, until it lifts, so
++     /// a slider or a scrollbar can be dragged (a tap or a short hold still only clicks). The launcher's Java side does the same.
++     fn amber_mouse_hold(&mut self, events: &dyn super::event_loop::EventLoopCtl) {
++@@ -1691,6 +1713,8 @@ impl Game<'_> {
++                     self.mobile.ui.menu_direct_pointer = true;
++                     self.mobile.controls.settings.virtual_mouse_hidden = true;
++                     self.mobile.ui.goy_in_game_mouse = false;
+++                    // Amber's sidebar: this switch is the mouse the finger slides in menus, so it takes effect at once.
+++                    self.amber_mouse_sync();
++                     let _ = self.mobile.controls.settings.save();
++                     self.android_sync_pointer();
++                 }
+
+# FIN part=1/1 files=12

@@ -1,0 +1,269 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/download/MinecraftDownloader.kt b/app/src/main/java/com/israadev/nuxlauncher/core/download/MinecraftDownloader.kt
+index d8dd03e..f7f0420 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/download/MinecraftDownloader.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/download/MinecraftDownloader.kt
+@@ -17,6 +17,7 @@ import kotlinx.coroutines.sync.Semaphore
+ import kotlinx.coroutines.sync.withPermit
+ import kotlinx.coroutines.withContext
+ import okhttp3.OkHttpClient
++import okhttp3.Protocol
+ import okhttp3.Request
+ import java.io.File
+ import java.io.FileOutputStream
+@@ -58,6 +59,14 @@ class MinecraftDownloader(
+         .retryOnConnectionFailure(true)
+         .build()
+ 
++    /**
++     * Cadangan bila HTTP/2 direset di tengah jalan ("stream was reset: PROTOCOL_ERROR"), yang terjadi di sebagian
++     * jaringan (operator, proxy, VPN). Berbagi kolam sambungan dan dispatcher dengan [client]; hanya dibuat bila perlu.
++     */
++    private val http1Client: OkHttpClient by lazy {
++        client.newBuilder().protocols(listOf(Protocol.HTTP_1_1)).build()
++    }
++
+     /** Menghapus berkas sementara unduhan (`.part_`) yang sudah lama tidak disentuh, di semua folder [roots]. */
+     private fun cleanStaleParts(vararg roots: File) {
+         val cutoff = System.currentTimeMillis() - 10L * 60L * 1000L
+@@ -101,7 +110,7 @@ class MinecraftDownloader(
+                 ?: return@withContext Result.failure(IllegalStateException("Versi ${instance.mcVersion} tidak ditemukan di manifest Mojang"))
+ 
+             onProgress(0.10f, "Membaca konfigurasi versi...")
+-            val detailRes = MojangManifestService.getVersionDetail(versionItem.url)
++            val detailRes = MojangManifestService.getVersionDetail(versionItem.url, versionItem.sha1)
+             val detail = detailRes.getOrNull() ?: return@withContext Result.failure(detailRes.exceptionOrNull()!!)
+ 
+             val versionDir = File(InstanceManager.getVersionsDir(context), instance.mcVersion)
+@@ -495,6 +504,10 @@ class MinecraftDownloader(
+         var lastError: Exception? = null
+         val tempFile = File(targetFile.parentFile, "${targetFile.name}.part_${System.nanoTime()}")
+ 
++        // Setelah satu kegagalan, sisa percobaan memakai HTTP/1.1: tiap permintaan punya sambungan sendiri, jadi galat
++        // reset HTTP/2 dari jaringan yang rewel tidak ikut terulang.
++        var useHttp1 = false
++
+         for (candidateUrl in candidateUrls) {
+             for (attempt in 1..retries) {
+                 try {
+@@ -502,7 +515,7 @@ class MinecraftDownloader(
+                         .url(candidateUrl)
+                         .header("User-Agent", "AmberLauncher/1.0 (Android)")
+                         .build()
+-                    val response = client.newCall(request).execute()
++                    val response = (if (useHttp1) http1Client else client).newCall(request).execute()
+                     if (!response.isSuccessful) {
+                         response.close()
+                         throw IOException("Failed to download $candidateUrl: ${response.code}")
+@@ -558,6 +571,7 @@ class MinecraftDownloader(
+                     try { tempFile.delete() } catch (_: Exception) {}
+                     // Isi yang salah tidak akan benar di percobaan ulang: langsung ke alamat berikutnya
+                     if (e is HashMismatchException) break
++                    useHttp1 = true
+                     if (attempt < retries) {
+                         Thread.sleep(100L * attempt)
+                     }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/manifest/MojangManifestService.kt b/app/src/main/java/com/israadev/nuxlauncher/core/manifest/MojangManifestService.kt
+index e223552..eca8b0f 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/manifest/MojangManifestService.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/manifest/MojangManifestService.kt
+@@ -3,16 +3,16 @@ package com.israadev.nuxlauncher.core.manifest
+ import com.google.gson.Gson
+ import com.israadev.nuxlauncher.core.models.VersionDetail
+ import com.israadev.nuxlauncher.core.models.VersionManifest
++import com.israadev.nuxlauncher.core.network.HttpClients
++import com.israadev.nuxlauncher.core.network.ResilientHttp
+ import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.withContext
+-import okhttp3.OkHttpClient
+-import com.israadev.nuxlauncher.core.network.HttpClients
+-import okhttp3.Request
+-import java.io.IOException
+ import java.util.concurrent.TimeUnit
+ 
+ object MojangManifestService {
+-    private const val MANIFEST_URL = "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json"
++    private const val OFFICIAL_META = "https://piston-meta.mojang.com"
++    private const val MIRROR = "https://bmclapi2.bangbang93.com"
++    private const val MANIFEST_URL = "$OFFICIAL_META/mc/game/version_manifest_v2.json"
+     private val gson = Gson()
+     private val client = HttpClients.base.newBuilder()
+         .connectTimeout(15, TimeUnit.SECONDS)
+@@ -27,35 +27,32 @@ object MojangManifestService {
+         }
+ 
+         try {
+-            val request = Request.Builder().url(MANIFEST_URL).build()
+-            // use: respons selalu ditutup, juga saat HTTP gagal (koneksinya kembali ke kolam)
+-            client.newCall(request).execute().use { response ->
+-                if (!response.isSuccessful) {
+-                    return@withContext Result.failure(IOException("HTTP Error ${response.code}"))
+-                }
+-
+-                val json = response.body?.string() ?: return@withContext Result.failure(IOException("Empty response body"))
+-                val manifest = gson.fromJson(json, VersionManifest::class.java)
+-                cachedManifest = manifest
+-                Result.success(manifest)
+-            }
++            // Manifest memuat alamat dan sidik jari semua versi, jadi hanya diambil dari server resmi (tanpa mirror).
++            // Gangguan sesaat (mis. HTTP/2 direset operator) diatasi dengan mengulang lewat HTTP/1.1.
++            val bytes = ResilientHttp.getBytes(client, listOf(MANIFEST_URL))
++            val manifest = gson.fromJson(String(bytes, Charsets.UTF_8), VersionManifest::class.java)
++            cachedManifest = manifest
++            Result.success(manifest)
+         } catch (e: Exception) {
+             Result.failure(e)
+         }
+     }
+ 
+-    suspend fun getVersionDetail(url: String): Result<VersionDetail> = withContext(Dispatchers.IO) {
++    /**
++     * Konfigurasi satu versi. Bila [expectedSha1] (dari manifest) diberikan, isinya diperiksa dengan sidik jari itu,
++     * dan baru dengan begitu mirror BMCLAPI boleh jadi cadangan: isi mirror yang berbeda ditolak.
++     */
++    suspend fun getVersionDetail(url: String, expectedSha1: String? = null): Result<VersionDetail> = withContext(Dispatchers.IO) {
+         try {
+-            val request = Request.Builder().url(url).build()
+-            client.newCall(request).execute().use { response ->
+-                if (!response.isSuccessful) {
+-                    return@withContext Result.failure(IOException("HTTP Error ${response.code}"))
+-                }
+-
+-                val json = response.body?.string() ?: return@withContext Result.failure(IOException("Empty response body"))
+-                val detail = gson.fromJson(json, VersionDetail::class.java)
+-                Result.success(detail)
++            val sha1 = expectedSha1?.trim()?.lowercase()
++                ?.takeIf { hash -> hash.length == 40 && hash.all { it in '0'..'9' || it in 'a'..'f' } }
++            val urls = if (sha1 != null && url.startsWith(OFFICIAL_META)) {
++                listOf(url, MIRROR + url.removePrefix(OFFICIAL_META))
++            } else {
++                listOf(url)
+             }
++            val bytes = ResilientHttp.getBytes(client, urls, isValid = { sha1 == null || ResilientHttp.sha1Hex(it) == sha1 })
++            Result.success(gson.fromJson(String(bytes, Charsets.UTF_8), VersionDetail::class.java))
+         } catch (e: Exception) {
+             Result.failure(e)
+         }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/network/ResilientHttp.kt b/app/src/main/java/com/israadev/nuxlauncher/core/network/ResilientHttp.kt
+new file mode 100644
+index 0000000..43ff145
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/network/ResilientHttp.kt
+@@ -0,0 +1,79 @@
++package com.israadev.nuxlauncher.core.network
++
++import okhttp3.OkHttpClient
++import okhttp3.Protocol
++import okhttp3.Request
++import java.io.IOException
++import java.net.URI
++import java.security.MessageDigest
++
++/**
++ * Mengambil berkas kecil (manifest, konfigurasi versi) lewat jaringan yang rewel. Satu percobaan yang gagal tidak
++ * lagi langsung menggagalkan pemasangan: tiap alamat dicoba beberapa kali, dan setelah gagal pertama dicoba lewat
++ * HTTP/1.1.
++ *
++ * HTTP/2 memuat banyak permintaan dalam satu sambungan, dan sebagian jaringan (operator, proxy, VPN, DNS pribadi)
++ * memutusnya dengan galat "stream was reset: PROTOCOL_ERROR". Di HTTP/1.1 tiap permintaan punya sambungan sendiri,
++ * jadi galat jenis itu hampir selalu hilang. Jaringan yang normal tidak merasakan apa pun: HTTP/1.1 hanya dipakai
++ * setelah gagal.
++ */
++object ResilientHttp {
++
++    /** Galat yang tidak sembuh dengan mengulang alamat yang sama (HTTP 4xx, isi tidak lolos pemeriksaan). */
++    private class PermanentFailure(message: String) : IOException(message)
++
++    /**
++     * Mengambil isi [urls] sebagai bytes. Alamat dicoba berurutan; tiap alamat sampai [attemptsPerUrl] kali.
++     * [isValid] memeriksa isi (mis. sidik jari): isi yang ditolak langsung pindah ke alamat berikutnya.
++     * Bila semuanya gagal, galat terakhir dilempar dengan nama server dan jumlah percobaan di pesannya
++     * (muncul di "Salin detail"), dan galat aslinya tetap ada sebagai penyebab.
++     */
++    fun getBytes(
++        client: OkHttpClient,
++        urls: List<String>,
++        attemptsPerUrl: Int = 3,
++        isValid: (ByteArray) -> Boolean = { true }
++    ): ByteArray {
++        require(urls.isNotEmpty()) { "Daftar alamat kosong" }
++        // Berbagi kolam sambungan dan dispatcher dengan [client]; hanya dibuat bila memang dibutuhkan.
++        val http1 by lazy(LazyThreadSafetyMode.NONE) {
++            client.newBuilder().protocols(listOf(Protocol.HTTP_1_1)).build()
++        }
++        var last: IOException? = null
++        var tries = 0
++        for (url in urls) {
++            var useHttp1 = false
++            for (attempt in 1..attemptsPerUrl) {
++                tries++
++                try {
++                    val call = (if (useHttp1) http1 else client).newCall(Request.Builder().url(url).build())
++                    call.execute().use { response ->
++                        if (!response.isSuccessful) {
++                            val code = response.code
++                            val message = "HTTP Error $code from $url"
++                            // 4xx (kecuali 408 dan 429) tidak berubah bila diulang
++                            if (code in 400..499 && code != 408 && code != 429) throw PermanentFailure(message)
++                            throw IOException(message)
++                        }
++                        val bytes = response.body?.bytes() ?: throw IOException("Empty response body from $url")
++                        if (bytes.isEmpty()) throw IOException("Empty response body from $url")
++                        if (!isValid(bytes)) throw PermanentFailure("Isi tidak cocok dengan sidik jari resmi: $url")
++                        return bytes
++                    }
++                } catch (e: PermanentFailure) {
++                    last = e
++                    break
++                } catch (e: IOException) {
++                    last = e
++                    useHttp1 = true
++                    if (attempt < attemptsPerUrl) Thread.sleep(300L * attempt)
++                }
++            }
++        }
++        val host = try { URI(urls.last()).host } catch (_: Exception) { null } ?: urls.last()
++        throw IOException("${last?.message} [$host, $tries percobaan]", last)
++    }
++
++    fun sha1Hex(bytes: ByteArray): String =
++        MessageDigest.getInstance("SHA-1").digest(bytes).joinToString("") { "%02x".format(it) }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/utils/FriendlyError.kt b/app/src/main/java/com/israadev/nuxlauncher/core/utils/FriendlyError.kt
+index 23518f0..8e5120d 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/utils/FriendlyError.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/utils/FriendlyError.kt
+@@ -36,6 +36,9 @@ object FriendlyError {
+                 "Server terlalu lama menjawab. Koneksi mungkin lambat atau tidak stabil; coba lagi."
+             chain.any { it is SSLException } ->
+                 "Sambungan aman ke server gagal. Periksa tanggal dan jam HP serta koneksi internet, lalu coba lagi."
++            chain.any { isHttp2Reset(it) } ->
++                "Sambungan diputus oleh server atau jaringan di tengah jalan, biasanya karena operator, VPN, atau DNS pribadi. " +
++                    "Coba ganti jaringan (Wi-Fi atau data seluler) atau matikan VPN, lalu coba lagi."
+             chain.any { it is SocketException } ->
+                 "Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diunduh ulang."
+             chain.any { isOutOfSpace(it) } ->
+@@ -49,6 +52,10 @@ object FriendlyError {
+         return Info(message, buildDetail(chain))
+     }
+ 
++    /** OkHttp melempar StreamResetException ("stream was reset: PROTOCOL_ERROR") saat HTTP/2 direset di tengah jalan. */
++    private fun isHttp2Reset(t: Throwable): Boolean =
++        t.javaClass.simpleName == "StreamResetException" || t.message?.contains("stream was reset", ignoreCase = true) == true
++
+     private fun isOutOfSpace(t: Throwable): Boolean {
+         val m = t.message ?: return false
+         return m.contains("No space left", ignoreCase = true) || m.contains("ENOSPC") || m.contains("Ruang penyimpanan", ignoreCase = true)
+diff --git a/changelog/entries/20261215-unduhan-tahan-gangguan.txt b/changelog/entries/20261215-unduhan-tahan-gangguan.txt
+new file mode 100644
+index 0000000..55cf27f
+--- /dev/null
++++ b/changelog/entries/20261215-unduhan-tahan-gangguan.txt
+@@ -0,0 +1,7 @@
++# judul: Pemasangan game lebih tahan gangguan jaringan (galat stream was reset)
++[id]
++! Pemasangan game tidak lagi langsung gagal dengan "stream was reset: PROTOCOL_ERROR" di sebagian jaringan: langkah membaca konfigurasi versi kini mengulang dengan cara lain dan punya cadangan.
++~ Pesan galat sambungan terputus kini menjelaskan penyebab dan jalan keluarnya, dan Salin detail memuat nama server yang gagal.
++[en]
++! Installing a game no longer fails right away with "stream was reset: PROTOCOL_ERROR" on some networks: reading the version config now retries a different way and has a backup.
++~ The dropped-connection error now explains the likely cause and what to try, and the copy-details button includes the name of the failing server.
+# FIN part=1/1 files=5

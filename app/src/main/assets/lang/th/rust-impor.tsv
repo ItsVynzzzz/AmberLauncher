@@ -1,0 +1,26 @@
+# Impor mod Rust dari arsip, folder sumber, dan link GitHub (NativeModImport, RustGithubImportCard)
+Impor dari GitHub	นำเข้าจาก GitHub
+Tempel link repo, rilis, cabang, atau commit GitHub yang berisi mod Rust (hanya repo publik). Kode mod berjalan di dalam game, jadi pasang hanya dari sumber yang kamu percaya.	วางลิงก์ของรีโพ รีลีส แบรนช์ หรือคอมมิตบน GitHub ที่มีม็อด Rust (เฉพาะรีโพสาธารณะ) โค้ดของม็อดทำงานภายในเกม ดังนั้นควรติดตั้งจากแหล่งที่คุณเชื่อถือเท่านั้น
+Terpasang: {0}	ติดตั้งแล้ว: {0}
+Memulai...	กำลังเริ่ม...
+Mengimpor...	กำลังนำเข้า...
+Gagal mengimpor mod dari GitHub.	นำเข้าม็อดจาก GitHub ไม่สำเร็จ
+Mencari rilis di GitHub...	กำลังค้นหารีลีสบน GitHub...
+Mengunduh mod dari rilis...	กำลังดาวน์โหลดม็อดจากรีลีส...
+Mengunduh sumber dari GitHub...	กำลังดาวน์โหลดซอร์สจาก GitHub...
+Ini mod format .smod (Sunrise, Starling 0.9 ke atas). Mesin Rust yang sekarang belum bisa menjalankannya; format ini baru didukung setelah mesin pindah ke Sunrise.	นี่คือม็อดรูปแบบ .smod (รูปแบบ Sunrise, Starling 0.9 ขึ้นไป) เอนจิน Rust ปัจจุบันยังรันไม่ได้ รูปแบบนี้จะรองรับเมื่อเอนจินย้ายไปใช้ Sunrise
+Tidak ada mod Rust yang bisa dipasang di dalam berkas ini (dicari: .hnmod, .hmod berkode, atau folder dengan horizon-mixin.toml).	ไม่มีม็อด Rust ที่ติดตั้งได้ในไฟล์นี้ (ที่ค้นหา: .hnmod, .hmod ที่มีโค้ด หรือโฟลเดอร์ที่มี horizon-mixin.toml)
+Berkas ini berisi lebih dari 32 mod.	ไฟล์นี้มีม็อดมากกว่า 32 ตัว
+Berkas ini berisi dua mod dengan id yang sama.	ไฟล์นี้มีม็อดสองตัวที่ใช้ id เดียวกัน
+Mod berisi tautan simbolik (symlink), jadi tidak dipasang.	ม็อดมีลิงก์สัญลักษณ์ (symlink) จึงไม่ได้ติดตั้ง
+horizon-mixin.toml tidak lengkap: butuh [mod] id (huruf kecil, angka, garis bawah) dan [mod] version.	horizon-mixin.toml ไม่ครบ: ต้องมี [mod] id (ตัวพิมพ์เล็ก ตัวเลข และขีดล่าง) และ [mod] version
+Mod ini belum mencantumkan commit Horizon tempatnya dibuat. Tambahkan horizon_revision (40 digit heksa) di bagian [compatibility] pada horizon-mixin.toml.	ม็อดนี้ไม่ได้ระบุว่าสร้างมาสำหรับคอมมิต Horizon ใด เพิ่ม horizon_revision (เลขฐานสิบหก 40 หลัก) ใต้ [compatibility] ใน horizon-mixin.toml
+Manifest mod dan horizon-mixin.toml tidak cocok (id, versi, atau commit Horizon berbeda).	แมนิเฟสต์ของม็อดกับ horizon-mixin.toml ไม่ตรงกัน (id เวอร์ชัน หรือคอมมิต Horizon ต่างกัน)
+Berkas lebih dari 256 MB, terlalu besar untuk diimpor.	ไฟล์ใหญ่เกิน 256 MB ใหญ่เกินกว่าจะนำเข้า
+Isi arsip terlalu besar setelah dibuka (lebih dari 1 GB).	ไฟล์เก็บถาวรมีขนาดใหญ่เกินไปเมื่อแตกออก (เกิน 1 GB)
+Ini bukan link GitHub yang dikenali. Pakai https://github.com/pemilik/repo, atau akhiri dengan /releases/tag/<tag>, /tree/<cabang>, atau /commit/<sha>.	ไม่รู้จักลิงก์นี้ว่าเป็นลิงก์ GitHub ใช้ https://github.com/เจ้าของ/รีโพ โดยอาจต่อท้ายด้วย /releases/tag/<tag>, /tree/<แบรนช์> หรือ /commit/<sha>
+Gagal menghubungi GitHub. Periksa koneksi internet lalu coba lagi.	เชื่อมต่อ GitHub ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง
+Repo, rilis, atau commit itu tidak ditemukan di GitHub (repo privat tidak didukung).	ไม่พบรีโพ รีลีส หรือคอมมิตนั้นบน GitHub (ไม่รองรับรีโพส่วนตัว)
+GitHub membatasi permintaan untuk sementara. Coba lagi beberapa menit lagi.	ตอนนี้ GitHub จำกัดจำนวนคำขอชั่วคราว ลองอีกครั้งในอีกสองสามนาที
+Unduhan tidak cocok dengan sidik jari yang dilaporkan GitHub, jadi tidak dipasang.	ไฟล์ที่ดาวน์โหลดไม่ตรงกับลายนิ้วมือที่ GitHub รายงาน จึงไม่ได้ติดตั้ง
+Berkas di GitHub lebih besar dari batas (64 MB untuk mod, 256 MB untuk arsip sumber).	ไฟล์บน GitHub ใหญ่เกินขีดจำกัด (64 MB สำหรับม็อด 256 MB สำหรับไฟล์ซอร์ส)

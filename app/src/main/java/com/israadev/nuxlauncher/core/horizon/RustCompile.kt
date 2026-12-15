@@ -29,6 +29,9 @@ internal object RustCompile {
     /** Penanda build milik layanan ini (isinya id pekerjaan): build lain di native/ adalah sisa mesin lama dan dibuang. */
     const val MARKER = "amber-compile"
 
+    /** Berkas di `native/` yang memberi tahu game alamat layanan dan id mesin APK ini (lihat [syncServiceFile]). */
+    private const val SERVICE_FILE = "amber-compile.txt"
+
     private const val SERVICE_ASSET = "compile-service.txt"
     private const val ENGINE_ASSET = "rust-engine-id.txt"
     private const val TAG = "RustCompile"
@@ -128,6 +131,7 @@ internal object RustCompile {
      * sekalian: pemain tinggal compile lagi.
      */
     fun reconcile(context: Context) {
+        syncServiceFile(context)
         try {
             val dir = nativeDir(context)
             val key = read(File(dir, "current")) ?: return
@@ -145,13 +149,46 @@ internal object RustCompile {
         }
     }
 
+    /**
+     * Memberi tahu game (mesin Rust) di mana layanan Compile Amber berada dan mesin APK ini yang mana, lewat
+     * `native/amber-compile.txt` (baris 1: alamat https, baris 2: id mesin). Dengan berkas itu tombol Compile di dalam
+     * game (katalog dan layar Mod) hidup dan membangun lewat layanan yang sama; tanpa layanan (alamatnya belum diisi)
+     * berkasnya dihapus dan tombol itu tetap mati. Dibaca game setiap kali ia perlu, jadi cukup ditulis sebelum game dibuka.
+     */
+    private fun syncServiceFile(context: Context) {
+        try {
+            val file = File(nativeDir(context), SERVICE_FILE)
+            val url = serviceUrl(context)
+            val engine = engineId(context)
+            if (url == null || engine == null) {
+                file.delete()
+                return
+            }
+            val text = "$url\n$engine\n"
+            if (file.isFile && file.readText() == text) return
+            file.parentFile?.mkdirs()
+            val temp = File(file.parentFile, "$SERVICE_FILE.part")
+            temp.writeText(text)
+            if (!temp.renameTo(file)) {
+                file.writeText(text)
+                temp.delete()
+            }
+        } catch (e: Exception) {
+            LauncherLog.w(TAG, "Menulis $SERVICE_FILE gagal: ${e.message}", e)
+        }
+    }
+
     /** Kembali ke pustaka bawaan APK: build hasil compile dibuang. */
     fun clear(context: Context) {
         try {
             val dir = nativeDir(context)
             val key = read(File(dir, "current"))
             File(dir, "current").delete()
-            dir.listFiles()?.forEach { if (it.isDirectory && it.name.startsWith(RustCompileClient.KEY_PREFIX)) it.deleteRecursively() }
+            dir.listFiles()?.forEach {
+                if (it.isDirectory && (it.name.startsWith(RustCompileClient.KEY_PREFIX) || it.name.startsWith(RustCompileClient.IN_GAME_PREFIX))) {
+                    it.deleteRecursively()
+                }
+            }
             if (key != null) LauncherLog.i(TAG, "Pustaka hasil compile dibuang ($key)")
         } catch (e: Exception) {
             LauncherLog.w(TAG, "Membuang pustaka hasil compile gagal: ${e.message}", e)

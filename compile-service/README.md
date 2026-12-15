@@ -62,6 +62,15 @@ bila 7 hari tak dipakai atau repo melewati 10 GB).
   jelas: perbarui aplikasi.
 - Satu run bisa memakan sampai 105 menit (batas keras). Lewat dari 110 menit gateway menganggapnya gagal.
 
+## Compile dari katalog di dalam game
+
+Selain kartu di layar Mod, tombol Compile di katalog mesin (Mod > Compile) memakai layanan yang sama. Launcher menulis
+`files/starling/native/amber-compile.txt` (baris 1: alamat gateway, baris 2: id mesin) setiap kali layar Mod dibuka; mesin
+membacanya, mengirim ke `/v1/build?engine=<id>`, memantau `/v1/job/<id>`, dan mengunduh `/lib` ke `native/compiled-<job>/`.
+Tanpa berkas itu (alamat gateway belum diisi) tombolnya tidak muncul. Mesin tidak pernah menghubungi server Starling atau server
+buatan pemain. Gateway memakai bahasa Inggris untuk pesan galat bawaannya, dan Indonesia bila ada `?lang=id` (launcher).
+`status.json` mencatat mod pemain saja, sebagai objek `{id, permissions}`.
+
 ## Keamanan (baca sebelum membuka untuk umum)
 
 - **Mod adalah kode Rust yang berjalan di dalam game**, sama seperti bagian mesin. Aplikasi hanya mengunduh hasil untuk mod

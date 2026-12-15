@@ -11,8 +11,9 @@
   amber-compile-job.py engine-id ROOT
       id mesin yang akan dibangun ROOT: <12 digit commit>-<patch_set>-<hash patch>, sama dengan assets/rust-engine-id.txt
       di APK (dibaca dari --print-tag build-horizon-engine.sh).
-  amber-compile-job.py status OUT JOB ENGINE LIB COMPILED.txt
-      menulis OUT (status.json): job, engine, sha256, ukuran, daftar mod di dalam pustaka.
+  amber-compile-job.py status OUT JOB ENGINE LIB COMPILED.txt [IDS.txt]
+      menulis OUT (status.json): job, engine, sha256, ukuran, dan mod PEMAIN di dalam pustaka (IDS.txt dari `check`; tanpa
+      itu: isi COMPILED.txt dikurangi mod yang sudah ada di mesin APK).
   amber-compile-job.py explain MOD-LOG.txt
       ringkasan galat dari mod-log.txt untuk pemain (maksimal ~500 karakter).
 """
@@ -83,17 +84,30 @@ def crate_dependencies(crate_dir):
     return found
 
 
+def bundled_ids(root):
+    """Id dari mod yang sudah ada di mesin APK: mod bawaan (native_mods=) dan mod komunitas."""
+    root = pathlib.Path(root)
+    ids = set()
+    try:
+        for line in (root / "horizon-engine.properties").read_text(encoding="utf-8").splitlines():
+            if line.startswith("native_mods="):
+                ids.update(line.split("=", 1)[1].split())
+    except OSError:
+        pass
+    for existing in sorted((root / "community-mods").glob("*.hnmod")):
+        try:
+            with zipfile.ZipFile(existing) as z:
+                ids.add(json.loads(z.read("horizon-native.json"))["id"])
+        except (OSError, KeyError, ValueError, zipfile.BadZipFile):
+            continue
+    return ids
+
+
 def check(folder, root, lock_file):
     root = pathlib.Path(root)
     module = community_module(root)
     known = lock_names(lock_file)
-    reserved = set()
-    for existing in sorted((root / "community-mods").glob("*.hnmod")):
-        try:
-            with zipfile.ZipFile(existing) as z:
-                reserved.add(json.loads(z.read("horizon-native.json"))["id"])
-        except (OSError, KeyError, ValueError, zipfile.BadZipFile):
-            continue
+    reserved = bundled_ids(root)
     ids = []
     with tempfile.TemporaryDirectory() as tmp:
         for archive in sorted(pathlib.Path(folder).glob("*.hnmod")):
@@ -126,15 +140,25 @@ def engine_id(root):
     return "-".join(m.groups())
 
 
-def status(out, job, engine, lib, compiled):
+def status(out, job, engine, lib, compiled, ids_file=None):
     if not re.fullmatch(r"[0-9a-f]{24}", job) or not ENGINE_ID.match(engine):
         raise Stop("job atau id mesin tidak sah")
     data = pathlib.Path(lib).read_bytes()
     if data[:4] != b"\x7fELF" or data[18:20] != b"\xb7\x00":
         raise Stop("pustaka bukan ELF arm64")
-    mods = pathlib.Path(compiled).read_text(encoding="utf-8").split()
-    if not mods or not all(ID.match(m) for m in mods):
+    inside = pathlib.Path(compiled).read_text(encoding="utf-8").split()
+    if not inside or not all(ID.match(m) for m in inside):
         raise Stop("daftar mod terkompilasi kosong atau tidak sah")
+    # Yang dicatat adalah mod PEMAIN (di luar mod yang sudah ada di mesin APK): itu yang dilihat mesin sebagai
+    # "mod native yang masuk build ini", sama seperti layanan Starling (build.json).
+    if ids_file:
+        wanted = pathlib.Path(ids_file).read_text(encoding="utf-8").split()
+    else:
+        taken = bundled_ids(pathlib.Path(__file__).resolve().parent.parent)
+        wanted = [m for m in inside if m not in taken]
+    mods = [m for m in wanted if m in inside]
+    if not mods or len(mods) != len(wanted) or not all(ID.match(m) for m in mods):
+        raise Stop("mod pemain tidak ada di dalam pustaka")
     pathlib.Path(out).write_text(
         json.dumps({"job": job, "engine": engine, "sha256": hashlib.sha256(data).hexdigest(), "size": len(data), "mods": mods}),
         encoding="utf-8",
@@ -162,7 +186,7 @@ def main(argv):
             print("\n".join(check(argv[2], argv[3], argv[4])))
         elif len(argv) == 3 and argv[1] == "engine-id":
             print(engine_id(argv[2]))
-        elif len(argv) == 7 and argv[1] == "status":
+        elif len(argv) in (7, 8) and argv[1] == "status":
             status(*argv[2:])
         elif len(argv) == 3 and argv[1] == "explain":
             print(explain(argv[2]))

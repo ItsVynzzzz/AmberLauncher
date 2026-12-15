@@ -90,11 +90,14 @@ private fun getMimeTypesForType(type: String, rust: Boolean = false): Array<Stri
     }
 }
 
+/** Akhiran berkas mod yang diterima untuk mesin Rust selain .hmod (lihat NativeModImport). */
+private val RUST_MOD_EXTENSIONS = listOf(".hnmod", ".zip", ".tar.gz", ".tgz", ".tar", ".smod")
+
 private fun isValidExtensionForType(itemType: String, filename: String, rust: Boolean = false, starling: Boolean = false): Boolean {
     val lower = filename.lowercase()
     return when (itemType) {
-        // Starling juga menerima mod native (.hnmod); Horizon hanya .hmod
-        "mods" -> if (rust) lower.endsWith(".hmod") || (starling && lower.endsWith(".hnmod")) else lower.endsWith(".jar")
+        // Starling juga menerima mod native (.hnmod), arsip berisi mod (zip, tar.gz) dan .smod (hanya untuk dijelaskan); Horizon hanya .hmod
+        "mods" -> if (rust) lower.endsWith(".hmod") || (starling && RUST_MOD_EXTENSIONS.any { lower.endsWith(it) }) else lower.endsWith(".jar")
         "modpacks" -> lower.endsWith(".mrpack") || lower.endsWith(".zip")
         "shaderpacks", "resourcepacks", "datapacks", "worlds" -> lower.endsWith(".zip")
         else -> false
@@ -103,7 +106,7 @@ private fun isValidExtensionForType(itemType: String, filename: String, rust: Bo
 
 private fun getAllowedExtensionLabel(itemType: String, rust: Boolean = false, starling: Boolean = false): String {
     return when (itemType) {
-        "mods" -> if (rust) (if (starling) ".hmod, .hnmod" else ".hmod") else ".jar"
+        "mods" -> if (rust) (if (starling) ".hnmod, .hmod, .zip, .tar.gz, .smod" else ".hmod") else ".jar"
         "modpacks" -> ".mrpack, .zip"
         "shaderpacks" -> ".zip (Shaderpack)"
         "resourcepacks" -> ".zip (Resource Pack)"
@@ -980,8 +983,10 @@ fun ModsScreen(
                 if (rustInstance) {
                     RustNotice(type = activeType, horizon = rustHorizon, starling = starlingInstance)
                 }
-                // Compile mod native lewat layanan GitHub (hanya tampil bila alamat layanannya diisi di aplikasi).
+                // Impor mod dari link GitHub, lalu Compile mod native lewat layanan GitHub (kartu Compile hanya tampil bila
+                // alamat layanannya diisi di aplikasi).
                 if (rustMods && starlingInstance && mainMode == "installed") {
+                    RustGithubImportCard(instance = selectedInstance, onChanged = { reloadInstalled() })
                     RustCompileCard(refreshKey = installedItems, onChanged = { reloadInstalled() })
                 }
 

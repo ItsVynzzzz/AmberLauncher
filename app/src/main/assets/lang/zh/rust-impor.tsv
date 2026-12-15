@@ -1,0 +1,26 @@
+# Impor mod Rust dari arsip, folder sumber, dan link GitHub (NativeModImport, RustGithubImportCard)
+Impor dari GitHub	从 GitHub 导入
+Tempel link repo, rilis, cabang, atau commit GitHub yang berisi mod Rust (hanya repo publik). Kode mod berjalan di dalam game, jadi pasang hanya dari sumber yang kamu percaya.	粘贴包含 Rust 模组的 GitHub 仓库、发行版、分支或提交的链接（仅限公开仓库）。模组代码会在游戏内运行，请只从你信任的来源安装。
+Terpasang: {0}	已安装：{0}
+Memulai...	正在开始...
+Mengimpor...	正在导入...
+Gagal mengimpor mod dari GitHub.	无法从 GitHub 导入模组。
+Mencari rilis di GitHub...	正在 GitHub 上查找发行版...
+Mengunduh mod dari rilis...	正在从发行版下载模组...
+Mengunduh sumber dari GitHub...	正在从 GitHub 下载源码...
+Ini mod format .smod (Sunrise, Starling 0.9 ke atas). Mesin Rust yang sekarang belum bisa menjalankannya; format ini baru didukung setelah mesin pindah ke Sunrise.	这是 .smod 格式的模组（Sunrise 格式，Starling 0.9 及以上）。当前的 Rust 引擎暂时无法运行；待引擎迁移到 Sunrise 后才会支持该格式。
+Tidak ada mod Rust yang bisa dipasang di dalam berkas ini (dicari: .hnmod, .hmod berkode, atau folder dengan horizon-mixin.toml).	此文件中没有可安装的 Rust 模组（已查找：.hnmod、带代码的 .hmod，或含 horizon-mixin.toml 的文件夹）。
+Berkas ini berisi lebih dari 32 mod.	此文件包含超过 32 个模组。
+Berkas ini berisi dua mod dengan id yang sama.	此文件包含两个 id 相同的模组。
+Mod berisi tautan simbolik (symlink), jadi tidak dipasang.	模组包含符号链接（symlink），因此未安装。
+horizon-mixin.toml tidak lengkap: butuh [mod] id (huruf kecil, angka, garis bawah) dan [mod] version.	horizon-mixin.toml 不完整：需要 [mod] id（小写字母、数字、下划线）和 [mod] version。
+Mod ini belum mencantumkan commit Horizon tempatnya dibuat. Tambahkan horizon_revision (40 digit heksa) di bagian [compatibility] pada horizon-mixin.toml.	此模组没有注明是为哪个 Horizon 提交制作的。请在 horizon-mixin.toml 的 [compatibility] 下添加 horizon_revision（40 位十六进制）。
+Manifest mod dan horizon-mixin.toml tidak cocok (id, versi, atau commit Horizon berbeda).	模组清单与 horizon-mixin.toml 不一致（id、版本或 Horizon 提交不同）。
+Berkas lebih dari 256 MB, terlalu besar untuk diimpor.	文件超过 256 MB，太大无法导入。
+Isi arsip terlalu besar setelah dibuka (lebih dari 1 GB).	压缩包解压后太大（超过 1 GB）。
+Ini bukan link GitHub yang dikenali. Pakai https://github.com/pemilik/repo, atau akhiri dengan /releases/tag/<tag>, /tree/<cabang>, atau /commit/<sha>.	无法识别这个 GitHub 链接。请使用 https://github.com/所有者/仓库，末尾可加 /releases/tag/<标签>、/tree/<分支> 或 /commit/<sha>。
+Gagal menghubungi GitHub. Periksa koneksi internet lalu coba lagi.	无法连接 GitHub。请检查网络后重试。
+Repo, rilis, atau commit itu tidak ditemukan di GitHub (repo privat tidak didukung).	在 GitHub 上找不到该仓库、发行版或提交（不支持私有仓库）。
+GitHub membatasi permintaan untuk sementara. Coba lagi beberapa menit lagi.	GitHub 暂时限制了请求。请几分钟后再试。
+Unduhan tidak cocok dengan sidik jari yang dilaporkan GitHub, jadi tidak dipasang.	下载内容与 GitHub 报告的指纹不一致，因此未安装。
+Berkas di GitHub lebih besar dari batas (64 MB untuk mod, 256 MB untuk arsip sumber).	GitHub 上的文件超过上限（模组 64 MB，源码压缩包 256 MB）。

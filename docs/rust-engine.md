@@ -69,6 +69,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
 | 0024 | penahan sentuhan: mesin melaporkan berapa lama thread game terjebak di satu panggilan (`nativeAmberBusy`) dan mengumumkan peralihan loading ke game 0,3 detik lebih dulu; launcher menelan sentuhan selama itu (`StarlingTouchGuard`) supaya Android tidak menampilkan "tidak ada tanggapan" |
 | 0025 | mode mouse di menu: pengaturan Slide (trackpad) atau Click (langsung) dan kecepatan kursor dikirim launcher (`nativeAmberMouse`); di Slide, mesin memakai kursor virtual bawaannya di menu (geser jari menggerakkan kursor, ketuk mengklik, tahan sebentar lalu geser menyeret) |
 | 0026 | saklar "Mouse geser jari" di sidebar Rust (bagian Kontrol) dan tombol Pointer yang menyalakan hal yang sama; nilainya (`virtual_mouse_enabled`) dan kecepatan kursor disamakan dengan Pengaturan lewat `RustControlSync`; di Slide menu memakai kursor virtual bawaan mesin, tahan 0,4 detik lalu geser menyeret slider |
+| 0027 | Compile di dalam game (katalog > Mod > Compile) memakai layanan Compile Amber, bukan server Starling: alamat dan id mesin dibaca dari `native/amber-compile.txt` yang ditulis launcher; hasilnya dipasang di `native/compiled-<job>/` |
 
 Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
 
@@ -153,5 +154,21 @@ Release `b-<job>` berisi `libhorizon_android.so` dan `status.json` -> diunduh da
   `compiled.txt`; `HORIZON_ENGINE_REQUIRE_MODS` menggagalkan build bila mod yang diminta jatuh. Profil `fast` (tanpa LTO).
 - `scripts/amber-compile-job.py` memeriksa kiriman di sisi runner: hanya `.hnmod`, maksimal 8 mod / 8 MB, dan semua
   dependensi harus sudah ada di `Cargo.lock` mesin (tanpa build.rs, proc-macro, `include!`, `env!`, `#[path]`, git/path).
+- **Compile di dalam game.** Katalog mesin (Mod > Compile) memakai protokol yang sama (`POST /v1/build`, `GET /v1/job/<id>`, `/lib`)
+  dan hanya bicara dengan layanan Amber: patch 0027 membaca `native/amber-compile.txt` (baris 1: URL layanan, baris 2: id mesin) yang
+  ditulis `RustCompile.reconcile` dari `compile-service.txt` dan `rust-engine-id.txt`; tanpa berkas itu tombolnya tidak ada dan
+  server Starling atau server buatan pemain tidak pernah dihubungi. Hasilnya masuk ke `native/compiled-<job>/` (dengan penanda
+  `amber-compile`), dan launcher mengenalinya seperti hasil Compile dari kartu (`RustCompile.active`). Gateway menjawab mod pemain
+  sebagai objek `{id, permissions}` dan memakai bahasa Inggris kecuali `?lang=id` (launcher). `status.json` hanya mencatat mod
+  PEMAIN (bukan mod komunitas bawaan APK), karena mesin membandingkannya dengan daftar mod yang dinyalakan.
+- **Impor lebih banyak format** (`NativeModImport`, kartu `RustGithubImportCard`). Semua bentuk diubah menjadi `.hnmod` baku sebelum
+  `HorizonMods.install`: `.hmod` atau `.zip` yang membawa `horizon-native.json` (mesin juga memperlakukannya begitu), arsip `.zip`,
+  `.tar.gz`, `.tgz`, `.tar` berisi banyak mod (bundel jadi, folder `.hnmod` yang belum dibungkus, atau folder sumber dengan
+  `horizon-mixin.toml`, kedalaman 6, melewati folder titik, `target`, `node_modules`), dan link GitHub (rilis dengan `.hnmod`, kalau tidak
+  arsip sumber dari codeload; hanya repo publik, tanpa token). Folder sumber dibungkus seperti `github_mods::pack` milik launcher
+  desktop: manifest dari `[mod] id/version` dan `[compatibility] horizon_revision` (wajib), `game` 26.3, `mixins` = `ddd9700b...`, hanya
+  berkas yang boleh ada di bundel (`.rs`, `.toml`, `data/`, README/LICENSE...). Path berbahaya, tautan simbolik, id ganda, lebih
+  dari 512 berkas atau 64 MB per mod ditolak. Hasilnya diuji dengan `Bundle::read` milik mesin. `.smod` (Sunrise) ditolak dengan
+  penjelasan: mesin ini tidak punya pemuatnya.
 - Fitur tersembunyi sampai `app/src/main/assets/compile-service.txt` (satu baris, URL https Worker) ada. Cara menyiapkan
   repo pembangun, token, dan Worker: `compile-service/README.md`. Uji lokal: `node --test compile-service/worker/worker.test.mjs`.

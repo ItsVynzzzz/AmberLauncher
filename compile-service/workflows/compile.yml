@@ -124,7 +124,7 @@ jobs:
           mkdir -p result
           cp /mnt/horizon-engine/out/libhorizon_android.so result/
           python3 -I "$AMBER/scripts/amber-compile-job.py" status result/status.json "$JOB" "$ENGINE" \
-            result/libhorizon_android.so /mnt/horizon-engine/out/compiled.txt
+            result/libhorizon_android.so /mnt/horizon-engine/out/compiled.txt "$RUNNER_TEMP/mods/ids.txt"
 
       - name: Simpan cache kompilasi
         if: steps.cache.outputs.cache-hit != 'true'

@@ -46,7 +46,7 @@ internal class RustCompileClient(
         val body = bundlesBody(bundles)
         onStep(Step.Upload)
         var job = parseJob(
-            request("POST", "/v1/build?engine=$engine", body)
+            request("POST", "/v1/build?engine=$engine&lang=id", body)
         )
         val started = System.currentTimeMillis()
         var errors = 0
@@ -56,7 +56,7 @@ internal class RustCompileClient(
             if (System.currentTimeMillis() - started > maxWaitMs) throw Failure("Terlalu lama menunggu. Coba lagi nanti.")
             sleep(pollMs, cancelled)
             try {
-                job = parseJob(request("GET", "/v1/job/${job.id}", null))
+                job = parseJob(request("GET", "/v1/job/${job.id}?lang=id", null))
                 errors = 0
             } catch (e: IOException) {
                 if (++errors >= MAX_POLL_ERRORS) throw Failure("Koneksi ke layanan compile terputus.")
@@ -90,7 +90,8 @@ internal class RustCompileClient(
         val mods = ArrayList<String>()
         json.optJSONObject("build")?.optJSONArray("mods")?.let { arr ->
             for (i in 0 until arr.length()) {
-                val m = arr.optString(i)
+                // Bentuk build.json layanan: {id, permissions}; string polos (bentuk lama) tetap diterima.
+                val m = arr.optJSONObject(i)?.optString("id") ?: arr.optString(i)
                 if (MOD_ID.matches(m)) mods.add(m)
             }
         }
@@ -221,7 +222,10 @@ internal class RustCompileClient(
             )
             // Build layanan lain yang lebih lama dibuang; yang baru dipilih paling akhir.
             nativeDir.listFiles()?.forEach {
-                if (it.isDirectory && it.name.startsWith(KEY_PREFIX) && it.name != key) it.deleteRecursively()
+                // Termasuk build yang dibuat tombol Compile di dalam game (`compiled-...`): satu build saja yang disimpan.
+                if (it.isDirectory && (it.name.startsWith(KEY_PREFIX) || it.name.startsWith(IN_GAME_PREFIX)) && it.name != key) {
+                    it.deleteRecursively()
+                }
             }
             File(nativeDir, "starts").delete()
             File(nativeDir, "notice").delete()
@@ -259,6 +263,9 @@ internal class RustCompileClient(
         private const val MIN_LIB_BYTES = 1024L
         private const val MAX_LIB_BYTES = 400L * 1024 * 1024
         const val KEY_PREFIX = "svc-"
+
+        /** Awalan nama folder build yang dibuat tombol Compile di dalam game (mesin Rust). */
+        const val IN_GAME_PREFIX = "compiled-"
         private val JOB_ID = Regex("[0-9a-f]{24}")
         private val MOD_ID = Regex("[a-z0-9_]{1,64}")
         private val SHA256 = Regex("[0-9a-f]{64}")

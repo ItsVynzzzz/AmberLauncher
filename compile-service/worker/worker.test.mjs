@@ -200,7 +200,12 @@ test("selesai hanya dari status.json Release, dan lib dialihkan ke sana", async 
   assert.equal(done.state, "done");
   assert.equal(done.sha256, sha);
   assert.equal(done.size, 50_000_000);
-  assert.deepEqual(done.build.mods, ["amber_lyrics", "z_mod"]);
+  // Bentuk yang dibaca mesin dan NativeMods.java (build.json): objek dengan id dan izin.
+  assert.deepEqual(done.build.mods, [
+    { id: "amber_lyrics", permissions: [] },
+    { id: "z_mod", permissions: [] },
+  ]);
+  assert.equal(done.build.abi, "arm64-v8a");
 
   const lib = await get(e, `/v1/job/${job.job}/lib`);
   assert.equal(lib.status, 302);
@@ -233,7 +238,10 @@ test("pekerjaan yang terlalu lama dianggap gagal", async () => {
   e.JOBS.map.set(`job:${job.job}`, JSON.stringify(record));
   const after = await (await get(e, `/v1/job/${job.job}`)).json();
   assert.equal(after.state, "failed");
-  assert.match(after.error, /terlalu lama/);
+  // Game di dalam mesin tidak mengirim bahasa: Inggris. Peluncur meminta lang=id.
+  assert.match(after.error, /took too long/);
+  const indonesian = await (await get(e, `/v1/job/${job.job}?lang=id`)).json();
+  assert.match(indonesian.error, /terlalu lama/);
 });
 
 test("batas harian per alamat dan untuk semua", async () => {

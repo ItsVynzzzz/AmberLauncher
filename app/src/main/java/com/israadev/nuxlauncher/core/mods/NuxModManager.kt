@@ -11,6 +11,7 @@ import com.israadev.nuxlauncher.core.horizon.HorizonContent
 import com.israadev.nuxlauncher.core.horizon.StarlingEngine
 import com.israadev.nuxlauncher.core.horizon.HorizonMods
 import com.israadev.nuxlauncher.core.horizon.HorizonRegistry
+import com.israadev.nuxlauncher.core.horizon.NativeModImport
 import com.israadev.nuxlauncher.core.instance.InstanceManager
 import com.israadev.nuxlauncher.core.models.*
 import com.israadev.nuxlauncher.core.utils.SafePaths
@@ -820,9 +821,15 @@ object NuxModManager {
         return index
     }
 
-    /** Impor berkas dari HP untuk mesin Rust: disalin ke berkas sementara (paling besar 256 MB), diperiksa, lalu dipasang. */
+    /**
+     * Impor berkas dari HP untuk mesin Rust: disalin ke berkas sementara (paling besar 256 MB), diperiksa, lalu dipasang.
+     * Mod boleh berupa `.hnmod`, `.hmod`, atau arsip (zip, tar.gz) berisi satu atau banyak mod, termasuk folder sumber:
+     * [NativeModImport] mengubahnya menjadi berkas `.hnmod` baku sebelum dipasang. Mengembalikan nama berkas yang terpasang
+     * (dipisah koma bila lebih dari satu).
+     */
     private fun importEngineFile(context: Context, uri: Uri, itemType: String, fileName: String, loader: String?): Result<String> {
         var staged: File? = null
+        var work: File? = null
         return try {
             if (!HorizonContent.supports(itemType)) throw java.io.IOException(HorizonContent.MSG_TYPE)
             val stageDir = File(context.cacheDir, "horizon-dl")
@@ -832,14 +839,73 @@ object NuxModManager {
             val input = context.contentResolver.openInputStream(uri)
                 ?: throw java.io.IOException("Gagal membuka berkas yang dipilih")
             input.use { HorizonContent.copyBounded(it, target) }
-            HorizonContent.install(
-                target, StarlingEngine.homeFor(context, loader), itemType, fileName,
-                StarlingEngine.compiledNativeMods(context)
-            )
+            val home = StarlingEngine.homeFor(context, loader)
+            val compiled = StarlingEngine.compiledNativeMods(context)
+            val items = if (itemType == HorizonContent.TYPE_MODS) {
+                val folder = File(stageDir, "import-" + System.nanoTime())
+                work = folder
+                NativeModImport.prepare(target, fileName, folder)
+            } else {
+                null
+            }
+            if (items != null) {
+                installImported(items, home, compiled)
+            } else {
+                HorizonContent.install(target, home, itemType, fileName, compiled)
+            }
         } catch (e: Exception) {
             Result.failure(e)
         } finally {
             staged?.delete()
+            work?.deleteRecursively()
+        }
+    }
+
+    /** Memasang tiap berkas hasil [NativeModImport]. Berhasil bila minimal satu terpasang; kalau semua gagal, galat pertama dikembalikan. */
+    private fun installImported(items: List<NativeModImport.Item>, home: File, compiled: Set<String>): Result<String> {
+        val names = ArrayList<String>()
+        var firstError: Throwable? = null
+        for (item in items) {
+            val result = HorizonMods.install(item.file, home, item.name, compiled)
+            val name = result.getOrNull()
+            if (name != null) {
+                names.add(name)
+            } else if (firstError == null) {
+                firstError = result.exceptionOrNull()
+            }
+        }
+        return if (names.isNotEmpty()) {
+            Result.success(names.joinToString(", "))
+        } else {
+            Result.failure(firstError ?: java.io.IOException(NativeModImport.MSG_NOTHING))
+        }
+    }
+
+    /**
+     * Impor mod Rust dari link GitHub (repo, rilis, cabang, atau commit; hanya repo publik): `.hnmod` dari rilis bila ada,
+     * kalau tidak sumber commit-nya dibungkus jadi `.hnmod`. Hanya untuk instance Rust. [onStatus] dilaporkan tiap langkah.
+     */
+    suspend fun importGithubMod(
+        context: Context,
+        instance: Instance,
+        link: String,
+        onStatus: ((String) -> Unit)? = null
+    ): Result<String> = withContext(Dispatchers.IO) {
+        var work: File? = null
+        try {
+            if (!StarlingEngine.isRust(instance.loader)) {
+                return@withContext Result.failure(java.io.IOException(HorizonMods.MSG_NATIVE_ONLY_STARLING))
+            }
+            val folder = File(context.cacheDir, "horizon-dl/github-" + System.nanoTime())
+            work = folder
+            val items = NativeModImport.fromGithub(link, folder, say = { onStatus?.invoke(it) })
+            installImported(items, StarlingEngine.homeFor(context, instance.loader), StarlingEngine.compiledNativeMods(context))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Result.failure(e)
+        } finally {
+            work?.deleteRecursively()
         }
     }
 

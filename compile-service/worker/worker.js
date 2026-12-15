@@ -31,6 +31,27 @@ const json = (status, body, headers = {}) =>
   });
 const fail = (status, error) => json(status, { error });
 
+// Pesan tetap untuk pemain. Peluncur Amber meminta bahasa Indonesia (`lang=id`, lalu menerjemahkannya sendiri); game
+// di dalam mesin tidak mengirim apa-apa dan mendapat bahasa Inggris.
+const MESSAGES = {
+  engine: ["Versi mesin tidak dikenal. Perbarui aplikasi.", "Unknown engine version. Update the app."],
+  big: ["Mod terlalu besar (maksimal 8 MB bersama-sama).", "The mods are too big (8 MB at most, all together)."],
+  files: [
+    "Berkas mod tidak sah: yang dikirim harus .hnmod (zip), paling banyak 8.",
+    "Not valid mod files: send .hnmod files (zip), at most 8.",
+  ],
+  perIp: ["Batas compile harianmu habis. Coba lagi besok.", "Your daily compile limit is used up. Try again tomorrow."],
+  everyone: [
+    "Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.",
+    "Today's compile limit for all players has been reached. Try again tomorrow.",
+  ],
+  dispatch: ["GitHub menolak memulai build. Coba lagi nanti.", "GitHub refused to start the build. Try again later."],
+  timeout: ["Build terlalu lama dan dibatalkan. Coba lagi nanti.", "The build took too long and was cancelled. Try again later."],
+  gone: ["Pekerjaan tidak ditemukan. Kirim ulang modnya.", "Job not found. Send the mods again."],
+  notReady: ["Library belum siap.", "The library is not ready yet."],
+};
+const said = (request, key) => MESSAGES[key][new URL(request.url).searchParams.get("lang") === "id" ? 0 : 1];
+
 const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, "0")).join("");
 const sha256 = async (data) => hex(await crypto.subtle.digest("SHA-256", data));
 const text = (s) => new TextEncoder().encode(s);
@@ -90,13 +111,15 @@ async function loadJob(env, id) {
 const saveJob = (env, job) => env.JOBS.put(`job:${job.job}`, JSON.stringify(job), { expirationTtl: JOB_TTL });
 
 /** Isi job yang aman dikirim ke aplikasi. */
-function publicJob(job) {
+function publicJob(job, request) {
   const out = { job: job.job, state: job.state };
-  if (job.error) out.error = job.error;
+  if (job.code && MESSAGES[job.code]) out.error = said(request, job.code);
+  else if (job.error) out.error = job.error;
   if (job.state === "done") {
     out.sha256 = job.sha256;
     out.size = job.size;
-    out.build = job.build;
+    // Bentuk yang dibaca mesin (build.json): tiap mod berupa objek dengan id dan izin Android yang dibutuhkannya.
+    out.build = { ...job.build, mods: (job.build.mods || []).map((id) => ({ id, permissions: [] })), abi: "arm64-v8a" };
   }
   if (job.state === "building" && job.started) out.seconds = Math.max(0, now() - job.started);
   return out;
@@ -152,7 +175,7 @@ async function refresh(env, job) {
     return job;
   }
   if (now() - job.created > MAX_RUNNING) {
-    job = { ...job, state: "failed", error: "Build terlalu lama dan dibatalkan. Coba lagi nanti.", failedAt: now() };
+    job = { ...job, state: "failed", code: "timeout", failedAt: now() };
     await saveJob(env, job);
   }
   return job;
@@ -187,13 +210,13 @@ async function dispatch(env, request, job) {
 async function build(request, env) {
   const url = new URL(request.url);
   const engine = url.searchParams.get("engine") || "";
-  if (!ENGINE.test(engine)) return fail(400, "Versi mesin tidak dikenal. Perbarui aplikasi.");
+  if (!ENGINE.test(engine)) return fail(400, said(request, "engine"));
   const declared = parseInt(request.headers.get("content-length") || "0", 10);
-  if (declared > MAX_BODY) return fail(413, "Mod terlalu besar (maksimal 8 MB bersama-sama).");
+  if (declared > MAX_BODY) return fail(413, said(request, "big"));
   const body = new Uint8Array(await request.arrayBuffer());
-  if (body.length > MAX_BODY) return fail(413, "Mod terlalu besar (maksimal 8 MB bersama-sama).");
+  if (body.length > MAX_BODY) return fail(413, said(request, "big"));
   const bundles = readBundles(body);
-  if (!bundles) return fail(400, "Berkas mod tidak sah: yang dikirim harus .hnmod (zip), paling banyak 8.");
+  if (!bundles) return fail(400, said(request, "files"));
 
   const id = await jobIdOf(engine, bundles);
   const known = await loadJob(env, id);
@@ -201,17 +224,17 @@ async function build(request, env) {
     const current = await refresh(env, known);
     const failedAgo = now() - (current.failedAt || 0);
     // Yang sama dipakai ulang: selesai, sedang jalan, atau baru gagal. Gagal lama boleh dicoba lagi.
-    if (current.state !== "failed" || failedAgo < FAIL_REMEMBERED) return json(200, publicJob(current));
+    if (current.state !== "failed" || failedAgo < FAIL_REMEMBERED) return json(200, publicJob(current, request));
   }
 
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   const day = new Date().toISOString().slice(0, 10);
   const who = (await sha256(text(`${ip}|${env.RUNNER_SECRET}`))).slice(0, 16);
   if (!(await counter(env, `rl:${day}:${who}`, parseInt(env.PER_IP_LIMIT || "6", 10)))) {
-    return fail(429, "Batas compile harianmu habis. Coba lagi besok.");
+    return fail(429, said(request, "perIp"));
   }
   if (!(await counter(env, `rl:${day}:all`, parseInt(env.DAILY_LIMIT || "120", 10)))) {
-    return fail(429, "Batas compile hari ini untuk semua pemain sudah tercapai. Coba lagi besok.");
+    return fail(429, said(request, "everyone"));
   }
 
   await env.JOBS.put(`bundle:${id}`, body, { expirationTtl: BUNDLE_TTL });
@@ -224,12 +247,12 @@ async function build(request, env) {
     status = 0;
   }
   if (status !== 204) {
-    const failed = { ...job, state: "failed", failedAt: now(), error: "GitHub menolak memulai build. Coba lagi nanti." };
+    const failed = { ...job, state: "failed", failedAt: now(), code: "dispatch" };
     await saveJob(env, failed);
     await env.JOBS.delete(`bundle:${id}`);
-    return json(502, publicJob(failed));
+    return json(502, publicJob(failed, request));
   }
-  return json(200, publicJob(job));
+  return json(200, publicJob(job, request));
 }
 
 async function report(request, env, id) {
@@ -262,10 +285,10 @@ export default {
       let m = path.match(/^\/v1\/job\/([0-9a-f]{24})(\/lib)?$/);
       if (m && request.method === "GET") {
         const job = await loadJob(env, m[1]);
-        if (!job) return fail(404, "Pekerjaan tidak ditemukan. Kirim ulang modnya.");
+        if (!job) return fail(404, said(request, "gone"));
         const current = await refresh(env, job);
-        if (!m[2]) return json(200, publicJob(current));
-        if (current.state !== "done") return fail(409, "Library belum siap.");
+        if (!m[2]) return json(200, publicJob(current, request));
+        if (current.state !== "done") return fail(409, said(request, "notReady"));
         return new Response(null, { status: 302, headers: { location: releaseUrl(env, current.job, "libhorizon_android.so") } });
       }
 

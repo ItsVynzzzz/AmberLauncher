@@ -1,0 +1,26 @@
+# Impor mod Rust dari arsip, folder sumber, dan link GitHub (NativeModImport, RustGithubImportCard)
+Impor dari GitHub	Nhập từ GitHub
+Tempel link repo, rilis, cabang, atau commit GitHub yang berisi mod Rust (hanya repo publik). Kode mod berjalan di dalam game, jadi pasang hanya dari sumber yang kamu percaya.	Dán liên kết kho, bản phát hành, nhánh hoặc commit trên GitHub có chứa mod Rust (chỉ kho công khai). Mã của mod chạy bên trong game, nên chỉ cài từ nguồn bạn tin cậy.
+Terpasang: {0}	Đã cài: {0}
+Memulai...	Đang bắt đầu...
+Mengimpor...	Đang nhập...
+Gagal mengimpor mod dari GitHub.	Không nhập được mod từ GitHub.
+Mencari rilis di GitHub...	Đang tìm bản phát hành trên GitHub...
+Mengunduh mod dari rilis...	Đang tải mod từ bản phát hành...
+Mengunduh sumber dari GitHub...	Đang tải mã nguồn từ GitHub...
+Ini mod format .smod (Sunrise, Starling 0.9 ke atas). Mesin Rust yang sekarang belum bisa menjalankannya; format ini baru didukung setelah mesin pindah ke Sunrise.	Đây là mod định dạng .smod (định dạng Sunrise, Starling 0.9 trở lên). Động cơ Rust hiện tại chưa chạy được; định dạng này sẽ được hỗ trợ khi động cơ chuyển sang Sunrise.
+Tidak ada mod Rust yang bisa dipasang di dalam berkas ini (dicari: .hnmod, .hmod berkode, atau folder dengan horizon-mixin.toml).	Không có mod Rust nào cài được trong tệp này (đã tìm: .hnmod, .hmod có mã, hoặc thư mục có horizon-mixin.toml).
+Berkas ini berisi lebih dari 32 mod.	Tệp này chứa hơn 32 mod.
+Berkas ini berisi dua mod dengan id yang sama.	Tệp này chứa hai mod có cùng id.
+Mod berisi tautan simbolik (symlink), jadi tidak dipasang.	Mod chứa liên kết tượng trưng (symlink) nên không được cài.
+horizon-mixin.toml tidak lengkap: butuh [mod] id (huruf kecil, angka, garis bawah) dan [mod] version.	horizon-mixin.toml chưa đầy đủ: cần [mod] id (chữ thường, chữ số, dấu gạch dưới) và [mod] version.
+Mod ini belum mencantumkan commit Horizon tempatnya dibuat. Tambahkan horizon_revision (40 digit heksa) di bagian [compatibility] pada horizon-mixin.toml.	Mod này chưa ghi rõ được làm cho commit Horizon nào. Hãy thêm horizon_revision (40 chữ số thập lục phân) trong mục [compatibility] của horizon-mixin.toml.
+Manifest mod dan horizon-mixin.toml tidak cocok (id, versi, atau commit Horizon berbeda).	Manifest của mod và horizon-mixin.toml không khớp (khác id, phiên bản hoặc commit Horizon).
+Berkas lebih dari 256 MB, terlalu besar untuk diimpor.	Tệp lớn hơn 256 MB, quá lớn để nhập.
+Isi arsip terlalu besar setelah dibuka (lebih dari 1 GB).	Tệp nén quá lớn sau khi giải nén (hơn 1 GB).
+Ini bukan link GitHub yang dikenali. Pakai https://github.com/pemilik/repo, atau akhiri dengan /releases/tag/<tag>, /tree/<cabang>, atau /commit/<sha>.	Đây không phải liên kết GitHub hợp lệ. Dùng https://github.com/chủ-sở-hữu/repo, có thể kết thúc bằng /releases/tag/<tag>, /tree/<nhánh> hoặc /commit/<sha>.
+Gagal menghubungi GitHub. Periksa koneksi internet lalu coba lagi.	Không kết nối được GitHub. Hãy kiểm tra kết nối internet rồi thử lại.
+Repo, rilis, atau commit itu tidak ditemukan di GitHub (repo privat tidak didukung).	Không tìm thấy kho, bản phát hành hoặc commit đó trên GitHub (không hỗ trợ kho riêng tư).
+GitHub membatasi permintaan untuk sementara. Coba lagi beberapa menit lagi.	GitHub đang tạm giới hạn yêu cầu. Hãy thử lại sau vài phút.
+Unduhan tidak cocok dengan sidik jari yang dilaporkan GitHub, jadi tidak dipasang.	Bản tải về không khớp với dấu vân tay mà GitHub báo cáo nên không được cài.
+Berkas di GitHub lebih besar dari batas (64 MB untuk mod, 256 MB untuk arsip sumber).	Tệp trên GitHub lớn hơn giới hạn (64 MB cho mod, 256 MB cho kho nén mã nguồn).

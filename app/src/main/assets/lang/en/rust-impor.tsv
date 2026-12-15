@@ -1,0 +1,26 @@
+# Impor mod Rust dari arsip, folder sumber, dan link GitHub (NativeModImport, RustGithubImportCard)
+Impor dari GitHub	Import from GitHub
+Tempel link repo, rilis, cabang, atau commit GitHub yang berisi mod Rust (hanya repo publik). Kode mod berjalan di dalam game, jadi pasang hanya dari sumber yang kamu percaya.	Paste the link of a GitHub repo, release, branch or commit that contains a Rust mod (public repos only). Mod code runs inside the game, so install only from sources you trust.
+Terpasang: {0}	Installed: {0}
+Memulai...	Starting...
+Mengimpor...	Importing...
+Gagal mengimpor mod dari GitHub.	Could not import the mod from GitHub.
+Mencari rilis di GitHub...	Looking for a release on GitHub...
+Mengunduh mod dari rilis...	Downloading the mod from the release...
+Mengunduh sumber dari GitHub...	Downloading the source from GitHub...
+Ini mod format .smod (Sunrise, Starling 0.9 ke atas). Mesin Rust yang sekarang belum bisa menjalankannya; format ini baru didukung setelah mesin pindah ke Sunrise.	This is a .smod mod (Sunrise format, Starling 0.9 and later). The current Rust engine cannot run it yet; the format will be supported once the engine moves to Sunrise.
+Tidak ada mod Rust yang bisa dipasang di dalam berkas ini (dicari: .hnmod, .hmod berkode, atau folder dengan horizon-mixin.toml).	There is no installable Rust mod in this file (looked for: .hnmod, .hmod with code, or a folder with horizon-mixin.toml).
+Berkas ini berisi lebih dari 32 mod.	This file contains more than 32 mods.
+Berkas ini berisi dua mod dengan id yang sama.	This file contains two mods with the same id.
+Mod berisi tautan simbolik (symlink), jadi tidak dipasang.	The mod contains a symbolic link (symlink), so it was not installed.
+horizon-mixin.toml tidak lengkap: butuh [mod] id (huruf kecil, angka, garis bawah) dan [mod] version.	horizon-mixin.toml is incomplete: it needs [mod] id (lowercase letters, digits, underscore) and [mod] version.
+Mod ini belum mencantumkan commit Horizon tempatnya dibuat. Tambahkan horizon_revision (40 digit heksa) di bagian [compatibility] pada horizon-mixin.toml.	This mod does not say which Horizon commit it was made for. Add horizon_revision (40 hex digits) under [compatibility] in horizon-mixin.toml.
+Manifest mod dan horizon-mixin.toml tidak cocok (id, versi, atau commit Horizon berbeda).	The mod manifest and horizon-mixin.toml do not match (different id, version or Horizon commit).
+Berkas lebih dari 256 MB, terlalu besar untuk diimpor.	The file is larger than 256 MB, too big to import.
+Isi arsip terlalu besar setelah dibuka (lebih dari 1 GB).	The archive is too large once opened (more than 1 GB).
+Ini bukan link GitHub yang dikenali. Pakai https://github.com/pemilik/repo, atau akhiri dengan /releases/tag/<tag>, /tree/<cabang>, atau /commit/<sha>.	That is not a recognised GitHub link. Use https://github.com/owner/repo, optionally ending in /releases/tag/<tag>, /tree/<branch> or /commit/<sha>.
+Gagal menghubungi GitHub. Periksa koneksi internet lalu coba lagi.	Could not reach GitHub. Check your internet connection and try again.
+Repo, rilis, atau commit itu tidak ditemukan di GitHub (repo privat tidak didukung).	That repo, release or commit was not found on GitHub (private repos are not supported).
+GitHub membatasi permintaan untuk sementara. Coba lagi beberapa menit lagi.	GitHub is limiting requests for now. Try again in a few minutes.
+Unduhan tidak cocok dengan sidik jari yang dilaporkan GitHub, jadi tidak dipasang.	The download does not match the fingerprint GitHub reported, so it was not installed.
+Berkas di GitHub lebih besar dari batas (64 MB untuk mod, 256 MB untuk arsip sumber).	The file on GitHub is larger than the limit (64 MB for a mod, 256 MB for a source archive).

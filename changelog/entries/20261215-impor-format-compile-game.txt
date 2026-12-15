@@ -1,0 +1,33 @@
+# judul: Impor mod Rust dari lebih banyak format, dan Compile di dalam game
+[id]
++ Impor mod Rust kini menerima .hmod berkode, arsip .zip dan .tar.gz yang berisi satu atau banyak mod (termasuk folder sumber dengan horizon-mixin.toml), dan link GitHub (repo, rilis, cabang, atau commit) lewat kartu Impor dari GitHub.
++ Compile di dalam game (katalog > Mod > Compile) kini berfungsi di mesin Rust Amber lewat layanan Compile yang sama dengan di launcher, sehingga mod dari katalog bisa dites langsung.
+~ Mod format .smod (Sunrise) belum bisa dipasang di mesin Rust yang sekarang; launcher menjelaskannya dan formatnya akan didukung setelah mesin pindah ke Sunrise.
+[en]
++ Rust mod import now accepts .hmod files with code, .zip and .tar.gz archives holding one or many mods (including source folders with horizon-mixin.toml), and GitHub links (repo, release, branch or commit) through the new Import from GitHub card.
++ Compile inside the game (catalog > Mods > Compile) now works on the Amber Rust engine through the same Compile service as the launcher, so catalog mods can be tested right away.
+~ .smod mods (Sunrise) cannot be installed on the current Rust engine yet; the launcher explains why, and the format will be supported once the engine moves to Sunrise.
+[es]
++ La importación de mods de Rust ahora acepta archivos .hmod con código, archivos .zip y .tar.gz con uno o varios mods (incluidas carpetas de código con horizon-mixin.toml) y enlaces de GitHub (repositorio, versión, rama o commit) con la nueva tarjeta Importar desde GitHub.
++ Compilar dentro del juego (catálogo > Mods > Compilar) ahora funciona en el motor Rust de Amber con el mismo servicio de compilación del launcher, así que puedes probar mods del catálogo al instante.
+~ Los mods .smod (Sunrise) aún no se pueden instalar en el motor Rust actual; el launcher lo explica y el formato se admitirá cuando el motor pase a Sunrise.
+[fil]
++ Tumatanggap na ngayon ang import ng Rust mod ng .hmod na may code, .zip at .tar.gz archive na may isa o maraming mod (kasama ang source folder na may horizon-mixin.toml), at GitHub link (repo, release, branch, o commit) sa bagong card na Mag-import mula sa GitHub.
++ Gumagana na ang Compile sa loob ng laro (catalog > Mods > Compile) sa Amber Rust engine gamit ang parehong Compile service ng launcher, kaya masusubukan agad ang mga mod mula sa catalog.
+~ Hindi pa maaaring i-install ang mga .smod mod (Sunrise) sa kasalukuyang Rust engine; ipinapaliwanag ito ng launcher at susuportahan ang format kapag lumipat na ang engine sa Sunrise.
+[pt]
++ A importação de mods de Rust agora aceita arquivos .hmod com código, arquivos .zip e .tar.gz com um ou vários mods (incluindo pastas de código com horizon-mixin.toml) e links do GitHub (repositório, release, branch ou commit) pelo novo cartão Importar do GitHub.
++ Compilar dentro do jogo (catálogo > Mods > Compilar) agora funciona no motor Rust do Amber pelo mesmo serviço de compilação do launcher, então dá para testar mods do catálogo na hora.
+~ Mods .smod (Sunrise) ainda não podem ser instalados no motor Rust atual; o launcher explica o motivo e o formato será aceito quando o motor passar para o Sunrise.
+[th]
++ การนำเข้าม็อด Rust รองรับไฟล์ .hmod ที่มีโค้ด ไฟล์เก็บถาวร .zip และ .tar.gz ที่มีม็อดหนึ่งหรือหลายตัว (รวมโฟลเดอร์ซอร์สที่มี horizon-mixin.toml) และลิงก์ GitHub (รีโพ รีลีส แบรนช์ หรือคอมมิต) ผ่านการ์ดนำเข้าจาก GitHub ใหม่
++ คอมไพล์ในเกม (แคตตาล็อก > ม็อด > คอมไพล์) ใช้งานได้บนเอนจิน Rust ของ Amber ผ่านบริการคอมไพล์เดียวกับในแลนเชอร์ จึงทดสอบม็อดจากแคตตาล็อกได้ทันที
+~ ม็อด .smod (Sunrise) ยังติดตั้งบนเอนจิน Rust ปัจจุบันไม่ได้ แลนเชอร์จะอธิบายเหตุผล และจะรองรับรูปแบบนี้เมื่อเอนจินย้ายไปใช้ Sunrise
+[vi]
++ Nhập mod Rust giờ nhận tệp .hmod có mã, kho nén .zip và .tar.gz chứa một hoặc nhiều mod (kể cả thư mục mã nguồn có horizon-mixin.toml) và liên kết GitHub (kho, bản phát hành, nhánh hoặc commit) qua thẻ Nhập từ GitHub mới.
++ Biên dịch ngay trong game (danh mục > Mod > Biên dịch) giờ chạy được trên engine Rust của Amber qua cùng dịch vụ biên dịch của launcher, nên có thể thử ngay mod từ danh mục.
+~ Mod .smod (Sunrise) chưa cài được trên engine Rust hiện tại; launcher sẽ giải thích lý do và định dạng này sẽ được hỗ trợ khi engine chuyển sang Sunrise.
+[zh]
++ Rust 模组导入现在支持带代码的 .hmod、包含一个或多个模组的 .zip 和 .tar.gz 压缩包（包括带 horizon-mixin.toml 的源码文件夹），以及通过新的“从 GitHub 导入”卡片导入 GitHub 链接（仓库、发行版、分支或提交）。
++ 游戏内编译（目录 > 模组 > 编译）现在可在 Amber 的 Rust 引擎上使用，走与启动器相同的编译服务，因此可以直接测试目录里的模组。
+~ .smod 模组（Sunrise）暂时无法安装到当前的 Rust 引擎；启动器会说明原因，待引擎迁移到 Sunrise 后将支持该格式。

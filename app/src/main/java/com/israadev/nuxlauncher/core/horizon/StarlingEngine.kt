@@ -200,11 +200,15 @@ object StarlingEngine {
      * boleh tampil sebagai saklar yang tidak berbuat apa-apa.
      */
     fun compiledNativeMods(context: Context): Set<String> {
-        // Pustaka hasil Compile (layanan GitHub) menggantikan pustaka APK dan memuat semua mod bawaan ditambah mod pemain:
-        // daftarnya yang berlaku selama build itu dipilih.
+        // Pustaka hasil Compile (layanan GitHub, dari peluncur atau dari dalam game) menggantikan pustaka APK dan memuat
+        // semua mod bawaan ditambah mod pemain: mod pemain dicatat build.json, sisanya ada di aset compiled.txt.
         RustCompile.reconcile(context)
         val built = RustCompile.activeMods(engineHome(context))
-        if (built.isNotEmpty()) return built
+        val apk = apkNativeMods(context)
+        return if (built.isEmpty()) apk else apk + built
+    }
+
+    private fun apkNativeMods(context: Context): Set<String> {
         compiledNative?.let { return it }
         val ids = try {
             context.applicationContext.assets.open(COMPILED_NATIVE_ASSET).use { it.readBytes().toString(Charsets.UTF_8) }
@@ -224,10 +228,10 @@ object StarlingEngine {
     }
 
     /**
-     * Mesin milik Amber tidak memuat pustaka game dari server pembangun pihak ketiga (Compile di dalam game, sekarang
-     * dimatikan oleh patch amber7): sisa pilihan dari mesin sebelumnya dibuang supaya yang jalan pustaka bawaan APK
-     * (yang memuat mod native hasil build Amber) atau hasil Compile milik Amber sendiri ([RustCompile]) yang cocok
-     * dengan APK ini.
+     * Mesin milik Amber tidak memuat pustaka game dari server pembangun pihak ketiga (patch amber7 membuat Compile di
+     * dalam game hanya bicara dengan layanan Amber, lihat [RustCompile]): sisa pilihan dari mesin sebelumnya dibuang
+     * supaya yang jalan pustaka bawaan APK (yang memuat mod native hasil build Amber) atau hasil Compile milik Amber
+     * sendiri, dari peluncur atau dari dalam game, yang cocok dengan APK ini. Sekalian alamat layanan dituliskan untuk game.
      */
     private fun dropForeignGameLibrary(context: Context) {
         RustCompile.reconcile(context)

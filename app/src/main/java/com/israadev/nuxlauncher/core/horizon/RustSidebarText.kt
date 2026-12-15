@@ -25,7 +25,7 @@ object RustSidebarText {
     internal val KEYS = listOf(
         "Menu", "Keyboard", "Pointer", "Edit tombol", "Log",
         "Tampilan", "Resolusi 3D", "Animasi game",
-        "Kontrol", "Sensitivitas kamera", "Ukuran tombol", "Balik sumbu Y", "Mode kidal", "Lompat otomatis", "Getar",
+        "Kontrol", "Mouse geser jari", "Sensitivitas kamera", "Ukuran tombol", "Balik sumbu Y", "Mode kidal", "Lompat otomatis", "Getar",
         "Pintasan", "F3", "F5", "Chat", "Buang", "Tukar", "Jeda",
         "Keluar dari game", "Ketuk lagi untuk keluar"
     )

@@ -68,6 +68,7 @@ Disisipkan ke salinan sumber oleh `scripts/amber-mixins.py` (pengganti horizon-m
 | 0023 | layar judul: tombol Donate dan layar konfirmasinya dihapus |
 | 0024 | penahan sentuhan: mesin melaporkan berapa lama thread game terjebak di satu panggilan (`nativeAmberBusy`) dan mengumumkan peralihan loading ke game 0,3 detik lebih dulu; launcher menelan sentuhan selama itu (`StarlingTouchGuard`) supaya Android tidak menampilkan "tidak ada tanggapan" |
 | 0025 | mode mouse di menu: pengaturan Slide (trackpad) atau Click (langsung) dan kecepatan kursor dikirim launcher (`nativeAmberMouse`); di Slide, mesin memakai kursor virtual bawaannya di menu (geser jari menggerakkan kursor, ketuk mengklik, tahan sebentar lalu geser menyeret) |
+| 0026 | saklar "Mouse geser jari" di sidebar Rust (bagian Kontrol) dan tombol Pointer yang menyalakan hal yang sama; nilainya (`virtual_mouse_enabled`) dan kecepatan kursor disamakan dengan Pengaturan lewat `RustControlSync`; di Slide menu memakai kursor virtual bawaan mesin, tahan 0,4 detik lalu geser menyeret slider |
 
 Patch 0008 sampai 0011 berasal dari [Fibrus-Launcher](https://github.com/ItsVynzzzz/Fibrus-Launcher).
 
@@ -85,12 +86,25 @@ Mesin membaca sentuhan di thread game-nya sendiri. Bila thread itu terjebak di s
 
 Pengaturan "Mode mouse di menu" (Slide atau Click) dan sensitivitas kursor sama dengan yang dipakai game Java. Di mesin Rust, menu tidak melewati jendela Amber (sentuhan langsung ke mesin), jadi pilihan itu dikirim ke mesin dan mesin yang menerapkannya.
 
+Catatan penting: semua yang ada di bagian ini hanya berjalan bila `AMBER_CONTROLS=1`, dan launcher tidak pernah menulis nilai itu ke `horizon-args.txt` (yang ditulis hanya `AMBER_SIDEBAR` dan kawan-kawannya bila "Kontrol Amber" menyala). Jadi `StarlingOverlay` dan `amber_input::active()` tidak aktif di build biasa, dan jalur ini tidak terlihat oleh pemain. Jalur yang benar-benar dipakai adalah sidebar yang digambar mesin; lihat patch 0026 di bawah. Kode 0025 dibiarkan (tidak mengganggu), dan bagian `amber_mouse_hold` dipakai ulang oleh 0026.
+
 - `StarlingOverlay` memanggil `StarlingBridge.mouse(slide, kecepatan)` tiap pilihan berubah (dan lagi begitu mesin berjalan); `GameActivity.nativeAmberMouse` meneruskannya ke `amber_input::set_mouse`.
 - Tiap frame, `amber_mouse_mode` (mobile_controls.rs) menerapkannya ke kursor virtual bawaan mesin: Slide menyalakannya di menu, Click mematikannya (sentuh langsung, seperti sebelumnya). Diulang tiap frame karena `mobile_init`, muat ulang editor, dan layar pengaturan mesin mengembalikan cara langsung. Tidak ada yang disimpan ke berkas; launcher mengirimnya lagi tiap game dimulai.
 - Di Slide, `amber_mouse_hold` menekan tombol kiri bila jari diam 0,4 detik di tempat yang sama, lalu melepasnya saat jari diangkat, sehingga slider dan scrollbar bisa diseret (di Java juga begitu). Ketukan biasa dan tahan tanpa geser tetap hanya satu klik.
 - Kursor digambar mesin (`draw_pointer`), bukan jendela Amber, jadi tidak ada lapisan tambahan di atas game: FPS tidak terpengaruh.
 - Seperti di Java, daftar di Slide digulir lewat scrollbar yang ditahan; menggulir dengan menggeser jari hanya ada di Click.
 - Mesin lama tanpa fungsi `nativeAmberMouse`: panggilan gagal dan dicatat, menu tetap disentuh langsung seperti sebelumnya.
+
+### Mouse geser jari di sidebar (patch 0026)
+
+Sidebar yang digambar mesin (`android_amber_sidebar.rs`, aktif bila "Kontrol Amber" menyala) kini punya saklar "Mouse geser jari" di bagian Kontrol. Tombol bulat Pointer di baris atas sidebar memakai aksi yang sama dan berbingkai kuning saat menyala (sebelumnya tombol itu membalik nilai yang tidak pernah memunculkan kursor).
+
+- Saklar itu adalah `virtual_mouse_enabled` milik mesin. Di bawah sidebar Amber, `amber_mouse_sync` (mobile_controls.rs) menurunkan sisanya darinya: bila menyala, `virtual_mouse_hidden` dan `menu_direct_pointer` mati sehingga mesin menggambar kursor virtualnya di menu (geser jari menggerakkan kursor, ketuk mengklik); bila mati, menu disentuh langsung seperti sebelumnya. Dipanggil dari `mobile_options_apply`, `mobile_init`, muat ulang editor, dan saat saklar ditekan, karena tiga yang pertama tadinya memaksa sentuh langsung.
+- Di Slide, `amber_mouse_hold` (dari 0025) juga dijalankan di jalur gambar normal: jari diam 0,4 detik lalu digeser menahan tombol kiri, jadi slider dan scrollbar bisa diseret. Daftar digulir lewat scrollbar yang ditahan, seperti di Java.
+- Penyimpanan dan Pengaturan: `RustControlSync` membawa dua nilai baru, `virtual_mouse_enabled` (Pengaturan "Mode mouse di menu": Slide = menyala) dan `virtual_mouse_sensitivity` (Pengaturan "Sensitivitas kursor virtual", 25 sampai 300 persen). Saat PLAY nilai Amber dikirim ke `horizon-touch.json`; saat kembali ke launcher perubahan dari sidebar disalin balik ke Pengaturan. Bawaan mesin untuk mouse (mati) berbeda dari bawaan Amber (Slide), jadi pada sinkronisasi pertama nilai Amber yang dikirim, bukan dibaca sebagai perubahan pemain.
+- Saat saklar menyala, tombol "Mouse" bawaan mesin di bilah atas menu ikut muncul dan bisa menyembunyikan kursor sementara selama sesi itu. Itu perilaku mesin asal, dibiarkan.
+- Kecepatan kursor tidak punya penggeser di sidebar; ia mengikuti Pengaturan.
+- Bila "Kontrol Amber" mati, sidebar Amber tidak aktif dan mesin memakai menu bawaannya; tidak ada yang berubah.
 
 ### Kontrol Amber: editor, nilai, dan bahasa sidebar
 

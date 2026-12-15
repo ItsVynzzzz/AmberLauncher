@@ -1,0 +1,41 @@
+# judul: Sidebar Rust kini punya saklar Mouse geser jari
+[id]
++ Sidebar Rust kini punya saklar Mouse geser jari. Nyalakan untuk menggeser kursor dengan jari di menu game dan mengetuk untuk klik, atau matikan untuk menyentuh menu langsung.
+~ Pengaturan Mode mouse di menu dan Sensitivitas kursor virtual kini ikut terkirim ke game Rust saat PLAY, dan perubahan dari sidebar tersimpan kembali ke Pengaturan.
+~ Di Slide, tahan jari sebentar lalu geser untuk menyeret slider atau scrollbar.
+! Tombol Pointer di sidebar Rust sebelumnya tidak memunculkan kursor apa pun. Kini ia menyalakan mouse geser jari yang sama dengan saklar baru.
+[en]
++ The Rust sidebar now has a Finger-slide mouse switch. Turn it on to move a cursor with your finger in game menus and tap to click, or turn it off to touch the menu directly.
+~ The Mouse mode in menus and Virtual cursor sensitivity settings are now sent to the Rust game on PLAY, and changes made from the sidebar are saved back to Settings.
+~ In Slide, hold your finger still for a moment and then slide to drag a slider or scrollbar.
+! The Pointer button in the Rust sidebar did not show any cursor before. It now turns on the same finger-slide mouse as the new switch.
+[es]
++ La barra lateral de Rust ahora tiene el interruptor de ratón deslizante. Actívalo para mover un cursor con el dedo en los menús del juego y tocar para hacer clic, o desactívalo para tocar el menú directamente.
+~ Los ajustes de modo de ratón en menús y de sensibilidad del cursor virtual ahora se envían al juego Rust al pulsar PLAY, y los cambios hechos desde la barra lateral se guardan en Ajustes.
+~ En Slide, mantén el dedo quieto un momento y desliza para arrastrar un control deslizante o una barra de desplazamiento.
+! El botón Pointer de la barra lateral de Rust antes no mostraba ningún cursor. Ahora activa el mismo ratón deslizante que el nuevo interruptor.
+[fil]
++ May switch na ng Finger-slide mouse ang sidebar ng Rust. I-on ito para igalaw ang cursor gamit ang daliri sa mga menu ng laro at mag-tap para mag-click, o i-off para direktang hawakan ang menu.
+~ Ipinapadala na sa larong Rust ang mga setting ng mouse mode sa menu at sensitivity ng virtual cursor kapag pinindot ang PLAY, at nase-save sa Settings ang mga pagbabagong ginawa sa sidebar.
+~ Sa Slide, hawakan sandali ang daliri at saka i-slide para i-drag ang slider o scrollbar.
+! Walang ipinapakitang cursor dati ang Pointer button sa sidebar ng Rust. Ino-on na nito ngayon ang parehong finger-slide mouse ng bagong switch.
+[pt]
++ A barra lateral do Rust agora tem a chave de mouse deslizante. Ative para mover um cursor com o dedo nos menus do jogo e tocar para clicar, ou desative para tocar no menu diretamente.
+~ As configurações de modo de mouse nos menus e de sensibilidade do cursor virtual agora são enviadas ao jogo Rust ao tocar em PLAY, e as mudanças feitas na barra lateral são salvas nas Configurações.
+~ No Slide, mantenha o dedo parado por um instante e depois deslize para arrastar um controle deslizante ou uma barra de rolagem.
+! O botão Pointer da barra lateral do Rust antes não mostrava nenhum cursor. Agora ele liga o mesmo mouse deslizante da nova chave.
+[th]
++ แถบด้านข้างของ Rust มีสวิตช์เมาส์เลื่อนด้วยนิ้วแล้ว เปิดเพื่อเลื่อนเคอร์เซอร์ด้วยนิ้วในเมนูเกมและแตะเพื่อคลิก หรือปิดเพื่อแตะเมนูโดยตรง
+~ การตั้งค่าโหมดเมาส์ในเมนูและความไวของเคอร์เซอร์เสมือนจะถูกส่งไปยังเกม Rust เมื่อกด PLAY และการเปลี่ยนแปลงจากแถบด้านข้างจะถูกบันทึกกลับไปที่การตั้งค่า
+~ ใน Slide ให้วางนิ้วค้างไว้ครู่หนึ่งแล้วเลื่อน เพื่อลากแถบเลื่อนหรือสไลเดอร์
+! ปุ่ม Pointer ในแถบด้านข้างของ Rust ก่อนหน้านี้ไม่แสดงเคอร์เซอร์ ตอนนี้จะเปิดเมาส์เลื่อนด้วยนิ้วเดียวกับสวิตช์ใหม่
+[vi]
++ Thanh bên của Rust giờ có công tắc chuột trượt bằng ngón tay. Bật để di chuyển con trỏ bằng ngón tay trong menu game và chạm để nhấp, hoặc tắt để chạm thẳng vào menu.
+~ Cài đặt chế độ chuột trong menu và độ nhạy con trỏ ảo giờ được gửi tới game Rust khi bấm PLAY, và thay đổi từ thanh bên được lưu lại vào Cài đặt.
+~ Ở Slide, giữ yên ngón tay một lúc rồi trượt để kéo thanh trượt hoặc thanh cuộn.
+! Nút Pointer ở thanh bên của Rust trước đây không hiện con trỏ nào. Giờ nó bật cùng chuột trượt như công tắc mới.
+[zh]
++ Rust 侧边栏现在有“手指滑动鼠标”开关。打开后可在游戏菜单中用手指移动光标并轻点点击，关闭则直接触摸菜单。
+~ 菜单鼠标模式和虚拟光标灵敏度设置现在会在点击 PLAY 时发送到 Rust 游戏，从侧边栏所做的更改也会保存回设置。
+~ 在 Slide 模式下，手指停住片刻再滑动，即可拖动滑块或滚动条。
+! 以前 Rust 侧边栏的 Pointer 按钮不会显示任何光标，现在它会打开与新开关相同的手指滑动鼠标。

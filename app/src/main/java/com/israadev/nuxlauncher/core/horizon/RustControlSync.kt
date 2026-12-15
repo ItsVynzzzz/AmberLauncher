@@ -22,12 +22,17 @@ import kotlin.math.roundToInt
  * | `vibrate` | [LauncherSettings.rustVibrate] |
  * | `disable_game_animations` | [RustSettings.gameAnimationsOff] |
  * | `resolution_scale_percent` | [RustSettings.renderScale] |
+ * | `virtual_mouse_enabled` | [LauncherSettings.mouseControlMode] (`true` = "SLIDE", mouse yang digeser jari di menu; patch mesin amber7/0026) |
+ * | `virtual_mouse_sensitivity` (0,25 - 3,0) | [LauncherSettings.cursorSensitivity] (persen) |
  *
  * Aturan gabung per nilai (tiga pihak: Amber, mesin, dan catatan nilai yang terakhir disamakan di
  * `amber-controls-applied.json`):
  * - Amber berubah sejak catatan: nilai Amber menang (ditulis ke mesin bila [sync] dipanggil dengan `push`).
  * - Selain itu, mesin berubah sejak catatan (pemain mengubahnya dari sidebar): nilainya masuk ke Amber.
  * - Belum ada catatan: pembanding adalah bawaan Amber, jadi pemain yang belum pernah menyentuh keduanya tidak kehilangan apa pun.
+ *   Kecuali [MOUSE]: bawaan mesinnya (mati, sentuh langsung) berbeda dari bawaan Amber (Slide), jadi tanpa catatan pembandingnya
+ *   nilai mesin dan pilihan Amber yang menang di PLAY pertama; jika tidak, nilai bawaan mesin akan terbaca sebagai pilihan
+ *   pemain dan mengubah Pengaturan mouse Amber jadi Click.
  *
  * Mesin hanya dibaca saat dibuka dan setelah editor kontrol Amber ditutup, jadi nilai yang Amber tulis berlaku di PLAY
  * berikutnya (mesin yang sudah berjalan bisa menimpanya bila pemain mengubah sesuatu dari sidebar sesudahnya).
@@ -50,6 +55,8 @@ object RustControlSync {
     private const val VIBRATE = "vibrate"
     private const val ANIMATIONS_OFF = "disable_game_animations"
     private const val RESOLUTION = "resolution_scale_percent"
+    private const val MOUSE = "virtual_mouse_enabled"
+    private const val MOUSE_SPEED = "virtual_mouse_sensitivity"
 
     /** Hasil penggabungan: nilai yang masuk ke Amber, yang ditulis ke mesin, dan catatan baru. */
     internal class Merged(
@@ -67,7 +74,9 @@ object RustControlSync {
         AUTO_JUMP to launcher.rustAutoJump.toString(),
         VIBRATE to launcher.rustVibrate.toString(),
         ANIMATIONS_OFF to rust.gameAnimationsOff.toString(),
-        RESOLUTION to rust.renderScale.coerceIn(25, 100).toString()
+        RESOLUTION to rust.renderScale.coerceIn(25, 100).toString(),
+        MOUSE to (launcher.mouseControlMode != "CLICK").toString(),
+        MOUSE_SPEED to launcher.cursorSensitivity.coerceIn(25, 300).toString()
     )
 
     /** Nilai di `horizon-touch.json` yang ada dan terbaca; kunci yang tidak ada dilewati (mesin memakai bawaannya). */
@@ -91,6 +100,9 @@ object RustControlSync {
             val value = json.optInt(RESOLUTION, 0)
             if (value > 0) out[RESOLUTION] = value.coerceIn(25, 100).toString()
         }
+        percent(MOUSE_SPEED, 25, 300)
+        // Selalu ada: kunci yang tidak tertulis berarti bawaan mesin (mati), bukan "belum diketahui" (lihat [merge]).
+        out[MOUSE] = json.optBoolean(MOUSE, false).toString()
         return out
     }
 
@@ -111,7 +123,9 @@ object RustControlSync {
         val next = LinkedHashMap<String, String>()
         for ((key, a) in amber) {
             val e = engine[key]
-            val before = record?.get(key) ?: defaults[key] ?: a
+            // Bawaan mesin untuk [MOUSE] beda dari bawaan Amber: tanpa catatan, nilai mesin dianggap belum disentuh pemain.
+            val untouched = if (key == MOUSE) e else defaults[key]
+            val before = record?.get(key) ?: untouched ?: a
             when {
                 a != before -> {
                     if (push) {
@@ -177,7 +191,9 @@ object RustControlSync {
             rustInvertY = flag(INVERT_Y, launcher.rustInvertY),
             rustLeftHanded = flag(LEFT_HANDED, launcher.rustLeftHanded),
             rustAutoJump = flag(AUTO_JUMP, launcher.rustAutoJump),
-            rustVibrate = flag(VIBRATE, launcher.rustVibrate)
+            rustVibrate = flag(VIBRATE, launcher.rustVibrate),
+            mouseControlMode = values[MOUSE]?.let { if (it == "true") "SLIDE" else "CLICK" } ?: launcher.mouseControlMode,
+            cursorSensitivity = int(MOUSE_SPEED, 25, 300, launcher.cursorSensitivity)
         )
         if (next != launcher) SettingsManager.updateSettings(app, next)
         if (ANIMATIONS_OFF in values || RESOLUTION in values) {
@@ -193,7 +209,7 @@ object RustControlSync {
     private fun writeEngine(app: Context, touch: File, json: JSONObject, values: Map<String, String>) {
         for ((key, value) in values) {
             when (key) {
-                SENSITIVITY, BUTTON_SCALE -> json.put(key, (value.toIntOrNull() ?: 100) / 100.0)
+                SENSITIVITY, BUTTON_SCALE, MOUSE_SPEED -> json.put(key, (value.toIntOrNull() ?: 100) / 100.0)
                 RESOLUTION -> json.put(key, value.toIntOrNull() ?: 100)
                 else -> json.put(key, value == "true")
             }

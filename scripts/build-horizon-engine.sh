@@ -3,9 +3,10 @@
 # (opsional) menerbitkannya sebagai Release di repo ini. Dijalankan job mesin workflow "Build APK" (atau workflow manual
 # "Bangun mesin Rust") di GitHub Actions; build APK hanya mengambil hasilnya (scripts/fetch-horizon-engine.sh).
 #
-# Sumbernya fork Horizon/Starling (MIT) yang dipatok di horizon-engine.properties. Pustaka dibangun dengan perintah
-# yang sama seperti packaging/android/build_apk.py milik sumber (cargo ndk -p horizon-android), ditambah peluncur
-# java/javac untuk menyiapkan game di HP, aset APK, serta kelas Java dan resource-nya.
+# Sumbernya Starling resmi (starling-client/starling, berbasis Sunrise) yang dipatok di horizon-engine.properties.
+# Pustaka dibangun lewat fungsi milik sumber sendiri (packaging/android/build_apk.py: build_library, build_launchers,
+# build_adrenotools, assets), jadi flag build-nya selalu sama dengan yang dipakai proyek sumber. Yang ditambahkan di sini:
+# patch Amber, paket berkas, dan Release.
 #
 # Konfigurasi (variabel lingkungan HORIZON_ENGINE_* menang atasnya): source_repo, commit, profile (release | fast),
 # patch_set, native_mods, revision, ndk, release_repo.
@@ -76,6 +77,8 @@ NDK_VERSION="${NDK_VERSION:-28.2.13676358}"
 # pustaka tanpa mod. Tanpa ini mod bawaan Starling tidak ada di pustakanya: build_apk.py hanya menjalankan `cargo ndk`.
 NATIVE_MODS=""
 if [ "$ENGINE_NAME" = starling ]; then
+  # Mesin berbasis Sunrise tidak menyisipkan mod ke pustaka saat build: mod .smod dipasang dari dalam game. native_mods
+  # hanya dibaca bila diisi (bawaan kosong).
   NATIVE_MODS="${HORIZON_ENGINE_NATIVE_MODS-$(prop native_mods)}"
   NATIVE_MODS="$(printf '%s' "$NATIVE_MODS" | tr 'A-Z,' 'a-z ' | tr -s '[:space:]' ' ' | sed -E 's/^ +//; s/ +$//')"
   NATIVE_RE='^[a-z0-9_]{1,64}( [a-z0-9_]{1,64})*$'
@@ -85,12 +88,8 @@ if [ "$ENGINE_NAME" = starling ]; then
 fi
 
 # Mod komunitas (community-mods/*.hnmod, hanya Starling): ikut dikompilasi, dan isinya ikut tanda Release.
+# Format .hnmod tidak jalan lagi di Starling berbasis Sunrise, jadi mod komunitas tidak ikut dikompilasi.
 COMMUNITY_FILES=()
-if [ "$ENGINE_NAME" = starling ]; then
-  for f in "$ROOT"/community-mods/*.hnmod; do
-    if [ -f "$f" ]; then COMMUNITY_FILES+=("$f"); fi
-  done
-fi
 
 # 8 digit pertama hash isi perubahan Amber di folder $1 (nama dan isi tiap .diff, urut nama). HARUS sama dengan
 # patch_hash() di scripts/fetch-horizon-engine.sh.
@@ -279,7 +278,7 @@ if [ -f "$SRC/tools/android_build.py" ]; then
   NEED_FILES="tools/android_prepare.py tools/android_build.py research-lock.json rust-toolchain.toml LICENSE THIRD_PARTY_NOTICES.md"
 elif [ -f "$SRC/packaging/android/build_apk.py" ]; then
   LAYOUT=starling
-  NEED_FILES="Cargo.toml research-lock.json crates/horizon-theme/src/lib.rs packaging/android/build_apk.py packaging/android/native/java_launcher.c LICENSE THIRD_PARTY_NOTICES.md"
+  NEED_FILES="Cargo.toml research-lock.json tools/ci/rust-version crates/sunrise-android/Cargo.toml crates/sunrise-theme/src/lib.rs packaging/android/build_apk.py packaging/android/native/java_launcher.c tools/build_android_exporters.py LICENSE LICENSING.md THIRD_PARTY_NOTICES.md"
 else
   die "bentuk sumber tidak dikenal: tidak ada tools/android_build.py maupun packaging/android/build_apk.py. Patokan perlu ditinjau."
 fi
@@ -359,12 +358,14 @@ ln -s "$NDK_HOME" "$SDK_MINI/ndk/$NDK_VERSION"
 if [ -f "$SRC/rust-toolchain.toml" ]; then
   RUST_CHANNEL="$(sed -n 's/^channel *= *"\([^"]*\)".*/\1/p' "$SRC/rust-toolchain.toml" | head -n 1)"
 else
-  # Starling tidak mematok toolchain; CI proyeknya memakai stable terbaru (rust-version 1.85 ke atas).
-  RUST_CHANNEL=stable
+  # Starling mematok Rust di tools/ci/rust-version (dipakai CI-nya dan layanan mod-nya).
+  RUST_CHANNEL="$(tr -d '[:space:]' < "$SRC/tools/ci/rust-version" 2> /dev/null || true)"
+  RUST_CHANNEL="${RUST_CHANNEL:-stable}"
 fi
 [ -n "$RUST_CHANNEL" ] || die "rust-toolchain.toml sumber tidak menyebut channel."
 command -v rustup > /dev/null 2>&1 || die "rustup tidak ditemukan."
-logged rustup toolchain install "$RUST_CHANNEL" --profile minimal --component clippy --component rustfmt --no-self-update
+# rust-src: build_apk.build_library membangun std bersama game (TLS_FLAGS) dan berhenti bila komponen ini tidak ada.
+logged rustup toolchain install "$RUST_CHANNEL" --profile minimal --component rust-src --no-self-update
 logged rustup target add --toolchain "$RUST_CHANNEL" aarch64-linux-android
 export RUSTUP_TOOLCHAIN="$RUST_CHANNEL"
 echo "Rust: $(rustc --version)"
@@ -387,18 +388,22 @@ if [ "$LAYOUT" = starling ]; then
   MIN_SDK="$(sed -n 's/^MIN_SDK *= *\([0-9][0-9]*\).*/\1/p' "$SRC/packaging/android/build_apk.py" | head -n 1)"
   MIN_SDK="${MIN_SDK:-26}"
 fi
-LIB="$TARGET_DIR/aarch64-linux-android/$PROFILE/libhorizon_android.so"
+LIB="$TARGET_DIR/aarch64-linux-android/$PROFILE/libsunrise_android.so"
 
-# Kompilasi pustaka Starling dari folder sumber $1: perintah dan flag yang sama dengan build_library() di
-# packaging/android/build_apk.py (halaman 16 KB dan BuildId di pustaka). AMBER_EMBEDDED dibaca patch amber5 saat
-# kompilasi (native_builds.rs): tanpa tombol Compile ke server pihak ketiga di mesin milik Amber.
+# Kompilasi pustaka dari folder sumber $1 lewat build_apk.build_library milik sumber sendiri (halaman 16 KB, BuildId,
+# TLS bawaan, std dibangun bersama game, CARGO_INCREMENTAL=0). Tanpa STARLING_ONLINE: build Starling yang main offline
+# juga (akun offline dan Ely.by), sama seperti rilis Starling sendiri.
 compile_starling() {
-  (cd "$1" && logged timeout --kill-after=60 "${2:-7000}" env -u GH_TOKEN -u GITHUB_TOKEN CARGO_TARGET_DIR="$TARGET_DIR" HORIZON_TELEMETRY_URL=off \
-    ANDROID_NDK_HOME="$NDK_HOME" ANDROID_HOME="$SDK_ROOT" \
-    HORIZON_ANDROID_BUILD_COMMIT="$COMMIT" HORIZON_ANDROID_BUILD_DIRTY=false \
-    AMBER_EMBEDDED=1 \
-    RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=-Wl,-z,max-page-size=16384 -C link-arg=-Wl,--build-id=sha1" \
-    cargo ndk -t arm64-v8a --platform "$MIN_SDK" build --profile "$PROFILE" -p horizon-android)
+  (cd "$1" && logged timeout --kill-after=60 "${2:-7000}" env -u GH_TOKEN -u GITHUB_TOKEN -u STARLING_ONLINE \
+    CARGO_TARGET_DIR="$TARGET_DIR" SUNRISE_TELEMETRY_URL=off \
+    python3 - "$1/packaging/android" "$PROFILE" "$NDK_HOME" "$SDK_ROOT" <<'PY'
+import pathlib
+import sys
+sys.path.insert(0, sys.argv[1])
+import build_apk
+build_apk.build_library(sys.argv[2], pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[4]))
+PY
+  )
 }
 
 # Menyusun mod native ke salinan sumber lalu mengompilasinya. Dipanggil di dalam `if`, jadi `set -e` tidak berlaku di
@@ -583,7 +588,7 @@ if [ "$LAYOUT" = starling ]; then
       *) BUNDLED_COMPILED="$BUNDLED_COMPILED $id" ;;
     esac
   done
-  (cd "$SRC" && logged env HORIZON_TELEMETRY_URL=off JAVA_HOME="$JDK" PATH="$JDK/bin:$PATH" \
+  (cd "$SRC" && logged env SUNRISE_TELEMETRY_URL=off JAVA_HOME="$JDK" PATH="$JDK/bin:$PATH" \
     STARLING_APK_NATIVE_MODS="$BUNDLED_COMPILED" python3 - "$SRC" "$STARLING_OUT" <<'PY'
 import pathlib
 import sys
@@ -608,19 +613,20 @@ PY
   fi
   # Kelas Java dan resource yang HARUS cocok dengan pustaka native (fungsi JNI terikat pada nama kelasnya). Diambil dari
   # sumber SETELAH perubahan Amber diterapkan, dan dikemas bersama pustakanya supaya selalu satu commit. Hanya paket
-  # dev/horizon/android (salinan io/github/... tidak dipakai pustaka) dan resource values (tema dan ikon milik Amber).
+  # io/github/juanluci/starling dan resource values (tema dan ikon milik Amber tidak ikut).
   FILES_STAGE="$WORK/starling-files"
   rm -rf "$FILES_STAGE" "$WORK/starling-files.zip"
-  mkdir -p "$FILES_STAGE/java/dev/horizon" "$FILES_STAGE/res/values"
-  cp -r "$SRC/packaging/android/java/dev/horizon/android" "$FILES_STAGE/java/dev/horizon/android"
+  mkdir -p "$FILES_STAGE/java/io/github/juanluci" "$FILES_STAGE/res/values"
+  cp -r "$SRC/packaging/android/java/io/github/juanluci/starling" "$FILES_STAGE/java/io/github/juanluci/starling"
   cp "$SRC"/packaging/android/res/values/*.xml "$FILES_STAGE/res/values/"
-  rm -f "$FILES_STAGE/res/values/themes.xml"
-  # Warna layar diagnostik dibuat saat build oleh build_apk.link_resources() dari palet gelap crates/horizon-theme: sama di sini.
+  # Tema dan warna latar ikon sudah dimiliki Amber (nama sumber daya yang sama bentrok).
+  rm -f "$FILES_STAGE/res/values/themes.xml" "$FILES_STAGE/res/values/ic_launcher_background.xml"
+  # Warna layar diagnostik dibuat saat build oleh build_apk.link_resources() dari palet gelap crates/sunrise-theme: sama di sini.
   python3 - "$SRC" "$FILES_STAGE/res/values/starling-colors.xml" <<'PY'
 import pathlib
 import re
 import sys
-theme = pathlib.Path(sys.argv[1], "crates/horizon-theme/src/lib.rs").read_text(encoding="utf-8")
+theme = pathlib.Path(sys.argv[1], "crates/sunrise-theme/src/lib.rs").read_text(encoding="utf-8")
 dark = theme.split("pub const DARK: Palette = Palette {", 1)[1].split("};", 1)[0]
 colors = dict(re.findall(r"(\w+): 0x([0-9a-fA-F]{6})", dark))
 names = ("page", "rule", "ink", "ink_soft", "accent", "on_accent")
@@ -655,7 +661,7 @@ else
   (cd "$SRC" && logged env CARGO_TARGET_DIR="$TARGET_DIR" HORIZON_TELEMETRY_URL=off python3 tools/android_build.py \
     --abi arm64-v8a --public --rust-only --profile "$PROFILE" --sdk "$SDK_MINI" --java-home "$JDK")
 fi
-LIB="$TARGET_DIR/aarch64-linux-android/$PROFILE/libhorizon_android.so"
+LIB="$TARGET_DIR/aarch64-linux-android/$PROFILE/libsunrise_android.so"
 [ -f "$LIB" ] || die "kompilasi selesai tetapi pustaka tidak ada: $LIB"
 echo "Pustaka mentah: $(wc -c < "$LIB" | tr -d ' ') byte"
 
@@ -668,20 +674,34 @@ cp "$LIB" "$STAGE/libhorizon_android.so"
 # Sama seperti jalur APK proyek sumber: llvm-strip --strip-unneeded.
 logged "$NDK_BIN/llvm-strip" --strip-unneeded "$STAGE/libhorizon_android.so"
 if [ "$LAYOUT" = starling ]; then
-  # Peluncur `java` dan `javac` untuk menyiapkan game di HP (packaging/android/native/java_launcher.c): sebuah aplikasi
-  # hanya boleh menjalankan program dari folder pustakanya, jadi keduanya dikemas sebagai pustaka, bersama runtime C++.
-  CLANG="$NDK_BIN/aarch64-linux-android${MIN_SDK}-clang"
-  [ -x "$CLANG" ] || die "clang NDK tidak ditemukan: $CLANG"
-  logged "$CLANG" -O2 -fPIE -pie -Wall -Werror -Wl,-z,max-page-size=16384 \
-    -o "$STAGE/libstarling_java.so" "$SRC/packaging/android/native/java_launcher.c" -ldl
-  logged "$CLANG" -O2 -fPIE -pie -Wall -Werror -DJAVAC -Wl,-z,max-page-size=16384 \
-    -o "$STAGE/libstarling_javac.so" "$SRC/packaging/android/native/java_launcher.c" -ldl
-  CXX_SHARED="$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so"
-  [ -f "$CXX_SHARED" ] || die "libc++_shared.so NDK tidak ditemukan: $CXX_SHARED"
-  cp "$CXX_SHARED" "$STAGE/libc++_shared.so"
+  # Peluncur `java` dan `javac` untuk menyiapkan game di HP, pustaka GPU driver (libadrenotools), dan runtime C++:
+  # dibuat oleh fungsi build_apk milik sumber (sebuah aplikasi hanya boleh menjalankan program dari folder pustakanya).
+  EXTRA_LIBS="$(cd "$SRC" && logged python3 - "$SRC/packaging/android" "$STAGE" "$NDK_HOME" <<'PY' | tail -n 1
+import pathlib
+import shutil
+import sys
+sys.path.insert(0, sys.argv[1])
+import build_apk
+out = pathlib.Path(sys.argv[2])
+ndk = pathlib.Path(sys.argv[3])
+libraries = build_apk.build_launchers(ndk, out)
+libraries.update(build_apk.build_adrenotools(ndk, out))
+for name, path in libraries.items():
+    if pathlib.Path(path).parent != out:
+        shutil.copyfile(path, out / name)
+print(" ".join(sorted(libraries)))
+PY
+)"
+  [ -n "$EXTRA_LIBS" ] || die "pustaka pendamping (peluncur java dan adrenotools) tidak terbentuk."
+  EXTRA_ARGS=()
+  for n in $EXTRA_LIBS; do
+    [ -f "$STAGE/$n" ] || die "pustaka pendamping tidak ada: $STAGE/$n"
+    EXTRA_ARGS+=(--extra "$STAGE/$n")
+  done
+  echo "Pustaka pendamping: $EXTRA_LIBS"
   logged bash "$ROOT/scripts/package-horizon-engine.sh" \
     --so "$STAGE/libhorizon_android.so" --license-dir "$SRC" --out "$OUT" \
-    --extra "$STAGE/libstarling_java.so" --extra "$STAGE/libstarling_javac.so" --extra "$STAGE/libc++_shared.so" \
+    "${EXTRA_ARGS[@]}" \
     --files-zip "$WORK/starling-files.zip" \
     --repo "$REPO" --commit "$COMMIT" --profile "$PROFILE" --patch-set "$PATCH_SET" --patch-hash "$PATCH_HASH" --rust "$(rustc --version)" --ndk "$NDK_VERSION" \
     --readelf "$NDK_BIN/llvm-readelf"
@@ -764,7 +784,7 @@ if [ "$PUBLISH" = 1 ]; then
     [ -z "${NATIVE_DROPPED:-}" ] || echo "- Mod yang gagal dan tidak ikut:$NATIVE_DROPPED"
     [ "$NATIVE_STATE" != gagal ] || echo "- **Mod gagal dikompilasi**: mesin ini tanpa mod (lihat mod-log.txt)."
     echo "- Profil: $PROFILE, NDK $NDK_VERSION, $(rustc --version)"
-    echo "- Lisensi (MIT) ada di dalam paket dan ikut di APK."
+    echo "- Lisensi (PolyForm Shield 1.0.0 dan Sunrise Additional Terms, LICENSING.md) ada di dalam paket dan ikut di APK."
     echo
     echo "**Ini bukan rilis aplikasi.** Berkas di sini dipasang otomatis ke APK oleh build GitHub Actions."
   } > "$NOTES"

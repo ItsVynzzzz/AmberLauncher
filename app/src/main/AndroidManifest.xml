@@ -193,7 +193,7 @@
             mesinnya mengakhiri prosesnya saat selesai. Nama kelas terikat pada fungsi JNI: jangan diganti.
         -->
         <activity
-            android:name="dev.horizon.android.GameActivity"
+            android:name="io.github.juanluci.starling.GameActivity"
             android:exported="false"
             android:process=":rust"
             android:launchMode="singleTask"
@@ -204,7 +204,7 @@
             tools:ignore="MissingClass">
             <meta-data
                 android:name="android.app.lib_name"
-                android:value="starling_android" />
+                android:value="sunrise_android" />
             <!-- Titik masuk native (android_lib.rs): sama dengan manifest milik sumber mesin. -->
             <meta-data
                 android:name="android.app.func_name"
@@ -223,7 +223,7 @@
             android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
         <!-- Memulai ulang game di proses baru (mis. setelah penyiapan pertama): kelas ini menunggu proses game berakhir. -->
         <activity
-            android:name="dev.horizon.android.LauncherActivity"
+            android:name="io.github.juanluci.starling.LauncherActivity"
             android:exported="false"
             android:process=":launcher"
             android:taskAffinity="${applicationId}.launcher"
@@ -233,7 +233,7 @@
             tools:ignore="MissingClass" />
         <!-- Laporan diagnostik mesin (setelah crash berulang atau dari menu mesin). -->
         <activity
-            android:name="dev.horizon.android.DiagnosticsActivity"
+            android:name="io.github.juanluci.starling.DiagnosticsActivity"
             android:exported="false"
             android:process=":diagnostics"
             android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
@@ -241,7 +241,7 @@
             tools:ignore="MissingClass" />
         <!-- Menjaga mesin tetap di latar depan saat unduhan sumber daya atau penyiapan berjalan. -->
         <service
-            android:name="dev.horizon.android.WorkService"
+            android:name="io.github.juanluci.starling.WorkService"
             android:exported="false"
             android:foregroundServiceType="dataSync"
             tools:ignore="MissingClass" />

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Memasang mesin Rust Amber ke pohon kerja dari Release repo ini sendiri:
-#   app/src/main/jniLibs/<abi>/libstarling_android.so  mesinnya, beserta pustaka pendamping (abi: arm64-v8a, atau
+#   app/src/main/jniLibs/<abi>/libsunrise_android.so   mesinnya, beserta pustaka pendamping (abi: arm64-v8a, atau
 #                                                      armeabi-v7a dengan --abi)
 #   app/src/starling/{java,res,assets}                 kelas Java, resource, dan aset (satu commit dengan pustaka)
-#   app/src/main/assets/licenses/rust-engine/          pemberitahuan lisensi MIT
+#   app/src/main/assets/licenses/rust-engine/          pemberitahuan lisensi (PolyForm Shield dan Sunrise Additional Terms)
 # Semuanya ada di .gitignore dan tidak pernah disimpan ke repo.
 #
 # Mesinnya dikompilasi dari sumber oleh scripts/build-horizon-engine.sh di GitHub Actions dan diterbitkan sebagai
@@ -41,7 +41,7 @@ STAMP="$ROOT/.horizon-engine-installed"
 CONFIG="$ROOT/horizon-engine.properties"
 LIB_FILE="libhorizon_android.so"
 # Semua pustaka yang pernah dipasang skrip ini (libc++_shared.so milik APK, tidak dihapus).
-ENGINE_LIBS="libhorizon_android.so libstarling_android.so libstarling_java.so libstarling_javac.so libadrenotools.so libhook_impl.so libmain_hook.so libfile_redirect_hook.so"
+ENGINE_LIBS="libhorizon_android.so libstarling_android.so libsunrise_android.so libemutls.so libstarling_java.so libstarling_javac.so libadrenotools.so libhook_impl.so libmain_hook.so libfile_redirect_hook.so"
 MAX_BUNDLE_BYTES=$((600 * 1024 * 1024))
 
 say() { echo "Mesin Rust: $*"; }
@@ -142,7 +142,7 @@ case "$ABI" in
   *) fail 1 "--abi harus arm64-v8a atau armeabi-v7a." ;;
 esac
 # Di APK namanya sesuai android.app.lib_name milik GameActivity di AndroidManifest.xml.
-SO_NAME="libstarling_android.so"
+SO_NAME="libsunrise_android.so"
 SO_DEST="$MAIN/jniLibs/$ABI/$SO_NAME"
 BUNDLE_NAME="rust-engine-$ABI.zip"
 
@@ -342,6 +342,8 @@ done
 mkdir -p "$STARLING_DIR"
 unzip -q -o "$TMP/files.zip" -d "$STARLING_DIR"
 cp "$TMP/LICENSE" "$TMP/THIRD_PARTY_NOTICES.md" "$LICENSE_DIR/"
+# LICENSING.md (syarat tambahan Sunrise) ikut bila ada di paket.
+if extract LICENSING.md "$TMP/LICENSING.md"; then cp "$TMP/LICENSING.md" "$LICENSE_DIR/"; fi
 # Identitas mesin yang terpasang di APK ini: layanan compile (compile-service/) membangun mesin yang SAMA lalu
 # aplikasi menukar pustakanya, jadi aplikasi mengirim id ini dan server menolak bila mesinnya berbeda.
 if [ -n "$PATCH_SET" ]; then
@@ -358,7 +360,7 @@ if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
     echo "### Mesin Rust ikut dibangun"
     echo
     echo "- Commit sumber: \`${COMMIT:0:12}\` ($PROFILE)${PATCH_SET:+, perubahan Amber: $PATCH_SET}"
-    echo "- \`libstarling_android.so\`: $(size_of "$SO_DEST") byte; pustaka pendamping: ${EXTRA_LIST:-tidak ada}"
+    echo "- \`libsunrise_android.so\`: $(size_of "$SO_DEST") byte; pustaka pendamping: ${EXTRA_LIST:-tidak ada}"
     echo "- Kelas Java, resource, dan aset dipasang ke \`app/src/starling\`"
   } >> "$GITHUB_STEP_SUMMARY"
 fi

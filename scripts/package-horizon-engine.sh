@@ -7,7 +7,7 @@
 #   engine-data.zip              tabel data mesin hasil generate (hanya schema 1: Horizon Android 0.7.x)
 #   starling-files.zip           (schema 2, --files-zip) java/, res/values/, assets/ untuk APK, satu commit dengan pustaka
 #   <pustaka pendamping>         berkas --extra (schema 2: Starling, mis. libstarling_java.so), semuanya ELF sesuai --abi
-#   LICENSE, THIRD_PARTY_NOTICES.md   pemberitahuan lisensi MIT dari sumber yang dikompilasi
+#   LICENSE, LICENSING.md, THIRD_PARTY_NOTICES.md   pemberitahuan lisensi dari sumber yang dikompilasi
 #   engine.properties            keterangan: sumber, commit, perubahan Amber (patch_set dan hash isinya), versi alat, ukuran dan SHA-256 tiap berkas
 #
 # Pemakaian:
@@ -90,7 +90,7 @@ for x in ${EXTRAS[@]+"${EXTRAS[@]}"}; do
   [ -f "$x" ] || die "pustaka pendamping tidak ada: $x"
   [[ $(basename "$x") =~ ^[A-Za-z0-9_+.-]+\.so$ ]] || die "nama pustaka pendamping tidak sah: $(basename "$x")"
 done
-for f in LICENSE THIRD_PARTY_NOTICES.md; do
+for f in LICENSE LICENSING.md THIRD_PARTY_NOTICES.md; do
   [ -f "$LICENSE_DIR/$f" ] || die "berkas lisensi tidak ada: $LICENSE_DIR/$f"
 done
 command -v zip > /dev/null 2>&1 || die "perintah zip tidak ditemukan."
@@ -142,7 +142,7 @@ for x in ${EXTRAS[@]+"${EXTRAS[@]}"}; do
   cp "$x" "$STAGE/$(basename "$x")"
   EXTRA_NAMES+=("$(basename "$x")")
 done
-cp "$LICENSE_DIR/LICENSE" "$LICENSE_DIR/THIRD_PARTY_NOTICES.md" "$STAGE/"
+cp "$LICENSE_DIR/LICENSE" "$LICENSE_DIR/LICENSING.md" "$LICENSE_DIR/THIRD_PARTY_NOTICES.md" "$STAGE/"
 
 {
   echo "schema=$SCHEMA"
@@ -179,7 +179,7 @@ rm -f "$OUT/$BUNDLE_NAME" "$OUT/$BUNDLE_NAME.sha256"
 ZIP_FILES=(engine.properties libhorizon_android.so)
 [ -z "$DATA" ] || ZIP_FILES+=(engine-data.zip)
 [ -z "$FILES_ZIP" ] || ZIP_FILES+=(starling-files.zip)
-ZIP_FILES+=(${EXTRA_NAMES[@]+"${EXTRA_NAMES[@]}"} LICENSE THIRD_PARTY_NOTICES.md)
+ZIP_FILES+=(${EXTRA_NAMES[@]+"${EXTRA_NAMES[@]}"} LICENSE LICENSING.md THIRD_PARTY_NOTICES.md)
 (cd "$STAGE" && zip -q -X "$OUT/$BUNDLE_NAME" "${ZIP_FILES[@]}")
 unzip -tq "$OUT/$BUNDLE_NAME" > /dev/null 2>&1 || die "paket yang baru dibuat tidak lolos pemeriksaan zip."
 echo "$(sha256_of "$OUT/$BUNDLE_NAME")  $BUNDLE_NAME" > "$OUT/$BUNDLE_NAME.sha256"

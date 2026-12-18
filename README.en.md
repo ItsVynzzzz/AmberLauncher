@@ -122,9 +122,9 @@ AmberLauncher is a fork of NUX Launcher, which is based on Zalith Launcher 2 and
 
 | Project | Author | License |
 |---|---|---|
-| [Starling](https://github.com/starling-client/starling) (formerly Horizon Android; the Rust engine) | JuanLuci, Vasysik, and contributors | MIT |
+| [Starling](https://github.com/starling-client/starling) (formerly Horizon Android; the Rust engine) | JuanLuci, Vasysik, and contributors | MIT (before Sunrise), then PolyForm Shield |
 | [Horizon](https://github.com/horizon-rust/horizon) (the base of Starling) | Ludovic Marie and the Horizon contributors | MIT |
-| [Starling Extras](https://github.com/CihuyAkz/starling-extras) (the fork the build starts from, then modified by Amber) | CihuyAkz | MIT |
+| [Sunrise](https://github.com/sunrise-org/sunrise) (the base of current Starling, .smod mods) | Sunrise and contributors | PolyForm Shield 1.0.0 + Sunrise Additional Terms |
 | [MobileGlues](https://github.com/MobileGlues/MobileGlues) | MobileGlues Team | LGPL-2.1 |
 | [GL4ES](https://github.com/ptitSeb/gl4es) | ptitSeb | MIT |
 | [LWJGL](https://github.com/LWJGL/lwjgl3) | LWJGL team | BSD-3-Clause |

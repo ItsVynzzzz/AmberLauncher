@@ -87,6 +87,8 @@ object SettingsManager {
             // Mode Hemat membatasi resolusi untuk semua game; resolusi khusus instance tidak boleh menembus batas itu.
             resolutionRatio = resolutionRatio?.coerceIn(40, 125)?.let { if (cur.powerSaverMode) PowerSaver.cappedResolution(it) else it }
                 ?: cur.resolutionRatio,
+            // Skala khusus instance menang atas ukuran kustom global (hanya untuk sesi ini).
+            customResolution = if (resolutionRatio != null) false else cur.customResolution,
             customJvmArgs = jvmArgs ?: cur.customJvmArgs
         )
     }
@@ -99,6 +101,7 @@ object SettingsManager {
             ramMb = if (o.ramMb != null) b.ramMb else s.ramMb,
             selectedRenderer = if (o.renderer != null) b.selectedRenderer else s.selectedRenderer,
             resolutionRatio = if (o.resolutionRatio != null) b.resolutionRatio else s.resolutionRatio,
+            customResolution = if (o.resolutionRatio != null) b.customResolution else s.customResolution,
             customJvmArgs = if (o.jvmArgs != null) b.customJvmArgs else s.customJvmArgs
         )
     }

@@ -109,6 +109,7 @@ import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
 import com.israadev.nuxlauncher.core.game.MCOptions
 import com.israadev.nuxlauncher.core.controls.GamepadRouter
 import com.israadev.nuxlauncher.core.controls.PhysicalMacroStore
+import com.israadev.nuxlauncher.core.settings.CustomResolution
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.components.GamepadFocusProvider
 import com.israadev.nuxlauncher.core.game.input.EfficientAndroidLWJGLKeycode
@@ -495,6 +496,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         // GameActivity adalah sensorLandscape, pastikan lebar horizontal selalu lebih besar dari tinggi vertikal
         val screenW = maxOf(rawW, rawH)
         val screenH = minOf(rawW, rawH)
+        // Mode "Kustom": ukuran piksel yang diketik pemain (Pengaturan > Resolusi dan FPS), bukan persen layar.
+        if (settings.customResolution) return CustomResolution.gameSize(settings, screenW, screenH)
         val width = (screenW * ratio).roundToInt()
         val height = (screenH * ratio).roundToInt()
         return Pair(width, height)
@@ -511,11 +514,16 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         }
     }
 
+    /** Skala persen dari menu dalam game. Memilihnya berarti keluar dari mode ukuran kustom (bila sedang aktif). */
     private fun applyDynamicResolution(newRatio: Int) {
         val current = SettingsManager.settings.value
-        val updated = current.copy(resolutionRatio = newRatio)
+        val updated = current.copy(resolutionRatio = newRatio, customResolution = false)
         SettingsManager.updateSettings(this, updated)
+        pushResolutionToSurface("$newRatio%")
+    }
 
+    /** Memasang ukuran game yang berlaku sekarang (skala atau kustom) ke permukaan, lalu memberi tahu game. */
+    private fun pushResolutionToSurface(label: String) {
         val (targetW, targetH) = getScaledDisplayDimensions()
         surfaceHolderRef?.setFixedSize(targetW, targetH)
         gameTextureView?.surfaceTexture?.setDefaultBufferSize(targetW, targetH)
@@ -524,7 +532,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
             textureBufferH = targetH
         }
         CallbackBridge.sendUpdateWindowSize(targetW, targetH)
-        LoggerBridge.append("▷ [In-Game Resolution] Dinamis diperbarui ke $newRatio% (${targetW}x${targetH})")
+        LoggerBridge.append("▷ [In-Game Resolution] Dinamis diperbarui ke $label (${targetW}x${targetH})")
     }
 
     /** Mode notch jendela game sesuai pengaturan "Abaikan notch": diperluas ke bawah notch, atau dibatasi di luar notch. */
@@ -540,7 +548,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         applyImmersiveFullscreen()
         window.decorView.postDelayed({
             try {
-                applyDynamicResolution(SettingsManager.settings.value.resolutionRatio)
+                val cur = SettingsManager.settings.value
+                pushResolutionToSurface(if (cur.customResolution) "kustom" else "${cur.resolutionRatio}%")
             } catch (_: Throwable) {
             }
         }, 400L)
@@ -2561,6 +2570,11 @@ fun GameScreen(
             currentResolutionRatio = launcherSettings.resolutionRatio,
             onResolutionChange = { newRatio ->
                 onResolutionChange(newRatio)
+            },
+            customResolutionSize = if (launcherSettings.customResolution) {
+                CustomResolution.gameSize(launcherSettings, 0, 0)
+            } else {
+                null
             },
             fpsMode = fpsMode,
             onFpsModeChange = { newMode ->

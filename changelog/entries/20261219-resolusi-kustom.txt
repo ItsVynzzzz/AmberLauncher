@@ -1,0 +1,9 @@
+# judul: Resolusi Kustom: ketik lebar dan tinggi sendiri
+[id]
++ Mode resolusi Kustom seperti di Zalith 2. Di Pengaturan > Game > Resolusi dan FPS pilih "Aturan resolusi: Kustom", lalu ketuk Lebar dan Tinggi untuk mengetik ukuran gambar game dalam piksel (mis. 1280 × 720). Pilihan "Skala layar" tetap ada untuk skala persen.
+~ Menu dalam game memberi tahu bila ukuran kustom sedang dipakai; menggeser slider atau memilih preset di sana kembali ke skala persen.
+~ Mode Hemat tetap berlaku: ukuran kustom dikecilkan (rasio tetap) sampai tidak melewati batas Mode Hemat. Skala resolusi khusus instance juga tetap menang atas ukuran kustom global.
+[en]
++ Custom resolution mode like in Zalith 2. In Settings > Game > Resolution and FPS choose "Resolution rule: Custom", then tap Width and Height to type the game picture size in pixels (e.g. 1280 × 720). "Screen scale" is still there for percentage scale.
+~ The in-game menu tells you when a custom size is in use; dragging the slider or picking a preset there goes back to percentage scale.
+~ Power Saver Mode still applies: a custom size is reduced (same aspect ratio) to stay within the Power Saver limit. A per-instance resolution scale also still wins over the global custom size.

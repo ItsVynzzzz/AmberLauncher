@@ -10,6 +10,8 @@ import com.israadev.nuxlauncher.core.horizon.HorizonContent
 import com.israadev.nuxlauncher.core.horizon.StarlingEngine
 import com.israadev.nuxlauncher.core.horizon.RustSettingsStore
 import com.israadev.nuxlauncher.core.instance.InstanceManager
+import com.israadev.nuxlauncher.core.models.LauncherSettings
+import com.israadev.nuxlauncher.core.settings.CustomResolution
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.core.update.UpdateChecker
 import java.io.File
@@ -267,7 +269,7 @@ object GameLogArchive {
             props.getProperty(KEY_LOADER).orEmpty() + (if (loaderVersion.isNotBlank()) " $loaderVersion" else ""))
         try {
             val s = SettingsManager.settings.value
-            w.line("Pengaturan   : renderer=" + s.selectedRenderer + ", RAM game=" + s.ramMb + " MB, resolusi=" + s.resolutionRatio + "%")
+            w.line("Pengaturan   : renderer=" + s.selectedRenderer + ", RAM game=" + s.ramMb + " MB, resolusi=" + resolusiRingkas(s))
         } catch (_: Throwable) {
         }
 
@@ -310,7 +312,7 @@ object GameLogArchive {
             " (API " + Build.VERSION.SDK_INT + "), " + Build.SUPPORTED_ABIS.joinToString("/") + ", RAM " + totalRamMb(context) + " MB")
         try {
             val s = SettingsManager.settings.value
-            w.line("Pengaturan   : renderer=" + s.selectedRenderer + ", RAM game=" + s.ramMb + " MB, resolusi=" + s.resolutionRatio + "%")
+            w.line("Pengaturan   : renderer=" + s.selectedRenderer + ", RAM game=" + s.ramMb + " MB, resolusi=" + resolusiRingkas(s))
         } catch (_: Throwable) {
         }
         w.line("Penyimpanan  : " + storageText(context))
@@ -662,6 +664,14 @@ object GameLogArchive {
         return "izin semua berkas=" + allFiles + ", folder data=" + (nux?.absolutePath ?: "?") +
             " (ada=" + yesNo(nux?.exists()) + ", bisa ditulis=" + yesNo(nux?.canWrite()) + "), ruang kosong=" + free
     }
+
+    /** Ringkasan resolusi untuk laporan: skala persen, atau ukuran piksel bila mode Kustom aktif. */
+    private fun resolusiRingkas(s: LauncherSettings): String =
+        if (s.customResolution) {
+            "kustom " + CustomResolution.clampWidth(s.customResWidth) + "x" + CustomResolution.clampHeight(s.customResHeight)
+        } else {
+            s.resolutionRatio.toString() + "%"
+        }
 
     private fun yesNo(value: Boolean?): String = when (value) {
         null -> "?"

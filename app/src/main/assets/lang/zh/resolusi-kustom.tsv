@@ -1,0 +1,9 @@
+# Mode resolusi Kustom (Lebar x Tinggi): Pengaturan > Game > Resolusi dan FPS, dan petunjuk di menu dalam game.
+Aturan resolusi	分辨率规则
+Skala layar mengikuti ukuran layar HP. Kustom memakai ukuran piksel tetap yang kamu ketik.	屏幕缩放会跟随手机屏幕大小。自定义则使用你输入的固定像素大小。
+Skala layar	屏幕缩放
+Kustom	自定义
+Ukuran resolusi	分辨率大小
+Mode Hemat sedang menyala, jadi ukuran dikecilkan agar tidak melewati batas Mode Hemat.	省电模式已开启，因此尺寸会缩小，以免超过省电模式的限制。
+Ukuran gambar game dalam piksel. Rasio yang beda dari layar membuat gambar melar. Sisi terpanjang selalu dipakai sebagai lebar.	游戏画面的像素大小。比例与屏幕不同时，画面会被拉伸。较长的一边始终作为宽度。
+Ukuran kustom {0}×{1} sedang dipakai. Geser slider atau pilih preset untuk kembali ke skala persen.	正在使用自定义大小 {0}×{1}。拖动滑块或选择预设即可回到百分比缩放。

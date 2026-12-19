@@ -425,6 +425,74 @@ fun SettingSliderRow(
 }
 
 /**
+ * Baris ukuran piksel: dua kotak angka "Lebar" dan "Tinggi" berdampingan, masing-masing diketuk untuk mengetik
+ * nilainya (lihat [NumberEditDialog]). Dipakai mode resolusi Kustom; tidak ada penggeser karena rentangnya lebar
+ * dan angka pasnya biasanya sudah diketahui pemain (mis. 1280 x 720).
+ */
+@Composable
+fun SettingSizeRow(
+    title: String,
+    desc: String?,
+    width: Int,
+    height: Int,
+    minWidth: Int,
+    maxWidth: Int,
+    minHeight: Int,
+    maxHeight: Int,
+    onWidthChange: (Int) -> Unit,
+    onHeightChange: (Int) -> Unit
+) {
+    SettingFrame(title, desc) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 10.dp)
+        ) {
+            SettingRowText(title = title, desc = desc)
+            Spacer(modifier = Modifier.height(10.dp))
+            Row(verticalAlignment = Alignment.Bottom) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(text = "Lebar", color = AmberUi.TextDim, fontSize = 12.sp)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    EditableValue(
+                        text = "$width px",
+                        title = "Lebar",
+                        value = width,
+                        min = minWidth,
+                        max = maxWidth,
+                        unit = "px",
+                        onSet = onWidthChange,
+                        modifier = Modifier.fillMaxWidth(),
+                        fontSize = 15.sp
+                    )
+                }
+                Text(
+                    text = "×",
+                    color = AmberUi.TextDim,
+                    fontSize = 16.sp,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(text = "Tinggi", color = AmberUi.TextDim, fontSize = 12.sp)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    EditableValue(
+                        text = "$height px",
+                        title = "Tinggi",
+                        value = height,
+                        min = minHeight,
+                        max = maxHeight,
+                        unit = "px",
+                        onSet = onHeightChange,
+                        modifier = Modifier.fillMaxWidth(),
+                        fontSize = 15.sp
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
  * Baris pemilih warna: batang berwarna pelangi, ketuk atau geser untuk memilih rona (0 - 359).
  * [onChange] dipanggil terus selama menggeser (hanya menggerakkan penanda), [onFinish] sekali saat jari diangkat
  * (di situlah warna launcher benar-benar diganti, supaya seluruh layar tidak digambar ulang tiap geseran).

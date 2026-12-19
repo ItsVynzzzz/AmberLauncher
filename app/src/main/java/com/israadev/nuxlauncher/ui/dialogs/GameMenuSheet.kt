@@ -171,6 +171,8 @@ fun GameMenuSheet(
     onRecordWithControlsChange: (Boolean) -> Unit = {},
     settings: LauncherSettings? = null,
     onUpdateSettings: ((LauncherSettings) -> LauncherSettings) -> Unit = {},
+    // Ukuran (lebar, tinggi) piksel bila mode resolusi "Kustom" sedang aktif; null = skala persen biasa.
+    customResolutionSize: Pair<Int, Int>? = null,
     leftPanel: (@Composable BoxScope.() -> Unit)? = null
 ) {
     // Halaman terakhir diingat selama menu ada di komposisi, jadi membuka lagi untuk menggeser
@@ -378,18 +380,27 @@ fun GameMenuSheet(
                                     )
                                     MenuSegmented(
                                         options = listOf("Hemat 50%", "Seimbang 75%", "Penuh 100%"),
-                                        selected = when (currentResolutionRatio) {
-                                            50 -> 0
-                                            75 -> 1
-                                            100 -> 2
-                                            else -> -1
+                                        selected = if (customResolutionSize != null) {
+                                            -1
+                                        } else {
+                                            when (currentResolutionRatio) {
+                                                50 -> 0
+                                                75 -> 1
+                                                100 -> 2
+                                                else -> -1
+                                            }
                                         },
                                         onSelect = { index -> onResolutionChange(intArrayOf(50, 75, 100)[index]) }
                                     )
                                     Spacer(modifier = Modifier.height(10.dp))
                                 }
                                 MenuHint(
-                                    text = "Turunkan resolusi bila FPS rendah atau HP terasa panas.",
+                                    text = if (customResolutionSize != null) {
+                                        "Ukuran kustom ${customResolutionSize.first}×${customResolutionSize.second} sedang dipakai. " +
+                                            "Geser slider atau pilih preset untuk kembali ke skala persen."
+                                    } else {
+                                        "Turunkan resolusi bila FPS rendah atau HP terasa panas."
+                                    },
                                     modifier = Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp)
                                 )
                                 SectionGap()

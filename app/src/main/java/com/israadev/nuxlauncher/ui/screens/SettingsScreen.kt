@@ -66,6 +66,7 @@ import com.israadev.nuxlauncher.core.renderer.NuxRendererPluginManager
 import com.israadev.nuxlauncher.core.renderer.NuxRendererInfo
 import com.israadev.nuxlauncher.core.renderer.MobileGluesConfig
 import com.israadev.nuxlauncher.core.plugin.NativePluginManager
+import com.israadev.nuxlauncher.core.settings.CustomResolution
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.core.utils.NuxVersionUtils
 import com.israadev.nuxlauncher.ui.components.*
@@ -180,6 +181,9 @@ fun SettingsScreen(
     var physicalCameraSpeed by remember(currentSettings.physicalMouseCameraSpeed) { mutableIntStateOf(currentSettings.physicalMouseCameraSpeed) }
 
     var resolutionRatio by remember(currentSettings.resolutionRatio) { mutableIntStateOf(currentSettings.resolutionRatio) }
+    var customResolution by remember(currentSettings.customResolution) { mutableStateOf(currentSettings.customResolution) }
+    var customResW by remember(currentSettings.customResWidth) { mutableIntStateOf(currentSettings.customResWidth) }
+    var customResH by remember(currentSettings.customResHeight) { mutableIntStateOf(currentSettings.customResHeight) }
     var autoOptimizeMC by remember(currentSettings.autoOptimizeMinecraft) { mutableStateOf(currentSettings.autoOptimizeMinecraft) }
     var sustainedPerf by remember(currentSettings.sustainedPerformanceMode) { mutableStateOf(currentSettings.sustainedPerformanceMode) }
     var selectedRenderer by remember(currentSettings.selectedRenderer) { mutableStateOf(currentSettings.selectedRenderer) }
@@ -272,6 +276,9 @@ fun SettingsScreen(
             physicalMouseCursorSpeed = physicalCursorSpeed,
             physicalMouseCameraSpeed = physicalCameraSpeed,
             resolutionRatio = resolutionRatio,
+            customResolution = customResolution,
+            customResWidth = customResW,
+            customResHeight = customResH,
             autoOptimizeMinecraft = autoOptimizeMC,
             sustainedPerformanceMode = sustainedPerf,
             selectedRenderer = selectedRenderer,
@@ -599,19 +606,63 @@ fun SettingsScreen(
                             if (!searching) PowerSaverCard()
 
                             SettingsGroup("Resolusi dan FPS") {
-                                // Rentang 40-125% kelipatan 5, sama dengan slider "Resolusi render" di menu dalam game.
-                                SettingSliderRow(
-                                    title = "Skala resolusi layar",
-                                    desc = "Lebih kecil = FPS lebih tinggi, gambar lebih buram.",
-                                    valueText = "$resolutionRatio%",
-                                    value = resolutionRatio.toFloat(),
-                                    valueRange = 40f..125f,
-                                    steps = 16,
-                                    onValueChange = {
-                                        resolutionRatio = it.roundToInt()
+                                // Skala layar = persen dari layar (slider di bawah); Kustom = lebar x tinggi piksel yang diketik.
+                                SettingChoiceRow(
+                                    title = "Aturan resolusi",
+                                    desc = "Skala layar mengikuti ukuran layar HP. Kustom memakai ukuran piksel tetap yang kamu ketik.",
+                                    options = listOf(false to "Skala layar", true to "Kustom"),
+                                    selected = customResolution,
+                                    onSelect = { custom ->
+                                        // Pertama kali memilih Kustom: mulai dari ukuran yang sedang berlaku supaya gambar tidak berubah dulu.
+                                        if (custom && (customResW <= 0 || customResH <= 0)) {
+                                            val (w, h) = CustomResolution.startingSize(context, resolutionRatio)
+                                            customResW = w
+                                            customResH = h
+                                        }
+                                        customResolution = custom
                                         commitSettings()
                                     }
                                 )
+                                SettingDivider()
+                                if (customResolution) {
+                                    SettingSizeRow(
+                                        title = "Ukuran resolusi",
+                                        desc = if (currentSettings.powerSaverMode) {
+                                            "Mode Hemat sedang menyala, jadi ukuran dikecilkan agar tidak melewati batas Mode Hemat."
+                                        } else {
+                                            "Ukuran gambar game dalam piksel. Rasio yang beda dari layar membuat gambar melar. " +
+                                                "Sisi terpanjang selalu dipakai sebagai lebar."
+                                        },
+                                        width = CustomResolution.clampWidth(customResW),
+                                        height = CustomResolution.clampHeight(customResH),
+                                        minWidth = CustomResolution.MIN_WIDTH,
+                                        maxWidth = CustomResolution.MAX_WIDTH,
+                                        minHeight = CustomResolution.MIN_HEIGHT,
+                                        maxHeight = CustomResolution.MAX_HEIGHT,
+                                        onWidthChange = {
+                                            customResW = it
+                                            commitSettings()
+                                        },
+                                        onHeightChange = {
+                                            customResH = it
+                                            commitSettings()
+                                        }
+                                    )
+                                } else {
+                                    // Rentang 40-125% kelipatan 5, sama dengan slider "Resolusi render" di menu dalam game.
+                                    SettingSliderRow(
+                                        title = "Skala resolusi layar",
+                                        desc = "Lebih kecil = FPS lebih tinggi, gambar lebih buram.",
+                                        valueText = "$resolutionRatio%",
+                                        value = resolutionRatio.toFloat(),
+                                        valueRange = 40f..125f,
+                                        steps = 16,
+                                        onValueChange = {
+                                            resolutionRatio = it.roundToInt()
+                                            commitSettings()
+                                        }
+                                    )
+                                }
                                 // Kunci 60 Hz untuk layar 90/120 Hz.
                                 if (showRefreshLock) {
                                     SettingDivider()
@@ -1792,6 +1843,9 @@ fun SettingsScreen(
                         physicalCursorSpeed = reset.physicalMouseCursorSpeed
                         physicalCameraSpeed = reset.physicalMouseCameraSpeed
                         resolutionRatio = reset.resolutionRatio
+                        customResolution = reset.customResolution
+                        customResW = reset.customResWidth
+                        customResH = reset.customResHeight
                         autoOptimizeMC = reset.autoOptimizeMinecraft
                         sustainedPerf = reset.sustainedPerformanceMode
                         recordQuality = reset.recordQuality

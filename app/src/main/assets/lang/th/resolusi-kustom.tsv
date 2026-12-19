@@ -1,0 +1,9 @@
+# Mode resolusi Kustom (Lebar x Tinggi): Pengaturan > Game > Resolusi dan FPS, dan petunjuk di menu dalam game.
+Aturan resolusi	กฎความละเอียด
+Skala layar mengikuti ukuran layar HP. Kustom memakai ukuran piksel tetap yang kamu ketik.	สเกลหน้าจอจะตามขนาดหน้าจอของโทรศัพท์ ส่วนกำหนดเองจะใช้ขนาดพิกเซลคงที่ที่คุณพิมพ์
+Skala layar	สเกลหน้าจอ
+Kustom	กำหนดเอง
+Ukuran resolusi	ขนาดความละเอียด
+Mode Hemat sedang menyala, jadi ukuran dikecilkan agar tidak melewati batas Mode Hemat.	โหมดประหยัดเปิดอยู่ จึงลดขนาดลงไม่ให้เกินขีดจำกัดของโหมดประหยัด
+Ukuran gambar game dalam piksel. Rasio yang beda dari layar membuat gambar melar. Sisi terpanjang selalu dipakai sebagai lebar.	ขนาดภาพเกมเป็นพิกเซล ถ้าอัตราส่วนต่างจากหน้าจอ ภาพจะถูกยืด ด้านที่ยาวกว่าจะถูกใช้เป็นความกว้างเสมอ
+Ukuran kustom {0}×{1} sedang dipakai. Geser slider atau pilih preset untuk kembali ke skala persen.	กำลังใช้ขนาดกำหนดเอง {0}×{1} เลื่อนแถบเลื่อนหรือเลือกพรีเซ็ตเพื่อกลับไปใช้สเกลเปอร์เซ็นต์

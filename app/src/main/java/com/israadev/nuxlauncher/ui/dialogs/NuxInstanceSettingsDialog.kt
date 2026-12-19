@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.israadev.nuxlauncher.core.models.Instance
 import com.israadev.nuxlauncher.core.renderer.NuxRendererRegistry
+import com.israadev.nuxlauncher.core.settings.CustomResolution
 import com.israadev.nuxlauncher.core.settings.PowerSaver
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.components.AmberChoicePill
@@ -170,7 +171,11 @@ fun NuxInstanceSettingsDialog(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     AmberChoicePill(
-                        text = "Ikuti global (${global.resolutionRatio}%)",
+                        text = if (global.customResolution) {
+                            "Ikuti global (${CustomResolution.clampWidth(global.customResWidth)}×${CustomResolution.clampHeight(global.customResHeight)})"
+                        } else {
+                            "Ikuti global (${global.resolutionRatio}%)"
+                        },
                         selected = resolution == null,
                         onClick = { resolution = null }
                     )

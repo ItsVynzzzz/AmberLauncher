@@ -86,6 +86,12 @@ data class LauncherSettings(
 
     // Graphics & Performance
     val resolutionRatio: Int = 100, // 40% - 125%, kelipatan 5 (slider di Pengaturan dan menu dalam game)
+    // true = ukuran gambar game dipatok dalam piksel (lebar x tinggi) dan [resolutionRatio] diabaikan; false (bawaan)
+    // = skala persen dari layar. Berkas lama tidak punya ketiganya, jadi 0 dibaca sebagai "belum diisi"
+    // (lihat CustomResolution di core/settings).
+    val customResolution: Boolean = false,
+    val customResWidth: Int = 0, // 320 - 4096
+    val customResHeight: Int = 0, // 240 - 4096
     val autoOptimizeMinecraft: Boolean = true,
     val sustainedPerformanceMode: Boolean = false,
     // true = layar game diperluas sampai ke bawah notch (poni kamera); false = game dibatasi di luar notch.

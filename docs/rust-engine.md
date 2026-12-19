@@ -24,6 +24,10 @@ Hanya dua, sengaja kecil supaya mudah dibuat ulang saat sumber naik versi. Diper
 
 Fitur ini ada di mesin lama dan belum ada di `amber8`: sidebar dan editor kontrol Amber, Discord Rich Presence, optimasi dalam game, nama bahasa Amber, tombol Compile milik Amber, mod bawaan, dan mod komunitas `.hnmod` (format ini tidak jalan lagi di Starling baru). Kode Kotlin-nya masih ada di repo tetapi belum terhubung. Tiap fitur dipindahkan satu per satu sebagai patch baru.
 
+## Data mesin dan Kelola ruang
+
+Data mesin ada di `files/starling` (bukan di Android/data). Isi yang sengaja tidak pernah dihapus oleh Amber: `saves/`, `mods/`, `resourcepacks/`, `shaderpacks/`, `screenshots/`, `profiles/`, `accounts/`, `resources/` (game yang sudah disiapkan), `options.txt`, `servers.dat`. Yang boleh dibersihkan lewat Pengaturan > Tentang > Penyimpanan data > Kelola ruang (`core/storage/SpaceCleaner.kt`): `minecraft/` dan `minecraft.dropped/` (unduhan resmi; hanya setelah `resources/assets/minecraft/sounds.json` ada), `preparer/` dan `.resources.starling-previous/` (sisa penyiapan), `native/<build>/` (hasil Compile), `logs/`, `crash-reports/`, `launcher/logs/`, `performance/`, `mod-browser/`, `import-inbox/`, `tmp/`, `.sunrise-cache/`, dan `files/horizon` (mesin Horizon lama; hanya setelah penanda `amber-horizon-copied` ada). Folder lain, mis. `moved-to-shared/`, hanya ditampilkan ukurannya. Menambah nama baru ke daftar hapus berarti menambah satu baris di `SpaceCleaner`, bersama pengujiannya.
+
 ## Menaikkan versi sumber
 
 1. Ganti `commit` di `horizon-engine.properties`.

@@ -1,0 +1,33 @@
+# judul: Kelola ruang: lihat dan hapus data yang tidak terpakai
+[id]
++ Kelola ruang di Pengaturan > Tentang > Penyimpanan data: melihat ukuran folder data (instance, mesin Rust, versi, aset) dan menghapus sisa yang tidak terpakai per kelompok, dengan konfirmasi.
+~ Mesin Rust lama (Horizon) yang sudah disalin, unduhan resmi Minecraft dan sisa penyiapan game Rust yang terputus, hasil Compile lama, log dan laporan, versi dan aset tanpa instance, serta cache bisa dibersihkan.
+~ Dunia, mod, akun, dan pengaturan tidak pernah ada di daftar hapus. Tombol Hapus mati selama game atau pemasangan berjalan, dan data yang masih dibutuhkan (mis. game Rust yang belum selesai disiapkan) dikunci.
+[en]
++ Manage space in Settings > About > Data storage: see the size of the data folders (instances, Rust engine, versions, assets) and delete unused leftovers group by group, with confirmation.
+~ The old Rust (Horizon) engine once copied, the official Minecraft download and interrupted Rust preparation leftovers, old Compile output, logs and reports, versions and assets with no instance, and cache can be cleaned.
+~ Worlds, mods, accounts, and settings are never on the delete list. The Delete button is disabled while a game or installation is running, and data that is still needed (e.g. a Rust game that has not finished preparing) is locked.
+[es]
++ Gestionar espacio en Ajustes > Acerca de > Almacenamiento de datos: ve el tamaño de las carpetas de datos (instancias, motor Rust, versiones, recursos) y borra los restos sin usar por grupos, con confirmación.
+~ Se pueden limpiar el motor Rust (Horizon) antiguo ya copiado, la descarga oficial de Minecraft y los restos de una preparación interrumpida de Rust, resultados antiguos de Compile, registros e informes, versiones y recursos sin instancia, y la caché.
+~ Los mundos, mods, cuentas y ajustes nunca están en la lista de borrado. El botón Borrar se desactiva mientras hay un juego o una instalación en curso, y los datos que aún hacen falta (p. ej. un juego Rust que no terminó de prepararse) quedan bloqueados.
+[fil]
++ Pamahalaan ang espasyo sa Mga Setting > Tungkol > Imbakan ng data: tingnan ang laki ng mga folder ng data (instance, Rust engine, bersyon, asset) at burahin ang mga natirang hindi na ginagamit ayon sa grupo, may kumpirmasyon.
+~ Malilinis ang lumang Rust (Horizon) engine na nakopya na, ang opisyal na download ng Minecraft at mga natira sa naputol na paghahanda ng Rust, lumang output ng Compile, mga log at ulat, mga bersyon at asset na walang instance, at cache.
+~ Hindi kailanman nasa listahan ng buburahin ang mga mundo, mod, account, at setting. Naka-disable ang Burahin habang may tumatakbong laro o pag-install, at naka-lock ang data na kailangan pa (hal. larong Rust na hindi pa tapos ihanda).
+[pt]
++ Gerenciar espaço em Configurações > Sobre > Armazenamento de dados: veja o tamanho das pastas de dados (instâncias, motor Rust, versões, recursos) e apague as sobras sem uso por grupo, com confirmação.
+~ Dá para limpar o motor Rust (Horizon) antigo já copiado, o download oficial do Minecraft e as sobras de uma preparação interrompida do Rust, resultados antigos do Compile, logs e relatórios, versões e recursos sem instância, e o cache.
+~ Mundos, mods, contas e configurações nunca entram na lista de exclusão. O botão Apagar fica desativado enquanto um jogo ou instalação está em execução, e os dados ainda necessários (p. ex. um jogo Rust que não terminou de ser preparado) ficam bloqueados.
+[th]
++ จัดการพื้นที่ใน การตั้งค่า > เกี่ยวกับ > ที่เก็บข้อมูล: ดูขนาดโฟลเดอร์ข้อมูล (อินสแตนซ์ เอนจิน Rust เวอร์ชัน แอสเซต) และลบส่วนที่เหลือซึ่งไม่ได้ใช้ทีละกลุ่ม พร้อมการยืนยัน
+~ ล้างเอนจิน Rust (Horizon) เก่าที่คัดลอกแล้ว ไฟล์ดาวน์โหลด Minecraft ทางการและไฟล์ตกค้างจากการเตรียมเกม Rust ที่ถูกขัดจังหวะ ผลลัพธ์ Compile เก่า บันทึกและรายงาน เวอร์ชันและแอสเซตที่ไม่มีอินสแตนซ์ และแคชได้
+~ โลก ม็อด บัญชี และการตั้งค่าจะไม่อยู่ในรายการที่ลบเลย ปุ่มลบจะถูกปิดขณะมีเกมหรือการติดตั้งทำงานอยู่ และข้อมูลที่ยังจำเป็น (เช่นเกม Rust ที่เตรียมไม่เสร็จ) จะถูกล็อก
+[vi]
++ Quản lý dung lượng trong Cài đặt > Giới thiệu > Lưu trữ dữ liệu: xem dung lượng các thư mục dữ liệu (instance, engine Rust, phiên bản, tài nguyên) và xóa phần dư không dùng theo từng nhóm, có xác nhận.
+~ Có thể dọn engine Rust (Horizon) cũ đã sao chép, tệp Minecraft chính thức đã tải và phần còn sót khi chuẩn bị Rust bị gián đoạn, kết quả Compile cũ, log và báo cáo, phiên bản và tài nguyên không có instance, cùng bộ nhớ đệm.
+~ Thế giới, mod, tài khoản và cài đặt không bao giờ nằm trong danh sách xóa. Nút Xóa bị tắt khi game hoặc quá trình cài đặt đang chạy, và dữ liệu còn cần (ví dụ game Rust chưa chuẩn bị xong) sẽ bị khóa.
+[zh]
++ 在 设置 > 关于 > 数据存储 中新增“管理存储空间”：查看数据文件夹（实例、Rust 引擎、版本、资源）的大小，并按组删除不再使用的残留，删除前会确认。
+~ 已复制完成的旧 Rust（Horizon）引擎、Minecraft 官方下载文件和被中断的 Rust 准备残留、旧的 Compile 产物、日志和报告、没有实例的版本和资源，以及缓存都可以清理。
+~ 世界、模组、账号和设置永远不会出现在删除列表中。游戏或安装运行时“删除”按钮会被禁用，仍然需要的数据（例如尚未准备完成的 Rust 游戏）会被锁定。

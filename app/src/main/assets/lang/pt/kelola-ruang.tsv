@@ -1,0 +1,59 @@
+# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+Kelola ruang	Gerenciar espaço
+Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Veja o que está ocupando o armazenamento e apague as sobras que não são mais usadas: o motor Rust antigo, restos de downloads e da preparação do jogo, versões e recursos sem instância, e o cache. Mundos e mods não são apagados.
+Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Dados do aplicativo que não são mais usados. Seus mundos, mods, contas e configurações nunca entram na lista de exclusão.
+Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	Não foi possível calcular o tamanho dos dados agora. Tente novamente mais tarde.
+Menghitung ukuran data...	Calculando o tamanho dos dados...
+Total data aplikasi	Total de dados do aplicativo
+Game atau pemasangan sedang berjalan. Tutup dulu.	Um jogo ou uma instalação está em execução. Feche primeiro.
+Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	Não há nada para limpar. Seus dados estão em ordem.
+Game Java	Jogos Java
+Cache	Cache
+Rincian isi folder (hanya untuk dilihat)	Conteúdo das pastas (somente leitura)
+Data mesin Rust	Dados do motor Rust
+Data Amber	Dados do Amber
+Folder aplikasi	Pasta do aplicativo
+Hapus data ini?	Apagar estes dados?
+Ruang yang akan kosong	Espaço que será liberado
+Yang ikut terhapus	Também será apagado
+Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	A exclusão não pode ser desfeita. Mundos, mods e contas não são apagados.
+Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	Não é possível apagar agora. Feche o jogo e tente novamente.
+Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	Alguns itens não puderam ser apagados. Espaço liberado: {0}
+Ruang dibebaskan: {0}	Espaço liberado: {0}
+Mesin Rust lama (Horizon)	Motor Rust antigo (Horizon)
+Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	Dados do motor Horizon de uma versão mais antiga do Amber. Os mundos, resource packs, shaders e mods dele já foram copiados para o Rust; o original nunca é apagado automaticamente.
+Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	O conteúdo ainda não foi copiado para o Rust. Abra o Rust uma vez; a cópia é feita automaticamente.
+Unduhan resmi Minecraft untuk Rust	Download oficial do Minecraft para o Rust
+Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	Arquivos do Minecraft baixados para preparar o jogo. Depois que o jogo é preparado, o motor não precisa mais deles. Se for preciso preparar de novo (p. ex. uma versão nova), eles são baixados outra vez.
+Game belum selesai disiapkan, berkas ini masih dibutuhkan.	O jogo ainda não terminou de ser preparado; estes arquivos ainda são necessários.
+Sisa penyiapan game Rust	Sobras da preparação do jogo Rust
+Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Java temporário, arquivos de trabalho e o backup anterior dos recursos. Uma preparação interrompida os deixa para trás. São criados de novo se o jogo precisar ser preparado outra vez.
+Pustaka hasil Compile (mod native)	Bibliotecas compiladas (mods nativos)
+Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	Bibliotecas do motor geradas pelo Compile, incluindo sobras de motores antigos. Depois de apagar, o motor usa a biblioteca que acompanha o aplicativo; os mods já compilados precisam ser compilados de novo.
+Log dan laporan Rust	Logs e relatórios do Rust
+Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	Logs do jogo, relatórios de falha e relatórios de desempenho. Não afetam o jogo; apague se não precisar enviá-los como prova.
+Cache Rust	Cache do Rust
+Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	Downloads temporários do navegador de mods, da caixa de importação e do cache de conteúdo. Recriados automaticamente quando necessário.
+Versi Minecraft tanpa instance	Versões do Minecraft sem instância
+Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	Jar e dados de versões do Minecraft que nenhuma instância usa. Baixados de novo se uma instância usá-los depois.
+Aset game tanpa instance	Recursos do jogo sem instância
+Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	Sons, idiomas e texturas compartilhados necessários apenas para versões que não têm mais instância. Baixados de novo quando necessário.
+Cache aplikasi	Cache do aplicativo
+Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	Arquivos temporários: imagens de mods, downloads de atualização, cópias de modpacks. Recriados automaticamente.
+Game Minecraft yang sudah disiapkan (dipakai game)	Jogo Minecraft preparado (usado pelo jogo)
+Resource pack	Resource packs
+Shader	Shaders
+Profil game	Perfis do jogo
+Akun mesin	Contas do motor
+Unduhan resmi Minecraft	Download oficial do Minecraft
+Sisa penyiapan game	Sobras da preparação do jogo
+Pustaka hasil Compile	Bibliotecas compiladas
+Log dan laporan	Logs e relatórios
+Cache penelusur mod	Cache do navegador de mods
+Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	Cópias antigas movidas pelo motor (verifique antes de apagar)
+Instance (dunia dan mod)	Instâncias (mundos e mods)
+Library game	Bibliotecas do jogo
+Aset game	Recursos do jogo
+Java (runtime)	Java (runtime)
+Skin	Skins
+Jubah	Capas

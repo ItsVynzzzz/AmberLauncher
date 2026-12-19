@@ -1,0 +1,59 @@
+# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+Kelola ruang	Quản lý dung lượng
+Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Xem thứ gì đang chiếm bộ nhớ và xóa phần dư không còn dùng: engine Rust cũ, tệp tải về và tệp chuẩn bị game còn sót, phiên bản và tài nguyên không có instance, cùng bộ nhớ đệm. Thế giới và mod sẽ không bị xóa.
+Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Dữ liệu ứng dụng không còn dùng. Thế giới, mod, tài khoản và cài đặt của bạn không bao giờ nằm trong danh sách xóa.
+Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	Hiện không tính được dung lượng dữ liệu. Hãy thử lại sau.
+Menghitung ukuran data...	Đang tính dung lượng dữ liệu...
+Total data aplikasi	Tổng dữ liệu ứng dụng
+Game atau pemasangan sedang berjalan. Tutup dulu.	Game hoặc quá trình cài đặt đang chạy. Hãy đóng trước.
+Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	Không còn gì để dọn. Dữ liệu của bạn đã gọn gàng.
+Game Java	Game Java
+Cache	Bộ nhớ đệm
+Rincian isi folder (hanya untuk dilihat)	Nội dung thư mục (chỉ để xem)
+Data mesin Rust	Dữ liệu engine Rust
+Data Amber	Dữ liệu Amber
+Folder aplikasi	Thư mục ứng dụng
+Hapus data ini?	Xóa dữ liệu này?
+Ruang yang akan kosong	Dung lượng sẽ được giải phóng
+Yang ikut terhapus	Sẽ bị xóa cùng
+Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	Không thể hoàn tác việc xóa. Thế giới, mod và tài khoản sẽ không bị xóa.
+Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	Hiện không thể xóa. Hãy đóng game rồi thử lại.
+Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	Một số mục không xóa được. Dung lượng đã giải phóng: {0}
+Ruang dibebaskan: {0}	Dung lượng đã giải phóng: {0}
+Mesin Rust lama (Horizon)	Engine Rust cũ (Horizon)
+Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	Dữ liệu engine Horizon từ phiên bản Amber cũ hơn. Thế giới, resource pack, shader và mod trong đó đã được sao chép sang Rust; bản gốc không bao giờ tự động bị xóa.
+Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	Nội dung chưa được sao chép sang Rust. Hãy mở Rust một lần, việc sao chép sẽ tự chạy.
+Unduhan resmi Minecraft untuk Rust	Tệp Minecraft chính thức đã tải cho Rust
+Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	Các tệp Minecraft đã tải để chuẩn bị game. Sau khi game được chuẩn bị xong, engine không cần chúng nữa. Nếu cần chuẩn bị lại (ví dụ phiên bản mới), chúng sẽ được tải lại.
+Game belum selesai disiapkan, berkas ini masih dibutuhkan.	Game chưa chuẩn bị xong, các tệp này vẫn cần dùng.
+Sisa penyiapan game Rust	Tệp còn sót từ việc chuẩn bị game Rust
+Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Java tạm, tệp làm việc và bản sao lưu tài nguyên trước đó. Việc chuẩn bị bị gián đoạn sẽ để lại chúng. Chúng được tạo lại khi game cần chuẩn bị lại.
+Pustaka hasil Compile (mod native)	Thư viện đã Compile (mod native)
+Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	Thư viện engine do Compile tạo ra, gồm cả phần còn sót từ engine cũ. Sau khi xóa, engine dùng thư viện đi kèm ứng dụng; các mod đã Compile cần được Compile lại.
+Log dan laporan Rust	Log và báo cáo của Rust
+Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	Log game, báo cáo crash và báo cáo hiệu năng. Không ảnh hưởng đến game; hãy xóa nếu bạn không cần gửi làm bằng chứng.
+Cache Rust	Bộ nhớ đệm Rust
+Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	Tệp tải tạm của trình duyệt mod, hộp nhập và bộ nhớ đệm nội dung. Được tạo lại tự động khi cần.
+Versi Minecraft tanpa instance	Phiên bản Minecraft không có instance
+Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	Jar và dữ liệu của các phiên bản Minecraft không instance nào dùng. Sẽ được tải lại nếu sau này có instance dùng đến.
+Aset game tanpa instance	Tài nguyên game không có instance
+Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	Âm thanh, ngôn ngữ và texture dùng chung chỉ cần cho các phiên bản không còn instance. Sẽ được tải lại khi cần.
+Cache aplikasi	Bộ nhớ đệm ứng dụng
+Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	Tệp tạm: ảnh mod, tệp cập nhật đã tải, bản sao modpack. Được tạo lại tự động.
+Game Minecraft yang sudah disiapkan (dipakai game)	Game Minecraft đã chuẩn bị (game đang dùng)
+Resource pack	Resource pack
+Shader	Shader
+Profil game	Hồ sơ game
+Akun mesin	Tài khoản engine
+Unduhan resmi Minecraft	Tệp Minecraft chính thức
+Sisa penyiapan game	Tệp còn sót từ việc chuẩn bị game
+Pustaka hasil Compile	Thư viện đã Compile
+Log dan laporan	Log và báo cáo
+Cache penelusur mod	Bộ nhớ đệm trình duyệt mod
+Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	Bản sao cũ do engine di chuyển (kiểm tra trước khi xóa)
+Instance (dunia dan mod)	Instance (thế giới và mod)
+Library game	Thư viện game
+Aset game	Tài nguyên game
+Java (runtime)	Java (runtime)
+Skin	Skin
+Jubah	Áo choàng

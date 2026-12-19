@@ -1,0 +1,59 @@
+# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+Kelola ruang	Pamahalaan ang espasyo
+Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Tingnan kung ano ang pumupuno sa storage at burahin ang mga natirang hindi na ginagamit: lumang Rust engine, natirang download at paghahanda ng laro, mga bersyon at asset na walang instance, at cache. Hindi buburahin ang mga mundo at mod.
+Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Mga data ng app na hindi na ginagamit. Ang iyong mga mundo, mod, account, at setting ay hindi kailanman nasa listahan ng buburahin.
+Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	Hindi makalkula ngayon ang laki ng data. Subukan muli mamaya.
+Menghitung ukuran data...	Kinakalkula ang laki ng data...
+Total data aplikasi	Kabuuang data ng app
+Game atau pemasangan sedang berjalan. Tutup dulu.	May tumatakbong laro o pag-install. Isara muna ito.
+Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	Walang natirang malilinis. Maayos na ang iyong data.
+Game Java	Mga larong Java
+Cache	Cache
+Rincian isi folder (hanya untuk dilihat)	Laman ng mga folder (pagtingin lang)
+Data mesin Rust	Data ng Rust engine
+Data Amber	Data ng Amber
+Folder aplikasi	Folder ng app
+Hapus data ini?	Burahin ang data na ito?
+Ruang yang akan kosong	Espasyong mapapalaya
+Yang ikut terhapus	Kasamang mabubura
+Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	Hindi na maibabalik ang pagbura. Hindi buburahin ang mga mundo, mod, at account.
+Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	Hindi mabubura ngayon. Isara muna ang laro, saka subukan muli.
+Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	Hindi nabura ang ilan. Espasyong napalaya: {0}
+Ruang dibebaskan: {0}	Espasyong napalaya: {0}
+Mesin Rust lama (Horizon)	Lumang Rust engine (Horizon)
+Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	Data ng Horizon engine mula sa mas lumang bersyon ng Amber. Nakopya na sa Rust ang mga mundo, resource pack, shader, at mod nito; hindi kailanman awtomatikong binubura ang orihinal.
+Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	Hindi pa nakokopya ang laman nito sa Rust. Buksan muna ang Rust nang isang beses; awtomatiko ang pagkopya.
+Unduhan resmi Minecraft untuk Rust	Opisyal na download ng Minecraft para sa Rust
+Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	Mga file ng Minecraft na dinownload para ihanda ang laro. Kapag handa na ang laro, hindi na ito kailangan ng engine. Kung kailangan itong ihanda muli (hal. bagong bersyon), idodownload ulit ang mga ito.
+Game belum selesai disiapkan, berkas ini masih dibutuhkan.	Hindi pa tapos ihanda ang laro; kailangan pa ang mga file na ito.
+Sisa penyiapan game Rust	Natirang file sa paghahanda ng laro ng Rust
+Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Pansamantalang Java, mga work file, at nakaraang backup ng resource. Naiiwan ang mga ito kapag naputol ang paghahanda. Gagawing muli kung kailangang ihanda ulit ang laro.
+Pustaka hasil Compile (mod native)	Mga na-compile na library (native mod)
+Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	Mga library ng engine na gawa ng Compile, kasama ang mga natira mula sa lumang engine. Pagkatapos burahin, gagamitin ng engine ang library na kasama ng app; kailangang i-compile ulit ang mga mod na na-compile na.
+Log dan laporan Rust	Mga log at ulat ng Rust
+Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	Mga log ng laro, crash report, at performance report. Hindi nito naaapektuhan ang laro; burahin kung hindi mo kailangang ipadala bilang patunay.
+Cache Rust	Cache ng Rust
+Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	Pansamantalang download ng mod browser, import inbox, at content cache. Awtomatikong gagawing muli kapag kailangan.
+Versi Minecraft tanpa instance	Mga bersyon ng Minecraft na walang instance
+Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	Jar at data ng mga bersyon ng Minecraft na hindi ginagamit ng anumang instance. Idodownload muli kung may instance na gagamit nito sa susunod.
+Aset game tanpa instance	Mga asset ng laro na walang instance
+Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	Mga shared na tunog, wika, at texture na kailangan lang ng mga bersyong wala nang instance. Idodownload muli kapag kailangan.
+Cache aplikasi	Cache ng app
+Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	Mga pansamantalang file: larawan ng mod, download ng update, kopya ng modpack. Awtomatikong gagawing muli.
+Game Minecraft yang sudah disiapkan (dipakai game)	Handang laro ng Minecraft (ginagamit ng laro)
+Resource pack	Mga resource pack
+Shader	Mga shader
+Profil game	Mga profile ng laro
+Akun mesin	Mga account ng engine
+Unduhan resmi Minecraft	Opisyal na download ng Minecraft
+Sisa penyiapan game	Natirang file sa paghahanda ng laro
+Pustaka hasil Compile	Mga na-compile na library
+Log dan laporan	Mga log at ulat
+Cache penelusur mod	Cache ng mod browser
+Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	Mga lumang kopyang inilipat ng engine (suriin muna bago burahin)
+Instance (dunia dan mod)	Mga instance (mundo at mod)
+Library game	Mga library ng laro
+Aset game	Mga asset ng laro
+Java (runtime)	Java (runtime)
+Skin	Mga skin
+Jubah	Mga cape

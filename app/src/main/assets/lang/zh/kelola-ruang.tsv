@@ -1,0 +1,59 @@
+# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+Kelola ruang	管理存储空间
+Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	查看是什么占满了存储空间，并删除不再使用的残留：旧的 Rust 引擎、残留的下载和游戏准备文件、没有实例的版本和资源，以及缓存。世界和模组不会被删除。
+Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	不再使用的应用数据。你的世界、模组、账号和设置永远不会出现在删除列表中。
+Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	目前无法计算数据大小，请稍后再试。
+Menghitung ukuran data...	正在计算数据大小...
+Total data aplikasi	应用数据总量
+Game atau pemasangan sedang berjalan. Tutup dulu.	游戏或安装正在运行，请先关闭。
+Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	没有可清理的残留，你的数据很整洁。
+Game Java	Java 游戏
+Cache	缓存
+Rincian isi folder (hanya untuk dilihat)	文件夹内容（仅供查看）
+Data mesin Rust	Rust 引擎数据
+Data Amber	Amber 数据
+Folder aplikasi	应用文件夹
+Hapus data ini?	删除这些数据？
+Ruang yang akan kosong	将释放的空间
+Yang ikut terhapus	同时会被删除
+Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	删除后无法撤销。世界、模组和账号不会被删除。
+Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	现在无法删除。请先关闭游戏后再试。
+Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	部分内容无法删除。已释放空间：{0}
+Ruang dibebaskan: {0}	已释放空间：{0}
+Mesin Rust lama (Horizon)	旧版 Rust 引擎（Horizon）
+Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	来自旧版 Amber 的 Horizon 引擎数据。其中的世界、资源包、光影和模组已复制到 Rust；原件不会被自动删除。
+Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	其内容尚未复制到 Rust。请先打开一次 Rust，复制会自动进行。
+Unduhan resmi Minecraft untuk Rust	Rust 使用的 Minecraft 官方下载文件
+Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	为准备游戏而下载的 Minecraft 文件。游戏准备完成后，引擎不再需要它们。以后如需重新准备（例如新版本），会再次下载。
+Game belum selesai disiapkan, berkas ini masih dibutuhkan.	游戏尚未准备完成，仍需要这些文件。
+Sisa penyiapan game Rust	Rust 游戏准备残留
+Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	临时 Java、工作文件和上一份资源备份。准备被中断时会留下它们；游戏需要重新准备时会再次生成。
+Pustaka hasil Compile (mod native)	编译生成的库（原生模组）
+Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	由 Compile 生成的引擎库，包括旧引擎的残留。删除后引擎会使用应用自带的库；已编译的模组需要重新编译。
+Log dan laporan Rust	Rust 日志和报告
+Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	游戏日志、崩溃报告和性能报告。不影响游戏；如果不需要作为凭证发送，可以删除。
+Cache Rust	Rust 缓存
+Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	模组浏览器的临时下载、导入收件箱和内容缓存。需要时会自动重新生成。
+Versi Minecraft tanpa instance	没有实例的 Minecraft 版本
+Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	没有任何实例使用的 Minecraft 版本的 jar 和数据。以后有实例用到时会再次下载。
+Aset game tanpa instance	没有实例的游戏资源
+Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	仅被已没有实例的版本所需的共享声音、语言和纹理。需要时会再次下载。
+Cache aplikasi	应用缓存
+Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	临时文件：模组图片、更新下载、整合包副本。会自动重新生成。
+Game Minecraft yang sudah disiapkan (dipakai game)	已准备好的 Minecraft 游戏（游戏正在使用）
+Resource pack	资源包
+Shader	光影
+Profil game	游戏档案
+Akun mesin	引擎账号
+Unduhan resmi Minecraft	Minecraft 官方下载文件
+Sisa penyiapan game	游戏准备残留
+Pustaka hasil Compile	编译生成的库
+Log dan laporan	日志和报告
+Cache penelusur mod	模组浏览器缓存
+Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	引擎移走的旧副本（删除前请先检查）
+Instance (dunia dan mod)	实例（世界和模组）
+Library game	游戏库
+Aset game	游戏资源
+Java (runtime)	Java（运行时）
+Skin	皮肤
+Jubah	披风

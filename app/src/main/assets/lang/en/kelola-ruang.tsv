@@ -1,0 +1,59 @@
+# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+Kelola ruang	Manage space
+Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	See what is filling your storage and delete unused leftovers: the old Rust engine, leftover downloads and game preparation, versions and assets with no instance, and cache. Worlds and mods are not deleted.
+Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	App data that is no longer used. Your worlds, mods, accounts, and settings are never on the delete list.
+Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	The data size cannot be calculated right now. Try again later.
+Menghitung ukuran data...	Calculating data size...
+Total data aplikasi	Total app data
+Game atau pemasangan sedang berjalan. Tutup dulu.	A game or an installation is running. Close it first.
+Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	Nothing left to clean up. Your data is tidy.
+Game Java	Java games
+Cache	Cache
+Rincian isi folder (hanya untuk dilihat)	Folder contents (view only)
+Data mesin Rust	Rust engine data
+Data Amber	Amber data
+Folder aplikasi	App folder
+Hapus data ini?	Delete this data?
+Ruang yang akan kosong	Space that will be freed
+Yang ikut terhapus	Also deleted
+Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	Deleting cannot be undone. Worlds, mods, and accounts are not deleted.
+Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	Cannot delete right now. Close the game first, then try again.
+Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	Some items could not be deleted. Space freed: {0}
+Ruang dibebaskan: {0}	Space freed: {0}
+Mesin Rust lama (Horizon)	Old Rust engine (Horizon)
+Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	Horizon engine data from an older Amber version. Its worlds, resource packs, shaders, and mods were already copied to Rust; the original is never deleted automatically.
+Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	Its contents have not been copied to Rust yet. Open Rust once first; copying runs automatically.
+Unduhan resmi Minecraft untuk Rust	Official Minecraft download for Rust
+Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	Minecraft files downloaded to prepare the game. Once the game is prepared, the engine no longer needs them. If it has to be prepared again (e.g. a new version), they are downloaded again.
+Game belum selesai disiapkan, berkas ini masih dibutuhkan.	The game has not finished preparing; these files are still needed.
+Sisa penyiapan game Rust	Rust game preparation leftovers
+Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Temporary Java, work files, and the previous resource backup. An interrupted preparation leaves them behind. They are recreated if the game has to be prepared again.
+Pustaka hasil Compile (mod native)	Compiled libraries (native mods)
+Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	Engine libraries produced by Compile, including leftovers from old engines. After deleting, the engine uses the library bundled with the app; mods that were compiled must be compiled again.
+Log dan laporan Rust	Rust logs and reports
+Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	Game logs, crash reports, and performance reports. They do not affect the game; delete them if you don't need to send them as evidence.
+Cache Rust	Rust cache
+Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	Temporary downloads from the mod browser, the import inbox, and content cache. Recreated automatically when needed.
+Versi Minecraft tanpa instance	Minecraft versions with no instance
+Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	Jar and data of Minecraft versions that no instance uses. Downloaded again if an instance uses them later.
+Aset game tanpa instance	Game assets with no instance
+Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	Shared sounds, languages, and textures needed only by versions that no longer have an instance. Downloaded again when needed.
+Cache aplikasi	App cache
+Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	Temporary files: mod images, update downloads, modpack copies. Recreated automatically.
+Game Minecraft yang sudah disiapkan (dipakai game)	Prepared Minecraft game (used by the game)
+Resource pack	Resource packs
+Shader	Shaders
+Profil game	Game profiles
+Akun mesin	Engine accounts
+Unduhan resmi Minecraft	Official Minecraft download
+Sisa penyiapan game	Game preparation leftovers
+Pustaka hasil Compile	Compiled libraries
+Log dan laporan	Logs and reports
+Cache penelusur mod	Mod browser cache
+Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	Old copies moved by the engine (check before deleting)
+Instance (dunia dan mod)	Instances (worlds and mods)
+Library game	Game libraries
+Aset game	Game assets
+Java (runtime)	Java (runtime)
+Skin	Skins
+Jubah	Capes

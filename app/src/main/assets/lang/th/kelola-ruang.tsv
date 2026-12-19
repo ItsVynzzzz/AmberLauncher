@@ -1,0 +1,59 @@
+# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+Kelola ruang	จัดการพื้นที่
+Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	ดูว่าอะไรกินพื้นที่เก็บข้อมูล และลบส่วนที่เหลือซึ่งไม่ได้ใช้แล้ว เช่น เอนจิน Rust เก่า ไฟล์ดาวน์โหลดและไฟล์เตรียมเกมที่ตกค้าง เวอร์ชันและแอสเซตที่ไม่มีอินสแตนซ์ และแคช โดยโลกและม็อดจะไม่ถูกลบ
+Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	ข้อมูลของแอปที่ไม่ได้ใช้แล้ว โลก ม็อด บัญชี และการตั้งค่าของคุณจะไม่อยู่ในรายการที่ลบเลย
+Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	ตอนนี้คำนวณขนาดข้อมูลไม่ได้ ลองใหม่ภายหลัง
+Menghitung ukuran data...	กำลังคำนวณขนาดข้อมูล...
+Total data aplikasi	ข้อมูลแอปทั้งหมด
+Game atau pemasangan sedang berjalan. Tutup dulu.	มีเกมหรือการติดตั้งกำลังทำงานอยู่ ปิดก่อน
+Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	ไม่มีส่วนที่เหลือให้ล้าง ข้อมูลของคุณเรียบร้อยแล้ว
+Game Java	เกม Java
+Cache	แคช
+Rincian isi folder (hanya untuk dilihat)	เนื้อหาในโฟลเดอร์ (ดูอย่างเดียว)
+Data mesin Rust	ข้อมูลเอนจิน Rust
+Data Amber	ข้อมูล Amber
+Folder aplikasi	โฟลเดอร์แอป
+Hapus data ini?	ลบข้อมูลนี้ไหม?
+Ruang yang akan kosong	พื้นที่ที่จะว่างขึ้น
+Yang ikut terhapus	ที่จะถูกลบไปด้วย
+Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	การลบย้อนกลับไม่ได้ โลก ม็อด และบัญชีจะไม่ถูกลบ
+Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	ตอนนี้ลบไม่ได้ ปิดเกมก่อนแล้วลองใหม่
+Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	ลบบางส่วนไม่ได้ พื้นที่ที่ว่างขึ้น: {0}
+Ruang dibebaskan: {0}	พื้นที่ที่ว่างขึ้น: {0}
+Mesin Rust lama (Horizon)	เอนจิน Rust เก่า (Horizon)
+Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	ข้อมูลเอนจิน Horizon จาก Amber เวอร์ชันเก่า โลก รีซอร์สแพ็ก เชเดอร์ และม็อดในนั้นถูกคัดลอกไปยัง Rust แล้ว แต่ต้นฉบับจะไม่ถูกลบอัตโนมัติ
+Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	เนื้อหายังไม่ถูกคัดลอกไปยัง Rust เปิด Rust สักครั้งก่อน การคัดลอกจะทำงานอัตโนมัติ
+Unduhan resmi Minecraft untuk Rust	ไฟล์ดาวน์โหลด Minecraft ทางการสำหรับ Rust
+Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	ไฟล์ Minecraft ที่ดาวน์โหลดมาเพื่อเตรียมเกม เมื่อเตรียมเกมเสร็จแล้วเอนจินไม่ต้องใช้อีก หากต้องเตรียมใหม่ (เช่นเวอร์ชันใหม่) จะดาวน์โหลดอีกครั้ง
+Game belum selesai disiapkan, berkas ini masih dibutuhkan.	เกมยังเตรียมไม่เสร็จ ไฟล์เหล่านี้ยังจำเป็นอยู่
+Sisa penyiapan game Rust	ไฟล์ตกค้างจากการเตรียมเกม Rust
+Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Java ชั่วคราว ไฟล์ทำงาน และข้อมูลสำรองรีซอร์สก่อนหน้า การเตรียมเกมที่ถูกขัดจังหวะจะทิ้งไฟล์เหล่านี้ไว้ และจะสร้างใหม่หากต้องเตรียมเกมอีกครั้ง
+Pustaka hasil Compile (mod native)	ไลบรารีที่คอมไพล์แล้ว (ม็อดเนทีฟ)
+Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	ไลบรารีของเอนจินที่สร้างจาก Compile รวมถึงส่วนที่เหลือจากเอนจินเก่า หลังลบแล้วเอนจินจะใช้ไลบรารีที่มากับแอป ม็อดที่เคยคอมไพล์ไว้ต้องคอมไพล์ใหม่
+Log dan laporan Rust	บันทึกและรายงานของ Rust
+Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	บันทึกเกม รายงานการแครช และรายงานประสิทธิภาพ ไม่กระทบกับเกม ลบได้หากไม่ต้องส่งเป็นหลักฐาน
+Cache Rust	แคชของ Rust
+Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	ไฟล์ดาวน์โหลดชั่วคราวของตัวค้นหาม็อด กล่องนำเข้า และแคชเนื้อหา สร้างใหม่อัตโนมัติเมื่อจำเป็น
+Versi Minecraft tanpa instance	เวอร์ชัน Minecraft ที่ไม่มีอินสแตนซ์
+Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	ไฟล์ jar และข้อมูลของเวอร์ชัน Minecraft ที่ไม่มีอินสแตนซ์ไหนใช้ จะดาวน์โหลดอีกครั้งหากมีอินสแตนซ์มาใช้ภายหลัง
+Aset game tanpa instance	แอสเซตเกมที่ไม่มีอินสแตนซ์
+Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	เสียง ภาษา และเท็กซ์เจอร์ที่ใช้ร่วมกัน ซึ่งจำเป็นเฉพาะเวอร์ชันที่ไม่มีอินสแตนซ์แล้ว จะดาวน์โหลดอีกครั้งเมื่อจำเป็น
+Cache aplikasi	แคชของแอป
+Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	ไฟล์ชั่วคราว: รูปม็อด ไฟล์อัปเดตที่ดาวน์โหลด สำเนาม็อดแพ็ก สร้างใหม่อัตโนมัติ
+Game Minecraft yang sudah disiapkan (dipakai game)	เกม Minecraft ที่เตรียมแล้ว (ใช้โดยเกม)
+Resource pack	รีซอร์สแพ็ก
+Shader	เชเดอร์
+Profil game	โปรไฟล์เกม
+Akun mesin	บัญชีของเอนจิน
+Unduhan resmi Minecraft	ไฟล์ดาวน์โหลด Minecraft ทางการ
+Sisa penyiapan game	ไฟล์ตกค้างจากการเตรียมเกม
+Pustaka hasil Compile	ไลบรารีที่คอมไพล์แล้ว
+Log dan laporan	บันทึกและรายงาน
+Cache penelusur mod	แคชของตัวค้นหาม็อด
+Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	สำเนาเก่าที่เอนจินย้ายไว้ (ตรวจสอบก่อนลบ)
+Instance (dunia dan mod)	อินสแตนซ์ (โลกและม็อด)
+Library game	ไลบรารีเกม
+Aset game	แอสเซตเกม
+Java (runtime)	Java (รันไทม์)
+Skin	สกิน
+Jubah	ผ้าคลุม

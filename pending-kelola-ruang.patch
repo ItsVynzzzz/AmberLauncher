@@ -1,0 +1,1477 @@
+diff --git a/app/src/main/assets/lang/en/kelola-ruang.tsv b/app/src/main/assets/lang/en/kelola-ruang.tsv
+new file mode 100644
+index 0000000..4316d32
+--- /dev/null
++++ b/app/src/main/assets/lang/en/kelola-ruang.tsv
+@@ -0,0 +1,59 @@
++# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++Kelola ruang	Manage space
++Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	See what is filling your storage and delete unused leftovers: the old Rust engine, leftover downloads and game preparation, versions and assets with no instance, and cache. Worlds and mods are not deleted.
++Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	App data that is no longer used. Your worlds, mods, accounts, and settings are never on the delete list.
++Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	The data size cannot be calculated right now. Try again later.
++Menghitung ukuran data...	Calculating data size...
++Total data aplikasi	Total app data
++Game atau pemasangan sedang berjalan. Tutup dulu.	A game or an installation is running. Close it first.
++Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	Nothing left to clean up. Your data is tidy.
++Game Java	Java games
++Cache	Cache
++Rincian isi folder (hanya untuk dilihat)	Folder contents (view only)
++Data mesin Rust	Rust engine data
++Data Amber	Amber data
++Folder aplikasi	App folder
++Hapus data ini?	Delete this data?
++Ruang yang akan kosong	Space that will be freed
++Yang ikut terhapus	Also deleted
++Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	Deleting cannot be undone. Worlds, mods, and accounts are not deleted.
++Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	Cannot delete right now. Close the game first, then try again.
++Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	Some items could not be deleted. Space freed: {0}
++Ruang dibebaskan: {0}	Space freed: {0}
++Mesin Rust lama (Horizon)	Old Rust engine (Horizon)
++Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	Horizon engine data from an older Amber version. Its worlds, resource packs, shaders, and mods were already copied to Rust; the original is never deleted automatically.
++Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	Its contents have not been copied to Rust yet. Open Rust once first; copying runs automatically.
++Unduhan resmi Minecraft untuk Rust	Official Minecraft download for Rust
++Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	Minecraft files downloaded to prepare the game. Once the game is prepared, the engine no longer needs them. If it has to be prepared again (e.g. a new version), they are downloaded again.
++Game belum selesai disiapkan, berkas ini masih dibutuhkan.	The game has not finished preparing; these files are still needed.
++Sisa penyiapan game Rust	Rust game preparation leftovers
++Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Temporary Java, work files, and the previous resource backup. An interrupted preparation leaves them behind. They are recreated if the game has to be prepared again.
++Pustaka hasil Compile (mod native)	Compiled libraries (native mods)
++Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	Engine libraries produced by Compile, including leftovers from old engines. After deleting, the engine uses the library bundled with the app; mods that were compiled must be compiled again.
++Log dan laporan Rust	Rust logs and reports
++Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	Game logs, crash reports, and performance reports. They do not affect the game; delete them if you don't need to send them as evidence.
++Cache Rust	Rust cache
++Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	Temporary downloads from the mod browser, the import inbox, and content cache. Recreated automatically when needed.
++Versi Minecraft tanpa instance	Minecraft versions with no instance
++Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	Jar and data of Minecraft versions that no instance uses. Downloaded again if an instance uses them later.
++Aset game tanpa instance	Game assets with no instance
++Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	Shared sounds, languages, and textures needed only by versions that no longer have an instance. Downloaded again when needed.
++Cache aplikasi	App cache
++Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	Temporary files: mod images, update downloads, modpack copies. Recreated automatically.
++Game Minecraft yang sudah disiapkan (dipakai game)	Prepared Minecraft game (used by the game)
++Resource pack	Resource packs
++Shader	Shaders
++Profil game	Game profiles
++Akun mesin	Engine accounts
++Unduhan resmi Minecraft	Official Minecraft download
++Sisa penyiapan game	Game preparation leftovers
++Pustaka hasil Compile	Compiled libraries
++Log dan laporan	Logs and reports
++Cache penelusur mod	Mod browser cache
++Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	Old copies moved by the engine (check before deleting)
++Instance (dunia dan mod)	Instances (worlds and mods)
++Library game	Game libraries
++Aset game	Game assets
++Java (runtime)	Java (runtime)
++Skin	Skins
++Jubah	Capes
+diff --git a/app/src/main/assets/lang/es/kelola-ruang.tsv b/app/src/main/assets/lang/es/kelola-ruang.tsv
+new file mode 100644
+index 0000000..a5a621b
+--- /dev/null
++++ b/app/src/main/assets/lang/es/kelola-ruang.tsv
+@@ -0,0 +1,59 @@
++# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++Kelola ruang	Gestionar espacio
++Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Mira qué llena tu almacenamiento y borra lo que ya no se usa: el motor Rust antiguo, restos de descargas y de la preparación del juego, versiones y recursos sin instancia, y la caché. Los mundos y los mods no se borran.
++Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Datos de la aplicación que ya no se usan. Tus mundos, mods, cuentas y ajustes nunca están en la lista de borrado.
++Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	No se puede calcular el tamaño de los datos ahora. Inténtalo más tarde.
++Menghitung ukuran data...	Calculando el tamaño de los datos...
++Total data aplikasi	Datos totales de la aplicación
++Game atau pemasangan sedang berjalan. Tutup dulu.	Hay un juego o una instalación en curso. Ciérralo primero.
++Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	No queda nada que limpiar. Tus datos están ordenados.
++Game Java	Juegos Java
++Cache	Caché
++Rincian isi folder (hanya untuk dilihat)	Contenido de las carpetas (solo lectura)
++Data mesin Rust	Datos del motor Rust
++Data Amber	Datos de Amber
++Folder aplikasi	Carpeta de la aplicación
++Hapus data ini?	¿Borrar estos datos?
++Ruang yang akan kosong	Espacio que se liberará
++Yang ikut terhapus	También se borrará
++Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	El borrado no se puede deshacer. Los mundos, los mods y las cuentas no se borran.
++Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	No se puede borrar ahora. Cierra el juego y vuelve a intentarlo.
++Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	Algunos elementos no se pudieron borrar. Espacio liberado: {0}
++Ruang dibebaskan: {0}	Espacio liberado: {0}
++Mesin Rust lama (Horizon)	Motor Rust antiguo (Horizon)
++Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	Datos del motor Horizon de una versión anterior de Amber. Sus mundos, paquetes de recursos, shaders y mods ya se copiaron a Rust; el original nunca se borra automáticamente.
++Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	Su contenido aún no se ha copiado a Rust. Abre Rust una vez; la copia se hace automáticamente.
++Unduhan resmi Minecraft untuk Rust	Descarga oficial de Minecraft para Rust
++Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	Archivos de Minecraft descargados para preparar el juego. Una vez preparado, el motor ya no los necesita. Si hay que prepararlo de nuevo (p. ej. una versión nueva), se descargan otra vez.
++Game belum selesai disiapkan, berkas ini masih dibutuhkan.	El juego aún no ha terminado de prepararse; estos archivos todavía hacen falta.
++Sisa penyiapan game Rust	Restos de la preparación del juego Rust
++Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Java temporal, archivos de trabajo y la copia de recursos anterior. Una preparación interrumpida los deja atrás. Se vuelven a crear si hay que preparar el juego de nuevo.
++Pustaka hasil Compile (mod native)	Bibliotecas compiladas (mods nativos)
++Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	Bibliotecas del motor generadas con Compile, incluidos restos de motores antiguos. Tras borrarlas, el motor usa la biblioteca incluida en la aplicación; los mods ya compilados hay que compilarlos de nuevo.
++Log dan laporan Rust	Registros e informes de Rust
++Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	Registros del juego, informes de fallos e informes de rendimiento. No afectan al juego; bórralos si no necesitas enviarlos como prueba.
++Cache Rust	Caché de Rust
++Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	Descargas temporales del explorador de mods, la bandeja de importación y la caché de contenido. Se vuelven a crear automáticamente cuando hacen falta.
++Versi Minecraft tanpa instance	Versiones de Minecraft sin instancia
++Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	Jar y datos de versiones de Minecraft que ninguna instancia usa. Se descargan de nuevo si más adelante una instancia las usa.
++Aset game tanpa instance	Recursos del juego sin instancia
++Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	Sonidos, idiomas y texturas compartidos que solo necesitan versiones que ya no tienen instancia. Se descargan de nuevo cuando hacen falta.
++Cache aplikasi	Caché de la aplicación
++Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	Archivos temporales: imágenes de mods, descargas de actualizaciones, copias de modpacks. Se vuelven a crear automáticamente.
++Game Minecraft yang sudah disiapkan (dipakai game)	Juego Minecraft preparado (lo usa el juego)
++Resource pack	Paquetes de recursos
++Shader	Shaders
++Profil game	Perfiles del juego
++Akun mesin	Cuentas del motor
++Unduhan resmi Minecraft	Descarga oficial de Minecraft
++Sisa penyiapan game	Restos de la preparación del juego
++Pustaka hasil Compile	Bibliotecas compiladas
++Log dan laporan	Registros e informes
++Cache penelusur mod	Caché del explorador de mods
++Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	Copias antiguas movidas por el motor (revisa antes de borrar)
++Instance (dunia dan mod)	Instancias (mundos y mods)
++Library game	Bibliotecas del juego
++Aset game	Recursos del juego
++Java (runtime)	Java (entorno de ejecución)
++Skin	Skins
++Jubah	Capas
+diff --git a/app/src/main/assets/lang/fil/kelola-ruang.tsv b/app/src/main/assets/lang/fil/kelola-ruang.tsv
+new file mode 100644
+index 0000000..9154590
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/kelola-ruang.tsv
+@@ -0,0 +1,59 @@
++# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++Kelola ruang	Pamahalaan ang espasyo
++Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Tingnan kung ano ang pumupuno sa storage at burahin ang mga natirang hindi na ginagamit: lumang Rust engine, natirang download at paghahanda ng laro, mga bersyon at asset na walang instance, at cache. Hindi buburahin ang mga mundo at mod.
++Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Mga data ng app na hindi na ginagamit. Ang iyong mga mundo, mod, account, at setting ay hindi kailanman nasa listahan ng buburahin.
++Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	Hindi makalkula ngayon ang laki ng data. Subukan muli mamaya.
++Menghitung ukuran data...	Kinakalkula ang laki ng data...
++Total data aplikasi	Kabuuang data ng app
++Game atau pemasangan sedang berjalan. Tutup dulu.	May tumatakbong laro o pag-install. Isara muna ito.
++Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	Walang natirang malilinis. Maayos na ang iyong data.
++Game Java	Mga larong Java
++Cache	Cache
++Rincian isi folder (hanya untuk dilihat)	Laman ng mga folder (pagtingin lang)
++Data mesin Rust	Data ng Rust engine
++Data Amber	Data ng Amber
++Folder aplikasi	Folder ng app
++Hapus data ini?	Burahin ang data na ito?
++Ruang yang akan kosong	Espasyong mapapalaya
++Yang ikut terhapus	Kasamang mabubura
++Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	Hindi na maibabalik ang pagbura. Hindi buburahin ang mga mundo, mod, at account.
++Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	Hindi mabubura ngayon. Isara muna ang laro, saka subukan muli.
++Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	Hindi nabura ang ilan. Espasyong napalaya: {0}
++Ruang dibebaskan: {0}	Espasyong napalaya: {0}
++Mesin Rust lama (Horizon)	Lumang Rust engine (Horizon)
++Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	Data ng Horizon engine mula sa mas lumang bersyon ng Amber. Nakopya na sa Rust ang mga mundo, resource pack, shader, at mod nito; hindi kailanman awtomatikong binubura ang orihinal.
++Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	Hindi pa nakokopya ang laman nito sa Rust. Buksan muna ang Rust nang isang beses; awtomatiko ang pagkopya.
++Unduhan resmi Minecraft untuk Rust	Opisyal na download ng Minecraft para sa Rust
++Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	Mga file ng Minecraft na dinownload para ihanda ang laro. Kapag handa na ang laro, hindi na ito kailangan ng engine. Kung kailangan itong ihanda muli (hal. bagong bersyon), idodownload ulit ang mga ito.
++Game belum selesai disiapkan, berkas ini masih dibutuhkan.	Hindi pa tapos ihanda ang laro; kailangan pa ang mga file na ito.
++Sisa penyiapan game Rust	Natirang file sa paghahanda ng laro ng Rust
++Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Pansamantalang Java, mga work file, at nakaraang backup ng resource. Naiiwan ang mga ito kapag naputol ang paghahanda. Gagawing muli kung kailangang ihanda ulit ang laro.
++Pustaka hasil Compile (mod native)	Mga na-compile na library (native mod)
++Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	Mga library ng engine na gawa ng Compile, kasama ang mga natira mula sa lumang engine. Pagkatapos burahin, gagamitin ng engine ang library na kasama ng app; kailangang i-compile ulit ang mga mod na na-compile na.
++Log dan laporan Rust	Mga log at ulat ng Rust
++Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	Mga log ng laro, crash report, at performance report. Hindi nito naaapektuhan ang laro; burahin kung hindi mo kailangang ipadala bilang patunay.
++Cache Rust	Cache ng Rust
++Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	Pansamantalang download ng mod browser, import inbox, at content cache. Awtomatikong gagawing muli kapag kailangan.
++Versi Minecraft tanpa instance	Mga bersyon ng Minecraft na walang instance
++Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	Jar at data ng mga bersyon ng Minecraft na hindi ginagamit ng anumang instance. Idodownload muli kung may instance na gagamit nito sa susunod.
++Aset game tanpa instance	Mga asset ng laro na walang instance
++Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	Mga shared na tunog, wika, at texture na kailangan lang ng mga bersyong wala nang instance. Idodownload muli kapag kailangan.
++Cache aplikasi	Cache ng app
++Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	Mga pansamantalang file: larawan ng mod, download ng update, kopya ng modpack. Awtomatikong gagawing muli.
++Game Minecraft yang sudah disiapkan (dipakai game)	Handang laro ng Minecraft (ginagamit ng laro)
++Resource pack	Mga resource pack
++Shader	Mga shader
++Profil game	Mga profile ng laro
++Akun mesin	Mga account ng engine
++Unduhan resmi Minecraft	Opisyal na download ng Minecraft
++Sisa penyiapan game	Natirang file sa paghahanda ng laro
++Pustaka hasil Compile	Mga na-compile na library
++Log dan laporan	Mga log at ulat
++Cache penelusur mod	Cache ng mod browser
++Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	Mga lumang kopyang inilipat ng engine (suriin muna bago burahin)
++Instance (dunia dan mod)	Mga instance (mundo at mod)
++Library game	Mga library ng laro
++Aset game	Mga asset ng laro
++Java (runtime)	Java (runtime)
++Skin	Mga skin
++Jubah	Mga cape
+diff --git a/app/src/main/assets/lang/pt/kelola-ruang.tsv b/app/src/main/assets/lang/pt/kelola-ruang.tsv
+new file mode 100644
+index 0000000..cc8ba03
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/kelola-ruang.tsv
+@@ -0,0 +1,59 @@
++# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++Kelola ruang	Gerenciar espaço
++Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Veja o que está ocupando o armazenamento e apague as sobras que não são mais usadas: o motor Rust antigo, restos de downloads e da preparação do jogo, versões e recursos sem instância, e o cache. Mundos e mods não são apagados.
++Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Dados do aplicativo que não são mais usados. Seus mundos, mods, contas e configurações nunca entram na lista de exclusão.
++Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	Não foi possível calcular o tamanho dos dados agora. Tente novamente mais tarde.
++Menghitung ukuran data...	Calculando o tamanho dos dados...
++Total data aplikasi	Total de dados do aplicativo
++Game atau pemasangan sedang berjalan. Tutup dulu.	Um jogo ou uma instalação está em execução. Feche primeiro.
++Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	Não há nada para limpar. Seus dados estão em ordem.
++Game Java	Jogos Java
++Cache	Cache
++Rincian isi folder (hanya untuk dilihat)	Conteúdo das pastas (somente leitura)
++Data mesin Rust	Dados do motor Rust
++Data Amber	Dados do Amber
++Folder aplikasi	Pasta do aplicativo
++Hapus data ini?	Apagar estes dados?
++Ruang yang akan kosong	Espaço que será liberado
++Yang ikut terhapus	Também será apagado
++Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	A exclusão não pode ser desfeita. Mundos, mods e contas não são apagados.
++Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	Não é possível apagar agora. Feche o jogo e tente novamente.
++Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	Alguns itens não puderam ser apagados. Espaço liberado: {0}
++Ruang dibebaskan: {0}	Espaço liberado: {0}
++Mesin Rust lama (Horizon)	Motor Rust antigo (Horizon)
++Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	Dados do motor Horizon de uma versão mais antiga do Amber. Os mundos, resource packs, shaders e mods dele já foram copiados para o Rust; o original nunca é apagado automaticamente.
++Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	O conteúdo ainda não foi copiado para o Rust. Abra o Rust uma vez; a cópia é feita automaticamente.
++Unduhan resmi Minecraft untuk Rust	Download oficial do Minecraft para o Rust
++Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	Arquivos do Minecraft baixados para preparar o jogo. Depois que o jogo é preparado, o motor não precisa mais deles. Se for preciso preparar de novo (p. ex. uma versão nova), eles são baixados outra vez.
++Game belum selesai disiapkan, berkas ini masih dibutuhkan.	O jogo ainda não terminou de ser preparado; estes arquivos ainda são necessários.
++Sisa penyiapan game Rust	Sobras da preparação do jogo Rust
++Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Java temporário, arquivos de trabalho e o backup anterior dos recursos. Uma preparação interrompida os deixa para trás. São criados de novo se o jogo precisar ser preparado outra vez.
++Pustaka hasil Compile (mod native)	Bibliotecas compiladas (mods nativos)
++Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	Bibliotecas do motor geradas pelo Compile, incluindo sobras de motores antigos. Depois de apagar, o motor usa a biblioteca que acompanha o aplicativo; os mods já compilados precisam ser compilados de novo.
++Log dan laporan Rust	Logs e relatórios do Rust
++Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	Logs do jogo, relatórios de falha e relatórios de desempenho. Não afetam o jogo; apague se não precisar enviá-los como prova.
++Cache Rust	Cache do Rust
++Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	Downloads temporários do navegador de mods, da caixa de importação e do cache de conteúdo. Recriados automaticamente quando necessário.
++Versi Minecraft tanpa instance	Versões do Minecraft sem instância
++Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	Jar e dados de versões do Minecraft que nenhuma instância usa. Baixados de novo se uma instância usá-los depois.
++Aset game tanpa instance	Recursos do jogo sem instância
++Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	Sons, idiomas e texturas compartilhados necessários apenas para versões que não têm mais instância. Baixados de novo quando necessário.
++Cache aplikasi	Cache do aplicativo
++Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	Arquivos temporários: imagens de mods, downloads de atualização, cópias de modpacks. Recriados automaticamente.
++Game Minecraft yang sudah disiapkan (dipakai game)	Jogo Minecraft preparado (usado pelo jogo)
++Resource pack	Resource packs
++Shader	Shaders
++Profil game	Perfis do jogo
++Akun mesin	Contas do motor
++Unduhan resmi Minecraft	Download oficial do Minecraft
++Sisa penyiapan game	Sobras da preparação do jogo
++Pustaka hasil Compile	Bibliotecas compiladas
++Log dan laporan	Logs e relatórios
++Cache penelusur mod	Cache do navegador de mods
++Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	Cópias antigas movidas pelo motor (verifique antes de apagar)
++Instance (dunia dan mod)	Instâncias (mundos e mods)
++Library game	Bibliotecas do jogo
++Aset game	Recursos do jogo
++Java (runtime)	Java (runtime)
++Skin	Skins
++Jubah	Capas
+diff --git a/app/src/main/assets/lang/th/kelola-ruang.tsv b/app/src/main/assets/lang/th/kelola-ruang.tsv
+new file mode 100644
+index 0000000..9921b2f
+--- /dev/null
++++ b/app/src/main/assets/lang/th/kelola-ruang.tsv
+@@ -0,0 +1,59 @@
++# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++Kelola ruang	จัดการพื้นที่
++Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	ดูว่าอะไรกินพื้นที่เก็บข้อมูล และลบส่วนที่เหลือซึ่งไม่ได้ใช้แล้ว เช่น เอนจิน Rust เก่า ไฟล์ดาวน์โหลดและไฟล์เตรียมเกมที่ตกค้าง เวอร์ชันและแอสเซตที่ไม่มีอินสแตนซ์ และแคช โดยโลกและม็อดจะไม่ถูกลบ
++Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	ข้อมูลของแอปที่ไม่ได้ใช้แล้ว โลก ม็อด บัญชี และการตั้งค่าของคุณจะไม่อยู่ในรายการที่ลบเลย
++Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	ตอนนี้คำนวณขนาดข้อมูลไม่ได้ ลองใหม่ภายหลัง
++Menghitung ukuran data...	กำลังคำนวณขนาดข้อมูล...
++Total data aplikasi	ข้อมูลแอปทั้งหมด
++Game atau pemasangan sedang berjalan. Tutup dulu.	มีเกมหรือการติดตั้งกำลังทำงานอยู่ ปิดก่อน
++Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	ไม่มีส่วนที่เหลือให้ล้าง ข้อมูลของคุณเรียบร้อยแล้ว
++Game Java	เกม Java
++Cache	แคช
++Rincian isi folder (hanya untuk dilihat)	เนื้อหาในโฟลเดอร์ (ดูอย่างเดียว)
++Data mesin Rust	ข้อมูลเอนจิน Rust
++Data Amber	ข้อมูล Amber
++Folder aplikasi	โฟลเดอร์แอป
++Hapus data ini?	ลบข้อมูลนี้ไหม?
++Ruang yang akan kosong	พื้นที่ที่จะว่างขึ้น
++Yang ikut terhapus	ที่จะถูกลบไปด้วย
++Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	การลบย้อนกลับไม่ได้ โลก ม็อด และบัญชีจะไม่ถูกลบ
++Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	ตอนนี้ลบไม่ได้ ปิดเกมก่อนแล้วลองใหม่
++Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	ลบบางส่วนไม่ได้ พื้นที่ที่ว่างขึ้น: {0}
++Ruang dibebaskan: {0}	พื้นที่ที่ว่างขึ้น: {0}
++Mesin Rust lama (Horizon)	เอนจิน Rust เก่า (Horizon)
++Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	ข้อมูลเอนจิน Horizon จาก Amber เวอร์ชันเก่า โลก รีซอร์สแพ็ก เชเดอร์ และม็อดในนั้นถูกคัดลอกไปยัง Rust แล้ว แต่ต้นฉบับจะไม่ถูกลบอัตโนมัติ
++Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	เนื้อหายังไม่ถูกคัดลอกไปยัง Rust เปิด Rust สักครั้งก่อน การคัดลอกจะทำงานอัตโนมัติ
++Unduhan resmi Minecraft untuk Rust	ไฟล์ดาวน์โหลด Minecraft ทางการสำหรับ Rust
++Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	ไฟล์ Minecraft ที่ดาวน์โหลดมาเพื่อเตรียมเกม เมื่อเตรียมเกมเสร็จแล้วเอนจินไม่ต้องใช้อีก หากต้องเตรียมใหม่ (เช่นเวอร์ชันใหม่) จะดาวน์โหลดอีกครั้ง
++Game belum selesai disiapkan, berkas ini masih dibutuhkan.	เกมยังเตรียมไม่เสร็จ ไฟล์เหล่านี้ยังจำเป็นอยู่
++Sisa penyiapan game Rust	ไฟล์ตกค้างจากการเตรียมเกม Rust
++Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Java ชั่วคราว ไฟล์ทำงาน และข้อมูลสำรองรีซอร์สก่อนหน้า การเตรียมเกมที่ถูกขัดจังหวะจะทิ้งไฟล์เหล่านี้ไว้ และจะสร้างใหม่หากต้องเตรียมเกมอีกครั้ง
++Pustaka hasil Compile (mod native)	ไลบรารีที่คอมไพล์แล้ว (ม็อดเนทีฟ)
++Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	ไลบรารีของเอนจินที่สร้างจาก Compile รวมถึงส่วนที่เหลือจากเอนจินเก่า หลังลบแล้วเอนจินจะใช้ไลบรารีที่มากับแอป ม็อดที่เคยคอมไพล์ไว้ต้องคอมไพล์ใหม่
++Log dan laporan Rust	บันทึกและรายงานของ Rust
++Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	บันทึกเกม รายงานการแครช และรายงานประสิทธิภาพ ไม่กระทบกับเกม ลบได้หากไม่ต้องส่งเป็นหลักฐาน
++Cache Rust	แคชของ Rust
++Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	ไฟล์ดาวน์โหลดชั่วคราวของตัวค้นหาม็อด กล่องนำเข้า และแคชเนื้อหา สร้างใหม่อัตโนมัติเมื่อจำเป็น
++Versi Minecraft tanpa instance	เวอร์ชัน Minecraft ที่ไม่มีอินสแตนซ์
++Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	ไฟล์ jar และข้อมูลของเวอร์ชัน Minecraft ที่ไม่มีอินสแตนซ์ไหนใช้ จะดาวน์โหลดอีกครั้งหากมีอินสแตนซ์มาใช้ภายหลัง
++Aset game tanpa instance	แอสเซตเกมที่ไม่มีอินสแตนซ์
++Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	เสียง ภาษา และเท็กซ์เจอร์ที่ใช้ร่วมกัน ซึ่งจำเป็นเฉพาะเวอร์ชันที่ไม่มีอินสแตนซ์แล้ว จะดาวน์โหลดอีกครั้งเมื่อจำเป็น
++Cache aplikasi	แคชของแอป
++Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	ไฟล์ชั่วคราว: รูปม็อด ไฟล์อัปเดตที่ดาวน์โหลด สำเนาม็อดแพ็ก สร้างใหม่อัตโนมัติ
++Game Minecraft yang sudah disiapkan (dipakai game)	เกม Minecraft ที่เตรียมแล้ว (ใช้โดยเกม)
++Resource pack	รีซอร์สแพ็ก
++Shader	เชเดอร์
++Profil game	โปรไฟล์เกม
++Akun mesin	บัญชีของเอนจิน
++Unduhan resmi Minecraft	ไฟล์ดาวน์โหลด Minecraft ทางการ
++Sisa penyiapan game	ไฟล์ตกค้างจากการเตรียมเกม
++Pustaka hasil Compile	ไลบรารีที่คอมไพล์แล้ว
++Log dan laporan	บันทึกและรายงาน
++Cache penelusur mod	แคชของตัวค้นหาม็อด
++Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	สำเนาเก่าที่เอนจินย้ายไว้ (ตรวจสอบก่อนลบ)
++Instance (dunia dan mod)	อินสแตนซ์ (โลกและม็อด)
++Library game	ไลบรารีเกม
++Aset game	แอสเซตเกม
++Java (runtime)	Java (รันไทม์)
++Skin	สกิน
++Jubah	ผ้าคลุม
+diff --git a/app/src/main/assets/lang/vi/kelola-ruang.tsv b/app/src/main/assets/lang/vi/kelola-ruang.tsv
+new file mode 100644
+index 0000000..6a53edc
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/kelola-ruang.tsv
+@@ -0,0 +1,59 @@
++# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++Kelola ruang	Quản lý dung lượng
++Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Xem thứ gì đang chiếm bộ nhớ và xóa phần dư không còn dùng: engine Rust cũ, tệp tải về và tệp chuẩn bị game còn sót, phiên bản và tài nguyên không có instance, cùng bộ nhớ đệm. Thế giới và mod sẽ không bị xóa.
++Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Dữ liệu ứng dụng không còn dùng. Thế giới, mod, tài khoản và cài đặt của bạn không bao giờ nằm trong danh sách xóa.
++Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	Hiện không tính được dung lượng dữ liệu. Hãy thử lại sau.
++Menghitung ukuran data...	Đang tính dung lượng dữ liệu...
++Total data aplikasi	Tổng dữ liệu ứng dụng
++Game atau pemasangan sedang berjalan. Tutup dulu.	Game hoặc quá trình cài đặt đang chạy. Hãy đóng trước.
++Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	Không còn gì để dọn. Dữ liệu của bạn đã gọn gàng.
++Game Java	Game Java
++Cache	Bộ nhớ đệm
++Rincian isi folder (hanya untuk dilihat)	Nội dung thư mục (chỉ để xem)
++Data mesin Rust	Dữ liệu engine Rust
++Data Amber	Dữ liệu Amber
++Folder aplikasi	Thư mục ứng dụng
++Hapus data ini?	Xóa dữ liệu này?
++Ruang yang akan kosong	Dung lượng sẽ được giải phóng
++Yang ikut terhapus	Sẽ bị xóa cùng
++Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	Không thể hoàn tác việc xóa. Thế giới, mod và tài khoản sẽ không bị xóa.
++Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	Hiện không thể xóa. Hãy đóng game rồi thử lại.
++Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	Một số mục không xóa được. Dung lượng đã giải phóng: {0}
++Ruang dibebaskan: {0}	Dung lượng đã giải phóng: {0}
++Mesin Rust lama (Horizon)	Engine Rust cũ (Horizon)
++Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	Dữ liệu engine Horizon từ phiên bản Amber cũ hơn. Thế giới, resource pack, shader và mod trong đó đã được sao chép sang Rust; bản gốc không bao giờ tự động bị xóa.
++Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	Nội dung chưa được sao chép sang Rust. Hãy mở Rust một lần, việc sao chép sẽ tự chạy.
++Unduhan resmi Minecraft untuk Rust	Tệp Minecraft chính thức đã tải cho Rust
++Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	Các tệp Minecraft đã tải để chuẩn bị game. Sau khi game được chuẩn bị xong, engine không cần chúng nữa. Nếu cần chuẩn bị lại (ví dụ phiên bản mới), chúng sẽ được tải lại.
++Game belum selesai disiapkan, berkas ini masih dibutuhkan.	Game chưa chuẩn bị xong, các tệp này vẫn cần dùng.
++Sisa penyiapan game Rust	Tệp còn sót từ việc chuẩn bị game Rust
++Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	Java tạm, tệp làm việc và bản sao lưu tài nguyên trước đó. Việc chuẩn bị bị gián đoạn sẽ để lại chúng. Chúng được tạo lại khi game cần chuẩn bị lại.
++Pustaka hasil Compile (mod native)	Thư viện đã Compile (mod native)
++Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	Thư viện engine do Compile tạo ra, gồm cả phần còn sót từ engine cũ. Sau khi xóa, engine dùng thư viện đi kèm ứng dụng; các mod đã Compile cần được Compile lại.
++Log dan laporan Rust	Log và báo cáo của Rust
++Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	Log game, báo cáo crash và báo cáo hiệu năng. Không ảnh hưởng đến game; hãy xóa nếu bạn không cần gửi làm bằng chứng.
++Cache Rust	Bộ nhớ đệm Rust
++Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	Tệp tải tạm của trình duyệt mod, hộp nhập và bộ nhớ đệm nội dung. Được tạo lại tự động khi cần.
++Versi Minecraft tanpa instance	Phiên bản Minecraft không có instance
++Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	Jar và dữ liệu của các phiên bản Minecraft không instance nào dùng. Sẽ được tải lại nếu sau này có instance dùng đến.
++Aset game tanpa instance	Tài nguyên game không có instance
++Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	Âm thanh, ngôn ngữ và texture dùng chung chỉ cần cho các phiên bản không còn instance. Sẽ được tải lại khi cần.
++Cache aplikasi	Bộ nhớ đệm ứng dụng
++Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	Tệp tạm: ảnh mod, tệp cập nhật đã tải, bản sao modpack. Được tạo lại tự động.
++Game Minecraft yang sudah disiapkan (dipakai game)	Game Minecraft đã chuẩn bị (game đang dùng)
++Resource pack	Resource pack
++Shader	Shader
++Profil game	Hồ sơ game
++Akun mesin	Tài khoản engine
++Unduhan resmi Minecraft	Tệp Minecraft chính thức
++Sisa penyiapan game	Tệp còn sót từ việc chuẩn bị game
++Pustaka hasil Compile	Thư viện đã Compile
++Log dan laporan	Log và báo cáo
++Cache penelusur mod	Bộ nhớ đệm trình duyệt mod
++Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	Bản sao cũ do engine di chuyển (kiểm tra trước khi xóa)
++Instance (dunia dan mod)	Instance (thế giới và mod)
++Library game	Thư viện game
++Aset game	Tài nguyên game
++Java (runtime)	Java (runtime)
++Skin	Skin
++Jubah	Áo choàng
+diff --git a/app/src/main/assets/lang/zh/kelola-ruang.tsv b/app/src/main/assets/lang/zh/kelola-ruang.tsv
+new file mode 100644
+index 0000000..5c02476
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/kelola-ruang.tsv
+@@ -0,0 +1,59 @@
++# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++Kelola ruang	管理存储空间
++Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	查看是什么占满了存储空间，并删除不再使用的残留：旧的 Rust 引擎、残留的下载和游戏准备文件、没有实例的版本和资源，以及缓存。世界和模组不会被删除。
++Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	不再使用的应用数据。你的世界、模组、账号和设置永远不会出现在删除列表中。
++Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.	目前无法计算数据大小，请稍后再试。
++Menghitung ukuran data...	正在计算数据大小...
++Total data aplikasi	应用数据总量
++Game atau pemasangan sedang berjalan. Tutup dulu.	游戏或安装正在运行，请先关闭。
++Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.	没有可清理的残留，你的数据很整洁。
++Game Java	Java 游戏
++Cache	缓存
++Rincian isi folder (hanya untuk dilihat)	文件夹内容（仅供查看）
++Data mesin Rust	Rust 引擎数据
++Data Amber	Amber 数据
++Folder aplikasi	应用文件夹
++Hapus data ini?	删除这些数据？
++Ruang yang akan kosong	将释放的空间
++Yang ikut terhapus	同时会被删除
++Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.	删除后无法撤销。世界、模组和账号不会被删除。
++Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi.	现在无法删除。请先关闭游戏后再试。
++Sebagian tidak bisa dihapus. Ruang dibebaskan: {0}	部分内容无法删除。已释放空间：{0}
++Ruang dibebaskan: {0}	已释放空间：{0}
++Mesin Rust lama (Horizon)	旧版 Rust 引擎（Horizon）
++Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.	来自旧版 Amber 的 Horizon 引擎数据。其中的世界、资源包、光影和模组已复制到 Rust；原件不会被自动删除。
++Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis.	其内容尚未复制到 Rust。请先打开一次 Rust，复制会自动进行。
++Unduhan resmi Minecraft untuk Rust	Rust 使用的 Minecraft 官方下载文件
++Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.	为准备游戏而下载的 Minecraft 文件。游戏准备完成后，引擎不再需要它们。以后如需重新准备（例如新版本），会再次下载。
++Game belum selesai disiapkan, berkas ini masih dibutuhkan.	游戏尚未准备完成，仍需要这些文件。
++Sisa penyiapan game Rust	Rust 游戏准备残留
++Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.	临时 Java、工作文件和上一份资源备份。准备被中断时会留下它们；游戏需要重新准备时会再次生成。
++Pustaka hasil Compile (mod native)	编译生成的库（原生模组）
++Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.	由 Compile 生成的引擎库，包括旧引擎的残留。删除后引擎会使用应用自带的库；已编译的模组需要重新编译。
++Log dan laporan Rust	Rust 日志和报告
++Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu dikirim sebagai bukti.	游戏日志、崩溃报告和性能报告。不影响游戏；如果不需要作为凭证发送，可以删除。
++Cache Rust	Rust 缓存
++Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.	模组浏览器的临时下载、导入收件箱和内容缓存。需要时会自动重新生成。
++Versi Minecraft tanpa instance	没有实例的 Minecraft 版本
++Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada instance yang memakainya.	没有任何实例使用的 Minecraft 版本的 jar 和数据。以后有实例用到时会再次下载。
++Aset game tanpa instance	没有实例的游戏资源
++Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. Diunduh lagi saat dibutuhkan.	仅被已没有实例的版本所需的共享声音、语言和纹理。需要时会再次下载。
++Cache aplikasi	应用缓存
++Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.	临时文件：模组图片、更新下载、整合包副本。会自动重新生成。
++Game Minecraft yang sudah disiapkan (dipakai game)	已准备好的 Minecraft 游戏（游戏正在使用）
++Resource pack	资源包
++Shader	光影
++Profil game	游戏档案
++Akun mesin	引擎账号
++Unduhan resmi Minecraft	Minecraft 官方下载文件
++Sisa penyiapan game	游戏准备残留
++Pustaka hasil Compile	编译生成的库
++Log dan laporan	日志和报告
++Cache penelusur mod	模组浏览器缓存
++Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)	引擎移走的旧副本（删除前请先检查）
++Instance (dunia dan mod)	实例（世界和模组）
++Library game	游戏库
++Aset game	游戏资源
++Java (runtime)	Java（运行时）
++Skin	皮肤
++Jubah	披风
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/storage/SpaceCleaner.kt b/app/src/main/java/com/israadev/nuxlauncher/core/storage/SpaceCleaner.kt
+new file mode 100644
+index 0000000..4808ef7
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/storage/SpaceCleaner.kt
+@@ -0,0 +1,446 @@
++package com.israadev.nuxlauncher.core.storage
++
++import com.google.gson.JsonObject
++import com.google.gson.JsonParser
++import java.io.File
++import java.nio.file.Files
++
++/**
++ * Mencari data aplikasi yang tidak lagi dipakai dan menghapusnya atas perintah pemain (Pengaturan > Tentang >
++ * Penyimpanan data > Kelola ruang). Tanpa ketergantungan Android, jadi bisa diuji di JVM; yang mengumpulkan folder dan
++ * daftar instance ada di [SpaceScanner].
++ *
++ * Aturan keselamatannya:
++ *  - Hanya nama yang dikenal yang pernah masuk daftar hapus (tabel di bawah). Folder yang tidak dikenal hanya
++ *    DITAMPILKAN ukurannya di rincian, tidak pernah ditawarkan untuk dihapus.
++ *  - Dunia, mod, resource pack, shader, akun, profil, dan pengaturan tidak pernah masuk daftar hapus.
++ *  - [delete] memeriksa ulang setiap jalur (harus di dalam folder milik aplikasi, bukan folder yang dilindungi) dan
++ *    memakai [StorageMigration.deleteTree], yang tidak mengikuti symlink.
++ *  - Semua tombol hapus mati selama game, mesin, atau pemasangan berjalan ([Env.busy]).
++ *  - Pada keraguan (berkas versi tidak terbaca, indeks aset rusak) bagian itu tidak ditawarkan.
++ */
++object SpaceCleaner {
++
++    enum class Group { RUST, JAVA, CACHE }
++
++    /** Satu kelompok sisa yang bisa dihapus bersama. */
++    class Item(
++        val id: String,
++        val group: Group,
++        val title: String,
++        val desc: String,
++        /** Jalur yang akan dihapus; semuanya ada saat dipindai. */
++        val paths: List<File>,
++        val bytes: Long,
++        /** Alasan tombol Hapus mati, atau null bila boleh dihapus. */
++        val blocked: String?,
++        /** Nama yang ikut terhapus (maksimal [MAX_NAMES]), untuk ditampilkan di konfirmasi. */
++        val names: List<String> = emptyList()
++    )
++
++    /** Satu baris rincian isi folder: hanya untuk dilihat. */
++    class Folder(val name: String, val label: String?, val bytes: Long)
++
++    class Report(
++        val items: List<Item>,
++        /** Isi folder data mesin Rust (files/starling). */
++        val rust: List<Folder>,
++        /** Isi folder data Amber (instance, versi, library, aset). */
++        val data: List<Folder>,
++        /** Isi folder files aplikasi. */
++        val app: List<Folder>,
++        val totalBytes: Long,
++        val busy: Boolean
++    )
++
++    /** Hasil penghapusan. [refused] true bila item dikunci atau jalurnya ditolak pemeriksaan. */
++    class Outcome(val freedBytes: Long, val failedPaths: Int, val refused: Boolean)
++
++    class Env(
++        /** Folder data mesin Rust: files/starling. */
++        val rustHome: File,
++        /** Folder data mesin Horizon lama: files/horizon. */
++        val oldHorizon: File,
++        /** Folder data Amber (instances/, versions/, libraries/, assets/). */
++        val dataRoot: File,
++        /** Folder files aplikasi. */
++        val filesDir: File,
++        /** Folder cache aplikasi (internal dan eksternal). */
++        val cacheDirs: List<File>,
++        /** Versi Minecraft yang dipakai instance Java (bukan Rust). */
++        val javaMcVersions: Set<String>,
++        /** Game, mesin, atau pemasangan sedang berjalan. */
++        val busy: Boolean
++    )
++
++    const val BUSY_REASON = "Game atau pemasangan sedang berjalan. Tutup dulu."
++
++    /** Berkas hasil olahan yang menandakan game Rust sudah selesai disiapkan (sama dengan StarlingEngine). */
++    private const val PREPARED = "resources/assets/minecraft/sounds.json"
++
++    /** Penanda HorizonImport: dunia dan mod Horizon lama sudah disalin ke Rust. */
++    private const val HORIZON_COPIED = "amber-horizon-copied"
++
++    /** Isi folder data Rust yang tidak boleh dihapus lewat fitur ini, apa pun yang terjadi. */
++    private val PROTECTED_RUST = setOf(
++        "saves", "resources", "accounts", "profiles", "mods", "resourcepacks", "shaderpacks", "screenshots",
++        "options.txt", "servers.dat", "android-launcher.json"
++    )
++
++    private const val MIN_BYTES = 512L * 1024L
++    private const val MIN_FOLDER_BYTES = 1024L * 1024L
++    private const val MAX_FOLDERS = 8
++    const val MAX_NAMES = 12
++    private const val MAX_JSON_BYTES = 8L * 1024L * 1024L
++
++    private val RUST_LABELS = mapOf(
++        "resources" to "Game Minecraft yang sudah disiapkan (dipakai game)",
++        "saves" to "Dunia",
++        "mods" to "Mod",
++        "resourcepacks" to "Resource pack",
++        "shaderpacks" to "Shader",
++        "screenshots" to "Tangkapan layar",
++        "profiles" to "Profil game",
++        "accounts" to "Akun mesin",
++        "minecraft" to "Unduhan resmi Minecraft",
++        "minecraft.dropped" to "Unduhan resmi Minecraft",
++        "preparer" to "Sisa penyiapan game",
++        "native" to "Pustaka hasil Compile",
++        "logs" to "Log dan laporan",
++        "crash-reports" to "Log dan laporan",
++        "performance" to "Log dan laporan",
++        "mod-browser" to "Cache penelusur mod",
++        "moved-to-shared" to "Salinan lama yang dipindahkan mesin (periksa dulu sebelum menghapus)"
++    )
++
++    private val DATA_LABELS = mapOf(
++        "instances" to "Instance (dunia dan mod)",
++        "versions" to "Versi Minecraft",
++        "libraries" to "Library game",
++        "assets" to "Aset game"
++    )
++
++    private val APP_LABELS = mapOf(
++        "starling" to "Data mesin Rust",
++        "horizon" to "Mesin Rust lama (Horizon)",
++        "runtimes" to "Java (runtime)",
++        "home_bg" to "Latar Beranda",
++        "skins" to "Skin",
++        "capes" to "Jubah"
++    )
++
++    // ------------------------------------------------------------------------------------------ pemindaian
++
++    /** Null bila [isCancelled] membatalkan di tengah jalan. */
++    fun scan(env: Env, isCancelled: () -> Boolean = { false }): Report? {
++        val s = Scanner(env, isCancelled)
++        val items = ArrayList<Item>()
++        s.rustItems(items)
++        s.javaItems(items)
++        s.cacheItem(items)
++
++        val rustSizes = s.childSizes(env.rustHome)
++        val rustTotal = rustSizes.sumOf { it.second }
++        val dataSizes = s.childSizes(env.dataRoot)
++        val appSizes = s.childSizes(env.filesDir, canon(env.rustHome), rustTotal)
++        var total = appSizes.sumOf { it.second }
++        if (!isInside(env.dataRoot, env.filesDir)) total += dataSizes.sumOf { it.second }
++        for (dir in env.cacheDirs) total += s.size(dir)
++        if (s.stopped) return null
++
++        return Report(
++            items = items,
++            rust = folders(rustSizes, RUST_LABELS),
++            data = folders(dataSizes, DATA_LABELS),
++            app = folders(appSizes, APP_LABELS),
++            totalBytes = total,
++            busy = env.busy
++        )
++    }
++
++    private fun folders(sizes: List<Pair<File, Long>>, labels: Map<String, String>): List<Folder> =
++        sizes.filter { it.second >= MIN_FOLDER_BYTES }
++            .sortedByDescending { it.second }
++            .take(MAX_FOLDERS)
++            .map { Folder(it.first.name, labels[it.first.name], it.second) }
++
++    private class Scanner(val env: Env, val isCancelled: () -> Boolean) {
++        var stopped = false
++
++        /** Ukuran berkas atau folder (symlink dihitung 0 dan tidak diikuti). */
++        fun size(f: File): Long {
++            if (stopped) return 0L
++            if (isSymlink(f)) return 0L
++            if (f.isFile) return f.length()
++            val n = StorageMigration.measure(f, isCancelled)
++            if (n == null) {
++                stopped = true
++                return 0L
++            }
++            return n
++        }
++
++        /** Isi langsung [dir] beserta ukurannya. Untuk [knownDir] dipakai [knownBytes] yang sudah dihitung. */
++        fun childSizes(dir: File, knownDir: File? = null, knownBytes: Long = 0L): List<Pair<File, Long>> {
++            val kids = dir.listFiles() ?: return emptyList()
++            return kids.map { k ->
++                if (knownDir != null && canon(k) == knownDir) k to knownBytes else k to size(k)
++            }
++        }
++
++        private fun exists(f: File) = f.exists() || isSymlink(f)
++
++        /** Item bila ada jalur yang ada dan cukup besar; selain itu null. */
++        fun make(
++            id: String,
++            group: Group,
++            title: String,
++            desc: String,
++            paths: List<File>,
++            blocked: String?,
++            names: List<String> = emptyList()
++        ): Item? {
++            val present = paths.filter { exists(it) }
++            if (present.isEmpty()) return null
++            val bytes = present.sumOf { size(it) }
++            if (stopped || bytes < MIN_BYTES) return null
++            return Item(id, group, title, desc, present, bytes, if (env.busy) BUSY_REASON else blocked, names)
++        }
++
++        fun rustItems(out: MutableList<Item>) {
++            val home = env.rustHome
++            val prepared = File(home, PREPARED).isFile
++
++            if (env.oldHorizon.isDirectory) {
++                val copied = File(home, HORIZON_COPIED).exists()
++                make(
++                    "rust-old", Group.RUST, "Mesin Rust lama (Horizon)",
++                    "Data mesin Horizon dari versi Amber yang lebih lama. Dunia, resource pack, shader, dan mod di " +
++                        "dalamnya sudah disalin ke Rust; aslinya tidak pernah dihapus otomatis.",
++                    listOf(env.oldHorizon),
++                    if (copied) null else "Isinya belum disalin ke Rust. Buka Rust sekali dulu, penyalinan berjalan otomatis."
++                )?.let(out::add)
++            }
++
++            if (!home.isDirectory) return
++
++            make(
++                "rust-official", Group.RUST, "Unduhan resmi Minecraft untuk Rust",
++                "Berkas Minecraft yang diunduh untuk menyiapkan game. Setelah game disiapkan, mesin tidak " +
++                    "membutuhkannya lagi. Bila nanti perlu disiapkan ulang (mis. versi baru), berkasnya diunduh lagi.",
++                listOf(File(home, "minecraft"), File(home, "minecraft.dropped")),
++                if (prepared) null else "Game belum selesai disiapkan, berkas ini masih dibutuhkan."
++            )?.let(out::add)
++
++            val prep = ArrayList<File>()
++            prep += File(home, "preparer")
++            if (prepared && File(home, "resources").isDirectory) prep += File(home, ".resources.starling-previous")
++            make(
++                "rust-prep", Group.RUST, "Sisa penyiapan game Rust",
++                "Java sementara, berkas kerja, dan cadangan resource sebelumnya. Penyiapan yang terputus " +
++                    "meninggalkannya. Dibuat lagi bila game perlu disiapkan ulang.",
++                prep, null
++            )?.let(out::add)
++
++            val native = File(home, "native")
++            val builds = native.listFiles { x -> x.isDirectory && !isSymlink(x) }.orEmpty().toList()
++            if (builds.isNotEmpty()) {
++                make(
++                    "rust-native", Group.RUST, "Pustaka hasil Compile (mod native)",
++                    "Pustaka mesin hasil Compile, termasuk sisa dari mesin lama. Setelah dihapus, mesin memakai " +
++                        "pustaka bawaan aplikasi; mod yang sudah di-Compile perlu di-Compile lagi.",
++                    builds + File(native, "current"), null,
++                    builds.map { it.name }.sorted().take(MAX_NAMES)
++                )?.let(out::add)
++            }
++
++            make(
++                "rust-logs", Group.RUST, "Log dan laporan Rust",
++                "Log game, laporan crash, dan laporan performa. Tidak memengaruhi game; hapus bila tidak perlu " +
++                    "dikirim sebagai bukti.",
++                listOf(File(home, "logs"), File(home, "crash-reports"), File(home, "launcher/logs"), File(home, "performance")),
++                null
++            )?.let(out::add)
++
++            make(
++                "rust-cache", Group.RUST, "Cache Rust",
++                "Unduhan sementara penelusur mod, kotak impor, dan cache konten. Dibuat lagi otomatis saat dibutuhkan.",
++                listOf(File(home, "mod-browser"), File(home, "import-inbox"), File(home, "tmp"), File(home, ".sunrise-cache")),
++                null
++            )?.let(out::add)
++        }
++
++        fun javaItems(out: MutableList<Item>) {
++            versionsItem()?.let(out::add)
++            assetsItem()?.let(out::add)
++        }
++
++        private fun versionUsed(name: String): Boolean =
++            env.javaMcVersions.any { it.isNotEmpty() && (name == it || name.contains(it)) }
++
++        private fun versionsItem(): Item? {
++            val dir = File(env.dataRoot, "versions")
++            val unused = dir.listFiles { x -> x.isDirectory && !isSymlink(x) && !versionUsed(x.name) }
++                .orEmpty().sortedBy { it.name }
++            if (unused.isEmpty()) return null
++            return make(
++                "java-versions", Group.JAVA, "Versi Minecraft tanpa instance",
++                "Jar dan data versi Minecraft yang tidak dipakai instance mana pun. Diunduh lagi bila nanti ada " +
++                    "instance yang memakainya.",
++                unused, null, unused.map { it.name }.take(MAX_NAMES)
++            )
++        }
++
++        /**
++         * Aset (suara, bahasa, tekstur) yang hanya dibutuhkan versi tanpa instance. Yang dipertahankan adalah semua
++         * objek yang tercantum di indeks aset versi yang masih dipakai. Bila berkas versi yang dipakai ada tetapi
++         * tidak terbaca, tidak ada yang ditawarkan: lebih baik kurang menghapus daripada menghapus yang dipakai.
++         */
++        private fun assetsItem(): Item? {
++            val assets = File(env.dataRoot, "assets")
++            val indexes = File(assets, "indexes")
++            val objects = File(assets, "objects")
++            if (!indexes.isDirectory && !objects.isDirectory) return null
++
++            val neededIds = HashSet<String>()
++            for (v in env.javaMcVersions) {
++                if (v.isEmpty() || v.contains('/') || v.contains('\\') || v == "." || v == "..") continue
++                val json = File(env.dataRoot, "versions/$v/$v.json")
++                if (!json.isFile) continue // belum diunduh: belum ada aset yang harus dijaga
++                val obj = readJson(json) ?: return null
++                val id = assetIndexId(obj) ?: return null
++                neededIds += id
++            }
++
++            val keep = HashSet<String>()
++            for (id in neededIds) {
++                val file = File(indexes, "$id.json")
++                if (!file.isFile) continue // indeksnya belum diunduh: belum ada objek yang harus dijaga
++                val obj = readJson(file) ?: return null
++                val objs = obj.getAsJsonObject("objects") ?: return null
++                for ((_, entry) in objs.entrySet()) {
++                    val hash = (entry as? JsonObject)?.get("hash")?.takeIf { it.isJsonPrimitive }?.asString ?: continue
++                    keep += hash
++                }
++            }
++
++            val doomed = ArrayList<File>()
++            val names = ArrayList<String>()
++            for (f in indexes.listFiles { x -> x.isFile && x.name.endsWith(".json") }.orEmpty().sortedBy { it.name }) {
++                if (f.name.removeSuffix(".json") !in neededIds) {
++                    doomed += f
++                    names += f.name.removeSuffix(".json")
++                }
++            }
++            for (bucket in objects.listFiles { x -> x.isDirectory && !isSymlink(x) }.orEmpty()) {
++                if (stopped || isCancelled()) {
++                    stopped = true
++                    return null
++                }
++                for (f in bucket.listFiles { x -> x.isFile && !isSymlink(x) }.orEmpty()) {
++                    if (f.name !in keep) doomed += f
++                }
++            }
++            if (doomed.isEmpty()) return null
++            val bytes = doomed.sumOf { it.length() }
++            if (bytes < MIN_BYTES) return null
++            return Item(
++                "java-assets", Group.JAVA, "Aset game tanpa instance",
++                "Suara, bahasa, dan tekstur bersama yang hanya dibutuhkan versi yang sudah tidak punya instance. " +
++                    "Diunduh lagi saat dibutuhkan.",
++                doomed, bytes, if (env.busy) BUSY_REASON else null, names.take(MAX_NAMES)
++            )
++        }
++
++        fun cacheItem(out: MutableList<Item>) {
++            val kids = env.cacheDirs.flatMap { it.listFiles().orEmpty().toList() }
++            make(
++                "cache", Group.CACHE, "Cache aplikasi",
++                "Berkas sementara: gambar mod, unduhan pembaruan, salinan modpack. Dibuat lagi otomatis.",
++                kids, null
++            )?.let(out::add)
++        }
++    }
++
++    private fun readJson(file: File): JsonObject? = try {
++        if (file.length() > MAX_JSON_BYTES) {
++            null
++        } else {
++            JsonParser.parseString(file.readText()).takeIf { it.isJsonObject }?.asJsonObject
++        }
++    } catch (_: Exception) {
++        null
++    }
++
++    /** Id indeks aset dari berkas versi: `assetIndex.id`, atau `assets` pada berkas yang lebih tua. */
++    internal fun assetIndexId(version: JsonObject): String? {
++        val raw = version.getAsJsonObject("assetIndex")?.get("id")?.takeIf { it.isJsonPrimitive }?.asString
++            ?: version.get("assets")?.takeIf { it.isJsonPrimitive }?.asString
++        // Dipakai sebagai nama berkas: satu nama biasa saja
++        return raw?.takeIf { it.isNotEmpty() && it.length <= 64 && it.all { c -> c.isLetterOrDigit() || c == '.' || c == '-' || c == '_' } && it != "." && it != ".." }
++    }
++
++    // ------------------------------------------------------------------------------------------ penghapusan
++
++    /**
++     * Menghapus [item]. Memeriksa lagi keadaan terbaru ([env] dibuat ulang oleh pemanggil tepat sebelum ini):
++     * item yang dikunci atau jalur yang ditolak tidak disentuh.
++     */
++    fun delete(item: Item, env: Env): Outcome {
++        if (env.busy || item.blocked != null) return Outcome(0L, 0, true)
++        var freed = 0L
++        var failed = 0
++        var refused = false
++        for (p in item.paths) {
++            if (!allowed(p, env)) {
++                refused = true
++                continue
++            }
++            val before = pathBytes(p)
++            if (StorageMigration.deleteTree(p)) freed += before else failed++
++        }
++        return Outcome(freed, failed, refused)
++    }
++
++    private fun pathBytes(p: File): Long = when {
++        isSymlink(p) -> 0L
++        p.isFile -> p.length()
++        else -> StorageMigration.measure(p) ?: 0L
++    }
++
++    /** Jalur boleh dihapus: di dalam folder milik aplikasi dan bukan folder yang dilindungi. */
++    internal fun allowed(p: File, env: Env): Boolean {
++        val c = canon(p) ?: return false
++        if (c.name.isEmpty()) return false
++        val horizon = canon(env.oldHorizon)
++        if (horizon != null && c == horizon) return true
++        val rust = canon(env.rustHome)
++        if (rust != null && c.parentFile == rust && c.name in PROTECTED_RUST) return false
++        val roots = listOf(env.rustHome, File(env.dataRoot, "versions"), File(env.dataRoot, "assets")) + env.cacheDirs
++        return roots.any { r ->
++            val rc = canon(r)
++            rc != null && c.path.startsWith(rc.path + File.separator)
++        }
++    }
++
++    /** Jalur mutlak dengan induk yang sudah dibereskan; bagian terakhir tidak diikuti bila symlink. */
++    private fun canon(f: File): File? = try {
++        val abs = f.absoluteFile
++        val parent = abs.parentFile?.canonicalFile
++        if (parent == null) null else File(parent, abs.name)
++    } catch (_: Exception) {
++        null
++    }
++
++    private fun isInside(child: File, parent: File): Boolean {
++        val c = canon(child) ?: return false
++        val p = canon(parent) ?: return false
++        return c.path == p.path || c.path.startsWith(p.path + File.separator)
++    }
++
++    private fun isSymlink(f: File): Boolean = try {
++        Files.isSymbolicLink(f.toPath())
++    } catch (_: Throwable) {
++        false
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/storage/SpaceScanner.kt b/app/src/main/java/com/israadev/nuxlauncher/core/storage/SpaceScanner.kt
+new file mode 100644
+index 0000000..3aaeeb1
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/storage/SpaceScanner.kt
+@@ -0,0 +1,57 @@
++package com.israadev.nuxlauncher.core.storage
++
++import android.content.Context
++import com.israadev.nuxlauncher.core.crash.LauncherLog
++import com.israadev.nuxlauncher.core.horizon.StarlingEngine
++import com.israadev.nuxlauncher.core.instance.InstanceManager
++import java.io.File
++
++/**
++ * Jembatan Android untuk [SpaceCleaner]: mengumpulkan folder milik aplikasi, daftar instance, dan apakah game sedang
++ * berjalan. Semua aturannya ada di [SpaceCleaner]. Panggil dari thread latar (membaca dan menghapus banyak berkas).
++ */
++object SpaceScanner {
++    private const val TAG = "KelolaRuang"
++
++    /** Keadaan terbaru; dibuat ulang tiap pindai dan tiap hapus supaya status "sibuk" tidak basi. */
++    private fun env(context: Context): SpaceCleaner.Env {
++        val app = context.applicationContext ?: context
++        // Instance Rust tidak memakai versions/ dan assets/ milik Amber (mesin menyimpan berkasnya sendiri)
++        val versions = InstanceManager.instances.value
++            .filter { !StarlingEngine.isEngine(it.loader) }
++            .map { it.mcVersion.trim() }
++            .filter { it.isNotEmpty() }
++            .toSet()
++        return SpaceCleaner.Env(
++            rustHome = StarlingEngine.engineHome(app),
++            oldHorizon = File(app.filesDir, "horizon"),
++            dataRoot = DataLocation.root(app),
++            filesDir = app.filesDir,
++            cacheDirs = listOfNotNull(app.cacheDir, app.externalCacheDir),
++            javaMcVersions = versions,
++            busy = InstanceManager.isBusy(app) || StarlingEngine.isProcessAlive(app)
++        )
++    }
++
++    fun scan(context: Context): SpaceCleaner.Report? =
++        try {
++            SpaceCleaner.scan(env(context))
++        } catch (e: Exception) {
++            LauncherLog.w(TAG, "Pemindaian ruang gagal: ${e.message}", e)
++            null
++        }
++
++    fun delete(context: Context, item: SpaceCleaner.Item): SpaceCleaner.Outcome {
++        val outcome = try {
++            SpaceCleaner.delete(item, env(context))
++        } catch (e: Exception) {
++            LauncherLog.w(TAG, "Penghapusan ${item.id} gagal: ${e.message}", e)
++            SpaceCleaner.Outcome(0L, item.paths.size, false)
++        }
++        LauncherLog.event(
++            TAG,
++            "Hapus ${item.id}: bebas ${StorageMigration.formatSize(outcome.freedBytes)}, gagal=${outcome.failedPaths}, ditolak=${outcome.refused}"
++        )
++        return outcome
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/StorageSettingsSection.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/StorageSettingsSection.kt
+index a42a3b1..bdd3bf0 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/StorageSettingsSection.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/StorageSettingsSection.kt
+@@ -3,15 +3,19 @@ package com.israadev.nuxlauncher.ui.components
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
++import androidx.compose.runtime.setValue
+ import androidx.compose.ui.platform.LocalContext
+ import com.israadev.nuxlauncher.core.storage.DataLocation
+ import com.israadev.nuxlauncher.core.storage.StorageMigrationRunner
++import com.israadev.nuxlauncher.ui.dialogs.AmberSpaceCleanup
+ 
+ /**
+  * Isi grup "Penyimpanan data" di Pengaturan: lokasi folder data sekarang, dan bagi pengguna lama
+  * (data masih di folder nuxlauncher) tombol untuk memindahkannya ke Android/data. Tombolnya membuka
+- * penjelasan untung-rugi yang sama dengan tawaran otomatis (lihat AmberStorageMigration).
++ * penjelasan untung-rugi yang sama dengan tawaran otomatis (lihat AmberStorageMigration). Untuk semua pengguna ada
++ * "Kelola ruang": melihat apa yang memenuhi penyimpanan dan menghapus sisa yang tidak terpakai (lihat AmberSpaceCleanup).
+  */
+ @Composable
+ fun StorageSettingsSection() {
+@@ -20,6 +24,7 @@ fun StorageSettingsSection() {
+     val epoch by StorageMigrationRunner.epoch.collectAsState()
+     val legacy = remember(epoch) { DataLocation.isLegacy(context) }
+     val path = remember(epoch) { DataLocation.root(context).absolutePath }
++    var showCleanup by remember { mutableStateOf(false) }
+ 
+     SettingRowText(
+         title = "Lokasi data",
+@@ -41,4 +46,13 @@ fun StorageSettingsSection() {
+                 "Data ikut terhapus bila aplikasi dihapus, jadi cadangkan dunia yang penting."
+         )
+     }
++    SettingDivider()
++    SettingActionRow(
++        title = "Kelola ruang",
++        desc = "Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan " +
++            "dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.",
++        actionLabel = "Buka",
++        onClick = { showCleanup = true }
++    )
++    if (showCleanup) AmberSpaceCleanup(onDismiss = { showCleanup = false })
+ }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberSpaceCleanup.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberSpaceCleanup.kt
+new file mode 100644
+index 0000000..1d89e56
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberSpaceCleanup.kt
+@@ -0,0 +1,398 @@
++package com.israadev.nuxlauncher.ui.dialogs
++
++import androidx.compose.foundation.layout.Column
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.fillMaxWidth
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.heightIn
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.foundation.verticalScroll
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableIntStateOf
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberCoroutineScope
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.platform.LocalConfiguration
++import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import com.israadev.nuxlauncher.core.storage.SpaceCleaner
++import com.israadev.nuxlauncher.core.storage.SpaceScanner
++import com.israadev.nuxlauncher.core.storage.StorageMigration
++import com.israadev.nuxlauncher.ui.components.AmberAlert
++import com.israadev.nuxlauncher.ui.components.AmberButton
++import com.israadev.nuxlauncher.ui.components.AmberButtonStyle
++import com.israadev.nuxlauncher.ui.components.AmberInfoBox
++import com.israadev.nuxlauncher.ui.components.AmberWaitBar
++import com.israadev.nuxlauncher.ui.i18n.Text
++import com.israadev.nuxlauncher.ui.i18n.Toast
++import com.israadev.nuxlauncher.ui.theme.Amber
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.launch
++import kotlinx.coroutines.withContext
++
++/**
++ * Pengaturan > Tentang > Penyimpanan data > Kelola ruang: memindai folder data, menampilkan ukurannya, dan menghapus
++ * sisa yang tidak terpakai per kelompok, dengan konfirmasi. Aturan apa yang boleh dihapus ada di [SpaceCleaner].
++ */
++@Composable
++fun AmberSpaceCleanup(onDismiss: () -> Unit) {
++    val context = LocalContext.current
++    val scope = rememberCoroutineScope()
++    var refresh by remember { mutableIntStateOf(0) }
++    var report by remember { mutableStateOf<SpaceCleaner.Report?>(null) }
++    var failed by remember { mutableStateOf(false) }
++    var confirm by remember { mutableStateOf<SpaceCleaner.Item?>(null) }
++    var working by remember { mutableStateOf(false) }
++    val maxBody = maxOf(160f, LocalConfiguration.current.screenHeightDp * 0.6f).dp
++
++    LaunchedEffect(refresh) {
++        report = null
++        failed = false
++        val scanned = withContext(Dispatchers.IO) { SpaceScanner.scan(context) }
++        report = scanned
++        failed = scanned == null
++    }
++
++    val delete: (SpaceCleaner.Item) -> Unit = { item ->
++        working = true
++        scope.launch {
++            val out = withContext(Dispatchers.IO) { SpaceScanner.delete(context, item) }
++            working = false
++            val freed = StorageMigration.formatSize(out.freedBytes)
++            val message = when {
++                out.refused && out.freedBytes == 0L -> "Tidak bisa dihapus sekarang. Tutup game dulu lalu coba lagi."
++                out.failedPaths > 0 || out.refused -> "Sebagian tidak bisa dihapus. Ruang dibebaskan: $freed"
++                else -> "Ruang dibebaskan: $freed"
++            }
++            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
++            refresh++
++        }
++    }
++
++    AmberAlert(
++        onDismissRequest = { if (!working) onDismiss() },
++        title = "Kelola ruang",
++        icon = "trash",
++        accent = Amber.Yellow,
++        actions = {
++            AmberButton(
++                text = "Tutup",
++                onClick = onDismiss,
++                modifier = Modifier.weight(1f),
++                style = AmberButtonStyle.Ghost,
++                enabled = !working
++            )
++        }
++    ) {
++        Column(
++            modifier = Modifier
++                .heightIn(max = maxBody)
++                .verticalScroll(rememberScrollState())
++        ) {
++            Text(
++                text = "Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.",
++                color = Amber.TextDim,
++                fontSize = 13.sp,
++                lineHeight = 19.sp
++            )
++            val current = report
++            when {
++                failed -> Text(
++                    text = "Ukuran data tidak bisa dihitung sekarang. Coba lagi nanti.",
++                    color = Amber.DangerSoft,
++                    fontSize = 13.sp,
++                    modifier = Modifier.padding(top = 12.dp)
++                )
++                current == null || working -> {
++                    Text(
++                        text = "Menghitung ukuran data...",
++                        color = Amber.Text,
++                        fontSize = 14.sp,
++                        modifier = Modifier.padding(top = 12.dp)
++                    )
++                    AmberWaitBar(
++                        modifier = Modifier
++                            .padding(top = 10.dp)
++                            .fillMaxWidth()
++                            .height(6.dp)
++                            .clip(RoundedCornerShape(3.dp)),
++                        color = Amber.Yellow,
++                        trackColor = Color.White.copy(alpha = 0.12f)
++                    )
++                }
++                else -> ReportBody(current, onDelete = { confirm = it })
++            }
++        }
++    }
++
++    val pending = confirm
++    if (pending != null) {
++        ConfirmDelete(
++            item = pending,
++            onCancel = { confirm = null },
++            onConfirm = {
++                confirm = null
++                delete(pending)
++            }
++        )
++    }
++}
++
++@Composable
++private fun ReportBody(report: SpaceCleaner.Report, onDelete: (SpaceCleaner.Item) -> Unit) {
++    Row(
++        modifier = Modifier
++            .fillMaxWidth()
++            .padding(top = 12.dp),
++        verticalAlignment = Alignment.CenterVertically
++    ) {
++        Text(
++            text = "Total data aplikasi",
++            color = Amber.Text,
++            fontSize = 14.sp,
++            fontWeight = FontWeight.SemiBold,
++            modifier = Modifier.weight(1f)
++        )
++        Text(
++            text = StorageMigration.formatSize(report.totalBytes),
++            color = Amber.Yellow,
++            fontSize = 14.sp,
++            fontWeight = FontWeight.Bold
++        )
++    }
++
++    if (report.busy) {
++        AmberInfoBox(modifier = Modifier.padding(top = 10.dp)) {
++            Text(
++                text = SpaceCleaner.BUSY_REASON,
++                color = Amber.DangerSoft,
++                fontSize = 13.sp,
++                lineHeight = 18.sp
++            )
++        }
++    }
++
++    if (report.items.isEmpty()) {
++        Text(
++            text = "Tidak ada sisa yang bisa dibersihkan. Datamu sudah rapi.",
++            color = Amber.TextDim,
++            fontSize = 13.sp,
++            lineHeight = 19.sp,
++            modifier = Modifier.padding(top = 12.dp)
++        )
++    }
++
++    val groups = listOf(
++        SpaceCleaner.Group.RUST to "Mesin Rust",
++        SpaceCleaner.Group.JAVA to "Game Java",
++        SpaceCleaner.Group.CACHE to "Cache"
++    )
++    for ((group, label) in groups) {
++        val items = report.items.filter { it.group == group }
++        if (items.isEmpty()) continue
++        SectionTitle(label)
++        for (item in items) ItemCard(item, onDelete)
++    }
++
++    if (report.rust.isNotEmpty() || report.data.isNotEmpty() || report.app.isNotEmpty()) {
++        SectionTitle("Rincian isi folder (hanya untuk dilihat)", topPadding = 20)
++        FolderList("Data mesin Rust", report.rust)
++        FolderList("Data Amber", report.data)
++        FolderList("Folder aplikasi", report.app)
++    }
++}
++
++@Composable
++private fun SectionTitle(text: String, topPadding: Int = 16) {
++    Text(
++        text = text,
++        color = Amber.Yellow,
++        fontSize = 12.sp,
++        fontWeight = FontWeight.Bold,
++        modifier = Modifier.padding(top = topPadding.dp)
++    )
++}
++
++@Composable
++private fun ItemCard(item: SpaceCleaner.Item, onDelete: (SpaceCleaner.Item) -> Unit) {
++    val reason = item.blocked
++    AmberInfoBox(modifier = Modifier.padding(top = 8.dp)) {
++        Row(verticalAlignment = Alignment.CenterVertically) {
++            Text(
++                text = item.title,
++                color = Amber.Text,
++                fontSize = 14.sp,
++                fontWeight = FontWeight.SemiBold,
++                modifier = Modifier.weight(1f)
++            )
++            Text(
++                text = StorageMigration.formatSize(item.bytes),
++                color = Amber.Yellow,
++                fontSize = 13.sp,
++                fontWeight = FontWeight.Bold,
++                modifier = Modifier.padding(start = 8.dp)
++            )
++        }
++        Text(
++            text = item.desc,
++            color = Amber.TextDim,
++            fontSize = 12.sp,
++            lineHeight = 17.sp,
++            modifier = Modifier.padding(top = 4.dp)
++        )
++        if (reason != null) {
++            Text(
++                text = reason,
++                color = Amber.DangerSoft,
++                fontSize = 12.sp,
++                lineHeight = 17.sp,
++                modifier = Modifier.padding(top = 6.dp)
++            )
++        }
++        AmberButton(
++            text = "Hapus",
++            onClick = { onDelete(item) },
++            modifier = Modifier
++                .fillMaxWidth()
++                .padding(top = 10.dp),
++            style = AmberButtonStyle.Danger,
++            enabled = reason == null,
++            height = 38.dp
++        )
++    }
++}
++
++@Composable
++private fun FolderList(title: String, folders: List<SpaceCleaner.Folder>) {
++    if (folders.isEmpty()) return
++    Text(
++        text = title,
++        color = Amber.Text,
++        fontSize = 13.sp,
++        fontWeight = FontWeight.SemiBold,
++        modifier = Modifier.padding(top = 12.dp)
++    )
++    for (folder in folders) {
++        Row(
++            modifier = Modifier
++                .fillMaxWidth()
++                .padding(top = 6.dp),
++            verticalAlignment = Alignment.Top
++        ) {
++            Column(modifier = Modifier.weight(1f)) {
++                Text(
++                    text = folder.label ?: folder.name,
++                    color = Amber.TextDim,
++                    fontSize = 12.sp,
++                    lineHeight = 16.sp
++                )
++                if (folder.label != null) {
++                    Text(
++                        text = folder.name,
++                        color = Amber.TextFaint,
++                        fontSize = 10.sp
++                    )
++                }
++            }
++            Text(
++                text = StorageMigration.formatSize(folder.bytes),
++                color = Amber.TextDim,
++                fontSize = 12.sp,
++                modifier = Modifier.padding(start = 8.dp)
++            )
++        }
++    }
++}
++
++@Composable
++private fun ConfirmDelete(item: SpaceCleaner.Item, onCancel: () -> Unit, onConfirm: () -> Unit) {
++    val maxBody = maxOf(140f, LocalConfiguration.current.screenHeightDp * 0.5f).dp
++    AmberAlert(
++        onDismissRequest = onCancel,
++        title = "Hapus data ini?",
++        icon = "trash",
++        accent = Amber.Danger,
++        actions = {
++            AmberButton(
++                text = "Batal",
++                onClick = onCancel,
++                modifier = Modifier.weight(1f),
++                style = AmberButtonStyle.Ghost
++            )
++            AmberButton(
++                text = "Hapus",
++                onClick = onConfirm,
++                modifier = Modifier.weight(1f),
++                style = AmberButtonStyle.Danger
++            )
++        }
++    ) {
++        Column(
++            modifier = Modifier
++                .heightIn(max = maxBody)
++                .verticalScroll(rememberScrollState())
++        ) {
++            Text(
++                text = item.title,
++                color = Amber.Text,
++                fontSize = 15.sp,
++                fontWeight = FontWeight.SemiBold
++            )
++            Row(modifier = Modifier.padding(top = 6.dp)) {
++                Text(
++                    text = "Ruang yang akan kosong",
++                    color = Amber.TextDim,
++                    fontSize = 13.sp,
++                    modifier = Modifier.weight(1f)
++                )
++                Text(
++                    text = StorageMigration.formatSize(item.bytes),
++                    color = Amber.Yellow,
++                    fontSize = 13.sp,
++                    fontWeight = FontWeight.Bold
++                )
++            }
++            Text(
++                text = item.desc,
++                color = Amber.TextDim,
++                fontSize = 13.sp,
++                lineHeight = 19.sp,
++                modifier = Modifier.padding(top = 10.dp)
++            )
++            if (item.names.isNotEmpty()) {
++                Text(
++                    text = "Yang ikut terhapus",
++                    color = Amber.Text,
++                    fontSize = 12.sp,
++                    fontWeight = FontWeight.SemiBold,
++                    modifier = Modifier.padding(top = 10.dp)
++                )
++                Text(
++                    text = item.names.joinToString(", ") + if (item.names.size >= SpaceCleaner.MAX_NAMES) ", ..." else "",
++                    color = Amber.TextDim,
++                    fontSize = 12.sp,
++                    lineHeight = 17.sp,
++                    modifier = Modifier.padding(top = 2.dp)
++                )
++            }
++            Text(
++                text = "Penghapusan tidak bisa dibatalkan. Dunia, mod, dan akun tidak ikut terhapus.",
++                color = Amber.TextFaint,
++                fontSize = 11.sp,
++                lineHeight = 15.sp,
++                modifier = Modifier.padding(top = 12.dp)
++            )
++        }
++    }
++}
+diff --git a/changelog/entries/20261220-kelola-ruang.txt b/changelog/entries/20261220-kelola-ruang.txt
+new file mode 100644
+index 0000000..499abe5
+--- /dev/null
++++ b/changelog/entries/20261220-kelola-ruang.txt
+@@ -0,0 +1,33 @@
++# judul: Kelola ruang: lihat dan hapus data yang tidak terpakai
++[id]
+++ Kelola ruang di Pengaturan > Tentang > Penyimpanan data: melihat ukuran folder data (instance, mesin Rust, versi, aset) dan menghapus sisa yang tidak terpakai per kelompok, dengan konfirmasi.
++~ Mesin Rust lama (Horizon) yang sudah disalin, unduhan resmi Minecraft dan sisa penyiapan game Rust yang terputus, hasil Compile lama, log dan laporan, versi dan aset tanpa instance, serta cache bisa dibersihkan.
++~ Dunia, mod, akun, dan pengaturan tidak pernah ada di daftar hapus. Tombol Hapus mati selama game atau pemasangan berjalan, dan data yang masih dibutuhkan (mis. game Rust yang belum selesai disiapkan) dikunci.
++[en]
+++ Manage space in Settings > About > Data storage: see the size of the data folders (instances, Rust engine, versions, assets) and delete unused leftovers group by group, with confirmation.
++~ The old Rust (Horizon) engine once copied, the official Minecraft download and interrupted Rust preparation leftovers, old Compile output, logs and reports, versions and assets with no instance, and cache can be cleaned.
++~ Worlds, mods, accounts, and settings are never on the delete list. The Delete button is disabled while a game or installation is running, and data that is still needed (e.g. a Rust game that has not finished preparing) is locked.
++[es]
+++ Gestionar espacio en Ajustes > Acerca de > Almacenamiento de datos: ve el tamaño de las carpetas de datos (instancias, motor Rust, versiones, recursos) y borra los restos sin usar por grupos, con confirmación.
++~ Se pueden limpiar el motor Rust (Horizon) antiguo ya copiado, la descarga oficial de Minecraft y los restos de una preparación interrumpida de Rust, resultados antiguos de Compile, registros e informes, versiones y recursos sin instancia, y la caché.
++~ Los mundos, mods, cuentas y ajustes nunca están en la lista de borrado. El botón Borrar se desactiva mientras hay un juego o una instalación en curso, y los datos que aún hacen falta (p. ej. un juego Rust que no terminó de prepararse) quedan bloqueados.
++[fil]
+++ Pamahalaan ang espasyo sa Mga Setting > Tungkol > Imbakan ng data: tingnan ang laki ng mga folder ng data (instance, Rust engine, bersyon, asset) at burahin ang mga natirang hindi na ginagamit ayon sa grupo, may kumpirmasyon.
++~ Malilinis ang lumang Rust (Horizon) engine na nakopya na, ang opisyal na download ng Minecraft at mga natira sa naputol na paghahanda ng Rust, lumang output ng Compile, mga log at ulat, mga bersyon at asset na walang instance, at cache.
++~ Hindi kailanman nasa listahan ng buburahin ang mga mundo, mod, account, at setting. Naka-disable ang Burahin habang may tumatakbong laro o pag-install, at naka-lock ang data na kailangan pa (hal. larong Rust na hindi pa tapos ihanda).
++[pt]
+++ Gerenciar espaço em Configurações > Sobre > Armazenamento de dados: veja o tamanho das pastas de dados (instâncias, motor Rust, versões, recursos) e apague as sobras sem uso por grupo, com confirmação.
++~ Dá para limpar o motor Rust (Horizon) antigo já copiado, o download oficial do Minecraft e as sobras de uma preparação interrompida do Rust, resultados antigos do Compile, logs e relatórios, versões e recursos sem instância, e o cache.
++~ Mundos, mods, contas e configurações nunca entram na lista de exclusão. O botão Apagar fica desativado enquanto um jogo ou instalação está em execução, e os dados ainda necessários (p. ex. um jogo Rust que não terminou de ser preparado) ficam bloqueados.
++[th]
+++ จัดการพื้นที่ใน การตั้งค่า > เกี่ยวกับ > ที่เก็บข้อมูล: ดูขนาดโฟลเดอร์ข้อมูล (อินสแตนซ์ เอนจิน Rust เวอร์ชัน แอสเซต) และลบส่วนที่เหลือซึ่งไม่ได้ใช้ทีละกลุ่ม พร้อมการยืนยัน
++~ ล้างเอนจิน Rust (Horizon) เก่าที่คัดลอกแล้ว ไฟล์ดาวน์โหลด Minecraft ทางการและไฟล์ตกค้างจากการเตรียมเกม Rust ที่ถูกขัดจังหวะ ผลลัพธ์ Compile เก่า บันทึกและรายงาน เวอร์ชันและแอสเซตที่ไม่มีอินสแตนซ์ และแคชได้
++~ โลก ม็อด บัญชี และการตั้งค่าจะไม่อยู่ในรายการที่ลบเลย ปุ่มลบจะถูกปิดขณะมีเกมหรือการติดตั้งทำงานอยู่ และข้อมูลที่ยังจำเป็น (เช่นเกม Rust ที่เตรียมไม่เสร็จ) จะถูกล็อก
++[vi]
+++ Quản lý dung lượng trong Cài đặt > Giới thiệu > Lưu trữ dữ liệu: xem dung lượng các thư mục dữ liệu (instance, engine Rust, phiên bản, tài nguyên) và xóa phần dư không dùng theo từng nhóm, có xác nhận.
++~ Có thể dọn engine Rust (Horizon) cũ đã sao chép, tệp Minecraft chính thức đã tải và phần còn sót khi chuẩn bị Rust bị gián đoạn, kết quả Compile cũ, log và báo cáo, phiên bản và tài nguyên không có instance, cùng bộ nhớ đệm.
++~ Thế giới, mod, tài khoản và cài đặt không bao giờ nằm trong danh sách xóa. Nút Xóa bị tắt khi game hoặc quá trình cài đặt đang chạy, và dữ liệu còn cần (ví dụ game Rust chưa chuẩn bị xong) sẽ bị khóa.
++[zh]
+++ 在 设置 > 关于 > 数据存储 中新增“管理存储空间”：查看数据文件夹（实例、Rust 引擎、版本、资源）的大小，并按组删除不再使用的残留，删除前会确认。
++~ 已复制完成的旧 Rust（Horizon）引擎、Minecraft 官方下载文件和被中断的 Rust 准备残留、旧的 Compile 产物、日志和报告、没有实例的版本和资源，以及缓存都可以清理。
++~ 世界、模组、账号和设置永远不会出现在删除列表中。游戏或安装运行时“删除”按钮会被禁用，仍然需要的数据（例如尚未准备完成的 Rust 游戏）会被锁定。
+diff --git a/docs/rust-engine.md b/docs/rust-engine.md
+index bf6ba9f..79dfb06 100644
+--- a/docs/rust-engine.md
++++ b/docs/rust-engine.md
+@@ -24,6 +24,10 @@ Hanya dua, sengaja kecil supaya mudah dibuat ulang saat sumber naik versi. Diper
+ 
+ Fitur ini ada di mesin lama dan belum ada di `amber8`: sidebar dan editor kontrol Amber, Discord Rich Presence, optimasi dalam game, nama bahasa Amber, tombol Compile milik Amber, mod bawaan, dan mod komunitas `.hnmod` (format ini tidak jalan lagi di Starling baru). Kode Kotlin-nya masih ada di repo tetapi belum terhubung. Tiap fitur dipindahkan satu per satu sebagai patch baru.
+ 
++## Data mesin dan Kelola ruang
++
++Data mesin ada di `files/starling` (bukan di Android/data). Isi yang sengaja tidak pernah dihapus oleh Amber: `saves/`, `mods/`, `resourcepacks/`, `shaderpacks/`, `screenshots/`, `profiles/`, `accounts/`, `resources/` (game yang sudah disiapkan), `options.txt`, `servers.dat`. Yang boleh dibersihkan lewat Pengaturan > Tentang > Penyimpanan data > Kelola ruang (`core/storage/SpaceCleaner.kt`): `minecraft/` dan `minecraft.dropped/` (unduhan resmi; hanya setelah `resources/assets/minecraft/sounds.json` ada), `preparer/` dan `.resources.starling-previous/` (sisa penyiapan), `native/<build>/` (hasil Compile), `logs/`, `crash-reports/`, `launcher/logs/`, `performance/`, `mod-browser/`, `import-inbox/`, `tmp/`, `.sunrise-cache/`, dan `files/horizon` (mesin Horizon lama; hanya setelah penanda `amber-horizon-copied` ada). Folder lain, mis. `moved-to-shared/`, hanya ditampilkan ukurannya. Menambah nama baru ke daftar hapus berarti menambah satu baris di `SpaceCleaner`, bersama pengujiannya.
++
+ ## Menaikkan versi sumber
+ 
+ 1. Ganti `commit` di `horizon-engine.properties`.
+
+# FIN part=1/1 files=13

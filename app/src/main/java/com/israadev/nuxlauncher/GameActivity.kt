@@ -2672,6 +2672,13 @@ fun GameScreen(
                     launcherSettings.copy(recordWithControls = withControls)
                 )
             },
+            // Pengaturan tambahan di sidebar (ukuran kursor, preview ketikan, mouse fisik, kualitas rekaman).
+            // Basis perubahan selalu SettingsManager.settings.value, bukan launcherSettings yang tertangkap,
+            // supaya dua perubahan beruntun dari menu tidak saling menimpa.
+            settings = launcherSettings,
+            onUpdateSettings = { change ->
+                SettingsManager.updateSettings(context, change(SettingsManager.settings.value))
+            },
             leftPanel = if (launcherSettings.streamerMode) streamerSidePanel else null
         )
         }

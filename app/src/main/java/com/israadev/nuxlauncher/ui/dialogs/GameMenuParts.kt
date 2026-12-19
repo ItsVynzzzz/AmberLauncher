@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
@@ -37,6 +38,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -48,6 +50,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.israadev.nuxlauncher.ui.components.EditableValue
 import com.israadev.nuxlauncher.ui.components.amberTap
 import com.israadev.nuxlauncher.ui.components.drawGamepadFocusRing
 import com.israadev.nuxlauncher.ui.i18n.Text
@@ -55,12 +58,54 @@ import com.israadev.nuxlauncher.ui.theme.AmberUi
 import kotlin.math.roundToInt
 
 /*
- * Kontrol untuk menu dalam game (GameMenuSheet) dengan gaya Amber yang sekarang: aksen mengikuti
- * pilihan pengguna (AmberUi), isian tipis tanpa garis tepi, baris dipisah garis halus. Sama seperti
- * versi lamanya, semuanya digambar langsung di kanvas tanpa ripple/blur/animasi, dan status
- * tekan/geser hanya dibaca saat menggambar, supaya menyentuh menu tidak membebani game yang
- * sedang berjalan di belakangnya.
+ * Komponen menu dalam game (GameMenuSheet) dengan bahasa desain Material 3: peran warna (surface,
+ * surfaceContainer, primaryContainer, dst.), skala bentuk (kartu 20dp, tombol pil), dan anatomi
+ * komponen (saklar, penggeser, tombol segmen) mengikuti M3.
+ *
+ * Sengaja TIDAK memakai komponen Material 3 bawaan (Switch, Slider, ripple, indikator animasi):
+ * semuanya digambar langsung di kanvas tanpa animasi dan tanpa ripple, dan status tekan/geser
+ * hanya dibaca saat menggambar, supaya menyentuh menu tidak membebani game yang berjalan di
+ * belakangnya di HP low end. Warna aksen pilihan pengguna hanya dipakai di beberapa tempat
+ * (penanda halaman terpilih, saklar nyala, isi penggeser, segmen terpilih); permukaan panel
+ * netral gelap dan OPAK, hanya diberi semu tipis warna aksen, dan tidak ikut slider transparansi.
  */
+
+/**
+ * Peran warna M3 untuk menu dalam game, diturunkan dari aksen pilihan pengguna. Permukaan dibuat dari
+ * abu-abu gelap yang hanya disemui sedikit aksen (opak, tidak ikut transparansi panel di Pengaturan).
+ * Dibuat sekali per pergantian aksen lewat [rememberMenuPalette].
+ */
+@Stable
+internal class MenuPalette(accent: Color, accentSoft: Color) {
+    val surface: Color = lerp(Color(0xFF111116), accent, 0.06f)
+    val container: Color = lerp(Color(0xFF1A1A21), accent, 0.08f)
+    val containerHigh: Color = lerp(Color(0xFF24242D), accent, 0.10f)
+    val onSurface: Color = AmberUi.Text
+    val onSurfaceVariant: Color = AmberUi.TextDim
+    val outline: Color = Color(0x3DFFFFFF)
+    val outlineVariant: Color = Color(0x1FFFFFFF)
+
+    /** Isian saklar nyala; sedikit lebih terang dari aksen supaya terlihat di atas permukaan gelap. */
+    val primary: Color = lerp(accent, accentSoft, 0.2f)
+    val onPrimary: Color = Color.White
+    val primaryContainer: Color = lerp(containerHigh, accent, 0.55f)
+    val onPrimaryContainer: Color = accentSoft
+
+    /** Warna terang untuk bagian terisi penggeser dan angka nilainya. */
+    val accentSoft: Color = accentSoft
+
+    val errorContainer: Color = Color(0xFF3B1F22)
+    val onErrorContainer: Color = Color(0xFFFFB4B6)
+}
+
+@Composable
+internal fun rememberMenuPalette(): MenuPalette {
+    val accent = AmberUi.Accent
+    val soft = AmberUi.AccentSoft
+    return remember(accent, soft) { MenuPalette(accent, soft) }
+}
+
+private val GroupShape = RoundedCornerShape(20.dp)
 
 /**
  * Lebar = [fraction] dari lebar yang tersedia, tetapi tidak lebih dari [maxWidth].
@@ -80,16 +125,42 @@ internal fun Modifier.fractionWidthCapped(fraction: Float, maxWidth: Dp): Modifi
         layout(placeable.width, placeable.height) { placeable.place(0, 0) }
     }
 
-/** Kelompok pengaturan: satu kartu tipis; isinya dipisah dengan [MenuDivider]. */
+/** Judul kecil di atas sebuah kelompok (gaya M3 "list subheader"): huruf biasa, bukan kapital semua. */
+@Composable
+internal fun MenuSubheader(text: String) {
+    val c = rememberMenuPalette()
+    Text(
+        text = text,
+        color = c.onSurfaceVariant,
+        fontSize = 12.sp,
+        fontWeight = FontWeight.Medium,
+        modifier = Modifier.padding(start = 6.dp, top = 2.dp, bottom = 6.dp)
+    )
+}
+
+/** Keterangan kecil di bawah baris atau kelompok. */
+@Composable
+internal fun MenuHint(text: String, modifier: Modifier = Modifier) {
+    val c = rememberMenuPalette()
+    Text(
+        text = text,
+        color = c.onSurfaceVariant,
+        fontSize = 11.sp,
+        lineHeight = 15.sp,
+        modifier = modifier
+    )
+}
+
+/** Kelompok pengaturan: satu kartu (surfaceContainer, sudut 20dp); isinya dipisah dengan [MenuDivider]. */
 @Composable
 internal fun MenuGroup(content: @Composable ColumnScope.() -> Unit) {
-    val shape = RoundedCornerShape(16.dp)
+    val c = rememberMenuPalette()
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(AmberUi.SurfaceRaised)
-            .padding(horizontal = 12.dp),
+            .clip(GroupShape)
+            .background(c.container)
+            .padding(horizontal = 14.dp),
         content = content
     )
 }
@@ -97,11 +168,12 @@ internal fun MenuGroup(content: @Composable ColumnScope.() -> Unit) {
 /** Garis halus antar baris dalam satu [MenuGroup]. */
 @Composable
 internal fun MenuDivider() {
+    val c = rememberMenuPalette()
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(1.dp)
-            .background(AmberUi.Border)
+            .background(c.outlineVariant)
     )
 }
 
@@ -113,24 +185,25 @@ internal fun MenuToggleRow(
     checked: Boolean,
     onChange: (Boolean) -> Unit
 ) {
+    val c = rememberMenuPalette()
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .amberTap { onChange(!checked) }
-            .padding(vertical = 8.dp),
+            .padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = AmberUi.Text,
-                fontSize = 13.sp,
+                color = c.onSurface,
+                fontSize = 13.5.sp,
                 fontWeight = FontWeight.Medium
             )
             Text(
                 text = subtitle,
-                color = AmberUi.TextDim,
+                color = c.onSurfaceVariant,
                 fontSize = 11.sp,
                 lineHeight = 15.sp
             )
@@ -140,37 +213,45 @@ internal fun MenuToggleRow(
     }
 }
 
-/** Gambar saklar saja (tidak bisa diketuk sendiri; barisnya yang menangani ketukan). */
+/**
+ * Saklar gaya M3 (lintasan pil, bulatan kecil saat mati dan bulatan besar saat nyala), diperkecil
+ * sedikit dari 52x32 supaya muat di panel sempit. Tidak bisa diketuk sendiri; barisnya yang menangani ketukan.
+ */
 @Composable
 internal fun MenuSwitch(checked: Boolean) {
+    val c = rememberMenuPalette()
     Box(
         modifier = Modifier
-            .size(width = 42.dp, height = 24.dp)
+            .size(width = 44.dp, height = 26.dp)
             .drawBehind {
                 val r = size.height / 2f
-                val sw = 1.dp.toPx()
                 if (checked) {
-                    drawRoundRect(color = AmberUi.Accent, cornerRadius = CornerRadius(r))
+                    drawRoundRect(color = c.primary, cornerRadius = CornerRadius(r))
+                    drawCircle(
+                        color = c.onPrimary,
+                        radius = r - 4.dp.toPx(),
+                        center = Offset(size.width - r, r)
+                    )
                 } else {
-                    drawRoundRect(color = AmberUi.SurfaceRaised, cornerRadius = CornerRadius(r))
+                    val sw = 2.dp.toPx()
+                    drawRoundRect(color = c.containerHigh, cornerRadius = CornerRadius(r))
+                    drawRoundRect(
+                        color = c.outline,
+                        topLeft = Offset(sw / 2f, sw / 2f),
+                        size = Size(size.width - sw, size.height - sw),
+                        cornerRadius = CornerRadius(r - sw / 2f),
+                        style = Stroke(width = sw)
+                    )
+                    drawCircle(color = c.onSurfaceVariant, radius = 5.dp.toPx(), center = Offset(r, r))
                 }
-                drawRoundRect(
-                    color = if (checked) AmberUi.AccentEdge else AmberUi.BorderStrong,
-                    topLeft = Offset(sw / 2f, sw / 2f),
-                    size = Size(size.width - sw, size.height - sw),
-                    cornerRadius = CornerRadius(r - sw / 2f),
-                    style = Stroke(width = sw)
-                )
-                drawCircle(
-                    color = if (checked) Color.White else AmberUi.TextDim,
-                    radius = r - 5.dp.toPx(),
-                    center = Offset(if (checked) size.width - r else r, r)
-                )
             }
     )
 }
 
-/** Satu baris penggeser. Nilai sementara disimpan di sini supaya menggeser tidak menyusun ulang menu. */
+/**
+ * Satu baris penggeser. Nilai sementara disimpan di sini supaya menggeser tidak menyusun ulang menu.
+ * [suffix] adalah satuan di belakang angka ("%" bawaan).
+ */
 @Composable
 internal fun MenuSliderRow(
     label: String,
@@ -180,13 +261,15 @@ internal fun MenuSliderRow(
     step: Int,
     onCommit: (Int) -> Unit,
     /** Dipanggil tiap nilai berganti saat digeser (mis. editor overlay yang ingin hasilnya terlihat langsung). */
-    onLive: ((Int) -> Unit)? = null
+    onLive: ((Int) -> Unit)? = null,
+    suffix: String = "%"
 ) {
+    val c = rememberMenuPalette()
     var live by remember(value) { mutableFloatStateOf(value.toFloat()) }
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 8.dp, bottom = 2.dp)
+            .padding(top = 10.dp, bottom = 4.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -194,16 +277,26 @@ internal fun MenuSliderRow(
         ) {
             Text(
                 text = label,
-                color = AmberUi.Text,
-                fontSize = 13.sp,
+                color = c.onSurface,
+                fontSize = 13.5.sp,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f)
             )
-            Text(
-                text = "${live.roundToInt()}%",
-                color = AmberUi.AccentSoft,
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.Bold
+            // Ketuk angkanya untuk mengetik nilai pas dengan keyboard (tanpa menggeser pelan-pelan).
+            EditableValue(
+                text = "${live.roundToInt()}$suffix",
+                title = label,
+                value = live.roundToInt(),
+                min = min,
+                max = max,
+                unit = suffix,
+                onSet = { n ->
+                    live = n.toFloat()
+                    onLive?.invoke(n)
+                    onCommit(n)
+                },
+                color = c.accentSoft,
+                fontSize = 12.5.sp
             )
         }
         MenuSlider(
@@ -220,8 +313,8 @@ internal fun MenuSliderRow(
 }
 
 /**
- * Penggeser tipis satu simpul gambar: garis redup, bagian terisi berwarna aksen terang, bulatan
- * putih. [value] dibaca saat menggambar, jadi menggeser hanya menggambar ulang penggeser ini.
+ * Penggeser tipis satu simpul gambar (gaya M3: lintasan 4dp, bagian terisi berwarna aksen terang, bulatan
+ * penanda). [value] dibaca saat menggambar, jadi menggeser hanya menggambar ulang penggeser ini.
  */
 @Composable
 private fun MenuSlider(
@@ -231,6 +324,7 @@ private fun MenuSlider(
     onChange: (Float) -> Unit,
     onFinished: () -> Unit
 ) {
+    val c = rememberMenuPalette()
     val change by rememberUpdatedState(onChange)
     val finish by rememberUpdatedState(onFinished)
     val read by rememberUpdatedState(value)
@@ -239,7 +333,7 @@ private fun MenuSlider(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(26.dp)
+            .height(30.dp)
             // D-pad kiri/kanan menggeser satu langkah saat penggeser disorot.
             .onKeyEvent { event ->
                 val dir = when (event.key) {
@@ -264,14 +358,14 @@ private fun MenuSlider(
                 val y = size.height / 2f
                 val span = size.width - 2f * pad
                 val frac = ((read() - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
-                val sw = 3.dp.toPx()
-                drawLine(AmberUi.BorderStrong, Offset(pad, y), Offset(pad + span, y), sw, StrokeCap.Round)
+                val sw = 4.dp.toPx()
+                drawLine(c.outline, Offset(pad, y), Offset(pad + span, y), sw, StrokeCap.Round)
                 if (frac > 0f) {
-                    drawLine(AmberUi.AccentSoft, Offset(pad, y), Offset(pad + span * frac, y), sw, StrokeCap.Round)
+                    drawLine(c.accentSoft, Offset(pad, y), Offset(pad + span * frac, y), sw, StrokeCap.Round)
                 }
-                val c = Offset(pad + span * frac, y)
-                drawCircle(AmberUi.AccentSoft.copy(alpha = 0.22f), 10.dp.toPx(), c)
-                drawCircle(Color.White, 6.dp.toPx(), c)
+                val center = Offset(pad + span * frac, y)
+                drawCircle(c.accentSoft.copy(alpha = 0.20f), 12.dp.toPx(), center)
+                drawCircle(c.accentSoft, 8.dp.toPx(), center)
                 if (focused.value) drawGamepadFocusRing()
             }
             .pointerInput(range, step) {
@@ -303,7 +397,10 @@ private fun MenuSlider(
     )
 }
 
-/** Pilihan 2-3 segmen berbentuk pil; segmen terpilih berwarna aksen pengguna. */
+/**
+ * Tombol segmen gaya M3 (2-3 pilihan): satu pil bergaris tepi, segmen terpilih berisi warna
+ * primaryContainer (aksen pengguna), antar segmen dipisah garis tegak.
+ */
 @Composable
 internal fun MenuSegmented(
     options: List<String>,
@@ -311,42 +408,69 @@ internal fun MenuSegmented(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val c = rememberMenuPalette()
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(30.dp)
+            .height(34.dp)
             .clip(CircleShape)
-            .background(Color(0x40000000))
-            .padding(2.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp)
+            .border(1.dp, c.outline, CircleShape)
     ) {
         options.forEachIndexed { index, label ->
             val on = index == selected
+            if (index > 0) {
+                Box(
+                    modifier = Modifier
+                        .width(1.dp)
+                        .fillMaxHeight()
+                        .background(c.outline)
+                )
+            }
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .clip(CircleShape)
-                    .then(
-                        if (on) {
-                            Modifier
-                                .background(AmberUi.AccentBrush)
-                                .border(1.dp, AmberUi.AccentEdge, CircleShape)
-                        } else {
-                            Modifier
-                        }
-                    )
+                    .background(if (on) c.primaryContainer else Color.Transparent)
                     .amberTap { onSelect(index) },
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = label,
-                    color = if (on) Color.White else AmberUi.TextDim,
+                    color = if (on) c.onPrimaryContainer else c.onSurface,
                     fontSize = 11.5.sp,
                     fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
                     maxLines = 1
                 )
             }
+        }
+    }
+}
+
+/** Baris judul + tombol segmen + keterangan opsional, untuk pilihan yang tidak cocok dengan saklar. */
+@Composable
+internal fun MenuChoiceRow(
+    title: String,
+    options: List<String>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+    hint: String? = null
+) {
+    val c = rememberMenuPalette()
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 10.dp)
+    ) {
+        Text(
+            text = title,
+            color = c.onSurface,
+            fontSize = 13.5.sp,
+            fontWeight = FontWeight.Medium
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        MenuSegmented(options = options, selected = selected, onSelect = onSelect)
+        if (hint != null) {
+            MenuHint(text = hint, modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp))
         }
     }
 }

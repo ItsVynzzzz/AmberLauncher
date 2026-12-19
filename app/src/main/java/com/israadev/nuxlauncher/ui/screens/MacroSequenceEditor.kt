@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import com.israadev.nuxlauncher.core.controls.MacroScript
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
 import com.israadev.nuxlauncher.core.controls.models.MacroRunMode
+import com.israadev.nuxlauncher.ui.components.EditableValue
 import com.israadev.nuxlauncher.ui.i18n.Text
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -69,7 +70,8 @@ internal fun MacroJitterSlider(percent: Int, onChange: (Int) -> Unit) {
         label = "Variasi Waktu Acak:",
         valueText = if (p == 0) "Mati" else "±$p%",
         value = p.toFloat(),
-        range = 0f..MacroScript.MAX_JITTER.toFloat()
+        range = 0f..MacroScript.MAX_JITTER.toFloat(),
+        editUnit = "%"
     ) { onChange(it.roundToInt().coerceIn(0, MacroScript.MAX_JITTER)) }
 }
 
@@ -161,15 +163,35 @@ private fun MacroSlider(
     valueText: String,
     value: Float,
     range: ClosedFloatingPointRange<Float>,
+    // Satuan di dialog ketik angka; null = angkanya tidak bisa diketuk.
+    editUnit: String? = null,
     onChange: (Float) -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Text(label, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
-            Text(valueText, fontSize = 11.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+            val editLo = range.start.roundToInt()
+            val editHi = range.endInclusive.roundToInt()
+            if (editUnit != null && editHi > editLo) {
+                EditableValue(
+                    text = valueText,
+                    title = label.trimEnd(':'),
+                    value = value.roundToInt().coerceIn(editLo, editHi),
+                    min = editLo,
+                    max = editHi,
+                    unit = editUnit,
+                    onSet = { n -> onChange(n.toFloat()) },
+                    color = GoldSoft,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Black
+                )
+            } else {
+                Text(valueText, fontSize = 11.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+            }
         }
         Slider(
             value = value.coerceIn(range.start, range.endInclusive),

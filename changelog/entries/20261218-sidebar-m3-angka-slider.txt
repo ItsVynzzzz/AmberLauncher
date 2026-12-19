@@ -1,0 +1,7 @@
+# judul: Sidebar dalam game bergaya Material 3, angka slider bisa diketik
+[id]
++ Angka di samping slider bisa diketuk lalu diketik, seperti di Zalith 2: tidak perlu menggeser pelan-pelan untuk dapat angka yang pas. Berlaku di Pengaturan (termasuk skala resolusi), sidebar dalam game, editor kontrol, makro, dan hotspot kursor.
+~ Sidebar menu dalam game didesain ulang bergaya Material 3: rel halaman di kiri (Utama, Tampilan, Kontrol, Gyro, Rekam), pintasan tombol, dan tetap ringan karena tanpa animasi.
+[en]
++ The number next to a slider can be tapped and typed, like in Zalith 2: no need to drag slowly to land on the exact value. Works in Settings (including resolution scale), the in-game sidebar, the control editor, macros, and cursor hotspot.
+~ The in-game menu sidebar was redesigned in Material 3 style: a page rail on the left (Main, Display, Controls, Gyro, Record), key shortcuts, and it stays light because there are no animations.

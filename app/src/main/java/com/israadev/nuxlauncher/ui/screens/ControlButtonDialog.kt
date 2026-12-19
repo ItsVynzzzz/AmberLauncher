@@ -82,6 +82,7 @@ import com.israadev.nuxlauncher.core.controls.ControlLook
 import com.israadev.nuxlauncher.core.controls.KeycodeCatalog
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+import com.israadev.nuxlauncher.ui.components.EditableValue
 import com.israadev.nuxlauncher.ui.components.NuxDialog
 import com.israadev.nuxlauncher.ui.control.drawControlIcon
 import com.israadev.nuxlauncher.ui.control.isMenuPill
@@ -504,7 +505,8 @@ private fun StyleTab(button: CustomControlButton, onUpdate: ButtonUpdate) {
             } else {
                 "Makin kecil, tombol makin tembus pandang. 0% = tidak terlihat sama sekali, tapi tetap bisa disentuh " +
                     "(di editor tampil sebagai garis putus-putus)."
-            }
+            },
+            editScale = 100f
         ) { v -> onUpdate { it.copy(opacity = (v * 100).roundToInt() / 100f) } }
 
         // Joystick selalu bulat.
@@ -612,7 +614,8 @@ private fun ColorCard(button: CustomControlButton, onUpdate: ButtonUpdate) {
                 valueText = "${(bright * 100).roundToInt()}%",
                 value = bright,
                 range = MIN_BRIGHT..1f,
-                step = 0.05f
+                step = 0.05f,
+                editScale = 100f
             ) { v ->
                 bright = v
                 pushColor()
@@ -1243,6 +1246,9 @@ private fun StepSlider(
     endLabel: String? = null,
     hint: String? = null,
     seeThrough: Boolean = true,
+    // Angka di kanan bisa diketuk untuk mengetik nilai pas. [editScale] = pengali dari nilai slider ke angka yang
+    // tampil (nilai 0..1 yang tampil sebagai persen = 100f). Satuan di dialog diambil dari [valueText] ("dp", "%").
+    editScale: Float = 1f,
     onChange: (Float) -> Unit
 ) {
     val tracker = LocalAdjustTracker.current
@@ -1271,7 +1277,24 @@ private fun StepSlider(
             verticalAlignment = Alignment.CenterVertically
         ) {
             SectionTitle(label)
-            Text(valueText, fontSize = 12.5.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+            val editLo = kotlin.math.ceil(range.start * editScale - 0.001f).toInt()
+            val editHi = kotlin.math.floor(range.endInclusive * editScale + 0.001f).toInt()
+            if (enabled && editScale > 0f && editHi > editLo) {
+                EditableValue(
+                    text = valueText,
+                    title = label.trimEnd(':'),
+                    value = (value * editScale).roundToInt().coerceIn(editLo, editHi),
+                    min = editLo,
+                    max = editHi,
+                    unit = valueText.dropWhile { it.isDigit() || it == '.' || it == ',' }.trim().substringBefore(' '),
+                    onSet = { n -> onChange((n / editScale).coerceIn(range.start, range.endInclusive)) },
+                    color = GoldSoft,
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.Black
+                )
+            } else {
+                Text(valueText, fontSize = 12.5.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+            }
         }
         Row(
             modifier = Modifier.fillMaxWidth(),

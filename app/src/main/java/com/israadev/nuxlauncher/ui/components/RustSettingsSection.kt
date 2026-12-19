@@ -166,7 +166,7 @@ fun RustGraphicsRows() {
         valueRange = 25f..100f,
         steps = 14,
         onValueChange = { raw ->
-            val percent = ((raw / 5f).roundToInt() * 5).coerceIn(25, 100)
+            val percent = raw.roundToInt().coerceIn(25, 100)
             RustSettingsStore.update(context) { it.copy(renderScale = percent) }
         },
         footer = {
@@ -246,7 +246,9 @@ fun RustPerformanceRows() {
         onValueChange = { raw ->
             val limit = raw.roundToInt().coerceIn(0, RustSettingsStore.MAX_WORKERS)
             RustSettingsStore.update(context) { it.copy(workerLimit = limit) }
-        }
+        },
+        // 0 tampil sebagai "Tanpa batas", jadi satuannya tidak boleh diambil dari teks itu
+        editUnit = ""
     )
     SettingDivider()
     SettingSwitchRow(
@@ -348,7 +350,7 @@ fun RustControlRows() {
             valueRange = 10f..300f,
             steps = 57,
             onValueChange = { raw ->
-                val percent = ((raw / 5f).roundToInt() * 5).coerceIn(10, 300)
+                val percent = raw.roundToInt().coerceIn(10, 300)
                 SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustSensitivity = percent))
             }
         )
@@ -361,7 +363,7 @@ fun RustControlRows() {
             valueRange = 50f..200f,
             steps = 29,
             onValueChange = { raw ->
-                val percent = ((raw / 5f).roundToInt() * 5).coerceIn(50, 200)
+                val percent = raw.roundToInt().coerceIn(50, 200)
                 SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustButtonScale = percent))
             }
         )

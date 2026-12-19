@@ -561,10 +561,11 @@ fun SettingsScreen(
                                 valueRange = 512f..maxAllocatableRam.toFloat(),
                                 steps = ((maxAllocatableRam - 512) / 128) - 1,
                                 onValueChange = {
-                                    ramMb = ((it / 128).roundToInt() * 128).coerceIn(512, maxAllocatableRam)
+                                    ramMb = it.roundToInt().coerceIn(512, maxAllocatableRam)
                                     commitSettings()
                                 },
                                 warn = ramTooBig,
+                                editUnit = "MB",
                                 footer = {
                                     Row(
                                         modifier = Modifier
@@ -607,7 +608,7 @@ fun SettingsScreen(
                                     valueRange = 40f..125f,
                                     steps = 16,
                                     onValueChange = {
-                                        resolutionRatio = (it / 5f).roundToInt() * 5
+                                        resolutionRatio = it.roundToInt()
                                         commitSettings()
                                     }
                                 )
@@ -1505,7 +1506,7 @@ fun SettingsScreen(
                                         value = simpleTone.toFloat(),
                                         valueRange = 0f..100f,
                                         steps = 19,
-                                        onValueChange = { simpleTone = ((it / 5f).roundToInt() * 5).coerceIn(0, 100) },
+                                        onValueChange = { simpleTone = it.roundToInt().coerceIn(0, 100) },
                                         onValueChangeFinished = {
                                             AmberUi.setTint(uiTintOn, simpleHue, simpleTone)
                                             commitSettings()
@@ -1534,7 +1535,7 @@ fun SettingsScreen(
                                         value = outlineStrength.toFloat(),
                                         valueRange = 30f..200f,
                                         steps = 16,
-                                        onValueChange = { outlineStrength = ((it / 10f).roundToInt() * 10).coerceIn(30, 200) },
+                                        onValueChange = { outlineStrength = it.roundToInt().coerceIn(30, 200) },
                                         onValueChangeFinished = {
                                             AmberUi.setOutline(outlineOn, outlineStrength, outlineFollowAccent)
                                             commitSettings()
@@ -1560,7 +1561,7 @@ fun SettingsScreen(
                                     value = panelOpacityPct.toFloat(),
                                     valueRange = 60f..140f,
                                     steps = 7,
-                                    onValueChange = { panelOpacityPct = ((it / 10f).roundToInt() * 10).coerceIn(60, 140) },
+                                    onValueChange = { panelOpacityPct = it.roundToInt().coerceIn(60, 140) },
                                     onValueChangeFinished = {
                                         AmberUi.setPanelOpacity(panelOpacityPct)
                                         commitSettings()
@@ -1576,7 +1577,7 @@ fun SettingsScreen(
                                     value = uiScalePct.toFloat(),
                                     valueRange = 70f..130f,
                                     steps = 11,
-                                    onValueChange = { uiScalePct = ((it / 5f).roundToInt() * 5).coerceIn(70, 130) },
+                                    onValueChange = { uiScalePct = it.roundToInt().coerceIn(70, 130) },
                                     onValueChangeFinished = { commitSettings() }
                                 )
                             }
@@ -1594,7 +1595,7 @@ fun SettingsScreen(
                                     valueRange = 0f..100f,
                                     steps = 19,
                                     onValueChange = {
-                                        bgDim = ((it / 5f).roundToInt() * 5).coerceIn(0, 100)
+                                        bgDim = it.roundToInt().coerceIn(0, 100)
                                         commitSettings()
                                     }
                                 )
@@ -1637,7 +1638,7 @@ fun SettingsScreen(
                                     valueRange = 0f..100f,
                                     steps = 19,
                                     onValueChange = {
-                                        bgVolume = ((it / 5f).roundToInt() * 5).coerceIn(0, 100)
+                                        bgVolume = it.roundToInt().coerceIn(0, 100)
                                         commitSettings()
                                     }
                                 )
@@ -1663,7 +1664,7 @@ fun SettingsScreen(
                                         value = homeSkinScale.toFloat(),
                                         valueRange = 50f..130f,
                                         steps = 15,
-                                        onValueChange = { homeSkinScale = ((it / 5f).roundToInt() * 5).coerceIn(50, 130) },
+                                        onValueChange = { homeSkinScale = it.roundToInt().coerceIn(50, 130) },
                                         onValueChangeFinished = { commitSettings() }
                                     )
                                 }
@@ -1718,7 +1719,7 @@ fun SettingsScreen(
                                         valueRange = 10f..100f,
                                         steps = 8,
                                         onValueChange = {
-                                            snowAmount = ((it / 10f).roundToInt() * 10).coerceIn(10, 100)
+                                            snowAmount = it.roundToInt().coerceIn(10, 100)
                                             commitSettings()
                                         }
                                     )

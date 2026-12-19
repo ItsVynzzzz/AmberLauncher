@@ -361,8 +361,15 @@ fun SettingSliderRow(
     warn: Boolean = false,
     // Dipanggil saat jari diangkat. Dipakai pengaturan yang ditulis ke berkas hanya sekali per geser.
     onValueChangeFinished: (() -> Unit)? = null,
-    footer: (@Composable () -> Unit)? = null
+    footer: (@Composable () -> Unit)? = null,
+    // Angka di kanan bisa diketuk untuk mengetik nilai pas (lihat NumberEditDialog). Nilai diketik memakai satuan
+    // slider ([value] dan [valueRange]). [editUnit] = satuan di dialog; null = bagian setelah angka di [valueText]
+    // ("75%" -> "%"). [editable] = false bila nilai slider bukan angka biasa.
+    editUnit: String? = null,
+    editable: Boolean = true
 ) {
+    val lo = valueRange.start.roundToInt()
+    val hi = valueRange.endInclusive.roundToInt()
     SettingFrame(title, desc) {
         Column(
             modifier = Modifier
@@ -372,12 +379,29 @@ fun SettingSliderRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SettingRowText(title = title, desc = desc, modifier = Modifier.weight(1f))
                 Spacer(modifier = Modifier.width(12.dp))
-                Text(
-                    text = valueText,
-                    color = if (warn) AmberUi.Danger else AmberUi.Text,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold
-                )
+                if (editable && hi > lo) {
+                    EditableValue(
+                        text = valueText,
+                        title = title,
+                        value = value.roundToInt().coerceIn(lo, hi),
+                        min = lo,
+                        max = hi,
+                        unit = editUnit ?: valueText.dropWhile { it.isDigit() || it == '.' || it == ',' }.trim(),
+                        onSet = { n ->
+                            onValueChange(n.toFloat())
+                            onValueChangeFinished?.invoke()
+                        },
+                        color = if (warn) AmberUi.Danger else AmberUi.Text,
+                        fontSize = 15.sp
+                    )
+                } else {
+                    Text(
+                        text = valueText,
+                        color = if (warn) AmberUi.Danger else AmberUi.Text,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
             Slider(
                 value = value,

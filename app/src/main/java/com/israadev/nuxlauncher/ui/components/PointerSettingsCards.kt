@@ -183,13 +183,20 @@ private fun HotspotSlider(label: String, value: Int, onChange: (Int) -> Unit, on
                 inactiveTickColor = Color.Transparent
             )
         )
-        Text(
+        // Ketuk angkanya untuk mengetik nilai pas. Lebar minimal menjaga slider tidak bergeser saat jumlah digit berganti.
+        EditableValue(
             text = "$value%",
-            color = AmberUi.Text,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.End,
-            modifier = Modifier.width(52.dp)
+            title = label,
+            value = value.coerceIn(0, 100),
+            min = 0,
+            max = 100,
+            unit = "%",
+            onSet = { n ->
+                onChange(n)
+                onFinished()
+            },
+            modifier = Modifier.width(60.dp),
+            fontSize = 13.sp
         )
     }
 }

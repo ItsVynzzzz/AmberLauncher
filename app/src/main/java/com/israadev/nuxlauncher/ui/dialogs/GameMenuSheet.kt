@@ -100,9 +100,11 @@ private val MenuKeys = listOf(
  * pilihan pengguna (bukan kuning lama) hanya dipakai di beberapa tempat, sedangkan permukaan panel
  * netral gelap dan opak (tidak ikut transparansi panel).
  *
- * Susunan: kepala (judul, FPS, tutup), rel halaman di kiri (Utama, Tampilan, Kontrol, Gyro, Rekam),
- * isi halaman yang bergulir, dan tombol keluar yang selalu terlihat di dasar. Semua yang biasa
- * diatur pemain ada di sini supaya tidak perlu keluar dari game.
+ * Susunan: kepala (judul + FPS di kiri; di kanan satu pil berisi tombol Keluar game dan tombol tutup),
+ * isi halaman yang bergulir di tengah, dan tab halaman di dasar panel (Utama, Tampilan, Kontrol, Gyro,
+ * Rekam). Dibuat tipis dan tenang: isian netral, sudut sedang, huruf tidak tebal, dan warna aksen hanya
+ * pada tab terpilih, saklar nyala, isi penggeser, dan segmen terpilih. Semua yang biasa diatur pemain
+ * ada di sini supaya tidak perlu keluar dari game.
  *
  * Tetap ringan selagi game berjalan di belakangnya: tanpa blur, tanpa peredup layar penuh, tanpa
  * animasi masuk/ganti halaman, tanpa ripple, panel opak (tidak perlu memadukan warna dengan game),
@@ -225,7 +227,7 @@ fun GameMenuSheet(
 
         val c = rememberMenuPalette()
         val dismiss by rememberUpdatedState(onDismissRequest)
-        val panelShape = RoundedCornerShape(topStart = 28.dp, bottomStart = 28.dp)
+        val panelShape = RoundedCornerShape(topStart = 24.dp, bottomStart = 24.dp)
         val pages = remember(showGyro) { MenuPage.entries.filter { showGyro || it != MenuPage.GYRO } }
         val current = if (page in pages) page else MenuPage.HOME
         // Panel kiri (mis. pengaturan overlay streamer) tampil bersama panel kanan; panel kanan bisa
@@ -244,8 +246,8 @@ fun GameMenuSheet(
             if (showRight) Column(
                 modifier = Modifier
                     .fillMaxHeight()
-                    // fractionWidthCapped: pecahan lebar layar tetapi paling lebar 420dp (lihat penjelasannya).
-                    .fractionWidthCapped(0.6f, 420.dp)
+                    // fractionWidthCapped: pecahan lebar layar tetapi paling lebar 380dp (lihat penjelasannya).
+                    .fractionWidthCapped(0.56f, 380.dp)
                     .clip(panelShape)
                     // Opak: tidak ikut slider transparansi panel, dan tidak perlu memadukan warna dengan game.
                     .background(c.surface)
@@ -257,414 +259,404 @@ fun GameMenuSheet(
                     .windowInsetsPadding(
                         WindowInsets.displayCutout.only(WindowInsetsSides.End + WindowInsetsSides.Vertical)
                     )
-                    .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 8.dp)
+                    .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp)
             ) {
-                // Kepala: judul, FPS, tutup
+                // Kepala: judul dan status di kiri; di kanan satu pil berisi dua tombol terpisah
+                // (Keluar game, tutup). Tidak ada lagi lencana FPS bertombol besar: FPS cukup teks kecil.
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 8.dp),
+                        .padding(start = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "Menu",
                             color = c.onSurface,
-                            fontSize = 18.sp,
+                            fontSize = 16.sp,
                             fontWeight = FontWeight.SemiBold
                         )
-                        Text(
-                            text = "$instanceName  \u00B7  $mcVersion",
-                            color = c.onSurfaceVariant,
-                            fontSize = 11.5.sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                text = "$instanceName  \u00B7  $mcVersion",
+                                color = c.onSurfaceVariant,
+                                fontSize = 11.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f, fill = false)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            FpsReadout(fps)
+                        }
                     }
-                    Box(
-                        modifier = Modifier
-                            .clip(CircleShape)
-                            .background(c.containerHigh)
-                            .padding(horizontal = 10.dp, vertical = 6.dp)
-                    ) {
-                        FpsReadout(fps)
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
                     if (hasLeft) {
                         // Sembunyikan panel kanan (panah ke kanan); gagang di tepi kanan memunculkannya lagi.
                         HeaderIconButton(icon = "chev_right", onClick = { rightHidden = true })
                         Spacer(modifier = Modifier.width(6.dp))
                     }
-                    HeaderIconButton(icon = "close", onClick = onDismissRequest)
+                    HeaderPill(
+                        onExit = {
+                            onDismissRequest()
+                            onExitRequest()
+                        },
+                        onClose = onDismissRequest
+                    )
                 }
 
-                // Badan: rel halaman di kiri, isi halaman di kanan.
-                Row(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .padding(top = 8.dp)
-                ) {
-                    MenuRail(pages = pages, selected = current, onSelect = { page = it })
-                    Spacer(modifier = Modifier.width(8.dp))
-                    // key: pindah halaman mengosongkan susunan lama dan mulai gulir dari atas.
-                    key(current) {
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .verticalScroll(rememberScrollState())
-                        ) {
-                            when (current) {
-                                MenuPage.HOME -> {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        ActionTile(
-                                            modifier = Modifier.weight(1f),
-                                            icon = "keyboard",
-                                            label = "Keyboard",
-                                            onClick = {
-                                                onDismissRequest()
-                                                onRequestKeyboard()
-                                            }
-                                        )
-                                        ActionTile(
-                                            modifier = Modifier.weight(1f),
-                                            icon = "eye",
-                                            label = "Tombol",
-                                            active = isControlVisible,
-                                            slash = !isControlVisible,
-                                            onClick = onToggleControlVisibility
-                                        )
-                                        ActionTile(
-                                            modifier = Modifier.weight(1f),
-                                            icon = "sliders",
-                                            label = "Atur tombol",
-                                            onClick = {
-                                                onDismissRequest()
-                                                onOpenCustomGui()
-                                            }
-                                        )
-                                        ActionTile(
-                                            modifier = Modifier.weight(1f),
-                                            icon = "terminal",
-                                            label = "Log",
-                                            onClick = {
-                                                onDismissRequest()
-                                                onOpenConsoleLog()
-                                            }
-                                        )
-                                    }
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                    RecordBar(onClick = {
-                                        onDismissRequest()
-                                        onToggleRecord()
-                                    })
-                                    SectionGap()
-                                    MenuSubheader("Pintasan tombol")
-                                    KeyGrid(onSend = onSendKeycode)
-                                }
-
-                                MenuPage.DISPLAY -> {
-                                    MenuSubheader("Resolusi")
-                                    MenuGroup {
-                                        MenuSliderRow(
-                                            label = "Resolusi render",
-                                            value = currentResolutionRatio,
-                                            min = 40,
-                                            max = 125,
-                                            step = 5,
-                                            onCommit = onResolutionChange
-                                        )
-                                        MenuSegmented(
-                                            options = listOf("Hemat 50%", "Seimbang 75%", "Penuh 100%"),
-                                            selected = when (currentResolutionRatio) {
-                                                50 -> 0
-                                                75 -> 1
-                                                100 -> 2
-                                                else -> -1
-                                            },
-                                            onSelect = { index -> onResolutionChange(intArrayOf(50, 75, 100)[index]) }
-                                        )
-                                        Spacer(modifier = Modifier.height(10.dp))
-                                    }
-                                    MenuHint(
-                                        text = "Turunkan resolusi bila FPS rendah atau HP terasa panas.",
-                                        modifier = Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp)
+                // Isi halaman yang sedang dibuka; pindah halaman lewat tab di dasar panel.
+                // key: pindah halaman mengosongkan susunan lama dan mulai gulir dari atas.
+                key(current) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .padding(top = 8.dp)
+                            .verticalScroll(rememberScrollState())
+                    ) {
+                        when (current) {
+                            MenuPage.HOME -> {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    ActionTile(
+                                        modifier = Modifier.weight(1f),
+                                        icon = "keyboard",
+                                        label = "Keyboard",
+                                        onClick = {
+                                            onDismissRequest()
+                                            onRequestKeyboard()
+                                        }
                                     )
-                                    SectionGap()
-                                    MenuSubheader("Di layar")
-                                    MenuGroup {
-                                        MenuToggleRow(
-                                            title = "Tampilkan FPS dan RAM",
-                                            subtitle = "Angka FPS dan pemakaian RAM di sudut layar game",
-                                            checked = showFpsHud,
-                                            onChange = onShowFpsHudChange
-                                        )
+                                    ActionTile(
+                                        modifier = Modifier.weight(1f),
+                                        icon = "eye",
+                                        label = "Tombol",
+                                        active = isControlVisible,
+                                        slash = !isControlVisible,
+                                        onClick = onToggleControlVisibility
+                                    )
+                                    ActionTile(
+                                        modifier = Modifier.weight(1f),
+                                        icon = "sliders",
+                                        label = "Atur tombol",
+                                        onClick = {
+                                            onDismissRequest()
+                                            onOpenCustomGui()
+                                        }
+                                    )
+                                    ActionTile(
+                                        modifier = Modifier.weight(1f),
+                                        icon = "terminal",
+                                        label = "Log",
+                                        onClick = {
+                                            onDismissRequest()
+                                            onOpenConsoleLog()
+                                        }
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(8.dp))
+                                RecordBar(onClick = {
+                                    onDismissRequest()
+                                    onToggleRecord()
+                                })
+                                SectionGap()
+                                MenuSubheader("Pintasan tombol")
+                                KeyGrid(onSend = onSendKeycode)
+                            }
+
+                            MenuPage.DISPLAY -> {
+                                MenuSubheader("Resolusi")
+                                MenuGroup {
+                                    MenuSliderRow(
+                                        label = "Resolusi render",
+                                        value = currentResolutionRatio,
+                                        min = 40,
+                                        max = 125,
+                                        step = 5,
+                                        onCommit = onResolutionChange
+                                    )
+                                    MenuSegmented(
+                                        options = listOf("Hemat 50%", "Seimbang 75%", "Penuh 100%"),
+                                        selected = when (currentResolutionRatio) {
+                                            50 -> 0
+                                            75 -> 1
+                                            100 -> 2
+                                            else -> -1
+                                        },
+                                        onSelect = { index -> onResolutionChange(intArrayOf(50, 75, 100)[index]) }
+                                    )
+                                    Spacer(modifier = Modifier.height(10.dp))
+                                }
+                                MenuHint(
+                                    text = "Turunkan resolusi bila FPS rendah atau HP terasa panas.",
+                                    modifier = Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp)
+                                )
+                                SectionGap()
+                                MenuSubheader("Di layar")
+                                MenuGroup {
+                                    MenuToggleRow(
+                                        title = "Tampilkan FPS dan RAM",
+                                        subtitle = "Angka FPS dan pemakaian RAM di sudut layar game",
+                                        checked = showFpsHud,
+                                        onChange = onShowFpsHudChange
+                                    )
+                                    MenuDivider()
+                                    MenuToggleRow(
+                                        title = "Pin FPS di layar",
+                                        subtitle = "Tetap tampil saat tombol layar disembunyikan",
+                                        checked = fpsMode == FpsMode.PINNED,
+                                        onChange = { on -> onFpsModeChange(if (on) FpsMode.PINNED else FpsMode.NORMAL) }
+                                    )
+                                    MenuDivider()
+                                    MenuToggleRow(
+                                        title = "Abaikan notch",
+                                        subtitle = "Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.",
+                                        checked = ignoreNotch,
+                                        onChange = onIgnoreNotchChange
+                                    )
+                                }
+                            }
+
+                            MenuPage.CONTROLS -> {
+                                MenuSubheader("Kamera dan kursor")
+                                MenuGroup {
+                                    MenuSliderRow(
+                                        label = "Kecepatan kamera",
+                                        value = captureSensitivity,
+                                        min = 25,
+                                        max = 250,
+                                        step = 5,
+                                        onCommit = onCaptureSensitivityChange
+                                    )
+                                    MenuDivider()
+                                    MenuSliderRow(
+                                        label = "Kecepatan kursor",
+                                        value = cursorSensitivity,
+                                        min = 25,
+                                        max = 250,
+                                        step = 5,
+                                        onCommit = onCursorSensitivityChange
+                                    )
+                                    settings?.let { s ->
                                         MenuDivider()
-                                        MenuToggleRow(
-                                            title = "Pin FPS di layar",
-                                            subtitle = "Tetap tampil saat tombol layar disembunyikan",
-                                            checked = fpsMode == FpsMode.PINNED,
-                                            onChange = { on -> onFpsModeChange(if (on) FpsMode.PINNED else FpsMode.NORMAL) }
-                                        )
-                                        MenuDivider()
-                                        MenuToggleRow(
-                                            title = "Abaikan notch",
-                                            subtitle = "Layar game diperluas sampai ke bawah notch. Matikan kalau sebagian game tertutup notch.",
-                                            checked = ignoreNotch,
-                                            onChange = onIgnoreNotchChange
+                                        MenuSliderRow(
+                                            label = "Ukuran kursor virtual",
+                                            value = s.mouseSizeDp.coerceIn(16, 48),
+                                            min = 16,
+                                            max = 48,
+                                            step = 2,
+                                            suffix = "dp",
+                                            onCommit = { v -> onUpdateSettings { it.copy(mouseSizeDp = v) } }
                                         )
                                     }
+                                    MenuDivider()
+                                    MenuChoiceRow(
+                                        title = "Mode sentuh",
+                                        options = listOf("Geser", "Ketuk"),
+                                        selected = if (mouseControlMode == MouseControlMode.SLIDE) 0 else 1,
+                                        onSelect = { index ->
+                                            onMouseControlModeChange(
+                                                if (index == 0) MouseControlMode.SLIDE else MouseControlMode.CLICK
+                                            )
+                                        },
+                                        hint = "Geser: layar jadi trackpad. Ketuk: jari langsung jadi kursor."
+                                    )
                                 }
-
-                                MenuPage.CONTROLS -> {
-                                    MenuSubheader("Kamera dan kursor")
+                                SectionGap()
+                                MenuSubheader("Gestur tombol")
+                                MenuGroup {
+                                    MenuToggleRow(
+                                        title = "Geser kamera dari tombol",
+                                        subtitle = "Tahan tombol pukul atau lompat lalu geser jari untuk memutar kamera. Matikan untuk PvP.",
+                                        checked = buttonLookDrag,
+                                        onChange = onButtonLookDragChange
+                                    )
+                                    MenuDivider()
+                                    MenuToggleRow(
+                                        title = "Geser antar tombol",
+                                        subtitle = "Geser jari dari W ke D untuk menekan tombol yang dilewati tanpa mengangkat jari.",
+                                        checked = buttonSlide,
+                                        onChange = onButtonSlideChange
+                                    )
+                                }
+                                if (showScreenControls) {
+                                    SectionGap()
+                                    MenuSubheader("Tombol layar")
                                     MenuGroup {
                                         MenuSliderRow(
-                                            label = "Kecepatan kamera",
-                                            value = captureSensitivity,
-                                            min = 25,
-                                            max = 250,
+                                            label = "Opasitas tombol",
+                                            value = controlOpacityPercent.coerceIn(30, 100),
+                                            min = 30,
+                                            max = 100,
                                             step = 5,
-                                            onCommit = onCaptureSensitivityChange
+                                            onCommit = onControlOpacityChange
                                         )
                                         MenuDivider()
-                                        MenuSliderRow(
-                                            label = "Kecepatan kursor",
-                                            value = cursorSensitivity,
-                                            min = 25,
-                                            max = 250,
-                                            step = 5,
-                                            onCommit = onCursorSensitivityChange
+                                        MenuToggleRow(
+                                            title = "Pukul lewat layar",
+                                            subtitle = "Ketuk atau tahan area kosong layar untuk memukul. Matikan supaya menggeser kamera tidak ikut memukul.",
+                                            checked = touchAttack,
+                                            onChange = onTouchAttackChange
+                                        )
+                                        MenuDivider()
+                                        MenuToggleRow(
+                                            title = "Hotbar sentuh",
+                                            subtitle = "Ketuk hotbar di bagian bawah layar untuk memilih slot.",
+                                            checked = hotbarTouch,
+                                            onChange = onHotbarTouchChange
                                         )
                                         settings?.let { s ->
                                             MenuDivider()
-                                            MenuSliderRow(
-                                                label = "Ukuran kursor virtual",
-                                                value = s.mouseSizeDp.coerceIn(16, 48),
-                                                min = 16,
-                                                max = 48,
-                                                step = 2,
-                                                suffix = "dp",
-                                                onCommit = { v -> onUpdateSettings { it.copy(mouseSizeDp = v) } }
+                                            MenuToggleRow(
+                                                title = "Preview ketikan",
+                                                subtitle = "Huruf yang kamu ketik tampil di bar kecil di atas keyboard layar supaya bisa diperiksa sebelum dikirim.",
+                                                checked = s.typingPreview,
+                                                onChange = { on -> onUpdateSettings { it.copy(typingPreview = on) } }
                                             )
                                         }
+                                    }
+                                }
+                                settings?.let { s ->
+                                    SectionGap()
+                                    MenuSubheader("Mouse fisik")
+                                    MenuGroup {
+                                        MenuSliderRow(
+                                            label = "Kecepatan kursor mouse",
+                                            value = s.physicalMouseCursorSpeed.coerceIn(20, 300),
+                                            min = 20,
+                                            max = 300,
+                                            step = 10,
+                                            onCommit = { v -> onUpdateSettings { it.copy(physicalMouseCursorSpeed = v) } }
+                                        )
                                         MenuDivider()
-                                        MenuChoiceRow(
-                                            title = "Mode sentuh",
-                                            options = listOf("Geser", "Ketuk"),
-                                            selected = if (mouseControlMode == MouseControlMode.SLIDE) 0 else 1,
-                                            onSelect = { index ->
-                                                onMouseControlModeChange(
-                                                    if (index == 0) MouseControlMode.SLIDE else MouseControlMode.CLICK
-                                                )
-                                            },
-                                            hint = "Geser: layar jadi trackpad. Ketuk: jari langsung jadi kursor."
+                                        MenuSliderRow(
+                                            label = "Kecepatan kamera mouse",
+                                            value = s.physicalMouseCameraSpeed.coerceIn(20, 300),
+                                            min = 20,
+                                            max = 300,
+                                            step = 10,
+                                            onCommit = { v -> onUpdateSettings { it.copy(physicalMouseCameraSpeed = v) } }
                                         )
                                     }
-                                    SectionGap()
-                                    MenuSubheader("Gestur tombol")
+                                    MenuHint(
+                                        text = "Hanya untuk mouse yang disambungkan ke HP. 100% = sama dengan kecepatan di atas.",
+                                        modifier = Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp)
+                                    )
+                                }
+                            }
+
+                            MenuPage.GYRO -> {
+                                MenuSubheader("Kamera dengan gyro")
+                                if (!gyroSupported) {
+                                    MenuGroup {
+                                        MenuHint(
+                                            text = "HP ini tidak punya sensor gyro, jadi fitur ini tidak bisa dipakai.",
+                                            modifier = Modifier.padding(vertical = 12.dp)
+                                        )
+                                    }
+                                } else {
                                     MenuGroup {
                                         MenuToggleRow(
-                                            title = "Geser kamera dari tombol",
-                                            subtitle = "Tahan tombol pukul atau lompat lalu geser jari untuk memutar kamera. Matikan untuk PvP.",
-                                            checked = buttonLookDrag,
-                                            onChange = onButtonLookDragChange
+                                            title = "Kamera dengan gyro",
+                                            subtitle = "Putar kamera dengan menggerakkan HP. Hanya aktif saat bermain, bukan di menu.",
+                                            checked = gyroEnabled,
+                                            onChange = onGyroEnabledChange
                                         )
-                                        MenuDivider()
-                                        MenuToggleRow(
-                                            title = "Geser antar tombol",
-                                            subtitle = "Geser jari dari W ke D untuk menekan tombol yang dilewati tanpa mengangkat jari.",
-                                            checked = buttonSlide,
-                                            onChange = onButtonSlideChange
-                                        )
-                                    }
-                                    if (showScreenControls) {
-                                        SectionGap()
-                                        MenuSubheader("Tombol layar")
-                                        MenuGroup {
+                                        if (gyroEnabled) {
+                                            MenuDivider()
                                             MenuSliderRow(
-                                                label = "Opasitas tombol",
-                                                value = controlOpacityPercent.coerceIn(30, 100),
-                                                min = 30,
+                                                label = "Sensitivitas gyro",
+                                                value = gyroSensitivity.coerceIn(25, 400),
+                                                min = 25,
+                                                max = 400,
+                                                step = 5,
+                                                onCommit = onGyroSensitivityChange
+                                            )
+                                            MenuDivider()
+                                            MenuSliderRow(
+                                                label = "Kehalusan gyro",
+                                                value = gyroSmoothing.coerceIn(0, 100),
+                                                min = 0,
                                                 max = 100,
                                                 step = 5,
-                                                onCommit = onControlOpacityChange
+                                                onCommit = onGyroSmoothingChange
                                             )
-                                            MenuDivider()
-                                            MenuToggleRow(
-                                                title = "Pukul lewat layar",
-                                                subtitle = "Ketuk atau tahan area kosong layar untuk memukul. Matikan supaya menggeser kamera tidak ikut memukul.",
-                                                checked = touchAttack,
-                                                onChange = onTouchAttackChange
-                                            )
-                                            MenuDivider()
-                                            MenuToggleRow(
-                                                title = "Hotbar sentuh",
-                                                subtitle = "Ketuk hotbar di bagian bawah layar untuk memilih slot.",
-                                                checked = hotbarTouch,
-                                                onChange = onHotbarTouchChange
-                                            )
-                                            settings?.let { s ->
-                                                MenuDivider()
-                                                MenuToggleRow(
-                                                    title = "Preview ketikan",
-                                                    subtitle = "Huruf yang kamu ketik tampil di bar kecil di atas keyboard layar supaya bisa diperiksa sebelum dikirim.",
-                                                    checked = s.typingPreview,
-                                                    onChange = { on -> onUpdateSettings { it.copy(typingPreview = on) } }
+                                            if (gyroSoftware) {
+                                                MenuHint(
+                                                    text = "HP ini tidak punya gyro asli, jadi gerakannya dihitung dari sensor lain dan bisa terasa sedikit tertunda. Kehalusan tinggi meredam goyangan; turunkan bila terasa berat.",
+                                                    modifier = Modifier.padding(bottom = 8.dp)
                                                 )
                                             }
-                                        }
-                                    }
-                                    settings?.let { s ->
-                                        SectionGap()
-                                        MenuSubheader("Mouse fisik")
-                                        MenuGroup {
-                                            MenuSliderRow(
-                                                label = "Kecepatan kursor mouse",
-                                                value = s.physicalMouseCursorSpeed.coerceIn(20, 300),
-                                                min = 20,
-                                                max = 300,
-                                                step = 10,
-                                                onCommit = { v -> onUpdateSettings { it.copy(physicalMouseCursorSpeed = v) } }
-                                            )
                                             MenuDivider()
-                                            MenuSliderRow(
-                                                label = "Kecepatan kamera mouse",
-                                                value = s.physicalMouseCameraSpeed.coerceIn(20, 300),
-                                                min = 20,
-                                                max = 300,
-                                                step = 10,
-                                                onCommit = { v -> onUpdateSettings { it.copy(physicalMouseCameraSpeed = v) } }
-                                            )
-                                        }
-                                        MenuHint(
-                                            text = "Hanya untuk mouse yang disambungkan ke HP. 100% = sama dengan kecepatan di atas.",
-                                            modifier = Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp)
-                                        )
-                                    }
-                                }
-
-                                MenuPage.GYRO -> {
-                                    MenuSubheader("Kamera dengan gyro")
-                                    if (!gyroSupported) {
-                                        MenuGroup {
-                                            MenuHint(
-                                                text = "HP ini tidak punya sensor gyro, jadi fitur ini tidak bisa dipakai.",
-                                                modifier = Modifier.padding(vertical = 12.dp)
-                                            )
-                                        }
-                                    } else {
-                                        MenuGroup {
                                             MenuToggleRow(
-                                                title = "Kamera dengan gyro",
-                                                subtitle = "Putar kamera dengan menggerakkan HP. Hanya aktif saat bermain, bukan di menu.",
-                                                checked = gyroEnabled,
-                                                onChange = onGyroEnabledChange
-                                            )
-                                            if (gyroEnabled) {
-                                                MenuDivider()
-                                                MenuSliderRow(
-                                                    label = "Sensitivitas gyro",
-                                                    value = gyroSensitivity.coerceIn(25, 400),
-                                                    min = 25,
-                                                    max = 400,
-                                                    step = 5,
-                                                    onCommit = onGyroSensitivityChange
-                                                )
-                                                MenuDivider()
-                                                MenuSliderRow(
-                                                    label = "Kehalusan gyro",
-                                                    value = gyroSmoothing.coerceIn(0, 100),
-                                                    min = 0,
-                                                    max = 100,
-                                                    step = 5,
-                                                    onCommit = onGyroSmoothingChange
-                                                )
-                                                if (gyroSoftware) {
-                                                    MenuHint(
-                                                        text = "HP ini tidak punya gyro asli, jadi gerakannya dihitung dari sensor lain dan bisa terasa sedikit tertunda. Kehalusan tinggi meredam goyangan; turunkan bila terasa berat.",
-                                                        modifier = Modifier.padding(bottom = 8.dp)
-                                                    )
-                                                }
-                                                MenuDivider()
-                                                MenuToggleRow(
-                                                    title = "Balik atas-bawah",
-                                                    subtitle = "Condongkan HP ke atas untuk melihat ke bawah.",
-                                                    checked = gyroInvertY,
-                                                    onChange = onGyroInvertYChange
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-
-                                MenuPage.RECORD -> {
-                                    RecordBar(onClick = {
-                                        onDismissRequest()
-                                        onToggleRecord()
-                                    })
-                                    SectionGap()
-                                    MenuSubheader("Rekaman")
-                                    MenuGroup {
-                                        RecordModeRow(
-                                            withControls = recordWithControls,
-                                            onWithControlsChange = onRecordWithControlsChange
-                                        )
-                                    }
-                                    settings?.let { s ->
-                                        SectionGap()
-                                        MenuSubheader("Kualitas")
-                                        MenuGroup {
-                                            MenuChoiceRow(
-                                                title = "Kualitas rekaman layar",
-                                                options = listOf("Hemat", "Ringan", "Tajam"),
-                                                selected = when (s.recordQuality) {
-                                                    "eco" -> 0
-                                                    "high" -> 2
-                                                    else -> 1
-                                                },
-                                                onSelect = { index ->
-                                                    val quality = arrayOf("eco", "light", "high")[index]
-                                                    onUpdateSettings { it.copy(recordQuality = quality) }
-                                                },
-                                                hint = "Hemat 540p, Ringan 720p, Tajam 1080p. Makin kecil makin ringan untuk HP."
-                                            )
-                                            MenuDivider()
-                                            MenuChoiceRow(
-                                                title = "FPS rekaman",
-                                                options = listOf("30 fps", "60 fps"),
-                                                selected = if (s.recordFps >= 60) 1 else 0,
-                                                onSelect = { index ->
-                                                    val rate = if (index == 1) 60 else 30
-                                                    onUpdateSettings { it.copy(recordFps = rate) }
-                                                },
-                                                hint = "30 fps jauh lebih ringan. 60 fps hanya untuk HP yang kuat."
+                                                title = "Balik atas-bawah",
+                                                subtitle = "Condongkan HP ke atas untuk melihat ke bawah.",
+                                                checked = gyroInvertY,
+                                                onChange = onGyroInvertYChange
                                             )
                                         }
-                                        MenuHint(
-                                            text = "Perubahan berlaku di rekaman berikutnya.",
-                                            modifier = Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp)
-                                        )
                                     }
                                 }
                             }
-                            Spacer(modifier = Modifier.height(8.dp))
+
+                            MenuPage.RECORD -> {
+                                RecordBar(onClick = {
+                                    onDismissRequest()
+                                    onToggleRecord()
+                                })
+                                SectionGap()
+                                MenuSubheader("Rekaman")
+                                MenuGroup {
+                                    RecordModeRow(
+                                        withControls = recordWithControls,
+                                        onWithControlsChange = onRecordWithControlsChange
+                                    )
+                                }
+                                settings?.let { s ->
+                                    SectionGap()
+                                    MenuSubheader("Kualitas")
+                                    MenuGroup {
+                                        MenuChoiceRow(
+                                            title = "Kualitas rekaman layar",
+                                            options = listOf("Hemat", "Ringan", "Tajam"),
+                                            selected = when (s.recordQuality) {
+                                                "eco" -> 0
+                                                "high" -> 2
+                                                else -> 1
+                                            },
+                                            onSelect = { index ->
+                                                val quality = arrayOf("eco", "light", "high")[index]
+                                                onUpdateSettings { it.copy(recordQuality = quality) }
+                                            },
+                                            hint = "Hemat 540p, Ringan 720p, Tajam 1080p. Makin kecil makin ringan untuk HP."
+                                        )
+                                        MenuDivider()
+                                        MenuChoiceRow(
+                                            title = "FPS rekaman",
+                                            options = listOf("30 fps", "60 fps"),
+                                            selected = if (s.recordFps >= 60) 1 else 0,
+                                            onSelect = { index ->
+                                                val rate = if (index == 1) 60 else 30
+                                                onUpdateSettings { it.copy(recordFps = rate) }
+                                            },
+                                            hint = "30 fps jauh lebih ringan. 60 fps hanya untuk HP yang kuat."
+                                        )
+                                    }
+                                    MenuHint(
+                                        text = "Perubahan berlaku di rekaman berikutnya.",
+                                        modifier = Modifier.padding(start = 6.dp, top = 6.dp, end = 6.dp)
+                                    )
+                                }
+                            }
                         }
+                        Spacer(modifier = Modifier.height(8.dp))
                     }
                 }
 
-                // Satu-satunya jalan keluar dari game: tombol yang selalu terlihat di dasar panel.
+                // Tab halaman di dasar panel (pengganti rel samping): ikon dengan label kecil di bawahnya.
                 Spacer(modifier = Modifier.height(6.dp))
-                ExitButton(
-                    onClick = {
-                        onDismissRequest()
-                        onExitRequest()
-                    }
-                )
+                MenuTabBar(pages = pages, selected = current, onSelect = { page = it })
             }
             if (!showRight) RightPanelHandle(onShow = { rightHidden = false })
             leftPanel?.invoke(this)
@@ -708,72 +700,122 @@ private fun RightPanelHandle(onShow: () -> Unit) {
 
 @Composable
 private fun SectionGap() {
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(10.dp))
 }
 
-/** Tombol bulat kecil di kepala panel (tutup, sembunyikan panel). */
+/** Tombol bulat kecil di kepala panel (sembunyikan panel kanan saat ada panel kiri). */
 @Composable
 private fun HeaderIconButton(icon: String, onClick: () -> Unit) {
     val c = rememberMenuPalette()
     Box(
         modifier = Modifier
-            .size(36.dp)
+            .size(30.dp)
             .clip(CircleShape)
             .background(c.containerHigh)
             .amberTap(onClick),
         contentAlignment = Alignment.Center
     ) {
-        AmberIcon(icon, 14.dp, c.onSurface)
+        AmberIcon(icon, 12.dp, c.onSurface)
     }
 }
 
 /**
- * Rel halaman gaya M3 NavigationRail: ikon dengan penanda pil di belakang halaman terpilih (berwarna
- * aksen pengguna) dan label di bawahnya. Bisa digulir bila layar terlalu pendek untuk semua halaman.
+ * Tab halaman di dasar panel, gaya M3 NavigationBar yang dipipihkan: satu bilah bersudut bundar, ikon kecil
+ * dengan penanda pil (warna aksen pengguna) di halaman terpilih, dan label 10sp di bawahnya. Setiap tab
+ * sama lebar, jadi 4 atau 5 halaman sama-sama muat tanpa digulir.
  */
 @Composable
-private fun MenuRail(
+private fun MenuTabBar(
     pages: List<MenuPage>,
     selected: MenuPage,
     onSelect: (MenuPage) -> Unit
 ) {
     val c = rememberMenuPalette()
-    Column(
+    Row(
         modifier = Modifier
-            .width(62.dp)
-            .fillMaxHeight()
-            .verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(c.container)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         pages.forEach { p ->
             val on = p == selected
             Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
+                    .weight(1f)
+                    .clip(RoundedCornerShape(14.dp))
                     .amberTap { onSelect(p) }
                     .padding(vertical = 3.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Box(
                     modifier = Modifier
-                        .size(width = 48.dp, height = 28.dp)
+                        .size(width = 40.dp, height = 22.dp)
                         .background(if (on) c.primaryContainer else Color.Transparent, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    AmberIcon(p.icon, 18.dp, if (on) c.onPrimaryContainer else c.onSurfaceVariant)
+                    AmberIcon(p.icon, 16.dp, if (on) c.onPrimaryContainer else c.onSurfaceVariant)
                 }
-                Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = p.label,
                     color = if (on) c.onSurface else c.onSurfaceVariant,
-                    fontSize = 10.5.sp,
-                    fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium,
+                    fontSize = 10.sp,
+                    fontWeight = if (on) FontWeight.Medium else FontWeight.Normal,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
+        }
+    }
+}
+
+/**
+ * Pil di kanan atas: satu wadah berisi dua tombol yang tetap terpisah, Keluar game (di kiri, teks merah
+ * lembut tanpa isian merah penuh) dan tutup menu (di kanan), dipisah garis tipis. Keluar game tetap
+ * lewat dialog konfirmasi, karena tombolnya bersebelahan dengan tombol tutup yang sering diketuk.
+ */
+@Composable
+private fun HeaderPill(onExit: () -> Unit, onClose: () -> Unit) {
+    val c = rememberMenuPalette()
+    Row(
+        modifier = Modifier
+            .height(32.dp)
+            .clip(CircleShape)
+            .background(c.containerHigh),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxHeight()
+                .amberTap(onExit)
+                .padding(start = 12.dp, end = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            AmberIcon("power", 13.dp, c.onErrorContainer)
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = "Keluar game",
+                color = c.onErrorContainer,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1
+            )
+        }
+        Box(
+            modifier = Modifier
+                .width(1.dp)
+                .height(14.dp)
+                .background(c.outline)
+        )
+        Box(
+            modifier = Modifier
+                .fillMaxHeight()
+                .width(38.dp)
+                .amberTap(onClose),
+            contentAlignment = Alignment.Center
+        ) {
+            AmberIcon("close", 13.dp, c.onSurface)
         }
     }
 }
@@ -791,20 +833,20 @@ private fun ActionTile(
     val c = rememberMenuPalette()
     Column(
         modifier = modifier
-            .height(62.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (active) c.primaryContainer else c.containerHigh)
+            .height(46.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (active) c.primaryContainer else c.container)
             .amberTap(onClick)
             .padding(horizontal = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        AmberIcon(icon, 20.dp, if (active) c.onPrimaryContainer else c.onSurface, slash = slash)
-        Spacer(modifier = Modifier.height(4.dp))
+        AmberIcon(icon, 17.dp, if (active) c.onPrimaryContainer else c.onSurface, slash = slash)
+        Spacer(modifier = Modifier.height(3.dp))
         Text(
             text = label,
             color = if (active) c.onSurface else c.onSurfaceVariant,
-            fontSize = 10.5.sp,
+            fontSize = 10.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -814,11 +856,11 @@ private fun ActionTile(
 /** Pintasan tombol keyboard, tiga kolom. Mengirim satu ketukan tombol ke game. */
 @Composable
 private fun KeyGrid(onSend: (Int) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
         MenuKeys.chunked(3).forEach { rowKeys ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
             ) {
                 rowKeys.forEach { k ->
                     KeyChip(Modifier.weight(1f), k.label, k.desc) { onSend(k.code) }
@@ -839,9 +881,9 @@ private fun KeyChip(
     val c = rememberMenuPalette()
     Column(
         modifier = modifier
-            .height(42.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(c.containerHigh)
+            .height(36.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(c.container)
             .amberTap(onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -849,14 +891,14 @@ private fun KeyChip(
         Text(
             text = label,
             color = c.onSurface,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
             maxLines = 1
         )
         Text(
             text = desc,
             color = c.onSurfaceVariant,
-            fontSize = 10.sp,
+            fontSize = 9.5.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -884,9 +926,9 @@ private fun RecordBar(onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(40.dp)
+            .height(36.dp)
             .clip(CircleShape)
-            .background(if (rec) c.errorContainer else c.containerHigh)
+            .background(if (rec) c.errorContainer else c.container)
             .amberTap(onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -896,15 +938,15 @@ private fun RecordBar(onClick: () -> Unit) {
         Text(
             text = if (rec) "Berhenti merekam" else "Rekam layar",
             color = if (rec) c.onErrorContainer else c.onSurface,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
+            fontSize = 12.5.sp,
+            fontWeight = FontWeight.Medium,
             maxLines = 1,
             modifier = Modifier.weight(1f)
         )
         Text(
             text = if (rec) "%02d:%02d".format(seconds / 60L, seconds % 60L) else "Ketuk untuk mulai",
             color = if (rec) c.onErrorContainer else c.onSurfaceVariant,
-            fontSize = 11.5.sp,
+            fontSize = 11.sp,
             maxLines = 1
         )
     }
@@ -928,29 +970,4 @@ private fun RecordModeRow(
             else -> "Tombol layar disembunyikan dari video (tetap bisa disentuh)."
         }
     )
-}
-
-/** Tombol keluar: pil errorContainer (merah tua tipis) dengan teks merah muda, bukan blok merah penuh. */
-@Composable
-private fun ExitButton(onClick: () -> Unit) {
-    val c = rememberMenuPalette()
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(42.dp)
-            .clip(CircleShape)
-            .background(c.errorContainer)
-            .amberTap(onClick),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
-    ) {
-        AmberIcon("power", 16.dp, c.onErrorContainer)
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text = "Keluar dari game",
-            color = c.onErrorContainer,
-            fontSize = 13.5.sp,
-            fontWeight = FontWeight.Bold
-        )
-    }
 }

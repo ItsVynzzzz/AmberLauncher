@@ -1,0 +1,7 @@
+# judul: Sidebar dalam game lebih ramping, halaman berpindah lewat tab di bawah
+[id]
+~ Sidebar dalam game dirapikan: halaman berpindah lewat tab di bawah (bukan rel di samping), tampilan lebih tipis dan tenang.
+~ Tombol Keluar game dan tombol tutup kini berada dalam satu pil di kanan atas; Keluar game tetap meminta konfirmasi.
+[en]
+~ The in-game sidebar is slimmer and calmer: pages now switch with tabs at the bottom instead of a side rail.
+~ Exit game and Close now sit together in one pill at the top right; Exit game still asks for confirmation.

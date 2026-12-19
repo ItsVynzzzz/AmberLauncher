@@ -88,7 +88,7 @@ internal class MenuPalette(accent: Color, accentSoft: Color) {
     /** Isian saklar nyala; sedikit lebih terang dari aksen supaya terlihat di atas permukaan gelap. */
     val primary: Color = lerp(accent, accentSoft, 0.2f)
     val onPrimary: Color = Color.White
-    val primaryContainer: Color = lerp(containerHigh, accent, 0.55f)
+    val primaryContainer: Color = lerp(containerHigh, accent, 0.42f)
     val onPrimaryContainer: Color = accentSoft
 
     /** Warna terang untuk bagian terisi penggeser dan angka nilainya. */
@@ -105,7 +105,7 @@ internal fun rememberMenuPalette(): MenuPalette {
     return remember(accent, soft) { MenuPalette(accent, soft) }
 }
 
-private val GroupShape = RoundedCornerShape(20.dp)
+private val GroupShape = RoundedCornerShape(14.dp)
 
 /**
  * Lebar = [fraction] dari lebar yang tersedia, tetapi tidak lebih dari [maxWidth].
@@ -160,7 +160,7 @@ internal fun MenuGroup(content: @Composable ColumnScope.() -> Unit) {
             .fillMaxWidth()
             .clip(GroupShape)
             .background(c.container)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = 12.dp),
         content = content
     )
 }
@@ -191,21 +191,21 @@ internal fun MenuToggleRow(
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .amberTap { onChange(!checked) }
-            .padding(vertical = 10.dp),
+            .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
                 color = c.onSurface,
-                fontSize = 13.5.sp,
+                fontSize = 13.sp,
                 fontWeight = FontWeight.Medium
             )
             Text(
                 text = subtitle,
                 color = c.onSurfaceVariant,
-                fontSize = 11.sp,
-                lineHeight = 15.sp
+                fontSize = 10.5.sp,
+                lineHeight = 14.sp
             )
         }
         Spacer(modifier = Modifier.width(12.dp))
@@ -222,14 +222,14 @@ internal fun MenuSwitch(checked: Boolean) {
     val c = rememberMenuPalette()
     Box(
         modifier = Modifier
-            .size(width = 44.dp, height = 26.dp)
+            .size(width = 40.dp, height = 24.dp)
             .drawBehind {
                 val r = size.height / 2f
                 if (checked) {
                     drawRoundRect(color = c.primary, cornerRadius = CornerRadius(r))
                     drawCircle(
                         color = c.onPrimary,
-                        radius = r - 4.dp.toPx(),
+                        radius = r - 4.5.dp.toPx(),
                         center = Offset(size.width - r, r)
                     )
                 } else {
@@ -242,7 +242,7 @@ internal fun MenuSwitch(checked: Boolean) {
                         cornerRadius = CornerRadius(r - sw / 2f),
                         style = Stroke(width = sw)
                     )
-                    drawCircle(color = c.onSurfaceVariant, radius = 5.dp.toPx(), center = Offset(r, r))
+                    drawCircle(color = c.onSurfaceVariant, radius = 4.5.dp.toPx(), center = Offset(r, r))
                 }
             }
     )
@@ -269,7 +269,7 @@ internal fun MenuSliderRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 10.dp, bottom = 4.dp)
+            .padding(top = 8.dp, bottom = 2.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -278,7 +278,7 @@ internal fun MenuSliderRow(
             Text(
                 text = label,
                 color = c.onSurface,
-                fontSize = 13.5.sp,
+                fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f)
             )
@@ -333,7 +333,7 @@ private fun MenuSlider(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(30.dp)
+            .height(28.dp)
             // D-pad kiri/kanan menggeser satu langkah saat penggeser disorot.
             .onKeyEvent { event ->
                 val dir = when (event.key) {
@@ -358,14 +358,14 @@ private fun MenuSlider(
                 val y = size.height / 2f
                 val span = size.width - 2f * pad
                 val frac = ((read() - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
-                val sw = 4.dp.toPx()
+                val sw = 3.dp.toPx()
                 drawLine(c.outline, Offset(pad, y), Offset(pad + span, y), sw, StrokeCap.Round)
                 if (frac > 0f) {
                     drawLine(c.accentSoft, Offset(pad, y), Offset(pad + span * frac, y), sw, StrokeCap.Round)
                 }
                 val center = Offset(pad + span * frac, y)
-                drawCircle(c.accentSoft.copy(alpha = 0.20f), 12.dp.toPx(), center)
-                drawCircle(c.accentSoft, 8.dp.toPx(), center)
+                drawCircle(c.accentSoft.copy(alpha = 0.18f), 10.dp.toPx(), center)
+                drawCircle(c.accentSoft, 7.dp.toPx(), center)
                 if (focused.value) drawGamepadFocusRing()
             }
             .pointerInput(range, step) {
@@ -412,7 +412,7 @@ internal fun MenuSegmented(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(34.dp)
+            .height(30.dp)
             .clip(CircleShape)
             .border(1.dp, c.outline, CircleShape)
     ) {
@@ -437,8 +437,8 @@ internal fun MenuSegmented(
                 Text(
                     text = label,
                     color = if (on) c.onPrimaryContainer else c.onSurface,
-                    fontSize = 11.5.sp,
-                    fontWeight = if (on) FontWeight.Bold else FontWeight.Medium,
+                    fontSize = 11.sp,
+                    fontWeight = if (on) FontWeight.SemiBold else FontWeight.Normal,
                     maxLines = 1
                 )
             }
@@ -459,15 +459,15 @@ internal fun MenuChoiceRow(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 10.dp)
+            .padding(vertical = 8.dp)
     ) {
         Text(
             text = title,
             color = c.onSurface,
-            fontSize = 13.5.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Medium
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(6.dp))
         MenuSegmented(options = options, selected = selected, onSelect = onSelect)
         if (hint != null) {
             MenuHint(text = hint, modifier = Modifier.padding(top = 6.dp, start = 2.dp, end = 2.dp))

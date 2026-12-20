@@ -106,3 +106,15 @@ index d527f86..5c05569 100644
          InputSink s = sink;
          if (s != null) {
              s.mouseButton(button, isDown);
+diff --git a/changelog/entries/20261220-diagnosis-klik.txt b/changelog/entries/20261220-diagnosis-klik.txt
+new file mode 100644
+index 0000000..2aabda1
+--- /dev/null
++++ b/changelog/entries/20261220-diagnosis-klik.txt
+@@ -0,0 +1,5 @@
++# judul: Laporan sesi mencatat klik yang terkirim ke game
++[id]
++~ Laporan sesi mencatat klik yang terkirim ke game: jumlah klik kiri, kanan, dan tengah serta lama tahan tombol serang, untuk menelusuri serangan atau penghancuran blok yang tidak masuk.
++[en]
++~ The session report records clicks sent to the game: counts of left, right, and middle clicks and how long the attack button was held, to trace attacks or block breaking that do not register.
+# FIN part=1/1 files=4

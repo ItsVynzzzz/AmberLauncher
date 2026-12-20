@@ -92,6 +92,7 @@ object HorizonMods {
     private val OUR_MESSAGES = setOf(
         MSG_FORMAT, MSG_TOO_BIG, MSG_EXPANDED, MSG_NO_MANIFEST, MSG_BAD_MANIFEST, MSG_NO_CODE, MSG_WASM_BIG,
         MSG_FOLDER_CLASH, MSG_LIST, MSG_NOT_FOUND, MSG_WASM_GONE, MSG_NATIVE_BAD, MSG_NATIVE_TOGGLE, MSG_NATIVE_ONLY_STARLING,
+        SunriseMods.MSG_BAD, SunriseMods.MSG_TOO_BIG, SunriseMods.MSG_OLD_FORMAT,
         HorizonContent.MSG_NAME, HorizonContent.MSG_TOO_MANY, HorizonContent.MSG_UNSAFE, HorizonContent.MSG_SAVE
     )
 
@@ -183,6 +184,8 @@ object HorizonMods {
      */
     fun installed(home: File, compiled: Set<String>? = null): List<InstalledModItem> {
         val game = HorizonContent.gameHome(home)
+        // Mesin Rust berbasis Sunrise hanya memuat mod .smod dari sunrise-mods/ (lihat SunriseMods).
+        if (home.name == StarlingEngine.HOME_DIR) return SunriseMods.installed(game)
         val state = readList(game)
         val result = ArrayList<InstalledModItem>()
         for (b in bundledFor(home)) {
@@ -281,6 +284,10 @@ object HorizonMods {
 
     /** Menghidupkan atau mematikan satu mod ([fileName] dari daftar Terpasang). Berlaku saat game dibuka lagi. */
     fun setEnabled(home: File, fileName: String, on: Boolean) {
+        if (home.name == StarlingEngine.HOME_DIR) {
+            SunriseMods.setEnabled(HorizonContent.gameHome(home), fileName, on)
+            return
+        }
         // Mod native (.hnmod) punya saklar hanya bila sudah masuk ke pustaka hasil Compile; selain itu mod masuk ke game
         // lewat build mesin Amber, bukan di HP.
         if (fileName.startsWith(NATIVE_PREFIX)) {
@@ -306,6 +313,7 @@ object HorizonMods {
 
     /** Menghapus berkas .hmod; pilihannya di horizon-mods.txt ikut dilepas. */
     fun delete(home: File, fileName: String): Boolean {
+        if (home.name == StarlingEngine.HOME_DIR) return SunriseMods.delete(HorizonContent.gameHome(home), fileName)
         if (fileName.startsWith(NATIVE_PREFIX)) {
             val native = fileName.removePrefix(NATIVE_PREFIX)
             if (!HorizonContent.plainName(native) || !native.endsWith(NATIVE_EXTENSION)) return false
@@ -432,6 +440,13 @@ object HorizonMods {
      * Berkas sementara tidak dihapus di sini. Mengembalikan nama berkas akhir.
      */
     fun install(staged: File, home: File, name: String, compiled: Set<String> = emptySet()): Result<String> {
+        if (home.name == StarlingEngine.HOME_DIR) {
+            return if (name.lowercase().endsWith(SunriseMods.EXTENSION)) {
+                SunriseMods.install(staged, HorizonContent.gameHome(home))
+            } else {
+                Result.failure(IOException(SunriseMods.MSG_OLD_FORMAT))
+            }
+        }
         if (name.lowercase().endsWith(NATIVE_EXTENSION)) return installNative(staged, home, name, compiled)
         return try {
             val manifest = inspect(staged, name, home.name == StarlingEngine.HOME_DIR)

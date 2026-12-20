@@ -40,7 +40,7 @@ import org.json.JSONObject
  * peringatan sistem.
  *
  * Sesi mesin Starling ([ENGINE_STARLING]) disimpan dengan cara yang sama, tetapi isinya disusun dari berkas milik mesin
- * (logs/latest.log, performance/, horizon-graphics.txt) dan dari riwayat Android tentang kenapa prosesnya berhenti,
+ * (logs/latest.log, performance/, sunrise-graphics.txt) dan dari riwayat Android tentang kenapa prosesnya berhenti,
  * karena mesinnya berjalan di proses :rust dan tidak menulis ke latestlog.txt milik launcher.
  *
  * Aman dipanggil dari proses game maupun proses launcher.
@@ -380,10 +380,10 @@ object GameLogArchive {
                 }
             }
 
-            val graphics = File(game, "horizon-graphics.txt")
+            val graphics = File(game, "sunrise-graphics.txt")
             if (graphics.isFile) {
                 w.line("")
-                w.line("-- horizon-graphics.txt (pickedShaderPack = shader yang dipilih) --")
+                w.line("-- sunrise-graphics.txt (pickedShaderPack = shader yang dipilih) --")
                 writeHead(w, graphics, MAX_CONFIG_BYTES)
             }
 
@@ -580,7 +580,7 @@ object GameLogArchive {
      */
     private fun writeStarlingSettings(w: Writer, gameDir: File) {
         w.section("Mesin Rust: pengaturan")
-        for (name in listOf("horizon-graphics.txt", "horizon-extras.txt", "horizon-mods.txt", "amber-applied.json")) {
+        for (name in listOf("sunrise-graphics.txt", "horizon-extras.txt", "horizon-mods.txt", "amber-applied.json")) {
             val f = File(gameDir, name)
             if (!f.isFile || f.length() == 0L) continue
             w.line("-- $name --")

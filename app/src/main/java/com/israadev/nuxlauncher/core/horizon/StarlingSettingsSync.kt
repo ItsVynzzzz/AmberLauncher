@@ -9,10 +9,10 @@ import org.json.JSONObject
  * Menyatukan pengaturan Rust di Amber (Pengaturan > Rust) dengan mesin Starling.
  *
  * Tab itu semula hanya menulis `android-launcher.json` milik Horizon. Starling tidak membaca berkas itu: pengaturan
- * grafisnya ada di `horizon-graphics.txt` (satu baris `kunci:nilai`, sebelah options.txt; `graphics.rs` di sumbernya).
+ * grafisnya ada di `sunrise-graphics.txt` (satu baris `kunci:nilai`, sebelah options.txt; `graphics.rs` di sumbernya).
  * Saat PLAY, pilihan Amber yang punya padanan di Starling ditulis ke berkas itu ([desired]):
  *
- * | Amber | horizon-graphics.txt |
+ * | Amber | sunrise-graphics.txt |
  * |---|---|
  * | Renderer | `graphicsApi` (kompatibel = auto, Vulkan cepat = vulkan, OpenGL ES = opengl) |
  * | Skala resolusi | `resolutionScale` |
@@ -37,11 +37,11 @@ import org.json.JSONObject
 object StarlingSettingsSync {
 
     private const val TAG = "RustSettings"
-    const val GRAPHICS_FILE = "horizon-graphics.txt"
+    const val GRAPHICS_FILE = "sunrise-graphics.txt"
     private const val APPLIED_FILE = "amber-applied.json"
     private const val TEMP_SUFFIX = ".amber-tmp"
 
-    /** Nilai horizon-graphics.txt yang diwakili pilihan Amber [s]. Urutan dan kuncinya tetap. */
+    /** Nilai sunrise-graphics.txt yang diwakili pilihan Amber [s]. Urutan dan kuncinya tetap. */
     internal fun desired(s: RustSettings): Map<String, String> = linkedMapOf(
         "graphicsApi" to when (s.renderer) {
             "vulkan" -> "vulkan"
@@ -73,7 +73,7 @@ object StarlingSettingsSync {
     }
 
     /**
-     * Teks horizon-graphics.txt dengan [changes] diterapkan: baris kunci yang sudah ada diganti nilainya (baris ganda
+     * Teks sunrise-graphics.txt dengan [changes] diterapkan: baris kunci yang sudah ada diganti nilainya (baris ganda
      * untuk kunci yang sama dibuang, mesin memakai yang terakhir), kunci yang belum ada ditambahkan di akhir. Baris
      * lain dibiarkan apa adanya. Mesin membaca barisnya dengan `kunci:nilai` (tanpa spasi di sekitar titik dua yang
      * dituliskan mesin sendiri).
@@ -115,7 +115,7 @@ object StarlingSettingsSync {
         return lines
     }
 
-    /** Isi horizon-graphics.txt sebagai peta `kunci -> nilai` (baris `kunci:nilai`; untuk kunci ganda yang terakhir berlaku, seperti di mesin). */
+    /** Isi sunrise-graphics.txt sebagai peta `kunci -> nilai` (baris `kunci:nilai`; untuk kunci ganda yang terakhir berlaku, seperti di mesin). */
     internal fun parseGraphics(text: String): Map<String, String> {
         val map = HashMap<String, String>()
         for (line in text.split("\n")) {
@@ -127,7 +127,7 @@ object StarlingSettingsSync {
 
     /**
      * Arah sebaliknya dari [desired]: pilihan Amber [current] setelah nilai yang pemain ubah di dalam game ([engine], isi
-     * horizon-graphics.txt) diambil. Sebuah kunci diambil hanya bila nilai di game berbeda dari catatan terakhir
+     * sunrise-graphics.txt) diambil. Sebuah kunci diambil hanya bila nilai di game berbeda dari catatan terakhir
      * ([applied], atau bawaan Amber bila belum ada catatan) DAN Amber sendiri belum mengubahnya sejak catatan itu.
      * Nilai yang tidak dikenal diabaikan.
      */

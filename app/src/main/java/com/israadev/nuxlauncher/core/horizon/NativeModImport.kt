@@ -67,8 +67,8 @@ internal object NativeModImport {
 
     // Teks baru (assets/lang/*/rust-impor.tsv).
     const val MSG_SMOD =
-        "Ini mod format .smod (Sunrise, Starling 0.9 ke atas). Mesin Rust yang sekarang belum bisa menjalankannya; " +
-            "format ini baru didukung setelah mesin pindah ke Sunrise."
+        "Mod .smod (Sunrise) dipasang langsung sebagai berkas .smod, bukan di dalam arsip atau lewat format lama. " +
+            "Pilih berkas .smod-nya."
     const val MSG_NOTHING =
         "Tidak ada mod Rust yang bisa dipasang di dalam berkas ini (dicari: .hnmod, .hmod berkode, atau folder dengan horizon-mixin.toml)."
     const val MSG_MANY_MODS = "Berkas ini berisi lebih dari 32 mod."

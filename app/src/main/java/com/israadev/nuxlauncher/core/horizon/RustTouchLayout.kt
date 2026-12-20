@@ -27,7 +27,7 @@ import kotlin.math.sqrt
  * lapisan tambahan di atasnya.
  *
  * Mesin (Horizon 0.7.8 ke atas) punya gaya kontrol "GoyControl": joystick dan tombol statis yang bisa diatur
- * posisi, ukuran, warna, bentuk, dan labelnya lewat `horizon-touch.json` di folder data mesin. Di sini tata letak
+ * posisi, ukuran, warna, bentuk, dan labelnya lewat `sunrise-touch.json` di folder data mesin. Di sini tata letak
  * Amber diterjemahkan ke gaya itu sebelum mesin dibuka (saat PLAY), jadi hanya ada satu set kontrol:
  *
  * - Joystick Amber menjadi joystick mesin (tetap di tempatnya, lari otomatis mengikuti pilihan Amber).
@@ -46,16 +46,16 @@ import kotlin.math.sqrt
  * mesin, ganti tombol, dan label tidak ikut (layout Amber tetap sumbernya).
  *
  * Hanya kunci yang diperlukan yang ditulis; kunci lain di berkas itu (sensitivitas, giroskop, dan seterusnya)
- * dibiarkan. Berkas aslinya disalin dulu ke `horizon-touch.amber-backup.json` dan dipulihkan saat pilihan ini
+ * dibiarkan. Berkas aslinya disalin dulu ke `sunrise-touch.amber-backup.json` dan dipulihkan saat pilihan ini
  * dimatikan. Tidak ada pekerjaan selain satu kali tulis berkas kecil per PLAY, dan setiap kegagalan hanya dicatat
  * (game tetap dibuka).
  */
 object RustTouchLayout {
     private const val TAG = "RustTouchLayout"
     private const val CONFIG_FILE = "android-launcher.json"
-    private const val TOUCH_FILE = "horizon-touch.json"
-    private const val BACKUP_FILE = "horizon-touch.amber-backup.json"
-    private const val TEMP_FILE = "horizon-touch.amber-tmp"
+    private const val TOUCH_FILE = "sunrise-touch.json"
+    private const val BACKUP_FILE = "sunrise-touch.amber-backup.json"
+    private const val TEMP_FILE = "sunrise-touch.amber-tmp"
 
     /** Catatan apa yang dikirim ke mesin (per tombol: nilai di mesin dan nilai di Amber), dasar [pull]. */
     private const val LAYOUT_RECORD = "amber-layout-applied.json"

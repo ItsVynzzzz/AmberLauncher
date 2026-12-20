@@ -66,7 +66,7 @@ data class LauncherSettings(
     // Mesin Rust: tombol bergaris tiga di layar game yang membuka menu cepat mesin. Bawaan nyala. Diterapkan saat PLAY.
     val rustControlHub: Boolean = true,
     // Mesin Rust: nilai kontrol yang juga diatur dari sidebar di dalam game. Disimpan di Amber dan disamakan dua arah
-    // dengan horizon-touch.json milik mesin (RustControlSync). Bawaannya sama dengan bawaan mesin.
+    // dengan sunrise-touch.json milik mesin (RustControlSync). Bawaannya sama dengan bawaan mesin.
     val rustSensitivity: Int = 100, // 10 - 300 (persen; mesin 0,10 - 3,0)
     val rustButtonScale: Int = 100, // 50 - 200 (persen; mesin 0,5 - 2,0)
     val rustInvertY: Boolean = false,

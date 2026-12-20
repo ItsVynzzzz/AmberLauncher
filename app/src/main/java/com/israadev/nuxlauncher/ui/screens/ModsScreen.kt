@@ -91,7 +91,7 @@ private fun getMimeTypesForType(type: String, rust: Boolean = false): Array<Stri
 }
 
 /** Akhiran berkas mod yang diterima untuk mesin Rust selain .hmod (lihat NativeModImport). */
-private val RUST_MOD_EXTENSIONS = listOf(".hnmod", ".zip", ".tar.gz", ".tgz", ".tar", ".smod")
+private val RUST_MOD_EXTENSIONS = listOf(".smod")
 
 private fun isValidExtensionForType(itemType: String, filename: String, rust: Boolean = false, starling: Boolean = false): Boolean {
     val lower = filename.lowercase()
@@ -106,7 +106,7 @@ private fun isValidExtensionForType(itemType: String, filename: String, rust: Bo
 
 private fun getAllowedExtensionLabel(itemType: String, rust: Boolean = false, starling: Boolean = false): String {
     return when (itemType) {
-        "mods" -> if (rust) (if (starling) ".hnmod, .hmod, .zip, .tar.gz, .smod" else ".hmod") else ".jar"
+        "mods" -> if (rust) (if (starling) ".smod" else ".hmod") else ".jar"
         "modpacks" -> ".mrpack, .zip"
         "shaderpacks" -> ".zip (Shaderpack)"
         "resourcepacks" -> ".zip (Resource Pack)"
@@ -987,7 +987,7 @@ fun ModsScreen(
                 // alamat layanannya diisi di aplikasi).
                 if (rustMods && starlingInstance && mainMode == "installed") {
                     RustGithubImportCard(instance = selectedInstance, onChanged = { reloadInstalled() })
-                    RustCompileCard(refreshKey = installedItems, onChanged = { reloadInstalled() })
+                    RustCatalogCard()
                 }
 
                 // =====================================================================
@@ -1998,7 +1998,7 @@ private fun RustNotice(type: String, horizon: Boolean, starling: Boolean = false
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = if (starling) {
-                    "Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Modul native bawaan sudah dikompilasi ke dalam mesin oleh build Amber dan hidup lewat saklar di daftar. Compile di dalam game dimatikan, jadi berkas .hnmod yang dipasang hanya disimpan."
+                    "Mod Rust: .smod (Sunrise), bukan .jar Fabric atau Forge. Mod dipasang di folder sunrise-mods dan langsung hidup; pemeriksaan kemampuan dan versinya dilakukan mesin saat game dibuka."
                 } else {
                     "Mod mesin Rust berformat .hmod (bukan .jar Fabric atau Forge). Mod berkode dipasang dalam keadaan mati; hidupkan setelah memeriksa izinnya di Options > Mods dalam game."
                 },

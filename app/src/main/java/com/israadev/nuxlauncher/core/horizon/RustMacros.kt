@@ -11,8 +11,8 @@ import org.json.JSONObject
  * Makro Amber (perintah, turbo, urutan aksi) untuk mesin Rust.
  *
  * Mesin tidak mengenal makro. Amber menambahkan pemutar kecil di sisi mesin (`touch/amber_macro.rs` pada patch
- * mesin) yang membaca `amber-macros.json`, berkas di folder yang sama dengan `horizon-touch.json`. Di sini tiap
- * makro diterjemahkan ke langkah-langkah bertoken mesin: tombolnya di `horizon-touch.json` cukup berisi
+ * mesin) yang membaca `amber-macros.json`, berkas di folder yang sama dengan `sunrise-touch.json`. Di sini tiap
+ * makro diterjemahkan ke langkah-langkah bertoken mesin: tombolnya di `sunrise-touch.json` cukup berisi
  * `amber.macro:<id>`, sedangkan isinya ada di berkas ini. Aturan jalannya sama dengan [com.israadev.nuxlauncher.core.controls.MacroRunner]:
  * jeda antar langkah, jeda minimal antar putaran, jitter, dan semua tombol yang tertahan dilepas saat makro berhenti.
  *
@@ -41,7 +41,7 @@ internal object RustMacros {
         val steps: List<Step>
     )
 
-    /** Token tombol di `horizon-touch.json` untuk makro dengan [id] tombol ini. */
+    /** Token tombol di `sunrise-touch.json` untuk makro dengan [id] tombol ini. */
     fun tokenFor(id: String): String = TOKEN_PREFIX + id
 
     /**

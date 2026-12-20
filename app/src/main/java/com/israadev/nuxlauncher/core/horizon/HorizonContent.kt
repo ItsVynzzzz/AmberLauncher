@@ -20,7 +20,7 @@ import java.util.zip.ZipFile
  * mesin (StarlingEngine.engineHome); folder game yang sebenarnya dicari lewat [gameHome].
  *
  * Aturan mengikuti mesin (horizon-android: launcher/src/packs.rs dan crates/horizon-client/src/content_files.rs):
- * - Shader  : folder `shaderpacks`, satu pilihan aktif di `horizon-graphics.txt` (baris `pickedShaderPack:<berkas>`).
+ * - Shader  : folder `shaderpacks`, satu pilihan aktif di `sunrise-graphics.txt` (baris `pickedShaderPack:<berkas>`).
  * - Resource: folder `resourcepacks`, daftar aktif di `options.txt` (baris `resourcePacks:["vanilla","file/<berkas>"]`,
  *             yang terakhir paling atas).
  * - Baris lain di kedua berkas pengaturan itu ditulis kembali apa adanya.
@@ -43,7 +43,7 @@ object HorizonContent {
     private const val MAX_META_BYTES = 1L shl 20
 
     private const val OPTIONS_FILE = "options.txt"
-    private const val GRAPHICS_FILE = "horizon-graphics.txt"
+    private const val GRAPHICS_FILE = "sunrise-graphics.txt"
     private const val LAUNCHER_CONFIG = "android-launcher.json"
     private const val KEY_SHADER = "pickedShaderPack"
     private const val KEY_RESOURCES = "resourcePacks"

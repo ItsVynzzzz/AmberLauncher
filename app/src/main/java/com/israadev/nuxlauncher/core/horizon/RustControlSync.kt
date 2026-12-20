@@ -12,7 +12,7 @@ import kotlin.math.roundToInt
  * Menyamakan nilai kontrol di sidebar Rust (yang digambar mesin di dalam game) dengan Amber, dua arah, supaya yang
  * diubah di dalam Rust tersimpan di Amber dan tampil (juga bisa diubah) di Pengaturan > Rust.
  *
- * | Mesin (`horizon-touch.json`) | Amber |
+ * | Mesin (`sunrise-touch.json`) | Amber |
  * |---|---|
  * | `sensitivity` (0,10 - 3,0) | [LauncherSettings.rustSensitivity] (persen) |
  * | `button_scale` (0,5 - 2,0) | [LauncherSettings.rustButtonScale] (persen) |
@@ -40,7 +40,7 @@ import kotlin.math.roundToInt
 object RustControlSync {
 
     private const val TAG = "RustControl"
-    private const val TOUCH_FILE = "horizon-touch.json"
+    private const val TOUCH_FILE = "sunrise-touch.json"
     private const val BASE_FILE = "amber-controls-applied.json"
     private const val OPTIONS_FILE = "options.txt"
     private const val TEMP_SUFFIX = ".amber-tmp"
@@ -79,7 +79,7 @@ object RustControlSync {
         MOUSE_SPEED to launcher.cursorSensitivity.coerceIn(25, 300).toString()
     )
 
-    /** Nilai di `horizon-touch.json` yang ada dan terbaca; kunci yang tidak ada dilewati (mesin memakai bawaannya). */
+    /** Nilai di `sunrise-touch.json` yang ada dan terbaca; kunci yang tidak ada dilewati (mesin memakai bawaannya). */
     internal fun engineValues(json: JSONObject): Map<String, String> {
         val out = LinkedHashMap<String, String>()
         fun percent(key: String, low: Int, high: Int) {

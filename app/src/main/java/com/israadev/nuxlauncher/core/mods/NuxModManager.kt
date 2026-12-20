@@ -841,7 +841,8 @@ object NuxModManager {
             input.use { HorizonContent.copyBounded(it, target) }
             val home = StarlingEngine.homeFor(context, loader)
             val compiled = StarlingEngine.compiledNativeMods(context)
-            val items = if (itemType == HorizonContent.TYPE_MODS) {
+            // .smod dipasang apa adanya oleh SunriseMods; NativeModImport hanya untuk format lama (.hnmod/.hmod/arsip).
+            val items = if (itemType == HorizonContent.TYPE_MODS && !fileName.lowercase().endsWith(".smod")) {
                 val folder = File(stageDir, "import-" + System.nanoTime())
                 work = folder
                 NativeModImport.prepare(target, fileName, folder)

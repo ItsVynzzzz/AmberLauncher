@@ -170,7 +170,7 @@ object StarlingEngine {
     /**
      * Mencatat sesi Starling untuk Pengaturan > Log game ([GameLogArchive]): sesi sebelumnya (Java maupun Starling)
      * disimpan dulu, lalu sesi ini dicatat. Laporannya disusun dari berkas milik mesin (logs/latest.log, performance/,
-     * horizon-graphics.txt) setelah sesi selesai. Dilewati bila mesin masih berjalan: PLAY lagi hanya membawanya ke
+     * sunrise-graphics.txt) setelah sesi selesai. Dilewati bila mesin masih berjalan: PLAY lagi hanya membawanya ke
      * depan, sesinya tetap yang sama. Tidak pernah melempar.
      */
     private fun beginLogSession(context: Context, instance: Instance) {
@@ -368,7 +368,7 @@ object StarlingEngine {
             // Posisi, ukuran, dan kepekatan tombol yang diubah di editor mesin pada sesi sebelumnya disalin ke layout Amber
             // lebih dulu; tanpa ini tata letak Amber yang lama menimpanya di bawah.
             RustTouchLayout.pull(context, engineHome(context))
-            // Kontrol Amber: tata letak Amber ditulis ke horizon-touch.json milik mesin, jadi mesin sendiri yang menggambar
+            // Kontrol Amber: tata letak Amber ditulis ke sunrise-touch.json milik mesin, jadi mesin sendiri yang menggambar
             // dan memproses tombolnya (tanpa jendela Android tambahan di atas game). Dimatikan di Pengaturan Rust: berkas
             // mesin dikembalikan.
             val presetLayout = ControlLayoutManager.presetButtons(context, instance.controlPresetId)
@@ -377,10 +377,10 @@ object StarlingEngine {
                 amberControls(),
                 presetLayout,
                 engineDir = engineHome(context),
-                // Pemutar makro Amber ada di mesin (patch amber7/0012).
-                macros = true,
-                // Tombol MENU Amber membuka sidebar Amber yang digambar mesin (patch amber7/0007), bukan Esc.
-                amberMenu = amberControls(),
+                // Mesin Starling resmi tidak punya pemutar makro dan sidebar Amber: tombol makro dilewati dan tombol MENU
+                // Amber mengirim Esc (menu mesin).
+                macros = false,
+                amberMenu = false,
                 // Hasil edit di editor mesin disalin balik ke preset ini (atau ke layout global bila tidak ada preset).
                 presetId = if (presetLayout != null) instance.controlPresetId else null
             )
@@ -502,7 +502,7 @@ object StarlingEngine {
             args.append("--server\n").append(server).append('\n')
         }
         writePrivate(File(dir, ARGS_FILE), args.toString())
-        openDirectly(dir)
+        openDirectly(context, dir)
     }
 
     /**
@@ -510,19 +510,41 @@ object StarlingEngine {
      * itu mesin langsung membuka game (ha_launcher::start), juga saat game memulai ulang dirinya. Amber-lah satu-satunya
      * antarmuka peluncur. Kunci lain di berkas itu (pengaturan Rust, tema, profil) dipertahankan.
      */
-    private fun openDirectly(dir: File) {
-        // Penanda "main sekarang": berlaku walau android-launcher.json tidak terbaca mesin (satu kolom salah tipe
-        // membuat mesin memakai config bawaan). Dihapus mesin begitu game tergambar.
-        writePrivate(File(dir, "launcher-play"), "")
+    private fun openDirectly(context: Context, dir: File) {
         val file = File(dir, LAUNCHER_CONFIG)
         val json = try {
             JSONObject(file.readText())
         } catch (_: Exception) {
             JSONObject()
         }
+        if (openCatalogNext(context)) {
+            // Sekali saja: PLAY ini membuka layar Starling (Discover dan Mods) untuk mencari dan memasang mod. Tekan Play di
+            // sana untuk masuk ke game; PLAY berikutnya dari Amber langsung masuk ke game lagi.
+            setOpenCatalogNext(context, false)
+            File(dir, "launcher-play").delete()
+            if (json.optBoolean("open_directly", false)) {
+                json.put("open_directly", false)
+                writePrivate(file, json.toString())
+            }
+            return
+        }
+        // Penanda "main sekarang": berlaku walau android-launcher.json tidak terbaca mesin (satu kolom salah tipe
+        // membuat mesin memakai config bawaan). Dihapus mesin begitu game tergambar.
+        writePrivate(File(dir, "launcher-play"), "")
         if (json.optBoolean("open_directly", false)) return
         json.put("open_directly", true)
         writePrivate(file, json.toString())
+    }
+
+    private const val PREFS = "starling_engine"
+    private const val KEY_CATALOG_NEXT = "open_catalog_next"
+
+    /** True bila PLAY berikutnya membuka layar Starling (katalog mod) alih-alih langsung ke game. */
+    fun openCatalogNext(context: Context): Boolean =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_CATALOG_NEXT, false)
+
+    fun setOpenCatalogNext(context: Context, on: Boolean) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_CATALOG_NEXT, on).apply()
     }
 
     /** accounts/accounts.json milik mesin: memilih [offlineName] sebagai pemain, atau tidak memilih siapa pun (null). */

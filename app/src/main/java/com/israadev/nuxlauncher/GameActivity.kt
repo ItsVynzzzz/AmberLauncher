@@ -309,6 +309,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         MenuMouse.reset()
         PhysicalMacroTriggers.releaseAll()
         MouseDiag.summary("berhenti")
+        MouseDiag.clicks("berhenti")
         MouseDiag.devices()
         ScreenRecorder.hold(ScreenRecorder.Hold.SCREEN)
         // Jari yang masih tercatat di mod tidak akan pernah menerima "angkat" bila aplikasi keluar layar.

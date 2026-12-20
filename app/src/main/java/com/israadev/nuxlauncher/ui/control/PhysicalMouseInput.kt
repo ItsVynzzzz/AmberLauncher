@@ -24,6 +24,7 @@ import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
 import com.movtery.zalithlauncher.bridge.CURSOR_DISABLED
 import com.movtery.zalithlauncher.bridge.ZLBridgeStates
 import com.movtery.zalithlauncher.game.sdl.SdlBridge
+import org.lwjgl.glfw.CallbackBridge
 import kotlin.math.hypot
 
 /*
@@ -296,6 +297,34 @@ internal object MouseDiag {
         modeLogs++
         emit("kursor game=${if (captured) "terkunci (bermain)" else "bebas (menu)"} sdl=${SdlBridge.sdlEnabled}")
         summary("ganti-mode")
+        clicks("ganti-mode")
+    }
+
+    private const val MAX_CLICK_LOGS = 40
+    private var clickLogs = 0
+    private var lastClicks = ""
+
+    /**
+     * Jumlah klik mouse yang benar-benar dikirim ke game, dari semua jalur (tombol layar, mouse fisik,
+     * gamepad, makro). Baris hanya ditulis bila angkanya berubah sejak baris terakhir. Alasan "berhenti"
+     * selalu boleh ditulis agar angka akhir sesi ada di laporan.
+     *
+     * Cara baca: bila tekan-kiri naik setiap kali pemain menyerang atau menghancurkan blok, klik sudah
+     * sampai ke game, jadi serangan yang tidak masuk berasal dari game, server, atau mod. Bila angkanya
+     * tidak naik, klik hilang di sisi launcher. tahanKiriTerlama membantu melihat apakah tombol serang
+     * dilepas terlalu cepat saat menghancurkan blok (butuh ditahan).
+     */
+    fun clicks(reason: String) {
+        val d = CallbackBridge.sentButtonDown
+        val u = CallbackBridge.sentButtonUp
+        val text = "kiri=${d.get(0)}/${u.get(0)} kanan=${d.get(1)}/${u.get(1)} " +
+            "tengah=${d.get(2)}/${u.get(2)} lain=${d.get(3)}/${u.get(3)} " +
+            "tahanKiriTerlama=${CallbackBridge.sentLeftHoldMaxMs}ms tahanKiri>=500ms=${CallbackBridge.sentLeftHoldLong}"
+        if (text == lastClicks) return
+        if (clickLogs >= MAX_CLICK_LOGS && reason != "berhenti") return
+        lastClicks = text
+        clickLogs++
+        emit("klik-ke-game($reason) tekan/lepas: $text")
     }
 
     /** Android memberi atau mencabut pointer capture dari jendela. */

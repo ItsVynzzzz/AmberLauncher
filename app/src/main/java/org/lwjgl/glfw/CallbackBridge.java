@@ -328,7 +328,44 @@ public class CallbackBridge {
         sendMouseKeycode(button, getCurrentMods(), isDown);
     }
 
+    // Diagnosis klik: jumlah tekan/lepas per tombol mouse yang benar-benar dikirim ke game, dari semua jalur
+    // (tombol layar, mouse fisik, gamepad, makro). Indeks: 0=kiri, 1=kanan, 2=tengah, 3=lainnya.
+    // Dibaca MouseDiag.clicks() untuk laporan sesi: bila angka tekan kiri naik tapi serangan tidak masuk,
+    // klik sudah sampai ke game dan penyebabnya ada di game, server, atau mod.
+    public static final java.util.concurrent.atomic.AtomicIntegerArray sentButtonDown =
+            new java.util.concurrent.atomic.AtomicIntegerArray(4);
+    public static final java.util.concurrent.atomic.AtomicIntegerArray sentButtonUp =
+            new java.util.concurrent.atomic.AtomicIntegerArray(4);
+    // Lama tahan tombol kiri (ms): terlama, dan jumlah tahanan di atas 500 ms (misalnya menghancurkan blok).
+    public static volatile long sentLeftHoldMaxMs = 0L;
+    public static volatile int sentLeftHoldLong = 0;
+    private static volatile long sLeftDownAtNs = 0L;
+
+    private static void countMouseButton(int button, boolean isDown) {
+        int idx;
+        if (button == LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT) idx = 0;
+        else if (button == LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_RIGHT) idx = 1;
+        else if (button == LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_MIDDLE) idx = 2;
+        else idx = 3;
+        if (isDown) {
+            sentButtonDown.incrementAndGet(idx);
+            if (idx == 0) sLeftDownAtNs = System.nanoTime();
+        } else {
+            sentButtonUp.incrementAndGet(idx);
+            if (idx == 0) {
+                long t0 = sLeftDownAtNs;
+                if (t0 != 0L) {
+                    sLeftDownAtNs = 0L;
+                    long ms = (System.nanoTime() - t0) / 1_000_000L;
+                    if (ms > sentLeftHoldMaxMs) sentLeftHoldMaxMs = ms;
+                    if (ms >= 500L) sentLeftHoldLong++;
+                }
+            }
+        }
+    }
+
     public static void sendMouseKeycode(int button, int modifiers, boolean isDown) {
+        countMouseButton(button, isDown);
         InputSink s = sink;
         if (s != null) {
             s.mouseButton(button, isDown);

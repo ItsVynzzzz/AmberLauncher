@@ -1,0 +1,438 @@
+diff --git a/app/src/main/assets/lang/en/settings.tsv b/app/src/main/assets/lang/en/settings.tsv
+index 2cc3f4c..c8f8bbb 100644
+--- a/app/src/main/assets/lang/en/settings.tsv
++++ b/app/src/main/assets/lang/en/settings.tsv
+@@ -64,7 +64,7 @@ Kesesuaian: {0}	Compatibility: {0}
+ PERINGATAN DRIVER ADRENO	ADRENO DRIVER WARNING
+ Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	The launcher detected that your device uses an Adreno GPU. Enabling this option can make the Zink renderer stop working or crash. Are you sure you want to enable it?
+ AKTIFKAN	ENABLE
+-Mode GC (pembersih memori Java)	GC mode (Java memory cleaner)
++Mode optimasi	Tuning mode
+ Kunci layar 60 Hz	Lock screen to 60 Hz
+ # Rekam layar bawaan
+ Kualitas rekaman layar	Screen recording quality
+@@ -88,11 +88,11 @@ Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera
+ Dukungan TouchController	TouchController support
+ Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	Experimental. If the TouchController mod is installed and connected, touches while playing are also passed to the mod. The launcher's buttons and virtual mouse stay active, so both can be used at the same time.
+ # Mode Hemat, kunci layar 60 Hz umum, dan GC untuk HP RAM kecil
+-Optimasi HP RAM kecil	Low-RAM phone tuning
+-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	This phone has {0} MB of RAM, so how Java's memory cleaner works can be tuned.
+-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial: lightest on the processor, with slightly longer GC pauses. Try it if the game often stutters.
+-Bawaan: tanpa flag GC tambahan dari launcher.	Default: no extra GC flags from the launcher.
+-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	Auto: G1 with limited memory, good for most phones. Try this first.
++Optimasi performa	Performance tuning
++RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	This phone has {0} MB of RAM. Adjust how Java's memory cleaner works so the game runs smoother.
++Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Performance: lightest on the processor. Good if the game often stutters; memory-cleaning pauses may be slightly longer.
++Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	Default: no tuning from the launcher; Java uses its own defaults.
++Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	Auto: the launcher picks balanced settings for this phone. Try this first.
+ Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	Applies the next time the game starts. To compare, look at the [Kinerja] lines in the game log.
+ Mode Hemat	Power Saver Mode
+ Untuk HP yang cepat panas atau baterainya cepat habis.	For phones that get hot quickly or drain the battery fast.
+diff --git a/app/src/main/assets/lang/es/settings.tsv b/app/src/main/assets/lang/es/settings.tsv
+index c3f43a2..0c7b028 100644
+--- a/app/src/main/assets/lang/es/settings.tsv
++++ b/app/src/main/assets/lang/es/settings.tsv
+@@ -64,7 +64,7 @@ Kesesuaian: {0}	Compatibilidad: {0}
+ PERINGATAN DRIVER ADRENO	ADVERTENCIA SOBRE EL CONTROLADOR ADRENO
+ Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	El launcher detect\u00f3 que tu dispositivo usa una GPU Adreno. Activar esta opci\u00f3n puede hacer que el renderizador Zink deje de funcionar o se cierre. \u00bfSeguro que quieres activarla?
+ AKTIFKAN	ACTIVAR
+-Mode GC (pembersih memori Java)	Modo de GC (limpiador de memoria de Java)
++Mode optimasi	Modo de optimizaci\u00f3n
+ Kunci layar 60 Hz	Fijar pantalla a 60 Hz
+ # Rekam layar bawaan
+ Kualitas rekaman layar	Calidad de la grabaci\u00f3n de pantalla
+@@ -88,11 +88,11 @@ Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera
+ Dukungan TouchController	Compatibilidad con TouchController
+ Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	Experimental. Si el mod TouchController est\u00e1 instalado y conectado, los toques al jugar tambi\u00e9n se env\u00edan al mod. Los botones y el rat\u00f3n virtual del launcher siguen activos, as\u00ed que ambos se pueden usar a la vez.
+ # Mode Hemat, kunci layar 60 Hz umum, dan GC untuk HP RAM kecil
+-Optimasi HP RAM kecil	Optimizaci\u00f3n para tel\u00e9fonos con poca RAM
+-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	Este tel\u00e9fono tiene {0} MB de RAM, as\u00ed que se puede ajustar c\u00f3mo trabaja el limpiador de memoria de Java.
+-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial: el m\u00e1s ligero para el procesador, con pausas de GC algo m\u00e1s largas. Pru\u00e9balo si el juego se entrecorta a menudo.
+-Bawaan: tanpa flag GC tambahan dari launcher.	Predeterminado: sin flags de GC adicionales del launcher.
+-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	Auto: G1 con memoria limitada, adecuado para la mayor\u00eda de tel\u00e9fonos. Prueba este primero.
++Optimasi performa	Optimizaci\u00f3n de rendimiento
++RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	Este tel\u00e9fono tiene {0} MB de RAM. Ajusta c\u00f3mo trabaja el limpiador de memoria de Java para que el juego vaya m\u00e1s fluido.
++Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Rendimiento: el m\u00e1s ligero para el procesador. \u00datil si el juego se entrecorta; las pausas de limpieza de memoria pueden ser algo m\u00e1s largas.
++Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	Predeterminado: sin ajustes del launcher; Java usa sus valores por defecto.
++Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	Auto: el launcher elige ajustes equilibrados para este tel\u00e9fono. Prueba este primero.
+ Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	Se aplica la pr\u00f3xima vez que inicies el juego. Para comparar, mira las l\u00edneas [Kinerja] del registro del juego.
+ Mode Hemat	Modo Ahorro
+ Untuk HP yang cepat panas atau baterainya cepat habis.	Para tel\u00e9fonos que se calientan r\u00e1pido o gastan mucha bater\u00eda.
+diff --git a/app/src/main/assets/lang/fil/settings.tsv b/app/src/main/assets/lang/fil/settings.tsv
+index 99bc566..96a9180 100644
+--- a/app/src/main/assets/lang/fil/settings.tsv
++++ b/app/src/main/assets/lang/fil/settings.tsv
+@@ -64,7 +64,7 @@ Kesesuaian: {0}	Compatibility: {0}
+ PERINGATAN DRIVER ADRENO	BABALA SA ADRENO DRIVER
+ Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	Natukoy ng launcher na Adreno GPU ang gamit ng device mo. Maaaring tumigil sa paggana o mag-crash ang Zink renderer kapag in-enable ito. Sigurado ka bang gusto mo itong i-enable?
+ AKTIFKAN	I-ENABLE
+-Mode GC (pembersih memori Java)	GC mode (tagalinis ng memory ng Java)
++Mode optimasi	Tuning mode
+ Kunci layar 60 Hz	I-lock ang screen sa 60 Hz
+ Kualitas rekaman layar	Kalidad ng screen recording
+ Makin kecil makin ringan untuk HP. Hemat 540p, Ringan 720p, Tajam 1080p.	Mas maliit, mas magaan sa phone. Eco 540p, Light 720p, Sharp 1080p.
+@@ -85,11 +85,11 @@ Geser kamera dari tombol	Tumingin sa pamamagitan ng pag-drag sa mga button
+ Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera. Matikan supaya pandangan tidak bergeser saat bertarung (PvP).	Kapag pinindot nang matagal ang attack, use, o jump button at ini-slide ang daliri, umiikot din ang camera. I-off para hindi lumihis ang tanaw mo habang nakikipaglaban (PvP).
+ Dukungan TouchController	Suporta sa TouchController
+ Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	Eksperimental. Kung naka-install at nakakonekta ang TouchController mod, ipinapasa rin sa mod ang mga pagpindot habang naglalaro. Nananatiling aktibo ang mga button at virtual mouse ng launcher, kaya magagamit ang dalawa nang sabay.
+-Optimasi HP RAM kecil	Pag-tune para sa phone na maliit ang RAM
+-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	{0} MB ang RAM ng phone na ito, kaya maaaring i-tune kung paano gumagana ang tagalinis ng memory ng Java.
+-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial: pinakamagaan para sa processor, bahagyang mas mahaba ang GC pause. Subukan ito kung madalas mag-stutter ang game.
+-Bawaan: tanpa flag GC tambahan dari launcher.	Default: walang karagdagang GC flag mula sa launcher.
+-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	Auto: G1 na may limitadong memory, maganda para sa karamihan ng phone. Subukan ito muna.
++Optimasi performa	Pag-tune ng performance
++RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	May {0} MB na RAM ang telepono na ito. Ayusin kung paano gumagana ang memory cleaner ng Java para mas smooth ang laro.
++Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Performance: pinakamagaan para sa processor. Maganda kung madalas mag-stutter ang laro; maaaring bahagyang humaba ang pause ng paglilinis ng memory.
++Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	Default: walang tuning mula sa launcher; gumagamit ang Java ng sarili nitong default.
++Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	Auto: ang launcher ang pipili ng balanseng setting para sa telepono na ito. Subukan ito muna.
+ Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	Ipinapatupad sa susunod na pagpapatakbo ng game. Para maghambing, tingnan ang mga linyang [Kinerja] sa game log.
+ Mode Hemat	Power Saver Mode
+ Untuk HP yang cepat panas atau baterainya cepat habis.	Para sa mga phone na mabilis uminit o mabilis maubusan ng baterya.
+diff --git a/app/src/main/assets/lang/pt/settings.tsv b/app/src/main/assets/lang/pt/settings.tsv
+index 4bba337..0070dba 100644
+--- a/app/src/main/assets/lang/pt/settings.tsv
++++ b/app/src/main/assets/lang/pt/settings.tsv
+@@ -64,7 +64,7 @@ Kesesuaian: {0}	Compatibilidade: {0}
+ PERINGATAN DRIVER ADRENO	AVISO SOBRE O DRIVER ADRENO
+ Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	O launcher detectou que o seu dispositivo usa uma GPU Adreno. Ativar esta op\u00e7\u00e3o pode fazer o renderizador Zink n\u00e3o funcionar ou travar. Tem certeza de que deseja ativ\u00e1-la?
+ AKTIFKAN	ATIVAR
+-Mode GC (pembersih memori Java)	Modo GC (coletor de mem\u00f3ria do Java)
++Mode optimasi	Modo de otimiza\u00e7\u00e3o
+ Kunci layar 60 Hz	Travar a tela em 60 Hz
+ # Rekam layar bawaan
+ Kualitas rekaman layar	Qualidade da grava\u00e7\u00e3o de tela
+@@ -88,11 +88,12 @@ Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera
+ Dukungan TouchController	Suporte ao TouchController
+ Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	Experimental. Se o mod TouchController estiver instalado e conectado, os toques durante o jogo tamb\u00e9m s\u00e3o repassados ao mod. Os bot\u00f5es e o mouse virtual do launcher continuam ativos, ent\u00e3o os dois podem ser usados juntos.
+ # Mode Hemat, kunci layar 60 Hz umum, dan GC untuk HP RAM kecil
+-Optimasi HP RAM kecil	Otimiza\u00e7\u00e3o para celulares com pouca RAM
+-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	A RAM deste celular \u00e9 de {0} MB, ent\u00e3o o funcionamento do coletor de mem\u00f3ria do Java pode ser ajustado.
+-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial: o mais leve para o processador, com pausas de GC um pouco mais longas. Tente se o jogo engasgar com frequ\u00eancia.
+-Bawaan: tanpa flag GC tambahan dari launcher.	Padr\u00e3o: sem flags de GC adicionais do launcher.
+-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	Autom\u00e1tico: G1 com mem\u00f3ria limitada, adequado para a maioria dos celulares. Tente este primeiro.
++Optimasi performa	Otimiza\u00e7\u00e3o de desempenho
++RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	Este celular tem {0} MB de RAM. Ajuste como o limpador de mem\u00f3ria do Java funciona para o jogo rodar mais fluido.
++Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Desempenho: o mais leve para o processador. Bom se o jogo trava com frequ\u00eancia; as pausas de limpeza de mem\u00f3ria podem ser um pouco maiores.
++Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	Padr\u00e3o: sem ajustes do launcher; o Java usa suas configura\u00e7\u00f5es padr\u00e3o.
++Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	Autom\u00e1tico: o launcher escolhe ajustes equilibrados para este celular. Experimente este primeiro.
++Auto	Autom\u00e1tico
+ Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	Vale na pr\u00f3xima vez que o jogo for executado. Para comparar, veja a linha [Kinerja] no log do jogo.
+ Mode Hemat	Modo Economia
+ Untuk HP yang cepat panas atau baterainya cepat habis.	Para celulares que esquentam r\u00e1pido ou cuja bateria acaba r\u00e1pido.
+diff --git a/app/src/main/assets/lang/th/settings.tsv b/app/src/main/assets/lang/th/settings.tsv
+index 2c6831d..30f83b7 100644
+--- a/app/src/main/assets/lang/th/settings.tsv
++++ b/app/src/main/assets/lang/th/settings.tsv
+@@ -64,7 +64,7 @@ Kesesuaian: {0}	ความเข้ากันได้: {0}
+ PERINGATAN DRIVER ADRENO	คำเตือนไดรเวอร์ ADRENO
+ Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	ตัวเปิดเกมตรวจพบว่าอุปกรณ์ของคุณใช้ GPU Adreno การเปิดตัวเลือกนี้อาจทำให้ renderer Zink ใช้งานไม่ได้หรือแครช แน่ใจหรือไม่ว่าต้องการเปิด?
+ AKTIFKAN	เปิดใช้งาน
+-Mode GC (pembersih memori Java)	โหมด GC (ตัวเก็บกวาดหน่วยความจำ Java)
++Mode optimasi	โหมดการปรับแต่ง
+ Kunci layar 60 Hz	ล็อกหน้าจอที่ 60 Hz
+ Kualitas rekaman layar	คุณภาพการบันทึกหน้าจอ
+ Makin kecil makin ringan untuk HP. Hemat 540p, Ringan 720p, Tajam 1080p.	ยิ่งเล็กยิ่งเบาสำหรับมือถือ ประหยัด 540p เบา 720p คมชัด 1080p
+@@ -85,11 +85,12 @@ Geser kamera dari tombol	ลากกล้องจากปุ่ม
+ Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera. Matikan supaya pandangan tidak bergeser saat bertarung (PvP).	การกดปุ่มโจมตี ใช้ หรือกระโดดค้างแล้วเลื่อนนิ้วจะหมุนกล้องด้วย ปิดเพื่อไม่ให้มุมมองเลื่อนระหว่างต่อสู้ (PvP)
+ Dukungan TouchController	รองรับ TouchController
+ Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	ทดลอง หากติดตั้งและเชื่อมต่อ Mod TouchController แล้ว การสัมผัสขณะเล่นจะถูกส่งต่อไปยัง Mod ด้วย ปุ่มและเมาส์เสมือนของตัวเปิดเกมยังคงทำงาน จึงใช้ได้พร้อมกันทั้งสองอย่าง
+-Optimasi HP RAM kecil	ปรับแต่งมือถือ RAM น้อย
+-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	มือถือเครื่องนี้มี RAM {0} MB จึงปรับวิธีทำงานของตัวเก็บกวาดหน่วยความจำ Java ได้
+-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial: เบาที่สุดสำหรับโปรเซสเซอร์ แต่การหยุด GC นานขึ้นเล็กน้อย ลองใช้หากเกมกระตุกบ่อย
+-Bawaan: tanpa flag GC tambahan dari launcher.	ค่าเริ่มต้น: ไม่มีแฟลก GC เพิ่มเติมจากตัวเปิดเกม
+-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	อัตโนมัติ: G1 พร้อมหน่วยความจำจำกัด เหมาะกับมือถือส่วนใหญ่ ลองอันนี้ก่อน
++Optimasi performa	ปรับแต่งประสิทธิภาพ
++RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	โทรศัพท์เครื่องนี้มี RAM {0} MB ปรับวิธีทำงานของตัวล้างหน่วยความจำ Java เพื่อให้เกมลื่นขึ้น
++Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	ประสิทธิภาพ: เบาที่สุดสำหรับโปรเซสเซอร์ เหมาะเมื่อเกมสะดุดบ่อย การหยุดล้างหน่วยความจำอาจนานขึ้นเล็กน้อย
++Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	ค่าเริ่มต้น: ไม่มีการปรับแต่งจากตัวเปิดเกม Java ใช้ค่าเริ่มต้นของตัวเอง
++Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	อัตโนมัติ: ตัวเปิดเกมเลือกการตั้งค่าที่สมดุลสำหรับโทรศัพท์เครื่องนี้ ลองตัวเลือกนี้ก่อน
++Auto	อัตโนมัติ
+ Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	มีผลเมื่อเปิดเกมครั้งถัดไป หากต้องการเปรียบเทียบ ให้ดูบรรทัด [Kinerja] ในล็อกเกม
+ Mode Hemat	โหมดประหยัด
+ Untuk HP yang cepat panas atau baterainya cepat habis.	สำหรับมือถือที่ร้อนเร็วหรือแบตเตอรี่หมดเร็ว
+diff --git a/app/src/main/assets/lang/vi/settings.tsv b/app/src/main/assets/lang/vi/settings.tsv
+index 3ef6ea1..6072af3 100644
+--- a/app/src/main/assets/lang/vi/settings.tsv
++++ b/app/src/main/assets/lang/vi/settings.tsv
+@@ -64,7 +64,7 @@ Kesesuaian: {0}	\u0110\u1ed9 t\u01b0\u01a1ng th\u00edch: {0}
+ PERINGATAN DRIVER ADRENO	C\u1ea2NH B\u00c1O DRIVER ADRENO
+ Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	Launcher ph\u00e1t hi\u1ec7n thi\u1ebft b\u1ecb c\u1ee7a b\u1ea1n d\u00f9ng GPU Adreno. B\u1eadt t\u00f9y ch\u1ecdn n\u00e0y c\u00f3 th\u1ec3 khi\u1ebfn tr\u00ecnh k\u1ebft xu\u1ea5t Zink kh\u00f4ng ho\u1ea1t \u0111\u1ed9ng ho\u1eb7c b\u1ecb crash. B\u1ea1n c\u00f3 ch\u1eafc mu\u1ed1n b\u1eadt kh\u00f4ng?
+ AKTIFKAN	B\u1eacT
+-Mode GC (pembersih memori Java)	Ch\u1ebf \u0111\u1ed9 GC (b\u1ed9 d\u1ecdn d\u1eb9p b\u1ed9 nh\u1edb Java)
++Mode optimasi	Ch\u1ebf \u0111\u1ed9 t\u1ed1i \u01b0u
+ Kunci layar 60 Hz	Kh\u00f3a m\u00e0n h\u00ecnh \u1edf 60 Hz
+ # Pembaruan otomatis dan rekam layar (tambahan)
+ Kualitas rekaman layar	Ch\u1ea5t l\u01b0\u1ee3ng quay m\u00e0n h\u00ecnh
+@@ -87,11 +87,12 @@ Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera
+ Dukungan TouchController	H\u1ed7 tr\u1ee3 TouchController
+ Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	Th\u1eed nghi\u1ec7m. N\u1ebfu mod TouchController \u0111\u00e3 c\u00e0i v\u00e0 k\u1ebft n\u1ed1i, thao t\u00e1c ch\u1ea1m khi ch\u01a1i c\u0169ng \u0111\u01b0\u1ee3c chuy\u1ec3n cho mod. N\u00fat v\u00e0 chu\u1ed9t \u1ea3o c\u1ee7a launcher v\u1eabn ho\u1ea1t \u0111\u1ed9ng, n\u00ean c\u00f3 th\u1ec3 d\u00f9ng c\u1ea3 hai c\u00f9ng l\u00fac.
+ # Mode Hemat, kunci layar 60 Hz umum, dan GC untuk HP RAM kecil
+-Optimasi HP RAM kecil	T\u1ed1i \u01b0u cho \u0111i\u1ec7n tho\u1ea1i RAM th\u1ea5p
+-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	\u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 {0} MB RAM, n\u00ean c\u00f3 th\u1ec3 tinh ch\u1ec9nh c\u00e1ch b\u1ed9 d\u1ecdn d\u1eb9p b\u1ed9 nh\u1edb Java ho\u1ea1t \u0111\u1ed9ng.
+-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial: nh\u1eb9 nh\u1ea5t cho b\u1ed9 x\u1eed l\u00fd, th\u1eddi gian d\u1eebng GC d\u00e0i h\u01a1n m\u1ed9t ch\u00fat. H\u00e3y th\u1eed n\u1ebfu game th\u01b0\u1eddng b\u1ecb gi\u1eadt.
+-Bawaan: tanpa flag GC tambahan dari launcher.	M\u1eb7c \u0111\u1ecbnh: kh\u00f4ng th\u00eam c\u1edd GC n\u00e0o t\u1eeb launcher.
+-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	T\u1ef1 \u0111\u1ed9ng: G1 v\u1edbi b\u1ed9 nh\u1edb gi\u1edbi h\u1ea1n, ph\u00f9 h\u1ee3p v\u1edbi \u0111a s\u1ed1 \u0111i\u1ec7n tho\u1ea1i. H\u00e3y th\u1eed c\u00e1ch n\u00e0y tr\u01b0\u1edbc.
++Optimasi performa	T\u1ed1i \u01b0u hi\u1ec7u n\u0103ng
++RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	\u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 {0} MB RAM. Ch\u1ec9nh c\u00e1ch b\u1ed9 d\u1ecdn b\u1ed9 nh\u1edb c\u1ee7a Java ho\u1ea1t \u0111\u1ed9ng \u0111\u1ec3 game m\u01b0\u1ee3t h\u01a1n.
++Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Hi\u1ec7u n\u0103ng: nh\u1eb9 nh\u1ea5t cho b\u1ed9 x\u1eed l\u00fd. Ph\u00f9 h\u1ee3p khi game hay b\u1ecb gi\u1eadt; c\u00e1c qu\u00e3ng d\u1eebng d\u1ecdn b\u1ed9 nh\u1edb c\u00f3 th\u1ec3 d\u00e0i h\u01a1n m\u1ed9t ch\u00fat.
++Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	M\u1eb7c \u0111\u1ecbnh: kh\u00f4ng c\u00f3 tinh ch\u1ec9nh t\u1eeb launcher; Java d\u00f9ng thi\u1ebft l\u1eadp m\u1eb7c \u0111\u1ecbnh c\u1ee7a n\u00f3.
++Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	T\u1ef1 \u0111\u1ed9ng: launcher ch\u1ecdn thi\u1ebft l\u1eadp c\u00e2n b\u1eb1ng cho \u0111i\u1ec7n tho\u1ea1i n\u00e0y. H\u00e3y th\u1eed m\u1ee5c n\u00e0y tr\u01b0\u1edbc.
++Auto	T\u1ef1 \u0111\u1ed9ng
+ Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	C\u00f3 hi\u1ec7u l\u1ef1c \u1edf l\u1ea7n ch\u1ea1y game ti\u1ebfp theo. \u0110\u1ec3 so s\u00e1nh, xem c\u00e1c d\u00f2ng [Kinerja] trong nh\u1eadt k\u00fd game.
+ Mode Hemat	Ch\u1ebf \u0111\u1ed9 Ti\u1ebft ki\u1ec7m
+ Untuk HP yang cepat panas atau baterainya cepat habis.	D\u00e0nh cho \u0111i\u1ec7n tho\u1ea1i nhanh n\u00f3ng ho\u1eb7c hao pin.
+diff --git a/app/src/main/assets/lang/zh/settings.tsv b/app/src/main/assets/lang/zh/settings.tsv
+index 40f9145..30ef801 100644
+--- a/app/src/main/assets/lang/zh/settings.tsv
++++ b/app/src/main/assets/lang/zh/settings.tsv
+@@ -64,7 +64,7 @@ Kesesuaian: {0}	兼容性：{0}
+ PERINGATAN DRIVER ADRENO	ADRENO 驱动警告
+ Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	启动器检测到你的设备使用的是 Adreno GPU。启用此选项可能导致 Zink 渲染器无法工作或崩溃。确定要启用吗？
+ AKTIFKAN	启用
+-Mode GC (pembersih memori Java)	GC 模式（Java 内存清理器）
++Mode optimasi	优化模式
+ Kunci layar 60 Hz	锁定屏幕为 60 Hz
+ Kualitas rekaman layar	录屏画质
+ Makin kecil makin ringan untuk HP. Hemat 540p, Ringan 720p, Tajam 1080p.	越低对手机越轻松。省电 540p，轻量 720p，清晰 1080p。
+@@ -85,11 +85,12 @@ Geser kamera dari tombol	拖动按键转动视角
+ Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera. Matikan supaya pandangan tidak bergeser saat bertarung (PvP).	按住攻击、使用或跳跃按键并滑动手指，也会转动视角。关闭后，战斗（PvP）时视角不会漂移。
+ Dukungan TouchController	TouchController 支持
+ Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	实验性功能。如果已安装并连接 TouchController 模组，游玩时的触摸操作也会传递给该模组。启动器的屏幕按键和虚拟鼠标仍保持启用，因此两者可以同时使用。
+-Optimasi HP RAM kecil	小内存手机优化
+-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	这部手机的内存为 {0} MB，因此可以调整 Java 内存清理器的工作方式。
+-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial：对处理器负担最轻，GC 停顿稍长。如果游戏经常卡顿，可以试试。
+-Bawaan: tanpa flag GC tambahan dari launcher.	默认：启动器不添加额外的 GC 参数。
+-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	自动：限制内存的 G1，适合大多数手机。请先试这个。
++Optimasi performa	性能优化
++RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	此手机的内存为 {0} MB。可调整 Java 内存清理器的工作方式，让游戏更流畅。
++Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	性能：对处理器最轻量。游戏经常卡顿时很适合；内存清理的停顿可能略长一些。
++Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	默认：启动器不做任何调整，Java 使用自己的默认设置。
++Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	自动：启动器会为此手机选择均衡的设置。建议先试这个。
++Auto	自动
+ Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	下次启动游戏时生效。如需对比，请查看游戏日志中的 [Kinerja] 行。
+ Mode Hemat	省电模式
+ Untuk HP yang cepat panas atau baterainya cepat habis.	适用于容易发热或耗电很快的手机。
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index e3ed88e..c9ee015 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -1859,13 +1859,16 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+                 jvmArgs.add("-XX:-UsePerfData")
+ 
+                 // Satu jalur untuk semua HP (tidak ada profil per model): heap awal disamakan dengan heap
+-                // maksimum (GC tidak perlu membesarkan heap sedikit demi sedikit) dan, di HP RAM kecil,
+-                // generasi muda G1 dibatasi supaya RAM tidak membengkak. Java 8 tidak diubah.
++                // maksimum (GC tidak perlu membesarkan heap sedikit demi sedikit) dan, sesuai mode optimasi
++                // pilihan pengguna (Auto, Performa, Default), flag GC dipasang di semua HP. Java 8 tidak diubah.
+                 val deviceTotalRamMb = SettingsManager.getTotalDeviceMemoryMb(this)
+                 var heapMaxMb = activeSettings.ramMb
+                 var heapInitMb = DeviceProfiles.generalInitialHeapMb(activeSettings.initialHeapMb, heapMaxMb, isJava8)
+                 var profileFlags: List<String> = DeviceProfiles.generalJvmFlags(
+-                    deviceTotalRamMb, isJava8, activeSettings.customJvmArgs, activeSettings.generalGcMode
++                    isJava8, activeSettings.customJvmArgs, activeSettings.generalGcMode
++                )
++                LoggerBridge.append(
++                    "▷ [JVM] Mode optimasi: ${DeviceProfiles.normalizeGeneralGcMode(activeSettings.generalGcMode)}"
+                 )
+                 LoggerBridge.append("▷ [Perangkat] ${DeviceProfiles.describeDevice()}")
+                 if (!android.os.Process.is64Bit()) {
+@@ -1888,7 +1891,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+                     heapMaxMb = heapCapByDeviceMb
+                     if (heapInitMb > heapMaxMb) heapInitMb = heapMaxMb
+                 }
+-                // Mode Serial dengan heap kecil: code cache JIT dikecilkan (cara Battly). Heap sudah final di sini.
++                // Mode Performa (Serial) dengan heap kecil: code cache JIT dikecilkan (cara Battly). Heap sudah final di sini.
+                 profileFlags = profileFlags + DeviceProfiles.serialCodeCacheFlags(
+                     DeviceProfiles.flagsSelectSerial(profileFlags), heapMaxMb, activeSettings.customJvmArgs
+                 )
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt b/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt
+index 3760e63..b1b2e5f 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt
+@@ -12,13 +12,20 @@ import kotlin.math.roundToInt
+  * Setelan performa yang diturunkan dari kemampuan HP (RAM dan layar), BUKAN dari nama model.
+  *
+  * Tidak ada lagi profil khusus per model HP: semua HP lewat jalur yang sama, jadi perilaku bawaan
+- * launcher terlihat apa adanya di HP mana pun, termasuk HP pengembang.
++ * launcher terlihat apa adanya di HP mana pun, termasuk HP pengembang. Optimasi JVM (mode Auto dan
++ * Performa) berlaku di semua HP, tidak dibatasi oleh besar RAM.
+  */
+ object DeviceProfiles {
++    /**
++     * Mode "Performa" di layar Pengaturan. Id "serial" tetap dipakai di settings.json supaya pilihan
++     * pengguna yang sudah tersimpan tidak hilang; hanya nama tampilannya yang diganti.
++     */
+     const val GC_SERIAL = "serial"
++
++    /** Mode "Default" di layar Pengaturan: tanpa flag GC dari launcher. */
+     const val GC_DEFAULT = "default"
+ 
+-    /** Mode GC bawaan: "auto" = bawaan launcher (G1 dengan generasi muda dibatasi di RAM kecil). */
++    /** Mode "Auto" di layar Pengaturan (bawaan): G1 dengan generasi muda dibatasi, di semua HP. */
+     const val GC_AUTO = "auto"
+ 
+     /** Layar 90/120 Hz dikunci ke frekuensi ini bila pengguna menyalakan "Kunci layar 60 Hz". */
+@@ -37,9 +44,6 @@ object DeviceProfiles {
+     /** Batas generasi muda G1 (persen heap): GC lebih jarang tanpa RAM yang membengkak. */
+     private const val G1_MAX_YOUNG_PERCENT = 30
+ 
+-    /** HP dengan RAM total di bawah ini (MB) memakai batas generasi muda G1. */
+-    private const val GENERAL_YOUNG_CAP_RAM_MB = 6000
+-
+     /** Satu baris identitas HP untuk log, membantu membaca laporan dari HP yang berbeda. */
+     fun describeDevice(): String {
+         return try {
+@@ -49,9 +53,6 @@ object DeviceProfiles {
+         }
+     }
+ 
+-    /** True bila HP ini termasuk RAM kecil (di bawah sekitar 6 GB): pilihan mode GC ditawarkan. */
+-    fun isSmallRamPhone(totalRamMb: Int): Boolean = totalRamMb < GENERAL_YOUNG_CAP_RAM_MB
+-
+     fun normalizeGeneralGcMode(mode: String?): String {
+         return when (mode) {
+             GC_SERIAL -> GC_SERIAL
+@@ -79,21 +80,18 @@ object DeviceProfiles {
+     }
+ 
+     /**
+-     * Flag GC JVM. Mode "auto": batas generasi muda G1 di HP RAM kecil (kosong di
+-     * Java 8 dan di HP RAM besar). Mode "serial": GC Serial, hanya bila HP berRAM kecil, dan boleh
+-     * juga di Java 8. Mode "default": tanpa flag GC dari launcher. Selalu kosong bila pengguna sudah
+-     * memilih GC sendiri lewat argumen JVM kustom (dua GC sekaligus membuat JVM gagal start).
++     * Flag GC JVM, sama di semua HP (RAM kecil maupun besar). Mode "auto" (tampil sebagai Auto): batas
++     * generasi muda G1 (kosong di Java 8). Mode "serial" (tampil sebagai Performa): GC Serial, boleh juga di
++     * Java 8. Mode "default" (tampil sebagai Default): tanpa flag GC dari launcher. Selalu kosong bila
++     * pengguna sudah memilih GC sendiri lewat argumen JVM kustom (dua GC sekaligus membuat JVM gagal start).
+      */
+-    fun generalJvmFlags(totalRamMb: Int, isJava8: Boolean, userArgs: String, gcMode: String = GC_AUTO): List<String> {
++    fun generalJvmFlags(isJava8: Boolean, userArgs: String, gcMode: String = GC_AUTO): List<String> {
+         if (userSelectsCollector(userArgs)) return emptyList()
+         return when (normalizeGeneralGcMode(gcMode)) {
+             GC_DEFAULT -> emptyList()
+-            GC_SERIAL -> {
+-                if (totalRamMb >= GENERAL_YOUNG_CAP_RAM_MB) emptyList() else serialFlags()
+-            }
++            GC_SERIAL -> serialFlags()
+             else -> {
+                 if (isJava8) return emptyList()
+-                if (totalRamMb >= GENERAL_YOUNG_CAP_RAM_MB) return emptyList()
+                 listOf(
+                     "-XX:+IgnoreUnrecognizedVMOptions",
+                     "-XX:+UnlockExperimentalVMOptions",
+@@ -113,7 +111,7 @@ object DeviceProfiles {
+     )
+ 
+     /**
+-     * Code cache JIT 48 MB untuk mode Serial dengan heap kecil (cara Battly): memori yang dicadangkan
++     * Code cache JIT 48 MB untuk mode Performa (Serial) dengan heap kecil (cara Battly): memori yang dicadangkan
+      * lebih sedikit. Tidak dipasang bila heap lebih besar (mod banyak butuh code cache lebih luas) atau
+      * bila pengguna sudah mengatur code cache sendiri.
+      */
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+index ae10eef..2060dd3 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+@@ -121,8 +121,8 @@ data class LauncherSettings(
+     val forceTextureView: Boolean = false,
+     // Tampilan angka FPS dan RAM di layar game. Dimatikan di sini atau lewat menu dalam game (ketuk angkanya).
+     val showFpsHud: Boolean = true,
+-    // HP RAM kecil: "auto" (bawaan launcher), "serial", atau "default"
+-    // (tanpa flag GC tambahan dari launcher).
++    // Mode optimasi JVM di semua HP: "auto" (tampil: Auto, bawaan launcher), "serial" (tampil: Performa),
++    // atau "default" (tampil: Default, tanpa flag GC tambahan dari launcher).
+     val generalGcMode: String = "auto",
+ 
+     // MobileGlues: launcher memberi folder config sendiri (MG_DIR_PATH) supaya MobileGlues membaca config.json
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/DeviceProfileCard.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/DeviceProfileCard.kt
+index 4258bb8..b29e8e7 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/DeviceProfileCard.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/DeviceProfileCard.kt
+@@ -27,16 +27,15 @@ import com.israadev.nuxlauncher.core.settings.SettingsManager
+ import com.israadev.nuxlauncher.ui.theme.NuxColors
+ 
+ /**
+- * Kartu "Optimasi HP RAM kecil" di Pengaturan > Game > Performa: pilihan mode GC untuk HP yang RAM-nya
+- * kecil. Tidak ada lagi kartu khusus satu model HP; semua HP mendapat kartu yang sama. Di HP RAM
+- * besar fungsi ini tidak menggambar apa pun, jadi Pengaturan tampil seperti biasa.
++ * Kartu "Optimasi performa" di Pengaturan > Game > Performa: pilihan mode Auto, Performa, atau Default
++ * untuk cara kerja pembersih memori Java (GC). Tampil di semua HP, bukan hanya HP RAM kecil, dan tidak
++ * ada lagi kartu khusus satu model HP.
+  */
+ @Composable
+ fun DeviceProfileCard() {
+     val context = LocalContext.current
+     val settings by SettingsManager.settings.collectAsState()
+     val totalRamMb = remember { SettingsManager.getTotalDeviceMemoryMb(context) }
+-    if (!DeviceProfiles.isSmallRamPhone(totalRamMb)) return
+     val gcMode = DeviceProfiles.normalizeGeneralGcMode(settings.generalGcMode)
+ 
+     NuxCard(
+@@ -62,13 +61,13 @@ fun DeviceProfileCard() {
+                 Spacer(modifier = Modifier.width(10.dp))
+                 Column {
+                     Text(
+-                        text = "Optimasi HP RAM kecil",
++                        text = "Optimasi performa",
+                         fontWeight = FontWeight.Black,
+                         fontSize = 14.sp,
+                         color = NuxColors.DarkGray
+                     )
+                     Text(
+-                        text = "RAM HP ini ${totalRamMb} MB, jadi cara kerja pembersih memori Java bisa disetel.",
++                        text = "RAM HP ini ${totalRamMb} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.",
+                         fontSize = 11.sp,
+                         color = NuxColors.GrayNeutral,
+                         lineHeight = 15.sp
+@@ -76,19 +75,19 @@ fun DeviceProfileCard() {
+                 }
+             }
+             SettingChoiceRow(
+-                title = "Mode GC (pembersih memori Java)",
++                title = "Mode optimasi",
+                 desc = when (gcMode) {
+                     DeviceProfiles.GC_SERIAL ->
+-                        "Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat."
++                        "Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang."
+                     DeviceProfiles.GC_DEFAULT ->
+-                        "Bawaan: tanpa flag GC tambahan dari launcher."
++                        "Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya."
+                     else ->
+-                        "Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu."
++                        "Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu."
+                 },
+                 options = listOf(
+-                    DeviceProfiles.GC_AUTO to "Otomatis",
+-                    DeviceProfiles.GC_SERIAL to "Serial",
+-                    DeviceProfiles.GC_DEFAULT to "Bawaan"
++                    DeviceProfiles.GC_AUTO to "Auto",
++                    DeviceProfiles.GC_SERIAL to "Performa",
++                    DeviceProfiles.GC_DEFAULT to "Default"
+                 ),
+                 selected = gcMode,
+                 onSelect = { modeId ->
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index fb73e3e..3e401e1 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+@@ -551,7 +551,7 @@ fun SettingsScreen(
+                     ) {
+                         // ===================== GAME =====================
+                         SettingsPage("Game › Performa", searching || (section == 0 && gameTab == 0)) {
+-                            // Profil khusus perangkat: hanya muncul di HP yang terdaftar, di HP lain tidak menggambar apa pun.
++                            // Optimasi performa (mode Auto, Performa, Default): tampil di semua HP.
+                             if (!searching) DeviceProfileCard()
+ 
+                             SettingsGroup("Memori") {
+diff --git a/changelog/entries/20261224-optimasi-performa-semua-hp.txt b/changelog/entries/20261224-optimasi-performa-semua-hp.txt
+new file mode 100644
+index 0000000..13ee594
+--- /dev/null
++++ b/changelog/entries/20261224-optimasi-performa-semua-hp.txt
+@@ -0,0 +1,5 @@
++# judul: Optimasi performa untuk semua HP: mode Auto, Performa, Default
++[id]
++~ Optimasi performa Java kini berlaku di semua HP, tidak hanya HP RAM kecil: pilih Auto, Performa, atau Default di Pengaturan > Game > Performa, dengan penjelasan yang lebih mudah dipahami.
++[en]
++~ Java performance tuning now applies to every phone, not only low-RAM ones: choose Auto, Performance, or Default in Settings > Game > Performance, with clearer descriptions.
+# FIN part=1/1 files=13

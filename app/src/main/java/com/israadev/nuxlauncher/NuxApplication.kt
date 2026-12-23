@@ -38,6 +38,14 @@ class NuxApplication : Application() {
             }
         }
 
+        // Renderer yang pustakanya dibangun saat build (LTW) disembunyikan bila tidak ada di APK ini.
+        try {
+            com.israadev.nuxlauncher.core.renderer.NuxRendererRegistry.detectBundledRenderers(
+                java.io.File(applicationInfo.nativeLibraryDir)
+            )
+        } catch (_: Throwable) {
+        }
+
         val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             try {

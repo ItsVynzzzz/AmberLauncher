@@ -1317,6 +1317,17 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                     nativeLibDir = File(nativeLibDir),
                     context = this
                 )
+                // LTW hanya menerjemahkan OpenGL (tanpa Vulkan). Minecraft 26.x yang belum punya pilihan backend di
+                // options.txt memilih sendiri, dan dari 26.4 yang bawaannya Vulkan: di HP tanpa Vulkan game gagal
+                // dimulai. Untuk LTW diisi OpenGL; pilihan yang sudah ada di options.txt tidak pernah diubah.
+                if (targetRenderer.id == NuxRendererRegistry.RENDERER_LTW.id &&
+                    GlErrorPolicy.hasBackendChoice(mcVersion) &&
+                    !MCOptions.containsKey("preferredGraphicsBackend")
+                ) {
+                    MCOptions.set("preferredGraphicsBackend", "\"opengl\"")
+                    MCOptions.save()
+                    LoggerBridge.append("\u25B7 [Renderer] LTW: preferredGraphicsBackend diisi \"opengl\" (belum ada di options.txt)")
+                }
                 val rendererId = targetRenderer.rendererId
                 val rendererSoName = targetRenderer.libraryName
 

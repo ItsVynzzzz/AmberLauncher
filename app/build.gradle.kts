@@ -313,6 +313,25 @@ val fetchHorizonEngine by tasks.registering(Exec::class) {
 
 tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(fetchHorizonEngine) }
 
+// ---- Renderer LTW: dibangun otomatis sebelum build ----
+// scripts/build-ltw.sh mengambil sumber LTW (versi dipatok, LGPL-3.0) dari GitHub lalu membangunnya dengan NDK
+// menjadi jniLibs/arm64-v8a/libltw.so (cara kerjanya ada di docs/ltw-renderer.md). Bila ada langkah yang gagal
+// (tanpa jaringan, NDK tidak ada, kompilasi gagal), skrip hanya memberi tahu alasannya dan build berjalan seperti
+// biasa tanpa pilihan renderer LTW. Dilewati di build 32-bit, di Windows (butuh bash), dan bila LTW=off.
+val buildLtw by tasks.registering(Exec::class) {
+    group = "amber"
+    description = "Membangun renderer LTW (libltw.so) bila bisa"
+    workingDir = rootDir
+    commandLine("bash", "scripts/build-ltw.sh")
+    isIgnoreExitValue = true
+    outputs.upToDateWhen { false }
+    enabled = !buildArm32 &&
+        !System.getProperty("os.name").lowercase().contains("win") &&
+        File(rootDir, "scripts/build-ltw.sh").isFile
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(buildLtw) }
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

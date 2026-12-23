@@ -1,0 +1,33 @@
+# judul: Renderer LTW untuk HP tanpa Vulkan
+[id]
++ Renderer LTW kini bawaan launcher. LTW tidak butuh Vulkan, jadi HP tanpa dukungan Vulkan bisa memainkan Minecraft 26.3 ke atas. Pilih di Pengaturan > Game > Grafis.
+~ Mode Otomatis memakai LTW untuk versi Minecraft yang lebih baru dari batas Krypton, dan LTW ikut dicoba saat pemulihan crash grafis.
+~ Untuk LTW di Minecraft 26.x, pilihan grafis game otomatis diisi OpenGL bila belum ada di options.txt.
+[en]
++ The LTW renderer is now built into the launcher. LTW does not need Vulkan, so phones without Vulkan support can play Minecraft 26.3 and above. Choose it in Settings > Game > Graphics.
+~ Auto mode uses LTW for Minecraft versions newer than Krypton's limit, and LTW is also tried during graphics crash recovery.
+~ With LTW on Minecraft 26.x, the game's graphics API is set to OpenGL automatically when options.txt does not have it yet.
+[es]
++ El renderizador LTW ahora viene integrado en el launcher. LTW no necesita Vulkan, así que los móviles sin soporte de Vulkan pueden jugar a Minecraft 26.3 o superior. Elígelo en Ajustes > Juego > Gráficos.
+~ El modo Automático usa LTW para las versiones de Minecraft más nuevas que el límite de Krypton, y LTW también se prueba en la recuperación de fallos gráficos.
+~ Con LTW en Minecraft 26.x, la API gráfica del juego se establece en OpenGL automáticamente si options.txt todavía no la tiene.
+[fil]
++ Kasama na sa launcher ang LTW renderer. Hindi kailangan ng LTW ang Vulkan, kaya makakapaglaro ng Minecraft 26.3 pataas ang mga telepono na walang suporta sa Vulkan. Piliin ito sa Settings > Game > Graphics.
+~ Ginagamit ng Auto mode ang LTW para sa mga bersyon ng Minecraft na mas bago sa limitasyon ng Krypton, at sinusubukan din ang LTW sa pagbawi mula sa graphics crash.
+~ Kapag LTW ang gamit sa Minecraft 26.x, awtomatikong nakatakda sa OpenGL ang graphics API ng laro kung wala pa ito sa options.txt.
+[pt]
++ O renderizador LTW agora vem integrado ao launcher. O LTW não precisa de Vulkan, então celulares sem suporte a Vulkan podem jogar Minecraft 26.3 ou superior. Escolha em Configurações > Jogo > Gráficos.
+~ O modo Automático usa o LTW para versões do Minecraft mais novas que o limite do Krypton, e o LTW também é tentado na recuperação de falhas gráficas.
+~ Com o LTW no Minecraft 26.x, a API gráfica do jogo é definida como OpenGL automaticamente quando o options.txt ainda não a tem.
+[th]
++ ตัวเรนเดอร์ LTW มาพร้อมกับแลนเชอร์แล้ว LTW ไม่ต้องใช้ Vulkan โทรศัพท์ที่ไม่รองรับ Vulkan จึงเล่น Minecraft 26.3 ขึ้นไปได้ เลือกได้ที่ การตั้งค่า > เกม > กราฟิก
+~ โหมดอัตโนมัติจะใช้ LTW กับ Minecraft เวอร์ชันที่ใหม่กว่าขีดจำกัดของ Krypton และจะลอง LTW ในการกู้คืนจากแครชด้านกราฟิกด้วย
+~ เมื่อใช้ LTW กับ Minecraft 26.x ระบบจะตั้ง API กราฟิกของเกมเป็น OpenGL ให้อัตโนมัติหาก options.txt ยังไม่มีค่านี้
+[vi]
++ Renderer LTW giờ đã có sẵn trong launcher. LTW không cần Vulkan nên điện thoại không hỗ trợ Vulkan có thể chơi Minecraft 26.3 trở lên. Chọn trong Cài đặt > Game > Đồ họa.
+~ Chế độ Tự động dùng LTW cho các phiên bản Minecraft mới hơn giới hạn của Krypton, và LTW cũng được thử khi khắc phục lỗi crash đồ họa.
+~ Khi dùng LTW với Minecraft 26.x, API đồ họa của game tự động đặt là OpenGL nếu options.txt chưa có.
+[zh]
++ 启动器现已内置 LTW 渲染器。LTW 无需 Vulkan，因此不支持 Vulkan 的手机也能游玩 Minecraft 26.3 及以上版本。在“设置 > 游戏 > 图形”中选择。
+~ 自动模式会对比 Krypton 支持上限更新的 Minecraft 版本使用 LTW，图形崩溃恢复时也会尝试 LTW。
+~ 在 Minecraft 26.x 上使用 LTW 时，如果 options.txt 中还没有图形 API 设置，会自动设为 OpenGL。

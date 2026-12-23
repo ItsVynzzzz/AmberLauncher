@@ -37,6 +37,11 @@ app/build/
 /app/src/main/jniLibs/*/libstarling_android.so
 /.horizon-engine-installed
 
+# Renderer LTW: dibangun saat build oleh scripts/build-ltw.sh, tidak disimpan di repo
+/app/src/main/jniLibs/*/libltw.so
+/app/src/main/assets/licenses/ltw/
+/.ltw-installed
+
 # Kotlin / OS specific
 .kotlin/
 Thumbs.db

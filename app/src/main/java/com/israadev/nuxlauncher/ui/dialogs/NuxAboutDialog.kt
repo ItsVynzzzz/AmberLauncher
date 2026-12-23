@@ -137,6 +137,13 @@ private val LIBRARIES = listOf(
         url = "https://github.com/FCL-Team/MobileGlues"
     ),
     OpenSourceLibrary(
+        name = "LTW (Large Thin Wrapper)",
+        copyright = "$COPY 2025 artDev, SerpentSpirale, CADIndie",
+        license = "LGPL-3.0 License",
+        role = "Penerjemah OpenGL ke OpenGL ES 3.0 untuk HP tanpa Vulkan",
+        url = "https://github.com/MojoLauncher/LTW"
+    ),
+    OpenSourceLibrary(
         name = "LWJGL - Lightweight Java Game Library",
         copyright = "$COPY 2012-present LWJGL All rights reserved",
         license = "BSD 3-Clause License",

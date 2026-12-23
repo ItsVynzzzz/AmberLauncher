@@ -60,6 +60,29 @@ object NuxRendererRegistry {
         )
     )
 
+    /**
+     * LTW (Large Thin Wrapper, LGPL-3.0, dipakai juga oleh MojoLauncher): penerjemah OpenGL desktop ke OpenGL ES 3.0.
+     * Tidak butuh Vulkan, jadi cocok untuk HP tanpa Vulkan yang ingin memainkan Minecraft 26.x memakai backend OpenGL.
+     * libltw.so dibangun saat build oleh scripts/build-ltw.sh; bila tidak ada, renderer ini disembunyikan
+     * ([detectBundledRenderers]). Disambungkan seperti MobileGlues: libltw.so menggantikan libEGL.so lewat POJAVEXEC_EGL.
+     * LIBGL_EGL sengaja tidak diisi: itu EGL milik sistem yang dibungkus LTW (bawaannya libEGL.so), bukan LTW sendiri.
+     */
+    val RENDERER_LTW = NuxRendererInfo(
+        id = "ltw",
+        displayName = "LTW (OpenGL ES 3)",
+        badge = "Tanpa Vulkan",
+        summary = "Penerjemah OpenGL ke OpenGL ES 3.0 yang tidak butuh Vulkan. Cocok untuk HP tanpa dukungan Vulkan agar bisa memainkan Minecraft 26.3 ke atas.",
+        compatibility = "Minecraft 1.17 ke atas (termasuk 26.3+)",
+        rendererId = "opengles3",
+        libraryName = "libltw.so",
+        eglName = "libltw.so",
+        minMCVersion = "1.17",
+        envVariables = mapOf(
+            "LIBGL_ES" to "3",
+            "LIBGL_NOERROR" to "1"
+        )
+    )
+
     val RENDERER_GL4ES = NuxRendererInfo(
         id = "gl4es",
         displayName = "GL4ES 1.1.4",
@@ -129,12 +152,25 @@ object NuxRendererRegistry {
         RENDERER_AUTO,
         RENDERER_KRYPTON,
         RENDERER_MOBILEGLUES,
+        RENDERER_LTW,
         RENDERER_GL4ES,
         RENDERER_ZINK,
         RENDERER_FREEDRENO
     )
 
     private val pluginRenderers = mutableListOf<NuxRendererInfo>()
+
+    /** Apakah libltw.so ikut terpasang di APK ini (diisi [detectBundledRenderers]; dianggap ada sampai diperiksa). */
+    @Volatile
+    private var ltwInstalled = true
+
+    /**
+     * Memeriksa renderer yang pustakanya dibangun saat build dan bisa tidak ada di APK. Dipanggil sekali saat aplikasi
+     * mulai; renderer yang pustakanya tidak ada tidak ditampilkan di daftar pilihan.
+     */
+    fun detectBundledRenderers(nativeLibDir: File) {
+        ltwInstalled = File(nativeLibDir, RENDERER_LTW.libraryName).exists()
+    }
 
     fun setPluginRenderers(plugins: List<NuxRendererInfo>) {
         synchronized(pluginRenderers) {
@@ -148,7 +184,7 @@ object NuxRendererRegistry {
      */
     val availableRenderers: List<NuxRendererInfo>
         get() = synchronized(pluginRenderers) {
-            baseRenderers + pluginRenderers
+            (if (ltwInstalled) baseRenderers else baseRenderers.filter { it.id != RENDERER_LTW.id }) + pluginRenderers
         }
 
     /**
@@ -187,6 +223,12 @@ object NuxRendererRegistry {
         val hasNgGl4es = File(nativeLibDir, "libng_gl4es.so").exists()
         val hasMobileGlues = File(nativeLibDir, "libmobileglues.so").exists()
         val hasGl4es = File(nativeLibDir, "libgl4es_114.so").exists()
+        val hasLtw = File(nativeLibDir, RENDERER_LTW.libraryName).exists()
+
+        // LTW dibangun saat build dan bisa tidak ada: pilihan LTW tanpa pustakanya diperlakukan seperti Otomatis.
+        if (selectedId.equals(RENDERER_LTW.id, ignoreCase = true)) {
+            return if (hasLtw) RENDERER_LTW else resolveRenderer("auto", mcVersion, nativeLibDir, context)
+        }
 
         // 1. Direct match in availableRenderers (built-in or scanned plugins)
         val requested = findRendererById(selectedId)
@@ -239,7 +281,11 @@ object NuxRendererRegistry {
         // 4. Auto mode
         if (selectedId.equals("auto", ignoreCase = true)) {
             val isModernMc = isModernMinecraft(mcVersion)
-            return if (isModernMc && hasNgGl4es) {
+            // Minecraft yang lebih baru dari batas Krypton (26.3-snapshot-4) tidak jalan di Krypton: pakai LTW bila ada.
+            val kryptonMax = RENDERER_KRYPTON.maxMCVersion
+            return if (isModernMc && hasLtw && kryptonMax != null && NuxVersionUtils.isBiggerVer(mcVersion, kryptonMax)) {
+                RENDERER_LTW
+            } else if (isModernMc && hasNgGl4es) {
                 RENDERER_KRYPTON
             } else if (isModernMc && (hasMobileGlues || pluginRenderers.any { it.libraryName.contains("mobileglue", ignoreCase = true) })) {
                 pluginRenderers.find { it.libraryName.contains("mobileglue", ignoreCase = true) } ?: RENDERER_MOBILEGLUES

@@ -1,0 +1,5 @@
+# Renderer LTW (daftar renderer di Pengaturan) dan kredit LTW di dialog Tentang
+Tanpa Vulkan	Hindi kailangan ang Vulkan
+Penerjemah OpenGL ke OpenGL ES 3.0 yang tidak butuh Vulkan. Cocok untuk HP tanpa dukungan Vulkan agar bisa memainkan Minecraft 26.3 ke atas.	Tagapagsalin ng OpenGL tungo sa OpenGL ES 3.0 na hindi nangangailangan ng Vulkan. Bagay sa mga telepono na walang suporta sa Vulkan para makapaglaro ng Minecraft 26.3 pataas.
+Minecraft 1.17 ke atas (termasuk 26.3+)	Minecraft 1.17 pataas (kasama ang 26.3+)
+Penerjemah OpenGL ke OpenGL ES 3.0 untuk HP tanpa Vulkan	Tagapagsalin ng OpenGL tungo sa OpenGL ES 3.0 para sa mga telepono na walang Vulkan

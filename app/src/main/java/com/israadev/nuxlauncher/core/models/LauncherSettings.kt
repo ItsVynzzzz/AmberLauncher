@@ -121,8 +121,8 @@ data class LauncherSettings(
     val forceTextureView: Boolean = false,
     // Tampilan angka FPS dan RAM di layar game. Dimatikan di sini atau lewat menu dalam game (ketuk angkanya).
     val showFpsHud: Boolean = true,
-    // HP RAM kecil: "auto" (bawaan launcher), "serial", atau "default"
-    // (tanpa flag GC tambahan dari launcher).
+    // Mode optimasi JVM di semua HP: "auto" (tampil: Auto, bawaan launcher), "serial" (tampil: Performa),
+    // atau "default" (tampil: Default, tanpa flag GC tambahan dari launcher).
     val generalGcMode: String = "auto",
 
     // MobileGlues: launcher memberi folder config sendiri (MG_DIR_PATH) supaya MobileGlues membaca config.json

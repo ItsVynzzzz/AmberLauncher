@@ -64,7 +64,7 @@ Kesesuaian: {0}	Compatibilidad: {0}
 PERINGATAN DRIVER ADRENO	ADVERTENCIA SOBRE EL CONTROLADOR ADRENO
 Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	El launcher detect\u00f3 que tu dispositivo usa una GPU Adreno. Activar esta opci\u00f3n puede hacer que el renderizador Zink deje de funcionar o se cierre. \u00bfSeguro que quieres activarla?
 AKTIFKAN	ACTIVAR
-Mode GC (pembersih memori Java)	Modo de GC (limpiador de memoria de Java)
+Mode optimasi	Modo de optimizaci\u00f3n
 Kunci layar 60 Hz	Fijar pantalla a 60 Hz
 # Rekam layar bawaan
 Kualitas rekaman layar	Calidad de la grabaci\u00f3n de pantalla
@@ -88,11 +88,11 @@ Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera
 Dukungan TouchController	Compatibilidad con TouchController
 Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	Experimental. Si el mod TouchController est\u00e1 instalado y conectado, los toques al jugar tambi\u00e9n se env\u00edan al mod. Los botones y el rat\u00f3n virtual del launcher siguen activos, as\u00ed que ambos se pueden usar a la vez.
 # Mode Hemat, kunci layar 60 Hz umum, dan GC untuk HP RAM kecil
-Optimasi HP RAM kecil	Optimizaci\u00f3n para tel\u00e9fonos con poca RAM
-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	Este tel\u00e9fono tiene {0} MB de RAM, as\u00ed que se puede ajustar c\u00f3mo trabaja el limpiador de memoria de Java.
-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial: el m\u00e1s ligero para el procesador, con pausas de GC algo m\u00e1s largas. Pru\u00e9balo si el juego se entrecorta a menudo.
-Bawaan: tanpa flag GC tambahan dari launcher.	Predeterminado: sin flags de GC adicionales del launcher.
-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	Auto: G1 con memoria limitada, adecuado para la mayor\u00eda de tel\u00e9fonos. Prueba este primero.
+Optimasi performa	Optimizaci\u00f3n de rendimiento
+RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	Este tel\u00e9fono tiene {0} MB de RAM. Ajusta c\u00f3mo trabaja el limpiador de memoria de Java para que el juego vaya m\u00e1s fluido.
+Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Rendimiento: el m\u00e1s ligero para el procesador. \u00datil si el juego se entrecorta; las pausas de limpieza de memoria pueden ser algo m\u00e1s largas.
+Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	Predeterminado: sin ajustes del launcher; Java usa sus valores por defecto.
+Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	Auto: el launcher elige ajustes equilibrados para este tel\u00e9fono. Prueba este primero.
 Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	Se aplica la pr\u00f3xima vez que inicies el juego. Para comparar, mira las l\u00edneas [Kinerja] del registro del juego.
 Mode Hemat	Modo Ahorro
 Untuk HP yang cepat panas atau baterainya cepat habis.	Para tel\u00e9fonos que se calientan r\u00e1pido o gastan mucha bater\u00eda.

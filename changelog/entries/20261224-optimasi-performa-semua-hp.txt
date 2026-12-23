@@ -1,0 +1,5 @@
+# judul: Optimasi performa untuk semua HP: mode Auto, Performa, Default
+[id]
+~ Optimasi performa Java kini berlaku di semua HP, tidak hanya HP RAM kecil: pilih Auto, Performa, atau Default di Pengaturan > Game > Performa, dengan penjelasan yang lebih mudah dipahami.
+[en]
+~ Java performance tuning now applies to every phone, not only low-RAM ones: choose Auto, Performance, or Default in Settings > Game > Performance, with clearer descriptions.

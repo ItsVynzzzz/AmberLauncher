@@ -551,7 +551,7 @@ fun SettingsScreen(
                     ) {
                         // ===================== GAME =====================
                         SettingsPage("Game › Performa", searching || (section == 0 && gameTab == 0)) {
-                            // Profil khusus perangkat: hanya muncul di HP yang terdaftar, di HP lain tidak menggambar apa pun.
+                            // Optimasi performa (mode Auto, Performa, Default): tampil di semua HP.
                             if (!searching) DeviceProfileCard()
 
                             SettingsGroup("Memori") {

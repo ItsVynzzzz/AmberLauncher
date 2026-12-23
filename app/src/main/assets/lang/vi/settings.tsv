@@ -64,7 +64,7 @@ Kesesuaian: {0}	\u0110\u1ed9 t\u01b0\u01a1ng th\u00edch: {0}
 PERINGATAN DRIVER ADRENO	C\u1ea2NH B\u00c1O DRIVER ADRENO
 Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	Launcher ph\u00e1t hi\u1ec7n thi\u1ebft b\u1ecb c\u1ee7a b\u1ea1n d\u00f9ng GPU Adreno. B\u1eadt t\u00f9y ch\u1ecdn n\u00e0y c\u00f3 th\u1ec3 khi\u1ebfn tr\u00ecnh k\u1ebft xu\u1ea5t Zink kh\u00f4ng ho\u1ea1t \u0111\u1ed9ng ho\u1eb7c b\u1ecb crash. B\u1ea1n c\u00f3 ch\u1eafc mu\u1ed1n b\u1eadt kh\u00f4ng?
 AKTIFKAN	B\u1eacT
-Mode GC (pembersih memori Java)	Ch\u1ebf \u0111\u1ed9 GC (b\u1ed9 d\u1ecdn d\u1eb9p b\u1ed9 nh\u1edb Java)
+Mode optimasi	Ch\u1ebf \u0111\u1ed9 t\u1ed1i \u01b0u
 Kunci layar 60 Hz	Kh\u00f3a m\u00e0n h\u00ecnh \u1edf 60 Hz
 # Pembaruan otomatis dan rekam layar (tambahan)
 Kualitas rekaman layar	Ch\u1ea5t l\u01b0\u1ee3ng quay m\u00e0n h\u00ecnh
@@ -87,11 +87,12 @@ Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera
 Dukungan TouchController	H\u1ed7 tr\u1ee3 TouchController
 Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	Th\u1eed nghi\u1ec7m. N\u1ebfu mod TouchController \u0111\u00e3 c\u00e0i v\u00e0 k\u1ebft n\u1ed1i, thao t\u00e1c ch\u1ea1m khi ch\u01a1i c\u0169ng \u0111\u01b0\u1ee3c chuy\u1ec3n cho mod. N\u00fat v\u00e0 chu\u1ed9t \u1ea3o c\u1ee7a launcher v\u1eabn ho\u1ea1t \u0111\u1ed9ng, n\u00ean c\u00f3 th\u1ec3 d\u00f9ng c\u1ea3 hai c\u00f9ng l\u00fac.
 # Mode Hemat, kunci layar 60 Hz umum, dan GC untuk HP RAM kecil
-Optimasi HP RAM kecil	T\u1ed1i \u01b0u cho \u0111i\u1ec7n tho\u1ea1i RAM th\u1ea5p
-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	\u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 {0} MB RAM, n\u00ean c\u00f3 th\u1ec3 tinh ch\u1ec9nh c\u00e1ch b\u1ed9 d\u1ecdn d\u1eb9p b\u1ed9 nh\u1edb Java ho\u1ea1t \u0111\u1ed9ng.
-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial: nh\u1eb9 nh\u1ea5t cho b\u1ed9 x\u1eed l\u00fd, th\u1eddi gian d\u1eebng GC d\u00e0i h\u01a1n m\u1ed9t ch\u00fat. H\u00e3y th\u1eed n\u1ebfu game th\u01b0\u1eddng b\u1ecb gi\u1eadt.
-Bawaan: tanpa flag GC tambahan dari launcher.	M\u1eb7c \u0111\u1ecbnh: kh\u00f4ng th\u00eam c\u1edd GC n\u00e0o t\u1eeb launcher.
-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	T\u1ef1 \u0111\u1ed9ng: G1 v\u1edbi b\u1ed9 nh\u1edb gi\u1edbi h\u1ea1n, ph\u00f9 h\u1ee3p v\u1edbi \u0111a s\u1ed1 \u0111i\u1ec7n tho\u1ea1i. H\u00e3y th\u1eed c\u00e1ch n\u00e0y tr\u01b0\u1edbc.
+Optimasi performa	T\u1ed1i \u01b0u hi\u1ec7u n\u0103ng
+RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	\u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 {0} MB RAM. Ch\u1ec9nh c\u00e1ch b\u1ed9 d\u1ecdn b\u1ed9 nh\u1edb c\u1ee7a Java ho\u1ea1t \u0111\u1ed9ng \u0111\u1ec3 game m\u01b0\u1ee3t h\u01a1n.
+Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Hi\u1ec7u n\u0103ng: nh\u1eb9 nh\u1ea5t cho b\u1ed9 x\u1eed l\u00fd. Ph\u00f9 h\u1ee3p khi game hay b\u1ecb gi\u1eadt; c\u00e1c qu\u00e3ng d\u1eebng d\u1ecdn b\u1ed9 nh\u1edb c\u00f3 th\u1ec3 d\u00e0i h\u01a1n m\u1ed9t ch\u00fat.
+Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	M\u1eb7c \u0111\u1ecbnh: kh\u00f4ng c\u00f3 tinh ch\u1ec9nh t\u1eeb launcher; Java d\u00f9ng thi\u1ebft l\u1eadp m\u1eb7c \u0111\u1ecbnh c\u1ee7a n\u00f3.
+Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	T\u1ef1 \u0111\u1ed9ng: launcher ch\u1ecdn thi\u1ebft l\u1eadp c\u00e2n b\u1eb1ng cho \u0111i\u1ec7n tho\u1ea1i n\u00e0y. H\u00e3y th\u1eed m\u1ee5c n\u00e0y tr\u01b0\u1edbc.
+Auto	T\u1ef1 \u0111\u1ed9ng
 Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	C\u00f3 hi\u1ec7u l\u1ef1c \u1edf l\u1ea7n ch\u1ea1y game ti\u1ebfp theo. \u0110\u1ec3 so s\u00e1nh, xem c\u00e1c d\u00f2ng [Kinerja] trong nh\u1eadt k\u00fd game.
 Mode Hemat	Ch\u1ebf \u0111\u1ed9 Ti\u1ebft ki\u1ec7m
 Untuk HP yang cepat panas atau baterainya cepat habis.	D\u00e0nh cho \u0111i\u1ec7n tho\u1ea1i nhanh n\u00f3ng ho\u1eb7c hao pin.

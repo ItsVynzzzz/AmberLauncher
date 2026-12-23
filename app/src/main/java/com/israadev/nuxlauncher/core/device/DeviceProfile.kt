@@ -12,13 +12,20 @@ import kotlin.math.roundToInt
  * Setelan performa yang diturunkan dari kemampuan HP (RAM dan layar), BUKAN dari nama model.
  *
  * Tidak ada lagi profil khusus per model HP: semua HP lewat jalur yang sama, jadi perilaku bawaan
- * launcher terlihat apa adanya di HP mana pun, termasuk HP pengembang.
+ * launcher terlihat apa adanya di HP mana pun, termasuk HP pengembang. Optimasi JVM (mode Auto dan
+ * Performa) berlaku di semua HP, tidak dibatasi oleh besar RAM.
  */
 object DeviceProfiles {
+    /**
+     * Mode "Performa" di layar Pengaturan. Id "serial" tetap dipakai di settings.json supaya pilihan
+     * pengguna yang sudah tersimpan tidak hilang; hanya nama tampilannya yang diganti.
+     */
     const val GC_SERIAL = "serial"
+
+    /** Mode "Default" di layar Pengaturan: tanpa flag GC dari launcher. */
     const val GC_DEFAULT = "default"
 
-    /** Mode GC bawaan: "auto" = bawaan launcher (G1 dengan generasi muda dibatasi di RAM kecil). */
+    /** Mode "Auto" di layar Pengaturan (bawaan): G1 dengan generasi muda dibatasi, di semua HP. */
     const val GC_AUTO = "auto"
 
     /** Layar 90/120 Hz dikunci ke frekuensi ini bila pengguna menyalakan "Kunci layar 60 Hz". */
@@ -37,9 +44,6 @@ object DeviceProfiles {
     /** Batas generasi muda G1 (persen heap): GC lebih jarang tanpa RAM yang membengkak. */
     private const val G1_MAX_YOUNG_PERCENT = 30
 
-    /** HP dengan RAM total di bawah ini (MB) memakai batas generasi muda G1. */
-    private const val GENERAL_YOUNG_CAP_RAM_MB = 6000
-
     /** Satu baris identitas HP untuk log, membantu membaca laporan dari HP yang berbeda. */
     fun describeDevice(): String {
         return try {
@@ -48,9 +52,6 @@ object DeviceProfiles {
             "tidak diketahui"
         }
     }
-
-    /** True bila HP ini termasuk RAM kecil (di bawah sekitar 6 GB): pilihan mode GC ditawarkan. */
-    fun isSmallRamPhone(totalRamMb: Int): Boolean = totalRamMb < GENERAL_YOUNG_CAP_RAM_MB
 
     fun normalizeGeneralGcMode(mode: String?): String {
         return when (mode) {
@@ -79,21 +80,18 @@ object DeviceProfiles {
     }
 
     /**
-     * Flag GC JVM. Mode "auto": batas generasi muda G1 di HP RAM kecil (kosong di
-     * Java 8 dan di HP RAM besar). Mode "serial": GC Serial, hanya bila HP berRAM kecil, dan boleh
-     * juga di Java 8. Mode "default": tanpa flag GC dari launcher. Selalu kosong bila pengguna sudah
-     * memilih GC sendiri lewat argumen JVM kustom (dua GC sekaligus membuat JVM gagal start).
+     * Flag GC JVM, sama di semua HP (RAM kecil maupun besar). Mode "auto" (tampil sebagai Auto): batas
+     * generasi muda G1 (kosong di Java 8). Mode "serial" (tampil sebagai Performa): GC Serial, boleh juga di
+     * Java 8. Mode "default" (tampil sebagai Default): tanpa flag GC dari launcher. Selalu kosong bila
+     * pengguna sudah memilih GC sendiri lewat argumen JVM kustom (dua GC sekaligus membuat JVM gagal start).
      */
-    fun generalJvmFlags(totalRamMb: Int, isJava8: Boolean, userArgs: String, gcMode: String = GC_AUTO): List<String> {
+    fun generalJvmFlags(isJava8: Boolean, userArgs: String, gcMode: String = GC_AUTO): List<String> {
         if (userSelectsCollector(userArgs)) return emptyList()
         return when (normalizeGeneralGcMode(gcMode)) {
             GC_DEFAULT -> emptyList()
-            GC_SERIAL -> {
-                if (totalRamMb >= GENERAL_YOUNG_CAP_RAM_MB) emptyList() else serialFlags()
-            }
+            GC_SERIAL -> serialFlags()
             else -> {
                 if (isJava8) return emptyList()
-                if (totalRamMb >= GENERAL_YOUNG_CAP_RAM_MB) return emptyList()
                 listOf(
                     "-XX:+IgnoreUnrecognizedVMOptions",
                     "-XX:+UnlockExperimentalVMOptions",
@@ -113,7 +111,7 @@ object DeviceProfiles {
     )
 
     /**
-     * Code cache JIT 48 MB untuk mode Serial dengan heap kecil (cara Battly): memori yang dicadangkan
+     * Code cache JIT 48 MB untuk mode Performa (Serial) dengan heap kecil (cara Battly): memori yang dicadangkan
      * lebih sedikit. Tidak dipasang bila heap lebih besar (mod banyak butuh code cache lebih luas) atau
      * bila pengguna sudah mengatur code cache sendiri.
      */

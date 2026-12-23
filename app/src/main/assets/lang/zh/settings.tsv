@@ -64,7 +64,7 @@ Kesesuaian: {0}	兼容性：{0}
 PERINGATAN DRIVER ADRENO	ADRENO 驱动警告
 Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	启动器检测到你的设备使用的是 Adreno GPU。启用此选项可能导致 Zink 渲染器无法工作或崩溃。确定要启用吗？
 AKTIFKAN	启用
-Mode GC (pembersih memori Java)	GC 模式（Java 内存清理器）
+Mode optimasi	优化模式
 Kunci layar 60 Hz	锁定屏幕为 60 Hz
 Kualitas rekaman layar	录屏画质
 Makin kecil makin ringan untuk HP. Hemat 540p, Ringan 720p, Tajam 1080p.	越低对手机越轻松。省电 540p，轻量 720p，清晰 1080p。
@@ -85,11 +85,12 @@ Geser kamera dari tombol	拖动按键转动视角
 Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera. Matikan supaya pandangan tidak bergeser saat bertarung (PvP).	按住攻击、使用或跳跃按键并滑动手指，也会转动视角。关闭后，战斗（PvP）时视角不会漂移。
 Dukungan TouchController	TouchController 支持
 Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	实验性功能。如果已安装并连接 TouchController 模组，游玩时的触摸操作也会传递给该模组。启动器的屏幕按键和虚拟鼠标仍保持启用，因此两者可以同时使用。
-Optimasi HP RAM kecil	小内存手机优化
-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	这部手机的内存为 {0} MB，因此可以调整 Java 内存清理器的工作方式。
-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial：对处理器负担最轻，GC 停顿稍长。如果游戏经常卡顿，可以试试。
-Bawaan: tanpa flag GC tambahan dari launcher.	默认：启动器不添加额外的 GC 参数。
-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	自动：限制内存的 G1，适合大多数手机。请先试这个。
+Optimasi performa	性能优化
+RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	此手机的内存为 {0} MB。可调整 Java 内存清理器的工作方式，让游戏更流畅。
+Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	性能：对处理器最轻量。游戏经常卡顿时很适合；内存清理的停顿可能略长一些。
+Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	默认：启动器不做任何调整，Java 使用自己的默认设置。
+Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	自动：启动器会为此手机选择均衡的设置。建议先试这个。
+Auto	自动
 Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	下次启动游戏时生效。如需对比，请查看游戏日志中的 [Kinerja] 行。
 Mode Hemat	省电模式
 Untuk HP yang cepat panas atau baterainya cepat habis.	适用于容易发热或耗电很快的手机。

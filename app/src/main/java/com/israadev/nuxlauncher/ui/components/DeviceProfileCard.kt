@@ -27,16 +27,15 @@ import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.theme.NuxColors
 
 /**
- * Kartu "Optimasi HP RAM kecil" di Pengaturan > Game > Performa: pilihan mode GC untuk HP yang RAM-nya
- * kecil. Tidak ada lagi kartu khusus satu model HP; semua HP mendapat kartu yang sama. Di HP RAM
- * besar fungsi ini tidak menggambar apa pun, jadi Pengaturan tampil seperti biasa.
+ * Kartu "Optimasi performa" di Pengaturan > Game > Performa: pilihan mode Auto, Performa, atau Default
+ * untuk cara kerja pembersih memori Java (GC). Tampil di semua HP, bukan hanya HP RAM kecil, dan tidak
+ * ada lagi kartu khusus satu model HP.
  */
 @Composable
 fun DeviceProfileCard() {
     val context = LocalContext.current
     val settings by SettingsManager.settings.collectAsState()
     val totalRamMb = remember { SettingsManager.getTotalDeviceMemoryMb(context) }
-    if (!DeviceProfiles.isSmallRamPhone(totalRamMb)) return
     val gcMode = DeviceProfiles.normalizeGeneralGcMode(settings.generalGcMode)
 
     NuxCard(
@@ -62,13 +61,13 @@ fun DeviceProfileCard() {
                 Spacer(modifier = Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "Optimasi HP RAM kecil",
+                        text = "Optimasi performa",
                         fontWeight = FontWeight.Black,
                         fontSize = 14.sp,
                         color = NuxColors.DarkGray
                     )
                     Text(
-                        text = "RAM HP ini ${totalRamMb} MB, jadi cara kerja pembersih memori Java bisa disetel.",
+                        text = "RAM HP ini ${totalRamMb} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.",
                         fontSize = 11.sp,
                         color = NuxColors.GrayNeutral,
                         lineHeight = 15.sp
@@ -76,19 +75,19 @@ fun DeviceProfileCard() {
                 }
             }
             SettingChoiceRow(
-                title = "Mode GC (pembersih memori Java)",
+                title = "Mode optimasi",
                 desc = when (gcMode) {
                     DeviceProfiles.GC_SERIAL ->
-                        "Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat."
+                        "Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang."
                     DeviceProfiles.GC_DEFAULT ->
-                        "Bawaan: tanpa flag GC tambahan dari launcher."
+                        "Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya."
                     else ->
-                        "Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu."
+                        "Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu."
                 },
                 options = listOf(
-                    DeviceProfiles.GC_AUTO to "Otomatis",
-                    DeviceProfiles.GC_SERIAL to "Serial",
-                    DeviceProfiles.GC_DEFAULT to "Bawaan"
+                    DeviceProfiles.GC_AUTO to "Auto",
+                    DeviceProfiles.GC_SERIAL to "Performa",
+                    DeviceProfiles.GC_DEFAULT to "Default"
                 ),
                 selected = gcMode,
                 onSelect = { modeId ->

@@ -64,7 +64,7 @@ Kesesuaian: {0}	ความเข้ากันได้: {0}
 PERINGATAN DRIVER ADRENO	คำเตือนไดรเวอร์ ADRENO
 Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	ตัวเปิดเกมตรวจพบว่าอุปกรณ์ของคุณใช้ GPU Adreno การเปิดตัวเลือกนี้อาจทำให้ renderer Zink ใช้งานไม่ได้หรือแครช แน่ใจหรือไม่ว่าต้องการเปิด?
 AKTIFKAN	เปิดใช้งาน
-Mode GC (pembersih memori Java)	โหมด GC (ตัวเก็บกวาดหน่วยความจำ Java)
+Mode optimasi	โหมดการปรับแต่ง
 Kunci layar 60 Hz	ล็อกหน้าจอที่ 60 Hz
 Kualitas rekaman layar	คุณภาพการบันทึกหน้าจอ
 Makin kecil makin ringan untuk HP. Hemat 540p, Ringan 720p, Tajam 1080p.	ยิ่งเล็กยิ่งเบาสำหรับมือถือ ประหยัด 540p เบา 720p คมชัด 1080p
@@ -85,11 +85,12 @@ Geser kamera dari tombol	ลากกล้องจากปุ่ม
 Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera. Matikan supaya pandangan tidak bergeser saat bertarung (PvP).	การกดปุ่มโจมตี ใช้ หรือกระโดดค้างแล้วเลื่อนนิ้วจะหมุนกล้องด้วย ปิดเพื่อไม่ให้มุมมองเลื่อนระหว่างต่อสู้ (PvP)
 Dukungan TouchController	รองรับ TouchController
 Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	ทดลอง หากติดตั้งและเชื่อมต่อ Mod TouchController แล้ว การสัมผัสขณะเล่นจะถูกส่งต่อไปยัง Mod ด้วย ปุ่มและเมาส์เสมือนของตัวเปิดเกมยังคงทำงาน จึงใช้ได้พร้อมกันทั้งสองอย่าง
-Optimasi HP RAM kecil	ปรับแต่งมือถือ RAM น้อย
-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	มือถือเครื่องนี้มี RAM {0} MB จึงปรับวิธีทำงานของตัวเก็บกวาดหน่วยความจำ Java ได้
-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial: เบาที่สุดสำหรับโปรเซสเซอร์ แต่การหยุด GC นานขึ้นเล็กน้อย ลองใช้หากเกมกระตุกบ่อย
-Bawaan: tanpa flag GC tambahan dari launcher.	ค่าเริ่มต้น: ไม่มีแฟลก GC เพิ่มเติมจากตัวเปิดเกม
-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	อัตโนมัติ: G1 พร้อมหน่วยความจำจำกัด เหมาะกับมือถือส่วนใหญ่ ลองอันนี้ก่อน
+Optimasi performa	ปรับแต่งประสิทธิภาพ
+RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	โทรศัพท์เครื่องนี้มี RAM {0} MB ปรับวิธีทำงานของตัวล้างหน่วยความจำ Java เพื่อให้เกมลื่นขึ้น
+Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	ประสิทธิภาพ: เบาที่สุดสำหรับโปรเซสเซอร์ เหมาะเมื่อเกมสะดุดบ่อย การหยุดล้างหน่วยความจำอาจนานขึ้นเล็กน้อย
+Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	ค่าเริ่มต้น: ไม่มีการปรับแต่งจากตัวเปิดเกม Java ใช้ค่าเริ่มต้นของตัวเอง
+Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	อัตโนมัติ: ตัวเปิดเกมเลือกการตั้งค่าที่สมดุลสำหรับโทรศัพท์เครื่องนี้ ลองตัวเลือกนี้ก่อน
+Auto	อัตโนมัติ
 Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	มีผลเมื่อเปิดเกมครั้งถัดไป หากต้องการเปรียบเทียบ ให้ดูบรรทัด [Kinerja] ในล็อกเกม
 Mode Hemat	โหมดประหยัด
 Untuk HP yang cepat panas atau baterainya cepat habis.	สำหรับมือถือที่ร้อนเร็วหรือแบตเตอรี่หมดเร็ว

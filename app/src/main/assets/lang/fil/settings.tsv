@@ -64,7 +64,7 @@ Kesesuaian: {0}	Compatibility: {0}
 PERINGATAN DRIVER ADRENO	BABALA SA ADRENO DRIVER
 Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?	Natukoy ng launcher na Adreno GPU ang gamit ng device mo. Maaaring tumigil sa paggana o mag-crash ang Zink renderer kapag in-enable ito. Sigurado ka bang gusto mo itong i-enable?
 AKTIFKAN	I-ENABLE
-Mode GC (pembersih memori Java)	GC mode (tagalinis ng memory ng Java)
+Mode optimasi	Tuning mode
 Kunci layar 60 Hz	I-lock ang screen sa 60 Hz
 Kualitas rekaman layar	Kalidad ng screen recording
 Makin kecil makin ringan untuk HP. Hemat 540p, Ringan 720p, Tajam 1080p.	Mas maliit, mas magaan sa phone. Eco 540p, Light 720p, Sharp 1080p.
@@ -85,11 +85,11 @@ Geser kamera dari tombol	Tumingin sa pamamagitan ng pag-drag sa mga button
 Menahan tombol pukul, pakai, atau lompat lalu menggeser jari ikut memutar kamera. Matikan supaya pandangan tidak bergeser saat bertarung (PvP).	Kapag pinindot nang matagal ang attack, use, o jump button at ini-slide ang daliri, umiikot din ang camera. I-off para hindi lumihis ang tanaw mo habang nakikipaglaban (PvP).
 Dukungan TouchController	Suporta sa TouchController
 Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	Eksperimental. Kung naka-install at nakakonekta ang TouchController mod, ipinapasa rin sa mod ang mga pagpindot habang naglalaro. Nananatiling aktibo ang mga button at virtual mouse ng launcher, kaya magagamit ang dalawa nang sabay.
-Optimasi HP RAM kecil	Pag-tune para sa phone na maliit ang RAM
-RAM HP ini {0} MB, jadi cara kerja pembersih memori Java bisa disetel.	{0} MB ang RAM ng phone na ito, kaya maaaring i-tune kung paano gumagana ang tagalinis ng memory ng Java.
-Serial: paling ringan untuk prosesor, jeda GC sedikit lebih panjang. Coba bila game sering tersendat.	Serial: pinakamagaan para sa processor, bahagyang mas mahaba ang GC pause. Subukan ito kung madalas mag-stutter ang game.
-Bawaan: tanpa flag GC tambahan dari launcher.	Default: walang karagdagang GC flag mula sa launcher.
-Otomatis: G1 dengan memori terbatas, cocok untuk kebanyakan HP. Coba ini dulu.	Auto: G1 na may limitadong memory, maganda para sa karamihan ng phone. Subukan ito muna.
+Optimasi performa	Pag-tune ng performance
+RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	May {0} MB na RAM ang telepono na ito. Ayusin kung paano gumagana ang memory cleaner ng Java para mas smooth ang laro.
+Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Performance: pinakamagaan para sa processor. Maganda kung madalas mag-stutter ang laro; maaaring bahagyang humaba ang pause ng paglilinis ng memory.
+Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	Default: walang tuning mula sa launcher; gumagamit ang Java ng sarili nitong default.
+Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	Auto: ang launcher ang pipili ng balanseng setting para sa telepono na ito. Subukan ito muna.
 Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	Ipinapatupad sa susunod na pagpapatakbo ng game. Para maghambing, tingnan ang mga linyang [Kinerja] sa game log.
 Mode Hemat	Power Saver Mode
 Untuk HP yang cepat panas atau baterainya cepat habis.	Para sa mga phone na mabilis uminit o mabilis maubusan ng baterya.

@@ -1859,13 +1859,16 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                 jvmArgs.add("-XX:-UsePerfData")
 
                 // Satu jalur untuk semua HP (tidak ada profil per model): heap awal disamakan dengan heap
-                // maksimum (GC tidak perlu membesarkan heap sedikit demi sedikit) dan, di HP RAM kecil,
-                // generasi muda G1 dibatasi supaya RAM tidak membengkak. Java 8 tidak diubah.
+                // maksimum (GC tidak perlu membesarkan heap sedikit demi sedikit) dan, sesuai mode optimasi
+                // pilihan pengguna (Auto, Performa, Default), flag GC dipasang di semua HP. Java 8 tidak diubah.
                 val deviceTotalRamMb = SettingsManager.getTotalDeviceMemoryMb(this)
                 var heapMaxMb = activeSettings.ramMb
                 var heapInitMb = DeviceProfiles.generalInitialHeapMb(activeSettings.initialHeapMb, heapMaxMb, isJava8)
                 var profileFlags: List<String> = DeviceProfiles.generalJvmFlags(
-                    deviceTotalRamMb, isJava8, activeSettings.customJvmArgs, activeSettings.generalGcMode
+                    isJava8, activeSettings.customJvmArgs, activeSettings.generalGcMode
+                )
+                LoggerBridge.append(
+                    "▷ [JVM] Mode optimasi: ${DeviceProfiles.normalizeGeneralGcMode(activeSettings.generalGcMode)}"
                 )
                 LoggerBridge.append("▷ [Perangkat] ${DeviceProfiles.describeDevice()}")
                 if (!android.os.Process.is64Bit()) {
@@ -1888,7 +1891,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                     heapMaxMb = heapCapByDeviceMb
                     if (heapInitMb > heapMaxMb) heapInitMb = heapMaxMb
                 }
-                // Mode Serial dengan heap kecil: code cache JIT dikecilkan (cara Battly). Heap sudah final di sini.
+                // Mode Performa (Serial) dengan heap kecil: code cache JIT dikecilkan (cara Battly). Heap sudah final di sini.
                 profileFlags = profileFlags + DeviceProfiles.serialCodeCacheFlags(
                     DeviceProfiles.flagsSelectSerial(profileFlags), heapMaxMb, activeSettings.customJvmArgs
                 )

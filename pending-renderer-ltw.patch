@@ -1,0 +1,685 @@
+diff --git a/.gitignore b/.gitignore
+index 1e985c0..8a6c719 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -37,6 +37,11 @@ app/build/
+ /app/src/main/jniLibs/*/libstarling_android.so
+ /.horizon-engine-installed
+ 
++# Renderer LTW: dibangun saat build oleh scripts/build-ltw.sh, tidak disimpan di repo
++/app/src/main/jniLibs/*/libltw.so
++/app/src/main/assets/licenses/ltw/
++/.ltw-installed
++
+ # Kotlin / OS specific
+ .kotlin/
+ Thumbs.db
+diff --git a/README.en.md b/README.en.md
+index 21192ea..74c1d4f 100644
+--- a/README.en.md
++++ b/README.en.md
+@@ -53,7 +53,7 @@ Later updates can be installed from inside the launcher (**Settings > Updates**)
+ - **Many separate instances**, each with its own version, mods, and settings.
+ - **Vanilla, Fabric (including Legacy Fabric for Minecraft 1.7.10 to 1.13.2), Forge (1.7.10+), and NeoForge (1.20.2+)**. Mod and modpack search automatically matches the instance's loader. Forge 1.12.2 and older and Legacy Fabric are still being tested.
+ - **Bundled Java**: Java 8, 17, 21, and 25, with nothing else to install.
+-- **Renderer choices**: Auto (suggested), Krypton, MobileGlues, GL4ES, Kopper Zink, and Freedreno (Snapdragon Turnip).
++- **Renderer choices**: Auto (suggested), Krypton, MobileGlues, LTW (for phones without Vulkan, Minecraft 26.3 and above; 64-bit APK only), GL4ES, Kopper Zink, and Freedreno (Snapdragon Turnip).
+ 
+ **Mods and content**
+ - **Modrinth and CurseForge** right inside the app: mods, modpacks, resource packs, shaders, and datapacks, including their dependencies. Manual file installation works too.
+@@ -126,6 +126,7 @@ AmberLauncher is a fork of NUX Launcher, which is based on Zalith Launcher 2 and
+ | [Horizon](https://github.com/horizon-rust/horizon) (the base of Starling) | Ludovic Marie and the Horizon contributors | MIT |
+ | [Sunrise](https://github.com/sunrise-org/sunrise) (the base of current Starling, .smod mods) | Sunrise and contributors | PolyForm Shield 1.0.0 + Sunrise Additional Terms |
+ | [MobileGlues](https://github.com/MobileGlues/MobileGlues) | MobileGlues Team | LGPL-2.1 |
++| [LTW](https://github.com/MojoLauncher/LTW) (built during the build, see `docs/ltw-renderer.md`) | artDev, SerpentSpirale, CADIndie | LGPL-3.0 |
+ | [GL4ES](https://github.com/ptitSeb/gl4es) | ptitSeb | MIT |
+ | [LWJGL](https://github.com/LWJGL/lwjgl3) | LWJGL team | BSD-3-Clause |
+ | [SDL3 and sdl2-compat](https://github.com/libsdl-org/SDL) | Sam Lantinga and contributors | Zlib |
+diff --git a/README.md b/README.md
+index 57cf318..e9ccb7d 100644
+--- a/README.md
++++ b/README.md
+@@ -53,7 +53,7 @@ Pembaruan berikutnya bisa dipasang langsung dari dalam launcher (**Pengaturan >
+ - **Banyak instance terpisah**, masing-masing dengan versi, mod, dan pengaturan sendiri.
+ - **Vanilla, Fabric (termasuk Legacy Fabric untuk Minecraft 1.7.10 sampai 1.13.2), Forge (1.7.10+), dan NeoForge (1.20.2+)**. Pencarian mod dan modpack otomatis disesuaikan dengan loader instance. Forge 1.12.2 ke bawah dan Legacy Fabric masih tahap uji.
+ - **Java bawaan**: Java 8, 17, 21, dan 25, tanpa perlu memasang apa pun.
+-- **Pilihan renderer**: Auto (disarankan), Krypton, MobileGlues, GL4ES, Kopper Zink, dan Freedreno (Snapdragon Turnip).
++- **Pilihan renderer**: Auto (disarankan), Krypton, MobileGlues, LTW (untuk HP tanpa Vulkan, Minecraft 26.3 ke atas; hanya di APK 64-bit), GL4ES, Kopper Zink, dan Freedreno (Snapdragon Turnip).
+ 
+ **Mod dan konten**
+ - **Modrinth dan CurseForge** langsung dari aplikasi: mod, modpack, resource pack, shader, dan datapack, lengkap dengan dependensinya. Pemasangan file manual juga bisa.
+@@ -126,6 +126,7 @@ AmberLauncher adalah turunan (fork) dari NUX Launcher, yang berbasis Zalith Laun
+ | [Horizon](https://github.com/horizon-rust/horizon) (dasar Starling) | Ludovic Marie dan kontributor Horizon | MIT |
+ | [Sunrise](https://github.com/sunrise-org/sunrise) (dasar Starling terbaru, format mod .smod) | Sunrise dan kontributor | PolyForm Shield 1.0.0 + Sunrise Additional Terms |
+ | [MobileGlues](https://github.com/MobileGlues/MobileGlues) | Tim MobileGlues | LGPL-2.1 |
++| [LTW](https://github.com/MojoLauncher/LTW) (dibangun saat build, lihat `docs/ltw-renderer.md`) | artDev, SerpentSpirale, CADIndie | LGPL-3.0 |
+ | [GL4ES](https://github.com/ptitSeb/gl4es) | ptitSeb | MIT |
+ | [LWJGL](https://github.com/LWJGL/lwjgl3) | Tim LWJGL | BSD-3-Clause |
+ | [SDL3 dan sdl2-compat](https://github.com/libsdl-org/SDL) | Sam Lantinga dan kontributor | Zlib |
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 2483e55..2a0cceb 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -313,6 +313,25 @@ val fetchHorizonEngine by tasks.registering(Exec::class) {
+ 
+ tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(fetchHorizonEngine) }
+ 
++// ---- Renderer LTW: dibangun otomatis sebelum build ----
++// scripts/build-ltw.sh mengambil sumber LTW (versi dipatok, LGPL-3.0) dari GitHub lalu membangunnya dengan NDK
++// menjadi jniLibs/arm64-v8a/libltw.so (cara kerjanya ada di docs/ltw-renderer.md). Bila ada langkah yang gagal
++// (tanpa jaringan, NDK tidak ada, kompilasi gagal), skrip hanya memberi tahu alasannya dan build berjalan seperti
++// biasa tanpa pilihan renderer LTW. Dilewati di build 32-bit, di Windows (butuh bash), dan bila LTW=off.
++val buildLtw by tasks.registering(Exec::class) {
++    group = "amber"
++    description = "Membangun renderer LTW (libltw.so) bila bisa"
++    workingDir = rootDir
++    commandLine("bash", "scripts/build-ltw.sh")
++    isIgnoreExitValue = true
++    outputs.upToDateWhen { false }
++    enabled = !buildArm32 &&
++        !System.getProperty("os.name").lowercase().contains("win") &&
++        File(rootDir, "scripts/build-ltw.sh").isFile
++}
++
++tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(buildLtw) }
++
+ dependencies {
+     implementation(libs.androidx.core.ktx)
+     implementation(libs.androidx.lifecycle.runtime.ktx)
+diff --git a/app/src/main/assets/lang/en/renderer-ltw.tsv b/app/src/main/assets/lang/en/renderer-ltw.tsv
+new file mode 100644
+index 0000000..db2367d
+--- /dev/null
++++ b/app/src/main/assets/lang/en/renderer-ltw.tsv
+@@ -0,0 +1,5 @@
++# Renderer LTW (daftar renderer di Pengaturan) dan kredit LTW di dialog Tentang
++Tanpa Vulkan	No Vulkan needed
++Penerjemah OpenGL ke OpenGL ES 3.0 yang tidak butuh Vulkan. Cocok untuk HP tanpa dukungan Vulkan agar bisa memainkan Minecraft 26.3 ke atas.	An OpenGL to OpenGL ES 3.0 translator that does not need Vulkan. Suited to phones without Vulkan support so they can play Minecraft 26.3 and above.
++Minecraft 1.17 ke atas (termasuk 26.3+)	Minecraft 1.17 and above (including 26.3+)
++Penerjemah OpenGL ke OpenGL ES 3.0 untuk HP tanpa Vulkan	OpenGL to OpenGL ES 3.0 translator for phones without Vulkan
+diff --git a/app/src/main/assets/lang/es/renderer-ltw.tsv b/app/src/main/assets/lang/es/renderer-ltw.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..9878296103af2ca2344dbf5e89fa5263a8ac7ccb
+GIT binary patch
+literal 595
+zcma)((MrQW5JjJxuejh#ix8{@{QwaaDi#~`d77Q3+f8QE*<Hc!@)P_qX__d+m%a_l
+z%)RH{y}&DrVP(a#c*oSxHj+YzM`N*KsVF8TnZc02DH|KRbz@;H)xJW(5=pA8AZZD2
+zsdgljwUvI%RxGT0ZfJ*>mgQjy$HR2L#v;GMCrO294LNL5OuPOx$DJ>|Lz0*r9#@E+
+zg-I?+MS}sTBE`lALc<MNaU^)Q!llwS;`%0E933fA$R~x8NoDj3^9w;EnnPlUhj7Wk
+z#vxLUC&N^uB_%Z9Umv#SfM5l|w_YP36;J6qg+sEeB-p1T9*v1SLTXv9*F5`!o#*r0
+r0T$E9+E7TY%WyfHjQ0K{Ftt+F$r|6Uo>Tg$)&AqoDd>L%r{nAgv%JY^
+
+literal 0
+HcmV?d00001
+
+diff --git a/app/src/main/assets/lang/fil/renderer-ltw.tsv b/app/src/main/assets/lang/fil/renderer-ltw.tsv
+new file mode 100644
+index 0000000..677f759
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/renderer-ltw.tsv
+@@ -0,0 +1,5 @@
++# Renderer LTW (daftar renderer di Pengaturan) dan kredit LTW di dialog Tentang
++Tanpa Vulkan	Hindi kailangan ang Vulkan
++Penerjemah OpenGL ke OpenGL ES 3.0 yang tidak butuh Vulkan. Cocok untuk HP tanpa dukungan Vulkan agar bisa memainkan Minecraft 26.3 ke atas.	Tagapagsalin ng OpenGL tungo sa OpenGL ES 3.0 na hindi nangangailangan ng Vulkan. Bagay sa mga telepono na walang suporta sa Vulkan para makapaglaro ng Minecraft 26.3 pataas.
++Minecraft 1.17 ke atas (termasuk 26.3+)	Minecraft 1.17 pataas (kasama ang 26.3+)
++Penerjemah OpenGL ke OpenGL ES 3.0 untuk HP tanpa Vulkan	Tagapagsalin ng OpenGL tungo sa OpenGL ES 3.0 para sa mga telepono na walang Vulkan
+diff --git a/app/src/main/assets/lang/pt/renderer-ltw.tsv b/app/src/main/assets/lang/pt/renderer-ltw.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..bad99ceba06bfd25611dae2838d65bbbfc641a70
+GIT binary patch
+literal 604
+zcma)(K~BRk5JlJRDZa#}6;ed01P4F}kcy~i1nVK5rmmB5I`J$x4@co*sA*E5tL{ej
+z|9`%pFYwCZSXr^i-!XBtPNdM`(0MFbN=l|AQ#cX?W#>~TcOK4D6-(qSiKHCoBn{!s
+zsz5SYaovyOB@648YuezYVR={}@G#x4Fwd^=Nm3$tM*$y}Y|~pa+{GdWm?R5$Tq1QV
+zoCTATq*sATQhfN9P;*UQ0tueIaG|tLxW38e`;C;S%|^MBvlJEX*r6e%lRi6R$oE%7
+zqg?ER9Um(_Ii~7hD!8(Wlv}i1qqQb#Vhjwrl%271jcwd_JSi1z?_u>(v+?iUESud9
+tg)vF2HMJJHcU(?KC%Qiwn0P5F^WtJJJ_r2?+y48`!_<-c58>b+{{T&e%z*#^
+
+literal 0
+HcmV?d00001
+
+diff --git a/app/src/main/assets/lang/th/renderer-ltw.tsv b/app/src/main/assets/lang/th/renderer-ltw.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..9cfb4043bdb19b099c03157fe169d974951763af
+GIT binary patch
+literal 820
+zcmbtS%}OId5I!eQQQ##a46A}Zz#@833>x%Y+U;a)Q;|;h!JB^&6|X8;L69I3MbKSb
+ztKX&`MW&rWh#o|5T_08T{Zx;@k|w3CwlLpVg_^<*hZbxJstoFyQgq%Tje<e~W3|d$
+zY*!hm47b`TG&DJ+wAw)0Mp*G%2B{+9Q21KHk?@&>W8nwku7m^O6A8yfSGBH5+fCiV
+zCM<4inw<xu%h${@OeViz2Pp-YDKxO=oo^PS3H)xaw+(o5-oRWPTx3_?cuJ9qF2EEm
+ztYsa9mTqB21_>52((4vC9863llQ|<g>?D<3DL)AhB<u-a3g47cB<$uu=nD5rtdJ*s
+zA^e>C{EFeXP4{^+{8#u<_)hqr<VZhq|B<jCSN4T(BXX6O;q)_}evxW9Tbhn?uY_M>
+z{136biSOR9dEtHG|M5V*=-{&Y9?y6(K3&EGHK%P0JKn_9#zreceIGYLEh-yCx92$x
+acZ=b#9DeAs<-hvgk$w{MweWL6UwsAAa-SRk
+
+literal 0
+HcmV?d00001
+
+diff --git a/app/src/main/assets/lang/vi/renderer-ltw.tsv b/app/src/main/assets/lang/vi/renderer-ltw.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..383df9deb328a1591c2ac7e5f3601049ede027b1
+GIT binary patch
+literal 632
+zcma))u}T9$5QgjIDSog?5DsHNA3#LGh(Uwa<L!F8Zf-7Yb_Ht-3#(vZVId)fAa>g5
+zl^1-EeG|EGXCNZjEyF+ifAi0*;aIYeR$BB1XJ`q!aAaZYqR{9|PRMyn+=d{Au~KNa
+zkP8i=X_zG#NOr_Yb3i;Iocf_5ZXBrMofE|2^O>t!voBfNOPP|w(Ma-M4@TCn-4k@9
+z4O|l^a9WVTxp!Vwtr2#zI5Y6<yup4SZs8@o@tja?07}T>T#pH<Oi8mL#-U~zTe@)A
+z+={xTBRLvJje#v*SwV#SF8<*em-ZD~MPz;t5}~h(52%pOMz{+3qsDxqLw?I}Dhr=e
+zU3aOFKfu|L&#FN%pM?AdvHF_oRkTv~gkkZ*QFBS%i8|XgHCj&El*ZmHhFNbnR&>iR
+h&`LsnpOy=lRpS5TzY=h@%>QN;tL(2N;^M77gKs*)?zI2_
+
+literal 0
+HcmV?d00001
+
+diff --git a/app/src/main/assets/lang/zh/renderer-ltw.tsv b/app/src/main/assets/lang/zh/renderer-ltw.tsv
+new file mode 100644
+index 0000000000000000000000000000000000000000..dc56dbae9184dcf54d117cf2368a7aa588a86f08
+GIT binary patch
+literal 584
+zcma)(&q_i;6vo&36bITE!6g&w0U~N)Bqg;zHRJU*dX#Zy(ayw$_SZlVL_q|hNT_yF
+z_B49u=E_%y^xh&@?#>y$bH3mCW(5v8F)q1;c=7}y3{wgv$l#GVkl<va(h_ME7!nA{
+znWJWM<^Xdrld~boNg>(cBvKyXSZ4%M$TT{WR?+Xm2~J#|^DL&}AkS$x4uS{O&Jo0{
+zb+|yXK{*TsoNA@h{-_1pxwD)AO-c*cOMsfWFfBCMNWKctMhT}*0U^t?=#W5yeTVp&
+z#FT=KO)K`}hzbkVe>Cu#<$%PkyauHY_4U~|w_W$GG%A)R#gbdAj0d--{$g$}181*U
+zHq~p>dY=w&y!xYQ_sn46-90VZyZ2Y)kKTB2<y9-D)gKj0;XlBr72OH|A)>g<VnK@;
+s_u6V`LHE09I;^<0=ecS+tS*!CLX7@rP1;?z_Fx*F;HddU%S99Z2EDZJhX4Qo
+
+literal 0
+HcmV?d00001
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index a2af626..e3ed88e 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -1317,6 +1317,17 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+                     nativeLibDir = File(nativeLibDir),
+                     context = this
+                 )
++                // LTW hanya menerjemahkan OpenGL (tanpa Vulkan). Minecraft 26.x yang belum punya pilihan backend di
++                // options.txt memilih sendiri, dan dari 26.4 yang bawaannya Vulkan: di HP tanpa Vulkan game gagal
++                // dimulai. Untuk LTW diisi OpenGL; pilihan yang sudah ada di options.txt tidak pernah diubah.
++                if (targetRenderer.id == NuxRendererRegistry.RENDERER_LTW.id &&
++                    GlErrorPolicy.hasBackendChoice(mcVersion) &&
++                    !MCOptions.containsKey("preferredGraphicsBackend")
++                ) {
++                    MCOptions.set("preferredGraphicsBackend", "\"opengl\"")
++                    MCOptions.save()
++                    LoggerBridge.append("\u25B7 [Renderer] LTW: preferredGraphicsBackend diisi \"opengl\" (belum ada di options.txt)")
++                }
+                 val rendererId = targetRenderer.rendererId
+                 val rendererSoName = targetRenderer.libraryName
+ 
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/NuxApplication.kt b/app/src/main/java/com/israadev/nuxlauncher/NuxApplication.kt
+index 3a698e6..b0499d2 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/NuxApplication.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/NuxApplication.kt
+@@ -38,6 +38,14 @@ class NuxApplication : Application() {
+             }
+         }
+ 
++        // Renderer yang pustakanya dibangun saat build (LTW) disembunyikan bila tidak ada di APK ini.
++        try {
++            com.israadev.nuxlauncher.core.renderer.NuxRendererRegistry.detectBundledRenderers(
++                java.io.File(applicationInfo.nativeLibraryDir)
++            )
++        } catch (_: Throwable) {
++        }
++
+         val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
+         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+             try {
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/crash/CrashRecovery.kt b/app/src/main/java/com/israadev/nuxlauncher/core/crash/CrashRecovery.kt
+index 5a8d571..8f65e90 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/crash/CrashRecovery.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/crash/CrashRecovery.kt
+@@ -42,7 +42,7 @@ object CrashRecovery {
+     private const val RAM_MIN_MB = 512
+     private const val MAX_SUSPECT_MODS = 3
+ 
+-    private val BUILTIN_RENDERER_IDS = setOf("auto", "krypton", "mobileglues", "gl4es", "zink", "freedreno")
++    private val BUILTIN_RENDERER_IDS = setOf("auto", "krypton", "mobileglues", "ltw", "gl4es", "zink", "freedreno")
+ 
+     /** Berkas pengaturan shader (relatif terhadap folder game) yang memakai kunci enableShaders. */
+     private val SHADER_PROPERTY_FILES = listOf("config/iris.properties", "config/oculus.properties")
+@@ -212,7 +212,7 @@ object CrashRecovery {
+     }
+ 
+     /**
+-     * Renderer lain yang layak dicoba setelah [currentId] crash: urutan Krypton, MobileGlues, GL4ES,
++     * Renderer lain yang layak dicoba setelah [currentId] crash: urutan Krypton, MobileGlues, LTW, GL4ES,
+      * hanya yang pustakanya ada di HP ini dan mendukung versi Minecraft-nya. Null bila tidak ada pilihan lain.
+      */
+     fun alternativeRenderer(currentId: String, chain: List<NuxRendererInfo>): NuxRendererInfo? {
+@@ -388,6 +388,7 @@ object CrashRecovery {
+         val chain = listOf(
+             NuxRendererRegistry.RENDERER_KRYPTON,
+             NuxRendererRegistry.RENDERER_MOBILEGLUES,
++            NuxRendererRegistry.RENDERER_LTW,
+             NuxRendererRegistry.RENDERER_GL4ES
+         ).filter { File(nativeDir, it.libraryName).exists() && NuxVersionUtils.isRendererSupported(it, info.mcVersion) }
+         val alt = alternativeRenderer(current.id, chain) ?: return null
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+index 14d6b8e..ae10eef 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+@@ -96,7 +96,7 @@ data class LauncherSettings(
+     val sustainedPerformanceMode: Boolean = false,
+     // true = layar game diperluas sampai ke bawah notch (poni kamera); false = game dibatasi di luar notch.
+     val ignoreNotch: Boolean = true,
+-    val selectedRenderer: String = "auto", // "auto", "krypton", "mobileglues", "gl4es", "zink", "freedreno"
++    val selectedRenderer: String = "auto", // "auto", "krypton", "mobileglues", "ltw", "gl4es", "zink", "freedreno"
+     val vulkanDriver: String = "auto", // "auto", "system", "turnip", etc.
+     val graphicsApi: String = "DEFAULT", // "DEFAULT", "OPENGL", "VULKAN"
+     val zinkPreferSystemDriver: Boolean = false,
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/renderer/NuxRendererRegistry.kt b/app/src/main/java/com/israadev/nuxlauncher/core/renderer/NuxRendererRegistry.kt
+index 24617bb..8d0ba72 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/renderer/NuxRendererRegistry.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/renderer/NuxRendererRegistry.kt
+@@ -60,6 +60,29 @@ object NuxRendererRegistry {
+         )
+     )
+ 
++    /**
++     * LTW (Large Thin Wrapper, LGPL-3.0, dipakai juga oleh MojoLauncher): penerjemah OpenGL desktop ke OpenGL ES 3.0.
++     * Tidak butuh Vulkan, jadi cocok untuk HP tanpa Vulkan yang ingin memainkan Minecraft 26.x memakai backend OpenGL.
++     * libltw.so dibangun saat build oleh scripts/build-ltw.sh; bila tidak ada, renderer ini disembunyikan
++     * ([detectBundledRenderers]). Disambungkan seperti MobileGlues: libltw.so menggantikan libEGL.so lewat POJAVEXEC_EGL.
++     * LIBGL_EGL sengaja tidak diisi: itu EGL milik sistem yang dibungkus LTW (bawaannya libEGL.so), bukan LTW sendiri.
++     */
++    val RENDERER_LTW = NuxRendererInfo(
++        id = "ltw",
++        displayName = "LTW (OpenGL ES 3)",
++        badge = "Tanpa Vulkan",
++        summary = "Penerjemah OpenGL ke OpenGL ES 3.0 yang tidak butuh Vulkan. Cocok untuk HP tanpa dukungan Vulkan agar bisa memainkan Minecraft 26.3 ke atas.",
++        compatibility = "Minecraft 1.17 ke atas (termasuk 26.3+)",
++        rendererId = "opengles3",
++        libraryName = "libltw.so",
++        eglName = "libltw.so",
++        minMCVersion = "1.17",
++        envVariables = mapOf(
++            "LIBGL_ES" to "3",
++            "LIBGL_NOERROR" to "1"
++        )
++    )
++
+     val RENDERER_GL4ES = NuxRendererInfo(
+         id = "gl4es",
+         displayName = "GL4ES 1.1.4",
+@@ -129,6 +152,7 @@ object NuxRendererRegistry {
+         RENDERER_AUTO,
+         RENDERER_KRYPTON,
+         RENDERER_MOBILEGLUES,
++        RENDERER_LTW,
+         RENDERER_GL4ES,
+         RENDERER_ZINK,
+         RENDERER_FREEDRENO
+@@ -136,6 +160,18 @@ object NuxRendererRegistry {
+ 
+     private val pluginRenderers = mutableListOf<NuxRendererInfo>()
+ 
++    /** Apakah libltw.so ikut terpasang di APK ini (diisi [detectBundledRenderers]; dianggap ada sampai diperiksa). */
++    @Volatile
++    private var ltwInstalled = true
++
++    /**
++     * Memeriksa renderer yang pustakanya dibangun saat build dan bisa tidak ada di APK. Dipanggil sekali saat aplikasi
++     * mulai; renderer yang pustakanya tidak ada tidak ditampilkan di daftar pilihan.
++     */
++    fun detectBundledRenderers(nativeLibDir: File) {
++        ltwInstalled = File(nativeLibDir, RENDERER_LTW.libraryName).exists()
++    }
++
+     fun setPluginRenderers(plugins: List<NuxRendererInfo>) {
+         synchronized(pluginRenderers) {
+             pluginRenderers.clear()
+@@ -148,7 +184,7 @@ object NuxRendererRegistry {
+      */
+     val availableRenderers: List<NuxRendererInfo>
+         get() = synchronized(pluginRenderers) {
+-            baseRenderers + pluginRenderers
++            (if (ltwInstalled) baseRenderers else baseRenderers.filter { it.id != RENDERER_LTW.id }) + pluginRenderers
+         }
+ 
+     /**
+@@ -187,6 +223,12 @@ object NuxRendererRegistry {
+         val hasNgGl4es = File(nativeLibDir, "libng_gl4es.so").exists()
+         val hasMobileGlues = File(nativeLibDir, "libmobileglues.so").exists()
+         val hasGl4es = File(nativeLibDir, "libgl4es_114.so").exists()
++        val hasLtw = File(nativeLibDir, RENDERER_LTW.libraryName).exists()
++
++        // LTW dibangun saat build dan bisa tidak ada: pilihan LTW tanpa pustakanya diperlakukan seperti Otomatis.
++        if (selectedId.equals(RENDERER_LTW.id, ignoreCase = true)) {
++            return if (hasLtw) RENDERER_LTW else resolveRenderer("auto", mcVersion, nativeLibDir, context)
++        }
+ 
+         // 1. Direct match in availableRenderers (built-in or scanned plugins)
+         val requested = findRendererById(selectedId)
+@@ -239,7 +281,11 @@ object NuxRendererRegistry {
+         // 4. Auto mode
+         if (selectedId.equals("auto", ignoreCase = true)) {
+             val isModernMc = isModernMinecraft(mcVersion)
+-            return if (isModernMc && hasNgGl4es) {
++            // Minecraft yang lebih baru dari batas Krypton (26.3-snapshot-4) tidak jalan di Krypton: pakai LTW bila ada.
++            val kryptonMax = RENDERER_KRYPTON.maxMCVersion
++            return if (isModernMc && hasLtw && kryptonMax != null && NuxVersionUtils.isBiggerVer(mcVersion, kryptonMax)) {
++                RENDERER_LTW
++            } else if (isModernMc && hasNgGl4es) {
+                 RENDERER_KRYPTON
+             } else if (isModernMc && (hasMobileGlues || pluginRenderers.any { it.libraryName.contains("mobileglue", ignoreCase = true) })) {
+                 pluginRenderers.find { it.libraryName.contains("mobileglue", ignoreCase = true) } ?: RENDERER_MOBILEGLUES
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxAboutDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxAboutDialog.kt
+index 22f3bda..0fa35cb 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxAboutDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxAboutDialog.kt
+@@ -136,6 +136,13 @@ private val LIBRARIES = listOf(
+         role = "Penerjemah modern OpenGL 4.0 ke OpenGL ES 3.2 untuk Minecraft 1.17+",
+         url = "https://github.com/FCL-Team/MobileGlues"
+     ),
++    OpenSourceLibrary(
++        name = "LTW (Large Thin Wrapper)",
++        copyright = "$COPY 2025 artDev, SerpentSpirale, CADIndie",
++        license = "LGPL-3.0 License",
++        role = "Penerjemah OpenGL ke OpenGL ES 3.0 untuk HP tanpa Vulkan",
++        url = "https://github.com/MojoLauncher/LTW"
++    ),
+     OpenSourceLibrary(
+         name = "LWJGL - Lightweight Java Game Library",
+         copyright = "$COPY 2012-present LWJGL All rights reserved",
+diff --git a/changelog/entries/20261223-renderer-ltw.txt b/changelog/entries/20261223-renderer-ltw.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..4dc54ef07936ade653d79b8adafb8b2b4a583a03
+GIT binary patch
+literal 4322
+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
+V(@VXl>v>^set6zX4hka)^}pc1ywv~z
+
+literal 0
+HcmV?d00001
+
+diff --git a/docs/ltw-renderer.md b/docs/ltw-renderer.md
+new file mode 100644
+index 0000000..f0c0f4b
+--- /dev/null
++++ b/docs/ltw-renderer.md
+@@ -0,0 +1,35 @@
++# Renderer LTW
++
++LTW ("Large Thin Wrapper", https://github.com/MojoLauncher/LTW, LGPL-3.0, dipakai juga oleh MojoLauncher) menerjemahkan OpenGL desktop ke OpenGL ES 3.0. Tidak butuh Vulkan, jadi HP tanpa Vulkan bisa memainkan Minecraft 26.x lewat backend OpenGL. Tampil di Pengaturan > Game > Grafis sebagai **LTW (OpenGL ES 3)**.
++
++## Cara kerja
++
++- Sumber LTW sekitar 50 MB, jadi tidak ada di repo. `scripts/build-ltw.sh` mengambil commit yang dipatok (`LTW_DEFAULT_COMMIT` di skrip itu, diperiksa lewat hash commit-nya) dari GitHub, lalu membangunnya dengan NDK dan CMake bawaan runner menjadi `app/src/main/jniLibs/arm64-v8a/libltw.so`.
++- Gradle memanggil skrip itu otomatis (tugas `buildLtw`, sebelum `preBuild`). Pustakanya, teks lisensinya (`app/src/main/assets/licenses/ltw/`), dan penanda `.ltw-installed` ada di `.gitignore`.
++- Tidak pernah menggagalkan build: bila ada langkah yang gagal (tanpa jaringan, NDK tidak ada, kompilasi gagal), skrip menulis alasannya di log dan di ringkasan run (peringatan "Renderer LTW tidak dipasang"), lalu APK tetap jadi tanpa LTW. Aplikasi menyembunyikan LTW dari daftar bila `libltw.so` tidak ada di APK (`NuxRendererRegistry.detectBundledRenderers`).
++- Skrip memeriksa hasil bangunnya: harus arm64 dan mengekspor fungsi EGL yang dibutuhkan jembatan GL (`eglGetProcAddress`, `eglGetDisplay`, dan seterusnya).
++- Hanya APK 64-bit (arm64-v8a). Build 32-bit tidak membawa LTW dan tidak menampilkannya.
++- `LTW=off` melewati langkah ini (build tanpa jaringan). `scripts/build-ltw.sh --force` membangun ulang, `--remove` menghapus hasilnya.
++
++## Penyambungan ke game
++
++Sama seperti MobileGlues: `rendererId = opengles3`, `libltw.so` menggantikan `libEGL.so` lewat `POJAVEXEC_EGL` (dan `SDL_EGL_LIBRARY`), dan `LIBGL_ES=3`. `LIBGL_EGL` sengaja tidak diisi: itu EGL milik sistem yang dibungkus LTW (bawaannya `libEGL.so`); mengisinya dengan `libltw.so` membuat LTW memuat dirinya sendiri.
++
++- `LIBGL_NOERROR=1` untuk kecepatan, kecuali Minecraft 26.x yang memeriksa `glGetError` (`GlErrorPolicy`): di sana dimatikan seperti untuk renderer lain.
++- Minecraft 26.x yang belum punya `preferredGraphicsBackend` di `options.txt` diisi `"opengl"` saat memakai LTW (dari 26.4 Vulkan jadi bawaan game, dan di HP tanpa Vulkan game gagal dimulai). Nilai yang sudah ada tidak pernah diubah.
++- Mode Otomatis memakai LTW untuk Minecraft yang lebih baru dari batas Krypton (`26.3-snapshot-4`) bila `libltw.so` ada. Untuk versi lain pilihan Otomatis tidak berubah.
++- Pemulihan crash grafis (`CrashRecovery`) menambahkan LTW ke urutan Krypton, MobileGlues, LTW, GL4ES.
++
++## Menaikkan versi LTW
++
++1. Ganti `LTW_DEFAULT_COMMIT` di `scripts/build-ltw.sh` dengan commit baru (40 digit). Jangan memakai nama cabang.
++2. Bila susunan folder sumber berubah (`ltw/src/main/tinywrapper/CMakeLists.txt`), sesuaikan skrip.
++3. Uji di HP: Minecraft 1.21.x dan 26.x dengan renderer LTW, termasuk dengan shader.
++
++## Lisensi
++
++LTW berlisensi LGPL-3.0 dan dimuat sebagai pustaka terpisah tanpa perubahan, jadi bisa diganti dengan versi lain dari sumber yang sama. Kredit tampil di Pengaturan > Tentang, dan teks lisensi serta catatan sumber (repo dan commit) ikut di APK di `assets/licenses/ltw/`. Cocok dengan GPL-3.0 launcher ini.
++
++## Yang belum teruji
++
++Dibuat tanpa bisa menjalankan game di HP tanpa Vulkan. Yang belum terbukti: LTW stabil di Minecraft 26.3 ke atas, kecepatannya dibanding Krypton di HP yang punya Vulkan, dan perilaku di GPU Mali dan PowerVR.
+diff --git a/scripts/build-ltw.sh b/scripts/build-ltw.sh
+new file mode 100755
+index 0000000..da172b7
+--- /dev/null
++++ b/scripts/build-ltw.sh
+@@ -0,0 +1,197 @@
++#!/usr/bin/env bash
++# Membangun libltw.so (renderer LTW, "Large Thin Wrapper") untuk arm64-v8a lalu menaruhnya di
++#   app/src/main/jniLibs/arm64-v8a/libltw.so
++#   app/src/main/assets/licenses/ltw/            teks lisensi LGPL-3.0 dan catatan sumber
++# Keduanya ada di .gitignore dan tidak pernah disimpan ke repo.
++#
++# LTW (https://github.com/MojoLauncher/LTW, LGPL-3.0) adalah penerjemah OpenGL desktop ke OpenGL ES 3.0 yang juga
++# dipakai MojoLauncher. Sumbernya sekitar 50 MB, jadi tidak disalin ke repo: skrip ini mengambil commit yang dipatok
++# di bawah (diperiksa lewat hash commit-nya) lalu membangunnya dengan NDK dan CMake bawaan runner. Dipanggil otomatis
++# oleh Gradle (tugas buildLtw); cara kerjanya ada di docs/ltw-renderer.md.
++#
++# OPSIONAL dan tidak pernah menggagalkan build: bila ada langkah yang gagal (tanpa jaringan, NDK tidak ada, kompilasi
++# gagal), skrip memberi tahu alasannya lalu keluar dengan kode 0. APK tetap jadi, hanya tanpa pilihan renderer LTW
++# (aplikasi menyembunyikan LTW bila libltw.so tidak ada).
++#
++# Variabel lingkungan:
++#   LTW=off          lewati sama sekali (build tanpa jaringan)
++#   LTW_COMMIT       ganti commit sumber (40 digit); bawaannya yang dipatok di bawah
++#   ANDROID_HOME     lokasi Android SDK (bawaan: /usr/local/lib/android/sdk di runner GitHub)
++#
++# Pemakaian:
++#   scripts/build-ltw.sh           bangun dan pasang (dilewati bila sudah terpasang untuk commit yang sama)
++#   scripts/build-ltw.sh --force   bangun ulang walau sudah terpasang
++#   scripts/build-ltw.sh --remove  hapus berkas LTW yang pernah dipasang
++
++set -uo pipefail
++
++# ---- Patokan sumber: naikkan versinya dengan mengganti commit ini (lalu uji LTW di HP). ----
++LTW_REPO="https://github.com/MojoLauncher/LTW.git"
++LTW_DEFAULT_COMMIT="0d2adfb90f25dba459f6281c0170df09b4f49e8f"
++# NDK yang dipakai proyek LTW sendiri; bila tidak terpasang dipakai NDK terbaru yang ada di SDK.
++NDK_PREFERRED="28.2.13676358"
++ANDROID_API="26"
++ABI="arm64-v8a"
++
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++MAIN="$ROOT/app/src/main"
++LIB_DIR="$MAIN/jniLibs/$ABI"
++LICENSE_DIR="$MAIN/assets/licenses/ltw"
++STAMP="$ROOT/.ltw-installed"
++WORK="$ROOT/app/build/ltw"
++SRC="$WORK/src"
++BUILD="$WORK/build-$ABI"
++COMMIT="${LTW_COMMIT:-$LTW_DEFAULT_COMMIT}"
++
++say() { echo "LTW: $*"; }
++
++# Berhenti tanpa menggagalkan build. Di GitHub Actions pesannya juga muncul sebagai peringatan dan di ringkasan run.
++skip() {
++  echo "LTW: $*" >&2
++  if [ -n "${GITHUB_ACTIONS:-}" ]; then
++    echo "::warning title=Renderer LTW tidak dipasang::$(printf '%s' "$*" | tr '\n' ' ')"
++  fi
++  if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
++    {
++      echo "### Renderer LTW tidak dipasang"
++      echo
++      printf '%s\n' "$*"
++    } >> "$GITHUB_STEP_SUMMARY"
++  fi
++  exit 0
++}
++
++remove_installed() {
++  rm -f "$LIB_DIR/libltw.so" "$STAMP"
++  rm -rf "$LICENSE_DIR"
++}
++
++FORCE=0
++case "${1:-}" in
++  --force) FORCE=1 ;;
++  --remove) remove_installed; say "berkas dihapus."; exit 0 ;;
++  "") ;;
++  *) echo "Pemakaian: scripts/build-ltw.sh [--force|--remove]" >&2; exit 2 ;;
++esac
++
++if [ "${LTW:-}" = "off" ]; then
++  say "dilewati (LTW=off)."
++  exit 0
++fi
++
++if ! printf '%s' "$COMMIT" | grep -Eq '^[0-9a-f]{40}$'; then
++  skip "LTW_COMMIT harus 40 digit heksadesimal huruf kecil, bukan '$COMMIT'."
++fi
++
++STAMP_VALUE="$COMMIT $ABI"
++if [ "$FORCE" = 0 ] && [ -f "$LIB_DIR/libltw.so" ] && [ -f "$STAMP" ] && [ "$(cat "$STAMP" 2> /dev/null)" = "$STAMP_VALUE" ]; then
++  say "sudah terpasang (${COMMIT:0:8}, $ABI)."
++  exit 0
++fi
++
++# ---- Alat: git, CMake, NDK ----
++command -v git > /dev/null 2>&1 || skip "git tidak ditemukan."
++
++SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
++
++# Versi terbaru dari daftar folder di $1/<versi> (urut versi, bukan urut huruf).
++newest_dir() {
++  local base="$1" d
++  [ -d "$base" ] || return 0
++  d="$(ls -1 "$base" 2> /dev/null | sort -V | tail -n 1)"
++  [ -n "$d" ] && echo "$base/$d"
++  return 0
++}
++
++CMAKE_BIN=""
++NINJA_BIN=""
++if command -v cmake > /dev/null 2>&1; then CMAKE_BIN="$(command -v cmake)"; fi
++if command -v ninja > /dev/null 2>&1; then NINJA_BIN="$(command -v ninja)"; fi
++SDK_CMAKE_DIR="$(newest_dir "$SDK_ROOT/cmake")"
++if [ -n "$SDK_CMAKE_DIR" ]; then
++  [ -z "$CMAKE_BIN" ] && [ -x "$SDK_CMAKE_DIR/bin/cmake" ] && CMAKE_BIN="$SDK_CMAKE_DIR/bin/cmake"
++  [ -z "$NINJA_BIN" ] && [ -x "$SDK_CMAKE_DIR/bin/ninja" ] && NINJA_BIN="$SDK_CMAKE_DIR/bin/ninja"
++fi
++[ -n "$CMAKE_BIN" ] || skip "CMake tidak ditemukan (tidak ada di PATH maupun di $SDK_ROOT/cmake)."
++
++NDK_HOME=""
++if [ -d "$SDK_ROOT/ndk/$NDK_PREFERRED" ]; then
++  NDK_HOME="$SDK_ROOT/ndk/$NDK_PREFERRED"
++else
++  NDK_HOME="$(newest_dir "$SDK_ROOT/ndk")"
++fi
++if [ -z "$NDK_HOME" ] || [ ! -f "$NDK_HOME/build/cmake/android.toolchain.cmake" ]; then
++  SDKM="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
++  if [ -x "$SDKM" ]; then
++    say "memasang NDK $NDK_PREFERRED ..."
++    yes | "$SDKM" "ndk;$NDK_PREFERRED" > /dev/null 2>&1 || true
++  fi
++  NDK_HOME="$(newest_dir "$SDK_ROOT/ndk")"
++fi
++[ -n "$NDK_HOME" ] && [ -f "$NDK_HOME/build/cmake/android.toolchain.cmake" ] || skip "Android NDK tidak ditemukan di $SDK_ROOT/ndk dan tidak bisa dipasang."
++NDK_BIN="$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
++say "NDK: $(basename "$NDK_HOME"), CMake: $("$CMAKE_BIN" --version | head -n 1)"
++
++# ---- Sumber: diambil per hash commit, jadi isinya pasti sama dengan yang dipatok ----
++mkdir -p "$SRC" || skip "tidak bisa membuat folder kerja $SRC."
++if [ ! -d "$SRC/.git" ]; then
++  git -C "$SRC" init -q || skip "git init gagal."
++  git -C "$SRC" remote add origin "$LTW_REPO" || skip "git remote gagal."
++fi
++git -C "$SRC" fetch -q --depth 1 origin "$COMMIT" || skip "sumber LTW tidak terunduh dari $LTW_REPO (commit ${COMMIT:0:8}). Periksa jaringan runner."
++git -C "$SRC" -c advice.detachedHead=false checkout -q -f --detach FETCH_HEAD || skip "git checkout gagal."
++[ "$(git -C "$SRC" rev-parse HEAD)" = "$COMMIT" ] || skip "commit yang terunduh tidak sama dengan patokan ${COMMIT:0:8}."
++TINY="$SRC/ltw/src/main/tinywrapper"
++[ -f "$TINY/CMakeLists.txt" ] || skip "CMakeLists.txt LTW tidak ada di $TINY (susunan folder sumber berubah?)."
++
++# ---- Bangun ----
++rm -rf "$BUILD"
++GEN=()
++if [ -n "$NINJA_BIN" ]; then GEN=(-G Ninja "-DCMAKE_MAKE_PROGRAM=$NINJA_BIN"); fi
++JOBS="$(nproc 2> /dev/null || echo 2)"
++
++say "konfigurasi ($ABI, android-$ANDROID_API) ..."
++"$CMAKE_BIN" -S "$TINY" -B "$BUILD" ${GEN[@]+"${GEN[@]}"} \
++  "-DCMAKE_TOOLCHAIN_FILE=$NDK_HOME/build/cmake/android.toolchain.cmake" \
++  "-DANDROID_ABI=$ABI" "-DANDROID_PLATFORM=android-$ANDROID_API" "-DANDROID_STL=c++_static" \
++  -DCMAKE_BUILD_TYPE=Release > "$WORK/configure.log" 2>&1 \
++  || { tail -n 25 "$WORK/configure.log" >&2; skip "konfigurasi CMake gagal (log: app/build/ltw/configure.log)."; }
++
++say "kompilasi (bisa beberapa menit) ..."
++"$CMAKE_BIN" --build "$BUILD" --target ltw -j "$JOBS" > "$WORK/build.log" 2>&1 \
++  || { grep -E 'error|Error' "$WORK/build.log" | head -n 20 >&2; skip "kompilasi LTW gagal (log: app/build/ltw/build.log)."; }
++
++OUT="$BUILD/libltw.so"
++[ -f "$OUT" ] || OUT="$(find "$BUILD" -name libltw.so -type f | head -n 1)"
++[ -n "$OUT" ] && [ -f "$OUT" ] || skip "libltw.so tidak dihasilkan."
++
++# ---- Pemeriksaan hasil: harus arm64 dan mengekspor fungsi EGL yang dibutuhkan jembatan GL ----
++MACHINE="$(od -An -t x1 -j 18 -N 2 "$OUT" | tr -d ' \n')"
++[ "$MACHINE" = "b700" ] || skip "libltw.so bukan arm64 (e_machine=$MACHINE)."
++if [ -x "$NDK_BIN/llvm-nm" ]; then
++  EXPORTS="$("$NDK_BIN/llvm-nm" -D --defined-only "$OUT" 2> /dev/null | awk '{print $3}')"
++  for sym in eglGetProcAddress eglGetDisplay eglInitialize eglChooseConfig eglCreateContext eglMakeCurrent eglSwapBuffers; do
++    printf '%s\n' "$EXPORTS" | grep -qx "$sym" || skip "libltw.so tidak mengekspor $sym (versi LTW tidak cocok dengan jembatan GL)."
++  done
++fi
++if [ -x "$NDK_BIN/llvm-readelf" ]; then
++  say "bergantung pada: $("$NDK_BIN/llvm-readelf" -d "$OUT" 2> /dev/null | grep NEEDED | sed -E 's/.*\[(.*)\]/\1/' | tr '\n' ' ')"
++fi
++
++# ---- Pasang ----
++mkdir -p "$LIB_DIR" "$LICENSE_DIR" || skip "tidak bisa membuat folder tujuan."
++cp "$OUT" "$LIB_DIR/libltw.so" || skip "gagal menyalin libltw.so ke $LIB_DIR."
++if [ -x "$NDK_BIN/llvm-strip" ]; then "$NDK_BIN/llvm-strip" --strip-unneeded "$LIB_DIR/libltw.so" > /dev/null 2>&1 || true; fi
++cp "$SRC/LICENSE" "$LICENSE_DIR/LICENSE" 2> /dev/null || true
++{
++  echo "LTW (Large Thin Wrapper), berlisensi LGPL-3.0 (teks lengkap: LICENSE di folder ini)."
++  echo "Hak cipta (c) 2025 artDev, SerpentSpirale, CADIndie."
++  echo "Sumber: ${LTW_REPO%.git}"
++  echo "Commit: $COMMIT"
++  echo "Pustaka ini (libltw.so) dibangun tanpa perubahan dari commit itu dan dimuat sebagai pustaka terpisah, sehingga"
++  echo "bisa diganti dengan versi lain yang dibangun dari sumber yang sama."
++} > "$LICENSE_DIR/NOTICE.txt"
++printf '%s' "$STAMP_VALUE" > "$STAMP"
++
++say "terpasang: libltw.so ($(wc -c < "$LIB_DIR/libltw.so" | tr -d '[:space:]') bita, commit ${COMMIT:0:8})."
++exit 0
+
+# FIN part=1/1 files=20

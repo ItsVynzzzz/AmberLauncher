@@ -1,0 +1,5 @@
+# judul: Laporan kinerja menyebut penyebab jeda GC terlama
+[id]
+~ Laporan kinerja di log game kini menyebut penyebab jeda GC terlama dan jumlah jeda 100 ms ke atas, supaya penyebab patah-patah bisa dibaca dari log, bukan ditebak.
+[en]
+~ The performance report in the game log now names the cause of the longest GC pause and counts pauses of 100 ms or more, so the cause of stutter can be read from the log instead of guessed.

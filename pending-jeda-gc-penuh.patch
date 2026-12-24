@@ -1,0 +1,94 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index c9ee015..05752ae 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -1891,10 +1891,9 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+                     heapMaxMb = heapCapByDeviceMb
+                     if (heapInitMb > heapMaxMb) heapInitMb = heapMaxMb
+                 }
+-                // Mode Performa (Serial) dengan heap kecil: code cache JIT dikecilkan (cara Battly). Heap sudah final di sini.
+-                profileFlags = profileFlags + DeviceProfiles.serialCodeCacheFlags(
+-                    DeviceProfiles.flagsSelectSerial(profileFlags), heapMaxMb, activeSettings.customJvmArgs
+-                )
++                // Flag JIT dan metaspace (mode Auto dan Performa): mencegah GC penuh berulang karena "CodeCache GC
++                // Threshold" dan "Metadata GC Threshold", yang di GC Serial membekukan game 1 sampai 3 detik.
++                profileFlags = profileFlags + DeviceProfiles.jitStabilityFlags(profileFlags, activeSettings.customJvmArgs)
+                 LoggerBridge.append(
+                     "▷ [JVM] Flag GC: ${if (profileFlags.isEmpty()) "(bawaan JVM)" else profileFlags.joinToString(" ")}"
+                 )
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt b/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt
+index b1b2e5f..55172b4 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt
+@@ -34,9 +34,25 @@ object DeviceProfiles {
+     /** Layar dianggap "tinggi" (layak punya saklar kunci 60 Hz) bila mendukung frekuensi sebesar ini. */
+     private const val HIGH_REFRESH_MIN_HZ = 85f
+ 
+-    /** Dengan Serial dan heap sekecil ini (MB) atau kurang, code cache JIT dikecilkan (cara Battly). */
+-    private const val SERIAL_CODE_CACHE_HEAP_LIMIT_MB = 1280
+-    private const val SERIAL_CODE_CACHE_FLAG = "-XX:ReservedCodeCacheSize=48M"
++    /**
++     * Flag JIT dan metaspace untuk Java 21, dipasang di mode Auto dan Performa. Terbukti dari log sesi:
++     * di JDK 21 tiap kali kode hasil JIT baru mencapai SweeperThreshold (bawaan 15% dari code cache) JVM memicu GC
++     * ("CodeCache GC Threshold"), dan tiap kali metaspace melewati MetaspaceSize (bawaan 21 MB) memicu GC
++     * ("Metadata GC Threshold"). Di GC Serial keduanya menjadi GC PENUH yang membekukan game 1 sampai 3 detik; game
++     * ber-mod memuat banyak kelas dan kode, jadi ini berulang puluhan kali di awal sesi. Di log Oppo A3X dengan code
++     * cache 48 MB (dikecilkan ke sana oleh mode Performa lama), 10 GC penuh dalam 30 detik memakan 8,7 detik.
++     *
++     * - MetaspaceSize 256 MB: GC pertama baru dipicu setelah 256 MB; memori tidak dicadangkan di muka.
++     * - SweeperThreshold 50: GC karena kode baru baru dipicu bila lebih dari 50% code cache terisi; pengaman JVM
++     *   sendiri (StartAggressiveSweepingAt, 10% sisa) tetap ada, jadi code cache tidak penuh dan JIT tidak mati.
++     *
++     * Java 17 ke bawah tidak mengenal SweeperThreshold (diabaikan oleh IgnoreUnrecognizedVMOptions yang sudah
++     * ada di daftar flag GC).
++     */
++    private val JIT_STABILITY_FLAGS = listOf(
++        "-XX:MetaspaceSize=256m",
++        "-XX:SweeperThreshold=50"
++    )
+ 
+     /** Heap awal lama (MB) yang tersimpan di settings.json; nilai sekecil ini dianggap "otomatis". */
+     private const val LEGACY_INITIAL_HEAP_MB = 256
+@@ -111,20 +127,19 @@ object DeviceProfiles {
+     )
+ 
+     /**
+-     * Code cache JIT 48 MB untuk mode Performa (Serial) dengan heap kecil (cara Battly): memori yang dicadangkan
+-     * lebih sedikit. Tidak dipasang bila heap lebih besar (mod banyak butuh code cache lebih luas) atau
+-     * bila pengguna sudah mengatur code cache sendiri.
++     * Flag JIT dan metaspace yang mencegah GC penuh berulang (lihat [JIT_STABILITY_FLAGS]). Kosong bila launcher
++     * tidak memasang flag GC apa pun (mode Default, atau pengguna memilih GC sendiri), supaya "Default" tetap
++     * berarti tanpa penyetelan. Flag yang sudah diatur sendiri oleh pengguna di argumen JVM kustom tidak ditimpa.
++     * Code cache tidak lagi dikecilkan: itu membuat GC penuh terpicu tiap beberapa MB kode baru.
+      */
+-    fun serialCodeCacheFlags(serialActive: Boolean, heapMaxMb: Int, userArgs: String): List<String> {
+-        if (!serialActive) return emptyList()
+-        if (heapMaxMb > SERIAL_CODE_CACHE_HEAP_LIMIT_MB) return emptyList()
+-        if (userArgs.contains("ReservedCodeCacheSize")) return emptyList()
+-        return listOf(SERIAL_CODE_CACHE_FLAG)
++    fun jitStabilityFlags(gcFlags: List<String>, userArgs: String): List<String> {
++        if (gcFlags.isEmpty()) return emptyList()
++        return JIT_STABILITY_FLAGS.filter { flag ->
++            val name = flag.substringAfter("-XX:").substringBefore('=')
++            !userArgs.contains(name)
++        }
+     }
+ 
+-    /** True bila flag GC yang akan dipasang memilih Serial (dipakai untuk memutuskan code cache). */
+-    fun flagsSelectSerial(flags: List<String>): Boolean = flags.contains("-XX:+UseSerialGC")
+-
+     private fun userSelectsCollector(userArgs: String): Boolean {
+         if (userArgs.isBlank()) return false
+         return userArgs.split(" ").any { raw ->
+diff --git a/changelog/entries/20261225-jeda-gc-penuh.txt b/changelog/entries/20261225-jeda-gc-penuh.txt
+new file mode 100644
+index 0000000..a978af0
+--- /dev/null
++++ b/changelog/entries/20261225-jeda-gc-penuh.txt
+@@ -0,0 +1,5 @@
++# judul: Game tidak lagi sering membeku 1 sampai 3 detik karena GC penuh
++[id]
++~ Game tidak lagi sering membeku 1 sampai 3 detik di mode Performa dan Auto: pemicu GC penuh dari code cache dan metaspace Java 21 dicegah, dan code cache tidak lagi dikecilkan ke 48 MB.
++[en]
++~ The game no longer freezes for 1 to 3 seconds again and again in Performance and Auto modes: the Java 21 code cache and metaspace triggers for full GC are prevented, and the code cache is no longer shrunk to 48 MB.
+# FIN part=1/1 files=3

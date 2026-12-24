@@ -34,9 +34,25 @@ object DeviceProfiles {
     /** Layar dianggap "tinggi" (layak punya saklar kunci 60 Hz) bila mendukung frekuensi sebesar ini. */
     private const val HIGH_REFRESH_MIN_HZ = 85f
 
-    /** Dengan Serial dan heap sekecil ini (MB) atau kurang, code cache JIT dikecilkan (cara Battly). */
-    private const val SERIAL_CODE_CACHE_HEAP_LIMIT_MB = 1280
-    private const val SERIAL_CODE_CACHE_FLAG = "-XX:ReservedCodeCacheSize=48M"
+    /**
+     * Flag JIT dan metaspace untuk Java 21, dipasang di mode Auto dan Performa. Terbukti dari log sesi:
+     * di JDK 21 tiap kali kode hasil JIT baru mencapai SweeperThreshold (bawaan 15% dari code cache) JVM memicu GC
+     * ("CodeCache GC Threshold"), dan tiap kali metaspace melewati MetaspaceSize (bawaan 21 MB) memicu GC
+     * ("Metadata GC Threshold"). Di GC Serial keduanya menjadi GC PENUH yang membekukan game 1 sampai 3 detik; game
+     * ber-mod memuat banyak kelas dan kode, jadi ini berulang puluhan kali di awal sesi. Di log Oppo A3X dengan code
+     * cache 48 MB (dikecilkan ke sana oleh mode Performa lama), 10 GC penuh dalam 30 detik memakan 8,7 detik.
+     *
+     * - MetaspaceSize 256 MB: GC pertama baru dipicu setelah 256 MB; memori tidak dicadangkan di muka.
+     * - SweeperThreshold 50: GC karena kode baru baru dipicu bila lebih dari 50% code cache terisi; pengaman JVM
+     *   sendiri (StartAggressiveSweepingAt, 10% sisa) tetap ada, jadi code cache tidak penuh dan JIT tidak mati.
+     *
+     * Java 17 ke bawah tidak mengenal SweeperThreshold (diabaikan oleh IgnoreUnrecognizedVMOptions yang sudah
+     * ada di daftar flag GC).
+     */
+    private val JIT_STABILITY_FLAGS = listOf(
+        "-XX:MetaspaceSize=256m",
+        "-XX:SweeperThreshold=50"
+    )
 
     /** Heap awal lama (MB) yang tersimpan di settings.json; nilai sekecil ini dianggap "otomatis". */
     private const val LEGACY_INITIAL_HEAP_MB = 256
@@ -111,19 +127,18 @@ object DeviceProfiles {
     )
 
     /**
-     * Code cache JIT 48 MB untuk mode Performa (Serial) dengan heap kecil (cara Battly): memori yang dicadangkan
-     * lebih sedikit. Tidak dipasang bila heap lebih besar (mod banyak butuh code cache lebih luas) atau
-     * bila pengguna sudah mengatur code cache sendiri.
+     * Flag JIT dan metaspace yang mencegah GC penuh berulang (lihat [JIT_STABILITY_FLAGS]). Kosong bila launcher
+     * tidak memasang flag GC apa pun (mode Default, atau pengguna memilih GC sendiri), supaya "Default" tetap
+     * berarti tanpa penyetelan. Flag yang sudah diatur sendiri oleh pengguna di argumen JVM kustom tidak ditimpa.
+     * Code cache tidak lagi dikecilkan: itu membuat GC penuh terpicu tiap beberapa MB kode baru.
      */
-    fun serialCodeCacheFlags(serialActive: Boolean, heapMaxMb: Int, userArgs: String): List<String> {
-        if (!serialActive) return emptyList()
-        if (heapMaxMb > SERIAL_CODE_CACHE_HEAP_LIMIT_MB) return emptyList()
-        if (userArgs.contains("ReservedCodeCacheSize")) return emptyList()
-        return listOf(SERIAL_CODE_CACHE_FLAG)
+    fun jitStabilityFlags(gcFlags: List<String>, userArgs: String): List<String> {
+        if (gcFlags.isEmpty()) return emptyList()
+        return JIT_STABILITY_FLAGS.filter { flag ->
+            val name = flag.substringAfter("-XX:").substringBefore('=')
+            !userArgs.contains(name)
+        }
     }
-
-    /** True bila flag GC yang akan dipasang memilih Serial (dipakai untuk memutuskan code cache). */
-    fun flagsSelectSerial(flags: List<String>): Boolean = flags.contains("-XX:+UseSerialGC")
 
     private fun userSelectsCollector(userArgs: String): Boolean {
         if (userArgs.isBlank()) return false

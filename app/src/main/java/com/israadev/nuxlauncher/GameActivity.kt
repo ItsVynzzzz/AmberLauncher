@@ -1891,10 +1891,9 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                     heapMaxMb = heapCapByDeviceMb
                     if (heapInitMb > heapMaxMb) heapInitMb = heapMaxMb
                 }
-                // Mode Performa (Serial) dengan heap kecil: code cache JIT dikecilkan (cara Battly). Heap sudah final di sini.
-                profileFlags = profileFlags + DeviceProfiles.serialCodeCacheFlags(
-                    DeviceProfiles.flagsSelectSerial(profileFlags), heapMaxMb, activeSettings.customJvmArgs
-                )
+                // Flag JIT dan metaspace (mode Auto dan Performa): mencegah GC penuh berulang karena "CodeCache GC
+                // Threshold" dan "Metadata GC Threshold", yang di GC Serial membekukan game 1 sampai 3 detik.
+                profileFlags = profileFlags + DeviceProfiles.jitStabilityFlags(profileFlags, activeSettings.customJvmArgs)
                 LoggerBridge.append(
                     "▷ [JVM] Flag GC: ${if (profileFlags.isEmpty()) "(bawaan JVM)" else profileFlags.joinToString(" ")}"
                 )

@@ -1,0 +1,5 @@
+# judul: Game tidak lagi sering membeku 1 sampai 3 detik karena GC penuh
+[id]
+~ Game tidak lagi sering membeku 1 sampai 3 detik di mode Performa dan Auto: pemicu GC penuh dari code cache dan metaspace Java 21 dicegah, dan code cache tidak lagi dikecilkan ke 48 MB.
+[en]
+~ The game no longer freezes for 1 to 3 seconds again and again in Performance and Auto modes: the Java 21 code cache and metaspace triggers for full GC are prevented, and the code cache is no longer shrunk to 48 MB.

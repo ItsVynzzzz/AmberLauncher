@@ -132,6 +132,7 @@ import com.israadev.nuxlauncher.ui.control.MouseDiag
 import com.israadev.nuxlauncher.ui.control.PhysicalMacroTriggers
 import com.israadev.nuxlauncher.ui.control.PointerStyle
 import com.israadev.nuxlauncher.ui.control.SwitchableMouseLayout
+import com.israadev.nuxlauncher.ui.control.TouchDiag
 import com.israadev.nuxlauncher.ui.control.drawPointer
 import com.israadev.nuxlauncher.ui.theme.NuxColors
 import com.israadev.nuxlauncher.ui.theme.NuxSizes
@@ -311,6 +312,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         MouseDiag.summary("berhenti")
         MouseDiag.clicks("berhenti")
         MouseDiag.devices()
+        TouchDiag.report(packageManager, MouseDiag.sink)
         ScreenRecorder.hold(ScreenRecorder.Hold.SCREEN)
         // Jari yang masih tercatat di mod tidak akan pernah menerima "angkat" bila aplikasi keluar layar.
         touchBridge?.onCancelAll()
@@ -1213,6 +1215,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
             MouseDiag.combo(MouseDiag.COMBO_TOUCH, event.actionMasked, event.buttonState)
             // Menu game: klik dan seret mouse dikirim dari sini, sebelum Compose (lihat MenuMouse).
             MenuMouse.onTouch(event, gameComposeView)
+        } else {
+            TouchDiag.onTouch(event)
         }
         return super.dispatchTouchEvent(event)
     }

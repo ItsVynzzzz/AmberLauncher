@@ -3,7 +3,6 @@ package com.israadev.nuxlauncher.ui.control
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.SystemClock
-import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -31,7 +30,12 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerId
+import androidx.compose.ui.input.pointer.PointerInputChange
+import androidx.compose.ui.input.pointer.PointerInputScope
+import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -449,6 +453,22 @@ private fun SystemIconButton(
 }
 
 /**
+ * Menjalankan [block] tiap ada jari BARU yang menyentuh tombol. Sengaja bukan awaitEachGesture + awaitFirstDown:
+ * keduanya menunggu SEMUA jari terangkat dulu, jadi satu jari lain atau telapak tangan yang cuma menempel di
+ * tombol membuat tombol itu tidak bisa ditekan lagi.
+ */
+private suspend fun PointerInputScope.awaitEachNewFinger(
+    block: suspend AwaitPointerEventScope.(PointerInputChange) -> Unit
+) {
+    awaitPointerEventScope {
+        while (true) {
+            val down = awaitPointerEvent().changes.firstFast { it.changedToDownIgnoreConsumed() } ?: continue
+            block(down)
+        }
+    }
+}
+
+/**
  * Tombol virtual biasa, widget gulir hotbar, dan tombol makro. Tombol serang/pakai/lompat bisa
  * digeser sambil ditahan untuk memutar kamera (satu jempol untuk menggali sambil membidik), tetapi
  * hanya bila "Geser kamera dari tombol" dinyalakan di Pengaturan. Bawaannya mati: jari yang sedikit
@@ -546,8 +566,7 @@ fun CustomVirtualButton(
                 .drawBehind { drawControlButton(spec, isPressed) }
                 .then(layerGate)
                 .pointerInput(button.id, button.scrollDirection) {
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
+                    awaitEachNewFinger { down ->
                         down.consume()
                         isPressed = true
                         CallbackBridge.sendScroll(0.0, dy)
@@ -587,49 +606,46 @@ fun CustomVirtualButton(
                 .size(width = button.widthDp.dp, height = button.heightDp.dp)
                 .drawBehind { drawControlScroll(spec, isPressed) }
                 .pointerInput(button.id) {
-                    awaitPointerEventScope {
+                    awaitEachNewFinger { down ->
+                        isPressed = true
+                        val startY = down.position.y
+                        var totalDragY = 0f
+                        var hasDragged = false
+
                         while (true) {
-                            val down = awaitFirstDown(requireUnconsumed = false)
-                            isPressed = true
-                            val startY = down.position.y
-                            var totalDragY = 0f
-                            var hasDragged = false
-
-                            while (true) {
-                                val event = awaitPointerEvent()
-                                val change = event.changes.firstFast { it.id == down.id } ?: break
-                                if (!change.pressed) {
-                                    if (!hasDragged) {
-                                        // Ketuk: setengah atas gulir naik, setengah bawah gulir turun
-                                        val h = size.height
-                                        if (startY < h / 2f) {
-                                            CallbackBridge.sendScroll(0.0, 1.0)
-                                        } else {
-                                            CallbackBridge.sendScroll(0.0, -1.0)
-                                        }
+                            val event = awaitPointerEvent()
+                            val change = event.changes.firstFast { it.id == down.id } ?: break
+                            if (!change.pressed) {
+                                if (!hasDragged) {
+                                    // Ketuk: setengah atas gulir naik, setengah bawah gulir turun
+                                    val h = size.height
+                                    if (startY < h / 2f) {
+                                        CallbackBridge.sendScroll(0.0, 1.0)
+                                    } else {
+                                        CallbackBridge.sendScroll(0.0, -1.0)
                                     }
-                                    break
                                 }
-
-                                val dy = change.position.y - change.previousPosition.y
-                                totalDragY += dy
-                                if (abs(totalDragY) > 6f) {
-                                    hasDragged = true
-                                }
-
-                                if (totalDragY <= -thresholdPx) {
-                                    // Geser ke atas: slot hotbar sebelumnya
-                                    CallbackBridge.sendScroll(0.0, 1.0)
-                                    totalDragY = 0f
-                                } else if (totalDragY >= thresholdPx) {
-                                    // Geser ke bawah: slot hotbar berikutnya
-                                    CallbackBridge.sendScroll(0.0, -1.0)
-                                    totalDragY = 0f
-                                }
-                                change.consume()
+                                break
                             }
-                            isPressed = false
+
+                            val dy = change.position.y - change.previousPosition.y
+                            totalDragY += dy
+                            if (abs(totalDragY) > 6f) {
+                                hasDragged = true
+                            }
+
+                            if (totalDragY <= -thresholdPx) {
+                                // Geser ke atas: slot hotbar sebelumnya
+                                CallbackBridge.sendScroll(0.0, 1.0)
+                                totalDragY = 0f
+                            } else if (totalDragY >= thresholdPx) {
+                                // Geser ke bawah: slot hotbar berikutnya
+                                CallbackBridge.sendScroll(0.0, -1.0)
+                                totalDragY = 0f
+                            }
+                            change.consume()
                         }
+                        isPressed = false
                     }
                 }
         )
@@ -688,8 +704,7 @@ fun CustomVirtualButton(
             base.pointerInput(button.id, button.isMouseButton, button.mouseButton, button.keyCode, button.lookThrough) {
                 val slop = 6.dp.toPx()
                 val slideInset = 4.dp.toPx()
-                awaitEachGesture {
-                    val down = awaitFirstDown(requireUnconsumed = false)
+                awaitEachNewFinger { down ->
                     down.consume()
                     ButtonSlide.press(slideTarget)
                     // Dibaca tiap jari menyentuh tombol, jadi mengubah pengaturan langsung berlaku.
@@ -1012,27 +1027,44 @@ fun CustomVirtualJoystick(
             .drawBehind { drawControlJoystick(button.opacity, knobOffset, isTouching, sprint, tint = ControlLook.normalizeColor(button.color)) }
             .pointerInput(button.id) {
                 awaitPointerEventScope {
-                    while (true) {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        isTouching = true
-                        logic.begin(
-                            down.position.x, down.position.y,
-                            size.width / 2f, size.height / 2f,
-                            radiusPx, maxDragDistance
-                        )
-                        logic.update(down.position.x, down.position.y, autoSprint)
-                        applyLogic()
-
+                    // Jari yang sedang mengarahkan joystick (null = bebas).
+                    var activeId: PointerId? = null
+                    try {
                         while (true) {
                             val event = awaitPointerEvent()
-                            val change = event.changes.firstFast { it.id == down.id } ?: break
-                            if (!change.pressed) {
-                                break
+                            // Jari baru diterima bila joystick bebas, atau jari lama cuma menempel di tengah tanpa
+                            // mengarahkan. Jari lain yang menempel tidak lagi membuat joystick mati.
+                            val down = if (activeId == null || keys.none { it }) {
+                                event.changes.firstFast { it.changedToDownIgnoreConsumed() }
+                            } else {
+                                null
+                            }
+                            if (down != null) {
+                                releaseAll()
+                                activeId = down.id
+                                isTouching = true
+                                logic.begin(
+                                    down.position.x, down.position.y,
+                                    size.width / 2f, size.height / 2f,
+                                    radiusPx, maxDragDistance
+                                )
+                                logic.update(down.position.x, down.position.y, autoSprint)
+                                applyLogic()
+                                down.consume()
+                                continue
+                            }
+                            val id = activeId ?: continue
+                            val change = event.changes.firstFast { it.id == id }
+                            if (change == null || !change.pressed) {
+                                activeId = null
+                                releaseAll()
+                                continue
                             }
                             logic.update(change.position.x, change.position.y, autoSprint)
                             applyLogic()
                             change.consume()
                         }
+                    } finally {
                         releaseAll()
                     }
                 }

@@ -222,6 +222,11 @@ fun SwitchableMouseLayout(
                     var hotbarPointerSlot = -1
                     var hotbarPointerStart = Offset.Zero
                     var hotbarPointerMoved = false
+                    // Jari CADANGAN di area kosong saat jari pertama sudah ada (mis. telapak atau jempol lain yang
+                    // cuma menempel). Dulu jari ini diabaikan total, jadi kamera tidak bisa digeser.
+                    var lookPointerId: PointerId? = null
+                    var lookStart = Offset.Zero
+                    var lookDragging = false
                     // Jari yang sedang diteruskan ke mod.
                     val forwarder = TouchForwarder()
                     // Status kursor terkunci pada kejadian sebelumnya, untuk mendeteksi pergantian mode.
@@ -269,6 +274,7 @@ fun SwitchableMouseLayout(
                                 lastCaptured = capturedNow0
                                 // Ketukan hotbar tambahan tidak berlaku lagi setelah mode berganti (inventori dibuka/ditutup).
                                 hotbarPointerId = null
+                                lookPointerId = null
                                 val heldId = activePointerId
                                 if (heldId != null) {
                                     longPressJob?.cancel()
@@ -332,6 +338,15 @@ fun SwitchableMouseLayout(
                                     }
                                 }
 
+                                // Jari tambahan yang bukan untuk hotbar: calon penggeser kamera (yang terbaru dipakai).
+                                if (activePointerId != null && !downEvent.isConsumed &&
+                                    downEvent.id != hotbarPointerId && currentCursorMode == CURSOR_DISABLED
+                                ) {
+                                    lookPointerId = downEvent.id
+                                    lookStart = downEvent.position
+                                    lookDragging = false
+                                }
+
                                 if (activePointerId == null && !downEvent.isConsumed) {
                                     activePointerId = downEvent.id
                                     startPosition = downEvent.position
@@ -386,6 +401,23 @@ fun SwitchableMouseLayout(
                                 }
                             }
 
+                            // Gerakan jari cadangan pada kejadian ini (nol bila diam).
+                            var lookDelta = Offset.Zero
+                            lookPointerId?.let { id ->
+                                val lc = event.changes.firstFast { it.id == id }
+                                if (lc == null || !lc.pressed) {
+                                    lookPointerId = null
+                                } else if (currentCursorMode == CURSOR_DISABLED) {
+                                    if (lookDragging) {
+                                        lookDelta = lc.positionChange()
+                                    } else if ((lc.position - lookStart).getDistance() > viewConfiguration.touchSlop) {
+                                        lookDragging = true
+                                        lookDelta = lc.position - lookStart
+                                    }
+                                    lc.consume()
+                                }
+                            }
+
                             // Touch Move
                             activePointerId?.let { pointerId ->
                                 event.changes.firstFast { it.id == pointerId && it.positionChanged() && !it.isConsumed }?.let { moveChange ->
@@ -408,7 +440,13 @@ fun SwitchableMouseLayout(
                                             } else {
                                                 moveChange.positionChange()
                                             }
-                                            currentOnCapturedMove(delta)
+                                            // Dua jari bergerak bersamaan: pakai yang geraknya lebih besar, jangan
+                                            // dijumlah, supaya jari yang cuma gemetar tidak mengalahkan jari yang
+                                            // membidik dan kamera tidak jadi dua kali lebih cepat.
+                                            if (delta.getDistanceSquared() >= lookDelta.getDistanceSquared()) {
+                                                currentOnCapturedMove(delta)
+                                                lookDelta = Offset.Zero
+                                            }
                                         }
                                     } else {
                                         // In menu: move cursor
@@ -481,7 +519,26 @@ fun SwitchableMouseLayout(
                                     upChange.consume()
                                     activePointerId = null
                                     hotbarSlot = -1
+
+                                    // Jari pertama diangkat, jari cadangan masih menempel: ia mengambil alih kamera
+                                    // tanpa harus diangkat dulu. Dianggap sudah menggeser, jadi tidak memukul.
+                                    val nextId = lookPointerId
+                                    val next = if (nextId == null) null else {
+                                        event.changes.firstFast { it.id == nextId && it.pressed }
+                                    }
+                                    if (next != null && currentCursorMode == CURSOR_DISABLED) {
+                                        activePointerId = next.id
+                                        startPosition = next.position
+                                        isDragging = true
+                                        longPressTriggered = false
+                                    }
+                                    lookPointerId = null
                                 }
+                            }
+
+                            // Jari pertama diam atau geraknya lebih kecil: kamera mengikuti jari cadangan.
+                            if (lookDelta != Offset.Zero) {
+                                currentOnCapturedMove(lookDelta)
                             }
 
                             // Jari hotbar tambahan: tidak menggerakkan kamera. Bila diangkat tanpa bergeser, slotnya dipilih.
@@ -506,6 +563,7 @@ fun SwitchableMouseLayout(
                                 activePointerId = null
                                 hotbarSlot = -1
                                 hotbarPointerId = null
+                                lookPointerId = null
                                 isDragging = false
                                 longPressJob?.cancel()
                             }

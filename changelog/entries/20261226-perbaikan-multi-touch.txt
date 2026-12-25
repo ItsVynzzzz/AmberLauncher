@@ -1,0 +1,9 @@
+# judul: Perbaiki kontrol yang kadang tidak bisa multi touch
+[id]
+! Tombol dan joystick tidak lagi macet saat ada jari lain atau telapak tangan yang menempel.
+! Kamera tetap bisa digeser walau jari lain sudah lebih dulu menempel di area kosong layar.
+~ Laporan sesi mencatat jumlah jari dan sentuhan yang dibatalkan HP, untuk mencari penyebab di HP tertentu.
+[en]
+! Buttons and joystick no longer get stuck while another finger or your palm rests on them.
+! The camera can be dragged even if another finger is already resting on an empty part of the screen.
+~ The session report now logs finger count and touches cancelled by the phone.

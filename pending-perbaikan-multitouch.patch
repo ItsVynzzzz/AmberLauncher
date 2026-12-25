@@ -1,0 +1,420 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index 05752ae..33d4767 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -132,6 +132,7 @@ import com.israadev.nuxlauncher.ui.control.MouseDiag
+ import com.israadev.nuxlauncher.ui.control.PhysicalMacroTriggers
+ import com.israadev.nuxlauncher.ui.control.PointerStyle
+ import com.israadev.nuxlauncher.ui.control.SwitchableMouseLayout
++import com.israadev.nuxlauncher.ui.control.TouchDiag
+ import com.israadev.nuxlauncher.ui.control.drawPointer
+ import com.israadev.nuxlauncher.ui.theme.NuxColors
+ import com.israadev.nuxlauncher.ui.theme.NuxSizes
+@@ -311,6 +312,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+         MouseDiag.summary("berhenti")
+         MouseDiag.clicks("berhenti")
+         MouseDiag.devices()
++        TouchDiag.report(packageManager, MouseDiag.sink)
+         ScreenRecorder.hold(ScreenRecorder.Hold.SCREEN)
+         // Jari yang masih tercatat di mod tidak akan pernah menerima "angkat" bila aplikasi keluar layar.
+         touchBridge?.onCancelAll()
+@@ -1213,6 +1215,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+             MouseDiag.combo(MouseDiag.COMBO_TOUCH, event.actionMasked, event.buttonState)
+             // Menu game: klik dan seret mouse dikirim dari sini, sebelum Compose (lihat MenuMouse).
+             MenuMouse.onTouch(event, gameComposeView)
++        } else {
++            TouchDiag.onTouch(event)
+         }
+         return super.dispatchTouchEvent(event)
+     }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
+index e4e2e5f..b487bf5 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
+@@ -3,7 +3,6 @@ package com.israadev.nuxlauncher.ui.control
+ import android.graphics.Paint
+ import android.graphics.Typeface
+ import android.os.SystemClock
+-import androidx.compose.foundation.gestures.awaitEachGesture
+ import androidx.compose.foundation.gestures.awaitFirstDown
+ import androidx.compose.foundation.gestures.detectTapGestures
+ import androidx.compose.foundation.layout.Box
+@@ -31,7 +30,12 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+ import androidx.compose.ui.graphics.graphicsLayer
+ import androidx.compose.ui.graphics.nativeCanvas
+ import androidx.compose.ui.graphics.toArgb
++import androidx.compose.ui.input.pointer.AwaitPointerEventScope
+ import androidx.compose.ui.input.pointer.PointerEventPass
++import androidx.compose.ui.input.pointer.PointerId
++import androidx.compose.ui.input.pointer.PointerInputChange
++import androidx.compose.ui.input.pointer.PointerInputScope
++import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
+ import androidx.compose.ui.input.pointer.pointerInput
+ import androidx.compose.ui.layout.onGloballyPositioned
+ import androidx.compose.ui.layout.positionInRoot
+@@ -448,6 +452,22 @@ private fun SystemIconButton(
+     )
+ }
+ 
++/**
++ * Menjalankan [block] tiap ada jari BARU yang menyentuh tombol. Sengaja bukan awaitEachGesture + awaitFirstDown:
++ * keduanya menunggu SEMUA jari terangkat dulu, jadi satu jari lain atau telapak tangan yang cuma menempel di
++ * tombol membuat tombol itu tidak bisa ditekan lagi.
++ */
++private suspend fun PointerInputScope.awaitEachNewFinger(
++    block: suspend AwaitPointerEventScope.(PointerInputChange) -> Unit
++) {
++    awaitPointerEventScope {
++        while (true) {
++            val down = awaitPointerEvent().changes.firstFast { it.changedToDownIgnoreConsumed() } ?: continue
++            block(down)
++        }
++    }
++}
++
+ /**
+  * Tombol virtual biasa, widget gulir hotbar, dan tombol makro. Tombol serang/pakai/lompat bisa
+  * digeser sambil ditahan untuk memutar kamera (satu jempol untuk menggali sambil membidik), tetapi
+@@ -546,8 +566,7 @@ fun CustomVirtualButton(
+                 .drawBehind { drawControlButton(spec, isPressed) }
+                 .then(layerGate)
+                 .pointerInput(button.id, button.scrollDirection) {
+-                    awaitEachGesture {
+-                        val down = awaitFirstDown(requireUnconsumed = false)
++                    awaitEachNewFinger { down ->
+                         down.consume()
+                         isPressed = true
+                         CallbackBridge.sendScroll(0.0, dy)
+@@ -587,49 +606,46 @@ fun CustomVirtualButton(
+                 .size(width = button.widthDp.dp, height = button.heightDp.dp)
+                 .drawBehind { drawControlScroll(spec, isPressed) }
+                 .pointerInput(button.id) {
+-                    awaitPointerEventScope {
+-                        while (true) {
+-                            val down = awaitFirstDown(requireUnconsumed = false)
+-                            isPressed = true
+-                            val startY = down.position.y
+-                            var totalDragY = 0f
+-                            var hasDragged = false
++                    awaitEachNewFinger { down ->
++                        isPressed = true
++                        val startY = down.position.y
++                        var totalDragY = 0f
++                        var hasDragged = false
+ 
+-                            while (true) {
+-                                val event = awaitPointerEvent()
+-                                val change = event.changes.firstFast { it.id == down.id } ?: break
+-                                if (!change.pressed) {
+-                                    if (!hasDragged) {
+-                                        // Ketuk: setengah atas gulir naik, setengah bawah gulir turun
+-                                        val h = size.height
+-                                        if (startY < h / 2f) {
+-                                            CallbackBridge.sendScroll(0.0, 1.0)
+-                                        } else {
+-                                            CallbackBridge.sendScroll(0.0, -1.0)
+-                                        }
++                        while (true) {
++                            val event = awaitPointerEvent()
++                            val change = event.changes.firstFast { it.id == down.id } ?: break
++                            if (!change.pressed) {
++                                if (!hasDragged) {
++                                    // Ketuk: setengah atas gulir naik, setengah bawah gulir turun
++                                    val h = size.height
++                                    if (startY < h / 2f) {
++                                        CallbackBridge.sendScroll(0.0, 1.0)
++                                    } else {
++                                        CallbackBridge.sendScroll(0.0, -1.0)
+                                     }
+-                                    break
+                                 }
++                                break
++                            }
+ 
+-                                val dy = change.position.y - change.previousPosition.y
+-                                totalDragY += dy
+-                                if (abs(totalDragY) > 6f) {
+-                                    hasDragged = true
+-                                }
++                            val dy = change.position.y - change.previousPosition.y
++                            totalDragY += dy
++                            if (abs(totalDragY) > 6f) {
++                                hasDragged = true
++                            }
+ 
+-                                if (totalDragY <= -thresholdPx) {
+-                                    // Geser ke atas: slot hotbar sebelumnya
+-                                    CallbackBridge.sendScroll(0.0, 1.0)
+-                                    totalDragY = 0f
+-                                } else if (totalDragY >= thresholdPx) {
+-                                    // Geser ke bawah: slot hotbar berikutnya
+-                                    CallbackBridge.sendScroll(0.0, -1.0)
+-                                    totalDragY = 0f
+-                                }
+-                                change.consume()
++                            if (totalDragY <= -thresholdPx) {
++                                // Geser ke atas: slot hotbar sebelumnya
++                                CallbackBridge.sendScroll(0.0, 1.0)
++                                totalDragY = 0f
++                            } else if (totalDragY >= thresholdPx) {
++                                // Geser ke bawah: slot hotbar berikutnya
++                                CallbackBridge.sendScroll(0.0, -1.0)
++                                totalDragY = 0f
+                             }
+-                            isPressed = false
++                            change.consume()
+                         }
++                        isPressed = false
+                     }
+                 }
+         )
+@@ -688,8 +704,7 @@ fun CustomVirtualButton(
+             base.pointerInput(button.id, button.isMouseButton, button.mouseButton, button.keyCode, button.lookThrough) {
+                 val slop = 6.dp.toPx()
+                 val slideInset = 4.dp.toPx()
+-                awaitEachGesture {
+-                    val down = awaitFirstDown(requireUnconsumed = false)
++                awaitEachNewFinger { down ->
+                     down.consume()
+                     ButtonSlide.press(slideTarget)
+                     // Dibaca tiap jari menyentuh tombol, jadi mengubah pengaturan langsung berlaku.
+@@ -1012,27 +1027,44 @@ fun CustomVirtualJoystick(
+             .drawBehind { drawControlJoystick(button.opacity, knobOffset, isTouching, sprint, tint = ControlLook.normalizeColor(button.color)) }
+             .pointerInput(button.id) {
+                 awaitPointerEventScope {
+-                    while (true) {
+-                        val down = awaitFirstDown(requireUnconsumed = false)
+-                        isTouching = true
+-                        logic.begin(
+-                            down.position.x, down.position.y,
+-                            size.width / 2f, size.height / 2f,
+-                            radiusPx, maxDragDistance
+-                        )
+-                        logic.update(down.position.x, down.position.y, autoSprint)
+-                        applyLogic()
+-
++                    // Jari yang sedang mengarahkan joystick (null = bebas).
++                    var activeId: PointerId? = null
++                    try {
+                         while (true) {
+                             val event = awaitPointerEvent()
+-                            val change = event.changes.firstFast { it.id == down.id } ?: break
+-                            if (!change.pressed) {
+-                                break
++                            // Jari baru diterima bila joystick bebas, atau jari lama cuma menempel di tengah tanpa
++                            // mengarahkan. Jari lain yang menempel tidak lagi membuat joystick mati.
++                            val down = if (activeId == null || keys.none { it }) {
++                                event.changes.firstFast { it.changedToDownIgnoreConsumed() }
++                            } else {
++                                null
++                            }
++                            if (down != null) {
++                                releaseAll()
++                                activeId = down.id
++                                isTouching = true
++                                logic.begin(
++                                    down.position.x, down.position.y,
++                                    size.width / 2f, size.height / 2f,
++                                    radiusPx, maxDragDistance
++                                )
++                                logic.update(down.position.x, down.position.y, autoSprint)
++                                applyLogic()
++                                down.consume()
++                                continue
++                            }
++                            val id = activeId ?: continue
++                            val change = event.changes.firstFast { it.id == id }
++                            if (change == null || !change.pressed) {
++                                activeId = null
++                                releaseAll()
++                                continue
+                             }
+                             logic.update(change.position.x, change.position.y, autoSprint)
+                             applyLogic()
+                             change.consume()
+                         }
++                    } finally {
+                         releaseAll()
+                     }
+                 }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/SwitchableMouseLayout.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/SwitchableMouseLayout.kt
+index 026e96f..1dfa5da 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/control/SwitchableMouseLayout.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/SwitchableMouseLayout.kt
+@@ -222,6 +222,11 @@ fun SwitchableMouseLayout(
+                     var hotbarPointerSlot = -1
+                     var hotbarPointerStart = Offset.Zero
+                     var hotbarPointerMoved = false
++                    // Jari CADANGAN di area kosong saat jari pertama sudah ada (mis. telapak atau jempol lain yang
++                    // cuma menempel). Dulu jari ini diabaikan total, jadi kamera tidak bisa digeser.
++                    var lookPointerId: PointerId? = null
++                    var lookStart = Offset.Zero
++                    var lookDragging = false
+                     // Jari yang sedang diteruskan ke mod.
+                     val forwarder = TouchForwarder()
+                     // Status kursor terkunci pada kejadian sebelumnya, untuk mendeteksi pergantian mode.
+@@ -269,6 +274,7 @@ fun SwitchableMouseLayout(
+                                 lastCaptured = capturedNow0
+                                 // Ketukan hotbar tambahan tidak berlaku lagi setelah mode berganti (inventori dibuka/ditutup).
+                                 hotbarPointerId = null
++                                lookPointerId = null
+                                 val heldId = activePointerId
+                                 if (heldId != null) {
+                                     longPressJob?.cancel()
+@@ -332,6 +338,15 @@ fun SwitchableMouseLayout(
+                                     }
+                                 }
+ 
++                                // Jari tambahan yang bukan untuk hotbar: calon penggeser kamera (yang terbaru dipakai).
++                                if (activePointerId != null && !downEvent.isConsumed &&
++                                    downEvent.id != hotbarPointerId && currentCursorMode == CURSOR_DISABLED
++                                ) {
++                                    lookPointerId = downEvent.id
++                                    lookStart = downEvent.position
++                                    lookDragging = false
++                                }
++
+                                 if (activePointerId == null && !downEvent.isConsumed) {
+                                     activePointerId = downEvent.id
+                                     startPosition = downEvent.position
+@@ -386,6 +401,23 @@ fun SwitchableMouseLayout(
+                                 }
+                             }
+ 
++                            // Gerakan jari cadangan pada kejadian ini (nol bila diam).
++                            var lookDelta = Offset.Zero
++                            lookPointerId?.let { id ->
++                                val lc = event.changes.firstFast { it.id == id }
++                                if (lc == null || !lc.pressed) {
++                                    lookPointerId = null
++                                } else if (currentCursorMode == CURSOR_DISABLED) {
++                                    if (lookDragging) {
++                                        lookDelta = lc.positionChange()
++                                    } else if ((lc.position - lookStart).getDistance() > viewConfiguration.touchSlop) {
++                                        lookDragging = true
++                                        lookDelta = lc.position - lookStart
++                                    }
++                                    lc.consume()
++                                }
++                            }
++
+                             // Touch Move
+                             activePointerId?.let { pointerId ->
+                                 event.changes.firstFast { it.id == pointerId && it.positionChanged() && !it.isConsumed }?.let { moveChange ->
+@@ -408,7 +440,13 @@ fun SwitchableMouseLayout(
+                                             } else {
+                                                 moveChange.positionChange()
+                                             }
+-                                            currentOnCapturedMove(delta)
++                                            // Dua jari bergerak bersamaan: pakai yang geraknya lebih besar, jangan
++                                            // dijumlah, supaya jari yang cuma gemetar tidak mengalahkan jari yang
++                                            // membidik dan kamera tidak jadi dua kali lebih cepat.
++                                            if (delta.getDistanceSquared() >= lookDelta.getDistanceSquared()) {
++                                                currentOnCapturedMove(delta)
++                                                lookDelta = Offset.Zero
++                                            }
+                                         }
+                                     } else {
+                                         // In menu: move cursor
+@@ -481,9 +519,28 @@ fun SwitchableMouseLayout(
+                                     upChange.consume()
+                                     activePointerId = null
+                                     hotbarSlot = -1
++
++                                    // Jari pertama diangkat, jari cadangan masih menempel: ia mengambil alih kamera
++                                    // tanpa harus diangkat dulu. Dianggap sudah menggeser, jadi tidak memukul.
++                                    val nextId = lookPointerId
++                                    val next = if (nextId == null) null else {
++                                        event.changes.firstFast { it.id == nextId && it.pressed }
++                                    }
++                                    if (next != null && currentCursorMode == CURSOR_DISABLED) {
++                                        activePointerId = next.id
++                                        startPosition = next.position
++                                        isDragging = true
++                                        longPressTriggered = false
++                                    }
++                                    lookPointerId = null
+                                 }
+                             }
+ 
++                            // Jari pertama diam atau geraknya lebih kecil: kamera mengikuti jari cadangan.
++                            if (lookDelta != Offset.Zero) {
++                                currentOnCapturedMove(lookDelta)
++                            }
++
+                             // Jari hotbar tambahan: tidak menggerakkan kamera. Bila diangkat tanpa bergeser, slotnya dipilih.
+                             hotbarPointerId?.let { hotbarId ->
+                                 val hc = event.changes.firstFast { it.id == hotbarId }
+@@ -506,6 +563,7 @@ fun SwitchableMouseLayout(
+                                 activePointerId = null
+                                 hotbarSlot = -1
+                                 hotbarPointerId = null
++                                lookPointerId = null
+                                 isDragging = false
+                                 longPressJob?.cancel()
+                             }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/TouchDiag.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/TouchDiag.kt
+new file mode 100644
+index 0000000..01600b5
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/TouchDiag.kt
+@@ -0,0 +1,43 @@
++package com.israadev.nuxlauncher.ui.control
++
++import android.content.pm.PackageManager
++import android.view.MotionEvent
++import com.israadev.nuxlauncher.core.crash.LauncherLog
++
++/**
++ * Catatan singkat soal layar sentuh di laporan sesi, untuk keluhan "tidak bisa multi touch". Membedakan
++ * masalah di launcher dari masalah di HP:
++ *  - maksJari: jari terbanyak yang pernah diterima bersamaan sesi ini;
++ *  - dibatalkan: berapa kali Android mencabut sentuhan di tengah jalan (mis. gestur tiga jari, gestur
++ *    kembali dari tepi layar, penolak telapak tangan, atau Game Turbo);
++ *  - layar: kemampuan multi sentuh yang dilaporkan HP.
++ *
++ * Hanya dipakai dari thread utama. Per event cuma satu perbandingan, tanpa alokasi.
++ */
++internal object TouchDiag {
++    private var maxFingers = 0
++    private var cancels = 0
++
++    /** Dipanggil dari GameActivity.dispatchTouchEvent untuk sentuhan jari (bukan mouse). */
++    fun onTouch(event: MotionEvent) {
++        if (event.pointerCount > maxFingers) maxFingers = event.pointerCount
++        val action = event.actionMasked
++        if (action == MotionEvent.ACTION_CANCEL ||
++            // Android 13+: satu jari saja yang dibatalkan (biasanya dianggap telapak tangan).
++            (action == MotionEvent.ACTION_POINTER_UP && (event.flags and MotionEvent.FLAG_CANCELED) != 0)
++        ) {
++            cancels++
++        }
++    }
++
++    fun report(pm: PackageManager, sink: ((String) -> Unit)?) {
++        val screen = when {
++            pm.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN_MULTITOUCH_JAZZHAND) -> "5 jari atau lebih"
++            pm.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT) -> "2 jari"
++            else -> "multi sentuh terbatas"
++        }
++        val body = "maksJari=$maxFingers dibatalkan=$cancels layar=$screen"
++        LauncherLog.event("Sentuh", body)
++        sink?.invoke("[Sentuh] $body")
++    }
++}
+diff --git a/changelog/entries/20261226-perbaikan-multi-touch.txt b/changelog/entries/20261226-perbaikan-multi-touch.txt
+new file mode 100644
+index 0000000..7fa5064
+--- /dev/null
++++ b/changelog/entries/20261226-perbaikan-multi-touch.txt
+@@ -0,0 +1,9 @@
++# judul: Perbaiki kontrol yang kadang tidak bisa multi touch
++[id]
++! Tombol dan joystick tidak lagi macet saat ada jari lain atau telapak tangan yang menempel.
++! Kamera tetap bisa digeser walau jari lain sudah lebih dulu menempel di area kosong layar.
++~ Laporan sesi mencatat jumlah jari dan sentuhan yang dibatalkan HP, untuk mencari penyebab di HP tertentu.
++[en]
++! Buttons and joystick no longer get stuck while another finger or your palm rests on them.
++! The camera can be dragged even if another finger is already resting on an empty part of the screen.
++~ The session report now logs finger count and touches cancelled by the phone.
+# FIN part=1/1 files=5

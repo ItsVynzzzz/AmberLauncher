@@ -233,6 +233,7 @@ fun SettingsScreen(
     var snowAmount by remember(currentSettings.snowAmount) { mutableIntStateOf(currentSettings.snowAmount.coerceIn(10, 100)) }
     var homeSkinOn by remember(currentSettings.homeSkinPreview) { mutableStateOf(currentSettings.homeSkinPreview) }
     var desktopOn by remember(currentSettings.desktopMode) { mutableStateOf(currentSettings.desktopMode) }
+    var panelOn by remember(currentSettings.panelHome) { mutableStateOf(currentSettings.panelHome) }
     // Dua ukuran terpisah. Nilai sementara selama menggeser; baru disimpan saat jari diangkat, supaya
     // seluruh layar tidak berubah ukuran di bawah jari yang sedang menggeser penggeser UI.
     var uiScalePct by remember(currentSettings.uiScalePercent) { mutableIntStateOf(currentSettings.uiScalePercent.coerceIn(70, 130)) }
@@ -315,6 +316,7 @@ fun SettingsScreen(
             snowAmount = snowAmount,
             homeSkinPreview = homeSkinOn,
             desktopMode = desktopOn,
+            panelHome = panelOn,
             uiScalePercent = uiScalePct,
             homeSkinScalePercent = homeSkinScale
         )
@@ -1380,13 +1382,15 @@ fun SettingsScreen(
                                 )
                             }
 
-                            SettingsGroup("Mode Desktop") {
-                                SettingSwitchRow(
-                                    title = "Mode Desktop",
-                                    desc = "Ganti Home dengan tampilan seperti PC: ikon instance di desktop (klik 2x untuk main, klik kanan untuk menu) dan taskbar di bawah. Cocok untuk mouse dan keyboard fisik, juga layar besar seperti tablet. Bawaan mati.",
-                                    checked = desktopOn,
-                                    onCheckedChange = {
-                                        desktopOn = it
+                            SettingsGroup("Tampilan Home") {
+                                SettingChoiceRow(
+                                    title = "Tampilan Home",
+                                    desc = "Default: tampilan bawaan. Desktop: seperti PC, ikon instance (klik 2x untuk main, klik kanan untuk menu) dan taskbar, cocok untuk mouse atau tablet. Panel: karakter skinmu di kiri dan ubin menu di kanan.",
+                                    options = listOf("default" to "Default", "desktop" to "Desktop", "panel" to "Panel"),
+                                    selected = if (desktopOn) "desktop" else if (panelOn) "panel" else "default",
+                                    onSelect = {
+                                        desktopOn = it == "desktop"
+                                        panelOn = it == "panel"
                                         commitSettings()
                                     }
                                 )
@@ -1876,6 +1880,7 @@ fun SettingsScreen(
                         snowAmount = reset.snowAmount
                         homeSkinOn = reset.homeSkinPreview
                         desktopOn = reset.desktopMode
+                        panelOn = reset.panelHome
                         uiScalePct = reset.uiScalePercent
                         homeSkinScale = reset.homeSkinScalePercent
                         AmberUi.applySettings(reset)

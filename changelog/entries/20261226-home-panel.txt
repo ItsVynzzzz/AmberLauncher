@@ -1,0 +1,17 @@
+# judul: Tampilan Home baru bergaya Panel
+[id]
++ Tampilan Home baru "Panel": karakter skin di kiri, kartu menu kaca yang miring di kanan. Pilih di Pengaturan > Tampilan.
+[en]
++ New "Panel" home style: your skin character on the left, tilted glass menu cards on the right. Pick it in Settings > Display.
+[es]
++ Nuevo estilo de inicio "Panel": tu personaje a la izquierda y tarjetas inclinadas a la derecha. Elígelo en Ajustes.
+[fil]
++ Bagong estilo ng Home na "Panel": skin character sa kaliwa, nakatagilid na menu card sa kanan. Piliin sa Settings.
+[pt]
++ Novo estilo de Home "Panel": seu personagem à esquerda e cartões inclinados à direita. Escolha nas Configurações.
+[th]
++ หน้าหลักแบบใหม่ "Panel": ตัวละครสกินอยู่ซ้าย การ์ดเมนูเอียงอยู่ขวา เลือกได้ในการตั้งค่า
+[vi]
++ Kiểu màn hình chính mới "Panel": nhân vật bên trái, thẻ menu nghiêng bên phải. Chọn trong Cài đặt.
+[zh]
++ 新增“Panel”主页样式：左侧是皮肤角色，右侧是倾斜的菜单卡片。可在设置中选择。

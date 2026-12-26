@@ -199,6 +199,10 @@ data class LauncherSettings(
     // aktif sendiri, jadi pengguna yang tidak memakainya tidak terpengaruh sama sekali.
     val desktopMode: Boolean = false,
 
+    // Home gaya Panel: karakter skin di kiri, ubin menu miring di kanan. Pilihan ketiga di Pengaturan > Tampilan >
+    // Tampilan Home. Bawaan mati; desktopMode menang bila keduanya menyala.
+    val panelHome: Boolean = false,
+
     // Tata letak Mode Desktop. Posisi ikon dan widget disimpan sebagai nomor kolom/baris (bukan piksel) supaya tetap
     // pas di layar yang ukurannya lain. Kosong = ikon mengalir seperti bawaan dan tidak ada widget.
     // desktopHiddenIcons: id instance yang disembunyikan dari desktop (instance-nya sendiri tidak dihapus).

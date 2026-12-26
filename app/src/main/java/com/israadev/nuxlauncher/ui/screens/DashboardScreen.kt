@@ -635,29 +635,55 @@ fun DashboardScreen() {
                             val info = NuxRendererRegistry.findRendererById(effectiveRenderer)
                             HomeInfo.rendererLabel(info.id, info.displayName)
                         }
-                        HomeScene(
-                            instance = selectedInstance,
-                            isReady = isInstanceReady,
-                            account = currentAccount,
-                            showSkin = launcherSettings.homeSkinPreview,
-                            skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
-                            rendererLabel = rendererLabel,
-                            onOpenAbout = { showAboutDialog = true },
-                            onPickInstance = { showInstancePicker = true },
-                            onPlay = { selectedInstance?.let { startInstance(it) } },
-                            onCreateInstance = { currentTab = "create_instance" },
-                            onEditInstance = { showEditInstanceDialog = true },
-                            onNavigate = { tab ->
-                                if (tab == "mods") {
-                                    modsInitialType = "mods"
-                                    modsBackTab = "home"
-                                }
-                                currentTab = tab
-                            },
-                            startInset = leftInset,
-                            endInset = rightInset,
-                            modifier = Modifier.fillMaxSize()
-                        )
+                        if (launcherSettings.panelHome) {
+                            PanelHome(
+                                instance = selectedInstance,
+                                isReady = isInstanceReady,
+                                account = currentAccount,
+                                showSkin = launcherSettings.homeSkinPreview,
+                                skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
+                                rendererLabel = rendererLabel,
+                                onOpenAbout = { showAboutDialog = true },
+                                onPickInstance = { showInstancePicker = true },
+                                onPlay = { selectedInstance?.let { startInstance(it) } },
+                                onCreateInstance = { currentTab = "create_instance" },
+                                onEditInstance = { showEditInstanceDialog = true },
+                                onNavigate = { tab ->
+                                    if (tab == "mods") {
+                                        modsInitialType = "mods"
+                                        modsBackTab = "home"
+                                    }
+                                    currentTab = tab
+                                },
+                                startInset = leftInset,
+                                endInset = rightInset,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        } else {
+                            HomeScene(
+                                instance = selectedInstance,
+                                isReady = isInstanceReady,
+                                account = currentAccount,
+                                showSkin = launcherSettings.homeSkinPreview,
+                                skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
+                                rendererLabel = rendererLabel,
+                                onOpenAbout = { showAboutDialog = true },
+                                onPickInstance = { showInstancePicker = true },
+                                onPlay = { selectedInstance?.let { startInstance(it) } },
+                                onCreateInstance = { currentTab = "create_instance" },
+                                onEditInstance = { showEditInstanceDialog = true },
+                                onNavigate = { tab ->
+                                    if (tab == "mods") {
+                                        modsInitialType = "mods"
+                                        modsBackTab = "home"
+                                    }
+                                    currentTab = tab
+                                },
+                                startInset = leftInset,
+                                endInset = rightInset,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
                     }
                 }
 
@@ -758,7 +784,7 @@ fun DashboardScreen() {
             // Rangkaian lampu tipis di tepi atas (di atas UI, tidak menangkap sentuhan). Lebih tipis di layar selain Home
             // dan di Mode Desktop, tempat tepi atasnya lebih ramai.
             if (christmasDecor) {
-                ChristmasGarlandLayer(compact = currentTab != "home" || launcherSettings.desktopMode)
+                ChristmasGarlandLayer(compact = currentTab != "home" || launcherSettings.desktopMode || launcherSettings.panelHome)
             }
         }
 
@@ -1547,7 +1573,7 @@ private fun HomeMainButton(
 
 /** Sisa RAM HP (dibulatkan 100 MB), diperbarui tiap 5 detik selama Home tampil. */
 @Composable
-private fun rememberFreeRamMb(): Int {
+internal fun rememberFreeRamMb(): Int {
     val context = LocalContext.current.applicationContext
     val initial = remember { HomeInfo.ramBucket(SettingsManager.getAvailableDeviceMemoryMb(context)) }
     val state = produceState(initialValue = initial) {

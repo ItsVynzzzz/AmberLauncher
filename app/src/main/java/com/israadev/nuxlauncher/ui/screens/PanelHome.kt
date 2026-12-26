@@ -1,0 +1,542 @@
+package com.israadev.nuxlauncher.ui.screens
+
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.shape.CircleShape
+import com.israadev.nuxlauncher.ui.components.snowCap
+import com.israadev.nuxlauncher.ui.theme.AmberGlassKind
+import com.israadev.nuxlauncher.ui.theme.amberGlass
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.SwapHoriz
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material3.Icon
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.israadev.nuxlauncher.core.account.AccountManager
+import com.israadev.nuxlauncher.core.forge.ForgeFlavor
+import com.israadev.nuxlauncher.core.launch.GameLauncher
+import com.israadev.nuxlauncher.core.models.Instance
+import com.israadev.nuxlauncher.core.models.UserAccount
+import com.israadev.nuxlauncher.ui.components.HomeInfo
+import com.israadev.nuxlauncher.ui.components.amberEnter
+import com.israadev.nuxlauncher.ui.components.amberPress
+import com.israadev.nuxlauncher.ui.components.clickable
+import com.israadev.nuxlauncher.ui.i18n.Text
+import com.israadev.nuxlauncher.ui.i18n.Tr
+import com.israadev.nuxlauncher.ui.theme.AmberUi
+import com.israadev.nuxlauncher.ui.theme.NuxColors
+import androidx.compose.foundation.clickable as scrimClickable
+
+/*
+ * Home gaya Panel: karakter (skin akun aktif) besar di kiri, kartu menu kaca Amber yang miring berperspektif dan
+ * berjarak di kanan. Sisanya (Pengaturan, Tentang, status, akun) kecil di sudut supaya wallpaper tetap lega.
+ * Tombolnya hanya yang sudah ada di Home Default. Tanpa animasi berjalan, supaya ringan.
+ */
+
+private val CardShape = RoundedCornerShape(22.dp)
+private val TileShape = RoundedCornerShape(18.dp)
+
+/** Kemiringan kartu: sisi kiri menjauh. Titik tumpu dekat sudut kanan atas, jadi baris bawah paling terlihat miring. */
+private const val PANEL_TILT_DEG = -19f
+
+/** Tinggi tumpukan kartu (PLAY 106 + jarak 14 + ubin 70 + jarak 14 + strip 46). */
+private const val CLUSTER_HEIGHT_DP = 250
+
+@Composable
+internal fun PanelHome(
+    instance: Instance?,
+    isReady: Boolean,
+    account: UserAccount?,
+    showSkin: Boolean,
+    skinScale: Float,
+    rendererLabel: String,
+    onOpenAbout: () -> Unit,
+    onPickInstance: () -> Unit,
+    onPlay: () -> Unit,
+    onCreateInstance: () -> Unit,
+    onEditInstance: () -> Unit,
+    onNavigate: (String) -> Unit,
+    startInset: Dp,
+    endInset: Dp,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val accounts by AccountManager.accounts.collectAsState()
+    val launching by GameLauncher.busy.collectAsState()
+    val freeRamMb = rememberFreeRamMb()
+
+    var accountMenuOpen by remember { mutableStateOf(false) }
+    var showAddAccount by remember { mutableStateOf(false) }
+    var accountToDelete by remember { mutableStateOf<UserAccount?>(null) }
+    BackHandler(enabled = accountMenuOpen) { accountMenuOpen = false }
+
+    BoxWithConstraints(modifier = modifier) {
+        val usable = maxWidth - startInset - endInset
+        val clusterWidth = (usable * 0.42f).coerceIn(280.dp, 360.dp)
+        // Karena miring, lebar yang terlihat lebih kecil dari lebar tata letaknya
+        val stageWidth = usable - clusterWidth * 0.83f - 20.dp
+        // Skala UI besar membuat tinggi rancangan pendek: kartu diperkecil supaya tidak menabrak pil status
+        val fit = ((maxHeight - 66.dp) / CLUSTER_HEIGHT_DP.dp).coerceIn(0.7f, 1f)
+
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to NuxColors.Ink.copy(alpha = 0.22f),
+                        0.25f to Color.Transparent,
+                        0.65f to Color.Transparent,
+                        1f to NuxColors.Ink.copy(alpha = 0.50f)
+                    )
+                )
+        )
+
+        // Karakter: ukuran bawaan terpotong di bawah seperti layar karakter game; bila pengaturan ukurannya
+        // dikecilkan, figurnya utuh berdiri di bawah layar. Geser kiri-kanan untuk memutar.
+        if (showSkin && account != null) {
+            val figureHeight = (maxHeight - 40.dp) * 1.25f * skinScale
+            val figureTop = maxOf(40.dp, maxHeight - 24.dp - figureHeight)
+            AccountSkinPreview(
+                account = account,
+                forHome = true,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(start = startInset, top = figureTop)
+                    .width(stageWidth)
+                    .wrapContentHeight(align = Alignment.Top, unbounded = true)
+                    .height(figureHeight)
+            )
+        }
+
+        // Kiri atas: Pengaturan dan Tentang
+        Row(
+            modifier = Modifier
+                .padding(start = startInset + 18.dp, top = 14.dp)
+                .amberEnter(riseDp = (-10).dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            RoundButton(Icons.Outlined.Tune, "Pengaturan") { onNavigate("settings") }
+            RoundButton(Icons.Outlined.Info, "Tentang & Lisensi", onOpenAbout)
+        }
+
+        // Kanan atas: status (bukan tombol)
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(end = endInset + 18.dp, top = 16.dp)
+                .height(30.dp)
+                .clip(CircleShape)
+                .amberGlass(CircleShape, AmberGlassKind.Home)
+                .padding(horizontal = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            val ramColor = when (HomeInfo.ramLevel(freeRamMb)) {
+                2 -> AmberUi.AccentSoft
+                1 -> NuxColors.Amber
+                else -> NuxColors.ErrorRed
+            }
+            Box(modifier = Modifier.size(7.dp).background(ramColor, CircleShape))
+            Text(
+                text = HomeInfo.ramText(freeRamMb),
+                color = AmberUi.Text,
+                fontSize = 12.sp,
+                maxLines = 1,
+                modifier = Modifier.padding(start = 8.dp)
+            )
+            Box(
+                modifier = Modifier
+                    .padding(horizontal = 10.dp)
+                    .width(1.dp)
+                    .height(12.dp)
+                    .background(Color.White.copy(alpha = 0.30f))
+            )
+            Text(text = "Renderer $rendererLabel", color = AmberUi.Text, fontSize = 12.sp, maxLines = 1)
+        }
+
+        // Kiri bawah: akun aktif (ketuk = menu akun cepat)
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = startInset + 18.dp, bottom = 16.dp)
+                .height(56.dp)
+                .amberPress()
+                .clip(CircleShape)
+                .amberGlass(CircleShape, AmberGlassKind.Home)
+                .clickable {
+                    if (accounts.isEmpty()) showAddAccount = true
+                    else accountMenuOpen = !accountMenuOpen
+                }
+                .padding(start = 5.dp, end = 20.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(46.dp)
+                    .border(2.dp, AmberUi.AccentSoft, CircleShape)
+                    .padding(3.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                if (account != null) {
+                    NuxAccountAvatar(account = account, modifier = Modifier.fillMaxSize().clip(CircleShape))
+                } else {
+                    Icon(Icons.Default.Add, null, tint = AmberUi.Text, modifier = Modifier.size(24.dp))
+                }
+            }
+            Column(modifier = Modifier.padding(start = 11.dp)) {
+                Text(
+                    text = account?.username ?: "Tambah akun",
+                    color = AmberUi.Text,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 17.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.widthIn(max = 150.dp)
+                )
+                if (account != null) {
+                    Text(
+                        text = homeAccountTypeLabel(account.safeAccountType),
+                        color = AmberUi.TextDim,
+                        fontSize = 11.sp,
+                        maxLines = 1
+                    )
+                }
+            }
+        }
+
+        // Kanan: kartu miring yang berjarak
+        Column(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(end = endInset + 20.dp)
+                .offset(y = 8.dp)
+                .width(clusterWidth)
+                .graphicsLayer {
+                    scaleX = fit
+                    scaleY = fit
+                    transformOrigin = TransformOrigin(1f, 0.5f)
+                }
+                .amberEnter(delayMs = 60, riseDp = 14.dp)
+                .graphicsLayer {
+                    rotationY = PANEL_TILT_DEG
+                    cameraDistance = 9f * density
+                    transformOrigin = TransformOrigin(1f, 0.15f)
+                },
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            PlayCard(
+                instance = instance,
+                isReady = isReady,
+                launching = launching,
+                onClick = if (instance != null) onPlay else onCreateInstance,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth().height(70.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                GlassTile("Akun", Icons.Outlined.Person, Modifier.weight(1f).fillMaxHeight()) {
+                    onNavigate("accounts")
+                }
+                GlassTile("Mod", Icons.Outlined.FileDownload, Modifier.weight(1.35f).fillMaxHeight()) {
+                    onNavigate("mods")
+                }
+            }
+
+            // Sengaja lebih pendek dan rata kanan, supaya tumpukannya tidak terasa satu kotak penuh
+            Row(
+                modifier = Modifier
+                    .align(Alignment.End)
+                    .fillMaxWidth(0.86f)
+                    .height(46.dp)
+                    .alpha(if (instance != null) 1f else 0.55f)
+                    .clip(CircleShape)
+                    .amberGlass(CircleShape, AmberGlassKind.Home),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                StripItem(
+                    "Ganti instance", Icons.Outlined.SwapHoriz, instance != null,
+                    Modifier.weight(1.3f), onPickInstance
+                )
+                Box(modifier = Modifier.width(1.dp).height(22.dp).background(Color.White.copy(alpha = 0.25f)))
+                StripItem("Ubah", Icons.Outlined.Edit, instance != null, Modifier.weight(1f), onEditInstance)
+            }
+        }
+
+        if (accountMenuOpen) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .scrimClickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null
+                    ) { accountMenuOpen = false }
+            )
+            HomeAccountMenu(
+                accounts = accounts,
+                currentAccountId = account?.id,
+                onSelect = { picked ->
+                    AccountManager.selectAccount(picked)
+                    accountMenuOpen = false
+                },
+                onDelete = { accountToDelete = it },
+                onAdd = {
+                    accountMenuOpen = false
+                    showAddAccount = true
+                },
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = startInset + 18.dp, bottom = 80.dp)
+                    .width(280.dp)
+            )
+        }
+    }
+
+    if (showAddAccount) {
+        AddAccountModal(
+            onDismiss = { showAddAccount = false },
+            onAccountAdded = { newAcc ->
+                AccountManager.addAccount(context, newAcc)
+                Toast.makeText(context, "Akun ${newAcc.username} berhasil ditambahkan!", Toast.LENGTH_SHORT).show()
+                showAddAccount = false
+            }
+        )
+    }
+    accountToDelete?.let { target ->
+        DeleteAccountDialog(target = target, onDismiss = { accountToDelete = null })
+    }
+}
+
+@Composable
+private fun RoundButton(icon: ImageVector, description: String, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(42.dp)
+            .amberPress()
+            .clip(CircleShape)
+            .amberGlass(CircleShape, AmberGlassKind.Home)
+            .clickable { onClick() },
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(icon, Tr.t(description), tint = AmberUi.Text, modifier = Modifier.size(21.dp))
+    }
+}
+
+/** Kartu utama warna aksen: kotak versi di kiri, PLAY / UNDUH / TAMBAH di kanan. Menekan = turun. */
+@Composable
+private fun PlayCard(
+    instance: Instance?,
+    isReady: Boolean,
+    launching: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val label = when {
+        instance == null -> "TAMBAH"
+        launching -> "MEMUAT"
+        isReady -> "PLAY"
+        else -> "UNDUH"
+    }
+    val icon = when {
+        instance == null -> Icons.Default.Add
+        isReady -> Icons.Default.PlayArrow
+        else -> Icons.Default.Download
+    }
+    val enabled = instance == null || !launching
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val lift by animateDpAsState(if (pressed && enabled) 0.dp else 6.dp, label = "panelPlayLift")
+
+    Box(
+        modifier = modifier
+            .height(106.dp)
+            .alpha(if (enabled) 1f else 0.65f)
+            .clickable(enabled = enabled, interactionSource = interaction, indication = null) { onClick() }
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(100.dp)
+                .align(Alignment.BottomCenter)
+                .background(AmberUi.AccentDeep, CardShape)
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(100.dp)
+                .align(Alignment.TopCenter)
+                .offset(y = 6.dp - lift)
+                .snowCap(cornerRadius = 22.dp, depth = 8.dp, seed = 2)
+                .clip(CardShape)
+                .background(AmberUi.AccentBrush)
+                .border(1.5.dp, AmberUi.AccentEdge, CardShape)
+        ) {
+            Column(
+                modifier = Modifier
+                    .width(92.dp)
+                    .fillMaxHeight()
+                    .background(Color.Black.copy(alpha = 0.28f))
+                    .padding(horizontal = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                if (instance != null) {
+                    Text(
+                        text = instance.mcVersion,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = if (instance.mcVersion.length > 6) 17.sp else 26.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = ForgeFlavor.label(instance.loader),
+                        color = AmberUi.AccentSoft,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 12.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                } else {
+                    Icon(Icons.Default.Add, null, tint = Color.White, modifier = Modifier.size(34.dp))
+                }
+            }
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = Color.White.copy(alpha = 0.12f),
+                    modifier = Modifier.align(Alignment.CenterEnd).offset(x = 8.dp).size(84.dp)
+                )
+                Column(modifier = Modifier.align(Alignment.CenterStart).padding(start = 18.dp, end = 10.dp)) {
+                    Text(
+                        text = label,
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 34.sp,
+                        lineHeight = 40.sp,
+                        letterSpacing = 3.sp,
+                        maxLines = 1
+                    )
+                    Text(
+                        text = instance?.name ?: "Belum ada instance",
+                        color = Color.White.copy(alpha = 0.82f),
+                        fontSize = 14.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Ubin kaca: judul, garis aksen kecil, dan ikon besar samar sebagai hiasan. */
+@Composable
+private fun GlassTile(title: String, icon: ImageVector, modifier: Modifier, onClick: () -> Unit) {
+    Box(
+        modifier = modifier
+            .amberPress()
+            .clip(TileShape)
+            .amberGlass(TileShape, AmberGlassKind.Home)
+            .clickable { onClick() }
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = AmberUi.Text.copy(alpha = 0.13f),
+            modifier = Modifier.align(Alignment.CenterEnd).offset(x = 6.dp).size(58.dp)
+        )
+        Text(
+            text = title,
+            color = AmberUi.Text,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 21.sp,
+            maxLines = 1,
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 17.dp)
+        )
+        Box(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 16.dp, bottom = 12.dp)
+                .size(width = 26.dp, height = 3.dp)
+                .background(AmberUi.AccentSoft, CircleShape)
+        )
+    }
+}
+
+@Composable
+private fun StripItem(
+    label: String,
+    icon: ImageVector,
+    enabled: Boolean,
+    modifier: Modifier,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = modifier
+            .fillMaxHeight()
+            .amberPress(enabled = enabled)
+            .clickable(enabled = enabled) { onClick() },
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(icon, null, tint = AmberUi.Text, modifier = Modifier.size(17.dp))
+        Text(
+            text = label,
+            color = AmberUi.Text,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(start = 8.dp)
+        )
+    }
+}

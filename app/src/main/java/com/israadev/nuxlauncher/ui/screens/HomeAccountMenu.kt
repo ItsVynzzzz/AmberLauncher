@@ -162,7 +162,7 @@ private fun Modifier.glassOrCard(shape: androidx.compose.ui.graphics.Shape): Mod
             .border(1.dp, AmberUi.Outline, shape)
     }
 
-private fun homeAccountTypeLabel(type: String): String = when (type) {
+internal fun homeAccountTypeLabel(type: String): String = when (type) {
     "microsoft" -> "Microsoft"
     "elyby" -> "Ely.by"
     else -> "Offline"

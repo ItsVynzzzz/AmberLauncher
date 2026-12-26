@@ -567,22 +567,12 @@ private suspend fun loadPreviewSkin(
     PreviewSkin(loaded ?: if (forHome) steveBitmap(context) else null, slim, retry)
 }
 
-/**
- * Pratinjau skin 3D yang ringan: enam kotak (kepala, badan, dua tangan, dua kaki) digambar langsung
- * dari berkas skin di Canvas, lengkap dengan lapisan luarnya. Diam saja (tanpa putar otomatis dan
- * tanpa animasi), tetapi bisa diputar dengan menggeser ke kiri atau kanan. Tanpa WebView.
- * Akun Microsoft yang belum punya berkas lokal mengunduh skinnya sekali dari mc-heads.net.
- * Jubah ikut digambar di punggung (geser untuk melihatnya dari belakang). Akun Microsoft memakai jubah
- * aktifnya di server Mojang, yaitu yang juga muncul di dalam game; akun lain memakai jubah lokalnya.
- */
+/** Skin dan jubah sebuah akun yang sudah siap digambar ([skin] null selama belum terbaca). */
+internal class SkinTextures(val skin: ImageBitmap?, val cape: ImageBitmap?, val slim: Boolean)
+
+/** Memuat skin dan jubah akun; dipakai pratinjau diam dan karakter hidup di Home Panel. */
 @Composable
-internal fun AccountSkinPreview(
-    account: UserAccount,
-    modifier: Modifier = Modifier,
-    forHome: Boolean = false,
-    // Pengali ukuran figur (1 = muat pas di ruangnya). Kaki tetap di tempat; figur tumbuh ke atas dan samping.
-    scale: Float = 1f
-) {
+internal fun rememberSkinTextures(account: UserAccount, forHome: Boolean): SkinTextures {
     val context = LocalContext.current
     // Naik revisi = jubah diganti di wardrobe atau login disegarkan: muat ulang dari server
     val capeRevision by SkinUtils.capeRevision.collectAsState()
@@ -660,6 +650,29 @@ internal fun AccountSkinPreview(
         }
     }
     val cape = capeState.value
+    return SkinTextures(skin, cape, slim)
+}
+
+/**
+ * Pratinjau skin 3D yang ringan: enam kotak (kepala, badan, dua tangan, dua kaki) digambar langsung
+ * dari berkas skin di Canvas, lengkap dengan lapisan luarnya. Diam saja (tanpa putar otomatis dan
+ * tanpa animasi), tetapi bisa diputar dengan menggeser ke kiri atau kanan. Tanpa WebView.
+ * Akun Microsoft yang belum punya berkas lokal mengunduh skinnya sekali dari mc-heads.net.
+ * Jubah ikut digambar di punggung (geser untuk melihatnya dari belakang). Akun Microsoft memakai jubah
+ * aktifnya di server Mojang, yaitu yang juga muncul di dalam game; akun lain memakai jubah lokalnya.
+ */
+@Composable
+internal fun AccountSkinPreview(
+    account: UserAccount,
+    modifier: Modifier = Modifier,
+    forHome: Boolean = false,
+    // Pengali ukuran figur (1 = muat pas di ruangnya). Kaki tetap di tempat; figur tumbuh ke atas dan samping.
+    scale: Float = 1f
+) {
+    val textures = rememberSkinTextures(account, forHome)
+    val skin = textures.skin
+    val cape = textures.cape
+    val slim = textures.slim
 
     // Sudut putar: dibaca hanya saat menggambar, jadi menggeser tidak memicu komposisi ulang.
     // Figur mulai agak miring (0.5 rad), supaya terlihat bervolume, dan diam di sana sampai digeser.

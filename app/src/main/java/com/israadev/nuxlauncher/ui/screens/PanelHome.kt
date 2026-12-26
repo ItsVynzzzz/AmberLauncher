@@ -48,11 +48,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -77,14 +82,14 @@ import androidx.compose.foundation.clickable as scrimClickable
 /*
  * Home gaya Panel: karakter (skin akun aktif) besar di kiri, kartu menu kaca Amber yang miring berperspektif dan
  * berjarak di kanan. Sisanya (Pengaturan, Tentang, status, akun) kecil di sudut supaya wallpaper tetap lega.
- * Tombolnya hanya yang sudah ada di Home Default. Tanpa animasi berjalan, supaya ringan.
+ * Tombolnya hanya yang sudah ada di Home Default. Satu-satunya yang bergerak sendiri adalah karakternya ([LivingSkin]).
  */
 
 private val CardShape = RoundedCornerShape(22.dp)
 private val TileShape = RoundedCornerShape(18.dp)
 
 /** Kemiringan kartu: sisi kiri menjauh. Titik tumpu dekat sudut kanan atas, jadi baris bawah paling terlihat miring. */
-private const val PANEL_TILT_DEG = -19f
+private const val PANEL_TILT_DEG = -11f
 
 /** Tinggi tumpukan kartu (PLAY 106 + jarak 14 + ubin 70 + jarak 14 + strip 46). */
 private const val CLUSTER_HEIGHT_DP = 250
@@ -117,11 +122,27 @@ internal fun PanelHome(
     var accountToDelete by remember { mutableStateOf<UserAccount?>(null) }
     BackHandler(enabled = accountMenuOpen) { accountMenuOpen = false }
 
-    BoxWithConstraints(modifier = modifier) {
+    // Posisi jari di mana pun di layar, supaya kepala karakter mengikutinya. Hanya mengamati: sentuhan tidak dimakan.
+    val finger = remember { mutableStateOf<Offset?>(null) }
+    var panelOrigin by remember { mutableStateOf(Offset.Zero) }
+
+    BoxWithConstraints(
+        modifier = modifier
+            .onGloballyPositioned { panelOrigin = it.positionInRoot() }
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val touch = event.changes.firstOrNull { it.pressed }
+                        finger.value = touch?.position?.plus(panelOrigin)
+                    }
+                }
+            }
+    ) {
         val usable = maxWidth - startInset - endInset
         val clusterWidth = (usable * 0.42f).coerceIn(280.dp, 360.dp)
         // Karena miring, lebar yang terlihat lebih kecil dari lebar tata letaknya
-        val stageWidth = usable - clusterWidth * 0.83f - 20.dp
+        val stageWidth = usable - clusterWidth * 0.9f - 20.dp
         // Skala UI besar membuat tinggi rancangan pendek: kartu diperkecil supaya tidak menabrak pil status
         val fit = ((maxHeight - 66.dp) / CLUSTER_HEIGHT_DP.dp).coerceIn(0.7f, 1f)
 
@@ -138,14 +159,16 @@ internal fun PanelHome(
                 )
         )
 
-        // Karakter: ukuran bawaan terpotong di bawah seperti layar karakter game; bila pengaturan ukurannya
-        // dikecilkan, figurnya utuh berdiri di bawah layar. Geser kiri-kanan untuk memutar.
+        // Karakter hidup, berdiri utuh; pengaturan ukuran figur Home (50-130%) memperbesar atau mengecilkannya.
+        // Ketuk, geser untuk memutar, dan kepalanya mengikuti jari.
         if (showSkin && account != null) {
-            val figureHeight = (maxHeight - 40.dp) * 1.25f * skinScale
-            val figureTop = maxOf(40.dp, maxHeight - 24.dp - figureHeight)
-            AccountSkinPreview(
+            val figureHeight = (maxHeight - 64.dp) * (0.5f + 0.5f * skinScale)
+            val figureTop = maxOf(8.dp, maxHeight - 24.dp - figureHeight)
+            LivingSkin(
                 account = account,
-                forHome = true,
+                finger = finger,
+                cheering = launching,
+                instanceKey = instance?.id,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(start = startInset, top = figureTop)
@@ -265,7 +288,7 @@ internal fun PanelHome(
                 .amberEnter(delayMs = 60, riseDp = 14.dp)
                 .graphicsLayer {
                     rotationY = PANEL_TILT_DEG
-                    cameraDistance = 9f * density
+                    cameraDistance = 10f * density
                     transformOrigin = TransformOrigin(1f, 0.15f)
                 },
             verticalArrangement = Arrangement.spacedBy(14.dp)

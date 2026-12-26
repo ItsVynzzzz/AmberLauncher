@@ -1,0 +1,25 @@
+# judul: Karakter interaktif di Home Panel
+[id]
++ Karakter di Home Panel sekarang hidup: bergerak sendiri saat diam, kepalanya mengikuti jari, dan bereaksi saat diketuk.
+~ Kartu menu Panel tidak semiring sebelumnya.
+[en]
++ The Panel home character is now alive: idle animations, its head follows your finger, and it reacts to taps.
+~ Panel menu cards are less tilted.
+[es]
++ El personaje del inicio Panel ahora tiene vida: se mueve solo, sigue tu dedo y reacciona a los toques.
+~ Las tarjetas están menos inclinadas.
+[fil]
++ Buhay na ang character sa Panel home: kusang gumagalaw, sinusundan ang daliri mo, at tumutugon sa tap.
+~ Mas hindi na nakatagilid ang mga card.
+[pt]
++ O personagem da Home Panel ganhou vida: se mexe sozinho, segue seu dedo e reage a toques.
+~ Os cartões estão menos inclinados.
+[th]
++ ตัวละครในหน้าหลัก Panel มีชีวิตแล้ว: ขยับเอง หันตามนิ้ว และตอบสนองเมื่อแตะ
+~ การ์ดเมนูเอียงน้อยลง
+[vi]
++ Nhân vật ở màn hình Panel đã sống động: tự cử động, nhìn theo ngón tay và phản ứng khi chạm.
+~ Thẻ menu bớt nghiêng.
+[zh]
++ Panel 主页的角色动起来了：待机动作、视线跟随手指、点击会有反应。
+~ 菜单卡片的倾斜角度减小了。

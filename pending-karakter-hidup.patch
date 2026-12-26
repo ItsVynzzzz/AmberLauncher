@@ -1,0 +1,941 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/skin/SkinActor.kt b/app/src/main/java/com/israadev/nuxlauncher/core/skin/SkinActor.kt
+new file mode 100644
+index 0000000..21004a7
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/skin/SkinActor.kt
+@@ -0,0 +1,283 @@
++package com.israadev.nuxlauncher.core.skin
++
++import kotlin.math.PI
++import kotlin.math.abs
++import kotlin.math.atan
++import kotlin.math.exp
++import kotlin.math.max
++import kotlin.math.min
++import kotlin.math.sin
++import kotlin.random.Random
++
++/** Gerakan karakter. [calm] = gerakan diam yang pelan; sisanya reaksi yang cepat. */
++enum class SkinMove(val seconds: Float, val calm: Boolean = false) {
++    WAVE(2.2f), CHEER(1.8f), NOD(1.0f), TILT(1.4f), SHAKE(1.2f), HOP(0.7f), SPIN(1.1f),
++    LOOK_AROUND(3.8f, true), LOOK_MENU(2.8f, true), LOOK_SKY(2.6f, true), STRETCH(3.0f, true),
++    SCRATCH(2.4f, true), MINE(2.0f)
++}
++
++enum class SkinTouch { HEAD, BODY, LEGS }
++
++/**
++ * Otak karakter: napas halus, gerakan acak saat diam, tertidur bila lama didiamkan, kepala mengikuti jari, reaksi
++ * saat disentuh, dan diputar dengan geseran. Murni hitungan; pemanggil memanggil [update] tiap frame lalu menggambar
++ * [pose]. [restYaw] = arah hadap bawaan.
++ */
++class SkinActor(private val restYaw: Float, private val random: Random = Random.Default) {
++    val pose = SkinPose().also { it.yaw = restYaw }
++
++    /** True selama tertidur; pemanggil boleh menurunkan jumlah frame. */
++    var sleeping = false
++        private set
++
++    private var time = 0f
++    private var move: SkinMove? = null
++    private var moveTime = 0f
++    private var nextIdle = 4f
++    private var lastIdle: SkinMove? = null
++    private var quiet = 0f
++
++    private var looking = false
++    private var lookX = 0f
++    private var lookY = 0f
++    private var lookHold = 0f
++
++    private var dragYaw = 0f
++    private var sinceDrag = 10f
++    private var turn = 0f
++
++    private var lastTap = -10f
++    private var wokeAt = -10f
++    private var streak = 0
++    private var headTaps = 0
++    private var bodyTaps = 0
++
++    fun play(next: SkinMove) {
++        sleeping = false
++        quiet = 0f
++        if (move == SkinMove.SPIN) return
++        move = next
++        moveTime = 0f
++    }
++
++    private fun wake() {
++        wokeAt = time
++        play(SkinMove.HOP)
++    }
++
++    fun tap(zone: SkinTouch) {
++        if (sleeping) {
++            wake()
++            return
++        }
++        if (time - wokeAt < 0.6f) return
++        streak = if (time - lastTap < 0.9f) streak + 1 else 1
++        lastTap = time
++        // Dicolek tiga kali beruntun: berputar
++        if (streak >= 3) {
++            streak = 0
++            play(SkinMove.SPIN)
++            return
++        }
++        play(
++            when (zone) {
++                SkinTouch.HEAD -> HEAD_MOVES[headTaps++ % HEAD_MOVES.size]
++                SkinTouch.BODY -> BODY_MOVES[bodyTaps++ % BODY_MOVES.size]
++                SkinTouch.LEGS -> SkinMove.HOP
++            }
++        )
++    }
++
++    /** Jari di layar, relatif terhadap tengah kepala, dalam satuan piksel skin ([dy] positif = di bawah). */
++    fun lookAt(dx: Float, dy: Float) {
++        if (sleeping) wake()
++        looking = true
++        quiet = 0f
++        lookX = dx
++        lookY = dy
++        lookHold = 0.9f
++    }
++
++    fun stopLooking() {
++        looking = false
++    }
++
++    fun drag(radians: Float) {
++        sleeping = false
++        quiet = 0f
++        dragYaw += radians
++        sinceDrag = 0f
++    }
++
++    /**
++     * Maju [dt] detik. [idle] = boleh bergerak sendiri (napas, gerakan acak, tidur). Mengembalikan false bila
++     * semuanya sudah diam, sehingga pemanggil boleh berhenti meminta frame.
++     */
++    fun update(dt: Float, idle: Boolean): Boolean {
++        time += dt
++        sinceDrag += dt
++        if (!looking && lookHold > 0f) lookHold -= dt
++        val follow = looking || lookHold > 0f
++
++        if (idle) {
++            quiet += dt
++            if (quiet > SLEEP_AFTER && move == null && !follow) sleeping = true
++            if (!sleeping && move == null && !follow && time >= nextIdle) {
++                var pick = IDLE_MOVES[random.nextInt(IDLE_MOVES.size)]
++                if (pick == lastIdle) pick = IDLE_MOVES[(IDLE_MOVES.indexOf(pick) + 1) % IDLE_MOVES.size]
++                lastIdle = pick
++                move = pick
++                moveTime = 0f
++            }
++        }
++
++        val t = SkinPose()
++        var turnTarget = 0f
++        var spin = 0f
++        var bob = 0f
++
++        if (sleeping) {
++            val slow = sin(time * 1.2f)
++            t.head.x = 0.42f + 0.05f * slow
++            t.head.z = 0.14f
++            t.torso.x = 0.07f
++            t.breathe = 0.22f * slow
++        } else if (idle) {
++            val breath = sin(time * 1.9f)
++            t.breathe = 0.16f * breath
++            t.rightArm.z = -(0.06f + 0.035f * breath)
++            t.leftArm.z = 0.06f + 0.035f * breath
++            t.rightArm.x = 0.04f * sin(time * 0.9f)
++            t.leftArm.x = -t.rightArm.x
++            t.head.x = 0.03f * sin(time * 1.9f - 0.8f)
++            t.torso.z = 0.014f * sin(time * 0.55f)
++            t.cape = 0.12f + 0.05f * breath
++        }
++
++        if (follow && !sleeping) {
++            val facing = restYaw + dragYaw
++            t.head.y = (atan(lookX / 22f) - facing).coerceIn(-0.95f, 0.95f)
++            t.head.x = atan(lookY / 30f).coerceIn(-0.45f, 0.45f)
++        }
++
++        val current = move
++        if (current != null) {
++            moveTime += dt
++            val s = moveTime
++            val p = (s / current.seconds).coerceIn(0f, 1f)
++            val arc = sin(PI.toFloat() * p)
++            fun ease(rise: Float, fall: Float) = max(0f, min(1f, min(s / rise, (current.seconds - s) / fall)))
++            val e = ease(0.22f, 0.3f)
++            when (current) {
++                SkinMove.WAVE -> {
++                    t.rightArm.z = (-2.4f + 0.42f * sin(s * 12f)) * e
++                    t.rightArm.x = -0.15f * e
++                    t.head.z = 0.11f * e
++                }
++                SkinMove.CHEER -> {
++                    t.rightArm.z = -2.5f * e
++                    t.leftArm.z = 2.5f * e
++                    t.head.x = -0.16f * e
++                    bob = 1.6f * abs(sin(s * 6.5f)) * e
++                }
++                SkinMove.NOD -> t.head.x = 0.45f * max(0f, sin(s * 12.5f))
++                SkinMove.TILT -> {
++                    t.head.z = -0.3f * e
++                    t.breathe += 0.25f * e
++                }
++                SkinMove.SHAKE -> t.head.y = 0.65f * sin(s * 13f) * e
++                SkinMove.HOP -> {
++                    bob = 3.2f * arc
++                    t.rightArm.z = -0.55f * arc
++                    t.leftArm.z = 0.55f * arc
++                    t.rightLeg.x = -0.18f * arc
++                    t.leftLeg.x = 0.18f * arc
++                }
++                SkinMove.SPIN -> {
++                    spin = 2f * PI.toFloat() * p * p * (3f - 2f * p)
++                    bob = 2.4f * arc
++                    t.rightArm.z = -0.8f * arc
++                    t.leftArm.z = 0.8f * arc
++                }
++                SkinMove.LOOK_AROUND -> if (!follow) {
++                    t.head.y = if (s < 1.6f) -0.75f else if (s < 3.1f) 0.55f else 0f
++                }
++                SkinMove.LOOK_MENU -> if (!follow) {
++                    t.head.y = 0.7f * ease(0.3f, 0.4f)
++                    turnTarget = 0.2f * ease(0.3f, 0.4f)
++                }
++                SkinMove.LOOK_SKY -> if (!follow) {
++                    t.head.x = -0.42f * ease(0.4f, 0.5f)
++                    t.head.z = 0.08f
++                }
++                SkinMove.STRETCH -> {
++                    val slow = ease(0.8f, 0.7f)
++                    t.rightArm.z = -2.65f * slow
++                    t.leftArm.z = 2.65f * slow
++                    t.torso.x = -0.13f * slow
++                    t.head.x = -0.24f * slow
++                }
++                SkinMove.SCRATCH -> {
++                    val slow = ease(0.4f, 0.4f)
++                    t.rightArm.z = -2.45f * slow
++                    t.rightArm.x = (-0.4f + 0.14f * sin(s * 19f)) * slow
++                    t.head.z = -0.15f * slow
++                    t.head.x = 0.1f * slow
++                }
++                SkinMove.MINE -> {
++                    t.rightArm.x = (-1.05f - 0.6f * sin(s * 12f)) * e
++                    t.head.x = 0.18f * e
++                    turnTarget = -0.18f * e
++                }
++            }
++            if (moveTime >= current.seconds) {
++                move = null
++                nextIdle = time + 3f + random.nextFloat() * 3.5f
++            }
++        }
++
++        // Semua sendi mengejar sasarannya, jadi pergantian gerakan selalu mulus
++        val rate = if (current == null || current.calm) 7f else 18f
++        val k = 1f - exp(-dt * rate)
++        var rest = 0f
++        fun chase(from: SkinAngles, to: SkinAngles) {
++            rest = max(rest, max(abs(to.x - from.x), max(abs(to.y - from.y), abs(to.z - from.z))))
++            from.x += (to.x - from.x) * k
++            from.y += (to.y - from.y) * k
++            from.z += (to.z - from.z) * k
++        }
++        chase(pose.head, t.head)
++        chase(pose.torso, t.torso)
++        chase(pose.rightArm, t.rightArm)
++        chase(pose.leftArm, t.leftArm)
++        chase(pose.rightLeg, t.rightLeg)
++        chase(pose.leftLeg, t.leftLeg)
++        pose.breathe += (t.breathe - pose.breathe) * k
++        pose.cape += (t.cape + bob * 0.12f + abs(spin % 6.28f) * 0.05f - pose.cape) * k
++        turn += (turnTarget - turn) * k
++
++        // Sesudah diputar jari, kembali menghadap depan dengan pelan (lewat arah terdekat)
++        if (sinceDrag > 2.5f && dragYaw != 0f) {
++            val full = 2f * PI.toFloat()
++            var off = dragYaw % full
++            if (off > PI) off -= full
++            if (off < -PI) off += full
++            off *= exp(-dt * 3f)
++            dragYaw = if (abs(off) < 0.005f) 0f else off
++        }
++        pose.yaw = restYaw + dragYaw + turn + spin
++        pose.bob = bob
++
++        return move != null || follow || dragYaw != 0f || rest > 0.01f
++    }
++
++    private companion object {
++        const val SLEEP_AFTER = 45f
++        val HEAD_MOVES = listOf(SkinMove.TILT, SkinMove.SHAKE, SkinMove.NOD)
++        val BODY_MOVES = listOf(SkinMove.WAVE, SkinMove.CHEER, SkinMove.MINE)
++        val IDLE_MOVES = listOf(
++            SkinMove.LOOK_AROUND, SkinMove.LOOK_MENU, SkinMove.LOOK_SKY, SkinMove.STRETCH,
++            SkinMove.SCRATCH, SkinMove.WAVE, SkinMove.MINE
++        )
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/skin/SkinRig.kt b/app/src/main/java/com/israadev/nuxlauncher/core/skin/SkinRig.kt
+new file mode 100644
+index 0000000..4b99ed9
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/skin/SkinRig.kt
+@@ -0,0 +1,197 @@
++package com.israadev.nuxlauncher.core.skin
++
++import kotlin.math.cos
++import kotlin.math.max
++import kotlin.math.min
++import kotlin.math.sin
++import kotlin.math.sqrt
++
++/*
++ * Kerangka model skin bersendi untuk karakter di Home Panel. Murni hitungan (tanpa Android), sehingga satu frame hanya
++ * berupa daftar sisi kotak (jajar genjang) yang tinggal digambar di Canvas. Satuannya piksel skin: x ke kanan penonton,
++ * y ke atas dari telapak kaki, z ke arah penonton. Sudut dalam radian.
++ */
++
++/** Putaran satu sendi: x = angguk/ayun depan-belakang, y = menoleh, z = miring/angkat ke samping. */
++class SkinAngles(var x: Float = 0f, var y: Float = 0f, var z: Float = 0f)
++
++class SkinPose {
++    var yaw = 0f
++    var bob = 0f
++    var breathe = 0f
++    var cape = 0.12f
++    val head = SkinAngles()
++    val torso = SkinAngles()
++    val rightArm = SkinAngles()
++    val leftArm = SkinAngles()
++    val rightLeg = SkinAngles()
++    val leftLeg = SkinAngles()
++}
++
++/** Satu sisi siap gambar: petak sumber (satuan tekstur 64) dan jajar genjang tujuan (kiri atas + vektor kanan + bawah). */
++class SkinQuad(
++    val u: Int, val v: Int, val w: Int, val h: Int,
++    val x: Float, val y: Float,
++    val ux: Float, val uy: Float,
++    val vx: Float, val vy: Float,
++    val shade: Float,
++    val cape: Boolean
++)
++
++object SkinRig {
++    private const val HIP = 12f
++    private const val CAMERA_PITCH = 0.04f
++    private const val CAMERA_PIVOT = 16f
++
++    private class Part(
++        val pivotX: Float, val pivotY: Float, val pivotZ: Float,
++        val x0: Float, val x1: Float, val y0: Float, val y1: Float, val z0: Float, val z1: Float,
++        val w: Int, val h: Int, val d: Int,
++        val u: Int, val v: Int,
++        val overlayU: Int, val overlayV: Int, val grow: Float,
++        val rot: SkinAngles,
++        val upper: Boolean,
++        val mirror: Boolean = false,
++        val cape: Boolean = false
++    )
++
++    /** Putar [p] di tempat: x dulu, lalu z, lalu y. */
++    private fun rotate(p: FloatArray, a: SkinAngles) {
++        val y1 = p[1] * cos(a.x) - p[2] * sin(a.x)
++        val z1 = p[1] * sin(a.x) + p[2] * cos(a.x)
++        val x2 = p[0] * cos(a.z) - y1 * sin(a.z)
++        val y2 = p[0] * sin(a.z) + y1 * cos(a.z)
++        p[0] = x2 * cos(a.y) + z1 * sin(a.y)
++        p[1] = y2
++        p[2] = -x2 * sin(a.y) + z1 * cos(a.y)
++    }
++
++    /** Titik lokal sebuah bagian ke ruang kamera. */
++    private fun place(part: Part, pose: SkinPose, x: Float, y: Float, z: Float): FloatArray {
++        val p = floatArrayOf(x, y, z)
++        rotate(p, part.rot)
++        p[0] += part.pivotX
++        p[1] += part.pivotY
++        p[2] += part.pivotZ
++        if (part.upper) {
++            p[1] -= HIP
++            rotate(p, pose.torso)
++            p[1] += HIP + pose.breathe
++        }
++        p[1] += pose.bob
++        val yx = p[0] * cos(pose.yaw) + p[2] * sin(pose.yaw)
++        val yz = -p[0] * sin(pose.yaw) + p[2] * cos(pose.yaw)
++        val height = p[1] - CAMERA_PIVOT
++        p[0] = yx
++        p[1] = CAMERA_PIVOT + height * cos(CAMERA_PITCH) - yz * sin(CAMERA_PITCH)
++        p[2] = height * sin(CAMERA_PITCH) + yz * cos(CAMERA_PITCH)
++        return p
++    }
++
++    private fun parts(pose: SkinPose, slim: Boolean, legacy: Boolean, hasCape: Boolean): List<Part> {
++        val arm = if (slim) 3 else 4
++        val list = ArrayList<Part>(7)
++        if (hasCape) {
++            list += Part(
++                0f, 24f, -2f, -5f, 5f, -16f, 0f, -1f, 0f, 10, 16, 1, 0, 0, 0, 0, 0f,
++                SkinAngles(x = pose.cape), upper = true, cape = true
++            )
++        }
++        // kaki kanan dan kiri (kanan/kiri milik karakter, jadi kanan = sisi kiri penonton)
++        list += Part(
++            -2f, 12f, 0f, -2f, 2f, -12f, 0f, -2f, 2f, 4, 12, 4, 0, 16, 0, 32, if (legacy) 0f else 0.25f,
++            pose.rightLeg, upper = false
++        )
++        list += Part(
++            2f, 12f, 0f, -2f, 2f, -12f, 0f, -2f, 2f, 4, 12, 4,
++            if (legacy) 0 else 16, if (legacy) 16 else 48, 0, 48, if (legacy) 0f else 0.25f,
++            pose.leftLeg, upper = false, mirror = legacy
++        )
++        list += Part(
++            0f, 12f, 0f, -4f, 4f, 0f, 12f, -2f, 2f, 8, 12, 4, 16, 16, 16, 32, if (legacy) 0f else 0.25f,
++            SkinAngles(), upper = true
++        )
++        list += Part(
++            -5f, 22f, 0f, 1f - arm, 1f, -10f, 2f, -2f, 2f, arm, 12, 4, 40, 16, 40, 32, if (legacy) 0f else 0.25f,
++            pose.rightArm, upper = true
++        )
++        list += Part(
++            5f, 22f, 0f, -1f, arm - 1f, -10f, 2f, -2f, 2f, arm, 12, 4,
++            if (legacy) 40 else 32, if (legacy) 16 else 48, 48, 48, if (legacy) 0f else 0.25f,
++            pose.leftArm, upper = true, mirror = legacy
++        )
++        list += Part(
++            0f, 24f, 0f, -4f, 4f, 0f, 8f, -4f, 4f, 8, 8, 8, 0, 0, 32, 0, 0.5f,
++            pose.head, upper = true
++        )
++        return list
++    }
++
++    /** Semua sisi yang menghadap kamera, urut dari yang terjauh. */
++    fun build(pose: SkinPose, slim: Boolean, legacy: Boolean, hasCape: Boolean): List<SkinQuad> {
++        val out = ArrayList<SkinQuad>(48)
++        val sorted = parts(pose, slim, legacy, hasCape).sortedBy {
++            place(it, pose, (it.x0 + it.x1) / 2f, (it.y0 + it.y1) / 2f, (it.z0 + it.z1) / 2f)[2]
++        }
++        for (part in sorted) {
++            box(out, part, pose, part.u, part.v, 0f)
++            if (part.grow > 0f) box(out, part, pose, part.overlayU, part.overlayV, part.grow)
++        }
++        return out
++    }
++
++    private fun box(out: MutableList<SkinQuad>, part: Part, pose: SkinPose, u: Int, v: Int, e: Float) {
++        val x0 = part.x0 - e
++        val x1 = part.x1 + e
++        val y0 = part.y0 - e
++        val y1 = part.y1 + e
++        val z0 = part.z0 - e
++        val z1 = part.z1 + e
++        val w = part.w
++        val h = part.h
++        val d = part.d
++
++        // Sudut kiri atas, kanan atas, dan kiri bawah sebuah sisi, dilihat dari luar
++        fun face(su: Int, sv: Int, sw: Int, sh: Int, tl: FloatArray, tr: FloatArray, bl: FloatArray) {
++            val a = place(part, pose, tl[0], tl[1], tl[2])
++            val b = place(part, pose, tr[0], tr[1], tr[2])
++            val c = place(part, pose, bl[0], bl[1], bl[2])
++            var ux = b[0] - a[0]
++            var uy = b[1] - a[1]
++            val uz = b[2] - a[2]
++            val vx = c[0] - a[0]
++            val vy = c[1] - a[1]
++            val vz = c[2] - a[2]
++            // normal keluar = v × u
++            val nx = vy * uz - vz * uy
++            val ny = vz * ux - vx * uz
++            val nz = vx * uy - vy * ux
++            if (nz <= 0.01f) return
++            val length = sqrt(nx * nx + ny * ny + nz * nz)
++            val shade = min(1f, 0.72f + 0.28f * (nz / length) + 0.08f * max(0f, ny / length))
++            var x = a[0]
++            var y = a[1]
++            if (part.mirror) {
++                x = b[0]
++                y = b[1]
++                ux = -ux
++                uy = -uy
++            }
++            out += SkinQuad(su, sv, sw, sh, x, y, ux, uy, vx, vy, shade, part.cape)
++        }
++
++        // Jubah dipasang terbalik: sisi "depan" teksturnya menghadap ke belakang
++        val frontU = if (part.cape) u + d + w + d else u + d
++        val backU = if (part.cape) u + d else u + d + w + d
++        // Anggota badan cermin (skin lama 64x32): sisi samping ditukar
++        val leftSide = if (part.mirror) u + d + w else u
++        val rightSide = if (part.mirror) u else u + d + w
++
++        face(frontU, v + d, w, h, floatArrayOf(x0, y1, z1), floatArrayOf(x1, y1, z1), floatArrayOf(x0, y0, z1))
++        face(backU, v + d, w, h, floatArrayOf(x1, y1, z0), floatArrayOf(x0, y1, z0), floatArrayOf(x1, y0, z0))
++        face(leftSide, v + d, d, h, floatArrayOf(x0, y1, z0), floatArrayOf(x0, y1, z1), floatArrayOf(x0, y0, z0))
++        face(rightSide, v + d, d, h, floatArrayOf(x1, y1, z1), floatArrayOf(x1, y1, z0), floatArrayOf(x1, y0, z1))
++        face(u + d, v, w, d, floatArrayOf(x0, y1, z0), floatArrayOf(x1, y1, z0), floatArrayOf(x0, y1, z1))
++        face(u + d + w, v, w, d, floatArrayOf(x0, y0, z1), floatArrayOf(x1, y0, z1), floatArrayOf(x0, y0, z0))
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt
+index fbaf9de..a53c229 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt
+@@ -567,22 +567,12 @@ private suspend fun loadPreviewSkin(
+     PreviewSkin(loaded ?: if (forHome) steveBitmap(context) else null, slim, retry)
+ }
+ 
+-/**
+- * Pratinjau skin 3D yang ringan: enam kotak (kepala, badan, dua tangan, dua kaki) digambar langsung
+- * dari berkas skin di Canvas, lengkap dengan lapisan luarnya. Diam saja (tanpa putar otomatis dan
+- * tanpa animasi), tetapi bisa diputar dengan menggeser ke kiri atau kanan. Tanpa WebView.
+- * Akun Microsoft yang belum punya berkas lokal mengunduh skinnya sekali dari mc-heads.net.
+- * Jubah ikut digambar di punggung (geser untuk melihatnya dari belakang). Akun Microsoft memakai jubah
+- * aktifnya di server Mojang, yaitu yang juga muncul di dalam game; akun lain memakai jubah lokalnya.
+- */
++/** Skin dan jubah sebuah akun yang sudah siap digambar ([skin] null selama belum terbaca). */
++internal class SkinTextures(val skin: ImageBitmap?, val cape: ImageBitmap?, val slim: Boolean)
++
++/** Memuat skin dan jubah akun; dipakai pratinjau diam dan karakter hidup di Home Panel. */
+ @Composable
+-internal fun AccountSkinPreview(
+-    account: UserAccount,
+-    modifier: Modifier = Modifier,
+-    forHome: Boolean = false,
+-    // Pengali ukuran figur (1 = muat pas di ruangnya). Kaki tetap di tempat; figur tumbuh ke atas dan samping.
+-    scale: Float = 1f
+-) {
++internal fun rememberSkinTextures(account: UserAccount, forHome: Boolean): SkinTextures {
+     val context = LocalContext.current
+     // Naik revisi = jubah diganti di wardrobe atau login disegarkan: muat ulang dari server
+     val capeRevision by SkinUtils.capeRevision.collectAsState()
+@@ -660,6 +650,29 @@ internal fun AccountSkinPreview(
+         }
+     }
+     val cape = capeState.value
++    return SkinTextures(skin, cape, slim)
++}
++
++/**
++ * Pratinjau skin 3D yang ringan: enam kotak (kepala, badan, dua tangan, dua kaki) digambar langsung
++ * dari berkas skin di Canvas, lengkap dengan lapisan luarnya. Diam saja (tanpa putar otomatis dan
++ * tanpa animasi), tetapi bisa diputar dengan menggeser ke kiri atau kanan. Tanpa WebView.
++ * Akun Microsoft yang belum punya berkas lokal mengunduh skinnya sekali dari mc-heads.net.
++ * Jubah ikut digambar di punggung (geser untuk melihatnya dari belakang). Akun Microsoft memakai jubah
++ * aktifnya di server Mojang, yaitu yang juga muncul di dalam game; akun lain memakai jubah lokalnya.
++ */
++@Composable
++internal fun AccountSkinPreview(
++    account: UserAccount,
++    modifier: Modifier = Modifier,
++    forHome: Boolean = false,
++    // Pengali ukuran figur (1 = muat pas di ruangnya). Kaki tetap di tempat; figur tumbuh ke atas dan samping.
++    scale: Float = 1f
++) {
++    val textures = rememberSkinTextures(account, forHome)
++    val skin = textures.skin
++    val cape = textures.cape
++    val slim = textures.slim
+ 
+     // Sudut putar: dibaca hanya saat menggambar, jadi menggeser tidak memicu komposisi ulang.
+     // Figur mulai agak miring (0.5 rad), supaya terlihat bervolume, dan diam di sana sampai digeser.
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/LivingSkin.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/LivingSkin.kt
+new file mode 100644
+index 0000000..916211e
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/LivingSkin.kt
+@@ -0,0 +1,249 @@
++package com.israadev.nuxlauncher.ui.screens
++
++import android.graphics.Bitmap
++import android.graphics.LightingColorFilter
++import android.graphics.Matrix
++import android.graphics.Paint
++import android.graphics.Rect
++import android.graphics.RectF
++import android.os.SystemClock
++import androidx.compose.foundation.Canvas
++import androidx.compose.foundation.gestures.detectHorizontalDragGestures
++import androidx.compose.foundation.gestures.detectTapGestures
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.padding
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.LaunchedEffect
++import androidx.compose.runtime.State
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableIntStateOf
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.setValue
++import androidx.compose.runtime.snapshotFlow
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.geometry.Size
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.graphics.asAndroidBitmap
++import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
++import androidx.compose.ui.graphics.graphicsLayer
++import androidx.compose.ui.graphics.nativeCanvas
++import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.layout.onGloballyPositioned
++import androidx.compose.ui.layout.positionInRoot
++import androidx.compose.ui.unit.IntSize
++import androidx.compose.ui.unit.dp
++import com.israadev.nuxlauncher.core.models.UserAccount
++import com.israadev.nuxlauncher.core.skin.SkinActor
++import com.israadev.nuxlauncher.core.skin.SkinMove
++import com.israadev.nuxlauncher.core.skin.SkinQuad
++import com.israadev.nuxlauncher.core.skin.SkinRig
++import com.israadev.nuxlauncher.core.skin.SkinTouch
++import com.israadev.nuxlauncher.ui.components.LocalAmberMotion
++import com.israadev.nuxlauncher.ui.components.rememberIsResumed
++import kotlinx.coroutines.channels.Channel
++import kotlinx.coroutines.delay
++import kotlin.math.abs
++import kotlin.math.hypot
++import kotlin.math.max
++import kotlin.math.roundToInt
++
++/** Letak figur di kanvas: piksel layar per piksel skin, tengah, garis tanah, dan tinggi kepala. */
++private class Stage(width: Float, height: Float) {
++    val unit = minOf(width / 17.2f, height / 33.2f)
++    val centerX = width / 2f
++    val ground = (height + 32f * unit) / 2f
++    val headY = ground - 28f * unit
++}
++
++/**
++ * Karakter hidup di Home Panel: skin akun aktif yang bergerak sendiri ([SkinActor]), digambar langsung di Canvas.
++ * Ketuk kepala, badan, atau kaki untuk reaksi (tiga ketukan cepat = berputar), geser untuk memutar, dan kepalanya
++ * mengikuti [finger] (posisi jari di root). Bersorak saat [cheering], mengangguk saat [instanceKey] berganti.
++ * Hemat daya: 30 fps hanya menggambar ulang lapisan ini, berhenti saat aplikasi di belakang, dan tidak bergerak
++ * sendiri bila gerak antarmuka dimatikan atau Penghemat Baterai menyala.
++ */
++@Composable
++internal fun LivingSkin(
++    account: UserAccount,
++    finger: State<Offset?>,
++    cheering: Boolean,
++    instanceKey: String?,
++    modifier: Modifier = Modifier
++) {
++    val textures = rememberSkinTextures(account, forHome = true)
++    val skin = textures.skin
++    if (skin == null) {
++        Box(modifier = modifier)
++        return
++    }
++
++    val motion = LocalAmberMotion.current
++    val resumed = rememberIsResumed()
++    val actor = remember(account.id) { SkinActor(restYaw = 0.12f) }
++    val pokes = remember(actor) { Channel<Unit>(Channel.CONFLATED) }
++    // Dibaca hanya saat menggambar: tiap frame cukup gambar ulang, tanpa komposisi ulang
++    val frame = remember { mutableIntStateOf(0) }
++    var position by remember { mutableStateOf(Offset.Zero) }
++    var canvasSize by remember { mutableStateOf(IntSize.Zero) }
++    var shownInstance by remember(actor) { mutableStateOf(instanceKey) }
++
++    LaunchedEffect(actor, motion, resumed) {
++        if (!resumed) return@LaunchedEffect
++        var last = SystemClock.uptimeMillis()
++        var busy = true
++        while (true) {
++            // Tanpa gerak diam, tunggu sentuhan berikutnya begitu reaksinya selesai
++            if (!motion && !busy) {
++                pokes.receive()
++                last = SystemClock.uptimeMillis()
++            }
++            delay(if (actor.sleeping) 90L else 33L)
++            val now = SystemClock.uptimeMillis()
++            busy = actor.update(((now - last) / 1000f).coerceAtMost(0.1f), idle = motion)
++            last = now
++            frame.intValue++
++        }
++    }
++
++    // Menyapa saat Home tampil
++    LaunchedEffect(actor) {
++        if (motion) {
++            delay(600L)
++            actor.play(SkinMove.WAVE)
++            pokes.trySend(Unit)
++        }
++    }
++    LaunchedEffect(actor, cheering) {
++        if (cheering) {
++            actor.play(SkinMove.CHEER)
++            pokes.trySend(Unit)
++        }
++    }
++    LaunchedEffect(actor, instanceKey) {
++        if (instanceKey != shownInstance) {
++            shownInstance = instanceKey
++            actor.play(SkinMove.NOD)
++            pokes.trySend(Unit)
++        }
++    }
++    LaunchedEffect(actor) {
++        snapshotFlow { finger.value }.collect { point ->
++            val stage = Stage(canvasSize.width.toFloat(), canvasSize.height.toFloat())
++            if (point != null && stage.unit > 0f) {
++                actor.lookAt(
++                    (point.x - position.x - stage.centerX) / stage.unit,
++                    (point.y - position.y - stage.headY) / stage.unit
++                )
++            } else {
++                actor.stopLooking()
++            }
++            pokes.trySend(Unit)
++        }
++    }
++
++    val bitmap = remember(skin) { skin.asAndroidBitmap() }
++    val cape = remember(textures.cape) { textures.cape?.asAndroidBitmap() }
++    val painter = remember { QuadPainter() }
++
++    Canvas(
++        modifier = modifier
++            .padding(vertical = 6.dp)
++            .onGloballyPositioned {
++                position = it.positionInRoot()
++                canvasSize = it.size
++            }
++            .pointerInput(actor) {
++                detectTapGestures(onTap = { at ->
++                    val stage = Stage(size.width.toFloat(), size.height.toFloat())
++                    val x = (at.x - stage.centerX) / stage.unit
++                    val y = (stage.ground - at.y) / stage.unit
++                    // Ketukan di ruang kosong sekitar figur diabaikan
++                    if (abs(x) <= 10f && y in 0f..35f) {
++                        actor.tap(
++                            when {
++                                y >= 24f -> SkinTouch.HEAD
++                                y >= 12f -> SkinTouch.BODY
++                                else -> SkinTouch.LEGS
++                            }
++                        )
++                        pokes.trySend(Unit)
++                    }
++                })
++            }
++            .pointerInput(actor) {
++                detectHorizontalDragGestures { _, dragX ->
++                    actor.drag(dragX * 0.012f)
++                    pokes.trySend(Unit)
++                }
++            }
++            .graphicsLayer()
++    ) {
++        // Membaca penghitung frame di sini membuat kanvas digambar ulang tiap frame
++        if (frame.intValue < 0) return@Canvas
++        val stage = Stage(size.width, size.height)
++        if (stage.unit <= 0f) return@Canvas
++        val pose = actor.pose
++
++        // Bayangan di bawah kaki, mengecil saat melompat
++        val half = 6f * stage.unit * (1f - pose.bob * 0.06f)
++        drawOval(
++            color = Color.Black.copy(alpha = 0.32f),
++            topLeft = Offset(stage.centerX - half, stage.ground - stage.unit * 0.3f),
++            size = Size(half * 2f, stage.unit * 1.3f)
++        )
++
++        val legacy = bitmap.height * 2 <= bitmap.width
++        val quads = SkinRig.build(pose, textures.slim, legacy, cape != null)
++        drawIntoCanvas { painter.draw(it.nativeCanvas, bitmap, cape, quads, stage) }
++    }
++}
++
++/** Menggambar tiap sisi dengan matriks afin; objek gambarnya dipakai ulang antar frame. */
++private class QuadPainter {
++    private val matrix = Matrix()
++    private val values = FloatArray(9).also { it[8] = 1f }
++    private val source = Rect()
++    private val target = RectF()
++    private val shades = arrayOfNulls<LightingColorFilter>(33)
++    private val paint = Paint().apply {
++        isFilterBitmap = false
++        isAntiAlias = false
++    }
++
++    fun draw(canvas: android.graphics.Canvas, skin: Bitmap, cape: Bitmap?, quads: List<SkinQuad>, stage: Stage) {
++        for (q in quads) {
++            val image = if (q.cape) cape ?: continue else skin
++            // Tekstur HD diskalakan; 22x17 adalah format jubah lama
++            val scale = (if (q.cape && image.width < 64) image.width / 22 else image.width / 64).coerceAtLeast(1)
++            source.set(q.u * scale, q.v * scale, (q.u + q.w) * scale, (q.v + q.h) * scale)
++            if (source.right > image.width || source.bottom > image.height) continue
++
++            val width = source.width().toFloat()
++            val height = source.height().toFloat()
++            values[0] = q.ux * stage.unit / width
++            values[1] = q.vx * stage.unit / height
++            values[2] = stage.centerX + q.x * stage.unit
++            values[3] = -q.uy * stage.unit / width
++            values[4] = -q.vy * stage.unit / height
++            values[5] = stage.ground - q.y * stage.unit
++            matrix.setValues(values)
++
++            // Dilebihkan sedikit supaya tidak muncul garis celah di antara sisi
++            val bleedX = width * 0.6f / max(1f, hypot(q.ux, q.uy) * stage.unit)
++            val bleedY = height * 0.6f / max(1f, hypot(q.vx, q.vy) * stage.unit)
++            target.set(0f, 0f, width + bleedX, height + bleedY)
++
++            val level = (q.shade * 32f).roundToInt().coerceIn(0, 32)
++            paint.colorFilter = shades[level] ?: LightingColorFilter(
++                android.graphics.Color.rgb(level * 255 / 32, level * 255 / 32, level * 255 / 32), 0
++            ).also { shades[level] = it }
++
++            val saved = canvas.save()
++            canvas.concat(matrix)
++            canvas.drawBitmap(image, source, target, paint)
++            canvas.restoreToCount(saved)
++        }
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
+index a338cd6..8df441c 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
+@@ -48,11 +48,16 @@ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.alpha
+ import androidx.compose.ui.draw.clip
++import androidx.compose.ui.geometry.Offset
+ import androidx.compose.ui.graphics.Brush
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.TransformOrigin
+ import androidx.compose.ui.graphics.graphicsLayer
+ import androidx.compose.ui.graphics.vector.ImageVector
++import androidx.compose.ui.input.pointer.PointerEventPass
++import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.layout.onGloballyPositioned
++import androidx.compose.ui.layout.positionInRoot
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.style.TextOverflow
+@@ -77,14 +82,14 @@ import androidx.compose.foundation.clickable as scrimClickable
+ /*
+  * Home gaya Panel: karakter (skin akun aktif) besar di kiri, kartu menu kaca Amber yang miring berperspektif dan
+  * berjarak di kanan. Sisanya (Pengaturan, Tentang, status, akun) kecil di sudut supaya wallpaper tetap lega.
+- * Tombolnya hanya yang sudah ada di Home Default. Tanpa animasi berjalan, supaya ringan.
++ * Tombolnya hanya yang sudah ada di Home Default. Satu-satunya yang bergerak sendiri adalah karakternya ([LivingSkin]).
+  */
+ 
+ private val CardShape = RoundedCornerShape(22.dp)
+ private val TileShape = RoundedCornerShape(18.dp)
+ 
+ /** Kemiringan kartu: sisi kiri menjauh. Titik tumpu dekat sudut kanan atas, jadi baris bawah paling terlihat miring. */
+-private const val PANEL_TILT_DEG = -19f
++private const val PANEL_TILT_DEG = -11f
+ 
+ /** Tinggi tumpukan kartu (PLAY 106 + jarak 14 + ubin 70 + jarak 14 + strip 46). */
+ private const val CLUSTER_HEIGHT_DP = 250
+@@ -117,11 +122,27 @@ internal fun PanelHome(
+     var accountToDelete by remember { mutableStateOf<UserAccount?>(null) }
+     BackHandler(enabled = accountMenuOpen) { accountMenuOpen = false }
+ 
+-    BoxWithConstraints(modifier = modifier) {
++    // Posisi jari di mana pun di layar, supaya kepala karakter mengikutinya. Hanya mengamati: sentuhan tidak dimakan.
++    val finger = remember { mutableStateOf<Offset?>(null) }
++    var panelOrigin by remember { mutableStateOf(Offset.Zero) }
++
++    BoxWithConstraints(
++        modifier = modifier
++            .onGloballyPositioned { panelOrigin = it.positionInRoot() }
++            .pointerInput(Unit) {
++                awaitPointerEventScope {
++                    while (true) {
++                        val event = awaitPointerEvent(PointerEventPass.Initial)
++                        val touch = event.changes.firstOrNull { it.pressed }
++                        finger.value = touch?.position?.plus(panelOrigin)
++                    }
++                }
++            }
++    ) {
+         val usable = maxWidth - startInset - endInset
+         val clusterWidth = (usable * 0.42f).coerceIn(280.dp, 360.dp)
+         // Karena miring, lebar yang terlihat lebih kecil dari lebar tata letaknya
+-        val stageWidth = usable - clusterWidth * 0.83f - 20.dp
++        val stageWidth = usable - clusterWidth * 0.9f - 20.dp
+         // Skala UI besar membuat tinggi rancangan pendek: kartu diperkecil supaya tidak menabrak pil status
+         val fit = ((maxHeight - 66.dp) / CLUSTER_HEIGHT_DP.dp).coerceIn(0.7f, 1f)
+ 
+@@ -138,14 +159,16 @@ internal fun PanelHome(
+                 )
+         )
+ 
+-        // Karakter: ukuran bawaan terpotong di bawah seperti layar karakter game; bila pengaturan ukurannya
+-        // dikecilkan, figurnya utuh berdiri di bawah layar. Geser kiri-kanan untuk memutar.
++        // Karakter hidup, berdiri utuh; pengaturan ukuran figur Home (50-130%) memperbesar atau mengecilkannya.
++        // Ketuk, geser untuk memutar, dan kepalanya mengikuti jari.
+         if (showSkin && account != null) {
+-            val figureHeight = (maxHeight - 40.dp) * 1.25f * skinScale
+-            val figureTop = maxOf(40.dp, maxHeight - 24.dp - figureHeight)
+-            AccountSkinPreview(
++            val figureHeight = (maxHeight - 64.dp) * (0.5f + 0.5f * skinScale)
++            val figureTop = maxOf(8.dp, maxHeight - 24.dp - figureHeight)
++            LivingSkin(
+                 account = account,
+-                forHome = true,
++                finger = finger,
++                cheering = launching,
++                instanceKey = instance?.id,
+                 modifier = Modifier
+                     .align(Alignment.TopStart)
+                     .padding(start = startInset, top = figureTop)
+@@ -265,7 +288,7 @@ internal fun PanelHome(
+                 .amberEnter(delayMs = 60, riseDp = 14.dp)
+                 .graphicsLayer {
+                     rotationY = PANEL_TILT_DEG
+-                    cameraDistance = 9f * density
++                    cameraDistance = 10f * density
+                     transformOrigin = TransformOrigin(1f, 0.15f)
+                 },
+             verticalArrangement = Arrangement.spacedBy(14.dp)
+diff --git a/changelog/entries/20261227-karakter-hidup.txt b/changelog/entries/20261227-karakter-hidup.txt
+new file mode 100644
+index 0000000..7182073
+--- /dev/null
++++ b/changelog/entries/20261227-karakter-hidup.txt
+@@ -0,0 +1,25 @@
++# judul: Karakter interaktif di Home Panel
++[id]
+++ Karakter di Home Panel sekarang hidup: bergerak sendiri saat diam, kepalanya mengikuti jari, dan bereaksi saat diketuk.
++~ Kartu menu Panel tidak semiring sebelumnya.
++[en]
+++ The Panel home character is now alive: idle animations, its head follows your finger, and it reacts to taps.
++~ Panel menu cards are less tilted.
++[es]
+++ El personaje del inicio Panel ahora tiene vida: se mueve solo, sigue tu dedo y reacciona a los toques.
++~ Las tarjetas están menos inclinadas.
++[fil]
+++ Buhay na ang character sa Panel home: kusang gumagalaw, sinusundan ang daliri mo, at tumutugon sa tap.
++~ Mas hindi na nakatagilid ang mga card.
++[pt]
+++ O personagem da Home Panel ganhou vida: se mexe sozinho, segue seu dedo e reage a toques.
++~ Os cartões estão menos inclinados.
++[th]
+++ ตัวละครในหน้าหลัก Panel มีชีวิตแล้ว: ขยับเอง หันตามนิ้ว และตอบสนองเมื่อแตะ
++~ การ์ดเมนูเอียงน้อยลง
++[vi]
+++ Nhân vật ở màn hình Panel đã sống động: tự cử động, nhìn theo ngón tay và phản ứng khi chạm.
++~ Thẻ menu bớt nghiêng.
++[zh]
+++ Panel 主页的角色动起来了：待机动作、视线跟随手指、点击会有反应。
++~ 菜单卡片的倾斜角度减小了。
+# FIN part=1/1 files=6

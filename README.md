@@ -53,7 +53,7 @@ Pembaruan berikutnya bisa dipasang langsung dari dalam launcher (**Pengaturan > 
 - **Banyak instance terpisah**, masing-masing dengan versi, mod, dan pengaturan sendiri.
 - **Vanilla, Fabric (termasuk Legacy Fabric untuk Minecraft 1.7.10 sampai 1.13.2), Forge (1.7.10+), dan NeoForge (1.20.2+)**. Pencarian mod dan modpack otomatis disesuaikan dengan loader instance. Forge 1.12.2 ke bawah dan Legacy Fabric masih tahap uji.
 - **Java bawaan**: Java 8, 17, 21, dan 25, tanpa perlu memasang apa pun.
-- **Pilihan renderer**: Auto (disarankan), Krypton, MobileGlues, LTW (untuk HP tanpa Vulkan, Minecraft 26.3 ke atas; hanya di APK 64-bit), GL4ES, Kopper Zink, dan Freedreno (Snapdragon Turnip).
+- **Pilihan renderer**: Auto (disarankan), Krypton, LTW (untuk HP tanpa Vulkan, Minecraft 26.3 ke atas; hanya di APK 64-bit), GL4ES, Kopper Zink, Freedreno (Snapdragon Turnip), dan renderer dari aplikasi plugin seperti MobileGlues. Auto memakai plugin MobileGlues lebih dulu bila terpasang.
 
 **Mod dan konten**
 - **Modrinth dan CurseForge** langsung dari aplikasi: mod, modpack, resource pack, shader, dan datapack, lengkap dengan dependensinya. Pemasangan file manual juga bisa.
@@ -126,7 +126,7 @@ AmberLauncher adalah turunan (fork) dari NUX Launcher, yang berbasis Zalith Laun
 | [Horizon](https://github.com/horizon-rust/horizon) (dasar Starling) | Ludovic Marie dan kontributor Horizon | MIT |
 | [Sunrise](https://github.com/sunrise-org/sunrise) (dasar Starling terbaru, format mod .smod) | Sunrise dan kontributor | PolyForm Shield 1.0.0 + Sunrise Additional Terms |
 | [MobileGlues](https://github.com/MobileGlues/MobileGlues) | Tim MobileGlues | LGPL-2.1 |
-| [LTW](https://github.com/MojoLauncher/LTW) (dibangun saat build, lihat `docs/ltw-renderer.md`) | artDev, SerpentSpirale, CADIndie | LGPL-3.0 |
+| [LTW](https://github.com/MojoLauncher/LTW) (dibangun sekali lalu disimpan di repo, lihat `docs/ltw-renderer.md`) | artDev, SerpentSpirale, CADIndie | LGPL-3.0 |
 | [GL4ES](https://github.com/ptitSeb/gl4es) | ptitSeb | MIT |
 | [LWJGL](https://github.com/LWJGL/lwjgl3) | Tim LWJGL | BSD-3-Clause |
 | [SDL3 dan sdl2-compat](https://github.com/libsdl-org/SDL) | Sam Lantinga dan kontributor | Zlib |

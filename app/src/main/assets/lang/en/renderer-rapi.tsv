@@ -1,0 +1,8 @@
+# Pemilih renderer: Auto memilih MobileGlues dari APK lebih dulu, MobileGlues bawaan dihapus, tampilan daftar baru
+Launcher memilih sendiri sesuai versi Minecraft. Bila plugin MobileGlues dari APK terpasang, itu yang dipakai lebih dulu; selain itu LTW, Krypton, atau GL4ES.	The launcher picks one for you based on the Minecraft version. If the MobileGlues plugin app is installed, it is used first; otherwise LTW, Krypton, or GL4ES.
+Stabil (Mali & Adreno)	Stable (Mali & Adreno)
+Wrapper modern OpenGL ES 3.x langsung di atas driver resmi sistem. Stabil untuk GPU Mali & Adreno di Minecraft modern (1.17 sampai 26.3).	A modern OpenGL ES 3.x wrapper that runs directly on the system's official driver. Stable on Mali and Adreno GPUs with modern Minecraft (1.17 to 26.3).
+DISARANKAN	RECOMMENDED
+BAWAAN LAUNCHER	BUILT INTO THE LAUNCHER
+DARI APLIKASI PLUGIN	FROM PLUGIN APPS
+Belum ada plugin MobileGlues. Pasang aplikasinya, lalu buka daftar ini lagi; Otomatis akan langsung memakainya.	No MobileGlues plugin yet. Install its app, then open this list again; Auto will start using it right away.

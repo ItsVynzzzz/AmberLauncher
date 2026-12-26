@@ -42,7 +42,7 @@ object CrashRecovery {
     private const val RAM_MIN_MB = 512
     private const val MAX_SUSPECT_MODS = 3
 
-    private val BUILTIN_RENDERER_IDS = setOf("auto", "krypton", "mobileglues", "ltw", "gl4es", "zink", "freedreno")
+    private val BUILTIN_RENDERER_IDS = setOf("auto", "krypton", "ltw", "gl4es", "zink", "freedreno")
 
     /** Berkas pengaturan shader (relatif terhadap folder game) yang memakai kunci enableShaders. */
     private val SHADER_PROPERTY_FILES = listOf("config/iris.properties", "config/oculus.properties")
@@ -212,7 +212,7 @@ object CrashRecovery {
     }
 
     /**
-     * Renderer lain yang layak dicoba setelah [currentId] crash: urutan Krypton, MobileGlues, LTW, GL4ES,
+     * Renderer lain yang layak dicoba setelah [currentId] crash: urutan MobileGlues (plugin APK), Krypton, LTW, GL4ES,
      * hanya yang pustakanya ada di HP ini dan mendukung versi Minecraft-nya. Null bila tidak ada pilihan lain.
      */
     fun alternativeRenderer(currentId: String, chain: List<NuxRendererInfo>): NuxRendererInfo? {
@@ -376,21 +376,26 @@ object CrashRecovery {
             return resetToAuto("Renderer pilihanmu bisa jadi kurang cocok dengan HP ini. Otomatis memilih yang paling sesuai.")
         }
 
-        val current = NuxRendererRegistry.resolveRenderer(selected, info.mcVersion, nativeDir, null)
+        // Konteks diberikan supaya plugin renderer (MobileGlues dari APK) ikut dikenali walau halaman ini berjalan di proses baru.
+        val current = NuxRendererRegistry.resolveRenderer(selected, info.mcVersion, nativeDir, context)
         // Pilihan manual yang berbeda dari pilihan Otomatis: kembali ke Otomatis dulu.
         if (selected != "auto") {
-            val auto = NuxRendererRegistry.resolveRenderer("auto", info.mcVersion, nativeDir, null)
+            val auto = NuxRendererRegistry.resolveRenderer("auto", info.mcVersion, nativeDir, context)
             if (auto.id != current.id) {
                 return resetToAuto("Renderer pilihanmu bisa jadi kurang cocok dengan HP ini. Otomatis memilih yang paling sesuai.")
             }
         }
 
-        val chain = listOf(
+        // MobileGlues datang dari APK plugin, jadi pustakanya tidak ada di folder native aplikasi ini.
+        val mobileGluesPlugins = NuxRendererRegistry.availableRenderers.filter { NuxRendererRegistry.isMobileGluesPlugin(it) }
+        val candidates = mobileGluesPlugins + listOf(
             NuxRendererRegistry.RENDERER_KRYPTON,
-            NuxRendererRegistry.RENDERER_MOBILEGLUES,
             NuxRendererRegistry.RENDERER_LTW,
             NuxRendererRegistry.RENDERER_GL4ES
-        ).filter { File(nativeDir, it.libraryName).exists() && NuxVersionUtils.isRendererSupported(it, info.mcVersion) }
+        )
+        val chain = candidates.filter {
+            (it.isPlugin || File(nativeDir, it.libraryName).exists()) && NuxVersionUtils.isRendererSupported(it, info.mcVersion)
+        }
         val alt = alternativeRenderer(current.id, chain) ?: return null
         val name = alt.displayName.substringBefore(" (")
         return RecoveryOption(

@@ -1,0 +1,8 @@
+# Pemilih renderer: Auto memilih MobileGlues dari APK lebih dulu, MobileGlues bawaan dihapus, tampilan daftar baru
+Launcher memilih sendiri sesuai versi Minecraft. Bila plugin MobileGlues dari APK terpasang, itu yang dipakai lebih dulu; selain itu LTW, Krypton, atau GL4ES.	Launcher t\u1ef1 ch\u1ecdn theo phi\u00ean b\u1ea3n Minecraft. N\u1ebfu \u0111\u00e3 c\u00e0i \u1ee9ng d\u1ee5ng plugin MobileGlues th\u00ec d\u00f9ng n\u00f3 tr\u01b0\u1edbc; n\u1ebfu kh\u00f4ng th\u00ec d\u00f9ng LTW, Krypton ho\u1eb7c GL4ES.
+Stabil (Mali & Adreno)	\u1ed4n \u0111\u1ecbnh (Mali & Adreno)
+Wrapper modern OpenGL ES 3.x langsung di atas driver resmi sistem. Stabil untuk GPU Mali & Adreno di Minecraft modern (1.17 sampai 26.3).	L\u1edbp bao OpenGL ES 3.x hi\u1ec7n \u0111\u1ea1i ch\u1ea1y tr\u1ef1c ti\u1ebfp tr\u00ean tr\u00ecnh \u0111i\u1ec1u khi\u1ec3n ch\u00ednh th\u1ee9c c\u1ee7a h\u1ec7 th\u1ed1ng. \u1ed4n \u0111\u1ecbnh tr\u00ean GPU Mali v\u00e0 Adreno v\u1edbi Minecraft \u0111\u1eddi m\u1edbi (1.17 \u0111\u1ebfn 26.3).
+DISARANKAN	KHUY\u00caN D\u00d9NG
+BAWAAN LAUNCHER	C\u00d3 S\u1eb4N TRONG LAUNCHER
+DARI APLIKASI PLUGIN	T\u1eea \u1ee8NG D\u1ee4NG PLUGIN
+Belum ada plugin MobileGlues. Pasang aplikasinya, lalu buka daftar ini lagi; Otomatis akan langsung memakainya.	Ch\u01b0a c\u00f3 plugin MobileGlues. H\u00e3y c\u00e0i \u1ee9ng d\u1ee5ng c\u1ee7a n\u00f3 r\u1ed3i m\u1edf l\u1ea1i danh s\u00e1ch n\u00e0y; ch\u1ebf \u0111\u1ed9 T\u1ef1 \u0111\u1ed9ng s\u1ebd d\u00f9ng ngay.

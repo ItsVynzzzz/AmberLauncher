@@ -4,25 +4,28 @@ LTW ("Large Thin Wrapper", https://github.com/MojoLauncher/LTW, LGPL-3.0, dipaka
 
 ## Cara kerja
 
-- Sumber LTW sekitar 50 MB, jadi tidak ada di repo. `scripts/build-ltw.sh` mengambil commit yang dipatok (`LTW_DEFAULT_COMMIT` di skrip itu, diperiksa lewat hash commit-nya) dari GitHub, lalu membangunnya dengan NDK dan CMake bawaan runner menjadi `app/src/main/jniLibs/arm64-v8a/libltw.so`.
-- Gradle memanggil skrip itu otomatis (tugas `buildLtw`, sebelum `preBuild`). Pustakanya, teks lisensinya (`app/src/main/assets/licenses/ltw/`), dan penanda `.ltw-installed` ada di `.gitignore`.
-- Tidak pernah menggagalkan build: bila ada langkah yang gagal (tanpa jaringan, NDK tidak ada, kompilasi gagal), skrip menulis alasannya di log dan di ringkasan run (peringatan "Renderer LTW tidak dipasang"), lalu APK tetap jadi tanpa LTW. Aplikasi menyembunyikan LTW dari daftar bila `libltw.so` tidak ada di APK (`NuxRendererRegistry.detectBundledRenderers`).
+- LTW dibangun **sekali**, lalu `libltw.so` disimpan di repo seperti pustaka renderer lain (`libng_gl4es.so`, `libgl4es_114.so`, dan seterusnya). Build berikutnya memakainya langsung: tidak ada unduhan dan tidak ada kompilasi, jadi update biasa tidak jadi lebih lama.
+- Yang disimpan di repo: `app/src/main/jniLibs/arm64-v8a/libltw.so`, teks lisensi dan catatan sumber (`app/src/main/assets/licenses/ltw/`), dan penanda `.ltw-installed` (isinya commit LTW dan ABI yang dipakai membangun pustaka itu).
+- `scripts/build-ltw.sh` hanya bekerja bila `libltw.so` belum ada atau penandanya tidak cocok dengan `LTW_DEFAULT_COMMIT` di skrip itu. Saat bekerja, ia mengambil commit yang dipatok (diperiksa lewat hash commit-nya) dari GitHub, membangunnya dengan NDK dan CMake bawaan runner, lalu memasukkan hasilnya ke index git. Langkah "Simpan perubahan patch ke repo" di workflow men-commit isi index, jadi pustakanya tersimpan ke `main` bersama patch yang sedang dibangun. (Build tanpa patch, mis. dijalankan manual, tetap membangun tetapi tidak menyimpan; build bernomor patch berikutnya yang menyimpannya.)
+- NDK: skrip memakai NDK yang sama dengan proyek LTW (`NDK_PREFERRED`) dan memasangnya lewat `sdkmanager` bila belum ada di runner. Bila kompilasi gagal, dicoba sekali lagi dengan NDK lain yang terpasang. Sumber diunduh dengan tiga kali percobaan.
+- Gradle memanggil skrip itu otomatis (tugas `buildLtw`, sebelum `preBuild`).
+- Tidak pernah menggagalkan build: bila ada langkah yang gagal (tanpa jaringan, NDK tidak ada, kompilasi gagal), skrip menulis alasannya di log dan di ringkasan run (peringatan "Renderer LTW tidak dipasang", lengkap dengan baris kesalahan pertama), lalu APK tetap jadi. Aplikasi menyembunyikan LTW dari daftar bila `libltw.so` tidak ada di APK (`NuxRendererRegistry.detectBundledRenderers`).
 - Skrip memeriksa hasil bangunnya: harus arm64 dan mengekspor fungsi EGL yang dibutuhkan jembatan GL (`eglGetProcAddress`, `eglGetDisplay`, dan seterusnya).
 - Hanya APK 64-bit (arm64-v8a). Build 32-bit tidak membawa LTW dan tidak menampilkannya.
 - `LTW=off` melewati langkah ini (build tanpa jaringan). `scripts/build-ltw.sh --force` membangun ulang, `--remove` menghapus hasilnya.
 
 ## Penyambungan ke game
 
-Sama seperti MobileGlues: `rendererId = opengles3`, `libltw.so` menggantikan `libEGL.so` lewat `POJAVEXEC_EGL` (dan `SDL_EGL_LIBRARY`), dan `LIBGL_ES=3`. `LIBGL_EGL` sengaja tidak diisi: itu EGL milik sistem yang dibungkus LTW (bawaannya `libEGL.so`); mengisinya dengan `libltw.so` membuat LTW memuat dirinya sendiri.
+Sama seperti renderer EGL lain (mis. MobileGlues): `rendererId = opengles3`, `libltw.so` menggantikan `libEGL.so` lewat `POJAVEXEC_EGL` (dan `SDL_EGL_LIBRARY`), dan `LIBGL_ES=3`. `LIBGL_EGL` sengaja tidak diisi: itu EGL milik sistem yang dibungkus LTW (bawaannya `libEGL.so`); mengisinya dengan `libltw.so` membuat LTW memuat dirinya sendiri.
 
 - `LIBGL_NOERROR=1` untuk kecepatan, kecuali Minecraft 26.x yang memeriksa `glGetError` (`GlErrorPolicy`): di sana dimatikan seperti untuk renderer lain.
 - Minecraft 26.x yang belum punya `preferredGraphicsBackend` di `options.txt` diisi `"opengl"` saat memakai LTW (dari 26.4 Vulkan jadi bawaan game, dan di HP tanpa Vulkan game gagal dimulai). Nilai yang sudah ada tidak pernah diubah.
-- Mode Otomatis memakai LTW untuk Minecraft yang lebih baru dari batas Krypton (`26.3-snapshot-4`) bila `libltw.so` ada. Untuk versi lain pilihan Otomatis tidak berubah.
-- Pemulihan crash grafis (`CrashRecovery`) menambahkan LTW ke urutan Krypton, MobileGlues, LTW, GL4ES.
+- Urutan mode Otomatis untuk Minecraft 1.17 ke atas: plugin MobileGlues dari APK (bila terpasang dan mendukung versinya), lalu LTW bila Minecraft lebih baru dari batas Krypton (`26.3-snapshot-4`), lalu Krypton, lalu GL4ES. Minecraft di bawah 1.17 memakai GL4ES.
+- Pemulihan crash grafis (`CrashRecovery`) menambahkan LTW ke urutan MobileGlues (plugin APK, bila terpasang), Krypton, LTW, GL4ES.
 
 ## Menaikkan versi LTW
 
-1. Ganti `LTW_DEFAULT_COMMIT` di `scripts/build-ltw.sh` dengan commit baru (40 digit). Jangan memakai nama cabang.
+1. Ganti `LTW_DEFAULT_COMMIT` di `scripts/build-ltw.sh` dengan commit baru (40 digit). Jangan memakai nama cabang. Build patch berikutnya membangun ulang `libltw.so` dan menyimpannya ke repo bersama penanda baru.
 2. Bila susunan folder sumber berubah (`ltw/src/main/tinywrapper/CMakeLists.txt`), sesuaikan skrip.
 3. Uji di HP: Minecraft 1.21.x dan 26.x dengan renderer LTW, termasuk dengan shader.
 

@@ -96,7 +96,7 @@ data class LauncherSettings(
     val sustainedPerformanceMode: Boolean = false,
     // true = layar game diperluas sampai ke bawah notch (poni kamera); false = game dibatasi di luar notch.
     val ignoreNotch: Boolean = true,
-    val selectedRenderer: String = "auto", // "auto", "krypton", "mobileglues", "ltw", "gl4es", "zink", "freedreno"
+    val selectedRenderer: String = "auto", // "auto", "krypton", "ltw", "gl4es", "zink", "freedreno", atau "plugin_<paket>"
     val vulkanDriver: String = "auto", // "auto", "system", "turnip", etc.
     val graphicsApi: String = "DEFAULT", // "DEFAULT", "OPENGL", "VULKAN"
     val zinkPreferSystemDriver: Boolean = false,

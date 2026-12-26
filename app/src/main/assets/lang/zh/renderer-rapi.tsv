@@ -1,0 +1,8 @@
+# Pemilih renderer: Auto memilih MobileGlues dari APK lebih dulu, MobileGlues bawaan dihapus, tampilan daftar baru
+Launcher memilih sendiri sesuai versi Minecraft. Bila plugin MobileGlues dari APK terpasang, itu yang dipakai lebih dulu; selain itu LTW, Krypton, atau GL4ES.	\u542f\u52a8\u5668\u4f1a\u6839\u636e Minecraft \u7248\u672c\u81ea\u52a8\u9009\u62e9\u3002\u82e5\u5df2\u5b89\u88c5 MobileGlues \u63d2\u4ef6\u5e94\u7528\uff0c\u5219\u4f18\u5148\u4f7f\u7528\uff1b\u5426\u5219\u4f9d\u6b21\u4f7f\u7528 LTW\u3001Krypton \u6216 GL4ES\u3002
+Stabil (Mali & Adreno)	\u7a33\u5b9a\uff08Mali \u548c Adreno\uff09
+Wrapper modern OpenGL ES 3.x langsung di atas driver resmi sistem. Stabil untuk GPU Mali & Adreno di Minecraft modern (1.17 sampai 26.3).	\u76f4\u63a5\u8fd0\u884c\u5728\u7cfb\u7edf\u5b98\u65b9\u9a71\u52a8\u4e4b\u4e0a\u7684\u73b0\u4ee3 OpenGL ES 3.x \u5c01\u88c5\u5c42\u3002\u5728\u73b0\u4ee3 Minecraft\uff081.17 \u81f3 26.3\uff09\u4e0a\u5bf9 Mali \u548c Adreno GPU \u8868\u73b0\u7a33\u5b9a\u3002
+DISARANKAN	\u63a8\u8350
+BAWAAN LAUNCHER	\u542f\u52a8\u5668\u5185\u7f6e
+DARI APLIKASI PLUGIN	\u6765\u81ea\u63d2\u4ef6\u5e94\u7528
+Belum ada plugin MobileGlues. Pasang aplikasinya, lalu buka daftar ini lagi; Otomatis akan langsung memakainya.	\u5c1a\u672a\u5b89\u88c5 MobileGlues \u63d2\u4ef6\u3002\u8bf7\u5b89\u88c5\u5176\u5e94\u7528\u540e\u91cd\u65b0\u6253\u5f00\u6b64\u5217\u8868\uff0c\u81ea\u52a8\u6a21\u5f0f\u4f1a\u7acb\u5373\u4f7f\u7528\u5b83\u3002

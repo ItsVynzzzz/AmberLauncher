@@ -70,6 +70,7 @@ import com.israadev.nuxlauncher.core.settings.CustomResolution
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.core.utils.NuxVersionUtils
 import com.israadev.nuxlauncher.ui.components.*
+import com.israadev.nuxlauncher.ui.dialogs.NuxRendererPickerDialog
 import com.israadev.nuxlauncher.ui.dialogs.NuxRendererV2ConfigDialog
 import com.israadev.nuxlauncher.ui.dialogs.AmberHelpDialog
 import com.israadev.nuxlauncher.ui.dialogs.NuxAboutDialog
@@ -1905,7 +1906,7 @@ fun SettingsScreen(
         }
 
 
-        // Renderer Selection Dialog (Landscape Optimized with NuxDialog)
+        // Pemilih renderer: halaman penuh bergaya Amber (lihat NuxRendererPickerDialog)
         if (showRendererDialog) {
             // Pindai plugin di thread latar; daftar langsung tampil dan diperbarui setelah selesai.
             LaunchedEffect(Unit) {
@@ -1915,201 +1916,27 @@ fun SettingsScreen(
                 rendererListTick++
             }
             val rendererList = remember(rendererListTick) { NuxRendererRegistry.availableRenderers }
-            NuxDialog(
-                onDismissRequest = { showRendererDialog = false },
-                modifier = Modifier.fillMaxWidth(0.72f),
-                fillMaxHeight = true
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 14.dp, vertical = 10.dp)
-                ) {
-                    // Header
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                imageVector = Icons.Outlined.Layers,
-                                contentDescription = null,
-                                tint = NuxColors.SageGreen,
-                                modifier = Modifier.size(18.dp)
-                            )
-                            Spacer(modifier = Modifier.width(8.dp))
-                            Column {
-                                Text(
-                                    text = "PILIH RENDERER GRAFIK",
-                                    fontWeight = FontWeight.Black,
-                                    fontSize = 13.sp,
-                                    color = NuxColors.DarkGray
-                                )
-                                Text(
-                                    text = "Sesuaikan backend grafis dengan Minecraft & GPU perangkat",
-                                    fontSize = 9.5.sp,
-                                    color = NuxColors.GrayNeutral
-                                )
-                            }
-                        }
-                        IconButton(
-                            onClick = { showRendererDialog = false },
-                            modifier = Modifier.size(24.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Close,
-                                contentDescription = "Tutup",
-                                tint = NuxColors.DarkGray,
-                                modifier = Modifier.size(16.dp)
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    // Scrollable Renderer List
-                    LazyColumn(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                    ) {
-                        items(rendererList) { rendererItem ->
-                            val isSelected = selectedRenderer.equals(rendererItem.id, ignoreCase = true)
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(6.dp))
-                                    .background(
-                                        if (isSelected) NuxColors.YellowPale else NuxColors.SurfaceInput
-                                    )
-                                    .border(
-                                        width = 1.dp,
-                                        color = if (isSelected) NuxColors.MintGreen else NuxColors.CardBorder,
-                                        shape = RoundedCornerShape(6.dp)
-                                    )
-                                    .clickable {
-                                        selectedRenderer = rendererItem.id
-                                        commitSettings()
-                                        showRendererDialog = false
-                                        Toast.makeText(context, "Renderer diubah ke: ${rendererItem.displayName}", Toast.LENGTH_SHORT).show()
-                                    }
-                                    .padding(8.dp)
-                            ) {
-                                Column {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Row(
-                                            verticalAlignment = Alignment.CenterVertically,
-                                            modifier = Modifier.weight(1f)
-                                        ) {
-                                            RadioButton(
-                                                selected = isSelected,
-                                                onClick = {
-                                                    selectedRenderer = rendererItem.id
-                                                    commitSettings()
-                                                    showRendererDialog = false
-                                                    Toast.makeText(context, "Renderer diubah ke: ${rendererItem.displayName}", Toast.LENGTH_SHORT).show()
-                                                },
-                                                colors = RadioButtonDefaults.colors(
-                                                    selectedColor = NuxColors.ForestGreen,
-                                                    unselectedColor = NuxColors.GrayNeutral
-                                                ),
-                                                modifier = Modifier.size(18.dp)
-                                            )
-                                            Spacer(modifier = Modifier.width(6.dp))
-                                            Text(
-                                                text = rendererItem.displayName,
-                                                fontWeight = FontWeight.Bold,
-                                                fontSize = 11.sp,
-                                                color = if (isSelected) NuxColors.SageGreen else NuxColors.DarkGray
-                                            )
-                                        }
-                                        Row(verticalAlignment = Alignment.CenterVertically) {
-                                            if (rendererItem.isConfigurable) {
-                                                Box(
-                                                    modifier = Modifier
-                                                        .size(22.dp)
-                                                        .clip(RoundedCornerShape(4.dp))
-                                                        .background(NuxColors.SurfaceElevated)
-                                                        .border(1.dp, NuxColors.CardBorder, RoundedCornerShape(4.dp))
-                                                        .clickable {
-                                                            selectedConfigRenderer = rendererItem
-                                                            showRendererDialog = false
-                                                            showRendererConfigDialog = true
-                                                        },
-                                                    contentAlignment = Alignment.Center
-                                                ) {
-                                                    Icon(
-                                                        imageVector = Icons.Default.Settings,
-                                                        contentDescription = Tr.t("Konfigurasi ${rendererItem.displayName}"),
-                                                        tint = NuxColors.SageGreen,
-                                                        modifier = Modifier.size(13.dp)
-                                                    )
-                                                }
-                                                Spacer(modifier = Modifier.width(6.dp))
-                                            }
-                                            Box(
-                                                modifier = Modifier
-                                                    .background(
-                                                        if (isSelected) NuxColors.ForestGreen else NuxColors.SurfaceElevated,
-                                                        RoundedCornerShape(4.dp)
-                                                    )
-                                                    .border(NuxSizes.BorderWidth, NuxColors.CardBorder, RoundedCornerShape(4.dp))
-                                                    .padding(horizontal = 6.dp, vertical = 2.dp)
-                                            ) {
-                                                Text(
-                                                    text = rendererItem.badge,
-                                                    fontSize = 8.5.sp,
-                                                    fontWeight = FontWeight.Bold,
-                                                    color = if (isSelected) NuxColors.Ink else NuxColors.GrayNeutral
-                                                )
-                                            }
-                                        }
-                                    }
-                                    Spacer(modifier = Modifier.height(2.dp))
-                                    Text(
-                                        text = rendererItem.summary,
-                                        fontSize = 9.5.sp,
-                                        color = NuxColors.GrayNeutral,
-                                        lineHeight = 12.sp,
-                                        modifier = Modifier.padding(start = 24.dp)
-                                    )
-                                    Spacer(modifier = Modifier.height(2.dp))
-                                    Text(
-                                        text = "Kesesuaian: ${rendererItem.compatibility}",
-                                        fontSize = 9.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = NuxColors.SageGreen,
-                                        modifier = Modifier.padding(start = 24.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End
-                    ) {
-                        NuxButton(
-                            onClick = { showRendererDialog = false },
-                            modifier = Modifier.height(30.dp),
-                            backgroundColor = NuxColors.SurfaceInput,
-                            contentColor = NuxColors.DarkGray,
-                            cornerRadius = 6.dp
-                        ) {
-                            Text("TUTUP", fontWeight = FontWeight.Bold, fontSize = 10.sp)
-                        }
-                    }
-                }
+            // Pilihan yang sudah tidak ada (MobileGlues bawaan, plugin yang dicopot) dijalankan sebagai Otomatis,
+            // jadi Otomatis pula yang ditandai.
+            val pickedId = remember(selectedRenderer, rendererListTick) {
+                NuxRendererRegistry.findRendererById(selectedRenderer).id
             }
+            NuxRendererPickerDialog(
+                renderers = rendererList,
+                selectedId = pickedId,
+                onSelect = { rendererItem ->
+                    selectedRenderer = rendererItem.id
+                    commitSettings()
+                    showRendererDialog = false
+                    Toast.makeText(context, "Renderer diubah ke: ${rendererItem.displayName}", Toast.LENGTH_SHORT).show()
+                },
+                onConfigure = { rendererItem ->
+                    selectedConfigRenderer = rendererItem
+                    showRendererDialog = false
+                    showRendererConfigDialog = true
+                },
+                onDismiss = { showRendererDialog = false }
+            )
         }
     }
 

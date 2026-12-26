@@ -1,0 +1,41 @@
+# judul: Pilihan renderer dirapikan, Otomatis memakai MobileGlues dari plugin
+[id]
++ Tampilan pilihan renderer dibuat ulang: halaman kaca dengan teks lebih besar dan jelas, dikelompokkan menjadi Disarankan, Bawaan launcher, dan Dari aplikasi plugin.
+~ Mode Otomatis kini memakai plugin MobileGlues dari APK lebih dulu bila terpasang, lalu LTW, Krypton, atau GL4ES sesuai versi Minecraft.
+~ MobileGlues bawaan dihapus dari daftar karena hanya mendukung Minecraft lama dan membingungkan. Pilihan lama otomatis menjadi Otomatis.
+~ Pemulihan crash grafis ikut mencoba plugin MobileGlues bila terpasang.
+[en]
++ The renderer picker was redesigned: a glass page with larger, clearer text, grouped into Recommended, Built into the launcher, and From plugin apps.
+~ Auto mode now uses the MobileGlues plugin app first when it is installed, then LTW, Krypton, or GL4ES depending on the Minecraft version.
+~ The built-in MobileGlues was removed from the list because it only supported older Minecraft and was confusing. An old choice automatically becomes Auto.
+~ Graphics crash recovery now also tries the MobileGlues plugin when it is installed.
+[es]
++ El selector de renderizador se ha rediseñado: una página de cristal con texto más grande y claro, agrupada en Recomendado, Incluidos en el launcher y De aplicaciones plugin.
+~ El modo Automático ahora usa primero el plugin MobileGlues de la aplicación si está instalado, y después LTW, Krypton o GL4ES según la versión de Minecraft.
+~ Se quitó de la lista el MobileGlues integrado porque solo admitía versiones antiguas de Minecraft y confundía. La opción anterior pasa a Automático.
+~ La recuperación de fallos gráficos también prueba el plugin MobileGlues cuando está instalado.
+[fil]
++ Binago ang disenyo ng renderer picker: glass na pahina na may mas malaki at mas malinaw na teksto, nakagrupo sa Inirerekomenda, Kasama sa launcher, at Mula sa mga plugin app.
+~ Ginagamit na ng Auto mode muna ang MobileGlues plugin app kung naka-install ito, saka LTW, Krypton, o GL4ES ayon sa bersyon ng Minecraft.
+~ Inalis sa listahan ang built-in na MobileGlues dahil sinusuportahan lang nito ang lumang Minecraft at nakakalito. Ang dating pinili ay awtomatikong magiging Auto.
+~ Sinusubukan na rin ng graphics crash recovery ang MobileGlues plugin kung naka-install ito.
+[pt]
++ O seletor de renderizador foi refeito: uma página de vidro com texto maior e mais claro, agrupada em Recomendado, Incluídos no launcher e De aplicativos plugin.
+~ O modo Automático agora usa primeiro o plugin MobileGlues do aplicativo, se estiver instalado, e depois LTW, Krypton ou GL4ES conforme a versão do Minecraft.
+~ O MobileGlues embutido foi removido da lista porque só suportava Minecraft antigo e confundia. A escolha antiga vira Automático.
+~ A recuperação de falhas gráficas também tenta o plugin MobileGlues quando está instalado.
+[th]
++ ออกแบบตัวเลือกเรนเดอร์ใหม่: เป็นหน้ากระจกที่ตัวอักษรใหญ่และอ่านง่ายขึ้น แบ่งเป็น แนะนำ, มาพร้อมกับ Launcher และ จากแอปปลั๊กอิน
+~ โหมดอัตโนมัติจะใช้แอปปลั๊กอิน MobileGlues ก่อนหากติดตั้งไว้ แล้วจึงใช้ LTW, Krypton หรือ GL4ES ตามเวอร์ชัน Minecraft
+~ นำ MobileGlues ที่มาพร้อมแอปออกจากรายการ เพราะรองรับเฉพาะ Minecraft รุ่นเก่าและทำให้สับสน ตัวเลือกเดิมจะกลายเป็นอัตโนมัติ
+~ การกู้คืนจากแครชด้านกราฟิกจะลองปลั๊กอิน MobileGlues ด้วยหากติดตั้งไว้
+[vi]
++ Bộ chọn renderer được làm lại: trang kính với chữ lớn và rõ hơn, chia thành Khuyên dùng, Có sẵn trong launcher và Từ ứng dụng plugin.
+~ Chế độ Tự động giờ dùng ứng dụng plugin MobileGlues trước nếu đã cài, sau đó là LTW, Krypton hoặc GL4ES tùy phiên bản Minecraft.
+~ MobileGlues tích hợp sẵn đã bị gỡ khỏi danh sách vì chỉ hỗ trợ Minecraft cũ và gây khó hiểu. Lựa chọn cũ tự động chuyển thành Tự động.
+~ Khắc phục lỗi crash đồ họa cũng thử plugin MobileGlues khi đã cài.
+[zh]
++ 重新设计了渲染器选择界面：玻璃质感页面，文字更大更清晰，分为“推荐”、“启动器内置”和“来自插件应用”。
+~ 自动模式现在会优先使用已安装的 MobileGlues 插件应用，其次按 Minecraft 版本使用 LTW、Krypton 或 GL4ES。
+~ 已从列表中移除内置的 MobileGlues，因为它只支持旧版 Minecraft 且容易造成困惑。原来的选择会自动变为自动模式。
+~ 图形崩溃恢复现在也会在已安装时尝试 MobileGlues 插件。

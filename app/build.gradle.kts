@@ -313,11 +313,13 @@ val fetchHorizonEngine by tasks.registering(Exec::class) {
 
 tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(fetchHorizonEngine) }
 
-// ---- Renderer LTW: dibangun otomatis sebelum build ----
-// scripts/build-ltw.sh mengambil sumber LTW (versi dipatok, LGPL-3.0) dari GitHub lalu membangunnya dengan NDK
-// menjadi jniLibs/arm64-v8a/libltw.so (cara kerjanya ada di docs/ltw-renderer.md). Bila ada langkah yang gagal
-// (tanpa jaringan, NDK tidak ada, kompilasi gagal), skrip hanya memberi tahu alasannya dan build berjalan seperti
-// biasa tanpa pilihan renderer LTW. Dilewati di build 32-bit, di Windows (butuh bash), dan bila LTW=off.
+// ---- Renderer LTW: dibangun sekali, lalu disimpan di repo ----
+// jniLibs/arm64-v8a/libltw.so kini ikut tersimpan di repo seperti pustaka renderer lain. scripts/build-ltw.sh hanya
+// bekerja bila berkas itu belum ada atau commit LTW yang dipatok berganti: ia mengambil sumber LTW (LGPL-3.0) dari
+// GitHub, membangunnya dengan NDK, lalu mencatat hasilnya di git supaya ikut tersimpan (cara kerjanya ada di
+// docs/ltw-renderer.md). Bila ada langkah yang gagal (tanpa jaringan, NDK tidak ada, kompilasi gagal), skrip hanya
+// memberi tahu alasannya dan build berjalan seperti biasa. Dilewati di build 32-bit, di Windows (butuh bash), dan
+// bila LTW=off.
 val buildLtw by tasks.registering(Exec::class) {
     group = "amber"
     description = "Membangun renderer LTW (libltw.so) bila bisa"

@@ -8,8 +8,8 @@ object NuxRendererRegistry {
     val RENDERER_AUTO = NuxRendererInfo(
         id = "auto",
         displayName = "Auto (Rekomendasi)",
-        badge = "Otomatis Cerdas",
-        summary = "Otomatis memilih renderer paling optimal & stabil berdasarkan versi Minecraft yang dijalankan.",
+        badge = "Disarankan",
+        summary = "Launcher memilih sendiri sesuai versi Minecraft. Bila plugin MobileGlues dari APK terpasang, itu yang dipakai lebih dulu; selain itu LTW, Krypton, atau GL4ES.",
         compatibility = "Semua Versi Minecraft",
         rendererId = "auto",
         libraryName = "auto"
@@ -18,8 +18,8 @@ object NuxRendererRegistry {
     val RENDERER_KRYPTON = NuxRendererInfo(
         id = "krypton",
         displayName = "Krypton (Next-Gen GL4ES)",
-        badge = "Rekomendasi Utama (Mali & Adreno)",
-        summary = "Wrapper modern OpenGL ES 3.x langsung di atas driver resmi sistem. Paling stabil dan FPS maksimal untuk GPU Mali & Adreno di MC modern (1.17 – 26.3).",
+        badge = "Stabil (Mali & Adreno)",
+        summary = "Wrapper modern OpenGL ES 3.x langsung di atas driver resmi sistem. Stabil untuk GPU Mali & Adreno di Minecraft modern (1.17 sampai 26.3).",
         compatibility = "Minecraft 1.17 – 26.3-snapshot-4",
         rendererId = "opengles3",
         libraryName = "libng_gl4es.so",
@@ -36,35 +36,15 @@ object NuxRendererRegistry {
         )
     )
 
-    val RENDERER_MOBILEGLUES = NuxRendererInfo(
-        id = "mobileglues",
-        displayName = "MobileGlues (OpenGL 4.0)",
-        badge = "FCL Compatibility Layer",
-        summary = "Pustaka grafis OpenGL 4.0 MobileGlues untuk Minecraft 1.17 – 1.21.1. Kompatibilitas tinggi dengan berbagai GPU mobile termasuk Mali.",
-        compatibility = "Minecraft 1.17 – 1.21.1",
-        rendererId = "opengles3",
-        libraryName = "libmobileglues.so",
-        eglName = "libmobileglues.so",
-        isMaliRecommended = true,
-        minMCVersion = "1.17",
-        maxMCVersion = "1.21.1",
-        envVariables = mapOf(
-            "LIBGL_ES" to "3",
-            "POJAVEXEC_EGL" to "libmobileglues.so",
-            "LIBGL_EGL" to "libmobileglues.so",
-            "MG_COUNT_LAUNCH" to "1",
-            "SDL_OPENGL_FORCE_SRGB_FRAMEBUFFER" to "0",
-            "allow_higher_compat_version" to "true",
-            "allow_glsl_extension_directive_midshader" to "true",
-            "force_glsl_extensions_warn" to "true"
-        )
-    )
+    // MobileGlues bawaan (libmobileglues.so, hanya Minecraft 1.17 sampai 1.21.1) sudah dihapus dari daftar pilihan karena
+    // membingungkan: yang dipakai sekarang MobileGlues dari APK plugin, yang lebih baru dan mendukung lebih banyak versi.
+    // Pustakanya tetap ada di jniLibs karena build 32-bit memeriksanya (scripts/build-arm32.sh).
 
     /**
      * LTW (Large Thin Wrapper, LGPL-3.0, dipakai juga oleh MojoLauncher): penerjemah OpenGL desktop ke OpenGL ES 3.0.
      * Tidak butuh Vulkan, jadi cocok untuk HP tanpa Vulkan yang ingin memainkan Minecraft 26.x memakai backend OpenGL.
      * libltw.so dibangun saat build oleh scripts/build-ltw.sh; bila tidak ada, renderer ini disembunyikan
-     * ([detectBundledRenderers]). Disambungkan seperti MobileGlues: libltw.so menggantikan libEGL.so lewat POJAVEXEC_EGL.
+     * ([detectBundledRenderers]). Disambungkan lewat jembatan EGL: libltw.so menggantikan libEGL.so lewat POJAVEXEC_EGL.
      * LIBGL_EGL sengaja tidak diisi: itu EGL milik sistem yang dibungkus LTW (bawaannya libEGL.so), bukan LTW sendiri.
      */
     val RENDERER_LTW = NuxRendererInfo(
@@ -151,7 +131,6 @@ object NuxRendererRegistry {
     private val baseRenderers: List<NuxRendererInfo> = listOf(
         RENDERER_AUTO,
         RENDERER_KRYPTON,
-        RENDERER_MOBILEGLUES,
         RENDERER_LTW,
         RENDERER_GL4ES,
         RENDERER_ZINK,
@@ -205,9 +184,34 @@ object NuxRendererRegistry {
         return NuxVersionUtils.isRendererSupported(renderer, mcVersion)
     }
 
+    /** Snapshot plugin renderer yang terpasang (aman dibaca dari thread mana pun). */
+    private fun pluginSnapshot(): List<NuxRendererInfo> = synchronized(pluginRenderers) { pluginRenderers.toList() }
+
+    /** Apakah [renderer] adalah MobileGlues (bukan MobileGL) dari APK plugin. */
+    fun isMobileGluesPlugin(renderer: NuxRendererInfo): Boolean =
+        renderer.isPlugin && (
+            renderer.id.contains("mobileglue", ignoreCase = true) ||
+                renderer.displayName.contains("mobileglue", ignoreCase = true) ||
+                renderer.libraryName.contains("mobileglue", ignoreCase = true) ||
+                renderer.pluginPackageName?.contains("mobileglue", ignoreCase = true) == true
+            )
+
+    /** Plugin MobileGlues terpasang yang mendukung [mcVersion]; null bila tidak ada. */
+    fun findMobileGluesPlugin(mcVersion: String): NuxRendererInfo? =
+        pluginSnapshot().firstOrNull { isMobileGluesPlugin(it) && NuxVersionUtils.isRendererSupported(it, mcVersion) }
+
+    /**
+     * Id renderer yang kini ada di daftar. Pilihan "mobileglues" (renderer bawaan yang sudah dihapus) menjadi "auto";
+     * id lain dikembalikan apa adanya.
+     */
+    fun migrateRetiredId(id: String): String = if (id.trim().equals("mobileglues", ignoreCase = true)) RENDERER_AUTO.id else id
+
     /**
      * Menyelesaikan konfigurasi renderer aktual yang akan dijalankan di game engine.
-     * Jika "auto" dipilih, akan memilih Krypton untuk MC 1.17+ atau GL4ES untuk versi di bawahnya.
+     *
+     * Urutan mode "auto" untuk Minecraft 1.17 ke atas: plugin MobileGlues dari APK (bila terpasang dan mendukung
+     * versinya), LTW bila Minecraft lebih baru dari batas Krypton, lalu Krypton. Minecraft yang lebih lama memakai GL4ES.
+     * Pilihan yang tidak dikenal (renderer yang sudah dihapus, plugin yang sudah dicopot) diperlakukan seperti "auto".
      */
     fun resolveRenderer(
         selectedId: String,
@@ -221,7 +225,6 @@ object NuxRendererRegistry {
         }
 
         val hasNgGl4es = File(nativeLibDir, "libng_gl4es.so").exists()
-        val hasMobileGlues = File(nativeLibDir, "libmobileglues.so").exists()
         val hasGl4es = File(nativeLibDir, "libgl4es_114.so").exists()
         val hasLtw = File(nativeLibDir, RENDERER_LTW.libraryName).exists()
 
@@ -239,7 +242,7 @@ object NuxRendererRegistry {
         // 2. If user selected by plugin ID pattern or package name
         if (selectedId.startsWith("plugin_") || selectedId.contains("com.fcl.plugin") || selectedId.contains("plugin") || selectedId == "top.mobilegl.plugin") {
             val pkg = selectedId.removePrefix("plugin_")
-            val matchedPlugin = pluginRenderers.find {
+            val matchedPlugin = pluginSnapshot().find {
                 it.id.equals(selectedId, ignoreCase = true) ||
                 it.pluginPackageName.equals(pkg, ignoreCase = true) ||
                 it.pluginPackageName?.contains(pkg, ignoreCase = true) == true
@@ -251,7 +254,7 @@ object NuxRendererRegistry {
 
         // 3. Match MobileGL specifically (berbeda dengan MobileGlues!)
         if (selectedId.contains("mobilegl", ignoreCase = true) && !selectedId.contains("mobileglue", ignoreCase = true)) {
-            val pluginMobileGL = pluginRenderers.find {
+            val pluginMobileGL = pluginSnapshot().find {
                 it.id.equals(selectedId, ignoreCase = true) ||
                 it.displayName.equals("MobileGL", ignoreCase = true) ||
                 it.pluginPackageName == "top.mobilegl.plugin"
@@ -261,51 +264,39 @@ object NuxRendererRegistry {
             }
         }
 
-        // 4. If selectedId is "mobileglues" or mentions mobileglue
+        // 4. Pilihan lama "mobileglues" (renderer bawaan yang sudah dihapus) atau MobileGlues yang pluginnya dicopot:
+        //    pakai plugin MobileGlues bila ada, selain itu Otomatis.
         if (selectedId.contains("mobileglue", ignoreCase = true)) {
-            if (hasMobileGlues) {
-                return RENDERER_MOBILEGLUES
-            }
-            // Auto-fallback to external MobileGlues plugin if installed
-            val pluginMg = pluginRenderers.find {
-                it.id.contains("mobileglue", ignoreCase = true) ||
-                it.displayName.contains("mobileglue", ignoreCase = true) ||
-                it.libraryName.contains("mobileglue", ignoreCase = true) ||
-                it.pluginPackageName?.contains("mobileglue", ignoreCase = true) == true
-            }
-            if (pluginMg != null) {
-                return pluginMg
-            }
+            return findMobileGluesPlugin(mcVersion) ?: resolveRenderer("auto", mcVersion, nativeLibDir, context)
         }
 
-        // 4. Auto mode
-        if (selectedId.equals("auto", ignoreCase = true)) {
-            val isModernMc = isModernMinecraft(mcVersion)
-            // Minecraft yang lebih baru dari batas Krypton (26.3-snapshot-4) tidak jalan di Krypton: pakai LTW bila ada.
-            val kryptonMax = RENDERER_KRYPTON.maxMCVersion
-            return if (isModernMc && hasLtw && kryptonMax != null && NuxVersionUtils.isBiggerVer(mcVersion, kryptonMax)) {
-                RENDERER_LTW
-            } else if (isModernMc && hasNgGl4es) {
-                RENDERER_KRYPTON
-            } else if (isModernMc && (hasMobileGlues || pluginRenderers.any { it.libraryName.contains("mobileglue", ignoreCase = true) })) {
-                pluginRenderers.find { it.libraryName.contains("mobileglue", ignoreCase = true) } ?: RENDERER_MOBILEGLUES
-            } else if (hasGl4es) {
-                RENDERER_GL4ES
-            } else if (hasNgGl4es) {
-                RENDERER_KRYPTON
-            } else {
-                RENDERER_GL4ES
+        // 5. Auto mode
+        if (selectedId.equals(RENDERER_AUTO.id, ignoreCase = true)) {
+            if (isModernMinecraft(mcVersion)) {
+                findMobileGluesPlugin(mcVersion)?.let { return it }
+                // Minecraft yang lebih baru dari batas Krypton (26.3-snapshot-4) tidak jalan di Krypton: pakai LTW bila ada.
+                val kryptonMax = RENDERER_KRYPTON.maxMCVersion
+                if (hasLtw && kryptonMax != null && NuxVersionUtils.isBiggerVer(mcVersion, kryptonMax)) {
+                    return RENDERER_LTW
+                }
+                if (hasNgGl4es) return RENDERER_KRYPTON
             }
+            return if (hasGl4es) RENDERER_GL4ES else if (hasNgGl4es) RENDERER_KRYPTON else RENDERER_GL4ES
         }
 
-        // 5. If requested target .so exists in nativeLibDir
+        // 6. Id yang tidak dikenal (renderer yang sudah dihapus, plugin yang sudah dicopot): Otomatis
+        if (requested.id == RENDERER_AUTO.id) {
+            return resolveRenderer("auto", mcVersion, nativeLibDir, context)
+        }
+
+        // 7. If requested target .so exists in nativeLibDir
         val targetSo = File(nativeLibDir, requested.libraryName)
         if (targetSo.exists()) {
             return requested
         }
 
-        // 6. Fallback aman jika library target tidak ada di nativeLibDir
-        return if (hasNgGl4es) RENDERER_KRYPTON else if (hasMobileGlues) RENDERER_MOBILEGLUES else RENDERER_GL4ES
+        // 8. Fallback aman jika library target tidak ada di nativeLibDir
+        return if (hasNgGl4es) RENDERER_KRYPTON else RENDERER_GL4ES
     }
 
     /**

@@ -66,7 +66,10 @@ fun NuxInstanceSettingsDialog(
 
     var ram by remember { mutableStateOf(instance.overrideRamMb) }
     var resolution by remember { mutableStateOf(instance.overrideResolutionRatio) }
-    var renderer by remember { mutableStateOf(instance.overrideRenderer?.takeIf { it.isNotBlank() }) }
+    // Pilihan lama "mobileglues" (renderer bawaan yang sudah dihapus) ditampilkan sebagai Otomatis
+    var renderer by remember {
+        mutableStateOf(instance.overrideRenderer?.takeIf { it.isNotBlank() }?.let { NuxRendererRegistry.migrateRetiredId(it) })
+    }
     var useJvm by remember { mutableStateOf(instance.overrideJvmArgs != null) }
     var jvm by remember { mutableStateOf(instance.overrideJvmArgs.orEmpty()) }
 

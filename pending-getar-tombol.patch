@@ -1,0 +1,345 @@
+diff --git a/app/src/main/assets/lang/en/getar-tombol.tsv b/app/src/main/assets/lang/en/getar-tombol.tsv
+new file mode 100644
+index 0000000..64f8a32
+--- /dev/null
++++ b/app/src/main/assets/lang/en/getar-tombol.tsv
+@@ -0,0 +1,5 @@
++# Getar saat tombol layar ditekan: Pengaturan > Kontrol > Sentuh.
++Getar saat tombol ditekan	Vibrate on button press
++HP bergetar singkat setiap kali tombol di layar ditekan. Mati secara bawaan; saat mati tidak ada beban tambahan di dalam game.	Your phone vibrates briefly every time an on-screen button is pressed. Off by default; when off it adds no load in the game.
++Lama getar	Vibration length
++Makin besar makin terasa. Naikkan bila getarnya kurang terasa di HP kamu.	Higher feels stronger. Raise it if the vibration is hard to feel on your phone.
+diff --git a/app/src/main/assets/lang/es/getar-tombol.tsv b/app/src/main/assets/lang/es/getar-tombol.tsv
+new file mode 100644
+index 0000000..9e2577b
+--- /dev/null
++++ b/app/src/main/assets/lang/es/getar-tombol.tsv
+@@ -0,0 +1,5 @@
++# Getar saat tombol layar ditekan: Pengaturan > Kontrol > Sentuh.
++Getar saat tombol ditekan	Vibrar al pulsar un botón
++HP bergetar singkat setiap kali tombol di layar ditekan. Mati secara bawaan; saat mati tidak ada beban tambahan di dalam game.	El teléfono vibra brevemente cada vez que se pulsa un botón de la pantalla. Desactivado por defecto; desactivado no añade carga al juego.
++Lama getar	Duración de la vibración
++Makin besar makin terasa. Naikkan bila getarnya kurang terasa di HP kamu.	Cuanto más alto, más se nota. Súbelo si casi no sientes la vibración en tu teléfono.
+diff --git a/app/src/main/assets/lang/fil/getar-tombol.tsv b/app/src/main/assets/lang/fil/getar-tombol.tsv
+new file mode 100644
+index 0000000..9203b88
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/getar-tombol.tsv
+@@ -0,0 +1,5 @@
++# Getar saat tombol layar ditekan: Pengaturan > Kontrol > Sentuh.
++Getar saat tombol ditekan	Mag-vibrate kapag pinindot ang button
++HP bergetar singkat setiap kali tombol di layar ditekan. Mati secara bawaan; saat mati tidak ada beban tambahan di dalam game.	Saglit na magva-vibrate ang phone tuwing may pipindutin na button sa screen. Naka-off bilang default; kapag naka-off, walang dagdag na bigat sa game.
++Lama getar	Haba ng vibration
++Makin besar makin terasa. Naikkan bila getarnya kurang terasa di HP kamu.	Mas mataas, mas ramdam. Taasan kung hindi gaanong ramdam ang vibration sa phone mo.
+diff --git a/app/src/main/assets/lang/pt/getar-tombol.tsv b/app/src/main/assets/lang/pt/getar-tombol.tsv
+new file mode 100644
+index 0000000..e7af825
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/getar-tombol.tsv
+@@ -0,0 +1,5 @@
++# Getar saat tombol layar ditekan: Pengaturan > Kontrol > Sentuh.
++Getar saat tombol ditekan	Vibrar ao tocar em um botão
++HP bergetar singkat setiap kali tombol di layar ditekan. Mati secara bawaan; saat mati tidak ada beban tambahan di dalam game.	O celular vibra brevemente toda vez que um botão da tela é pressionado. Desligado por padrão; desligado, não adiciona carga ao jogo.
++Lama getar	Duração da vibração
++Makin besar makin terasa. Naikkan bila getarnya kurang terasa di HP kamu.	Quanto maior, mais forte se sente. Aumente se a vibração quase não for sentida no seu celular.
+diff --git a/app/src/main/assets/lang/th/getar-tombol.tsv b/app/src/main/assets/lang/th/getar-tombol.tsv
+new file mode 100644
+index 0000000..bfe5454
+--- /dev/null
++++ b/app/src/main/assets/lang/th/getar-tombol.tsv
+@@ -0,0 +1,5 @@
++# Getar saat tombol layar ditekan: Pengaturan > Kontrol > Sentuh.
++Getar saat tombol ditekan	สั่นเมื่อกดปุ่ม
++HP bergetar singkat setiap kali tombol di layar ditekan. Mati secara bawaan; saat mati tidak ada beban tambahan di dalam game.	โทรศัพท์จะสั่นสั้น ๆ ทุกครั้งที่กดปุ่มบนหน้าจอ ปิดไว้เป็นค่าเริ่มต้น และเมื่อปิดจะไม่เพิ่มภาระให้เกม
++Lama getar	ระยะเวลาการสั่น
++Makin besar makin terasa. Naikkan bila getarnya kurang terasa di HP kamu.	ยิ่งมากยิ่งรู้สึกชัด เพิ่มค่าหากรู้สึกการสั่นน้อยเกินไปในโทรศัพท์ของคุณ
+diff --git a/app/src/main/assets/lang/vi/getar-tombol.tsv b/app/src/main/assets/lang/vi/getar-tombol.tsv
+new file mode 100644
+index 0000000..7a32b0a
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/getar-tombol.tsv
+@@ -0,0 +1,5 @@
++# Getar saat tombol layar ditekan: Pengaturan > Kontrol > Sentuh.
++Getar saat tombol ditekan	Rung khi nhấn nút
++HP bergetar singkat setiap kali tombol di layar ditekan. Mati secara bawaan; saat mati tidak ada beban tambahan di dalam game.	Điện thoại rung ngắn mỗi khi nhấn một nút trên màn hình. Mặc định tắt; khi tắt thì không tốn thêm tài nguyên trong game.
++Lama getar	Thời gian rung
++Makin besar makin terasa. Naikkan bila getarnya kurang terasa di HP kamu.	Càng lớn càng dễ cảm nhận. Hãy tăng nếu bạn thấy rung quá nhẹ trên điện thoại.
+diff --git a/app/src/main/assets/lang/zh/getar-tombol.tsv b/app/src/main/assets/lang/zh/getar-tombol.tsv
+new file mode 100644
+index 0000000..9e7a94f
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/getar-tombol.tsv
+@@ -0,0 +1,5 @@
++# Getar saat tombol layar ditekan: Pengaturan > Kontrol > Sentuh.
++Getar saat tombol ditekan	按下按钮时震动
++HP bergetar singkat setiap kali tombol di layar ditekan. Mati secara bawaan; saat mati tidak ada beban tambahan di dalam game.	每次按下屏幕上的按钮，手机都会短暂震动。默认关闭；关闭时不会给游戏增加任何负担。
++Lama getar	震动时长
++Makin besar makin terasa. Naikkan bila getarnya kurang terasa di HP kamu.	数值越大越明显。如果在你的手机上震动感不明显，可以调高。
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+index 1c48fd8..e1f01a9 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+@@ -32,6 +32,10 @@ data class LauncherSettings(
+     // tombol yang dilewati tanpa mengangkat jari. Bawaan nyala. Nilai ini juga dipakai pengguna lama: tanpa kolom
+     // ini di berkas pengaturan tersimpan, bawaan di sini yang berlaku.
+     val buttonSlide: Boolean = true,
++    // Getar singkat tiap tombol layar ditekan. Bawaan MATI; saat mati tidak ada pekerjaan tambahan di dalam game.
++    // Lama getar dalam milidetik (5 - 60).
++    val buttonHaptics: Boolean = false,
++    val buttonHapticMs: Int = 20,
+     // Kamera dengan gyro: memutar kamera dengan menggerakkan HP (sensor gyroscope). Bawaan MATI dan sensor baru
+     // dihidupkan saat dinyalakan, jadi tidak membebani HP yang tidak memakainya. Sensitivitas 100 = gerak HP dan gerak
+     // kamera kira-kira searah 1:1 pada sensitivitas Minecraft bawaan; dinaikkan bila ingin cukup memiringkan sedikit.
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ButtonHaptics.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ButtonHaptics.kt
+new file mode 100644
+index 0000000..9b6976f
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ButtonHaptics.kt
+@@ -0,0 +1,78 @@
++package com.israadev.nuxlauncher.ui.control
++
++import android.content.Context
++import android.os.Build
++import android.os.SystemClock
++import android.os.VibrationEffect
++import android.os.Vibrator
++import android.os.VibratorManager
++import com.israadev.nuxlauncher.core.settings.SettingsManager
++
++/**
++ * Getar singkat tiap tombol layar ditekan (Pengaturan > Kontrol > Sentuh > "Getar saat tombol ditekan").
++ *
++ * Bawaan MATI. Saat mati, [tick] hanya membaca satu nilai Boolean lalu kembali: tidak ada getaran, tidak ada
++ * alokasi, tidak ada pekerjaan lain di jalur sentuhan game. Saat nyala, satu panggilan getar per jari yang
++ * menyentuh tombol (bukan saat jari bergeser atau melepas), dengan efek getar yang dibuat sekali dan dipakai ulang.
++ */
++object ButtonHaptics {
++    const val MIN_MS = 5
++    const val MAX_MS = 60
++    const val DEFAULT_MS = 20
++
++    // Dua sentuhan hampir bersamaan (dua jari) cukup satu getaran; juga menjaga panggilan ke sistem tetap jarang.
++    private const val MIN_GAP_MS = 25L
++
++    private var vibrator: Vibrator? = null
++    private var effect: VibrationEffect? = null
++    private var effectMs = 0
++    private var lastTickAt = 0L
++
++    /** Menyimpan layanan getar sistem (sekali). Aman dipanggil berulang dan dari thread mana pun. */
++    fun bind(context: Context) {
++        if (vibrator != null) return
++        try {
++            val app = context.applicationContext
++            vibrator = if (Build.VERSION.SDK_INT >= 31) {
++                app.getSystemService(VibratorManager::class.java)?.defaultVibrator
++            } else {
++                @Suppress("DEPRECATION")
++                app.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
++            }
++        } catch (_: Throwable) {
++            vibrator = null
++        }
++    }
++
++    /** Dipanggil saat sebuah tombol layar baru disentuh. Tidak melakukan apa pun bila fitur dimatikan. */
++    fun tick() {
++        val s = SettingsManager.settings.value
++        if (!s.buttonHaptics) return
++        val now = SystemClock.uptimeMillis()
++        if (now - lastTickAt < MIN_GAP_MS) return
++        lastTickAt = now
++        vibrate(s.buttonHapticMs)
++    }
++
++    /** Getar contoh untuk layar Pengaturan (saat sakelar dinyalakan atau lama getar diubah). */
++    fun preview(context: Context, ms: Int) {
++        bind(context)
++        vibrate(ms)
++    }
++
++    private fun vibrate(rawMs: Int) {
++        val v = vibrator ?: return
++        val ms = rawMs.coerceIn(MIN_MS, MAX_MS)
++        try {
++            var e = effect
++            if (e == null || effectMs != ms) {
++                e = VibrationEffect.createOneShot(ms.toLong(), VibrationEffect.DEFAULT_AMPLITUDE)
++                effect = e
++                effectMs = ms
++            }
++            v.vibrate(e)
++        } catch (_: Throwable) {
++            // Perangkat tanpa motor getar atau layanan sedang tidak tersedia: tombol tetap bekerja tanpa getar.
++        }
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
+index 6a698a1..0b57a67 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/control/ControlOverlay.kt
+@@ -42,6 +42,7 @@ import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
+ import androidx.compose.ui.input.pointer.pointerInput
+ import androidx.compose.ui.layout.onGloballyPositioned
+ import androidx.compose.ui.layout.positionInRoot
++import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.platform.LocalDensity
+ import androidx.compose.ui.unit.IntOffset
+ import androidx.compose.ui.unit.dp
+@@ -123,6 +124,9 @@ fun GameControlsLayer(
+     buttonsAsWindows: Boolean = false
+ ) {
+     val density = LocalDensity.current
++    // Layanan getar sistem disimpan sekali (satu pencarian layanan); getarnya sendiri hanya jalan bila fitur dinyalakan.
++    val hapticContext = LocalContext.current
++    remember { ButtonHaptics.bind(hapticContext) }
+     // Lapisan tombol hilang (game ditutup): hentikan semua makro supaya tidak ada yang jalan sendiri.
+     DisposableEffect(Unit) {
+         onDispose { MacroRegistry.stopAll() }
+@@ -445,6 +449,7 @@ private fun MenuPillButton(
+                         if (autoFade) touchTick++
+                         val side = if (at.x < size.width / 2f) 1 else 2
+                         if (!(side == 1 && gearOff)) {
++                            ButtonHaptics.tick()
+                             pressedSide = side
+                             tryAwaitRelease()
+                             pressedSide = 0
+@@ -482,6 +487,7 @@ private fun SystemIconButton(
+             .pointerInput(Unit) {
+                 detectTapGestures(
+                     onPress = {
++                        ButtonHaptics.tick()
+                         pressed = true
+                         tryAwaitRelease()
+                         pressed = false
+@@ -503,6 +509,7 @@ private suspend fun PointerInputScope.awaitEachNewFinger(
+     awaitPointerEventScope {
+         while (true) {
+             val down = awaitPointerEvent().changes.firstFast { it.changedToDownIgnoreConsumed() } ?: continue
++            ButtonHaptics.tick()
+             block(down)
+         }
+     }
+@@ -769,6 +776,7 @@ fun CustomVirtualButton(
+                             if (canSlide) {
+                                 val next = ButtonSlide.find(slideTarget.origin + change.position, slideInset, current)
+                                 if (next != null) {
++                                    ButtonHaptics.tick()
+                                     // Tombol baru ditekan dulu, baru yang lama dilepas, supaya tidak ada jeda.
+                                     ButtonSlide.press(next)
+                                     ButtonSlide.release(current)
+@@ -797,6 +805,7 @@ fun CustomVirtualButton(
+             base.pointerInput(button.id, button.isToggle, button.isMacro, button.macroType, button.macroCommand, button.macroComboKey, button.macroComboKeys, button.macroTurboIntervalMs, button.macroSteps, button.macroRunMode, button.macroRepeat, button.macroLoopDelayMs, button.macroJitterPercent) {
+                 detectTapGestures(
+                     onPress = {
++                        ButtonHaptics.tick()
+                         if (button.isMacro) {
+                             when (button.macroType) {
+                                 "COMMAND" -> {
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index a0478d7..1d44903 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+@@ -68,6 +68,7 @@ import com.israadev.nuxlauncher.core.renderer.MobileGluesConfig
+ import com.israadev.nuxlauncher.core.plugin.NativePluginManager
+ import com.israadev.nuxlauncher.core.settings.CustomResolution
+ import com.israadev.nuxlauncher.core.settings.SettingsManager
++import com.israadev.nuxlauncher.ui.control.ButtonHaptics
+ import com.israadev.nuxlauncher.core.utils.NuxVersionUtils
+ import com.israadev.nuxlauncher.ui.components.*
+ import com.israadev.nuxlauncher.ui.dialogs.NuxRendererPickerDialog
+@@ -162,6 +163,8 @@ fun SettingsScreen(
+     var hotbarTouch by remember(currentSettings.hotbarTouchEnabled) { mutableStateOf(currentSettings.hotbarTouchEnabled) }
+     var buttonLookDrag by remember(currentSettings.buttonLookDrag) { mutableStateOf(currentSettings.buttonLookDrag) }
+     var buttonSlide by remember(currentSettings.buttonSlide) { mutableStateOf(currentSettings.buttonSlide) }
++    var buttonHaptics by remember(currentSettings.buttonHaptics) { mutableStateOf(currentSettings.buttonHaptics) }
++    var buttonHapticMs by remember(currentSettings.buttonHapticMs) { mutableIntStateOf(currentSettings.buttonHapticMs) }
+     var gyroEnabled by remember(currentSettings.gyroEnabled) { mutableStateOf(currentSettings.gyroEnabled) }
+     var gyroSensitivity by remember(currentSettings.gyroSensitivity) { mutableIntStateOf(currentSettings.gyroSensitivity) }
+     var gyroInvertY by remember(currentSettings.gyroInvertY) { mutableStateOf(currentSettings.gyroInvertY) }
+@@ -262,6 +265,8 @@ fun SettingsScreen(
+             hotbarTouchEnabled = hotbarTouch,
+             buttonLookDrag = buttonLookDrag,
+             buttonSlide = buttonSlide,
++            buttonHaptics = buttonHaptics,
++            buttonHapticMs = buttonHapticMs,
+             gyroEnabled = gyroEnabled,
+             gyroSensitivity = gyroSensitivity,
+             gyroInvertY = gyroInvertY,
+@@ -1115,6 +1120,35 @@ fun SettingsScreen(
+                                 }
+                             )
+                             SettingDivider()
++                            SettingSwitchRow(
++                                title = "Getar saat tombol ditekan",
++                                desc = "HP bergetar singkat setiap kali tombol di layar ditekan. Mati secara bawaan; saat mati tidak ada beban tambahan di dalam game.",
++                                checked = buttonHaptics,
++                                onCheckedChange = {
++                                    buttonHaptics = it
++                                    commitSettings()
++                                    // Getar contoh, supaya langsung terasa seperti apa.
++                                    if (it) ButtonHaptics.preview(context, buttonHapticMs)
++                                }
++                            )
++                            if (buttonHaptics) {
++                                SettingDivider()
++                                SettingSliderRow(
++                                    title = "Lama getar",
++                                    desc = "Makin besar makin terasa. Naikkan bila getarnya kurang terasa di HP kamu.",
++                                    valueText = "$buttonHapticMs ms",
++                                    value = buttonHapticMs.toFloat(),
++                                    valueRange = ButtonHaptics.MIN_MS.toFloat()..ButtonHaptics.MAX_MS.toFloat(),
++                                    steps = 10,
++                                    onValueChange = {
++                                        buttonHapticMs = it.roundToInt().coerceIn(ButtonHaptics.MIN_MS, ButtonHaptics.MAX_MS)
++                                        commitSettings()
++                                    },
++                                    // Getar contoh tiap selesai mengubah angka (geser atau ketik).
++                                    onValueChangeFinished = { ButtonHaptics.preview(context, buttonHapticMs) }
++                                )
++                            }
++                            SettingDivider()
+                             SettingSliderRow(
+                                 title = "Opasitas tombol layar",
+                                 desc = "Mengalikan kepekatan semua tombol layar di atas pengaturan tiap tombol di editor. Pil menu dan FPS tidak ikut. Bisa juga diatur dari menu dalam game.",
+@@ -1832,6 +1866,8 @@ fun SettingsScreen(
+                         hotbarTouch = reset.hotbarTouchEnabled
+                         buttonLookDrag = reset.buttonLookDrag
+                         buttonSlide = reset.buttonSlide
++                        buttonHaptics = reset.buttonHaptics
++                        buttonHapticMs = reset.buttonHapticMs
+                         gyroEnabled = reset.gyroEnabled
+                         gyroSensitivity = reset.gyroSensitivity
+                         gyroInvertY = reset.gyroInvertY
+diff --git a/changelog/entries/20261227-getar-tombol.txt b/changelog/entries/20261227-getar-tombol.txt
+new file mode 100644
+index 0000000..40e05d1
+--- /dev/null
++++ b/changelog/entries/20261227-getar-tombol.txt
+@@ -0,0 +1,25 @@
++# judul: Getar saat tombol layar ditekan (opsional)
++[id]
+++ Getar saat tombol ditekan: HP bergetar singkat tiap tombol di layar ditekan. Nyalakan di Pengaturan > Kontrol > Sentuh > "Getar saat tombol ditekan"; lama getarnya bisa diatur (5 - 60 ms) dan ada getar contoh saat diubah.
++~ Fitur ini mati secara bawaan. Saat mati tidak ada beban tambahan di dalam game.
++[en]
+++ Vibrate on button press: your phone vibrates briefly every time an on-screen button is pressed. Turn it on in Settings > Controls > Touch > "Vibrate on button press"; the vibration length is adjustable (5 - 60 ms) and a sample vibration plays when you change it.
++~ This feature is off by default. When off, it adds no load in the game.
++[es]
+++ Vibrar al pulsar un botón: el teléfono vibra brevemente cada vez que se pulsa un botón de la pantalla. Actívalo en Ajustes > Controles > Táctil > "Vibrar al pulsar un botón"; la duración se puede ajustar (5 - 60 ms) y al cambiarla suena una vibración de muestra.
++~ Esta función está desactivada por defecto. Desactivada, no añade carga al juego.
++[fil]
+++ Mag-vibrate kapag pinindot ang button: saglit na magva-vibrate ang phone tuwing may pipindutin na button sa screen. I-on sa Settings > Controls > Touch > "Mag-vibrate kapag pinindot ang button"; maaaring i-adjust ang haba ng vibration (5 - 60 ms) at may sample na vibration kapag binago ito.
++~ Naka-off ang feature na ito bilang default. Kapag naka-off, walang dagdag na bigat sa game.
++[pt]
+++ Vibrar ao tocar em um botão: o celular vibra brevemente toda vez que um botão da tela é pressionado. Ative em Configurações > Controles > Toque > "Vibrar ao tocar em um botão"; a duração é ajustável (5 - 60 ms) e uma vibração de exemplo toca ao alterá-la.
++~ Este recurso vem desligado por padrão. Desligado, não adiciona carga ao jogo.
++[th]
+++ สั่นเมื่อกดปุ่ม: โทรศัพท์จะสั่นสั้น ๆ ทุกครั้งที่กดปุ่มบนหน้าจอ เปิดได้ที่ การตั้งค่า > การควบคุม > สัมผัส > "สั่นเมื่อกดปุ่ม" ปรับระยะเวลาการสั่นได้ (5 - 60 มิลลิวินาที) และมีการสั่นตัวอย่างเมื่อปรับค่า
++~ ฟีเจอร์นี้ปิดไว้เป็นค่าเริ่มต้น เมื่อปิดจะไม่เพิ่มภาระให้เกม
++[vi]
+++ Rung khi nhấn nút: điện thoại rung ngắn mỗi khi nhấn một nút trên màn hình. Bật trong Cài đặt > Điều khiển > Cảm ứng > "Rung khi nhấn nút"; thời gian rung chỉnh được (5 - 60 ms) và có rung thử khi bạn thay đổi.
++~ Tính năng này tắt theo mặc định. Khi tắt thì không tốn thêm tài nguyên trong game.
++[zh]
+++ 按下按钮时震动：每次按下屏幕上的按钮，手机都会短暂震动。在“设置 > 控制 > 触控 > 按下按钮时震动”中开启；震动时长可调（5 - 60 毫秒），调整时会播放示例震动。
++~ 此功能默认关闭。关闭时不会给游戏增加任何负担。
+# FIN part=1/1 files=12

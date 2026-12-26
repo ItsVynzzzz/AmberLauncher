@@ -1,0 +1,25 @@
+# judul: Getar saat tombol layar ditekan (opsional)
+[id]
++ Getar saat tombol ditekan: HP bergetar singkat tiap tombol di layar ditekan. Nyalakan di Pengaturan > Kontrol > Sentuh > "Getar saat tombol ditekan"; lama getarnya bisa diatur (5 - 60 ms) dan ada getar contoh saat diubah.
+~ Fitur ini mati secara bawaan. Saat mati tidak ada beban tambahan di dalam game.
+[en]
++ Vibrate on button press: your phone vibrates briefly every time an on-screen button is pressed. Turn it on in Settings > Controls > Touch > "Vibrate on button press"; the vibration length is adjustable (5 - 60 ms) and a sample vibration plays when you change it.
+~ This feature is off by default. When off, it adds no load in the game.
+[es]
++ Vibrar al pulsar un botón: el teléfono vibra brevemente cada vez que se pulsa un botón de la pantalla. Actívalo en Ajustes > Controles > Táctil > "Vibrar al pulsar un botón"; la duración se puede ajustar (5 - 60 ms) y al cambiarla suena una vibración de muestra.
+~ Esta función está desactivada por defecto. Desactivada, no añade carga al juego.
+[fil]
++ Mag-vibrate kapag pinindot ang button: saglit na magva-vibrate ang phone tuwing may pipindutin na button sa screen. I-on sa Settings > Controls > Touch > "Mag-vibrate kapag pinindot ang button"; maaaring i-adjust ang haba ng vibration (5 - 60 ms) at may sample na vibration kapag binago ito.
+~ Naka-off ang feature na ito bilang default. Kapag naka-off, walang dagdag na bigat sa game.
+[pt]
++ Vibrar ao tocar em um botão: o celular vibra brevemente toda vez que um botão da tela é pressionado. Ative em Configurações > Controles > Toque > "Vibrar ao tocar em um botão"; a duração é ajustável (5 - 60 ms) e uma vibração de exemplo toca ao alterá-la.
+~ Este recurso vem desligado por padrão. Desligado, não adiciona carga ao jogo.
+[th]
++ สั่นเมื่อกดปุ่ม: โทรศัพท์จะสั่นสั้น ๆ ทุกครั้งที่กดปุ่มบนหน้าจอ เปิดได้ที่ การตั้งค่า > การควบคุม > สัมผัส > "สั่นเมื่อกดปุ่ม" ปรับระยะเวลาการสั่นได้ (5 - 60 มิลลิวินาที) และมีการสั่นตัวอย่างเมื่อปรับค่า
+~ ฟีเจอร์นี้ปิดไว้เป็นค่าเริ่มต้น เมื่อปิดจะไม่เพิ่มภาระให้เกม
+[vi]
++ Rung khi nhấn nút: điện thoại rung ngắn mỗi khi nhấn một nút trên màn hình. Bật trong Cài đặt > Điều khiển > Cảm ứng > "Rung khi nhấn nút"; thời gian rung chỉnh được (5 - 60 ms) và có rung thử khi bạn thay đổi.
+~ Tính năng này tắt theo mặc định. Khi tắt thì không tốn thêm tài nguyên trong game.
+[zh]
++ 按下按钮时震动：每次按下屏幕上的按钮，手机都会短暂震动。在“设置 > 控制 > 触控 > 按下按钮时震动”中开启；震动时长可调（5 - 60 毫秒），调整时会播放示例震动。
+~ 此功能默认关闭。关闭时不会给游戏增加任何负担。

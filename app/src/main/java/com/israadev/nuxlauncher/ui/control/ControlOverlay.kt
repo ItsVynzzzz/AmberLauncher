@@ -42,6 +42,7 @@ import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -123,6 +124,9 @@ fun GameControlsLayer(
     buttonsAsWindows: Boolean = false
 ) {
     val density = LocalDensity.current
+    // Layanan getar sistem disimpan sekali (satu pencarian layanan); getarnya sendiri hanya jalan bila fitur dinyalakan.
+    val hapticContext = LocalContext.current
+    remember { ButtonHaptics.bind(hapticContext) }
     // Lapisan tombol hilang (game ditutup): hentikan semua makro supaya tidak ada yang jalan sendiri.
     DisposableEffect(Unit) {
         onDispose { MacroRegistry.stopAll() }
@@ -445,6 +449,7 @@ private fun MenuPillButton(
                         if (autoFade) touchTick++
                         val side = if (at.x < size.width / 2f) 1 else 2
                         if (!(side == 1 && gearOff)) {
+                            ButtonHaptics.tick()
                             pressedSide = side
                             tryAwaitRelease()
                             pressedSide = 0
@@ -482,6 +487,7 @@ private fun SystemIconButton(
             .pointerInput(Unit) {
                 detectTapGestures(
                     onPress = {
+                        ButtonHaptics.tick()
                         pressed = true
                         tryAwaitRelease()
                         pressed = false
@@ -503,6 +509,7 @@ private suspend fun PointerInputScope.awaitEachNewFinger(
     awaitPointerEventScope {
         while (true) {
             val down = awaitPointerEvent().changes.firstFast { it.changedToDownIgnoreConsumed() } ?: continue
+            ButtonHaptics.tick()
             block(down)
         }
     }
@@ -769,6 +776,7 @@ fun CustomVirtualButton(
                             if (canSlide) {
                                 val next = ButtonSlide.find(slideTarget.origin + change.position, slideInset, current)
                                 if (next != null) {
+                                    ButtonHaptics.tick()
                                     // Tombol baru ditekan dulu, baru yang lama dilepas, supaya tidak ada jeda.
                                     ButtonSlide.press(next)
                                     ButtonSlide.release(current)
@@ -797,6 +805,7 @@ fun CustomVirtualButton(
             base.pointerInput(button.id, button.isToggle, button.isMacro, button.macroType, button.macroCommand, button.macroComboKey, button.macroComboKeys, button.macroTurboIntervalMs, button.macroSteps, button.macroRunMode, button.macroRepeat, button.macroLoopDelayMs, button.macroJitterPercent) {
                 detectTapGestures(
                     onPress = {
+                        ButtonHaptics.tick()
                         if (button.isMacro) {
                             when (button.macroType) {
                                 "COMMAND" -> {

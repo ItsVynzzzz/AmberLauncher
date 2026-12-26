@@ -68,6 +68,7 @@ import com.israadev.nuxlauncher.core.renderer.MobileGluesConfig
 import com.israadev.nuxlauncher.core.plugin.NativePluginManager
 import com.israadev.nuxlauncher.core.settings.CustomResolution
 import com.israadev.nuxlauncher.core.settings.SettingsManager
+import com.israadev.nuxlauncher.ui.control.ButtonHaptics
 import com.israadev.nuxlauncher.core.utils.NuxVersionUtils
 import com.israadev.nuxlauncher.ui.components.*
 import com.israadev.nuxlauncher.ui.dialogs.NuxRendererPickerDialog
@@ -162,6 +163,8 @@ fun SettingsScreen(
     var hotbarTouch by remember(currentSettings.hotbarTouchEnabled) { mutableStateOf(currentSettings.hotbarTouchEnabled) }
     var buttonLookDrag by remember(currentSettings.buttonLookDrag) { mutableStateOf(currentSettings.buttonLookDrag) }
     var buttonSlide by remember(currentSettings.buttonSlide) { mutableStateOf(currentSettings.buttonSlide) }
+    var buttonHaptics by remember(currentSettings.buttonHaptics) { mutableStateOf(currentSettings.buttonHaptics) }
+    var buttonHapticMs by remember(currentSettings.buttonHapticMs) { mutableIntStateOf(currentSettings.buttonHapticMs) }
     var gyroEnabled by remember(currentSettings.gyroEnabled) { mutableStateOf(currentSettings.gyroEnabled) }
     var gyroSensitivity by remember(currentSettings.gyroSensitivity) { mutableIntStateOf(currentSettings.gyroSensitivity) }
     var gyroInvertY by remember(currentSettings.gyroInvertY) { mutableStateOf(currentSettings.gyroInvertY) }
@@ -262,6 +265,8 @@ fun SettingsScreen(
             hotbarTouchEnabled = hotbarTouch,
             buttonLookDrag = buttonLookDrag,
             buttonSlide = buttonSlide,
+            buttonHaptics = buttonHaptics,
+            buttonHapticMs = buttonHapticMs,
             gyroEnabled = gyroEnabled,
             gyroSensitivity = gyroSensitivity,
             gyroInvertY = gyroInvertY,
@@ -1115,6 +1120,35 @@ fun SettingsScreen(
                                 }
                             )
                             SettingDivider()
+                            SettingSwitchRow(
+                                title = "Getar saat tombol ditekan",
+                                desc = "HP bergetar singkat setiap kali tombol di layar ditekan. Mati secara bawaan; saat mati tidak ada beban tambahan di dalam game.",
+                                checked = buttonHaptics,
+                                onCheckedChange = {
+                                    buttonHaptics = it
+                                    commitSettings()
+                                    // Getar contoh, supaya langsung terasa seperti apa.
+                                    if (it) ButtonHaptics.preview(context, buttonHapticMs)
+                                }
+                            )
+                            if (buttonHaptics) {
+                                SettingDivider()
+                                SettingSliderRow(
+                                    title = "Lama getar",
+                                    desc = "Makin besar makin terasa. Naikkan bila getarnya kurang terasa di HP kamu.",
+                                    valueText = "$buttonHapticMs ms",
+                                    value = buttonHapticMs.toFloat(),
+                                    valueRange = ButtonHaptics.MIN_MS.toFloat()..ButtonHaptics.MAX_MS.toFloat(),
+                                    steps = 10,
+                                    onValueChange = {
+                                        buttonHapticMs = it.roundToInt().coerceIn(ButtonHaptics.MIN_MS, ButtonHaptics.MAX_MS)
+                                        commitSettings()
+                                    },
+                                    // Getar contoh tiap selesai mengubah angka (geser atau ketik).
+                                    onValueChangeFinished = { ButtonHaptics.preview(context, buttonHapticMs) }
+                                )
+                            }
+                            SettingDivider()
                             SettingSliderRow(
                                 title = "Opasitas tombol layar",
                                 desc = "Mengalikan kepekatan semua tombol layar di atas pengaturan tiap tombol di editor. Pil menu dan FPS tidak ikut. Bisa juga diatur dari menu dalam game.",
@@ -1832,6 +1866,8 @@ fun SettingsScreen(
                         hotbarTouch = reset.hotbarTouchEnabled
                         buttonLookDrag = reset.buttonLookDrag
                         buttonSlide = reset.buttonSlide
+                        buttonHaptics = reset.buttonHaptics
+                        buttonHapticMs = reset.buttonHapticMs
                         gyroEnabled = reset.gyroEnabled
                         gyroSensitivity = reset.gyroSensitivity
                         gyroInvertY = reset.gyroInvertY

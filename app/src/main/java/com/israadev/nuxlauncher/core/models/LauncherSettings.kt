@@ -32,6 +32,10 @@ data class LauncherSettings(
     // tombol yang dilewati tanpa mengangkat jari. Bawaan nyala. Nilai ini juga dipakai pengguna lama: tanpa kolom
     // ini di berkas pengaturan tersimpan, bawaan di sini yang berlaku.
     val buttonSlide: Boolean = true,
+    // Getar singkat tiap tombol layar ditekan. Bawaan MATI; saat mati tidak ada pekerjaan tambahan di dalam game.
+    // Lama getar dalam milidetik (5 - 60).
+    val buttonHaptics: Boolean = false,
+    val buttonHapticMs: Int = 20,
     // Kamera dengan gyro: memutar kamera dengan menggerakkan HP (sensor gyroscope). Bawaan MATI dan sensor baru
     // dihidupkan saat dinyalakan, jadi tidak membebani HP yang tidak memakainya. Sensitivitas 100 = gerak HP dan gerak
     // kamera kira-kira searah 1:1 pada sensitivitas Minecraft bawaan; dinaikkan bila ingin cukup memiringkan sedikit.

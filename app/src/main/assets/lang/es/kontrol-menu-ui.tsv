@@ -1,0 +1,28 @@
+# Tombol Menu saat UI disembunyikan dan popup Material 3 (ControlButtonDialog, MenuHiddenUiCards)
+Saat UI disembunyikan	Cuando la interfaz está oculta
+Tampilan tombol menu setelah ikon mata ditekan dan semua tombol layar disembunyikan.	Cómo se ve el botón de menú después de tocar el ojo y ocultar todos los botones de la pantalla.
+UI tampil	Interfaz visible
+UI disembunyikan	Interfaz oculta
+Tampilan tombol:	Aspecto del botón:
+Kapsul	Cápsula
+Ikon saja	Solo iconos
+Tak terlihat	Invisible
+Hanya ikon tanpa kapsul. Paling bersih untuk layar Minecraft tanpa tombol.	Solo los iconos, sin cápsula. La opción más limpia para una pantalla de Minecraft sin botones.
+Tidak digambar sama sekali, tapi tetap bisa disentuh. Ketuk tempat tombol ini untuk memunculkan UI lagi.	No se dibuja nada, pero se puede seguir tocando. Toca donde está este botón para volver a mostrar la interfaz.
+Kapsul kaca tipis seperti biasa, tapi lebih redup.	La cápsula de cristal fina de siempre, pero más tenue.
+Warna ikon:	Color de los iconos:
+Putih	Blanco
+Abu-abu	Gris
+Kuning	Amarillo
+Kejelasan saat disembunyikan:	Visibilidad cuando está oculta:
+Makin kecil, tombol makin samar di layar yang bersih. Batas terendah 10%.	Cuanto menor, más tenue se ve el botón en una pantalla limpia. El mínimo es 10 %.
+Tampilkan gerigi:	Mostrar el engranaje:
+Matikan supaya hanya ikon mata yang terlihat. Selama UI disembunyikan, menu tidak bisa dibuka dari tombol ini.	Desactívalo para ver solo el icono del ojo. Mientras la interfaz esté oculta, no se puede abrir el menú desde este botón.
+Coret ikon mata:	Tachar el ojo:
+Beri garis miring pada ikon mata sebagai penanda UI sedang disembunyikan.	Dibuja una raya sobre el icono del ojo para indicar que la interfaz está oculta.
+Pudar sendiri:	Atenuarse solo:
+Setelah 3 detik tidak disentuh, tombol memudar hampir hilang. Sentuh lagi untuk menerangkannya.	Tras 3 segundos sin tocarlo, el botón se desvanece casi por completo. Tócalo de nuevo para que vuelva a verse.
+Kembalikan ke bawaan	Restablecer valores
+Atur tampilan tombol saat UI disembunyikan di tab Gaya.	Ajusta el aspecto del botón con la interfaz oculta en la pestaña Estilo.
+Atur seberapa jelas tombol menu, bentuk sudutnya, dan tampilannya saat UI disembunyikan.	Ajusta la visibilidad del botón de menú, la forma de sus esquinas y su aspecto con la interfaz oculta.
+Tanpa nama	Sin nombre

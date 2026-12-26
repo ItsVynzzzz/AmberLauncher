@@ -3,6 +3,8 @@ package com.israadev.nuxlauncher.ui.control
 import android.graphics.Paint
 import android.graphics.Typeface
 import android.os.SystemClock
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -10,6 +12,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -49,6 +52,7 @@ import com.israadev.nuxlauncher.FpsMode
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.ScrollDirection
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+import com.israadev.nuxlauncher.core.controls.models.HiddenUi
 import com.israadev.nuxlauncher.core.controls.ControlLayers
 import com.israadev.nuxlauncher.core.controls.ControlLimits
 import com.israadev.nuxlauncher.core.controls.ControlLook
@@ -390,6 +394,10 @@ private fun DrawScope.drawFpsReadout(value: Int, pinned: Boolean, ram: String, r
  * Pil menu di kontrol layar: separuh kiri (gerigi) membuka menu, separuh kanan (mata) menyembunyikan atau memunculkan
  * UI. Bagian yang ditekan jadi kuning selama jari menahan. Hanya satu gambar kanvas; status tekan dibaca saat
  * menggambar, jadi menekan tidak menyusun ulang apa pun.
+ *
+ * Saat UI disembunyikan tampilannya mengikuti pilihan pemain di editor kontrol (lihat [HiddenUi]): gerigi boleh
+ * dimatikan (separuh kiri tidak melakukan apa-apa, supaya menu tidak terbuka tanpa sengaja di layar yang bersih) dan pil
+ * boleh memudar sendiri bila lama tidak disentuh. Menyentuhnya lagi langsung menerangkannya.
  */
 @Composable
 private fun MenuPillButton(
@@ -404,19 +412,51 @@ private fun MenuPillButton(
     val spec = remember(btn, uiHidden) { skinSpecFor(btn, slash = uiHidden) }
     val openMenu by rememberUpdatedState(onMenu)
     val toggleUi by rememberUpdatedState(onToggleUi)
+    // Separuh kiri tidak aktif hanya saat UI disembunyikan dan gerigi dimatikan.
+    val gearOff = uiHidden && !btn.hiddenGear
+
+    // Pudar sendiri: setelah UI disembunyikan dan tidak disentuh beberapa detik, pil memudar. Tiap sentuhan
+    // ([touchTick]) menghitung ulang dari awal.
+    var idleFaded by remember { mutableStateOf(false) }
+    var touchTick by remember { mutableIntStateOf(0) }
+    val autoFade = uiHidden && btn.hiddenAutoFade && btn.hiddenLook != HiddenUi.INVISIBLE
+    LaunchedEffect(autoFade, touchTick) {
+        idleFaded = false
+        if (autoFade) {
+            delay(HiddenUi.AUTO_FADE_DELAY_MS)
+            idleFaded = true
+        }
+    }
+    val fade by animateFloatAsState(
+        targetValue = if (idleFaded) HiddenUi.AUTO_FADE_FACTOR else 1f,
+        animationSpec = tween(durationMillis = if (idleFaded) 700 else 120),
+        label = "menuPillFade"
+    )
 
     Box(
         modifier = modifier
             .size(width = btn.shownWidthDp().dp, height = btn.heightDp.dp)
-            .drawBehind { drawControlButton(spec, false, pressedSide = pressedSide) }
-            .pointerInput(Unit) {
+            // fade dibaca di sini (saat menggambar), jadi animasinya tidak menyusun ulang tombol.
+            .drawBehind { drawControlButton(spec, false, pressedSide = pressedSide, fadeMul = fade) }
+            .pointerInput(gearOff, autoFade) {
                 detectTapGestures(
                     onPress = { at ->
-                        pressedSide = if (at.x < size.width / 2f) 1 else 2
-                        tryAwaitRelease()
-                        pressedSide = 0
+                        // Hanya perlu menghitung sentuhan bila pudar sendiri menyala (tidak menyusun ulang tombol lain).
+                        if (autoFade) touchTick++
+                        val side = if (at.x < size.width / 2f) 1 else 2
+                        if (!(side == 1 && gearOff)) {
+                            pressedSide = side
+                            tryAwaitRelease()
+                            pressedSide = 0
+                        }
                     },
-                    onTap = { at -> if (at.x < size.width / 2f) openMenu() else toggleUi() }
+                    onTap = { at ->
+                        if (at.x < size.width / 2f) {
+                            if (!gearOff) openMenu()
+                        } else {
+                            toggleUi()
+                        }
+                    }
                 )
             }
     )

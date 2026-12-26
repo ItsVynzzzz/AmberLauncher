@@ -7,6 +7,7 @@ import com.google.gson.JsonParser
 import com.israadev.nuxlauncher.core.controls.models.ControlCorners
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+import com.israadev.nuxlauncher.core.controls.models.HiddenUi
 import com.israadev.nuxlauncher.core.controls.models.MacroRunMode
 import com.israadev.nuxlauncher.core.controls.models.ScrollDirection
 import java.util.UUID
@@ -131,6 +132,13 @@ object ControlLayoutIO {
         if (b.lookThrough) o.addProperty("lookThrough", true)
         if (b.isLabel) o.addProperty("isLabel", true)
         if (b.scrollDirection.isNotEmpty()) o.addProperty("scrollDirection", b.scrollDirection)
+        // Pengaturan pil menu saat UI disembunyikan: hanya ditulis bila beda dari bawaan.
+        if (b.hiddenLook != HiddenUi.GLASS) o.addProperty("hiddenLook", b.hiddenLook)
+        if (b.hiddenTint != HiddenUi.WHITE) o.addProperty("hiddenTint", b.hiddenTint)
+        if (b.hiddenOpacity != HiddenUi.DEFAULT_OPACITY) o.addProperty("hiddenOpacity", b.hiddenOpacity)
+        if (!b.hiddenGear) o.addProperty("hiddenGear", false)
+        if (!b.hiddenSlash) o.addProperty("hiddenSlash", false)
+        if (b.hiddenAutoFade) o.addProperty("hiddenAutoFade", true)
         return o
     }
 
@@ -235,6 +243,11 @@ object ControlLayoutIO {
         var scrollDirection = o.str("scrollDirection", "", 12)
         if (!plain || isScroll || isLabel || !ScrollDirection.isValid(scrollDirection)) scrollDirection = ""
 
+        // Pengaturan "saat UI disembunyikan" hanya berarti untuk pil menu; selain itu dibuang dari berkas orang lain.
+        val isPill = isSystem && (systemAction == "MENU" || systemAction == "CLOSE")
+        val hiddenLook = o.str("hiddenLook", d.hiddenLook, 12)
+        val hiddenTint = o.str("hiddenTint", d.hiddenTint, 12)
+
         return CustomControlButton(
             id = id,
             name = o.str("name", d.name, MAX_NAME),
@@ -279,7 +292,13 @@ object ControlLayoutIO {
             cornerMask = ControlCorners.clean(o.int("cornerMask", d.cornerMask, 0, ControlCorners.ALL)),
             lookThrough = plain && o.bool("lookThrough", d.lookThrough),
             isLabel = isLabel,
-            scrollDirection = scrollDirection
+            scrollDirection = scrollDirection,
+            hiddenLook = if (isPill && HiddenUi.isValidLook(hiddenLook)) hiddenLook else d.hiddenLook,
+            hiddenTint = if (isPill && HiddenUi.isValidTint(hiddenTint)) hiddenTint else d.hiddenTint,
+            hiddenOpacity = if (isPill) o.float("hiddenOpacity", d.hiddenOpacity, HiddenUi.MIN_OPACITY, 1f) else d.hiddenOpacity,
+            hiddenGear = !isPill || o.bool("hiddenGear", d.hiddenGear),
+            hiddenSlash = !isPill || o.bool("hiddenSlash", d.hiddenSlash),
+            hiddenAutoFade = isPill && o.bool("hiddenAutoFade", d.hiddenAutoFade)
         )
     }
 

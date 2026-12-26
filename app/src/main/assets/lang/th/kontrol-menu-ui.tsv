@@ -1,0 +1,28 @@
+# Tombol Menu saat UI disembunyikan dan popup Material 3 (ControlButtonDialog, MenuHiddenUiCards)
+Saat UI disembunyikan	เมื่อซ่อน UI
+Tampilan tombol menu setelah ikon mata ditekan dan semua tombol layar disembunyikan.	รูปลักษณ์ของปุ่มเมนูหลังกดไอคอนรูปตาและซ่อนปุ่มบนหน้าจอทั้งหมด
+UI tampil	แสดง UI
+UI disembunyikan	ซ่อน UI
+Tampilan tombol:	รูปลักษณ์ปุ่ม:
+Kapsul	แคปซูล
+Ikon saja	เฉพาะไอคอน
+Tak terlihat	มองไม่เห็น
+Hanya ikon tanpa kapsul. Paling bersih untuk layar Minecraft tanpa tombol.	เฉพาะไอคอน ไม่มีแคปซูล สะอาดที่สุดสำหรับหน้าจอ Minecraft ที่ไม่มีปุ่ม
+Tidak digambar sama sekali, tapi tetap bisa disentuh. Ketuk tempat tombol ini untuk memunculkan UI lagi.	ไม่แสดงเลย แต่ยังแตะได้ แตะที่ตำแหน่งของปุ่มนี้เพื่อให้ UI กลับมาแสดงอีกครั้ง
+Kapsul kaca tipis seperti biasa, tapi lebih redup.	แคปซูลกระจกบางๆ เหมือนปกติ แต่จางกว่า
+Warna ikon:	สีไอคอน:
+Putih	ขาว
+Abu-abu	เทา
+Kuning	เหลือง
+Kejelasan saat disembunyikan:	ความชัดเมื่อซ่อน:
+Makin kecil, tombol makin samar di layar yang bersih. Batas terendah 10%.	ยิ่งน้อย ปุ่มยิ่งจางบนหน้าจอที่สะอาด ต่ำสุดคือ 10%
+Tampilkan gerigi:	แสดงเฟือง:
+Matikan supaya hanya ikon mata yang terlihat. Selama UI disembunyikan, menu tidak bisa dibuka dari tombol ini.	ปิดเพื่อให้เห็นเฉพาะไอคอนรูปตา ขณะที่ซ่อน UI จะเปิดเมนูจากปุ่มนี้ไม่ได้
+Coret ikon mata:	ขีดฆ่าไอคอนตา:
+Beri garis miring pada ikon mata sebagai penanda UI sedang disembunyikan.	ขีดเส้นเฉียงบนไอคอนรูปตาเพื่อบอกว่ากำลังซ่อน UI อยู่
+Pudar sendiri:	จางเอง:
+Setelah 3 detik tidak disentuh, tombol memudar hampir hilang. Sentuh lagi untuk menerangkannya.	เมื่อไม่ได้แตะนาน 3 วินาที ปุ่มจะจางลงเกือบหายไป แตะอีกครั้งเพื่อให้ชัดขึ้น
+Kembalikan ke bawaan	คืนค่าเริ่มต้น
+Atur tampilan tombol saat UI disembunyikan di tab Gaya.	ตั้งค่ารูปลักษณ์ของปุ่มเมื่อซ่อน UI ได้ที่แท็บรูปแบบ
+Atur seberapa jelas tombol menu, bentuk sudutnya, dan tampilannya saat UI disembunyikan.	ตั้งค่าความชัดของปุ่มเมนู รูปทรงมุม และรูปลักษณ์เมื่อซ่อน UI
+Tanpa nama	ไม่มีชื่อ

@@ -275,6 +275,11 @@ fun NuxDialog(
     scrimAlpha: (() -> Float)? = null,
     cardAlpha: (() -> Float)? = null,
     densityScale: Float? = null,
+    // Dialog yang punya tema sendiri (mis. dialog pengaturan tombol kontrol yang bergaya Material 3) mengganti isian,
+    // tepi, dan sudut kartunya; bawaan tetap panel kaca gelap.
+    containerColor: Color = NuxColors.Panel,
+    containerEdge: Brush? = null,
+    containerCorner: Dp? = null,
     overlay: @Composable BoxScope.() -> Unit = {},
     content: @Composable () -> Unit
 ) {
@@ -341,9 +346,9 @@ fun NuxDialog(
                 }
                 NuxCard(
                     modifier = shownModifier,
-                    backgroundColor = NuxColors.Panel,
-                    borderBrush = dialogEdge,
-                    cornerRadius = (24.dp).resp(),
+                    backgroundColor = containerColor,
+                    borderBrush = containerEdge ?: dialogEdge,
+                    cornerRadius = containerCorner ?: (24.dp).resp(),
                     fillMaxHeight = fillMaxHeight
                 ) {
                     content()

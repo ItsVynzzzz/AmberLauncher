@@ -1,0 +1,28 @@
+# Tombol Menu saat UI disembunyikan dan popup Material 3 (ControlButtonDialog, MenuHiddenUiCards)
+Saat UI disembunyikan	Kapag nakatago ang UI
+Tampilan tombol menu setelah ikon mata ditekan dan semua tombol layar disembunyikan.	Itsura ng menu button matapos pindutin ang icon ng mata at itago ang lahat ng button sa screen.
+UI tampil	Nakikita ang UI
+UI disembunyikan	Nakatago ang UI
+Tampilan tombol:	Itsura ng button:
+Kapsul	Kapsula
+Ikon saja	Mga icon lang
+Tak terlihat	Hindi nakikita
+Hanya ikon tanpa kapsul. Paling bersih untuk layar Minecraft tanpa tombol.	Mga icon lang, walang kapsula. Pinakamalinis para sa Minecraft screen na walang button.
+Tidak digambar sama sekali, tapi tetap bisa disentuh. Ketuk tempat tombol ini untuk memunculkan UI lagi.	Hindi talaga ipinapakita, pero pwede pa ring pindutin. Pindutin ang lugar ng button na ito para ibalik ang UI.
+Kapsul kaca tipis seperti biasa, tapi lebih redup.	Manipis na glass na kapsula gaya ng dati, pero mas madilim.
+Warna ikon:	Kulay ng mga icon:
+Putih	Puti
+Abu-abu	Abo
+Kuning	Dilaw
+Kejelasan saat disembunyikan:	Linaw kapag nakatago:
+Makin kecil, tombol makin samar di layar yang bersih. Batas terendah 10%.	Habang mas maliit, mas malabo ang button sa malinis na screen. Pinakamababa ang 10%.
+Tampilkan gerigi:	Ipakita ang gear:
+Matikan supaya hanya ikon mata yang terlihat. Selama UI disembunyikan, menu tidak bisa dibuka dari tombol ini.	I-off para ang icon ng mata lang ang makita. Habang nakatago ang UI, hindi mabubuksan ang menu mula sa button na ito.
+Coret ikon mata:	Guhitan ang mata:
+Beri garis miring pada ikon mata sebagai penanda UI sedang disembunyikan.	Naglalagay ng guhit sa icon ng mata bilang tanda na nakatago ang UI.
+Pudar sendiri:	Kusang kumukupas:
+Setelah 3 detik tidak disentuh, tombol memudar hampir hilang. Sentuh lagi untuk menerangkannya.	Pagkalipas ng 3 segundong walang hawak, halos mawala ang button. Hawakan ulit para lumiwanag.
+Kembalikan ke bawaan	Ibalik sa default
+Atur tampilan tombol saat UI disembunyikan di tab Gaya.	Itakda ang itsura ng button kapag nakatago ang UI sa tab na Estilo.
+Atur seberapa jelas tombol menu, bentuk sudutnya, dan tampilannya saat UI disembunyikan.	Itakda kung gaano kalinaw ang menu button, ang hugis ng mga sulok, at ang itsura nito kapag nakatago ang UI.
+Tanpa nama	Walang pangalan

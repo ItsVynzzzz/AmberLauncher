@@ -1,0 +1,33 @@
+# judul: Tombol Menu saat UI disembunyikan bisa diatur di editor kontrol, popup tombol bergaya Material 3
+[id]
++ Tombol Menu (gerigi dan mata) kini punya pengaturan "Saat UI disembunyikan" di editor kontrol, tab Gaya: kapsul redup, ikon saja, atau tak terlihat; ikon putih, abu-abu, atau kuning; kejelasan; gerigi bisa disembunyikan; mata bisa dicoret atau tidak; dan pudar sendiri. Ada pratinjau dua keadaan.
+~ Saat UI disembunyikan, tombol Menu tidak lagi berwarna kuning, bawaannya putih polos supaya layar Minecraft tetap bersih.
+~ Popup pengaturan tombol di editor kontrol dibuat ulang dengan Material 3: rail tab, kartu tonal, chip, saklar, dan tombol aksi yang lebih rapi.
+[en]
++ The Menu button (gear and eye) now has a "When the UI is hidden" setting in the control editor, Style tab: dim capsule, icons only, or invisible; white, grey or yellow icons; visibility; an option to hide the gear; a slash on the eye or not; and fading on its own. A preview shows both states.
+~ When the UI is hidden, the Menu button is no longer yellow; the default is plain white so the Minecraft screen stays clean.
+~ The button settings popup in the control editor was rebuilt with Material 3: tab rail, tonal cards, chips, switches and tidier action buttons.
+[es]
++ El botón Menú (engranaje y ojo) ahora tiene el ajuste "Cuando la interfaz está oculta" en el editor de controles, pestaña Estilo: cápsula tenue, solo iconos o invisible; iconos blancos, grises o amarillos; visibilidad; ocultar el engranaje; tachar o no el ojo; y atenuarse solo. Una vista previa muestra ambos estados.
+~ Con la interfaz oculta, el botón Menú ya no es amarillo; por defecto es blanco liso para que la pantalla de Minecraft siga limpia.
+~ La ventana de ajustes del botón en el editor de controles se rehízo con Material 3: rail de pestañas, tarjetas tonales, chips, interruptores y botones de acción más ordenados.
+[fil]
++ Ang Menu button (gear at mata) ay may bagong setting na "Kapag nakatago ang UI" sa control editor, tab na Estilo: malabong kapsula, mga icon lang, o hindi nakikita; puti, abo, o dilaw na icon; linaw; pwedeng itago ang gear; may guhit o wala sa mata; at kusang kumukupas. May preview ng dalawang estado.
+~ Kapag nakatago ang UI, hindi na dilaw ang Menu button; plain na puti ang default para malinis ang Minecraft screen.
+~ Ginawang muli gamit ang Material 3 ang popup ng setting ng button sa control editor: tab rail, tonal na card, chip, switch, at mas maayos na action button.
+[pt]
++ O botão Menu (engrenagem e olho) agora tem o ajuste "Quando a interface está oculta" no editor de controles, aba Estilo: cápsula fraca, só ícones ou invisível; ícones brancos, cinza ou amarelos; visibilidade; esconder a engrenagem; riscar ou não o olho; e esmaecer sozinho. Uma prévia mostra os dois estados.
+~ Com a interface oculta, o botão Menu não é mais amarelo; o padrão é branco liso para a tela do Minecraft continuar limpa.
+~ A janela de ajustes do botão no editor de controles foi refeita com Material 3: trilho de abas, cartões tonais, chips, interruptores e botões de ação mais organizados.
+[th]
++ ปุ่มเมนู (เฟืองและตา) มีการตั้งค่า "เมื่อซ่อน UI" ในตัวแก้ไขการควบคุม แท็บรูปแบบ: แคปซูลจาง เฉพาะไอคอน หรือมองไม่เห็น ไอคอนสีขาว เทา หรือเหลือง ความชัด ซ่อนเฟืองได้ ขีดฆ่าตาหรือไม่ก็ได้ และจางเอง มีตัวอย่างให้ดูทั้งสองสถานะ
+~ เมื่อซ่อน UI ปุ่มเมนูไม่เป็นสีเหลืองอีกต่อไป ค่าเริ่มต้นเป็นสีขาวเรียบเพื่อให้หน้าจอ Minecraft สะอาด
+~ หน้าต่างตั้งค่าปุ่มในตัวแก้ไขการควบคุมถูกสร้างใหม่ด้วย Material 3: แถบแท็บ การ์ดโทนสี ชิป สวิตช์ และปุ่มการทำงานที่เป็นระเบียบขึ้น
+[vi]
++ Nút Menu (bánh răng và con mắt) có thêm cài đặt "Khi ẩn giao diện" trong trình chỉnh điều khiển, tab Kiểu dáng: viên nang mờ, chỉ biểu tượng hoặc vô hình; biểu tượng trắng, xám hoặc vàng; độ rõ; ẩn bánh răng; gạch chéo con mắt hoặc không; và tự mờ dần. Có xem trước cả hai trạng thái.
+~ Khi ẩn giao diện, nút Menu không còn màu vàng; mặc định là màu trắng trơn để màn hình Minecraft luôn gọn.
+~ Cửa sổ cài đặt nút trong trình chỉnh điều khiển được làm lại bằng Material 3: thanh tab, thẻ tông màu, chip, công tắc và nút hành động gọn gàng hơn.
+[zh]
++ 菜单按钮（齿轮和眼睛）在控制编辑器的“样式”标签页新增“隐藏界面时”设置：暗淡胶囊、仅图标或不可见；白色、灰色或黄色图标；清晰度；可隐藏齿轮；眼睛可划掉或不划；以及自动淡出。并提供两种状态的预览。
+~ 隐藏界面时，菜单按钮不再是黄色；默认改为纯白，让 Minecraft 画面保持干净。
+~ 控制编辑器里的按钮设置弹窗用 Material 3 重新设计：标签导航栏、色调卡片、芯片、开关和更整洁的操作按钮。

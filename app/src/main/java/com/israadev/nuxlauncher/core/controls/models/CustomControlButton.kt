@@ -71,8 +71,47 @@ data class CustomControlButton(
     val isLabel: Boolean = false,
     // Tombol gulir hotbar satu arah (beda dengan widget gulir isScroll yang punya dua setengah): "UP", "DOWN" (diulang
     // selama ditahan), "UP_ONCE", "DOWN_ONCE" (sekali tiap sentuh). Kosong = bukan tombol gulir satu arah.
-    val scrollDirection: String = ""
+    val scrollDirection: String = "",
+    // Khusus pil menu (tombol sistem MENU): tampilannya saat UI disembunyikan lewat ikon mata. Layout lama tanpa kolom-kolom
+    // ini memakai nilai bawaan (kapsul kaca redup, ikon putih, tanpa kuning). Lihat [HiddenUi].
+    val hiddenLook: String = HiddenUi.GLASS,
+    val hiddenTint: String = HiddenUi.WHITE,
+    val hiddenOpacity: Float = HiddenUi.DEFAULT_OPACITY,
+    val hiddenGear: Boolean = true,
+    val hiddenSlash: Boolean = true,
+    val hiddenAutoFade: Boolean = false
 )
+
+/**
+ * Pilihan tampilan pil menu saat UI disembunyikan ([CustomControlButton.hiddenLook], [CustomControlButton.hiddenTint]).
+ * Nilai tak dikenal diperlakukan sebagai bawaan (GLASS, WHITE).
+ */
+object HiddenUi {
+    /** Kapsul kaca tipis seperti biasa, tapi lebih redup. */
+    const val GLASS = "GLASS"
+
+    /** Hanya ikonnya, tanpa kapsul dan garis. */
+    const val PLAIN = "PLAIN"
+
+    /** Tidak digambar sama sekali; tetap bisa disentuh. */
+    const val INVISIBLE = "INVISIBLE"
+
+    const val WHITE = "WHITE"
+    const val GREY = "GREY"
+    const val YELLOW = "YELLOW"
+
+    const val MIN_OPACITY = 0.10f
+    const val DEFAULT_OPACITY = 0.55f
+
+    /** Setelah berapa lama UI disembunyikan pil mulai memudar sendiri bila "pudar sendiri" menyala (ms). */
+    const val AUTO_FADE_DELAY_MS = 3000L
+
+    /** Kepekatan pil yang sudah memudar sendiri, sebagai pengali kepekatan saat disembunyikan. */
+    const val AUTO_FADE_FACTOR = 0.22f
+
+    fun isValidLook(v: String): Boolean = v == GLASS || v == PLAIN || v == INVISIBLE
+    fun isValidTint(v: String): Boolean = v == WHITE || v == GREY || v == YELLOW
+}
 
 /** Bit sudut untuk [CustomControlButton.cornerMask]. */
 object ControlCorners {

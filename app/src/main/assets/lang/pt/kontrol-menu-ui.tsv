@@ -1,0 +1,28 @@
+# Tombol Menu saat UI disembunyikan dan popup Material 3 (ControlButtonDialog, MenuHiddenUiCards)
+Saat UI disembunyikan	Quando a interface está oculta
+Tampilan tombol menu setelah ikon mata ditekan dan semua tombol layar disembunyikan.	Como o botão de menu aparece depois de tocar no olho e ocultar todos os botões da tela.
+UI tampil	Interface visível
+UI disembunyikan	Interface oculta
+Tampilan tombol:	Aparência do botão:
+Kapsul	Cápsula
+Ikon saja	Só ícones
+Tak terlihat	Invisível
+Hanya ikon tanpa kapsul. Paling bersih untuk layar Minecraft tanpa tombol.	Só os ícones, sem cápsula. A opção mais limpa para uma tela do Minecraft sem botões.
+Tidak digambar sama sekali, tapi tetap bisa disentuh. Ketuk tempat tombol ini untuk memunculkan UI lagi.	Nada é desenhado, mas ainda dá para tocar. Toque onde este botão está para mostrar a interface de novo.
+Kapsul kaca tipis seperti biasa, tapi lebih redup.	A cápsula de vidro fina de sempre, só que mais fraca.
+Warna ikon:	Cor dos ícones:
+Putih	Branco
+Abu-abu	Cinza
+Kuning	Amarelo
+Kejelasan saat disembunyikan:	Visibilidade quando oculta:
+Makin kecil, tombol makin samar di layar yang bersih. Batas terendah 10%.	Quanto menor, mais fraco o botão fica numa tela limpa. O mínimo é 10%.
+Tampilkan gerigi:	Mostrar a engrenagem:
+Matikan supaya hanya ikon mata yang terlihat. Selama UI disembunyikan, menu tidak bisa dibuka dari tombol ini.	Desative para ver só o ícone do olho. Enquanto a interface estiver oculta, o menu não pode ser aberto por este botão.
+Coret ikon mata:	Riscar o olho:
+Beri garis miring pada ikon mata sebagai penanda UI sedang disembunyikan.	Desenha um risco sobre o ícone do olho para indicar que a interface está oculta.
+Pudar sendiri:	Esmaecer sozinho:
+Setelah 3 detik tidak disentuh, tombol memudar hampir hilang. Sentuh lagi untuk menerangkannya.	Depois de 3 segundos sem toque, o botão quase desaparece. Toque nele de novo para clareá-lo.
+Kembalikan ke bawaan	Restaurar padrão
+Atur tampilan tombol saat UI disembunyikan di tab Gaya.	Ajuste a aparência do botão com a interface oculta na aba Estilo.
+Atur seberapa jelas tombol menu, bentuk sudutnya, dan tampilannya saat UI disembunyikan.	Ajuste a visibilidade do botão de menu, o formato dos cantos e a aparência com a interface oculta.
+Tanpa nama	Sem nome

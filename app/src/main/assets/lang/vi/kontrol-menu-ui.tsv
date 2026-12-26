@@ -1,0 +1,28 @@
+# Tombol Menu saat UI disembunyikan dan popup Material 3 (ControlButtonDialog, MenuHiddenUiCards)
+Saat UI disembunyikan	Khi ẩn giao diện
+Tampilan tombol menu setelah ikon mata ditekan dan semua tombol layar disembunyikan.	Giao diện của nút menu sau khi nhấn biểu tượng con mắt và ẩn tất cả nút trên màn hình.
+UI tampil	Giao diện hiện
+UI disembunyikan	Giao diện ẩn
+Tampilan tombol:	Kiểu nút:
+Kapsul	Viên nang
+Ikon saja	Chỉ biểu tượng
+Tak terlihat	Vô hình
+Hanya ikon tanpa kapsul. Paling bersih untuk layar Minecraft tanpa tombol.	Chỉ có biểu tượng, không có viên nang. Gọn nhất cho màn hình Minecraft không có nút.
+Tidak digambar sama sekali, tapi tetap bisa disentuh. Ketuk tempat tombol ini untuk memunculkan UI lagi.	Hoàn toàn không hiển thị nhưng vẫn chạm được. Chạm vào vị trí nút này để hiện lại giao diện.
+Kapsul kaca tipis seperti biasa, tapi lebih redup.	Viên nang kính mỏng như thường, nhưng mờ hơn.
+Warna ikon:	Màu biểu tượng:
+Putih	Trắng
+Abu-abu	Xám
+Kuning	Vàng
+Kejelasan saat disembunyikan:	Độ rõ khi ẩn:
+Makin kecil, tombol makin samar di layar yang bersih. Batas terendah 10%.	Càng nhỏ thì nút càng mờ trên màn hình sạch. Thấp nhất là 10%.
+Tampilkan gerigi:	Hiện bánh răng:
+Matikan supaya hanya ikon mata yang terlihat. Selama UI disembunyikan, menu tidak bisa dibuka dari tombol ini.	Tắt để chỉ thấy biểu tượng con mắt. Khi giao diện đang ẩn, không thể mở menu từ nút này.
+Coret ikon mata:	Gạch chéo con mắt:
+Beri garis miring pada ikon mata sebagai penanda UI sedang disembunyikan.	Gạch chéo lên biểu tượng con mắt để báo giao diện đang bị ẩn.
+Pudar sendiri:	Tự mờ dần:
+Setelah 3 detik tidak disentuh, tombol memudar hampir hilang. Sentuh lagi untuk menerangkannya.	Sau 3 giây không chạm, nút mờ gần như biến mất. Chạm lại để nút sáng lên.
+Kembalikan ke bawaan	Khôi phục mặc định
+Atur tampilan tombol saat UI disembunyikan di tab Gaya.	Chỉnh kiểu nút khi ẩn giao diện ở tab Kiểu dáng.
+Atur seberapa jelas tombol menu, bentuk sudutnya, dan tampilannya saat UI disembunyikan.	Chỉnh độ rõ của nút menu, hình dạng góc và kiểu hiển thị khi ẩn giao diện.
+Tanpa nama	Chưa đặt tên

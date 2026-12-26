@@ -1,6 +1,23 @@
 package com.israadev.nuxlauncher.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import com.israadev.nuxlauncher.core.controls.models.HiddenUi
+import com.israadev.nuxlauncher.ui.control.drawControlButton
+import com.israadev.nuxlauncher.ui.control.skinSpecFor
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -86,25 +103,26 @@ import com.israadev.nuxlauncher.ui.components.EditableValue
 import com.israadev.nuxlauncher.ui.components.NuxDialog
 import com.israadev.nuxlauncher.ui.control.drawControlIcon
 import com.israadev.nuxlauncher.ui.control.isMenuPill
+import com.israadev.nuxlauncher.ui.control.shownWidthDp
 import com.israadev.nuxlauncher.ui.i18n.Text
 import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 
-// Warna editor tombol (gaya gelap-kuning, sama dengan bar atas editor dan bagian makro).
-private val Gold = Color(0xFFFFD60A)
-private val GoldSoft = Color(0xFFFFE566)
-private val Cream = Color(0xFFE9E4CC)
-private val Ink = Color(0xFF111111)
-private val RailDark = Color(0xFF121212)
-private val CardDark = Color(0xFF1B1B1B)
-private val FieldDark = Color(0xFF242424)
-private val LineDark = Color(0xFF313131)
-private val DangerDark = Color(0xFF3E181B)
-private val DangerText = Color(0xFFFF8A80)
+// Warna dialog: diambil dari skema Material 3 di ControlDialogTheme.kt (amber lembut di atas gelap hangat).
+private val Accent = ControlDialogScheme.primary
+private val AccentText = ControlDialogScheme.primary
+private val OnPanel = ControlDialogScheme.onSurface
+private val OnAccent = ControlDialogScheme.onPrimary
+private val RailBg = ControlDialogScheme.surface
+private val CardBg = ControlDialogScheme.surfaceContainerHigh
+private val FieldBg = ControlDialogScheme.surfaceContainerHighest
+private val Hairline = ControlDialogScheme.outlineVariant
+private val DangerBg = ControlDialogScheme.errorContainer
+private val Danger = ControlDialogScheme.error
 
-private val CardShape = RoundedCornerShape(10.dp)
-private val FieldShape = RoundedCornerShape(8.dp)
+private val Ty = ControlDialogTypography
+private val FieldShape = RoundedCornerShape(12.dp)
 
 /** Dialog memudar sampai segini saat slider disentuh; latar gelap di belakangnya hilang seluruhnya. */
 private const val FADED_CARD_ALPHA = 0.10f
@@ -212,6 +230,9 @@ internal fun ControlButtonDialog(
         densityScale = DIALOG_DENSITY_SCALE,
         scrimAlpha = { fadeScrim.value },
         cardAlpha = { fadeCard.value },
+        containerColor = ControlDialogScheme.surfaceContainerLow,
+        containerEdge = SolidColor(ControlDialogScheme.outlineVariant.copy(alpha = 0.7f)),
+        containerCorner = 28.dp,
         overlay = {
             // Nama dan nilai yang sedang diatur; di sisi layar yang jauh dari tombolnya.
             AnimatedVisibility(
@@ -226,22 +247,18 @@ internal fun ControlButtonDialog(
             }
         }
     ) {
-        CompositionLocalProvider(LocalAdjustTracker provides tracker) {
-            Column(modifier = Modifier.fillMaxSize()) {
-                Row(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                ) {
-                    // Daftar tab
+        ControlDialogTheme {
+            CompositionLocalProvider(LocalAdjustTracker provides tracker) {
+                Row(modifier = Modifier.fillMaxSize()) {
+                    // Rail tab ala Material 3: ikon dengan indikator kapsul di belakang yang terpilih.
                     Column(
                         modifier = Modifier
-                            .width(80.dp)
+                            .width(84.dp)
                             .fillMaxHeight()
-                            .background(RailDark)
+                            .background(RailBg)
                             .verticalScroll(rememberScrollState())
-                            .padding(6.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                            .padding(horizontal = 8.dp, vertical = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         tabs.forEach { item ->
                             RailTab(
@@ -253,69 +270,81 @@ internal fun ControlButtonDialog(
                         }
                     }
 
-                    // Isi tab; tiap tab mulai dari atas.
-                    key(active) {
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .verticalScroll(rememberScrollState())
-                                .padding(10.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            TabIntro(introFor(active))
-                            when (active) {
-                                ControlButtonTab.INFO -> InfoTab(button, onUpdate, onShowModeChange)
-                                ControlButtonTab.SIZE -> SizeTab(button, xRange, yRange, onUpdate)
-                                ControlButtonTab.STYLE -> StyleTab(button, onUpdate)
-                                ControlButtonTab.ACTION -> ActionTab(button, onUpdate, onPickKey)
-                                ControlButtonTab.MACRO -> MacroTab(button, onUpdate, onPickKey, onOpenMacroBuilder)
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                    ) {
+                        // Judul dan isi tab; tiap tab mulai dari atas.
+                        key(active) {
+                            Column(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxWidth()
+                            ) {
+                                DialogHeader(active, introFor(active, button), button)
+                                Column(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .fillMaxWidth()
+                                        .verticalScroll(rememberScrollState())
+                                        .padding(horizontal = 16.dp, vertical = 4.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    when (active) {
+                                        ControlButtonTab.INFO -> InfoTab(button, onUpdate, onShowModeChange)
+                                        ControlButtonTab.SIZE -> SizeTab(button, xRange, yRange, onUpdate)
+                                        ControlButtonTab.STYLE -> StyleTab(button, onUpdate)
+                                        ControlButtonTab.ACTION -> ActionTab(button, onUpdate, onPickKey)
+                                        ControlButtonTab.MACRO -> MacroTab(button, onUpdate, onPickKey, onOpenMacroBuilder)
+                                    }
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                }
                             }
                         }
-                    }
-                }
 
-                Divider()
+                        Divider()
 
-                // Baris aksi: selalu terlihat di tab mana pun.
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 8.dp, vertical = 7.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    BarButton(
-                        text = "Pratinjau",
-                        icon = Icons.Outlined.Visibility,
-                        onClick = onPreview,
-                        modifier = Modifier.weight(1f)
-                    )
-                    if (!button.isSystem) {
-                        BarButton(
-                            text = "Hapus",
-                            icon = Icons.Outlined.Delete,
-                            onClick = onDelete,
-                            modifier = Modifier.weight(1f),
-                            fill = DangerDark,
-                            edge = DangerDark,
-                            tint = DangerText
-                        )
-                        BarButton(
-                            text = "Duplikat",
-                            icon = Icons.Outlined.ContentCopy,
-                            onClick = onDuplicate,
-                            modifier = Modifier.weight(1f)
-                        )
+                        // Baris aksi: selalu terlihat di tab mana pun.
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            ActionButton(
+                                text = "Pratinjau",
+                                icon = Icons.Outlined.Visibility,
+                                onClick = onPreview,
+                                modifier = Modifier.weight(1f),
+                                kind = ActionKind.Tonal
+                            )
+                            if (!button.isSystem) {
+                                ActionButton(
+                                    text = "Hapus",
+                                    icon = Icons.Outlined.Delete,
+                                    onClick = onDelete,
+                                    modifier = Modifier.weight(1f),
+                                    kind = ActionKind.Danger
+                                )
+                                ActionButton(
+                                    text = "Duplikat",
+                                    icon = Icons.Outlined.ContentCopy,
+                                    onClick = onDuplicate,
+                                    modifier = Modifier.weight(1f),
+                                    kind = ActionKind.Tonal
+                                )
+                            }
+                            ActionButton(
+                                text = "Tutup",
+                                icon = Icons.Outlined.Check,
+                                onClick = onDismiss,
+                                modifier = Modifier.weight(1f),
+                                kind = ActionKind.Primary
+                            )
+                        }
                     }
-                    BarButton(
-                        text = "Tutup",
-                        icon = Icons.Outlined.Check,
-                        onClick = onDismiss,
-                        modifier = Modifier.weight(1f),
-                        fill = Gold,
-                        edge = GoldSoft,
-                        tint = Ink
-                    )
                 }
             }
         }
@@ -338,35 +367,35 @@ private fun InfoTab(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(FieldDark.copy(alpha = 0.6f), FieldShape)
-                    .border(1.dp, LineDark, FieldShape)
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                    .background(FieldBg, FieldShape)
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(button.name, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                Text("🔒 Tetap", color = GoldSoft, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                Text(button.name, style = Ty.titleSmall, color = OnPanel)
+                Text("🔒 Tetap", style = Ty.labelMedium, color = AccentText)
             }
         } else {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(FieldDark, FieldShape)
-                    .border(1.dp, LineDark, FieldShape)
-                    .padding(horizontal = 12.dp, vertical = 10.dp)
-            ) {
-                if (button.name.isEmpty()) {
-                    Text("Ketik nama, misalnya Lompat", color = Color(0xFF8C8774), fontSize = 13.sp)
-                }
-                BasicTextField(
-                    value = button.name,
-                    onValueChange = { name -> onUpdate { it.copy(name = name) } },
-                    textStyle = TextStyle(color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold),
-                    cursorBrush = SolidColor(Gold),
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth()
+            OutlinedTextField(
+                value = button.name,
+                onValueChange = { name -> onUpdate { it.copy(name = name) } },
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true,
+                textStyle = Ty.bodyLarge.copy(color = OnPanel, fontWeight = FontWeight.SemiBold),
+                placeholder = {
+                    Text("Ketik nama, misalnya Lompat", style = Ty.bodyMedium, color = ControlDialogScheme.outline)
+                },
+                shape = FieldShape,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Accent,
+                    unfocusedBorderColor = ControlDialogScheme.outline,
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedTextColor = OnPanel,
+                    unfocusedTextColor = OnPanel,
+                    cursorColor = Accent
                 )
-            }
+            )
         }
     }
 
@@ -374,8 +403,9 @@ private fun InfoTab(
         // Tombol sistem: fungsinya tetap, hanya dijelaskan.
         SettingCard {
             SectionTitle("Fungsi tombol:")
-            Text(systemActionText(button.systemAction), color = GoldSoft, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+            Text(systemActionText(button.systemAction), style = Ty.bodyMedium, color = AccentText)
             Note("🔒 Tombol bawaan launcher: fungsinya tetap dan tidak bisa dihapus.")
+            if (button.isMenuPill()) Note("Atur tampilan tombol saat UI disembunyikan di tab Gaya.")
         }
     } else {
         // Kapan tombol tampil: selalu / saat main / saat menu (tombol sistem selalu tampil).
@@ -525,6 +555,8 @@ private fun StyleTab(button: CustomControlButton, onUpdate: ButtonUpdate) {
             Note("Joystick selalu berbentuk bulat.")
         }
     }
+    // Pil menu: tampilannya saat UI disembunyikan (putih polos, tanpa kapsul, gerigi disembunyikan, dan lain-lain).
+    if (button.isMenuPill()) MenuHiddenUiCards(button, onUpdate)
     // Tombol sistem punya tampilan tetap (selalu terlihat); warna dan ikon hanya untuk tombol biasa.
     if (!button.isSystem) {
         ColorCard(button, onUpdate)
@@ -561,7 +593,7 @@ private fun ColorCard(button: CustomControlButton, onUpdate: ButtonUpdate) {
         ) {
             StyleChoiceChip("Bawaan", current == ControlLook.NO_COLOR) { onUpdate { it.copy(color = ControlLook.NO_COLOR) } }
             if (current != ControlLook.NO_COLOR) {
-                Text(ControlLook.hex(current), fontSize = 11.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+                Text(ControlLook.hex(current), fontSize = 11.sp, fontWeight = FontWeight.Black, color = AccentText)
             }
         }
         ControlLook.PALETTE.chunked(5).forEach { row ->
@@ -574,7 +606,7 @@ private fun ColorCard(button: CustomControlButton, onUpdate: ButtonUpdate) {
                             .height(30.dp)
                             .clip(FieldShape)
                             .background(Color(argb), FieldShape)
-                            .border(if (picked) 2.dp else 1.dp, if (picked) Gold else LineDark, FieldShape)
+                            .border(if (picked) 2.dp else 1.dp, if (picked) Accent else Hairline, FieldShape)
                             .clickable {
                                 val hsv = ControlLook.toHsv(argb)
                                 hue = hsv[0]
@@ -588,7 +620,7 @@ private fun ColorCard(button: CustomControlButton, onUpdate: ButtonUpdate) {
                             Icon(
                                 imageVector = Icons.Outlined.Check,
                                 contentDescription = null,
-                                tint = if (ControlLook.isLight(argb)) Ink else Color.White,
+                                tint = if (ControlLook.isLight(argb)) OnAccent else Color.White,
                                 modifier = Modifier.size(14.dp)
                             )
                         }
@@ -624,6 +656,179 @@ private fun ColorCard(button: CustomControlButton, onUpdate: ButtonUpdate) {
     }
 }
 
+/**
+ * Pengaturan pil menu saat UI disembunyikan lewat ikon mata (lihat [HiddenUi]): pratinjau dua keadaan, bentuk (kapsul,
+ * ikon saja, tak terlihat), warna ikon, kejelasan, gerigi, coretan pada mata, dan pudar sendiri. Semuanya disimpan di
+ * tombol menu pada tata letak, jadi ikut tersimpan dan ikut diekspor bersama tata letaknya.
+ */
+@Composable
+private fun MenuHiddenUiCards(button: CustomControlButton, onUpdate: ButtonUpdate) {
+    val look = if (HiddenUi.isValidLook(button.hiddenLook)) button.hiddenLook else HiddenUi.GLASS
+    val tint = if (HiddenUi.isValidTint(button.hiddenTint)) button.hiddenTint else HiddenUi.WHITE
+    val invisible = look == HiddenUi.INVISIBLE
+
+    SettingCard {
+        SectionTitle("Saat UI disembunyikan")
+        Note("Tampilan tombol menu setelah ikon mata ditekan dan semua tombol layar disembunyikan.")
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            MenuPillPreview(button, uiHidden = false, label = "UI tampil", modifier = Modifier.weight(1f))
+            MenuPillPreview(button, uiHidden = true, label = "UI disembunyikan", modifier = Modifier.weight(1f))
+        }
+    }
+
+    SettingCard {
+        SectionTitle("Tampilan tombol:")
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            listOf(
+                HiddenUi.GLASS to "Kapsul",
+                HiddenUi.PLAIN to "Ikon saja",
+                HiddenUi.INVISIBLE to "Tak terlihat"
+            ).forEach { (value, label) ->
+                ControlChoiceChip(
+                    label = label,
+                    selected = look == value,
+                    onClick = { onUpdate { it.copy(hiddenLook = value) } },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+        Note(
+            when (look) {
+                HiddenUi.PLAIN -> "Hanya ikon tanpa kapsul. Paling bersih untuk layar Minecraft tanpa tombol."
+                HiddenUi.INVISIBLE ->
+                    "Tidak digambar sama sekali, tapi tetap bisa disentuh. Ketuk tempat tombol ini untuk memunculkan UI lagi."
+                else -> "Kapsul kaca tipis seperti biasa, tapi lebih redup."
+            }
+        )
+        if (!invisible) {
+            SectionTitle("Warna ikon:")
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(
+                    HiddenUi.WHITE to "Putih",
+                    HiddenUi.GREY to "Abu-abu",
+                    HiddenUi.YELLOW to "Kuning"
+                ).forEach { (value, label) ->
+                    ControlChoiceChip(
+                        label = label,
+                        selected = tint == value,
+                        onClick = { onUpdate { it.copy(hiddenTint = value) } },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        }
+    }
+
+    if (!invisible) {
+        SettingCard {
+            StepSlider(
+                label = "Kejelasan saat disembunyikan:",
+                valueText = "${(button.hiddenOpacity * 100).roundToInt()}%",
+                value = button.hiddenOpacity.coerceIn(HiddenUi.MIN_OPACITY, 1f),
+                range = HiddenUi.MIN_OPACITY..1f,
+                step = 0.05f,
+                startLabel = "Samar",
+                endLabel = "Jelas",
+                hint = "Makin kecil, tombol makin samar di layar yang bersih. Batas terendah 10%.",
+                // Perubahannya tidak terlihat di tombol asli (editor menampilkan keadaan UI tampil), jadi dialog tidak memudar.
+                seeThrough = false,
+                editScale = 100f
+            ) { v ->
+                val pct = ((v * 100).roundToInt() / 100f).coerceIn(HiddenUi.MIN_OPACITY, 1f)
+                onUpdate { it.copy(hiddenOpacity = pct) }
+            }
+        }
+    }
+
+    SettingCard {
+        SwitchRow(
+            title = "Tampilkan gerigi:",
+            note = "Matikan supaya hanya ikon mata yang terlihat. Selama UI disembunyikan, menu tidak bisa dibuka dari tombol ini.",
+            checked = button.hiddenGear
+        ) { on -> onUpdate { it.copy(hiddenGear = on) } }
+        if (!invisible) {
+            Divider()
+            SwitchRow(
+                title = "Coret ikon mata:",
+                note = "Beri garis miring pada ikon mata sebagai penanda UI sedang disembunyikan.",
+                checked = button.hiddenSlash
+            ) { on -> onUpdate { it.copy(hiddenSlash = on) } }
+            Divider()
+            SwitchRow(
+                title = "Pudar sendiri:",
+                note = "Setelah 3 detik tidak disentuh, tombol memudar hampir hilang. Sentuh lagi untuk menerangkannya.",
+                checked = button.hiddenAutoFade
+            ) { on -> onUpdate { it.copy(hiddenAutoFade = on) } }
+        }
+    }
+
+    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        TextButton(
+            onClick = {
+                onUpdate {
+                    it.copy(
+                        hiddenLook = HiddenUi.GLASS,
+                        hiddenTint = HiddenUi.WHITE,
+                        hiddenOpacity = HiddenUi.DEFAULT_OPACITY,
+                        hiddenGear = true,
+                        hiddenSlash = true,
+                        hiddenAutoFade = false
+                    )
+                }
+            }
+        ) {
+            Text("Kembalikan ke bawaan", style = Ty.labelLarge)
+        }
+    }
+}
+
+/**
+ * Contoh pil menu di atas latar langit dan rumput: [uiHidden] = false memperlihatkan keadaan biasa, true keadaan setelah
+ * UI disembunyikan memakai pilihan pemain. Digambar dengan kode yang sama dengan di dalam game ([drawControlButton]).
+ * Pil yang terlalu besar dikecilkan supaya muat; "tak terlihat" digambar samar dengan garis putus-putus agar tetap tampak.
+ */
+@Composable
+private fun MenuPillPreview(button: CustomControlButton, uiHidden: Boolean, label: String, modifier: Modifier) {
+    val ghost = uiHidden && button.hiddenLook == HiddenUi.INVISIBLE
+    val h = minOf(button.heightDp, 56).coerceAtLeast(ControlLimits.MIN_SIZE_DP)
+    val w = (button.shownWidthDp().toFloat() * h / button.heightDp.coerceAtLeast(1)).roundToInt()
+        .coerceIn(h * 2, maxOf(h * 2, 150))
+    val shown = remember(button, ghost, h, w) {
+        button.copy(heightDp = h, widthDp = w, hiddenLook = if (ghost) HiddenUi.GLASS else button.hiddenLook)
+    }
+    val spec = remember(shown, uiHidden) { skinSpecFor(shown, slash = uiHidden) }
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(78.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color(0xFF7DB4E8), Color(0xFF9CC873), Color(0xFF6E9C4A))
+                    )
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Canvas(modifier = Modifier.size(width = w.dp, height = h.dp)) {
+                drawControlButton(spec, false, fadeMul = if (ghost) 0.4f else 1f)
+                if (ghost) {
+                    drawRoundRect(
+                        color = Color.White.copy(alpha = 0.75f),
+                        cornerRadius = CornerRadius(size.height / 2f),
+                        style = Stroke(width = 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f)))
+                    )
+                }
+            }
+        }
+        Text(label, style = Ty.labelMedium, color = ControlDialogScheme.onSurfaceVariant, maxLines = 1)
+    }
+}
+
 /** Batas gelap penggeser "Terang": warna hampir hitam hilang di balik layar game dan nuansanya tidak terbaca. */
 private const val MIN_BRIGHT = 0.25f
 
@@ -655,18 +860,19 @@ private fun IconCard(button: CustomControlButton, onUpdate: ButtonUpdate) {
 
 @Composable
 private fun IconTile(name: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val tone = if (selected) Gold else Cream
+    val cs = ControlDialogScheme
+    val tone = if (selected) cs.onPrimaryContainer else cs.onSurfaceVariant
     Box(
         modifier = modifier
-            .height(38.dp)
+            .height(40.dp)
             .clip(FieldShape)
-            .background(if (selected) Color(0x33FFD60A) else FieldDark, FieldShape)
-            .border(if (selected) 2.dp else 1.dp, if (selected) Gold else LineDark, FieldShape)
+            .background(if (selected) cs.primaryContainer else FieldBg, FieldShape)
+            .then(if (selected) Modifier.border(1.5.dp, cs.primary, FieldShape) else Modifier)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
         if (name.isEmpty()) {
-            Text("Aa", fontSize = 13.sp, fontWeight = FontWeight.Black, color = tone)
+            Text("Aa", style = Ty.labelLarge, color = tone)
         } else {
             Canvas(modifier = Modifier.size(26.dp)) {
                 drawControlIcon(name, size.width / 2f, size.height / 2f, size.width, tone)
@@ -675,18 +881,10 @@ private fun IconTile(name: String, selected: Boolean, modifier: Modifier, onClic
     }
 }
 
-/** Pilihan kecil berbentuk kapsul dengan tanda terpilih (bingkai kuning). */
+/** Pilihan kecil bergaya chip M3 (terpilih = isian tonal dan centang). */
 @Composable
 private fun StyleChoiceChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .background(if (selected) Color(0x33FFD60A) else FieldDark, RoundedCornerShape(6.dp))
-            .border(if (selected) 2.dp else 1.dp, if (selected) Gold else LineDark, RoundedCornerShape(6.dp))
-            .clickable { onClick() }
-            .padding(horizontal = 10.dp, vertical = 6.dp)
-    ) {
-        Text(label, fontSize = 11.sp, color = if (selected) Gold else GoldSoft, fontWeight = FontWeight.Bold, maxLines = 1)
-    }
+    ControlChoiceChip(label = label, selected = selected, onClick = onClick)
 }
 
 @Composable
@@ -698,7 +896,7 @@ private fun ActionTab(
     if (button.isJoystick) {
         SettingCard {
             SectionTitle("Jenis tombol:")
-            Text("🕹 Joystick untuk berjalan", color = GoldSoft, fontWeight = FontWeight.Black, fontSize = 11.sp)
+            Text("🕹 Joystick untuk berjalan", color = AccentText, fontWeight = FontWeight.Black, fontSize = 11.sp)
             Note("Geser ke segala arah untuk berjalan. Menggantikan tombol W, A, S, D.")
         }
         SettingCard {
@@ -715,8 +913,8 @@ private fun ActionTab(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(FieldDark, FieldShape)
-                    .border(1.dp, LineDark, FieldShape)
+                    .background(FieldBg, FieldShape)
+                    .border(1.dp, Hairline, FieldShape)
                     .clickable { onPickKey("MAIN") }
                     .padding(horizontal = 12.dp, vertical = 12.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -724,7 +922,7 @@ private fun ActionTab(
             ) {
                 Text(mappedName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Ganti >", color = GoldSoft, fontWeight = FontWeight.Black, fontSize = 11.sp)
+                Text("Ganti >", color = AccentText, fontWeight = FontWeight.Black, fontSize = 11.sp)
             }
             Note("Ketuk kotak di atas untuk memilih tombol keyboard atau klik mouse.")
         }
@@ -745,29 +943,29 @@ private fun MacroTab(
     onPickKey: (String) -> Unit,
     onOpenMacroBuilder: () -> Unit
 ) {
-    SettingCard(edge = if (button.isMacro) Gold else LineDark) {
+    SettingCard(edge = if (button.isMacro) Accent else Hairline) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("⚡ Mode Makro", fontSize = 11.sp, fontWeight = FontWeight.Black, color = if (button.isMacro) GoldSoft else Color.White)
+                    Text("⚡ Mode Makro", fontSize = 11.sp, fontWeight = FontWeight.Black, color = if (button.isMacro) AccentText else Color.White)
                     if (button.isMacro) {
                         Spacer(modifier = Modifier.width(6.dp))
                         Box(
                             modifier = Modifier
-                                .background(Color(0x33FFD60A), RoundedCornerShape(4.dp))
+                                .background(ControlDialogScheme.primaryContainer, RoundedCornerShape(4.dp))
                                 .padding(horizontal = 5.dp, vertical = 2.dp)
                         ) {
-                            Text("AKTIF", fontSize = 8.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+                            Text("AKTIF", fontSize = 8.sp, fontWeight = FontWeight.Black, color = AccentText)
                         }
                     }
                 }
                 Note("Satu ketukan menjalankan beberapa langkah otomatis. Fitur lanjutan.")
             }
             Spacer(modifier = Modifier.width(8.dp))
-            GoldSwitch(button.isMacro) { on -> onUpdate { it.copy(isMacro = on) } }
+            AccentSwitch(button.isMacro) { on -> onUpdate { it.copy(isMacro = on) } }
         }
     }
 
@@ -839,8 +1037,8 @@ internal fun PhysicalMacroOutput(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(FieldDark, FieldShape)
-                .border(1.dp, LineDark, FieldShape)
+                .background(FieldBg, FieldShape)
+                .border(1.dp, Hairline, FieldShape)
                 .clickable { onPickKey("MAIN") }
                 .padding(horizontal = 12.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -848,7 +1046,7 @@ internal fun PhysicalMacroOutput(
         ) {
             Text(mappedName, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 12.sp, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Ganti >", color = GoldSoft, fontWeight = FontWeight.Black, fontSize = 11.sp)
+            Text("Ganti >", color = AccentText, fontWeight = FontWeight.Black, fontSize = 11.sp)
         }
         Note(
             if (turbo) "Klik atau tombol yang dikirim berulang-ulang ke game. Klik kiri untuk menyerang atau menghancurkan, klik kanan untuk memakai atau memasang."
@@ -872,17 +1070,17 @@ private fun CommandMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
         value = button.macroCommand,
         onValueChange = { command -> onUpdate { it.copy(macroCommand = command) } },
         textStyle = TextStyle(color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
-        cursorBrush = SolidColor(GoldSoft),
+        cursorBrush = SolidColor(AccentText),
         modifier = Modifier
             .fillMaxWidth()
-            .background(RailDark, FieldShape)
-            .border(1.dp, LineDark, FieldShape)
+            .background(RailBg, FieldShape)
+            .border(1.dp, Hairline, FieldShape)
             .padding(horizontal = 10.dp, vertical = 10.dp),
         decorationBox = { innerTextField ->
             if (button.macroCommand.isEmpty()) {
                 Text(
                     text = "Contoh: /home atau Halo semua!",
-                    color = Color(0xFF8C8774),
+                    color = ControlDialogScheme.outline,
                     fontSize = 11.sp
                 )
             }
@@ -934,7 +1132,7 @@ private fun ComboMacro(
             Text(
                 text = "Hapus Semua",
                 fontSize = 10.sp,
-                color = DangerText,
+                color = Danger,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .clickable { setKeys(emptyList()) }
@@ -947,14 +1145,14 @@ private fun ComboMacro(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(RailDark, FieldShape)
-                .border(1.dp, LineDark, FieldShape)
+                .background(RailBg, FieldShape)
+                .border(1.dp, Hairline, FieldShape)
                 .padding(vertical = 10.dp, horizontal = 12.dp),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = "Belum ada tombol. Tambahkan lewat tombol di bawah.",
-                color = GoldSoft,
+                color = AccentText,
                 fontSize = 10.sp
             )
         }
@@ -964,8 +1162,8 @@ private fun ComboMacro(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(RailDark, FieldShape)
-                        .border(1.dp, LineDark, FieldShape)
+                        .background(RailBg, FieldShape)
+                        .border(1.dp, Hairline, FieldShape)
                         .padding(horizontal = 8.dp, vertical = 5.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
@@ -973,10 +1171,10 @@ private fun ComboMacro(
                     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                         Box(
                             modifier = Modifier
-                                .background(Color(0x33FFD60A), RoundedCornerShape(4.dp))
+                                .background(ControlDialogScheme.primaryContainer, RoundedCornerShape(4.dp))
                                 .padding(horizontal = 5.dp, vertical = 2.dp)
                         ) {
-                            Text("#${index + 1}", fontSize = 9.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+                            Text("#${index + 1}", fontSize = 9.sp, fontWeight = FontWeight.Black, color = AccentText)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
@@ -991,11 +1189,11 @@ private fun ComboMacro(
                         modifier = Modifier
                             .size(26.dp)
                             .clip(CircleShape)
-                            .background(DangerDark, CircleShape)
+                            .background(DangerBg, CircleShape)
                             .clickable { setKeys(keys.toMutableList().apply { removeAt(index) }) },
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("✕", fontSize = 10.sp, color = DangerText, fontWeight = FontWeight.Black)
+                        Text("✕", fontSize = 10.sp, color = Danger, fontWeight = FontWeight.Black)
                     }
                 }
             }
@@ -1005,14 +1203,14 @@ private fun ComboMacro(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(FieldDark, FieldShape)
-            .border(1.dp, LineDark, FieldShape)
+            .background(FieldBg, FieldShape)
+            .border(1.dp, Hairline, FieldShape)
             .clickable { onPickKey("COMBO") }
             .padding(vertical = 10.dp),
         contentAlignment = Alignment.Center
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("+", fontSize = 12.sp, color = GoldSoft, fontWeight = FontWeight.Black)
+            Text("+", fontSize = 12.sp, color = AccentText, fontWeight = FontWeight.Black)
             Spacer(modifier = Modifier.width(4.dp))
             Text("Tambah tombol", fontSize = 11.sp, color = Color.White, fontWeight = FontWeight.Bold)
         }
@@ -1062,6 +1260,12 @@ private fun TurboMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
 // =============================================================================
 
 /** Satu kalimat pembuka di atas isi tiap tab, supaya pengguna baru langsung paham fungsinya. */
+private fun introFor(tab: ControlButtonTab, button: CustomControlButton): String = when {
+    tab == ControlButtonTab.STYLE && button.isMenuPill() ->
+        "Atur seberapa jelas tombol menu, bentuk sudutnya, dan tampilannya saat UI disembunyikan."
+    else -> introFor(tab)
+}
+
 private fun introFor(tab: ControlButtonTab): String = when (tab) {
     ControlButtonTab.INFO -> "Nama tombol dan kapan tombol ini muncul di layar."
     ControlButtonTab.SIZE -> "Atur seberapa besar tombol dan di mana letaknya di layar."
@@ -1079,41 +1283,79 @@ private fun macroTypeSummary(type: String): String = when (type) {
     else -> ""
 }
 
-@Composable
-private fun TabIntro(text: String) {
-    Text(
-        text = text,
-        fontSize = 11.5.sp,
-        lineHeight = 16.sp,
-        fontWeight = FontWeight.Medium,
-        color = GoldSoft,
-        modifier = Modifier.padding(horizontal = 2.dp)
-    )
-}
-
 /** Petunjuk bahwa dialog memudar sendiri saat slider digeser. */
 @Composable
 private fun SeeThroughTip() {
     Note("💡 Tips: saat kamu menggeser, jendela ini otomatis memudar supaya perubahan di tombol terlihat jelas.")
 }
 
-/** Kapsul kecil berisi nama dan nilai yang sedang diatur, tetap jelas saat dialog memudar. */
+/** Judul tab (besar) dengan satu kalimat penjelasnya, dan nama tombol yang sedang diatur di kanan. */
 @Composable
-private fun AdjustHud(label: String, value: String) {
-    val shape = RoundedCornerShape(50)
+private fun DialogHeader(tab: ControlButtonTab, intro: String, button: CustomControlButton) {
     Row(
         modifier = Modifier
-            .background(Color(0xCC121212), shape)
-            .border(1.dp, Gold, shape)
-            .padding(horizontal = 10.dp, vertical = 5.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .fillMaxWidth()
+            .padding(start = 20.dp, end = 16.dp, top = 14.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(label, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = Cream, maxLines = 1)
-        Text(value, fontSize = 12.sp, fontWeight = FontWeight.Black, color = Gold, maxLines = 1)
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(tab.label, style = Ty.titleLarge, color = OnPanel, maxLines = 1)
+            Text(intro, style = Ty.bodySmall, color = ControlDialogScheme.onSurfaceVariant, maxLines = 2)
+        }
+        Spacer(modifier = Modifier.width(10.dp))
+        NameBadge(button)
     }
 }
 
+/** Kapsul kecil berisi nama tombol (dengan gembok bila tombol bawaan launcher). */
+@Composable
+private fun NameBadge(button: CustomControlButton) {
+    Surface(
+        shape = CircleShape,
+        color = FieldBg,
+        contentColor = ControlDialogScheme.onSurfaceVariant
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (button.isSystem) {
+                Icon(imageVector = Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(14.dp))
+            }
+            Text(
+                text = button.name.ifBlank { "Tanpa nama" },
+                style = Ty.labelLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.widthIn(max = 110.dp)
+            )
+        }
+    }
+}
+
+/** Kapsul kecil berisi nama dan nilai yang sedang diatur, tetap jelas saat dialog memudar. */
+@Composable
+private fun AdjustHud(label: String, value: String) {
+    Surface(
+        shape = CircleShape,
+        color = ControlDialogScheme.surfaceContainerHighest.copy(alpha = 0.96f),
+        contentColor = OnPanel,
+        shadowElevation = 6.dp,
+        border = BorderStroke(1.dp, Hairline)
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(label, style = Ty.labelMedium, color = ControlDialogScheme.onSurfaceVariant, maxLines = 1)
+            Text(value, style = Ty.labelLarge, color = Accent, maxLines = 1)
+        }
+    }
+}
+
+/** Satu item rail ala Material 3: ikon di dalam indikator kapsul (terisi bila terpilih) dengan nama di bawahnya. */
 @Composable
 private fun RailTab(
     tab: ControlButtonTab,
@@ -1121,91 +1363,109 @@ private fun RailTab(
     marked: Boolean,
     onClick: () -> Unit
 ) {
-    val tint = if (selected) Ink else Cream
-    Box(
+    val cs = ControlDialogScheme
+    val indicator by animateColorAsState(
+        targetValue = if (selected) cs.secondaryContainer else Color.Transparent,
+        animationSpec = tween(durationMillis = 180),
+        label = "railIndicator"
+    )
+    Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(CardShape)
-            .background(if (selected) Gold else Color.Transparent, CardShape)
+            .clip(RoundedCornerShape(16.dp))
             .clickable { onClick() }
-            .padding(vertical = 6.dp, horizontal = 2.dp)
+            .padding(vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(2.dp)
+        Box(
+            modifier = Modifier
+                .size(width = 52.dp, height = 30.dp)
+                .background(indicator, CircleShape),
+            contentAlignment = Alignment.Center
         ) {
-            Icon(imageVector = tab.icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
-            Text(
-                text = tab.label,
-                color = tint,
-                fontSize = 10.5.sp,
-                fontWeight = if (selected) FontWeight.Black else FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+            Icon(
+                imageVector = tab.icon,
+                contentDescription = null,
+                tint = if (selected) cs.onSecondaryContainer else cs.onSurfaceVariant,
+                modifier = Modifier.size(20.dp)
             )
+            // Titik kecil: makro tombol ini sedang aktif.
+            if (marked) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 3.dp, end = 8.dp)
+                        .size(7.dp)
+                        .background(cs.primary, CircleShape)
+                )
+            }
         }
-        // Titik kecil: makro tombol ini sedang aktif.
-        if (marked) {
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(end = 8.dp)
-                    .size(6.dp)
-                    .background(if (selected) Ink else Gold, CircleShape)
-            )
-        }
-    }
-}
-
-@Composable
-private fun BarButton(
-    text: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    fill: Color = FieldDark,
-    edge: Color = LineDark,
-    tint: Color = Color.White
-) {
-    Row(
-        modifier = modifier
-            .height(38.dp)
-            .clip(FieldShape)
-            .background(fill, FieldShape)
-            .border(1.dp, edge, FieldShape)
-            .clickable { onClick() }
-            .padding(horizontal = 6.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-        Spacer(modifier = Modifier.width(5.dp))
         Text(
-            text = text,
-            color = tint,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Black,
+            text = tab.label,
+            style = Ty.labelMedium,
+            color = if (selected) cs.onSurface else cs.onSurfaceVariant,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
     }
 }
 
+private enum class ActionKind { Primary, Tonal, Danger }
+
+/** Tombol aksi di bawah dialog: M3 Button berbentuk kapsul (utama = amber, tonal = netral, bahaya = merah tonal). */
+@Composable
+private fun ActionButton(
+    text: String,
+    icon: ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    kind: ActionKind = ActionKind.Tonal
+) {
+    val cs = ControlDialogScheme
+    val container = when (kind) {
+        ActionKind.Primary -> cs.primary
+        ActionKind.Tonal -> cs.secondaryContainer
+        ActionKind.Danger -> cs.errorContainer
+    }
+    val content = when (kind) {
+        ActionKind.Primary -> cs.onPrimary
+        ActionKind.Tonal -> cs.onSecondaryContainer
+        ActionKind.Danger -> cs.onErrorContainer
+    }
+    Button(
+        onClick = onClick,
+        modifier = modifier.height(40.dp),
+        shape = CircleShape,
+        colors = ButtonDefaults.buttonColors(containerColor = container, contentColor = content),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp)
+    ) {
+        Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(modifier = Modifier.width(6.dp))
+        Text(text = text, style = Ty.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** Kartu tonal M3 untuk satu kelompok pengaturan. [edge] selain bawaan = bingkai tipis berwarna (mis. makro aktif). */
 @Composable
 private fun SettingCard(
-    edge: Color = LineDark,
+    edge: Color = Hairline,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(CardDark, CardShape)
-            .border(1.dp, edge, CardShape)
-            .padding(10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-        content = content
-    )
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp),
+        color = CardBg,
+        contentColor = OnPanel,
+        border = if (edge != Hairline) BorderStroke(1.dp, edge) else null
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            content = content
+        )
+    }
 }
 
 @Composable
@@ -1214,18 +1474,18 @@ private fun Divider() {
         modifier = Modifier
             .fillMaxWidth()
             .height(1.dp)
-            .background(LineDark)
+            .background(Hairline.copy(alpha = 0.6f))
     )
 }
 
 @Composable
 private fun SectionTitle(text: String) {
-    Text(text, fontSize = 12.5.sp, fontWeight = FontWeight.Bold, color = Cream)
+    Text(text, style = Ty.titleSmall, color = OnPanel)
 }
 
 @Composable
 private fun Note(text: String) {
-    Text(text, fontSize = 11.sp, lineHeight = 14.sp, color = Color(0xFFC4BEA6))
+    Text(text, style = Ty.bodySmall, color = ControlDialogScheme.onSurfaceVariant)
 }
 
 /**
@@ -1288,12 +1548,12 @@ private fun StepSlider(
                     max = editHi,
                     unit = valueText.dropWhile { it.isDigit() || it == '.' || it == ',' }.trim().substringBefore(' '),
                     onSet = { n -> onChange((n / editScale).coerceIn(range.start, range.endInclusive)) },
-                    color = GoldSoft,
+                    color = AccentText,
                     fontSize = 12.5.sp,
                     fontWeight = FontWeight.Black
                 )
             } else {
-                Text(valueText, fontSize = 12.5.sp, fontWeight = FontWeight.Black, color = GoldSoft)
+                Text(valueText, fontSize = 12.5.sp, fontWeight = FontWeight.Black, color = AccentText)
             }
         }
         Row(
@@ -1316,9 +1576,9 @@ private fun StepSlider(
                 interactionSource = sliderSource,
                 modifier = Modifier.weight(1f),
                 colors = SliderDefaults.colors(
-                    thumbColor = Gold,
-                    activeTrackColor = Gold,
-                    inactiveTrackColor = Color(0xFF2E2E2E)
+                    thumbColor = Accent,
+                    activeTrackColor = Accent,
+                    inactiveTrackColor = ControlDialogScheme.surfaceContainerHighest
                 )
             )
             StepButton(
@@ -1334,7 +1594,7 @@ private fun StepSlider(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 42.dp),
+                    .padding(horizontal = 40.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Note(startLabel)
@@ -1354,20 +1614,20 @@ private fun StepButton(
     onHold: (Boolean) -> Unit = {},
     onClick: () -> Unit
 ) {
+    val cs = ControlDialogScheme
     val source = remember { MutableInteractionSource() }
     val held by source.collectIsPressedAsState()
     LaunchedEffect(held, enabled) { onHold(held && enabled) }
     Box(
         modifier = Modifier
-            .alpha(if (enabled) 1f else 0.35f)
-            .size(34.dp)
-            .clip(FieldShape)
-            .background(if (held) Color(0xFF343434) else FieldDark, FieldShape)
-            .border(1.dp, LineDark, FieldShape)
+            .alpha(if (enabled) 1f else 0.38f)
+            .size(32.dp)
+            .clip(CircleShape)
+            .background(if (held) cs.primaryContainer else cs.secondaryContainer, CircleShape)
             .clickable(interactionSource = source, indication = LocalIndication.current, enabled = enabled) { onClick() },
         contentAlignment = Alignment.Center
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = GoldSoft, modifier = Modifier.size(16.dp))
+        Icon(imageVector = icon, contentDescription = null, tint = cs.onSecondaryContainer, modifier = Modifier.size(18.dp))
     }
 }
 
@@ -1382,39 +1642,55 @@ private fun SwitchRow(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(title, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White)
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = Ty.labelLarge, color = OnPanel)
             Note(note)
         }
-        Spacer(modifier = Modifier.width(8.dp))
-        GoldSwitch(checked, onChange)
+        Spacer(modifier = Modifier.width(12.dp))
+        AccentSwitch(checked, onChange)
     }
 }
 
+/** Saklar M3 dengan tanda centang di dalam bulatannya saat menyala. */
 @Composable
-private fun GoldSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun AccentSwitch(checked: Boolean, onChange: (Boolean) -> Unit) {
+    val cs = ControlDialogScheme
     Switch(
         checked = checked,
         onCheckedChange = onChange,
+        thumbContent = if (checked) {
+            { Icon(imageVector = Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(SwitchDefaults.IconSize)) }
+        } else {
+            null
+        },
         colors = SwitchDefaults.colors(
-            checkedThumbColor = Ink,
-            checkedTrackColor = Gold,
-            uncheckedThumbColor = Color(0xFF757575),
-            uncheckedTrackColor = Color(0xFF2E2E2E)
+            checkedThumbColor = cs.onPrimary,
+            checkedTrackColor = cs.primary,
+            checkedBorderColor = cs.primary,
+            checkedIconColor = cs.primary,
+            uncheckedThumbColor = cs.outline,
+            uncheckedTrackColor = cs.surfaceContainerHighest,
+            uncheckedBorderColor = cs.outline
         )
     )
 }
 
+/** Usulan kecil yang bisa diketuk (mis. perintah cepat, tombol cepat): chip dengan garis tepi. */
 @Composable
 private fun QuickChip(label: String, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .background(FieldDark, RoundedCornerShape(6.dp))
-            .border(1.dp, LineDark, RoundedCornerShape(6.dp))
-            .clickable { onClick() }
-            .padding(horizontal = 8.dp, vertical = 6.dp)
+    Surface(
+        onClick = onClick,
+        shape = RoundedCornerShape(8.dp),
+        color = Color.Transparent,
+        contentColor = ControlDialogScheme.onSurfaceVariant,
+        border = BorderStroke(1.dp, Hairline)
     ) {
-        Text(label, fontSize = 10.sp, color = GoldSoft, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(
+            text = label,
+            style = Ty.labelMedium,
+            maxLines = 1,
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+        )
     }
 }
 

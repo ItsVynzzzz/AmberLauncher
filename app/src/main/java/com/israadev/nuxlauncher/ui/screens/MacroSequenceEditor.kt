@@ -35,7 +35,7 @@ private val Cream = Color(0xFFE9E4CC)
 private val PanelDark = Color(0xFF121212)
 private val LineDark = Color(0xFF313131)
 
-/** Pilihan berbentuk kotak (terisi kuning bila dipilih): jenis makro dan waktu tombol tampil. */
+/** Pilihan satu-dari-beberapa bergaya chip Material 3 (terpilih = isian tonal dan centang): jenis makro dan waktu tombol tampil. */
 @Composable
 internal fun MacroTypeChip(
     label: String,
@@ -43,23 +43,7 @@ internal fun MacroTypeChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(6.dp)
-    Box(
-        modifier = modifier
-            .background(if (chosen) Gold else Color(0xFF202020), shape)
-            .border(1.dp, if (chosen) GoldSoft else LineDark, shape)
-            .clickable { onClick() }
-            .padding(vertical = 9.dp, horizontal = 4.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = label,
-            fontSize = 10.sp,
-            fontWeight = if (chosen) FontWeight.Black else FontWeight.Bold,
-            color = if (chosen) Color(0xFF111111) else Color.White,
-            maxLines = 1
-        )
-    }
+    ControlChoiceChip(label = label, selected = chosen, onClick = onClick, modifier = modifier)
 }
 
 /** Slider variasi waktu acak, dipakai Turbo dan Urutan Aksi. 0 = mati. */

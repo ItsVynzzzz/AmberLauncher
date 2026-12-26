@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.israadev.nuxlauncher.core.controls.ControlLook
 import com.israadev.nuxlauncher.core.controls.models.ControlCorners
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+import com.israadev.nuxlauncher.core.controls.models.HiddenUi
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
@@ -65,7 +66,13 @@ class SkinSpec(
     val fade: Float = 1f,
     val guide: Boolean = false,
     val cornerMask: Int = ControlCorners.ALL,
-    val textBox: Boolean = false
+    val textBox: Boolean = false,
+    // Khusus pil menu saat UI disembunyikan ([slash] menyala): lihat [HiddenUi] dan kolom hidden* di tombol.
+    val hiddenLook: String = HiddenUi.GLASS,
+    val hiddenTint: String = HiddenUi.WHITE,
+    val hiddenOpacity: Float = HiddenUi.DEFAULT_OPACITY,
+    val hiddenGear: Boolean = true,
+    val hiddenSlash: Boolean = true
 )
 
 /** Nama "ikon" khusus untuk pil menu (gerigi + mata); digambar oleh [drawControlPill], bukan [drawControlIcon]. */
@@ -122,7 +129,12 @@ fun skinSpecFor(
         fade = ControlLook.fade(b.opacity, b.isSystem),
         guide = guide && !b.isSystem,
         cornerMask = if (b.isSystem) ControlCorners.ALL else ControlCorners.clean(b.cornerMask),
-        textBox = b.isLabel && !b.isSystem
+        textBox = b.isLabel && !b.isSystem,
+        hiddenLook = if (HiddenUi.isValidLook(b.hiddenLook)) b.hiddenLook else HiddenUi.GLASS,
+        hiddenTint = if (HiddenUi.isValidTint(b.hiddenTint)) b.hiddenTint else HiddenUi.WHITE,
+        hiddenOpacity = b.hiddenOpacity.coerceIn(HiddenUi.MIN_OPACITY, 1f),
+        hiddenGear = b.hiddenGear,
+        hiddenSlash = b.hiddenSlash
     )
 }
 
@@ -155,9 +167,15 @@ private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
 }
 
 /** Tombol biasa: isian kaca, garis putih; ditekan atau aktif = kuning penuh. */
-fun DrawScope.drawControlButton(spec: SkinSpec, pressed: Boolean, selected: Boolean = false, pressedSide: Int = 0) {
+fun DrawScope.drawControlButton(
+    spec: SkinSpec,
+    pressed: Boolean,
+    selected: Boolean = false,
+    pressedSide: Int = 0,
+    fadeMul: Float = 1f
+) {
     if (spec.icon == PILL_ICON) {
-        drawControlPill(spec, pressedSide, selected)
+        drawControlPill(spec, pressedSide, selected, fadeMul)
         return
     }
     drawButtonBase(spec, pressed, selected)
@@ -184,55 +202,100 @@ fun DrawScope.drawControlButton(spec: SkinSpec, pressed: Boolean, selected: Bool
 /**
  * Pil menu: kapsul kaca gelap tipis berisi dua ikon yang dipisah garis halus. Kiri = gerigi (buka menu), kanan = mata
  * (sembunyikan atau munculkan UI). [pressedSide]: 0 = tidak ada, 1 = gerigi, 2 = mata; bagian yang ditekan jadi kuning.
- * Saat UI disembunyikan ([SkinSpec.slash]) mata dicoret kuning dan pil dibuat lebih redup, supaya tidak mengganggu
- * layar (mis. saat siaran) tapi tetap bisa disentuh untuk membuka menu. Satu gambar kanvas, tanpa lapisan tambahan.
+ * Saat UI disembunyikan ([SkinSpec.slash]) tampilannya mengikuti pilihan pemain di editor kontrol ([HiddenUi]): kapsul
+ * kaca redup, ikon saja, atau tidak digambar; ikon putih (atau abu/kuning), gerigi boleh disembunyikan, dan mata boleh
+ * dicoret. Bawaannya putih polos tanpa kuning supaya layar tetap bersih (mis. saat siaran) tapi pil tetap bisa disentuh.
+ * [fadeMul] = pengali kepekatan tambahan (0..1) untuk pudar sendiri. Satu gambar kanvas, tanpa lapisan tambahan.
  */
-fun DrawScope.drawControlPill(spec: SkinSpec, pressedSide: Int, selected: Boolean = false) {
+fun DrawScope.drawControlPill(spec: SkinSpec, pressedSide: Int, selected: Boolean = false, fadeMul: Float = 1f) {
     val w = size.width
     val h = size.height
     val k = spec.opacity
+    val hidden = spec.slash
+    val look = if (hidden) spec.hiddenLook else HiddenUi.GLASS
+    // Kepekatan seluruh pil: saat UI disembunyikan memakai pilihan pemain, selain itu penuh.
+    val dim = (if (hidden) spec.hiddenOpacity else 1f) * fadeMul.coerceIn(0f, 1f)
+    val showGear = !hidden || spec.hiddenGear
     val radius = min(spec.cornerDp.dp.toPx(), min(w, h) / 2f)
     val corner = CornerRadius(radius)
-    val dim = if (spec.slash) 0.62f else 1f
 
-    drawRoundRect(color = Color.Black.copy(alpha = 0.30f * (0.4f + 0.6f * k) * dim), cornerRadius = corner)
-    val sw = 1f.dp.toPx()
-    drawRoundRect(
-        color = Color.White.copy(alpha = 0.14f * dim),
-        topLeft = Offset(sw / 2f, sw / 2f),
-        size = Size(w - sw, h - sw),
-        cornerRadius = CornerRadius(max(radius - sw / 2f, 0f)),
-        style = Stroke(width = sw)
-    )
-
-    // Bagian yang ditekan: isian kuning seluas separuh pil, dipotong mengikuti lengkung kapsul.
-    if (pressedSide == 1) {
-        clipRect(left = 0f, top = 0f, right = w / 2f, bottom = h) {
-            drawRoundRect(color = ControlSkin.Yellow.copy(alpha = 0.26f), cornerRadius = corner)
+    if (look != HiddenUi.INVISIBLE) {
+        // Kapsul: seluruh pil, atau hanya separuh kanan (mata) bila gerigi disembunyikan.
+        val left = if (showGear) 0f else w / 2f
+        val bodyW = w - left
+        val bodyRadius = min(radius, min(bodyW, h) / 2f)
+        val bodyCorner = CornerRadius(bodyRadius)
+        if (look == HiddenUi.GLASS) {
+            drawRoundRect(
+                color = Color.Black.copy(alpha = 0.30f * (0.4f + 0.6f * k) * dim),
+                topLeft = Offset(left, 0f),
+                size = Size(bodyW, h),
+                cornerRadius = bodyCorner
+            )
+            val sw = 1f.dp.toPx()
+            drawRoundRect(
+                color = Color.White.copy(alpha = 0.14f * dim),
+                topLeft = Offset(left + sw / 2f, sw / 2f),
+                size = Size(bodyW - sw, h - sw),
+                cornerRadius = CornerRadius(max(bodyRadius - sw / 2f, 0f)),
+                style = Stroke(width = sw)
+            )
         }
-    } else if (pressedSide == 2) {
-        clipRect(left = w / 2f, top = 0f, right = w, bottom = h) {
-            drawRoundRect(color = ControlSkin.Yellow.copy(alpha = 0.26f), cornerRadius = corner)
+
+        // Bagian yang ditekan: isian seluas separuh pil, dipotong mengikuti lengkung kapsul. Kuning saat UI tampil;
+        // saat disembunyikan putih tipis (kecuali pemain memilih ikon kuning).
+        val pressFill = if (hidden && spec.hiddenTint != HiddenUi.YELLOW) Color.White.copy(alpha = 0.18f)
+        else ControlSkin.Yellow.copy(alpha = 0.26f)
+        if (pressedSide == 2 || (pressedSide == 1 && showGear)) {
+            if (look == HiddenUi.PLAIN) {
+                drawCircle(
+                    color = pressFill,
+                    radius = min(w / 2f, h) / 2f,
+                    center = Offset(if (pressedSide == 1) w * 0.25f else w * 0.75f, h / 2f)
+                )
+            } else if (!showGear) {
+                drawRoundRect(color = pressFill, topLeft = Offset(left, 0f), size = Size(bodyW, h), cornerRadius = bodyCorner)
+            } else if (pressedSide == 1) {
+                clipRect(left = 0f, top = 0f, right = w / 2f, bottom = h) {
+                    drawRoundRect(color = pressFill, cornerRadius = corner)
+                }
+            } else {
+                clipRect(left = w / 2f, top = 0f, right = w, bottom = h) {
+                    drawRoundRect(color = pressFill, cornerRadius = corner)
+                }
+            }
         }
-    }
 
-    // Garis pemisah tipis di tengah.
-    drawLine(
-        color = Color.White.copy(alpha = 0.16f * dim),
-        start = Offset(w / 2f, h * 0.28f),
-        end = Offset(w / 2f, h * 0.72f),
-        strokeWidth = 1f.dp.toPx()
-    )
+        // Garis pemisah tipis di tengah (hanya kapsul dua bagian).
+        if (look == HiddenUi.GLASS && showGear) {
+            drawLine(
+                color = Color.White.copy(alpha = 0.16f * dim),
+                start = Offset(w / 2f, h * 0.28f),
+                end = Offset(w / 2f, h * 0.72f),
+                strokeWidth = 1f.dp.toPx()
+            )
+        }
 
-    val rest = Color.White.copy(alpha = (0.58f + 0.32f * k) * dim)
-    val s = min(w / 2f, h) * 0.56f
-    drawControlIcon("gear", w * 0.25f, h / 2f, s, if (pressedSide == 1) ControlSkin.Yellow else rest)
-    val eyeColor = when {
-        pressedSide == 2 -> ControlSkin.Yellow
-        spec.slash -> ControlSkin.YellowSoft.copy(alpha = 0.85f)
-        else -> rest
+        val base = when {
+            !hidden -> Color.White
+            spec.hiddenTint == HiddenUi.GREY -> Color(0xFFBDBDBD)
+            spec.hiddenTint == HiddenUi.YELLOW -> ControlSkin.YellowSoft
+            else -> Color.White
+        }
+        // Tanpa kapsul, ikon diberi bayangan tipis supaya tetap terbaca di atas dunia game yang terang.
+        val shadow = look == HiddenUi.PLAIN
+        val rest = if (hidden) base.copy(alpha = base.alpha * dim) else base.copy(alpha = (0.58f + 0.32f * k) * dim)
+        val pressedColor = if (hidden && spec.hiddenTint != HiddenUi.YELLOW) Color.White.copy(alpha = 0.95f * fadeMul.coerceIn(0f, 1f))
+        else ControlSkin.Yellow
+        val s = min(w / 2f, h) * 0.56f
+        val shift = 0.8f.dp.toPx()
+        fun icon(name: String, cx: Float, color: Color, slash: Boolean) {
+            if (shadow) drawControlIcon(name, cx + shift, h / 2f + shift, s, Color.Black.copy(alpha = 0.35f * dim), slash)
+            drawControlIcon(name, cx, h / 2f, s, color, slash)
+        }
+        if (showGear) icon("gear", w * 0.25f, if (pressedSide == 1) pressedColor else rest, false)
+        icon("eye", w * 0.75f, if (pressedSide == 2) pressedColor else rest, hidden && spec.hiddenSlash)
     }
-    drawControlIcon("eye", w * 0.75f, h / 2f, s, eyeColor, spec.slash)
 
     if (selected) {
         val ow = 1.6f.dp.toPx()

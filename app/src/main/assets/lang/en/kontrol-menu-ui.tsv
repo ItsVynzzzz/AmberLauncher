@@ -1,0 +1,28 @@
+# Tombol Menu saat UI disembunyikan dan popup Material 3 (ControlButtonDialog, MenuHiddenUiCards)
+Saat UI disembunyikan	When the UI is hidden
+Tampilan tombol menu setelah ikon mata ditekan dan semua tombol layar disembunyikan.	How the menu button looks after the eye icon is tapped and all on-screen buttons are hidden.
+UI tampil	UI shown
+UI disembunyikan	UI hidden
+Tampilan tombol:	Button look:
+Kapsul	Capsule
+Ikon saja	Icons only
+Tak terlihat	Invisible
+Hanya ikon tanpa kapsul. Paling bersih untuk layar Minecraft tanpa tombol.	Only the icons, no capsule. The cleanest option for a Minecraft screen without buttons.
+Tidak digambar sama sekali, tapi tetap bisa disentuh. Ketuk tempat tombol ini untuk memunculkan UI lagi.	Not drawn at all, but still tappable. Tap where this button is to bring the UI back.
+Kapsul kaca tipis seperti biasa, tapi lebih redup.	A thin glass capsule as usual, but dimmer.
+Warna ikon:	Icon color:
+Putih	White
+Abu-abu	Grey
+Kuning	Yellow
+Kejelasan saat disembunyikan:	Visibility when hidden:
+Makin kecil, tombol makin samar di layar yang bersih. Batas terendah 10%.	The lower the value, the fainter the button on a clean screen. Minimum is 10%.
+Tampilkan gerigi:	Show the gear:
+Matikan supaya hanya ikon mata yang terlihat. Selama UI disembunyikan, menu tidak bisa dibuka dari tombol ini.	Turn off to show only the eye icon. While the UI is hidden, the menu can't be opened from this button.
+Coret ikon mata:	Strike through the eye:
+Beri garis miring pada ikon mata sebagai penanda UI sedang disembunyikan.	Draws a slash across the eye icon to show the UI is hidden.
+Pudar sendiri:	Fade on its own:
+Setelah 3 detik tidak disentuh, tombol memudar hampir hilang. Sentuh lagi untuk menerangkannya.	After 3 seconds without a touch, the button fades almost away. Touch it again to brighten it.
+Kembalikan ke bawaan	Restore defaults
+Atur tampilan tombol saat UI disembunyikan di tab Gaya.	Set how the button looks while the UI is hidden in the Style tab.
+Atur seberapa jelas tombol menu, bentuk sudutnya, dan tampilannya saat UI disembunyikan.	Set how visible the menu button is, its corner shape, and how it looks while the UI is hidden.
+Tanpa nama	Unnamed

@@ -1,0 +1,5 @@
+# judul: Mesin Rust: piston tidak lagi hancur setiap dipakai
+[id]
+~ Mesin Rust: piston dan piston lengket tidak lagi menghancurkan dirinya sendiri setiap kali memanjang. Dasar piston kini tetap ada setelah kepalanya selesai bergerak.
+[en]
+~ Rust engine: pistons and sticky pistons no longer destroy themselves every time they extend. The base now stays once its head finishes moving.

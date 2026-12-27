@@ -1,0 +1,139 @@
+diff --git a/crates/horizon-world/src/level/hooks.rs b/crates/horizon-world/src/level/hooks.rs
+index 92b0c0187..62c2bd303 100644
+--- a/crates/horizon-world/src/level/hooks.rs
++++ b/crates/horizon-world/src/level/hooks.rs
+@@ -484,7 +484,13 @@ impl<L: LevelAccess + ?Sized> Sim<'_, L> {
+             self.level_event(2001, pos, state.0 as i32);
+         }
+         self.game_event(pos, "minecraft:block_destroy");
+-        self.remove_block(pos, false)
++        let removed = self.remove_block(pos, false);
++        // ServerPlayerGameMode.destroyBlock -> Block.destroy: breaking a moving
++        // piston also removes the extended base behind it.
++        if removed && b.is_block(state, b.named.moving_piston) {
++            self.destroy_moving_piston_base(pos, state);
++        }
++        removed
+     }
+     /// `TurtleEggBlock.playerDestroy` (after the drops): `decreaseEggs` plays the
+     /// break and puts back all but one egg of the mined stack. `destroyed` is the
+diff --git a/crates/horizon-world/src/level/tests.rs b/crates/horizon-world/src/level/tests.rs
+index 4f4a92bd0..43f02e754 100644
+--- a/crates/horizon-world/src/level/tests.rs
++++ b/crates/horizon-world/src/level/tests.rs
+@@ -1982,7 +1982,7 @@ fn a_moving_piston_without_a_block_entity_is_removed_by_a_click() {
+     );
+ }
+ 
+-/// `MovingPistonBlock.destroy`: a moving piston that goes away takes the
++/// `MovingPistonBlock.destroy`: a moving piston that a player breaks takes the
+ /// extended piston base behind it with it; an unextended base stays.
+ #[test]
+ fn breaking_a_moving_piston_removes_its_extended_base() {
+@@ -1994,8 +1994,13 @@ fn breaking_a_moving_piston_removes_its_extended_base() {
+     // The head at (1, 1, 0) faces east, so its base is at (0, 1, 0).
+     w.put(BlockPos::new(0, 1, 0), extended);
+     w.put(BlockPos::new(1, 1, 0), moving);
+-    w.b()
+-        .destroy_block(&mut w.level, &mut w.ticks, BlockPos::new(1, 1, 0), false);
++    w.b().player_destroy_block(
++        &mut w.level,
++        &mut w.ticks,
++        BlockPos::new(1, 1, 0),
++        true,
++        true,
++    );
+     assert_eq!(
+         w.get(BlockPos::new(0, 1, 0)),
+         air,
+@@ -2003,8 +2008,13 @@ fn breaking_a_moving_piston_removes_its_extended_base() {
+     );
+     w.put(BlockPos::new(5, 1, 0), retracted);
+     w.put(BlockPos::new(6, 1, 0), moving);
+-    w.b()
+-        .destroy_block(&mut w.level, &mut w.ticks, BlockPos::new(6, 1, 0), false);
++    w.b().player_destroy_block(
++        &mut w.level,
++        &mut w.ticks,
++        BlockPos::new(6, 1, 0),
++        true,
++        true,
++    );
+     assert_eq!(
+         w.get(BlockPos::new(5, 1, 0)),
+         retracted,
+@@ -2012,6 +2022,36 @@ fn breaking_a_moving_piston_removes_its_extended_base() {
+     );
+ }
+ 
++/// AmberLauncher: a piston that has finished extending keeps its base and has
++/// its head. The moving head settling into `piston_head` replaces a
++/// `moving_piston` through an ordinary block write, and that write used to
++/// remove the extended base behind it, so every piston destroyed itself.
++#[test]
++fn a_piston_keeps_its_base_after_it_finishes_extending() {
++    for kind in ["piston", "sticky_piston"] {
++        let mut w = world!();
++        w.floor(0, 10, "stone");
++        let piston = w.id(kind, &[("facing", "east")]);
++        let lever = w.id("lever", &[("face", "wall"), ("facing", "west")]);
++        w.set(BlockPos::new(0, 1, 0), piston);
++        w.set(BlockPos::new(-1, 1, 0), lever);
++        let on = w.b().table.set_bool(lever, w.b().props.powered, true);
++        w.set(BlockPos::new(-1, 1, 0), on);
++        for _ in 0..20 {
++            w.full_tick();
++        }
++        assert_eq!(
++            w.prop(BlockPos::new(0, 1, 0), "extended"),
++            "true",
++            "{kind}: the base stays after the head settles"
++        );
++        assert!(
++            w.name(BlockPos::new(1, 1, 0)).starts_with("piston_head"),
++            "{kind}: the head is in front of the base"
++        );
++    }
++}
++
+ #[test]
+ fn dripstone_fills_cauldrons() {
+     let mut w = world!();
+diff --git a/crates/horizon-world/src/level/update.rs b/crates/horizon-world/src/level/update.rs
+index 8b894d4e5..9adf3abd0 100644
+--- a/crates/horizon-world/src/level/update.rs
++++ b/crates/horizon-world/src/level/update.rs
+@@ -343,10 +343,13 @@ impl<L: LevelAccess + ?Sized> Sim<'_, L> {
+         if block_changed && self.block_of(old) == self.b.named.moving_piston {
+             // PistonMovingBlockEntity.preRemoveSideEffects -> finalTick; the
+             // block is already replaced, so only the entity goes away.
++            // AmberLauncher: the base behind it is NOT removed here. A moving head
++            // settling into its `piston_head` (or a moving base into the retracted
++            // piston) replaces the `moving_piston` through this same write, and
++            // taking the extended base along made every piston destroy itself the
++            // moment it finished extending. `MovingPistonBlock.destroy` only runs
++            // when a player breaks the block (`player_destroy`).
+             self.remove_moving_piston(pos);
+-            // MovingPistonBlock.destroy: the extended base the head belonged to
+-            // goes with it, so a broken moving piston leaves no extended piston.
+-            self.destroy_moving_piston_base(pos, old);
+         } else if block_changed
+             && (self.b.has_flag(old, super::data::state_flags::BLOCK_ENTITY)
+                 || self.level.has_mod_block_entity(pos))
+@@ -388,11 +391,13 @@ impl<L: LevelAccess + ?Sized> Sim<'_, L> {
+         (tags.copper_chests.contains(new) && tags.copper_chests.contains(old))
+             || (tags.copper_golem_statues.contains(new) && tags.copper_golem_statues.contains(old))
+     }
+-    /// `MovingPistonBlock.destroy`: a `moving_piston` that goes away takes the
++    /// `MovingPistonBlock.destroy`: a `moving_piston` that a player breaks takes the
+     /// piston base behind it with it when that base is extended (a head that was
+     /// still moving over a base that finished extending). An unextended base, or
+-    /// no piston base at all, stays.
+-    fn destroy_moving_piston_base(&mut self, pos: BlockPos, state: BlockStateId) {
++    /// no piston base at all, stays. Only `player_destroy` calls this, like
++    /// vanilla's `ServerPlayerGameMode.destroyBlock`; a moving piston that settles
++    /// or is replaced by anything else must leave the base alone.
++    pub(super) fn destroy_moving_piston_base(&mut self, pos: BlockPos, state: BlockStateId) {
+         let b = self.b;
+         let Some(facing) = b.table.dir(state, b.props.facing) else {
+             return;

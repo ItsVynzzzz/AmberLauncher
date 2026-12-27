@@ -1,0 +1,6 @@
+LTW (Large Thin Wrapper), berlisensi LGPL-3.0 (teks lengkap: LICENSE di folder ini).
+Hak cipta (c) 2025 artDev, SerpentSpirale, CADIndie.
+Sumber: https://github.com/MojoLauncher/LTW
+Commit: 0d2adfb90f25dba459f6281c0170df09b4f49e8f
+Pustaka ini (libltw.so) dibangun tanpa perubahan dari commit itu dan dimuat sebagai pustaka terpisah, sehingga
+bisa diganti dengan versi lain yang dibangun dari sumber yang sama.

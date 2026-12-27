@@ -211,13 +211,20 @@ done
 [ -n "$OUT" ] || skip "$LAST_FAIL"
 NDK_BIN="$SDK_ROOT/ndk/$USED_NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
 
-# ---- Pemeriksaan hasil: harus arm64 dan mengekspor fungsi EGL yang dibutuhkan jembatan GL ----
+# ---- Pemeriksaan hasil: harus arm64 dan mengekspor pintu masuk yang dipakai jembatan GL ----
+# LTW sengaja TIDAK mengekspor seluruh EGL. version.script-nya hanya membuka gl* dan egl*, dan kode egl.c / proc.c
+# hanya mendefinisikan eglGetProcAddress, eglCreateContext, eglDestroyContext, eglMakeCurrent (plus glXGetProcAddress);
+# fungsi EGL lain (eglGetDisplay, eglInitialize, eglChooseConfig, eglSwapBuffers, ...) diteruskan ke EGL sistem lewat
+# eglGetProcAddress. Jembatan game memang mencari semua fungsi EGL lewat eglGetProcAddress milik pustaka ini, jadi
+# yang wajib ada hanya pintu masuk itu. Dulu pemeriksaan ini menuntut eglGetDisplay dan kawan-kawan, sehingga setiap
+# libltw.so yang berhasil dibangun ditolak dan tidak pernah masuk ke APK.
 MACHINE="$(od -An -t x1 -j 18 -N 2 "$OUT" | tr -d ' \n')"
 [ "$MACHINE" = "b700" ] || skip "libltw.so bukan arm64 (e_machine=$MACHINE)."
 if [ -x "$NDK_BIN/llvm-nm" ]; then
   EXPORTS="$("$NDK_BIN/llvm-nm" -D --defined-only "$OUT" 2> /dev/null | awk '{print $3}')"
-  for sym in eglGetProcAddress eglGetDisplay eglInitialize eglChooseConfig eglCreateContext eglMakeCurrent eglSwapBuffers; do
-    printf '%s\n' "$EXPORTS" | grep -qx "$sym" || skip "libltw.so tidak mengekspor $sym (versi LTW tidak cocok dengan jembatan GL)."
+  say "simbol egl* yang diekspor: $(grep '^egl' <<< "$EXPORTS" | tr '\n' ' ')"
+  for sym in eglGetProcAddress eglCreateContext eglMakeCurrent glGetString; do
+    grep -qx "$sym" <<< "$EXPORTS" || skip "libltw.so tidak mengekspor $sym (versi LTW tidak cocok dengan jembatan GL)."
   done
 fi
 if [ -x "$NDK_BIN/llvm-readelf" ]; then

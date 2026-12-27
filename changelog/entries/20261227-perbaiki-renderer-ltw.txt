@@ -1,0 +1,17 @@
+# judul: Renderer LTW akhirnya ikut terpasang di APK
+[id]
+! Renderer LTW tidak pernah muncul di Pengaturan > Game > Grafis walau build lolos. Penyebabnya pemeriksaan hasil build yang salah: pustaka LTW yang sudah berhasil dibangun ditolak karena dianggap kekurangan fungsi EGL yang memang tidak pernah disediakan LTW. Pemeriksaan itu sudah diperbaiki, jadi LTW dibangun dan dibawa di APK mulai build berikutnya.
+[en]
+! The LTW renderer never showed up in Settings > Game > Graphics even though builds passed. The cause was a wrong check on the build output: a successfully built LTW library was rejected for lacking EGL functions that LTW never provides. The check is fixed, so LTW is built and shipped in the APK starting with the next build.
+[es]
+! El renderizador LTW nunca aparecía en Ajustes > Juego > Gráficos aunque las compilaciones pasaban. La causa era una comprobación errónea del resultado: una biblioteca LTW compilada correctamente se rechazaba por no tener funciones EGL que LTW nunca ofrece. La comprobación está corregida, así que LTW se compila e incluye en el APK desde la próxima compilación.
+[fil]
+! Hindi kailanman lumitaw ang LTW renderer sa Settings > Game > Graphics kahit pumasa ang mga build. Ang sanhi ay maling pagsusuri sa resulta ng build: tinanggihan ang matagumpay na nabuong LTW library dahil kulang daw ito ng mga EGL function na hindi naman talaga ibinibigay ng LTW. Naayos na ang pagsusuri, kaya mabubuo at maisasama na ang LTW sa APK simula sa susunod na build.
+[pt]
+! O renderizador LTW nunca aparecia em Configurações > Jogo > Gráficos mesmo com as compilações passando. A causa era uma verificação errada do resultado: uma biblioteca LTW compilada com sucesso era rejeitada por faltar funções EGL que o LTW nunca fornece. A verificação foi corrigida, então o LTW será compilado e incluído no APK a partir da próxima compilação.
+[th]
+! เรนเดอร์ LTW ไม่เคยปรากฏใน การตั้งค่า > เกม > กราฟิก แม้บิลด์จะผ่าน สาเหตุคือการตรวจผลลัพธ์ผิดพลาด ไลบรารี LTW ที่สร้างสำเร็จถูกปฏิเสธเพราะขาดฟังก์ชัน EGL ที่ LTW ไม่เคยมีให้ แก้การตรวจแล้ว LTW จะถูกสร้างและรวมใน APK ตั้งแต่บิลด์ถัดไป
+[vi]
+! Renderer LTW chưa bao giờ xuất hiện trong Cài đặt > Game > Đồ họa dù bản dựng vẫn thành công. Nguyên nhân là bước kiểm tra kết quả bị sai: thư viện LTW đã dựng xong bị từ chối vì thiếu các hàm EGL mà LTW vốn không cung cấp. Bước kiểm tra đã được sửa, nên LTW sẽ được dựng và đóng gói vào APK từ bản dựng tiếp theo.
+[zh]
+! 尽管构建通过，LTW 渲染器从未出现在 设置 > 游戏 > 图形 中。原因是对构建结果的检查有误：已成功构建的 LTW 库因缺少 LTW 本来就不提供的 EGL 函数而被拒绝。检查已修复，从下一次构建起 LTW 会被构建并打入 APK。

@@ -1,0 +1,66 @@
+diff --git a/changelog/entries/20261227-perbaiki-renderer-ltw.txt b/changelog/entries/20261227-perbaiki-renderer-ltw.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..94baa234fa3beee7a9aae6da6b2221c356d1251e
+--- /dev/null
++++ b/changelog/entries/20261227-perbaiki-renderer-ltw.txt
+@@ -0,0 +1,17 @@
++# judul: Renderer LTW akhirnya ikut terpasang di APK
++[id]
++! Renderer LTW tidak pernah muncul di Pengaturan > Game > Grafis walau build lolos. Penyebabnya pemeriksaan hasil build yang salah: pustaka LTW yang sudah berhasil dibangun ditolak karena dianggap kekurangan fungsi EGL yang memang tidak pernah disediakan LTW. Pemeriksaan itu sudah diperbaiki, jadi LTW dibangun dan dibawa di APK mulai build berikutnya.
++[en]
++! The LTW renderer never showed up in Settings > Game > Graphics even though builds passed. The cause was a wrong check on the build output: a successfully built LTW library was rejected for lacking EGL functions that LTW never provides. The check is fixed, so LTW is built and shipped in the APK starting with the next build.
++[es]
++! El renderizador LTW nunca aparecía en Ajustes > Juego > Gráficos aunque las compilaciones pasaban. La causa era una comprobación errónea del resultado: una biblioteca LTW compilada correctamente se rechazaba por no tener funciones EGL que LTW nunca ofrece. La comprobación está corregida, así que LTW se compila e incluye en el APK desde la próxima compilación.
++[fil]
++! Hindi kailanman lumitaw ang LTW renderer sa Settings > Game > Graphics kahit pumasa ang mga build. Ang sanhi ay maling pagsusuri sa resulta ng build: tinanggihan ang matagumpay na nabuong LTW library dahil kulang daw ito ng mga EGL function na hindi naman talaga ibinibigay ng LTW. Naayos na ang pagsusuri, kaya mabubuo at maisasama na ang LTW sa APK simula sa susunod na build.
++[pt]
++! O renderizador LTW nunca aparecia em Configurações > Jogo > Gráficos mesmo com as compilações passando. A causa era uma verificação errada do resultado: uma biblioteca LTW compilada com sucesso era rejeitada por faltar funções EGL que o LTW nunca fornece. A verificação foi corrigida, então o LTW será compilado e incluído no APK a partir da próxima compilação.
++[th]
++! เรนเดอร์ LTW ไม่เคยปรากฏใน การตั้งค่า > เกม > กราฟิก แม้บิลด์จะผ่าน สาเหตุคือการตรวจผลลัพธ์ผิดพลาด ไลบรารี LTW ที่สร้างสำเร็จถูกปฏิเสธเพราะขาดฟังก์ชัน EGL ที่ LTW ไม่เคยมีให้ แก้การตรวจแล้ว LTW จะถูกสร้างและรวมใน APK ตั้งแต่บิลด์ถัดไป
++[vi]
++! Renderer LTW chưa bao giờ xuất hiện trong Cài đặt > Game > Đồ họa dù bản dựng vẫn thành công. Nguyên nhân là bước kiểm tra kết quả bị sai: thư viện LTW đã dựng xong bị từ chối vì thiếu các hàm EGL mà LTW vốn không cung cấp. Bước kiểm tra đã được sửa, nên LTW sẽ được dựng và đóng gói vào APK từ bản dựng tiếp theo.
++[zh]
++! 尽管构建通过，LTW 渲染器从未出现在 设置 > 游戏 > 图形 中。原因是对构建结果的检查有误：已成功构建的 LTW 库因缺少 LTW 本来就不提供的 EGL 函数而被拒绝。检查已修复，从下一次构建起 LTW 会被构建并打入 APK。
+diff --git a/docs/ltw-renderer.md b/docs/ltw-renderer.md
+index 774f5a7a42a7f3ecf7206513ac99237a70555041..00e99f59e6245a4029e1a746692c379ec4c4b6d4 100644
+--- a/docs/ltw-renderer.md
++++ b/docs/ltw-renderer.md
+@@ -10,7 +10,8 @@ LTW ("Large Thin Wrapper", https://github.com/MojoLauncher/LTW, LGPL-3.0, dipaka
+ - NDK: skrip memakai NDK yang sama dengan proyek LTW (`NDK_PREFERRED`) dan memasangnya lewat `sdkmanager` bila belum ada di runner. Bila kompilasi gagal, dicoba sekali lagi dengan NDK lain yang terpasang. Sumber diunduh dengan tiga kali percobaan.
+ - Gradle memanggil skrip itu otomatis (tugas `buildLtw`, sebelum `preBuild`).
+ - Tidak pernah menggagalkan build: bila ada langkah yang gagal (tanpa jaringan, NDK tidak ada, kompilasi gagal), skrip menulis alasannya di log dan di ringkasan run (peringatan "Renderer LTW tidak dipasang", lengkap dengan baris kesalahan pertama), lalu APK tetap jadi. Aplikasi menyembunyikan LTW dari daftar bila `libltw.so` tidak ada di APK (`NuxRendererRegistry.detectBundledRenderers`).
+-- Skrip memeriksa hasil bangunnya: harus arm64 dan mengekspor fungsi EGL yang dibutuhkan jembatan GL (`eglGetProcAddress`, `eglGetDisplay`, dan seterusnya).
++- Skrip memeriksa hasil bangunnya: harus arm64 dan mengekspor pintu masuk yang dipakai jembatan GL (`eglGetProcAddress`, `eglCreateContext`, `eglMakeCurrent`, `glGetString`). LTW memang hanya mengekspor empat fungsi EGL (`eglGetProcAddress`, `eglCreateContext`, `eglDestroyContext`, `eglMakeCurrent`); sisanya (`eglGetDisplay`, `eglSwapBuffers`, dan seterusnya) diteruskan ke EGL sistem lewat `eglGetProcAddress`, jadi jangan menuntut simbol itu di pemeriksaan ini. Pemeriksaan versi lama menuntutnya, sehingga setiap `libltw.so` yang sudah berhasil dibangun ditolak dan LTW tidak pernah masuk ke APK.
++- Cara memastikan LTW ikut: buka ringkasan run di GitHub Actions. Bila ada kotak "Renderer LTW dibangun", pustakanya sudah masuk APK dan akan disimpan ke `main` oleh langkah "Simpan perubahan patch ke repo" (cek `app/src/main/jniLibs/arm64-v8a/libltw.so` dan `.ltw-installed`). Bila ada peringatan "Renderer LTW tidak dipasang", alasannya tertulis di sana.
+ - Hanya APK 64-bit (arm64-v8a). Build 32-bit tidak membawa LTW dan tidak menampilkannya.
+ - `LTW=off` melewati langkah ini (build tanpa jaringan). `scripts/build-ltw.sh --force` membangun ulang, `--remove` menghapus hasilnya.
+ 
+diff --git a/scripts/build-ltw.sh b/scripts/build-ltw.sh
+index 5fcc0016470ad486867caa4da2b2c266bae59716..25beef59d7747f5e4a209793d226a1df8b668689 100755
+--- a/scripts/build-ltw.sh
++++ b/scripts/build-ltw.sh
+@@ -211,13 +211,20 @@ done
+ [ -n "$OUT" ] || skip "$LAST_FAIL"
+ NDK_BIN="$SDK_ROOT/ndk/$USED_NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
+ 
+-# ---- Pemeriksaan hasil: harus arm64 dan mengekspor fungsi EGL yang dibutuhkan jembatan GL ----
++# ---- Pemeriksaan hasil: harus arm64 dan mengekspor pintu masuk yang dipakai jembatan GL ----
++# LTW sengaja TIDAK mengekspor seluruh EGL. version.script-nya hanya membuka gl* dan egl*, dan kode egl.c / proc.c
++# hanya mendefinisikan eglGetProcAddress, eglCreateContext, eglDestroyContext, eglMakeCurrent (plus glXGetProcAddress);
++# fungsi EGL lain (eglGetDisplay, eglInitialize, eglChooseConfig, eglSwapBuffers, ...) diteruskan ke EGL sistem lewat
++# eglGetProcAddress. Jembatan game memang mencari semua fungsi EGL lewat eglGetProcAddress milik pustaka ini, jadi
++# yang wajib ada hanya pintu masuk itu. Dulu pemeriksaan ini menuntut eglGetDisplay dan kawan-kawan, sehingga setiap
++# libltw.so yang berhasil dibangun ditolak dan tidak pernah masuk ke APK.
+ MACHINE="$(od -An -t x1 -j 18 -N 2 "$OUT" | tr -d ' \n')"
+ [ "$MACHINE" = "b700" ] || skip "libltw.so bukan arm64 (e_machine=$MACHINE)."
+ if [ -x "$NDK_BIN/llvm-nm" ]; then
+   EXPORTS="$("$NDK_BIN/llvm-nm" -D --defined-only "$OUT" 2> /dev/null | awk '{print $3}')"
+-  for sym in eglGetProcAddress eglGetDisplay eglInitialize eglChooseConfig eglCreateContext eglMakeCurrent eglSwapBuffers; do
+-    printf '%s\n' "$EXPORTS" | grep -qx "$sym" || skip "libltw.so tidak mengekspor $sym (versi LTW tidak cocok dengan jembatan GL)."
++  say "simbol egl* yang diekspor: $(grep '^egl' <<< "$EXPORTS" | tr '\n' ' ')"
++  for sym in eglGetProcAddress eglCreateContext eglMakeCurrent glGetString; do
++    grep -qx "$sym" <<< "$EXPORTS" || skip "libltw.so tidak mengekspor $sym (versi LTW tidak cocok dengan jembatan GL)."
+   done
+ fi
+ if [ -x "$NDK_BIN/llvm-readelf" ]; then
+# FIN part=1/1 files=3

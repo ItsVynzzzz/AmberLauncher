@@ -2299,6 +2299,27 @@ fun GameScreen(
             }
         }
 
+        // Kursor ke tengah saat masuk menu: tiap kali game berpindah dari bermain (kursor terkunci) ke menu atau UI
+        // (menu jeda, inventory, dan sebagainya), kursor launcher yang terlihat dan kursor game dipindah ke tengah
+        // layar, seperti kursor Minecraft di PC. Berpindah antar layar menu tidak memusatkan ulang. Berlaku untuk
+        // kursor virtual dan mouse fisik yang ditangkap launcher (keduanya memakai kursor ini); penunjuk sistem
+        // Android tidak bisa dipindahkan dari aplikasi.
+        var previousCursorMode by remember { mutableStateOf(gameCursorMode) }
+        LaunchedEffect(gameCursorMode) {
+            val enteredMenu = previousCursorMode == CURSOR_DISABLED && gameCursorMode != CURSOR_DISABLED
+            previousCursorMode = gameCursorMode
+            if (enteredMenu && launcherSettings.menuCursorCenter && screenWidth > 0f && screenHeight > 0f) {
+                cursorX = screenWidth / 2f
+                cursorY = screenHeight / 2f
+                val winW = CallbackBridge.windowWidth
+                val winH = CallbackBridge.windowHeight
+                CallbackBridge.sendCursorPos(
+                    if (winW > 0) winW / 2f else cursorX,
+                    if (winH > 0) winH / 2f else cursorY
+                )
+            }
+        }
+
         // Controller menggeser kursor menu: posisi tampilan dan posisi di game ikut diperbarui.
         DisposableEffect(screenWidth, screenHeight) {
             GamepadRouter.cursorMover = { dx, dy ->

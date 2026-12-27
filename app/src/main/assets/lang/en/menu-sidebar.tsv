@@ -19,3 +19,6 @@ Hemat 540p, Ringan 720p, Tajam 1080p. Makin kecil makin ringan untuk HP.	Saver 5
 60 fps	60 fps
 Perubahan berlaku di rekaman berikutnya.	Changes apply to the next recording.
 Keluar game	Exit game
+Kursor ke tengah saat buka menu	Center cursor when a menu opens
+Kursor mulai dari tengah layar saat menu atau inventory game terbuka.	The cursor starts at the center of the screen when a game menu or inventory opens.
+Saat menu atau inventory game terbuka, kursor mulai dari tengah layar. Berlaku untuk kursor virtual dan mouse fisik (bukan kursor sistem Android).	When a game menu or inventory opens, the cursor starts at the center of the screen. Works for the virtual cursor and a physical mouse (not the Android system cursor).

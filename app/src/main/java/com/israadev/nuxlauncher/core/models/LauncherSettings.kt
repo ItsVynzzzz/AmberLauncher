@@ -78,6 +78,9 @@ data class LauncherSettings(
     val rustAutoJump: Boolean = false,
     val rustVibrate: Boolean = true,
     val hideMouseInClickMode: Boolean = true,
+    // Kursor mulai di tengah layar setiap kali game berpindah dari bermain ke menu atau UI (menu jeda, inventory,
+    // dan sebagainya). Berlaku untuk kursor virtual dan mouse fisik yang ditangkap launcher. Bawaan nyala.
+    val menuCursorCenter: Boolean = true,
 
     // Mouse fisik. false (bawaan) = mouse fisik menggerakkan kursor launcher di menu (pointer capture, jalur yang
     // sama dengan saat bermain), jadi gambar, ukuran, dan hotspot kursor bisa diatur. true = kursor sistem Android.

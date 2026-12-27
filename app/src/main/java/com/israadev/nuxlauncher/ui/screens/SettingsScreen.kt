@@ -180,6 +180,7 @@ fun SettingsScreen(
     var discordRpcServerIcon by remember(currentSettings.discordRpcServerIcon) { mutableStateOf(currentSettings.discordRpcServerIcon) }
     var touchControllerEnabled by remember(currentSettings.touchControllerEnabled) { mutableStateOf(currentSettings.touchControllerEnabled) }
     var mouseSizeDp by remember(currentSettings.mouseSizeDp) { mutableIntStateOf(currentSettings.mouseSizeDp) }
+    var menuCursorCenter by remember(currentSettings.menuCursorCenter) { mutableStateOf(currentSettings.menuCursorCenter) }
     var physicalSystemPointer by remember(currentSettings.physicalMouseSystemPointer) { mutableStateOf(currentSettings.physicalMouseSystemPointer) }
     var physicalCursorSpeed by remember(currentSettings.physicalMouseCursorSpeed) { mutableIntStateOf(currentSettings.physicalMouseCursorSpeed) }
     var physicalCameraSpeed by remember(currentSettings.physicalMouseCameraSpeed) { mutableIntStateOf(currentSettings.physicalMouseCameraSpeed) }
@@ -279,6 +280,7 @@ fun SettingsScreen(
             discordRpcServerIcon = discordRpcServerIcon,
             touchControllerEnabled = touchControllerEnabled,
             mouseSizeDp = mouseSizeDp,
+            menuCursorCenter = menuCursorCenter,
             physicalMouseSystemPointer = physicalSystemPointer,
             physicalMouseCursorSpeed = physicalCursorSpeed,
             physicalMouseCameraSpeed = physicalCameraSpeed,
@@ -1228,6 +1230,16 @@ fun SettingsScreen(
                                     commitSettings()
                                 }
                             )
+                            SettingDivider()
+                            SettingSwitchRow(
+                                title = "Kursor ke tengah saat buka menu",
+                                desc = "Saat menu atau inventory game terbuka, kursor mulai dari tengah layar. Berlaku untuk kursor virtual dan mouse fisik (bukan kursor sistem Android).",
+                                checked = menuCursorCenter,
+                                onCheckedChange = {
+                                    menuCursorCenter = it
+                                    commitSettings()
+                                }
+                            )
                             }
 
                             SettingsGroup("Gyro") {
@@ -1880,6 +1892,7 @@ fun SettingsScreen(
                         discordRpcServerIcon = reset.discordRpcServerIcon
                         touchControllerEnabled = reset.touchControllerEnabled
                         mouseSizeDp = reset.mouseSizeDp
+                        menuCursorCenter = reset.menuCursorCenter
                         physicalSystemPointer = reset.physicalMouseSystemPointer
                         physicalCursorSpeed = reset.physicalMouseCursorSpeed
                         physicalCameraSpeed = reset.physicalMouseCameraSpeed

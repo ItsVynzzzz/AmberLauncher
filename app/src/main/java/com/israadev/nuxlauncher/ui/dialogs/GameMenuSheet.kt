@@ -460,6 +460,13 @@ fun GameMenuSheet(
                                             suffix = "dp",
                                             onCommit = { v -> onUpdateSettings { it.copy(mouseSizeDp = v) } }
                                         )
+                                        MenuDivider()
+                                        MenuToggleRow(
+                                            title = "Kursor ke tengah saat buka menu",
+                                            subtitle = "Kursor mulai dari tengah layar saat menu atau inventory game terbuka.",
+                                            checked = s.menuCursorCenter,
+                                            onChange = { on -> onUpdateSettings { it.copy(menuCursorCenter = on) } }
+                                        )
                                     }
                                     MenuDivider()
                                     MenuChoiceRow(

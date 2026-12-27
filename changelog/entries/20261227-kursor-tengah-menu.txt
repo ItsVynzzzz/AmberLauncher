@@ -1,0 +1,5 @@
+# judul: Kursor mulai di tengah saat membuka menu game
+[id]
++ Kursor kini otomatis mulai di tengah layar saat menu atau inventory game terbuka, untuk kursor virtual dan mouse fisik. Bisa dimatikan di Pengaturan atau di sidebar dalam game.
+[en]
++ The cursor now starts at the center of the screen when a game menu or inventory opens, for both the virtual cursor and a physical mouse. You can turn it off in Settings or in the in-game sidebar.

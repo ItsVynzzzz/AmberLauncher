@@ -122,9 +122,9 @@ AmberLauncher adalah turunan (fork) dari NUX Launcher, yang berbasis Zalith Laun
 
 | Proyek | Pembuat | Lisensi |
 |---|---|---|
-| [Starling](https://github.com/starling-client/starling) (dulu Horizon Android; mesin Rust) | JuanLuci, Vasysik, dan kontributor | MIT (sebelum Sunrise), lalu PolyForm Shield |
+| [Starling](https://github.com/starling-client/starling) (dulu Horizon Android; mesin Rust) | JuanLuci, Vasysik, dan kontributor | MIT |
 | [Horizon](https://github.com/horizon-rust/horizon) (dasar Starling) | Ludovic Marie dan kontributor Horizon | MIT |
-| [Sunrise](https://github.com/sunrise-org/sunrise) (dasar Starling terbaru, format mod .smod) | Sunrise dan kontributor | PolyForm Shield 1.0.0 + Sunrise Additional Terms |
+| [Starling Extras](https://github.com/CihuyAkz/starling-extras) (fork yang jadi sumber build, lalu dimodifikasi Amber) | CihuyAkz | MIT |
 | [MobileGlues](https://github.com/MobileGlues/MobileGlues) | Tim MobileGlues | LGPL-2.1 |
 | [LTW](https://github.com/MojoLauncher/LTW) (dibangun sekali lalu disimpan di repo, lihat `docs/ltw-renderer.md`) | artDev, SerpentSpirale, CADIndie | LGPL-3.0 |
 | [GL4ES](https://github.com/ptitSeb/gl4es) | ptitSeb | MIT |

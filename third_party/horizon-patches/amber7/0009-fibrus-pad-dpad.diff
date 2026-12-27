@@ -1,0 +1,976 @@
+diff --git a/crates/horizon-client/src/game/mobile_controls/fibrus_pad.rs b/crates/horizon-client/src/game/mobile_controls/fibrus_pad.rs
+index bc035392f394d50ce48331be5648e4175a0c4966..e0aa6f704bf3abc0320d83fd205b73d3a0133c08 100644
+--- a/crates/horizon-client/src/game/mobile_controls/fibrus_pad.rs
++++ b/crates/horizon-client/src/game/mobile_controls/fibrus_pad.rs
+@@ -6,6 +6,12 @@
+ //! Amber's controls send theirs (`android_custom_token_edge`, `amber_look`), and a handful of flat shapes are drawn.
+ //! It runs only when `FIBRUS_PAD` is set (the launcher writes it to horizon-args.txt); `FIBRUS_PAD_SENS` scales the
+ //! turn (default 1.0). With it unset nothing here runs.
++//!
++//! The rest are read once, when the pad is first used, and only change how it looks and where the left thumb goes:
++//! * `FIBRUS_PAD_MODE=dpad`: the left thumb has a fixed 3 x 3 D-pad (PojavLauncher and Zalith's way) instead of the
++//!   floating stick (anything else, or unset). No texture, no editor: it is the same flat plates, nine more of them.
++//! * `FIBRUS_PAD_SCALE`: the buttons' size, 0.6 to 1.3 (default 1.0).
++//! * `FIBRUS_PAD_ALPHA`: how see-through the plates are, 0.05 to 0.6 (default 0.16).
+ use super::*;
+ use horizon_client::ui_theme::{Face, Ui, color};
+ use logic::{BUTTONS, Btn, Out, Pad, Phase, Screen};
+@@ -24,6 +30,9 @@ struct State {
+     last_tick: u64,
+     size: [u32; 2],
+     gui: f32,
++    /// The buttons' size (`FIBRUS_PAD_SCALE`) and the plates' opacity (`FIBRUS_PAD_ALPHA`).
++    scale: f32,
++    alpha: f32,
+ }
+ 
+ thread_local! {
+@@ -37,10 +46,21 @@ pub(super) fn on() -> bool {
+ }
+ 
+ fn sens() -> f32 {
+-    std::env::var("FIBRUS_PAD_SENS")
++    env_f32("FIBRUS_PAD_SENS", 1.0)
++}
++
++/// A number from the environment, or `default` when it is missing or not a finite number.
++fn env_f32(name: &str, default: f32) -> f32 {
++    std::env::var(name)
+         .ok()
+         .and_then(|v| v.trim().parse::<f32>().ok())
+-        .unwrap_or(1.0)
++        .filter(|v| v.is_finite())
++        .unwrap_or(default)
++}
++
++/// The left thumb has the D-pad (`FIBRUS_PAD_MODE=dpad`) and not the stick.
++fn dpad_mode() -> bool {
++    std::env::var("FIBRUS_PAD_MODE").is_ok_and(|v| v.trim().eq_ignore_ascii_case("dpad"))
+ }
+ 
+ /// The pad, and the time in milliseconds since it was first used. Game thread only.
+@@ -48,11 +68,14 @@ fn with<R>(f: impl FnOnce(&mut State, u64) -> R) -> R {
+     STATE.with(|cell| {
+         let mut slot = cell.borrow_mut();
+         let state = slot.get_or_insert_with(|| State {
+-            pad: Pad::new(sens()),
++            pad: Pad::new(sens()).with_dpad(dpad_mode()),
+             epoch: Instant::now(),
+             last_tick: 0,
+             size: [0, 0],
+             gui: 1.0,
++            // `Screen::u` keeps the size in range; the opacity is kept here.
++            scale: env_f32("FIBRUS_PAD_SCALE", 1.0),
++            alpha: env_f32("FIBRUS_PAD_ALPHA", 0.16).clamp(0.05, 0.6),
+         });
+         let now = state.epoch.elapsed().as_millis() as u64;
+         f(state, now)
+@@ -74,7 +97,12 @@ impl Game<'_> {
+                 s.size = size;
+                 s.gui = HudBatch::new(size).scale;
+             }
+-            let screen = Screen { w: size[0] as f32, h: size[1] as f32, gui: s.gui };
++            let screen = Screen {
++                w: size[0] as f32,
++                h: size[1] as f32,
++                gui: s.gui,
++                ui: s.scale,
++            };
+             s.pad.touch(screen, t.id, phase, x, y, now)
+         });
+         self.fibrus_apply(&out);
+@@ -114,7 +142,7 @@ impl Game<'_> {
+         if self.pad_in_menu() {
+             return;
+         }
+-        let screen = Screen { w: b.width * b.scale, h: b.height * b.scale, gui: b.scale };
++        let (width, height, gui) = (b.width * b.scale, b.height * b.scale, b.scale);
+         let mut ui = Ui::new(&self.gui.atlas, b, (-1.0, -1.0));
+         let d = ui.density;
+         STATE.with(|cell| {
+@@ -122,13 +150,35 @@ impl Game<'_> {
+             let Some(state) = slot.as_ref() else {
+                 return;
+             };
++            let screen = Screen {
++                w: width,
++                h: height,
++                gui,
++                ui: state.scale,
++            };
+             for btn in BUTTONS {
++                // The D-pad's cells only exist in D-pad mode.
++                if !state.pad.shown(btn) {
++                    continue;
++                }
+                 let r = screen.rect(btn);
+-                let big = matches!(btn, Btn::Jump | Btn::Sneak | Btn::Hit);
++                let big = matches!(btn, Btn::Jump | Btn::Sneak | Btn::Hit | Btn::Use);
+                 let (w, h) = (r[2] / d, r[3] / d);
+-                let alpha = if state.pad.lit(btn) { 0.38 } else { 0.16 };
++                // Pressed or on: a good deal clearer than at rest, whatever the plates' opacity is.
++                let alpha = if state.pad.lit(btn) {
++                    (state.alpha + 0.22).min(0.8)
++                } else {
++                    state.alpha
++                };
+                 let radius = if big { w / 2.0 } else { w * 0.3 };
+-                ui.rounded(r[0] / d, r[1] / d, w, h, radius, color::with_alpha(color::WHITE, alpha));
++                ui.rounded(
++                    r[0] / d,
++                    r[1] / d,
++                    w,
++                    h,
++                    radius,
++                    color::with_alpha(color::WHITE, alpha),
++                );
+                 let size = (w * if big { 0.2 } else { 0.28 }).clamp(8.0, 15.0);
+                 ui.text_centered(
+                     Face::Semibold,
+@@ -144,9 +194,23 @@ impl Game<'_> {
+                 let len = (dx * dx + dy * dy).sqrt().max(1.0);
+                 let k = (len.min(r) / len) * 1.0;
+                 let knob = [c[0] + dx * k, c[1] + dy * k];
+-                ui.rounded((c[0] - r) / d, (c[1] - r) / d, 2.0 * r / d, 2.0 * r / d, r / d, color::with_alpha(color::WHITE, 0.10));
++                ui.rounded(
++                    (c[0] - r) / d,
++                    (c[1] - r) / d,
++                    2.0 * r / d,
++                    2.0 * r / d,
++                    r / d,
++                    color::with_alpha(color::WHITE, 0.10),
++                );
+                 let kr = r * 0.4;
+-                ui.rounded((knob[0] - kr) / d, (knob[1] - kr) / d, 2.0 * kr / d, 2.0 * kr / d, kr / d, color::with_alpha(color::WHITE, 0.34));
++                ui.rounded(
++                    (knob[0] - kr) / d,
++                    (knob[1] - kr) / d,
++                    2.0 * kr / d,
++                    2.0 * kr / d,
++                    kr / d,
++                    color::with_alpha(color::WHITE, 0.34),
++                );
+             }
+         });
+         ui.finish();
+diff --git a/crates/horizon-client/src/game/mobile_controls/fibrus_pad/logic.rs b/crates/horizon-client/src/game/mobile_controls/fibrus_pad/logic.rs
+index 2e83c7144e05a5953d1244f74719758c8bb8e2f9..77b715aec98d23c7b60cb73ca41ee5d65255ec69 100644
+--- a/crates/horizon-client/src/game/mobile_controls/fibrus_pad/logic.rs
++++ b/crates/horizon-client/src/game/mobile_controls/fibrus_pad/logic.rs
+@@ -2,14 +2,18 @@
+ //!
+ //! No engine types here, no heap, no locks: a finger comes in, a fixed array of key edges and a turn come out. The
+ //! game thread calls it straight from its own touch event (no JNI, no queue, no second window), and the game draws
+-//! what [`Pad::buttons`] and [`Pad::stick`] say with a handful of flat quads.
++//! what [`BUTTONS`], [`Pad::lit`], [`Pad::shown`] and [`Pad::stick`] say with a handful of flat quads.
+ //!
+-//! The screen, landscape, in three parts:
+-//! * left of 42% of the width, a floating stick: wherever a finger lands it is the centre. Past a third of the way it
+-//!   walks (W A S D, so eight ways); past the full radius forward it sprints.
++//! The screen, landscape, in three parts. The left thumb has two modes (`Pad::with_dpad`):
++//! * stick (the first one): left of 42% of the width, a floating stick: wherever a finger lands it is the centre. Past a
++//!   third of the way it walks (W A S D, so eight ways); past the full radius forward it sprints.
++//! * D-pad (PojavLauncher and Zalith's way): a fixed 3 x 3 block in the bottom left corner, eight ways and a RUN toggle
++//!   in the middle. There is no stick then, so the whole rest of the screen turns the view.
+ //! * the rest turns the view. A short tap uses (right click); resting a finger for 280 ms mines or hits (left click,
+ //!   held until the finger lifts, and the view still turns).
+-//! * a few buttons on top of both, and a tap on the hotbar picks the slot.
++//! * buttons on top of both: jump, sneak, hit and use under the right thumb, two rows of the keys a Pojav layout has
++//!   at the top right (menu, inventory, chat, drop, view, swap hands, player list, command, F3, F2, hotbar left and
++//!   right), and a tap on the hotbar picks the slot.
+ 
+ /// A key or a mouse button by the game's own token.
+ pub type Token = &'static str;
+@@ -22,6 +26,9 @@ pub const KEY_SPRINT: Token = "key.keyboard.left.control";
+ pub const KEY_SNEAK: Token = "key.keyboard.left.shift";
+ pub const MOUSE_LEFT: Token = "key.mouse.left";
+ pub const MOUSE_RIGHT: Token = "key.mouse.right";
++/// The hotbar one slot left or right. The game acts on the press only and ignores the release.
++pub const SCROLL_UP: Token = "mouse.scroll.up";
++pub const SCROLL_DOWN: Token = "mouse.scroll.down";
+ const SLOTS: [Token; 9] = [
+     "key.keyboard.1",
+     "key.keyboard.2",
+@@ -55,57 +62,148 @@ pub enum Phase {
+     Up,
+ }
+ 
+-/// The buttons, in drawing order.
++/// The buttons, in drawing order: the right thumb's four, the top strip (six to a row, two rows), then the D-pad's nine
++/// (row by row from the top left; only in D-pad mode). The arrays that follow the buttons are sized by [`BUTTONS`], and
++/// `Default` is only derived for arrays up to 32, so the list must stay that short.
+ #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+ pub enum Btn {
+     Jump,
+     Sneak,
+     Hit,
++    Use,
+     Esc,
+     Inv,
+     Chat,
+     Drop,
+     View,
++    Swap,
++    List,
++    Cmd,
++    Debug,
++    Shot,
++    Prev,
++    Next,
++    FwdLeft,
++    Fwd,
++    FwdRight,
++    Left,
++    Run,
++    Right,
++    BackLeft,
++    Back,
++    BackRight,
+ }
+-pub const BUTTONS: [Btn; 8] = [
++pub const BUTTONS: [Btn; 25] = [
+     Btn::Jump,
+     Btn::Sneak,
+     Btn::Hit,
++    Btn::Use,
+     Btn::Esc,
+     Btn::Inv,
+     Btn::Chat,
+     Btn::Drop,
+     Btn::View,
++    Btn::Swap,
++    Btn::List,
++    Btn::Cmd,
++    Btn::Debug,
++    Btn::Shot,
++    Btn::Prev,
++    Btn::Next,
++    Btn::FwdLeft,
++    Btn::Fwd,
++    Btn::FwdRight,
++    Btn::Left,
++    Btn::Run,
++    Btn::Right,
++    Btn::BackLeft,
++    Btn::Back,
++    Btn::BackRight,
+ ];
++/// The top strip is `Esc` to `Next`: this many buttons, this many to a row.
++const STRIP_LEN: usize = 12;
++const STRIP_COLS: usize = 6;
+ 
+ impl Btn {
+-    pub fn token(self) -> Token {
+-        match self {
++    /// The key or mouse button it presses. None for the D-pad: its cells are worked out together
++    /// (`Pad::sync_dpad`), so two fingers on cells that share a key do not let go of it early.
++    pub fn token(self) -> Option<Token> {
++        Some(match self {
+             Btn::Jump => "key.keyboard.space",
+             Btn::Sneak => KEY_SNEAK,
+             Btn::Hit => MOUSE_LEFT,
++            Btn::Use => MOUSE_RIGHT,
+             Btn::Esc => "key.keyboard.escape",
+             Btn::Inv => "key.keyboard.e",
+             Btn::Chat => "key.keyboard.t",
+             Btn::Drop => "key.keyboard.q",
+             Btn::View => "key.keyboard.f5",
+-        }
++            Btn::Swap => "key.keyboard.f",
++            Btn::List => "key.keyboard.tab",
++            Btn::Cmd => "key.keyboard.slash",
++            Btn::Debug => "key.keyboard.f3",
++            Btn::Shot => "key.keyboard.f2",
++            Btn::Prev => SCROLL_UP,
++            Btn::Next => SCROLL_DOWN,
++            _ => return None,
++        })
+     }
+     pub fn label(self) -> &'static str {
+         match self {
+             Btn::Jump => "JUMP",
+             Btn::Sneak => "SNEAK",
+             Btn::Hit => "HIT",
++            Btn::Use => "USE",
+             Btn::Esc => "ESC",
+             Btn::Inv => "INV",
+             Btn::Chat => "CHAT",
+             Btn::Drop => "DROP",
+             Btn::View => "VIEW",
++            Btn::Swap => "SWAP",
++            Btn::List => "LIST",
++            Btn::Cmd => "CMD",
++            Btn::Debug => "F3",
++            Btn::Shot => "SHOT",
++            Btn::Prev => "<",
++            Btn::Next => ">",
++            Btn::FwdLeft => "WA",
++            Btn::Fwd => "W",
++            Btn::FwdRight => "WD",
++            Btn::Left => "A",
++            Btn::Run => "RUN",
++            Btn::Right => "D",
++            Btn::BackLeft => "SA",
++            Btn::Back => "S",
++            Btn::BackRight => "SD",
+         }
+     }
+-    /// A tap flips it and it stays flipped (sneaking), instead of holding while the finger rests.
++    /// A tap flips it and it stays flipped (sneaking, running), instead of holding while the finger rests.
+     fn toggles(self) -> bool {
+-        self == Btn::Sneak
++        matches!(self, Btn::Sneak | Btn::Run)
++    }
++    /// The game acts on the press alone (the hotbar's scroll), so there is no release to send.
++    fn press_only(self) -> bool {
++        matches!(self, Btn::Prev | Btn::Next)
++    }
++    /// One of the D-pad's cells.
++    pub fn is_dpad(self) -> bool {
++        self.index() >= Btn::FwdLeft.index()
++    }
++    /// The walking keys a D-pad cell holds, as `Pad::walk`'s: W, A, S, D, sprint (the RUN toggle is not one of them
++    /// here: it flips sprint, and `sync_dpad` adds it).
++    fn dirs(self) -> [bool; 5] {
++        let (w, a, s, d) = match self {
++            Btn::FwdLeft => (true, true, false, false),
++            Btn::Fwd => (true, false, false, false),
++            Btn::FwdRight => (true, false, false, true),
++            Btn::Left => (false, true, false, false),
++            Btn::Right => (false, false, false, true),
++            Btn::BackLeft => (false, true, true, false),
++            Btn::Back => (false, false, true, false),
++            Btn::BackRight => (false, false, true, true),
++            _ => (false, false, false, false),
++        };
++        [w, a, s, d, false]
+     }
+     fn index(self) -> usize {
+         BUTTONS.iter().position(|b| *b == self).unwrap_or(0)
+@@ -119,12 +217,20 @@ pub struct Screen {
+     pub h: f32,
+     /// The HUD's scale (GUI pixels to physical pixels): the hotbar is 182 by 22 of them.
+     pub gui: f32,
++    /// The player's size for the buttons (1.0 = as designed). Kept between 0.6 and 1.3 (`u`): larger and the right
++    /// thumb's cluster runs into the top strip on a 360-unit-high screen. Anything that is not a number counts as 1.0.
++    pub ui: f32,
+ }
+ 
+ impl Screen {
+-    /// One `u`: about a dp on a phone held in landscape.
++    /// One `u`: about a dp on a phone held in landscape, times the player's size for the buttons.
+     pub fn u(&self) -> f32 {
+-        (self.h / 360.0).max(1.0)
++        let k = if self.ui.is_finite() {
++            self.ui.clamp(0.6, 1.3)
++        } else {
++            1.0
++        };
++        (self.h / 360.0).max(1.0) * k
+     }
+     /// The button's rectangle `[x, y, w, h]`.
+     pub fn rect(&self, b: Btn) -> [f32; 4] {
+@@ -135,16 +241,48 @@ impl Screen {
+             Btn::Jump => [jx, jy, 70.0 * u, 70.0 * u],
+             Btn::Hit => [jx - 66.0 * u, jy + 10.0 * u, 60.0 * u, 60.0 * u],
+             Btn::Sneak => [jx + 5.0 * u, jy - 66.0 * u, 60.0 * u, 60.0 * u],
+-            Btn::Esc | Btn::Inv | Btn::Chat | Btn::Drop | Btn::View => {
+-                let i = (b.index() - Btn::Esc.index()) as f32;
+-                [self.w - m - 38.0 * u - i * 44.0 * u, 12.0 * u, 38.0 * u, 38.0 * u]
++            Btn::Use => [jx - 66.0 * u, jy - 56.0 * u, 60.0 * u, 60.0 * u],
++            Btn::FwdLeft
++            | Btn::Fwd
++            | Btn::FwdRight
++            | Btn::Left
++            | Btn::Run
++            | Btn::Right
++            | Btn::BackLeft
++            | Btn::Back
++            | Btn::BackRight => {
++                // 3 x 3 cells of 44 with 3 between, ending at the same margin as the right thumb's.
++                let i = b.index() - Btn::FwdLeft.index();
++                let (col, row) = ((i % 3) as f32, (i / 3) as f32);
++                [
++                    m + col * 47.0 * u,
++                    self.h - m - 138.0 * u + row * 47.0 * u,
++                    44.0 * u,
++                    44.0 * u,
++                ]
++            }
++            _ => {
++                // The strip: six to a row from the right, a second row below the first.
++                let i = (b.index() - Btn::Esc.index()).min(STRIP_LEN - 1);
++                let (col, row) = ((i % STRIP_COLS) as f32, (i / STRIP_COLS) as f32);
++                [
++                    self.w - m - 38.0 * u - col * 44.0 * u,
++                    12.0 * u + row * 44.0 * u,
++                    38.0 * u,
++                    38.0 * u,
++                ]
+             }
+         }
+     }
+     /// The hotbar's touch area (a little taller than drawn: a thumb is not a pixel).
+     fn hotbar(&self) -> [f32; 4] {
+         let (w, h) = (182.0 * self.gui, 22.0 * self.gui);
+-        [self.w / 2.0 - w / 2.0, self.h - h - 6.0 * self.gui, w, h + 6.0 * self.gui]
++        [
++            self.w / 2.0 - w / 2.0,
++            self.h - h - 6.0 * self.gui,
++            w,
++            h + 6.0 * self.gui,
++        ]
+     }
+ }
+ 
+@@ -155,7 +293,8 @@ fn inside(r: [f32; 4], x: f32, y: f32) -> bool {
+ /// What a touch or a tick asks the game for: key edges in order, and the view's turn in pixels.
+ #[derive(Default)]
+ pub struct Out {
+-    toks: [(Token, bool); 16],
++    // 32 (the most `Default` is derived for): letting go of everything can be a dozen edges and more.
++    toks: [(Token, bool); 32],
+     n: usize,
+     pub look: (f32, f32),
+ }
+@@ -195,14 +334,16 @@ pub struct Pad {
+     stick: Option<Stick>,
+     look: Option<Look>,
+     /// The finger on each button, and whether a toggle is on.
+-    held: [Option<u64>; 8],
+-    toggled: [bool; 8],
++    held: [Option<u64>; BUTTONS.len()],
++    toggled: [bool; BUTTONS.len()],
+     /// The finger on the hotbar and the key it pressed.
+     slot: Option<(u64, Token)>,
+-    /// The stick's keys now: W, A, S, D, sprint.
++    /// The walking keys now (the stick's, or the D-pad's): W, A, S, D, sprint.
+     walk: [bool; 5],
+     /// A click's release, owed to the next tick.
+     owed: Option<Token>,
++    /// The left thumb has the D-pad instead of the floating stick.
++    dpad: bool,
+     /// Sensitivity of the turn.
+     pub sens: f32,
+ }
+@@ -210,11 +351,27 @@ pub struct Pad {
+ impl Pad {
+     pub fn new(sens: f32) -> Self {
+         Pad {
+-            sens: if sens.is_finite() && sens > 0.0 { sens } else { 1.0 },
++            sens: if sens.is_finite() && sens > 0.0 {
++                sens
++            } else {
++                1.0
++            },
+             ..Pad::default()
+         }
+     }
+ 
++    /// The D-pad (a fixed block of buttons, as PojavLauncher and Zalith have) instead of the floating stick.
++    pub fn with_dpad(mut self, on: bool) -> Self {
++        self.dpad = on;
++        self
++    }
++
++    /// Whether the button is in use now: the D-pad's cells only in D-pad mode. What is not shown is not drawn and
++    /// takes no touch.
++    pub fn shown(&self, b: Btn) -> bool {
++        !b.is_dpad() || self.dpad
++    }
++
+     /// One finger. `now` in milliseconds from any fixed start.
+     pub fn touch(&mut self, s: Screen, id: u64, phase: Phase, x: f32, y: f32, now: u64) -> Out {
+         let mut out = Out::default();
+@@ -252,12 +409,16 @@ impl Pad {
+         }
+         for b in BUTTONS {
+             let i = b.index();
+-            if self.held[i].take().is_some() && !b.toggles() {
+-                out.tok(b.token(), false);
+-            }
+-            if self.toggled[i] {
+-                self.toggled[i] = false;
+-                out.tok(b.token(), false);
++            let held = self.held[i].take().is_some();
++            let on = std::mem::take(&mut self.toggled[i]);
++            // The D-pad has no token of its own: `set_walk` above let go of its keys.
++            if let Some(t) = b.token() {
++                if held && !b.toggles() && !b.press_only() {
++                    out.tok(t, false);
++                }
++                if on {
++                    out.tok(t, false);
++                }
+             }
+         }
+         if let Some((_, t)) = self.slot.take() {
+@@ -292,15 +453,17 @@ impl Pad {
+ 
+     fn down(&mut self, s: Screen, id: u64, x: f32, y: f32, now: u64, out: &mut Out) {
+         for b in BUTTONS {
+-            if inside(s.rect(b), x, y) {
++            if self.shown(b) && inside(s.rect(b), x, y) {
+                 let i = b.index();
+                 if self.held[i].is_none() {
+                     self.held[i] = Some(id);
+                     if b.toggles() {
+                         self.toggled[i] = !self.toggled[i];
+-                        out.tok(b.token(), self.toggled[i]);
+-                    } else {
+-                        out.tok(b.token(), true);
++                    }
++                    match b.token() {
++                        Some(t) if b.toggles() => out.tok(t, self.toggled[i]),
++                        Some(t) => out.tok(t, true),
++                        None => self.sync_dpad(out),
+                     }
+                 }
+                 return;
+@@ -313,12 +476,23 @@ impl Pad {
+             out.tok(SLOTS[i], true);
+             return;
+         }
+-        if self.stick.is_none() && x < s.w * STICK_SIDE {
+-            self.stick = Some(Stick { id, c: [x, y], p: [x, y] });
++        if !self.dpad && self.stick.is_none() && x < s.w * STICK_SIDE {
++            self.stick = Some(Stick {
++                id,
++                c: [x, y],
++                p: [x, y],
++            });
+             return;
+         }
+         if self.look.is_none() {
+-            self.look = Some(Look { id, last: [x, y], start: [x, y], since: now, moved: false, mining: false });
++            self.look = Some(Look {
++                id,
++                last: [x, y],
++                start: [x, y],
++                since: now,
++                moved: false,
++                mining: false,
++            });
+         }
+     }
+ 
+@@ -337,7 +511,13 @@ impl Pad {
+                     k.c[1] += dy * over;
+                 }
+                 let (nx, ny) = ((x - k.c[0]) / r, (y - k.c[1]) / r);
+-                let walk = [ny < -WALK_AT, nx < -WALK_AT, ny > WALK_AT, nx > WALK_AT, ny < -SPRINT_AT];
++                let walk = [
++                    ny < -WALK_AT,
++                    nx < -WALK_AT,
++                    ny > WALK_AT,
++                    nx > WALK_AT,
++                    ny < -SPRINT_AT,
++                ];
+                 self.set_walk(walk, out);
+                 return;
+             }
+@@ -389,14 +569,32 @@ impl Pad {
+             let i = b.index();
+             if self.held[i] == Some(id) {
+                 self.held[i] = None;
+-                if !b.toggles() {
+-                    out.tok(b.token(), false);
++                match b.token() {
++                    Some(t) if !b.toggles() && !b.press_only() => out.tok(t, false),
++                    Some(_) => {}
++                    None => self.sync_dpad(out),
+                 }
+                 return;
+             }
+         }
+     }
+ 
++    /// The D-pad's keys from every cell a finger is on, so two cells that share a key (forward and forward-right) keep
++    /// it down until both lift; the RUN toggle is sprint.
++    fn sync_dpad(&mut self, out: &mut Out) {
++        let mut want = [false; 5];
++        for b in BUTTONS {
++            if b.is_dpad() && self.held[b.index()].is_some() {
++                let d = b.dirs();
++                for k in 0..4 {
++                    want[k] |= d[k];
++                }
++            }
++        }
++        want[4] = self.toggled[Btn::Run.index()];
++        self.set_walk(want, out);
++    }
++
+     fn set_walk(&mut self, want: [bool; 5], out: &mut Out) {
+         const KEYS: [Token; 5] = [KEY_W, KEY_A, KEY_S, KEY_D, KEY_SPRINT];
+         for i in 0..5 {
+@@ -412,7 +610,12 @@ impl Pad {
+ mod tests {
+     use super::*;
+ 
+-    const S: Screen = Screen { w: 2400.0, h: 1080.0, gui: 3.0 };
++    const S: Screen = Screen {
++        w: 2400.0,
++        h: 1080.0,
++        gui: 3.0,
++        ui: 1.0,
++    };
+ 
+     fn toks(o: &Out) -> Vec<(Token, bool)> {
+         o.tokens().to_vec()
+@@ -428,11 +631,20 @@ mod tests {
+         assert!(toks(&p.touch(S, 1, Phase::Down, 300.0, 700.0, 0)).is_empty());
+         // u = 3, radius 138 px: 0.3 of it is 41 px.
+         assert!(toks(&p.touch(S, 1, Phase::Move, 300.0, 680.0, 10)).is_empty());
+-        assert_eq!(toks(&p.touch(S, 1, Phase::Move, 300.0, 640.0, 20)), vec![(KEY_W, true)]);
++        assert_eq!(
++            toks(&p.touch(S, 1, Phase::Move, 300.0, 640.0, 20)),
++            vec![(KEY_W, true)]
++        );
+         // diagonal: right too
+-        assert_eq!(toks(&p.touch(S, 1, Phase::Move, 360.0, 640.0, 30)), vec![(KEY_D, true)]);
++        assert_eq!(
++            toks(&p.touch(S, 1, Phase::Move, 360.0, 640.0, 30)),
++            vec![(KEY_D, true)]
++        );
+         // far forward: sprint (1.05 R = 145 px)
+-        assert_eq!(toks(&p.touch(S, 1, Phase::Move, 300.0, 540.0, 40)), vec![(KEY_D, false), (KEY_SPRINT, true)]);
++        assert_eq!(
++            toks(&p.touch(S, 1, Phase::Move, 300.0, 540.0, 40)),
++            vec![(KEY_D, false), (KEY_SPRINT, true)]
++        );
+         let up = toks(&p.touch(S, 1, Phase::Up, 300.0, 540.0, 50));
+         assert_eq!(up, vec![(KEY_W, false), (KEY_SPRINT, false)]);
+         assert!(!p.busy());
+@@ -465,7 +677,10 @@ mod tests {
+         assert!(toks(&p.tick(100)).is_empty());
+         assert_eq!(toks(&p.tick(HOLD_MS)), vec![(MOUSE_LEFT, true)]);
+         assert!(toks(&p.tick(HOLD_MS + 16)).is_empty());
+-        assert_eq!(toks(&p.touch(S, 7, Phase::Up, 1500.0, 300.0, 600)), vec![(MOUSE_LEFT, false)]);
++        assert_eq!(
++            toks(&p.touch(S, 7, Phase::Up, 1500.0, 300.0, 600)),
++            vec![(MOUSE_LEFT, false)]
++        );
+     }
+ 
+     #[test]
+@@ -478,7 +693,10 @@ mod tests {
+         assert_eq!(b.look, (57.0, 10.0));
+         let c = p.touch(S, 7, Phase::Move, 1570.0, 310.0, 15);
+         assert_eq!(c.look, (10.0, 0.0));
+-        assert!(toks(&p.tick(HOLD_MS + 50)).is_empty(), "a turning finger never starts mining");
++        assert!(
++            toks(&p.tick(HOLD_MS + 50)).is_empty(),
++            "a turning finger never starts mining"
++        );
+         assert!(toks(&p.touch(S, 7, Phase::Up, 1570.0, 310.0, 900)).is_empty());
+     }
+ 
+@@ -505,41 +723,81 @@ mod tests {
+     fn buttons_hold_and_sneak_toggles() {
+         let mut p = Pad::new(1.0);
+         let (x, y) = center(Btn::Jump);
+-        assert_eq!(toks(&p.touch(S, 3, Phase::Down, x, y, 0)), vec![("key.keyboard.space", true)]);
++        assert_eq!(
++            toks(&p.touch(S, 3, Phase::Down, x, y, 0)),
++            vec![("key.keyboard.space", true)]
++        );
+         assert!(p.lit(Btn::Jump));
+-        assert_eq!(toks(&p.touch(S, 3, Phase::Up, x, y, 9)), vec![("key.keyboard.space", false)]);
++        assert_eq!(
++            toks(&p.touch(S, 3, Phase::Up, x, y, 9)),
++            vec![("key.keyboard.space", false)]
++        );
+ 
+         let (x, y) = center(Btn::Sneak);
+-        assert_eq!(toks(&p.touch(S, 4, Phase::Down, x, y, 0)), vec![(KEY_SNEAK, true)]);
++        assert_eq!(
++            toks(&p.touch(S, 4, Phase::Down, x, y, 0)),
++            vec![(KEY_SNEAK, true)]
++        );
+         assert!(toks(&p.touch(S, 4, Phase::Up, x, y, 9)).is_empty());
+         assert!(p.lit(Btn::Sneak), "stays on after the finger lifts");
+-        assert_eq!(toks(&p.touch(S, 5, Phase::Down, x, y, 20)), vec![(KEY_SNEAK, false)]);
++        assert_eq!(
++            toks(&p.touch(S, 5, Phase::Down, x, y, 20)),
++            vec![(KEY_SNEAK, false)]
++        );
+         p.touch(S, 5, Phase::Up, x, y, 29);
+         assert!(!p.busy());
+     }
+ 
+     #[test]
+-    fn button_beats_view_and_stick_and_buttons_do_not_overlap() {
+-        for a in BUTTONS {
+-            for b in BUTTONS {
+-                if a != b {
+-                    let (ra, rb) = (S.rect(a), S.rect(b));
+-                    let apart = ra[0] + ra[2] <= rb[0] || rb[0] + rb[2] <= ra[0] || ra[1] + ra[3] <= rb[1] || rb[1] + rb[3] <= ra[1];
+-                    assert!(apart, "{a:?} overlaps {b:?}");
++    fn buttons_do_not_overlap_at_any_size_and_stay_on_screen() {
++        // The biggest and smallest size the player can pick, on a 20:9 and a 16:9 phone.
++        for (w, h) in [(2400.0, 1080.0), (1920.0, 1080.0), (1280.0, 720.0)] {
++            for ui in [0.6, 1.0, 1.3, 5.0] {
++                let s = Screen { w, h, gui: 3.0, ui };
++                for a in BUTTONS {
++                    for b in BUTTONS {
++                        if a != b {
++                            let (ra, rb) = (s.rect(a), s.rect(b));
++                            let apart = ra[0] + ra[2] <= rb[0]
++                                || rb[0] + rb[2] <= ra[0]
++                                || ra[1] + ra[3] <= rb[1]
++                                || rb[1] + rb[3] <= ra[1];
++                            assert!(apart, "{a:?} overlaps {b:?} at {w}x{h}, size {ui}");
++                        }
++                    }
++                    let r = s.rect(a);
++                    assert!(
++                        r[0] >= 0.0 && r[1] >= 0.0 && r[0] + r[2] <= s.w && r[1] + r[3] <= s.h,
++                        "{a:?} off screen at {w}x{h}, size {ui}"
++                    );
+                 }
+             }
+-            let r = S.rect(a);
+-            assert!(r[0] >= 0.0 && r[1] >= 0.0 && r[0] + r[2] <= S.w && r[1] + r[3] <= S.h, "{a:?} off screen");
+         }
+     }
+ 
++    #[test]
++    fn the_size_is_kept_in_range_and_a_bad_one_counts_as_one() {
++        let at = |ui: f32| Screen { ui, ..S }.u();
++        assert_eq!(at(1.0), 3.0);
++        assert_eq!(at(f32::NAN), 3.0);
++        assert_eq!(at(f32::INFINITY), 3.0);
++        assert!((at(0.0) - 1.8).abs() < 1e-4, "too small is 0.6");
++        assert!((at(9.0) - 3.9).abs() < 1e-4, "too big is 1.3");
++    }
++
+     #[test]
+     fn hotbar_picks_the_slot_under_the_finger() {
+         let mut p = Pad::new(1.0);
+         let h = S.hotbar();
+         let mid = h[0] + h[2] / 2.0;
+-        assert_eq!(toks(&p.touch(S, 1, Phase::Down, mid, S.h - 20.0, 0)), vec![("key.keyboard.5", true)]);
+-        assert_eq!(toks(&p.touch(S, 1, Phase::Up, mid, S.h - 20.0, 5)), vec![("key.keyboard.5", false)]);
++        assert_eq!(
++            toks(&p.touch(S, 1, Phase::Down, mid, S.h - 20.0, 0)),
++            vec![("key.keyboard.5", true)]
++        );
++        assert_eq!(
++            toks(&p.touch(S, 1, Phase::Up, mid, S.h - 20.0, 5)),
++            vec![("key.keyboard.5", false)]
++        );
+         let first = toks(&p.touch(S, 2, Phase::Down, h[0] + 2.0, S.h - 20.0, 9));
+         assert_eq!(first, vec![("key.keyboard.1", true)]);
+         p.release_all();
+@@ -561,7 +819,13 @@ mod tests {
+         p.tick(9 + HOLD_MS);
+         assert!(p.busy());
+         let o = toks(&p.release_all());
+-        for t in [KEY_W, KEY_SPRINT, "key.keyboard.space", KEY_SNEAK, MOUSE_LEFT] {
++        for t in [
++            KEY_W,
++            KEY_SPRINT,
++            "key.keyboard.space",
++            KEY_SNEAK,
++            MOUSE_LEFT,
++        ] {
+             assert!(o.contains(&(t, false)), "{t} not released: {o:?}");
+         }
+         assert!(o.iter().all(|(_, down)| !down));
+@@ -574,8 +838,14 @@ mod tests {
+         let mut p = Pad::new(1.0);
+         p.touch(S, 1, Phase::Down, 300.0, 700.0, 0); // stick
+         p.touch(S, 2, Phase::Down, 1600.0, 400.0, 0); // view
+-        assert_eq!(toks(&p.touch(S, 1, Phase::Move, 300.0, 600.0, 5)), vec![(KEY_W, true)]);
+-        assert_eq!(p.touch(S, 2, Phase::Move, 1700.0, 400.0, 6).look, (100.0, 0.0));
++        assert_eq!(
++            toks(&p.touch(S, 1, Phase::Move, 300.0, 600.0, 5)),
++            vec![(KEY_W, true)]
++        );
++        assert_eq!(
++            p.touch(S, 2, Phase::Move, 1700.0, 400.0, 6).look,
++            (100.0, 0.0)
++        );
+     }
+ 
+     #[test]
+@@ -584,4 +854,178 @@ mod tests {
+         assert!(toks(&p.touch(S, 99, Phase::Move, 10.0, 10.0, 0)).is_empty());
+         assert!(toks(&p.touch(S, 99, Phase::Up, 10.0, 10.0, 0)).is_empty());
+     }
++
++    fn dpad() -> Pad {
++        Pad::new(1.0).with_dpad(true)
++    }
++    fn press(p: &mut Pad, id: u64, b: Btn) -> Vec<(Token, bool)> {
++        let (x, y) = center(b);
++        toks(&p.touch(S, id, Phase::Down, x, y, 0))
++    }
++    fn lift(p: &mut Pad, id: u64, b: Btn) -> Vec<(Token, bool)> {
++        let (x, y) = center(b);
++        toks(&p.touch(S, id, Phase::Up, x, y, 9))
++    }
++
++    #[test]
++    fn dpad_walks_eight_ways_and_lets_go() {
++        // Each cell, the keys it holds, in the order W A S D.
++        let cells = [
++            (Btn::FwdLeft, vec![KEY_W, KEY_A]),
++            (Btn::Fwd, vec![KEY_W]),
++            (Btn::FwdRight, vec![KEY_W, KEY_D]),
++            (Btn::Left, vec![KEY_A]),
++            (Btn::Right, vec![KEY_D]),
++            (Btn::BackLeft, vec![KEY_A, KEY_S]),
++            (Btn::Back, vec![KEY_S]),
++            (Btn::BackRight, vec![KEY_S, KEY_D]),
++        ];
++        for (b, keys) in cells {
++            let mut p = dpad();
++            assert_eq!(
++                press(&mut p, 1, b),
++                keys.iter().map(|k| (*k, true)).collect::<Vec<_>>(),
++                "{b:?}"
++            );
++            assert!(p.lit(b));
++            assert_eq!(
++                lift(&mut p, 1, b),
++                keys.iter().map(|k| (*k, false)).collect::<Vec<_>>(),
++                "{b:?}"
++            );
++            assert!(!p.busy(), "{b:?}");
++        }
++    }
++
++    #[test]
++    fn dpad_cells_that_share_a_key_hold_it_until_both_lift() {
++        let mut p = dpad();
++        assert_eq!(press(&mut p, 1, Btn::Fwd), vec![(KEY_W, true)]);
++        assert_eq!(
++            press(&mut p, 2, Btn::FwdRight),
++            vec![(KEY_D, true)],
++            "W is already down"
++        );
++        assert!(
++            lift(&mut p, 1, Btn::Fwd).is_empty(),
++            "forward-right still holds W"
++        );
++        assert_eq!(
++            lift(&mut p, 2, Btn::FwdRight),
++            vec![(KEY_W, false), (KEY_D, false)]
++        );
++        assert!(!p.busy());
++    }
++
++    #[test]
++    fn dpad_run_toggles_sprint_and_outlasts_the_arrows() {
++        let mut p = dpad();
++        assert_eq!(press(&mut p, 1, Btn::Run), vec![(KEY_SPRINT, true)]);
++        assert!(lift(&mut p, 1, Btn::Run).is_empty());
++        assert!(p.lit(Btn::Run), "stays on after the finger lifts");
++        assert_eq!(press(&mut p, 2, Btn::Fwd), vec![(KEY_W, true)]);
++        assert_eq!(
++            lift(&mut p, 2, Btn::Fwd),
++            vec![(KEY_W, false)],
++            "sprint is not let go with the arrow"
++        );
++        assert_eq!(press(&mut p, 3, Btn::Run), vec![(KEY_SPRINT, false)]);
++        lift(&mut p, 3, Btn::Run);
++        assert!(!p.busy());
++    }
++
++    #[test]
++    fn dpad_mode_has_no_stick_so_the_left_side_turns_the_view() {
++        let mut p = dpad();
++        // Clear of every button: the stick would have started here in the other mode.
++        p.touch(S, 1, Phase::Down, 300.0, 300.0, 0);
++        assert!(p.stick(S).is_none());
++        assert_eq!(
++            p.touch(S, 1, Phase::Move, 360.0, 300.0, 5).look,
++            (60.0, 0.0)
++        );
++        let mut q = Pad::new(1.0);
++        q.touch(S, 1, Phase::Down, 300.0, 300.0, 0);
++        assert!(q.stick(S).is_some(), "the default mode keeps its stick");
++    }
++
++    #[test]
++    fn dpad_cells_are_not_there_in_stick_mode() {
++        let mut p = Pad::new(1.0);
++        assert!(!p.shown(Btn::Fwd) && !p.shown(Btn::Run) && p.shown(Btn::Jump));
++        // A finger where a cell would be starts the stick, and presses nothing.
++        let (x, y) = center(Btn::Fwd);
++        assert!(toks(&p.touch(S, 1, Phase::Down, x, y, 0)).is_empty());
++        assert!(p.stick(S).is_some());
++        assert!(!p.lit(Btn::Fwd));
++    }
++
++    #[test]
++    fn dpad_let_go_when_a_menu_opens() {
++        let mut p = dpad();
++        press(&mut p, 1, Btn::BackLeft);
++        press(&mut p, 2, Btn::Run);
++        let o = toks(&p.release_all());
++        for t in [KEY_A, KEY_S, KEY_SPRINT] {
++            assert!(o.contains(&(t, false)), "{t} not released: {o:?}");
++        }
++        assert!(o.iter().all(|(_, down)| !down));
++        assert!(!p.busy());
++    }
++
++    #[test]
++    fn the_extra_buttons_press_the_games_own_tokens() {
++        let cases = [
++            (Btn::Use, MOUSE_RIGHT),
++            (Btn::Swap, "key.keyboard.f"),
++            (Btn::List, "key.keyboard.tab"),
++            (Btn::Cmd, "key.keyboard.slash"),
++            (Btn::Debug, "key.keyboard.f3"),
++            (Btn::Shot, "key.keyboard.f2"),
++            (Btn::Esc, "key.keyboard.escape"),
++            (Btn::Inv, "key.keyboard.e"),
++            (Btn::Chat, "key.keyboard.t"),
++            (Btn::Drop, "key.keyboard.q"),
++            (Btn::View, "key.keyboard.f5"),
++        ];
++        for (b, token) in cases {
++            let mut p = Pad::new(1.0);
++            assert_eq!(press(&mut p, 1, b), vec![(token, true)], "{b:?}");
++            assert_eq!(lift(&mut p, 1, b), vec![(token, false)], "{b:?}");
++            assert!(!p.busy());
++        }
++    }
++
++    #[test]
++    fn the_hotbar_arrows_scroll_once_and_send_no_release() {
++        for (b, token) in [(Btn::Prev, SCROLL_UP), (Btn::Next, SCROLL_DOWN)] {
++            let mut p = Pad::new(1.0);
++            assert_eq!(press(&mut p, 1, b), vec![(token, true)]);
++            assert!(p.lit(b));
++            assert!(
++                lift(&mut p, 1, b).is_empty(),
++                "the game ignores a scroll's release"
++            );
++            assert!(!p.busy());
++            // Held while a menu opens: still nothing to release.
++            press(&mut p, 2, b);
++            assert!(toks(&p.release_all()).is_empty());
++        }
++    }
++
++    #[test]
++    fn every_button_has_a_place_a_label_and_a_dpad_flag_that_matches_its_name() {
++        for b in BUTTONS {
++            assert!(!b.label().is_empty());
++            // The D-pad's cells are the ones with no token of their own.
++            assert_eq!(b.token().is_none(), b.is_dpad(), "{b:?}");
++            // Hits itself and nothing else, so a finger on a button's centre presses that one.
++            let (x, y) = center(b);
++            let hit: Vec<Btn> = BUTTONS
++                .into_iter()
++                .filter(|o| inside(S.rect(*o), x, y))
++                .collect();
++            assert_eq!(hit, vec![b]);
++        }
++    }
+ }

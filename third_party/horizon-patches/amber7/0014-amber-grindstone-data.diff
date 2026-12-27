@@ -1,0 +1,23 @@
+diff --git a/crates/horizon-client/src/game/lan_stations.rs b/crates/horizon-client/src/game/lan_stations.rs
+index b18a64b..a133968 100644
+--- a/crates/horizon-client/src/game/lan_stations.rs
++++ b/crates/horizon-client/src/game/lan_stations.rs
+@@ -136,7 +136,8 @@ impl Game<'_> {
+             };
+             let before = result_slot.map(|r| {
+                 let slots: Vec<_> = (0..=r).map(|s| gs.menu.slot(s).cloned()).collect();
+-                (slots, gs.menu.data[0])
++                // The grindstone has no data slots: `data` is empty there.
++                (slots, gs.menu.data.first().copied())
+             });
+             let mut undo = None;
+             let hook = gs.menu.anvil_hook;
+@@ -168,7 +169,7 @@ impl Game<'_> {
+             // A cancelled take runs no createResult: the inputs are untouched.
+             let recomputed = !cancelled
+                 && before.is_some_and(|(slots, cost)| {
+-                    cost != gs.menu.data[0]
++                    cost != gs.menu.data.first().copied()
+                         || slots
+                             .iter()
+                             .enumerate()

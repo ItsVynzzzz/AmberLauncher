@@ -1,0 +1,20 @@
+diff --git a/crates/horizon-client/src/android.rs b/crates/horizon-client/src/android.rs
+index 1ae4f499bff8927bfb07e051685a9b2ec92f926a..c954ba49d720328d0e549364b2255ec44263a66a 100644
+--- a/crates/horizon-client/src/android.rs
++++ b/crates/horizon-client/src/android.rs
+@@ -1290,6 +1290,15 @@ pub fn main(app: AndroidApp) {
+         log::warn!("Could not initialize diagnostics: {error}");
+     }
+     crate::diagnostics::collect_exits(&private);
++    // AmberLauncher: its "Rekam performa" switch writes AMBER_PERF_RECORD=1 into horizon-args.txt, which starts the
++    // performance recording at launch, as the in-game diagnostics menu would (Options > Diagnostics > Record).
++    if std::env::var_os("AMBER_PERF_RECORD").is_some_and(|value| value == "1") {
++        if let Err(error) =
++            crate::performance::start(&private, serde_json::json!({"phase": "amber"}))
++        {
++            log::warn!("Cannot start performance recording: {error}");
++        }
++    }
+     crate::entry::start(Default::default(), || {
+         log::info!(
+             "Horizon: Android, game folder {}, private files {}, arguments {args:?}, environment {env:?}",

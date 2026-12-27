@@ -30,18 +30,17 @@ import java.io.IOException
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Mesin Rust Amber, pengganti SELURUH client Java Minecraft. Sumbernya Starling resmi (berbasis Sunrise, mod .smod)
- * yang dipatok di horizon-engine.properties; nama "Starling" hanya dipakai di dalam kode (id loader, folder data), tidak
- * ditampilkan. Layar peluncur milik Starling tidak dipakai: [openDirectly] membuat mesin langsung masuk ke game.
+ * Mesin Rust Amber, pengganti SELURUH client Java Minecraft. Sumbernya fork Horizon/Starling (MIT) yang dipatok di
+ * horizon-engine.properties; nama "Starling" hanya dipakai di dalam kode (id loader, folder data), tidak ditampilkan.
  * Slot "Horizon" yang lama sudah dihapus; instance lama dengan loader "horizon" dijalankan mesin ini, dan dunianya
  * disalin sekali ([HorizonImport]).
  *
- * - Pustaka `libsunrise_android.so` dan kelas Java `io.github.juanluci.starling.GameActivity` (proses :rust) dibangun dari
+ * - Pustaka `libstarling_android.so` dan kelas Java `dev.horizon.android.GameActivity` (proses :rust) dibangun dari
  *   sumber oleh CI dan dipasang ke APK saat build (scripts/fetch-horizon-engine.sh).
  * - Folder data: files/starling.
  * - Akun diteruskan lewat antarmuka peluncur mesin: PLAY menulis accounts/accounts.json (pemain offline yang
  *   dipilih), [SESSION_FILE] (sesi Microsoft, dibaca sekali oleh mesin lalu dihapus), dan [ARGS_FILE]
- *   (sunrise-args.txt).
+ *   (horizon-args.txt).
  * - Unduhan berkas resmi Minecraft (sekitar 500 MiB) dikerjakan launcher ([StarlingFiles]); penyiapan game di HP
  *   sesudahnya (sekali saja) memakai layar milik mesin.
  */
@@ -74,28 +73,24 @@ object StarlingEngine {
 
     /**
      * Nama kelas WAJIB persis ini: fungsi JNI di pustaka mesin terikat pada nama paket dan kelasnya. Kelasnya ada di
-     * sumber Starling, bukan di repo ini (diubah sedikit oleh third_party/horizon-patches/amber8).
+     * sumber Starling, bukan di repo ini (diubah sedikit oleh third_party/horizon-patches/amber7).
      */
-    const val ACTIVITY_CLASS = "io.github.juanluci.starling.GameActivity"
+    const val ACTIVITY_CLASS = "dev.horizon.android.GameActivity"
 
-    // Kunci Intent milik Amber. GameActivity Starling belum membacanya (patch amber8 belum memuat Discord, preset kontrol,
-    // dan nama instance); tetap dikirim supaya patch berikutnya bisa memakainya tanpa mengubah sisi launcher.
+    // Kunci Intent yang dibaca GameActivity (third_party/horizon-patches/amber7).
     private const val EXTRA_DISCORD_RPC = "amber_discord_rpc"
     private const val EXTRA_MC_VERSION = "amber_mc_version"
     private const val EXTRA_INSTANCE_NAME = "amber_instance"
     private const val EXTRA_CONTROL_PRESET = "amber_control_preset"
 
-    private const val LIBRARY_FILE = "libsunrise_android.so"
+    private const val LIBRARY_FILE = "libstarling_android.so"
 
     /** Nama folder data mesin di filesDir; juga dipakai [HorizonMods] untuk mengenali mesin Starling dari folder datanya. */
     const val HOME_DIR = "starling"
     private const val MIN_SDK = 28
 
     /** Antarmuka peluncur mesin: argumen dan variabel lingkungan satu per baris, dibaca dari folder data mesin. */
-    private const val ARGS_FILE = "sunrise-args.txt"
-
-    /** Config layar peluncur Starling di folder data; `open_directly` membuat mesin langsung membuka game. */
-    private const val LAUNCHER_CONFIG = "android-launcher.json"
+    private const val ARGS_FILE = "horizon-args.txt"
 
     /** Sesi Microsoft untuk `--session-file`: dibaca sekali oleh mesin lalu dihapus; ditolak bila lebih tua dari dua menit. */
     private const val SESSION_FILE = "amber-session.json"
@@ -170,7 +165,7 @@ object StarlingEngine {
     /**
      * Mencatat sesi Starling untuk Pengaturan > Log game ([GameLogArchive]): sesi sebelumnya (Java maupun Starling)
      * disimpan dulu, lalu sesi ini dicatat. Laporannya disusun dari berkas milik mesin (logs/latest.log, performance/,
-     * sunrise-graphics.txt) setelah sesi selesai. Dilewati bila mesin masih berjalan: PLAY lagi hanya membawanya ke
+     * horizon-graphics.txt) setelah sesi selesai. Dilewati bila mesin masih berjalan: PLAY lagi hanya membawanya ke
      * depan, sesinya tetap yang sama. Tidak pernah melempar.
      */
     private fun beginLogSession(context: Context, instance: Instance) {
@@ -368,7 +363,7 @@ object StarlingEngine {
             // Posisi, ukuran, dan kepekatan tombol yang diubah di editor mesin pada sesi sebelumnya disalin ke layout Amber
             // lebih dulu; tanpa ini tata letak Amber yang lama menimpanya di bawah.
             RustTouchLayout.pull(context, engineHome(context))
-            // Kontrol Amber: tata letak Amber ditulis ke sunrise-touch.json milik mesin, jadi mesin sendiri yang menggambar
+            // Kontrol Amber: tata letak Amber ditulis ke horizon-touch.json milik mesin, jadi mesin sendiri yang menggambar
             // dan memproses tombolnya (tanpa jendela Android tambahan di atas game). Dimatikan di Pengaturan Rust: berkas
             // mesin dikembalikan.
             val presetLayout = ControlLayoutManager.presetButtons(context, instance.controlPresetId)
@@ -377,10 +372,10 @@ object StarlingEngine {
                 amberControls(),
                 presetLayout,
                 engineDir = engineHome(context),
-                // Mesin Starling resmi tidak punya pemutar makro dan sidebar Amber: tombol makro dilewati dan tombol MENU
-                // Amber mengirim Esc (menu mesin).
-                macros = false,
-                amberMenu = false,
+                // Pemutar makro Amber ada di mesin (patch amber7/0012).
+                macros = true,
+                // Tombol MENU Amber membuka sidebar Amber yang digambar mesin (patch amber7/0007), bukan Esc.
+                amberMenu = amberControls(),
                 // Hasil edit di editor mesin disalin balik ke preset ini (atau ke layout global bila tidak ada preset).
                 presetId = if (presetLayout != null) instance.controlPresetId else null
             )
@@ -460,8 +455,7 @@ object StarlingEngine {
         val microsoft = account.safeAccountType == "microsoft"
         writeAccountsFile(dir, if (microsoft) null else account.username)
         val session = File(dir, SESSION_FILE)
-        // Tanpa kiriman data penggunaan ke server Sunrise (mesin sudah mematikannya sendiri; ini penegasan).
-        val args = StringBuilder("SUNRISE_TELEMETRY_URL=off\nAMBER_EMBEDDED=1\n")
+        val args = StringBuilder("AMBER_EMBEDDED=1\n")
         // Bahasa game mengikuti bahasa Amber (patch amber7/0021): mesin mengambilnya sekali tiap bahasa Amber berubah, jadi
         // pilihan di layar Bahasa dalam game tetap berlaku sampai bahasa Amber diganti.
         args.append("AMBER_LANG=").append(minecraftLanguage(Tr.effective)).append('\n')
@@ -502,49 +496,6 @@ object StarlingEngine {
             args.append("--server\n").append(server).append('\n')
         }
         writePrivate(File(dir, ARGS_FILE), args.toString())
-        openDirectly(context, dir)
-    }
-
-    /**
-     * Starling memulai dengan layar peluncurnya sendiri kecuali `open_directly` menyala di android-launcher.json: dengan
-     * itu mesin langsung membuka game (ha_launcher::start), juga saat game memulai ulang dirinya. Amber-lah satu-satunya
-     * antarmuka peluncur. Kunci lain di berkas itu (pengaturan Rust, tema, profil) dipertahankan.
-     */
-    private fun openDirectly(context: Context, dir: File) {
-        val file = File(dir, LAUNCHER_CONFIG)
-        val json = try {
-            JSONObject(file.readText())
-        } catch (_: Exception) {
-            JSONObject()
-        }
-        if (openCatalogNext(context)) {
-            // Sekali saja: PLAY ini membuka layar Starling (Discover dan Mods) untuk mencari dan memasang mod. Tekan Play di
-            // sana untuk masuk ke game; PLAY berikutnya dari Amber langsung masuk ke game lagi.
-            setOpenCatalogNext(context, false)
-            File(dir, "launcher-play").delete()
-            if (json.optBoolean("open_directly", false)) {
-                json.put("open_directly", false)
-                writePrivate(file, json.toString())
-            }
-            return
-        }
-        // Penanda "main sekarang": berlaku walau android-launcher.json tidak terbaca mesin (satu kolom salah tipe
-        // membuat mesin memakai config bawaan). Dihapus mesin begitu game tergambar.
-        writePrivate(File(dir, "launcher-play"), "")
-        if (json.optBoolean("open_directly", false)) return
-        json.put("open_directly", true)
-        writePrivate(file, json.toString())
-    }
-
-    private const val PREFS = "starling_engine"
-    private const val KEY_CATALOG_NEXT = "open_catalog_next"
-
-    /** True bila PLAY berikutnya membuka layar Starling (katalog mod) alih-alih langsung ke game. */
-    fun openCatalogNext(context: Context): Boolean =
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_CATALOG_NEXT, false)
-
-    fun setOpenCatalogNext(context: Context, on: Boolean) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_CATALOG_NEXT, on).apply()
     }
 
     /** accounts/accounts.json milik mesin: memilih [offlineName] sebagai pemain, atau tidak memilih siapa pun (null). */

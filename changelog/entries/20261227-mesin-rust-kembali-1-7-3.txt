@@ -1,0 +1,5 @@
+# judul: Mesin Rust kembali ke mesin versi 1.7.3
+[id]
+~ Mesin Rust dikembalikan ke mesin yang dipakai versi 1.7.3, karena mesin percobaan yang lebih baru terasa jauh lebih lag.
+[en]
+~ The Rust engine is back to the one shipped in 1.7.3, because the newer experimental engine lagged much more.

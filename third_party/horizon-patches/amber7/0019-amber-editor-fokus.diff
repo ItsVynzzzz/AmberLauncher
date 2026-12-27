@@ -1,0 +1,26 @@
+diff --git a/crates/horizon-client/src/game.rs b/crates/horizon-client/src/game.rs
+index eab391b..a5f68cc 100644
+--- a/crates/horizon-client/src/game.rs
++++ b/crates/horizon-client/src/game.rs
+@@ -7976,6 +7976,8 @@ impl Game<'_> {
+             && self.player.is_some()
+             && !self.options.no_pause
+             && self.settings.file.bool("pauseOnLostFocus")
++            // AmberLauncher: the launcher's control editor (a window over the game) holds the focus; that is no pause.
++            && !horizon_client::amber_input::editing()
+             && self.book.is_none()
+             && self.sign_edit.is_none()
+             && self.server_packs.prompt.is_none()
+diff --git a/crates/horizon-client/src/game/mobile_controls.rs b/crates/horizon-client/src/game/mobile_controls.rs
+index 18a513f..6dadd20 100644
+--- a/crates/horizon-client/src/game/mobile_controls.rs
++++ b/crates/horizon-client/src/game/mobile_controls.rs
+@@ -209,6 +209,8 @@ impl Game<'_> {
+             self.mobile_open_editor();
+         }
+         if amber_input::take_reload() {
++            // The editor's window held the focus; whatever time that counted, it is no reason to pause the game now.
++            self.focus_lost = None;
+             self.settings.touch = horizon_client::android_controls::Settings::load();
+             self.settings.touch.virtual_mouse_hidden = true;
+             self.mobile.controls.settings = self.settings.touch.clone();

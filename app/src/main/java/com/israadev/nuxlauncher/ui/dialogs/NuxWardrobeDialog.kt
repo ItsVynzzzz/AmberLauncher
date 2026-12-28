@@ -39,12 +39,13 @@ import com.israadev.nuxlauncher.ui.components.AmberActionButton
 import com.israadev.nuxlauncher.ui.components.AmberPage
 import com.israadev.nuxlauncher.ui.components.AmberPageLabel
 import com.israadev.nuxlauncher.ui.components.AmberPanel
-import com.israadev.nuxlauncher.ui.components.AmberTag
 import com.israadev.nuxlauncher.ui.components.AmberChoicePill
 import com.israadev.nuxlauncher.ui.components.PlayerSkin
 import com.israadev.nuxlauncher.ui.theme.AmberUi
 import com.israadev.nuxlauncher.ui.theme.amberGlass
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import com.israadev.nuxlauncher.ui.components.AmberSpinner
 
@@ -91,6 +92,10 @@ fun NuxWardrobeDialog(
         mutableStateOf(account.getCapeFile())
     }
     var selectedPresetCapeId by remember { mutableStateOf<String?>(null) }
+    // Akun offline: jubah yang terpasang saat Wardrobe dibuka ("none", id preset, atau "custom") dan isi jubah kustomnya,
+    // disimpan di memori karena berkas jubah akun ditimpa tiap kali preset dipratinjau.
+    var appliedCapeId by remember { mutableStateOf<String?>(null) }
+    var customCapeBytes by remember { mutableStateOf<ByteArray?>(null) }
     var isAutoRotating by remember { mutableStateOf(true) }
 
     var activeAccount by remember { mutableStateOf(account) }
@@ -116,6 +121,14 @@ fun NuxWardrobeDialog(
 
     val previewSkin: () -> File? = { currentSkinFile ?: mojangSkinFile }
     val previewCape: () -> File? = { if (isMicrosoft) msCapePreviewFile else currentCapeFile }
+
+    LaunchedEffect(account.id) {
+        if (!isMicrosoft && !isElyBy) {
+            val applied = detectAppliedCape(context, account)
+            appliedCapeId = applied.presetId ?: "custom"
+            if (applied.presetId == null && customCapeBytes == null) customCapeBytes = applied.bytes
+        }
+    }
 
     // Pratinjau jubah resmi: diunduh ke berkas lokal dulu, baru dikirim ke tampilan 3D
     val previewMicrosoftCape: (MicrosoftCape?) -> Unit = { cape ->
@@ -222,7 +235,14 @@ fun NuxWardrobeDialog(
                 SkinUtils.importCapeFromUri(context, account.id, uri).fold(
                     onSuccess = { file ->
                         currentCapeFile = file
-                        selectedPresetCapeId = null
+                        selectedPresetCapeId = "custom"
+                        customCapeBytes = withContext(Dispatchers.IO) {
+                            try {
+                                file.readBytes()
+                            } catch (_: Throwable) {
+                                null
+                            }
+                        }
                         playerSkin.loadAccount(account, customSkinFile = previewSkin(), customCapeFile = file)
                         playerSkin.loadCape(file)
                         statusMessage = "Cape kustom dimuat di preview — Klik Simpan untuk menerapkan"
@@ -586,67 +606,43 @@ fun NuxWardrobeDialog(
                             lineHeight = 17.sp
                         )
                     } else {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            // Opsi lepas jubah
-                            val isNoCapeSelected = selectedMicrosoftCapeId == null
-                            WardrobeOption(
-                                selected = isNoCapeSelected,
-                                tint = CapeAccent,
-                                onClick = {
-                                    selectedMicrosoftCapeId = null
-                                    isCapeChanged = true
-                                    previewMicrosoftCape(null)
-                                    statusMessage = "Jubah dilepas (Preview) — Klik Simpan"
-                                }
-                            ) {
-                                Text(
-                                    text = "Tanpa Jubah (Lepas Cape)",
-                                    color = AmberUi.Text,
-                                    fontSize = 13.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                if (isNoCapeSelected) {
-                                    AmberTag("DIPILIH", color = CapeAccent)
-                                }
-                            }
-
-                            // Daftar jubah resmi milik pengguna
-                            microsoftCapes.forEach { cape ->
-                                val isSelected = selectedMicrosoftCapeId == cape.id
-                                val isMojangActive = cape.state.equals("ACTIVE", ignoreCase = true)
-                                WardrobeOption(
-                                    selected = isSelected,
+                        val activeCapeId = microsoftCapes.firstOrNull { it.state.equals("ACTIVE", ignoreCase = true) }?.id
+                        CapeGrid(count = microsoftCapes.size + 1) { index, tileModifier ->
+                            if (index == 0) {
+                                // Opsi lepas jubah
+                                CapeTile(
+                                    label = "Tanpa Cape",
+                                    selected = selectedMicrosoftCapeId == null,
+                                    inUse = activeCapeId == null,
                                     tint = CapeAccent,
+                                    thumb = null,
+                                    modifier = tileModifier,
+                                    onClick = {
+                                        selectedMicrosoftCapeId = null
+                                        isCapeChanged = true
+                                        previewMicrosoftCape(null)
+                                        statusMessage = "Jubah dilepas (Preview) — Klik Simpan"
+                                    }
+                                )
+                            } else {
+                                // Jubah resmi milik pengguna
+                                val cape = microsoftCapes[index - 1]
+                                CapeTile(
+                                    label = if (cape.id == "mojang_active_cape") "Jubah Aktif Minecraft" else MicrosoftWardrobeService.getCapeDisplayName(cape.alias),
+                                    selected = selectedMicrosoftCapeId == cape.id,
+                                    inUse = cape.id == activeCapeId,
+                                    tint = CapeAccent,
+                                    thumb = rememberCapeThumb(cape.url) {
+                                        SkinUtils.fetchMojangTexture(context, cape.url)?.let { decodeCapeFile(it) }
+                                    },
+                                    modifier = tileModifier,
                                     onClick = {
                                         selectedMicrosoftCapeId = cape.id
                                         isCapeChanged = true
                                         previewMicrosoftCape(cape)
                                         statusMessage = "Jubah ${cape.alias ?: "Mojang"} dipilih (Preview) — Klik Simpan"
                                     }
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(9.dp)
-                                            .background(CapeAccent, CircleShape)
-                                    )
-                                    Spacer(modifier = Modifier.width(10.dp))
-                                    Text(
-                                        text = MicrosoftWardrobeService.getCapeDisplayName(cape.alias),
-                                        color = AmberUi.Text,
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis,
-                                        modifier = Modifier.weight(1f)
-                                    )
-                                    if (isMojangActive) {
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        AmberTag("AKTIF DI MOJANG")
-                                    }
-                                }
+                                )
                             }
                         }
                     }
@@ -669,49 +665,76 @@ fun NuxWardrobeDialog(
                     )
                     Spacer(modifier = Modifier.height(14.dp))
                     AmberPageLabel("ATAU PILIH PRESET JUBAH:")
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SkinUtils.PRESET_CAPES.chunked(2).forEach { pair ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                pair.forEach { preset ->
-                                    val isPresetSelected = selectedPresetCapeId == preset.id || (preset.id == "none" && currentCapeFile == null)
-                                    val presetColor = Color(preset.badgeColor)
-                                    WardrobeOption(
-                                        selected = isPresetSelected,
-                                        tint = presetColor,
-                                        modifier = Modifier.weight(1f),
-                                        onClick = {
-                                            selectedPresetCapeId = preset.id
-                                            scope.launch {
-                                                val generatedCape = SkinUtils.applyPresetCape(context, account.id, preset.id)
-                                                currentCapeFile = generatedCape
-                                                playerSkin.loadCape(generatedCape)
-                                                statusMessage = if (preset.id == "none") "Cape dilepas (Preview) — Klik Simpan" else "Jubah ${preset.name} dipilih (Preview) — Klik Simpan"
-                                            }
-                                        }
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(9.dp)
-                                                .background(presetColor, CircleShape)
-                                        )
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(
-                                            text = preset.name,
-                                            color = AmberUi.Text,
-                                            fontSize = 12.5.sp,
-                                            fontWeight = FontWeight.SemiBold,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier.weight(1f)
-                                        )
+                    // Kotak: tanpa cape, cape kustom milik pengguna (bila ada), lalu preset
+                    val capeKeys = buildList {
+                        add("none")
+                        if (customCapeBytes != null) add("custom")
+                        SkinUtils.PRESET_CAPES.forEach { if (it.id != "none") add(it.id) }
+                    }
+                    val chosenCapeKey = selectedPresetCapeId ?: appliedCapeId ?: if (currentCapeFile == null) "none" else null
+                    CapeGrid(count = capeKeys.size) { index, tileModifier ->
+                        val key = capeKeys[index]
+                        when (key) {
+                            "none" -> CapeTile(
+                                label = "Tanpa Cape",
+                                selected = chosenCapeKey == "none",
+                                inUse = appliedCapeId == "none",
+                                tint = CapeAccent,
+                                thumb = null,
+                                modifier = tileModifier,
+                                onClick = {
+                                    selectedPresetCapeId = "none"
+                                    scope.launch {
+                                        val removed = SkinUtils.applyPresetCape(context, account.id, "none")
+                                        currentCapeFile = removed
+                                        playerSkin.loadCape(removed)
+                                        statusMessage = "Cape dilepas (Preview) — Klik Simpan"
                                     }
                                 }
-                                if (pair.size == 1) {
-                                    Spacer(modifier = Modifier.weight(1f))
-                                }
+                            )
+                            "custom" -> {
+                                val bytes = customCapeBytes
+                                CapeTile(
+                                    label = "Cape Kustom",
+                                    selected = chosenCapeKey == "custom",
+                                    inUse = appliedCapeId == "custom",
+                                    tint = CapeAccent,
+                                    thumb = rememberCapeThumb(bytes) { bytes?.let { decodeCapeBytes(it) } },
+                                    modifier = tileModifier,
+                                    onClick = {
+                                        if (bytes != null) {
+                                            selectedPresetCapeId = "custom"
+                                            scope.launch {
+                                                val target = SkinUtils.getCapeFileForAccount(context, account.id)
+                                                if (writeCapeBytes(target, bytes)) {
+                                                    currentCapeFile = target
+                                                    playerSkin.loadCape(target)
+                                                    statusMessage = "Cape kustom dimuat di preview — Klik Simpan untuk menerapkan"
+                                                }
+                                            }
+                                        }
+                                    }
+                                )
+                            }
+                            else -> {
+                                val preset = SkinUtils.PRESET_CAPES.first { it.id == key }
+                                CapeTile(
+                                    label = preset.name,
+                                    selected = chosenCapeKey == preset.id,
+                                    inUse = appliedCapeId == preset.id,
+                                    tint = CapeAccent,
+                                    thumb = rememberCapeThumb(preset.id) { SkinUtils.createPresetCape(preset.id) },
+                                    modifier = tileModifier,
+                                    onClick = {
+                                        selectedPresetCapeId = preset.id
+                                        scope.launch {
+                                            val generatedCape = SkinUtils.applyPresetCape(context, account.id, preset.id)
+                                            currentCapeFile = generatedCape
+                                            playerSkin.loadCape(generatedCape)
+                                            statusMessage = "Jubah ${preset.name} dipilih (Preview) — Klik Simpan"
+                                        }
+                                    }
+                                )
                             }
                         }
                     }
@@ -821,36 +844,6 @@ private fun ViewportButton(
             modifier = Modifier.size(19.dp)
         )
     }
-}
-
-/** Satu baris pilihan berbentuk pil. Terpilih = tepi dan isian warna [tint], selain itu kaca. */
-@Composable
-private fun WardrobeOption(
-    selected: Boolean,
-    tint: Color,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    content: @Composable RowScope.() -> Unit
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = 44.dp)
-            .clip(CircleShape)
-            .then(
-                if (selected) {
-                    Modifier
-                        .background(tint.copy(alpha = 0.20f), CircleShape)
-                        .border(1.dp, tint, CircleShape)
-                } else {
-                    Modifier.amberGlass(CircleShape)
-                }
-            )
-            .clickable { onClick() }
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        content = content
-    )
 }
 
 /** Pilihan tipe lengan (Klasik / Slim): judul dan keterangan kecil. */

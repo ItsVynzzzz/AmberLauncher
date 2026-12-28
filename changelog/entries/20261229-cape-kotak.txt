@@ -1,0 +1,25 @@
+# judul: Pilih cape lewat kotak bergambar
+[id]
++ Tab Jubah/Cape di Wardrobe kini berupa kotak-kotak bergambar cape asli (lengkap dengan namanya), bukan lagi daftar teks. Cape yang dipilih diberi tanda centang dan cape yang sedang terpasang diberi label "DIPAKAI", jadi tidak perlu menebak lagi cape mana yang sedang dipakai.
+~ Untuk akun offline, cape kustom yang sedang terpasang juga tampil sebagai kotak sendiri, sehingga bisa dipilih kembali setelah mencoba preset.
+[en]
++ The Cape tab in the Wardrobe is now a grid of boxes showing each real cape picture (with its name) instead of a text list. The selected cape gets a checkmark and the cape currently applied is labeled "IN USE", so there is no more guessing which cape you are wearing.
+~ For offline accounts, the custom cape currently applied also appears as its own box, so you can go back to it after trying presets.
+[es]
++ La pestaña de capas del Vestidor ahora es una cuadrícula con la imagen real de cada capa (con su nombre) en lugar de una lista de texto. La capa elegida lleva una marca de verificación y la que está aplicada se etiqueta "EN USO", así ya no hay que adivinar qué capa llevas puesta.
+~ En cuentas offline, la capa personalizada aplicada también aparece como su propio cuadro, para poder volver a ella tras probar los preajustes.
+[fil]
++ Ang tab ng Cape sa Wardrobe ay grid na ng mga kahon na may tunay na larawan ng bawat cape (kasama ang pangalan) sa halip na listahan ng teksto. Ang napiling cape ay may checkmark at ang kasalukuyang suot ay may label na "GAMIT", kaya hindi mo na kailangang manghula kung aling cape ang gamit mo.
+~ Para sa offline account, lumalabas din bilang sariling kahon ang custom na cape na kasalukuyang suot, para madali kang makabalik dito matapos sumubok ng mga preset.
+[pt]
++ A aba de Capas no Guarda-roupa agora é uma grade de caixas com a imagem real de cada capa (com o nome) em vez de uma lista de texto. A capa escolhida recebe um visto e a que está aplicada recebe o rótulo "EM USO", então não é mais preciso adivinhar qual capa você está usando.
+~ Em contas offline, a capa personalizada aplicada também aparece como uma caixa própria, para você poder voltar a ela depois de testar os predefinidos.
+[th]
++ แท็บเคปใน Wardrobe เปลี่ยนจากรายการข้อความเป็นช่องรูปเคปจริงพร้อมชื่อ เคปที่เลือกจะมีเครื่องหมายถูก และเคปที่ใช้อยู่ตอนนี้จะมีป้าย "ใช้อยู่" จึงไม่ต้องเดาอีกต่อไปว่าใส่เคปอะไรอยู่
+~ สำหรับบัญชีออฟไลน์ เคปกำหนดเองที่ใช้อยู่จะแสดงเป็นช่องของตัวเองด้วย เพื่อให้กลับมาเลือกได้หลังลองพรีเซ็ต
+[vi]
++ Tab Áo choàng trong Wardrobe giờ là lưới các ô hiển thị hình áo choàng thật (kèm tên) thay vì danh sách chữ. Áo choàng đã chọn có dấu tích và áo đang được áp dụng có nhãn "ĐANG DÙNG", nên không còn phải đoán mình đang mặc áo nào.
+~ Với tài khoản offline, áo choàng tùy chỉnh đang áp dụng cũng hiện thành một ô riêng, để có thể quay lại sau khi thử các mẫu có sẵn.
+[zh]
++ 衣橱中的披风页现在是显示每件披风真实图案（含名称）的方块网格，而不再是文字列表。已选的披风带有对勾，当前已应用的披风标有“使用中”，不用再猜自己穿的是哪一件。
+~ 对于离线账号，当前应用的自定义披风也会单独显示为一个方块，试用预设后可以切换回来。

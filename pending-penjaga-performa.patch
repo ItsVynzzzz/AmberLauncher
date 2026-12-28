@@ -1,0 +1,364 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 3296586..4d35133 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -334,6 +334,30 @@ val buildLtw by tasks.registering(Exec::class) {
+ 
+ tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(buildLtw) }
+ 
++// ---- Penjaga performa: build gagal bila pengaturan performa berubah tanpa disengaja ----
++// scripts/perf-guard.py membandingkan nilai-nilai yang memengaruhi FPS (flag JVM, pengaturan bawaan, konfigurasi
++// renderer) dengan perf/contract.txt. Beda dari kontrak berarti build GAGAL, jadi sebuah patch tidak bisa
++// menurunkan performa diam-diam; perubahan yang disengaja harus memperbarui kontraknya di patch yang sama
++// (cara kerjanya ada di docs/penjaga-performa.md). Dilewati bila python3 tidak ada.
++val hasPython3 = try {
++    ProcessBuilder("python3", "--version").redirectErrorStream(true).start().waitFor() == 0
++} catch (e: Exception) {
++    false
++}
++
++val verifyPerfContract by tasks.registering(Exec::class) {
++    group = "amber"
++    description = "Memeriksa pengaturan performa terhadap perf/contract.txt"
++    workingDir = rootDir
++    commandLine("python3", "scripts/perf-guard.py")
++    outputs.upToDateWhen { false }
++    enabled = hasPython3 &&
++        File(rootDir, "scripts/perf-guard.py").isFile &&
++        File(rootDir, "perf/contract.txt").isFile
++}
++
++tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(verifyPerfContract) }
++
+ dependencies {
+     implementation(libs.androidx.core.ktx)
+     implementation(libs.androidx.lifecycle.runtime.ktx)
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index 60cba58..abc5860 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -1916,6 +1916,12 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+                         "RAM HP total $deviceTotalRamMb MB, " +
+                         "tersedia ${SettingsManager.getAvailableDeviceMemoryMb(this)} MB"
+                 )
++                LoggerBridge.append(
++                    "▷ [Konfigurasi] sidik=" + DeviceProfiles.configFingerprint(
++                        profileFlags, heapMaxMb, heapInitMb, activeSettings.selectedRenderer,
++                        activeSettings.resolutionRatio, activeSettings.generalGcMode
++                    ) + " | sama di semua versi bila pengaturan performa sama"
++                )
+                 if (activeSettings.customJvmArgs.isNotBlank()) {
+                     activeSettings.customJvmArgs.split(" ")
+                         .map { it.trim() }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt b/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt
+index 55172b4..5d37525 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt
+@@ -126,6 +126,22 @@ object DeviceProfiles {
+         "-XX:NewRatio=3"
+     )
+ 
++    /**
++     * Sidik konfigurasi performa (8 digit heksa) dari nilai yang benar-benar dipakai game: flag JVM, heap,
++     * renderer, skala resolusi, dan mode optimasi. Tidak memuat versi launcher, jadi sama di semua versi bila
++     * pengaturannya sama. Di log, dua sesi dengan sidik sama berarti beda FPS di antaranya bukan karena
++     * pengaturan ini (melainkan HP, suhu, mod, server, atau dunia yang dimainkan).
++     */
++    fun configFingerprint(
++        flags: List<String>, heapMaxMb: Int, heapInitMb: Int, renderer: String, resolutionRatio: Int, gcMode: String
++    ): String {
++        val text = listOf(flags.joinToString(" "), heapMaxMb, heapInitMb, renderer, resolutionRatio, gcMode)
++            .joinToString("|")
++        val crc = java.util.zip.CRC32()
++        crc.update(text.toByteArray(Charsets.UTF_8))
++        return String.format("%08x", crc.value)
++    }
++
+     /**
+      * Flag JIT dan metaspace yang mencegah GC penuh berulang (lihat [JIT_STABILITY_FLAGS]). Kosong bila launcher
+      * tidak memasang flag GC apa pun (mode Default, atau pengguna memilih GC sendiri), supaya "Default" tetap
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/perf/GamePerfMonitor.kt b/app/src/main/java/com/israadev/nuxlauncher/core/perf/GamePerfMonitor.kt
+index 85280fb..1974b19 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/perf/GamePerfMonitor.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/perf/GamePerfMonitor.kt
+@@ -7,12 +7,16 @@ import android.os.SystemClock
+ import android.system.Os
+ import android.system.OsConstants
+ import com.movtery.zalithlauncher.bridge.LoggerBridge
++import org.lwjgl.glfw.CallbackBridge
+ import java.io.File
+ import java.io.RandomAccessFile
+ 
+ /** Selang antar laporan kinerja di log (milidetik). */
+ private const val REPORT_INTERVAL_MS = 30_000L
+ 
++/** Selang membaca FPS game selama satu jendela laporan (milidetik). */
++private const val FPS_SAMPLE_MS = 2_000L
++
+ /** Selang mencari thread render saat game masih memuat (milidetik). */
+ private const val FIND_INTERVAL_MS = 1_000L
+ 
+@@ -100,6 +104,27 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
+         var slow = 0
+     }
+ 
++    /** FPS game yang terbaca selama satu jendela laporan: rata-rata dan yang terendah (sampel 0 diabaikan). */
++    private class FpsStats {
++        var count = 0
++        var sum = 0L
++        var min = Int.MAX_VALUE
++
++        fun add(value: Int) {
++            if (value <= 0) return
++            count++
++            sum += value
++            if (value < min) min = value
++        }
++    }
++
++    /** FPS yang dihitung mesin game; 0 bila belum terbaca. Hanya membaca, tidak mengubah apa pun. */
++    private fun readFps(): Int = try {
++        CallbackBridge.getCurrentFps()
++    } catch (_: Throwable) {
++        0
++    }
++
+     private fun monitorLoop() {
+         try {
+             android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
+@@ -114,11 +139,19 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
+             )
+             var prev = takeSample(tid)
+             while (running) {
+-                Thread.sleep(REPORT_INTERVAL_MS)
++                // Satu jendela laporan: tidur per FPS_SAMPLE_MS sambil membaca FPS, total tetap REPORT_INTERVAL_MS.
++                val fps = FpsStats()
++                val windowEnd = SystemClock.elapsedRealtime() + REPORT_INTERVAL_MS
++                while (running) {
++                    val left = windowEnd - SystemClock.elapsedRealtime()
++                    if (left <= 0L) break
++                    Thread.sleep(minOf(FPS_SAMPLE_MS, left))
++                    fps.add(readFps())
++                }
+                 if (!running) break
+                 val now = takeSample(tid)
+                 if (now.renderTicks < 0L) break
+-                report(prev, now)
++                report(prev, now, fps)
+                 prev = now
+             }
+         } catch (_: InterruptedException) {
+@@ -161,7 +194,7 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
+         )
+     }
+ 
+-    private fun report(prev: Sample, now: Sample) {
++    private fun report(prev: Sample, now: Sample, fps: FpsStats) {
+         try {
+             val wallMs = now.timeMs - prev.timeMs
+             if (wallMs <= 0L) return
+@@ -176,6 +209,9 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
+                 sb.append(", menunggu giliran CPU ").append(waitPct).append('%')
+             }
+             sb.append(" | proses: ").append(tenths(coresTenths)).append(" inti")
++            if (fps.count > 0) {
++                sb.append(" | FPS: rata-rata ").append(fps.sum / fps.count).append(", terendah ").append(fps.min)
++            }
+ 
+             val gc = drainGcLog()
+             if (gc != null) {
+diff --git a/changelog/entries/20261228-penjaga-performa.txt b/changelog/entries/20261228-penjaga-performa.txt
+new file mode 100644
+index 0000000..5780692
+--- /dev/null
++++ b/changelog/entries/20261228-penjaga-performa.txt
+@@ -0,0 +1,5 @@
++# judul: Penjaga performa: pengaturan performa tidak bisa turun diam-diam
++[id]
++~ Penjaga performa baru: build gagal bila pengaturan yang memengaruhi FPS berubah tanpa disengaja. Log game kini mencatat FPS rata-rata dan terendah tiap 30 detik serta sidik konfigurasi, supaya log dari versi berbeda bisa dibandingkan.
++[en]
++~ New performance guard: the build fails if a setting that affects FPS changes unintentionally. The game log now records average and lowest FPS every 30 seconds plus a configuration fingerprint, so logs from different versions can be compared.
+diff --git a/docs/penjaga-performa.md b/docs/penjaga-performa.md
+new file mode 100644
+index 0000000..bc900dc
+--- /dev/null
++++ b/docs/penjaga-performa.md
+@@ -0,0 +1,31 @@
++# Penjaga performa
++
++Tujuannya satu: **sebuah patch tidak boleh menurunkan performa game tanpa ketahuan.**
++
++## Cara kerja
++
++- `perf/contract.txt` mencatat nilai-nilai yang terbukti memengaruhi FPS atau jeda di HP: flag JVM (GC, JIT, metaspace),
++  pengaturan bawaan launcher (resolusi, mode optimasi, RAM), konfigurasi renderer MobileGlues, dan jarak pandang awal.
++  Tiap aturan menyebut alasannya, biasanya dengan rujukan ke log HP yang membuktikannya.
++- `scripts/perf-guard.py` membaca kode sumber dan membandingkannya dengan kontrak. Gradle menjalankannya sebelum setiap
++  build (tugas `verifyPerfContract`). Bila ada yang berbeda, **build gagal** dengan pesan yang menyebut berkas, nilai
++  lama, nilai baru, dan alasan aturannya.
++
++## Bila perubahannya memang disengaja
++
++Ubah barisnya di `perf/contract.txt` **pada patch yang sama** dan tulis alasannya di catatan changelog patch itu.
++Dengan begitu setiap perubahan performa meninggalkan jejak di riwayat repo, dan tidak ada yang berubah diam-diam.
++
++## Membandingkan dua log dari versi berbeda
++
++Setiap sesi game mencatat dua hal di log:
++
++- `[Konfigurasi] sidik=xxxxxxxx`: sidik dari flag JVM, heap, renderer, skala resolusi, dan mode optimasi yang benar-benar
++  dipakai. Tidak memuat versi launcher. **Sidik sama berarti pengaturan performa persis sama**, jadi bila FPS-nya beda,
++  penyebabnya bukan pengaturan itu (melainkan HP yang panas, memori Android yang menipis, mod, server, atau dunianya).
++- Baris `[Kinerja]` tiap 30 detik memuat `FPS: rata-rata ..., terendah ...` selain beban CPU thread render, jeda GC beserta
++  penyebabnya, RAM, dan suhu HP.
++
++## Yang tidak bisa dijaga oleh kontrak
++
++Suhu HP, tekanan memori Android, mod, server, dan dunia yang dimainkan. Untuk itu pakai baris `[Kinerja]` di log.
+diff --git a/perf/contract.txt b/perf/contract.txt
+new file mode 100644
+index 0000000..641b419
+--- /dev/null
++++ b/perf/contract.txt
+@@ -0,0 +1,31 @@
++# Kontrak performa AmberLauncher (jalur Java).
++# Tiap aturan mengunci satu pengaturan yang terbukti memengaruhi FPS atau jeda di HP. scripts/perf-guard.py
++# memeriksanya sebelum setiap build; bila kode berbeda dari kontrak, build gagal. Format dan cara memperbarui
++# ada di kepala scripts/perf-guard.py.
++#
++# JVM: flag GC dan JIT (lihat DeviceProfile.kt)
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:MetaspaceSize=([^"]+)";;256m;;Tanpa ini Serial membekukan game ±1 detik tiap kali metaspace tumbuh ("Full (Metadata GC Threshold)" di log G80)
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:SweeperThreshold=([^"]+)";;50;;Bawaan JDK 21 (15%) memicu GC penuh 1 sampai 3 detik tiap beberapa MB kode JIT baru ("Full (CodeCache GC Threshold)" di log A3X)
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:NewRatio=(\d+)";;3;;Ukuran generasi muda mode Performa (Serial): jeda GC ringan dan jarang
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;G1_MAX_YOUNG_PERCENT = (\d+);;30;;Batas generasi muda G1 pada mode Auto
++terlarang;;app/src/main/java/;;"-XX:ReservedCodeCacheSize;;;;Code cache dikecilkan (48 MB) membuat GC penuh 1 sampai 3 detik terpicu tiap ±7 MB kode baru (log A3X: 8,7 dtk dari 30 dtk habis untuk GC)
++#
++# JVM: argumen tetap di GameActivity.kt
++nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;jvmArgs.add\("(-XX:-UsePerfData)"\);;-XX:-UsePerfData;;Menghindari tulis berkas statistik JVM di penyimpanan yang lambat (eMMC)
++nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;jvmArgs.add\("(-Dorg.lwjgl.system.allocator=system)"\);;-Dorg.lwjgl.system.allocator=system;;Alokator native sistem untuk LWJGL
++#
++# Pengaturan bawaan launcher (LauncherSettings.kt)
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val resolutionRatio: Int = (\d+);;100;;Skala resolusi bawaan
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val generalGcMode: String = "(\w+)";;auto;;Mode optimasi bawaan
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val autoOptimizeMinecraft: Boolean = (\w+);;true;;Opsi grafis hemat di options.txt aktif bawaan
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val ramMb: Int = (\d+);;1536;;RAM game bawaan
++#
++# MobileGlues (renderer plugin yang dipakai di HP uji)
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/renderer/MobileGluesConfig.kt;;CACHE_MIB = (\d+);;30;;Cache terjemahan shader menghindari terjemahan ulang di CPU yang lambat
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/renderer/MobileGluesConfig.kt;;json.put\("enableNoError", (\d)\);;0;;Mode tanpa pengecekan error GL belum diuji aman
++nilai;;app/src/main/java/com/israadev/nuxlauncher/core/renderer/MobileGluesConfig.kt;;json.put\("enableANGLE", (\d)\);;0;;ANGLE mati bawaan
++#
++# Jarak pandang awal instance baru (options.txt), mengikuti RAM HP
++nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;totalRamForOptions >= 7000 -> "(\d+)";;6;;Jarak pandang awal HP RAM 7 GB ke atas
++nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;totalRamForOptions >= 5000 -> "(\d+)";;4;;Jarak pandang awal HP RAM 5 sampai 7 GB
++nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;(?s)totalRamForOptions >= 5000 -> "\d+"\s*else -> "(\d+)";;2;;Jarak pandang awal HP RAM kecil (acuan Oppo A3X)
+diff --git a/scripts/perf-guard.py b/scripts/perf-guard.py
+new file mode 100644
+index 0000000..d57c2dc
+--- /dev/null
++++ b/scripts/perf-guard.py
+@@ -0,0 +1,103 @@
++#!/usr/bin/env python3
++"""Penjaga performa: membandingkan pengaturan performa di kode dengan perf/contract.txt.
++
++Dijalankan otomatis oleh Gradle sebelum build (tugas verifyPerfContract). Bila ada nilai yang berbeda dari
++kontrak, build GAGAL, sehingga sebuah patch tidak bisa mengubah pengaturan performa tanpa sengaja. Kalau
++perubahannya memang disengaja, ubah barisnya di perf/contract.txt pada patch yang sama (itu meninggalkan jejak
++yang terlihat di riwayat repo) dan tulis alasannya di catatan changelog patch itu.
++
++Format perf/contract.txt: satu aturan per baris, dipisah ";;". Baris kosong dan baris berawalan # diabaikan.
++
++  nilai;;berkas;;pola;;nilai-yang-diharapkan;;alasan
++      pola regex dengan TEPAT satu grup tangkap; grup itu harus sama dengan nilai yang diharapkan.
++  terlarang;;berkas-atau-folder/;;pola;;;;alasan
++      pola tidak boleh muncul. Bila berkas berakhiran "/", semua .kt dan .java di bawahnya diperiksa.
++
++Keluar dengan kode 0 bila semua cocok, 1 bila ada yang berbeda.
++"""
++import os
++import re
++import sys
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++CONTRACT = os.path.join(ROOT, "perf", "contract.txt")
++
++
++def read(path):
++    with open(path, encoding="utf-8") as f:
++        return f.read()
++
++
++def source_files(rel):
++    full = os.path.join(ROOT, rel)
++    if not rel.endswith("/"):
++        return [full]
++    found = []
++    for base, _dirs, files in os.walk(full):
++        for name in files:
++            if name.endswith((".kt", ".java")):
++                found.append(os.path.join(base, name))
++    return sorted(found)
++
++
++def main():
++    if not os.path.isfile(CONTRACT):
++        print("perf-guard: perf/contract.txt tidak ada, pemeriksaan dilewati.")
++        return 0
++    problems = []
++    checked = 0
++    for number, raw in enumerate(read(CONTRACT).splitlines(), start=1):
++        line = raw.strip()
++        if not line or line.startswith("#"):
++            continue
++        parts = line.split(";;")
++        if len(parts) != 5:
++            problems.append(f"baris {number}: format salah (harus 5 bagian dipisah ';;'): {line[:80]}")
++            continue
++        kind, rel, pattern, expected, why = (p.strip() for p in parts)
++        checked += 1
++        try:
++            regex = re.compile(pattern, re.MULTILINE)
++        except re.error as e:
++            problems.append(f"baris {number}: pola regex rusak ({e}): {pattern}")
++            continue
++        if kind == "nilai":
++            path = os.path.join(ROOT, rel)
++            if not os.path.isfile(path):
++                problems.append(f"baris {number}: berkas tidak ada: {rel}")
++                continue
++            m = regex.search(read(path))
++            if not m:
++                problems.append(
++                    f"{rel}: pola tidak ditemukan lagi: {pattern}\n    Alasan aturan ini: {why}\n"
++                    f"    Bila kodenya sengaja diubah bentuknya, perbarui aturan di perf/contract.txt."
++                )
++            elif m.group(1) != expected:
++                problems.append(
++                    f"{rel}: nilai berubah: {m.group(1)!r}, seharusnya {expected!r}\n    Alasan aturan ini: {why}"
++                )
++        elif kind == "terlarang":
++            for path in source_files(rel):
++                if os.path.isfile(path) and regex.search(read(path)):
++                    short = os.path.relpath(path, ROOT)
++                    problems.append(f"{short}: memuat sesuatu yang dilarang: {pattern}\n    Alasan: {why}")
++        else:
++            problems.append(f"baris {number}: jenis tidak dikenal: {kind}")
++
++    if problems:
++        print("=" * 70)
++        print("PENJAGA PERFORMA: pengaturan performa berbeda dari perf/contract.txt")
++        print("=" * 70)
++        for p in problems:
++            print("-", p)
++        print()
++        print("Bila perubahan ini TIDAK disengaja, kembalikan nilainya.")
++        print("Bila SENGAJA, ubah aturannya di perf/contract.txt pada patch yang sama dan jelaskan alasannya")
++        print("di catatan changelog, supaya penurunan performa tidak terjadi diam-diam.")
++        return 1
++    print(f"perf-guard: {checked} aturan performa cocok dengan perf/contract.txt.")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+# FIN part=1/1 files=8

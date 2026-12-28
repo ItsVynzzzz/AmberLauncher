@@ -1,0 +1,1137 @@
+diff --git a/app/src/main/assets/lang/en/dialog-m3.tsv b/app/src/main/assets/lang/en/dialog-m3.tsv
+new file mode 100644
+index 0000000..473efeb
+--- /dev/null
++++ b/app/src/main/assets/lang/en/dialog-m3.tsv
+@@ -0,0 +1,4 @@
++# Popup tengah bergaya Material 3: teks baru untuk peringatan Adreno dan dialog latar belakang
++Peringatan driver Adreno	Adreno driver warning
++Pilih foto / GIF / video	Choose photo / GIF / video
++Kembali ke bawaan	Restore default
+diff --git a/app/src/main/assets/lang/es/dialog-m3.tsv b/app/src/main/assets/lang/es/dialog-m3.tsv
+new file mode 100644
+index 0000000..0312c7d
+--- /dev/null
++++ b/app/src/main/assets/lang/es/dialog-m3.tsv
+@@ -0,0 +1,4 @@
++# Popup tengah bergaya Material 3: teks baru untuk peringatan Adreno dan dialog latar belakang
++Peringatan driver Adreno	Advertencia del controlador Adreno
++Pilih foto / GIF / video	Elegir foto / GIF / video
++Kembali ke bawaan	Restaurar valor predeterminado
+diff --git a/app/src/main/assets/lang/fil/dialog-m3.tsv b/app/src/main/assets/lang/fil/dialog-m3.tsv
+new file mode 100644
+index 0000000..ebe207b
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/dialog-m3.tsv
+@@ -0,0 +1,4 @@
++# Popup tengah bergaya Material 3: teks baru untuk peringatan Adreno dan dialog latar belakang
++Peringatan driver Adreno	Babala sa driver ng Adreno
++Pilih foto / GIF / video	Pumili ng larawan / GIF / video
++Kembali ke bawaan	Ibalik sa default
+diff --git a/app/src/main/assets/lang/pt/dialog-m3.tsv b/app/src/main/assets/lang/pt/dialog-m3.tsv
+new file mode 100644
+index 0000000..2c37b05
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/dialog-m3.tsv
+@@ -0,0 +1,4 @@
++# Popup tengah bergaya Material 3: teks baru untuk peringatan Adreno dan dialog latar belakang
++Peringatan driver Adreno	Aviso do driver Adreno
++Pilih foto / GIF / video	Escolher foto / GIF / v\u00eddeo
++Kembali ke bawaan	Restaurar padr\u00e3o
+diff --git a/app/src/main/assets/lang/th/dialog-m3.tsv b/app/src/main/assets/lang/th/dialog-m3.tsv
+new file mode 100644
+index 0000000..5ddc00b
+--- /dev/null
++++ b/app/src/main/assets/lang/th/dialog-m3.tsv
+@@ -0,0 +1,4 @@
++# Popup tengah bergaya Material 3: teks baru untuk peringatan Adreno dan dialog latar belakang
++Peringatan driver Adreno	\u0e04\u0e33\u0e40\u0e15\u0e37\u0e2d\u0e19\u0e44\u0e14\u0e23\u0e40\u0e27\u0e2d\u0e23\u0e4c Adreno
++Pilih foto / GIF / video	\u0e40\u0e25\u0e37\u0e2d\u0e01\u0e23\u0e39\u0e1b\u0e20\u0e32\u0e1e / GIF / \u0e27\u0e34\u0e14\u0e35\u0e42\u0e2d
++Kembali ke bawaan	\u0e04\u0e37\u0e19\u0e04\u0e48\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19
+diff --git a/app/src/main/assets/lang/vi/dialog-m3.tsv b/app/src/main/assets/lang/vi/dialog-m3.tsv
+new file mode 100644
+index 0000000..9f63186
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/dialog-m3.tsv
+@@ -0,0 +1,4 @@
++# Popup tengah bergaya Material 3: teks baru untuk peringatan Adreno dan dialog latar belakang
++Peringatan driver Adreno	C\u1ea3nh b\u00e1o tr\u00ecnh \u0111i\u1ec1u khi\u1ec3n Adreno
++Pilih foto / GIF / video	Ch\u1ecdn \u1ea3nh / GIF / video
++Kembali ke bawaan	Kh\u00f4i ph\u1ee5c m\u1eb7c \u0111\u1ecbnh
+diff --git a/app/src/main/assets/lang/zh/dialog-m3.tsv b/app/src/main/assets/lang/zh/dialog-m3.tsv
+new file mode 100644
+index 0000000..7823b5a
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/dialog-m3.tsv
+@@ -0,0 +1,4 @@
++# Popup tengah bergaya Material 3: teks baru untuk peringatan Adreno dan dialog latar belakang
++Peringatan driver Adreno	Adreno \u9a71\u52a8\u8b66\u544a
++Pilih foto / GIF / video	\u9009\u62e9\u7167\u7247 / GIF / \u89c6\u9891
++Kembali ke bawaan	\u6062\u590d\u9ed8\u8ba4
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberDialogs.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberDialogs.kt
+index 84fd0e98956fed1c509b9cf93dcb925f6209d2b3..2b558e8ed482d3dd45df51f81de429ba51f03a77 100644
+GIT binary patch
+delta 1064
+zcmZ{j&1=*^6u{ZG(9(}>Yj<1x0H0K4x5l(JilVNdtx%+kNDCfHg_mSD88Vp(GZVW(
+zO8)^bGN2y4d#NlQdhmbnB%VC?EaF*`-ELLdoM!Ugyf^ck-+W#8aDD${sq>>WUoy_%
+zi`f`8krbI@H+!Saki_O$>702p_<K&1wzied7_m1=TR(kCWQ&O%^J(Z(=k?I%fxX2=
+zSf$`2!x(&uOayRL2prHNb_D|(r5Xav5Sk9uH041+AtpS?0~C}-?xTdJV}YAS$YCoa
+zGzj%}-5v!1pe?Aa3lG`D*d?;*tQL)IFO?_>*L8SRq~%{P<58-$;I(}F76`t=s25of
+z3!k<qkrot3vVeMmTR=FvjQI6_5lM6^c`@DX+#mimGy^V?-2?O}fn%1&=k`Wn0elLm
+zQCUD0%_o}h07J--2jEhL;L{*wR9e80rQo8Z>WGX_!Nna6q2>xkLWqPCJb;wzH0trp
+zTO?8_qUtt0N&S?8kGxyp0Ru&fs+vefL)5T?3{zm3q2w7tLby+&d(aJT{R42@d>cP7
+z?<bnWz2D|=V(nHRQXfZ*?dR0jAvECToh92(jzb|qpGatQ4$HR(t`$_F(KjGhiP$<z
+zL?AH<Gh0*5$U4e^nC0nNb8&iP{s?F{*Aq<04X;=y_(m#Q=oPu+F}Bw!Ckh&HBVP=n
+z=OQ%VZ#C`5jL}3<Rdm=tQ!$-s=fdvsmeJEx@VriMWUT6Clg|9yJ6*H?Ej!72=PpD-
+zV+2}oWKdJ6Q^;M9Py-__4f9LNrSMVaqU4W-XIQsDBTo><g02}Pp|;^=*Bp*i%=gL4
+z^67|F7to5}8Yw4ojRql6+I%UWH&?4u=Iqp%X;de#<S*l7y^Bj;5iE_lnH;T}x8<sN
+HS2_3t95-ae
+
+delta 567
+zcmY+9PiqrV6vde&G-)EuADg1M@PYwnVhl-16~#a;E_9I!so+KmcV=E@o|$=XnD>UH
+zis(Xjy1E-z(tS6TSqOdz@oTu!jjmisCaL0Go_qM6bB?cnZJ(YP`LUeQ$mpdf#ubBh
+zjbd@eUF|;*^wDV1m)s#e$^S~<6h7zDR_S};<!#_oDZpm&3}b<C4W1@$5_Eto-hlvv
+z1Z<4CDnlEz3~d>JY0H55FqKLQ4-%o1DYzU1=|L1r#gx^B5espO9QKp>z2!?Wp9{}J
+z&@AFGMF+t}aTNm87(>k5Boapm3PS{!2@k~?G(awBckL22H$JS7<?O(b5$jUAG0N{J
+zb1GKv({ZCbSk5#<oWl?XH+o$+vN~m0og>2t9SuX!al$g$g6H&p(<ZT1s%>ZXziumi
+zUA>v3-}O@EZfLW(`-shThkn$W^@$YvfInj}g#N9riZYeno@>*)#zWexU%ulr?)lp6
+z4;BsnF&F1Zp_$O;|0<t=iH_z{C_1fNSU}cSknJ8F*0u^`IWy^1!>Uer5R7pCcrn(r
+pmf1U%R!v3dFn90B>@Rm`Raa>+gfn{DXs=}>U(m(#Kj~BR+aKS=wIToj
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberM3Dialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/AmberM3Dialog.kt
+new file mode 100644
+index 0000000000000000000000000000000000000000..8cfac37bd2c8739f6121d3316299c5597197628a
+GIT binary patch
+literal 12734
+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
+L{l7Q}We)!ashY3N
+
+literal 0
+HcmV?d00001
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/NumberEditDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/NumberEditDialog.kt
+index 994e11b..5a96e77 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/NumberEditDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/NumberEditDialog.kt
+@@ -85,13 +85,11 @@ fun NumberEditDialog(
+             AmberButton(
+                 text = "Batal",
+                 onClick = onDismiss,
+-                modifier = Modifier.weight(1f),
+                 style = AmberButtonStyle.Ghost
+             )
+             AmberButton(
+                 text = "Simpan",
+                 onClick = { submit() },
+-                modifier = Modifier.weight(1f),
+                 style = AmberButtonStyle.Primary,
+                 enabled = valid
+             )
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxComponents.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxComponents.kt
+index 24bd4fc..ffd19c5 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxComponents.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/NuxComponents.kt
+@@ -7,6 +7,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
+ import androidx.compose.foundation.interaction.collectIsFocusedAsState
+ import androidx.compose.foundation.interaction.collectIsPressedAsState
+ import androidx.compose.foundation.layout.*
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.verticalScroll
+ import androidx.compose.foundation.shape.RoundedCornerShape
+ import androidx.compose.foundation.text.BasicTextField
+ import com.israadev.nuxlauncher.ui.i18n.Text
+@@ -280,6 +282,10 @@ fun NuxDialog(
+     containerColor: Color = NuxColors.Panel,
+     containerEdge: Brush? = null,
+     containerCorner: Dp? = null,
++    // true: isi dibungkus gulir vertikal, jadi isi yang lebih tinggi daripada layar (HP landscape, papan ketik
++    // terbuka) bisa digulir dan tidak terpotong. Hanya untuk isi tanpa daftar Lazy dan tanpa weight langsung di kolom
++    // terluar; dialog tinggi penuh (fillMaxHeight) mengatur gulirnya sendiri dan mengabaikan opsi ini.
++    scrollable: Boolean = false,
+     overlay: @Composable BoxScope.() -> Unit = {},
+     content: @Composable () -> Unit
+ ) {
+@@ -351,7 +357,13 @@ fun NuxDialog(
+                     cornerRadius = containerCorner ?: (24.dp).resp(),
+                     fillMaxHeight = fillMaxHeight
+                 ) {
+-                    content()
++                    if (scrollable && !fillMaxHeight) {
++                        Box(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
++                            content()
++                        }
++                    } else {
++                        content()
++                    }
+                 }
+                 overlay()
+             }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberErrorDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberErrorDialog.kt
+index e16bca0748415e995d2923a6d49a56ed51850786..cd9529a8d11036ef822cc267b355b2edff5e9e14 100644
+GIT binary patch
+delta 20
+ccmX>p{8DH`6x-x3w%3!p*d#aaW9Mc909&00w*UYD
+
+delta 82
+zcmaDUbW(Uj6q{UbeoAIqW@?dwt%5I<saKwwnVwOiVVI^l*@NvbVI|s|<Jh^G0N21A
+AWdHyG
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberSpaceCleanup.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberSpaceCleanup.kt
+index 1d89e56ec38bbd91cfd8957541e7111a77a1c9bb..e059c3ab2ec25d02f41385046a7b62e0cb6158fb 100644
+GIT binary patch
+delta 101
+zcmdm$J3D=Y9OL9bM(xR)84V{FFmY^_V-jTAoW}B-b@LXkD=d@qbmb;r;}2$5sOFj+
+yD6BNu)`WfY1A+fin~ijM7$@iH&Yqm7D><1@jcsy-o<5Q)p2_8k?wh;x4cGzDBp{*y
+
+delta 545
+zcmbQ8zAJZw93w|YYG!&yiD%yAL`KQUc8uH;1K20aF=`7HrRJvQCZ!eyCl}@C<OG)_
+zmP}4yl$vbEXaiEkSC(2-l9`;C1CidG$Y{jGm6n-aT9jClnGZH>b3HRZ+hl%DHlG}Y
+z+{6l}{FF)sTM)}XO~cU4AWcWXCqFqc$2mU_p-(Tlw5TXGuSBmnxhOR?&jai>mjVSX
+z1p_^^G)=vfg3Z00S6L?i6%d)cUYBd~A_bwzT-tJz8~B15H6|}mHVTJ%M<X|}0%9G=
+zVofduG@ys-0S!#=rfO&+v`r3F(%t-@@4u8^St1tin2_!rQ?Pd?+wtm5R@Hin=A+qY
+be96iCv`uO6!^t1?SSL@Dci)_?W55moKh3g8
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberStorageIntro.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberStorageIntro.kt
+index 3d8662a71ca7f04c3df4afb075fbb1a5e9308786..6b0172da3a9b1187f24d4a75ddf247a2a1a796b8 100644
+GIT binary patch
+delta 21
+dcmaDR`A=d)4BO@jY!Zx<C$LFw{>uK51pr}a2yg%Z
+
+delta 61
+zcmew-@l0|<4BO<bTq4}%shQ~+B^rilnmUsW*hDwSut_jtlb9UCCb_wn{UZwid&v`a
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberStorageMigration.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberStorageMigration.kt
+index d9cd2a46f58e1a33ea5995de6a3844297ccc73ff..9ac18412fe3f4b84c54c5580c6139e0b9061778e 100644
+GIT binary patch
+delta 95
+zcmcbdH#K8}9OL9b#^}k984WkPF_kiI{=__&ZL+X}$YefE-OUrYB^W0kFg2ab%iA^i
+ufT`r<2fV49FYp}|0&zCqQ_SE1iyqMT-+WJNCJR{ffc^#6%?C^;GXem|1|_Wk
+
+delta 532
+zcmZXQJ4*vW5XV{LBVHtk2%=~lw7F=wMA614zVLw{VrezG+uW_}?Hzj?F<97JC^`t*
+z+1QI$`4Q{{KZoBzjEGUEn)%NR{P^7jZ|bqYvH=%<V73)qu|Zm5eN<qFdCfx}R=GZK
+zbtEP2w-rdS1zKXc{4v)?xG29?=@q+RR!#VIjYdR@_A|q@oXMxdnfuPOav8Q0p&AG=
+zsv}hX98^Vu;0eDjg)V`I3XD*`-#qd}6%8f=l6s5{1QUhTNP^)8V=!Dx5ugE2fW!uB
+zkf^-G#h6<F0LLgH#FN#?Yrx`Xw^y6Dr)Da(66{7U%C$)SU^;GHYp#rwxSDgd)pW2P
+z!vs{E*;>)@V!9j|N?*G-7?lV5X>!P-czTm|a_24cB)#W&n{Cm`_-NRKXf5a4tR3RX
+z7t$wO@&Dm(rS@<62L=tdi$8BgIJKxZKXyHlP0xC6`&xn0%4m>n4d^}BMbD+JC;P7b
+QZ=ODvUOK+RG@gE7A4ANk<NyEw
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberUpdatePrompt.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberUpdatePrompt.kt
+index ef283ba6ff7861a4657d010f9a016051b45d1294..b077533efc9cbe0838a254557c4f033a7e5b3c7f 100644
+GIT binary patch
+delta 168
+zcmdl})|9^?n{o0yM(s&VhMSX_Sa>Hl2*geP${#(sL15S91_8;*-&KP)UlmManY>V6
+zWby_@K2|fmlmgAo0^)C&!D_pt!!`@Z?BoD*!d1gTnl^t|-N*tK@Hb_hY^_}gHOXtU
+ry-pHHo9X0p>TH{N47S2l<$+aun<YS1rcdsdQJh?-A-j2|`C?`OlHEQ5
+
+delta 554
+zcmZq5-&3|Bn~@_UH8VY<#4~TQ17jFpQEF~#Zc=JdaB@+8PR?XoCb@|RxF=6zG@N*V
+zo3AXjs3bEvF$XH?z$m%-I3o-1<O#CE+<N6;V>ArYG$#id6-?ITkH#wgh(894xc1~&
+z<)F<g1=3h12WtpU{vgUSd4jA4nBF1FKiN-6XtIJF2Z%4M2Xn7RZeoRkt%9MM!DN0p
+zNsyeC9;yp9P<<0zl30?ep{dEGfCe-bswXpwiEj22y~2#eaRrkbB*U<XYj1upxqt(U
+zM8V{@O5s?<wKvBqZv^=aGq`dz%CLxog2ijIt7Z~5XSq*aAkQ{gUQ=x|hi*T1Q@<MK
+mVKMar7BP@b>61gH6ek;q2~PeiBQSZ2l<*`i$<6#G#moQ;Z??Ap
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberWhatsNewPrompt.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberWhatsNewPrompt.kt
+index e9b8e4b3b6566260ae348d6ba488965cca7d290c..3f45a8dd8b31e7868cbefd3811a5fd0232225bcb 100644
+GIT binary patch
+delta 61
+zcmV-D0K)&C8O;=sh>^P>lWzeCvrGXr0kgLP>IIWx3IDT^3K{{EVG0x!aA9O*X>MmI
+TbZ>AVJs>eKE@W^ilVA)!xqKAd
+
+delta 528
+zcmZvZ!AiqG5QYgTmRv;eQb8GS3Dj*8r5A}%^kAW$`UKnTCS9}H4cpz?Tdy9K+<gWm
+zN1woh;1h`?X|c7=Y2g3npBeto!<Y8cV{1ZLGSLH3^sV;uEI5v(5d>={1yVGl*_f(P
+zq$KAfjdgKg9kthp8C9A^m^Vbxw@%+)FDyG|iBYvj<ywAO-@A)$7e;J~Q!GFkED|t6
+zn-uO1F&qdMpk+3e{1P-HIEB=x3L;oB@B@$J4O45Jj@hJ<&U+roZ2*87=8)m}kWKY%
+z{St)W3}uA*wG=T6R~MnkC`E-v(@0S&8uliKGYA6DMUkW`q66Xhf!C?*T|{!b{Mg&E
+zPBKYY%&3A8?v^cjsCPMj?3VAXj<u+7S=B!S8+uhJ$AmDEI9lcqg6|=cyW7+%CMUyl
+Z2sb}n!+Xosf0A*wqoj`eJ6G)6S3jpzr)B^E
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxControlPresetsDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxControlPresetsDialog.kt
+index 7525787..2e57911 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxControlPresetsDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxControlPresetsDialog.kt
+@@ -595,7 +595,6 @@ fun NuxControlPresetsDialog(onDismiss: () -> Unit, onOpenEditor: () -> Unit = {}
+                 AmberButton(
+                     text = "Batal",
+                     onClick = { pending = null },
+-                    modifier = Modifier.weight(1f),
+                     style = AmberButtonStyle.Ghost
+                 )
+                 AmberButton(
+@@ -614,18 +613,12 @@ fun NuxControlPresetsDialog(onDismiss: () -> Unit, onOpenEditor: () -> Unit = {}
+                             onDismiss()
+                         }
+                     },
+-                    modifier = Modifier.weight(1f),
+                     style = AmberButtonStyle.Primary,
+                     icon = "download"
+                 )
+             }
+         ) {
+-            // Teks bisa panjang di layar pendek: dibatasi tingginya dan bisa digulir supaya tombol tetap terlihat
+-            Column(
+-                modifier = Modifier
+-                    .heightIn(max = 160.dp)
+-                    .verticalScroll(rememberScrollState())
+-            ) {
++            Column {
+                 Text(
+                     text = "Layout tombol saat ini akan diganti dengan preset \"${target.preset.name}\" (${target.buttons.size} tombol). Layout saat ini disimpan dulu supaya bisa dikembalikan.",
+                     color = Amber.TextDim,
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxDeleteInstanceDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxDeleteInstanceDialog.kt
+index bac2ed5..de5a3d9 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxDeleteInstanceDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxDeleteInstanceDialog.kt
+@@ -44,13 +44,11 @@ fun NuxDeleteInstanceDialog(
+             AmberButton(
+                 text = "Batal",
+                 onClick = onDismiss,
+-                modifier = Modifier.weight(1f),
+                 style = AmberButtonStyle.Ghost
+             )
+             AmberButton(
+                 text = "Hapus",
+                 onClick = onConfirm,
+-                modifier = Modifier.weight(1f),
+                 style = AmberButtonStyle.Danger,
+                 icon = "trash"
+             )
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxImportLayoutDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxImportLayoutDialog.kt
+index 7dc547d..5550c60 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxImportLayoutDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxImportLayoutDialog.kt
+@@ -35,13 +35,11 @@ fun NuxImportLayoutDialog(
+             AmberButton(
+                 text = "Batal",
+                 onClick = onDismiss,
+-                modifier = Modifier.weight(1f),
+                 style = AmberButtonStyle.Ghost
+             )
+             AmberButton(
+                 text = "Ganti layout",
+                 onClick = onConfirm,
+-                modifier = Modifier.weight(1f),
+                 style = AmberButtonStyle.Primary,
+                 icon = "download"
+             )
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxMicrosoftAuthDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxMicrosoftAuthDialog.kt
+index ca8ef6a..6810e71 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxMicrosoftAuthDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxMicrosoftAuthDialog.kt
+@@ -155,7 +155,8 @@ fun NuxMicrosoftAuthDialog(
+             isCancelled = true
+             onDismiss()
+         },
+-        modifier = Modifier.fillMaxWidth(0.9f)
++        modifier = Modifier.fillMaxWidth(0.9f),
++        scrollable = true
+     ) {
+         Column(
+             modifier = Modifier
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxRendererWarningDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxRendererWarningDialog.kt
+index 51074ab..c7fad10 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxRendererWarningDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/NuxRendererWarningDialog.kt
+@@ -35,13 +35,11 @@ fun NuxRendererWarningDialog(
+             AmberButton(
+                 text = "Batal",
+                 onClick = onDismiss,
+-                modifier = Modifier.weight(1f),
+                 style = AmberButtonStyle.Ghost
+             )
+             AmberButton(
+                 text = "Tetap jalankan",
+                 onClick = onConfirm,
+-                modifier = Modifier.weight(1.3f),
+                 style = AmberButtonStyle.Primary
+             )
+         }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt
+index a53c229216097ac929f298eb694bcbce935683e3..01e8a1067602f21037e2981dbfcb5f28478e8d3b 100644
+GIT binary patch
+delta 332
+zcmX?mn)&EH<_(@qlY_VwH(N8w_3$|6CZ!fR=A;&tXmCw_sU<zRzE7C7B(o$Zb+W-E
+zsgTU%{5%C)1*MXr#NrGk9WDhZNK8&n%_~u`RRHVPb4kogPc1^0F3HT#D^{>osD^6+
+z0kG=H1)dU<6ZUbiIwh7Q=1gW37oMCjjcc;RRB5^5lFFP^n5j;sB_;WJ!5|?$_l*4F
+zlF5Yz(yXXPcqA5-7DJ6tn5?hEKY8*r<H>JTBqu+f7CPBxy3FL5>B90jjfJ>-a-o4Z
+zW9{U7K3bEtCKpVW-OD>!(Oqn^gD=nIlg2`m_nzZrH8RvIE|{F~P+@X+I^X7pGv4?B
+E05Y<23;+NC
+
+delta 778
+zcma)3-Ahwp97dg+)1|q&FJ1O#h&y;XTQ28~OPKjpG|TEv!nf^cYsYgA?>VQYb|G|Y
+zZTVam5{LvMg7m=x#fu;cVcB)I{(_9|x{945iwgSP{66?S@O-@7tlD`~wLVh0k*z$u
+zU{4s?GifR*Q&_wg2DePGb*_FWEOd8Ia<$}_5^gc7_A9b3%KEUFp1Q6FIsWHIQkhn1
+zQYSH@Geb1b9GOEV7Dvb(#M;84=B}`iQh9PyWO_PDB@!biqe4pM_*#?#UTpX}@W}1Q
+z2k&WwSFIRdZboj^;Y=9WennE4CJZp9urV=(C(EZ0;=;J=YeHeL2VX}52yr$P*XnUQ
+zdaUse2rBx#D0R4Of|i~YgI##*_hA0452d3P@GWhy#+x8Vj^I<yY9%yd$bD$^xUjxb
+zgYCT_wwm4evf{z$pu-XsG!;wXmNKr|6o83HXBi3k{tXb1r3`Z)a2R5ACLtO+qY^%L
+zwSp8p*njGT@^}DyuN;sAL99J*!1#_67j^~Ay>lYJ+f<b>vMA<!nD<*SG2*~X&R?F7
+zU!%#)6jKa2W%@#5#O%UlMrBQ<Oq6w8jQSdxEV410N*fx9k+S)ycxJkQQZaz}Rv*-r
+z>YBDV)v46RW2wjQjw@1%CzFb-UrNu4<%A-FhR>1<`F7`Tg!08YWMBAkm2W^#K4OyG
+zZ*M^F!&=<QUorRhC+yhHdojJ~{R`;>gMQ>{h7{s#75ymeb)v*s|5w5=RSoUC1W#O|
+W$;`hr)MGSIhX=218@-G6^WOlQ^cUd(
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt
+index 8373140..e98c713 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AmberScreenParts.kt
+@@ -452,6 +452,7 @@ internal fun AmberPickerDialog(
+             Spacer(modifier = Modifier.height(10.dp))
+             Column(
+                 modifier = Modifier
++                    .weight(1f, fill = false)
+                     .heightIn(max = 220.dp)
+                     .verticalScroll(rememberScrollState()),
+                 verticalArrangement = Arrangement.spacedBy(6.dp)
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CustomGuiEditorScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/CustomGuiEditorScreen.kt
+index 64a657eab58b2bdf41d51dcabb2f81a201f41bb6..56a4f5678dbaef2c39fcb5eed7ce2a22197fb8ca 100644
+GIT binary patch
+delta 540
+zcmZ{g!Artm6u?Oqx@nq>O2P7LMi|JTh&oAA1dSq63p#Yz93R_YZn}MvA{L3#sY2ep
+zQ|E~K1G;;uKPfg1HR|2o_ult=@AuvwJ;OWCt41@KY6V*v9a{tj)Fy~DJ?}ojDV1`v
+zMK{Yf2r-Q^Y3X>}w&y1*u3~=FJo*}Vf2N;^e}YT`Z!bgXItBOL;0@7;j!_zMC2V7Y
+zj-{5_ASi!+c)+C?G!>d`8cyGpWEq;F{HjW_j17X)$eqLIBtya0EI^WpW*Rn1qxJ+0
+zpQ3l{mhQ$D2yQwME-Mj9he2@#q;7W2b`*cuQ`UT5HEjYfN*n~8`UB%Sxfr##0YW(l
+zLSzZrVHSqHD8xk;zAnNL>IWdv--i=13hn+8#4lM8*QwQi$2xXUS6TQ_BGeXYGcZ@+
+zyyM*=ep>-3hQSnkq0u$YaFgV;YKnmeC6?Uf?b_^RoX|A`7qF(Nj{nX!Z`Yuni29sT
+Hhv_ii%9yD<
+
+delta 934
+zcmbu8&rcIU6vq>2DP1eSiY1LTj2k7pSXOphn-azT*cM7agaYYFlcBra-LUK|+pR4S
+zVoPE?n)nXhjQtOYUc4EuUPL{5@;|`;!0a}nSTBZ|%bUr2Z@%Bp%Y1y^^Y%s0k>-c1
+z)D#R+1Mi+uuWesW!#YtIxcl_ZAdB`X^m{?Z&oJ|NTQ;#&(hP~z3xsSj?4LPkxz-S|
+zB{9%8Z%|xalWdiV3DdBe3k`4L@|I$enjwiqCl;E8oqIv3#)e0#Dwat7VWm=)Z8VD#
+zoCK|f;AojxhHMqFq}8fu7V!yAGU53C^*)j4wQU1_?1zA`!AqQpB}p?BhEF;VL7MhZ
+zDzUUZV%S)Rb|DfdoE`ODIOaorPh`v1%5W=pvxgVJR6_8zFb1C#?<ifA9T`h_m(*-D
+zzp;>_qtMQbPoN4h>@{sq?r5o+QB>|2L9QXLq-wSdtI?3t2fiI{PMs?ex=Wbp#@t+f
+zCLb3?mIXW$>MfEwoNQegtZ2Ia05?i5K{g6>j`Jot$z*}wi}Wtn8t}OpfoXw)#bz2#
+zC;J@|qg-9q6xC+<3d^aTFb*rZF*uzJ&|UmHvRw^A+}W@b8;1`mpYPXzQt1h3w!9<f
+z=OZ|C_#O+xmqG;IY<S^B@$}Q#%z9?&U#R$Q-)E>IK<LXrW&(d%@<XH*c5MY#20(0O
+zocJXU!mHLb_ZmI+!24Frjc?;Hcn%lclt)3w>&0M*2_Y#YF9f5QU(2umFN`b<WryHM
+NrTU#;cR(FbKLM+BHXr~1
+
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
+index 417a519..528a936 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
+@@ -166,7 +166,11 @@ import com.israadev.nuxlauncher.ui.components.HomeEffectBackLayer
+ import com.israadev.nuxlauncher.ui.components.HomeEffectFrontLayer
+ import com.israadev.nuxlauncher.ui.components.normalizeHomeEffect
+ import com.israadev.nuxlauncher.ui.components.NuxButton
++import com.israadev.nuxlauncher.ui.components.AmberAlert
++import com.israadev.nuxlauncher.ui.components.AmberButton
++import com.israadev.nuxlauncher.ui.components.AmberButtonStyle
+ import com.israadev.nuxlauncher.ui.components.NuxDialog
++import com.israadev.nuxlauncher.ui.theme.Amber
+ import com.israadev.nuxlauncher.ui.components.NUX_NAV_ITEMS
+ import com.israadev.nuxlauncher.ui.components.rememberIsResumed
+ import com.israadev.nuxlauncher.ui.components.rememberPowerSaveMode
+@@ -1859,87 +1863,39 @@ private fun BackgroundDialog(
+     onReset: () -> Unit,
+     onDismiss: () -> Unit
+ ) {
+-    NuxDialog(
++    AmberAlert(
+         onDismissRequest = onDismiss,
+-        modifier = Modifier.widthIn(max = 460.dp)
+-    ) {
+-        Column(
+-            modifier = Modifier
+-                .fillMaxWidth()
+-                .padding(16.dp)
+-        ) {
+-            Row(
+-                modifier = Modifier.fillMaxWidth(),
+-                verticalAlignment = Alignment.CenterVertically
+-            ) {
+-                Text(
+-                    text = "LATAR BELAKANG",
+-                    color = NuxColors.DarkGray,
+-                    fontWeight = FontWeight.Black,
+-                    fontSize = 17.sp,
+-                    letterSpacing = 0.5.sp,
+-                    modifier = Modifier.weight(1f)
+-                )
+-                PickerIconButton(
+-                    icon = Icons.Default.Close,
+-                    description = "Tutup",
+-                    tint = NuxColors.DarkGray,
+-                    onClick = onDismiss
+-                )
+-            }
+-
+-            Spacer(modifier = Modifier.height(4.dp))
+-
+-            Text(
+-                text = "Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD 60 fps " +
+-                    "(MP4 H.264, maksimal 200 MB), tapi memakai baterai lebih banyak. " +
+-                    "Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.",
+-                color = NuxColors.GrayNeutral,
+-                fontSize = 12.sp,
+-                lineHeight = 17.sp
++        title = "Latar belakang",
++        icon = "sliders",
++        accent = Amber.Yellow,
++        actions = {
++            AmberButton(
++                text = "Tutup",
++                onClick = onDismiss,
++                style = AmberButtonStyle.Ghost
+             )
+-
+-            Spacer(modifier = Modifier.height(14.dp))
+-
+-            NuxButton(
+-                onClick = onPick,
+-                backgroundColor = NuxColors.Yellow,
+-                contentColor = NuxColors.Ink,
+-                modifier = Modifier.fillMaxWidth(),
+-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
+-            ) {
+-                Icon(
+-                    imageVector = Icons.Outlined.Image,
+-                    contentDescription = null,
+-                    modifier = Modifier.size(22.dp)
+-                )
+-                Spacer(modifier = Modifier.width(8.dp))
+-                Text(
+-                    text = "PILIH FOTO / GIF / VIDEO",
+-                    fontWeight = FontWeight.Black,
+-                    fontSize = 15.sp,
+-                    letterSpacing = 0.5.sp
+-                )
+-            }
+-
+             if (hasCustom) {
+-                Spacer(modifier = Modifier.height(10.dp))
+-                NuxButton(
++                AmberButton(
++                    text = "Kembali ke bawaan",
+                     onClick = onReset,
+-                    backgroundColor = NuxColors.SurfaceWhite,
+-                    contentColor = NuxColors.DarkGray,
+-                    modifier = Modifier.fillMaxWidth(),
+-                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
+-                ) {
+-                    Text(
+-                        text = "KEMBALI KE BAWAAN",
+-                        fontWeight = FontWeight.Black,
+-                        fontSize = 14.sp,
+-                        letterSpacing = 0.5.sp
+-                    )
+-                }
++                    style = AmberButtonStyle.Ghost
++                )
+             }
++            AmberButton(
++                text = "Pilih foto / GIF / video",
++                onClick = onPick,
++                style = AmberButtonStyle.Primary
++            )
+         }
++    ) {
++        Text(
++            text = "Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD 60 fps " +
++                "(MP4 H.264, maksimal 200 MB), tapi memakai baterai lebih banyak. " +
++                "Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.",
++            color = Amber.TextDim,
++            fontSize = 14.sp,
++            lineHeight = 21.sp
++        )
+     }
+ }
+ 
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
+index 9d1395e..c261300 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/ModsScreen.kt
+@@ -58,6 +58,7 @@ import com.israadev.nuxlauncher.core.mods.WorldInstaller
+ import com.israadev.nuxlauncher.core.mods.WorldExporter
+ import com.israadev.nuxlauncher.core.settings.SettingsManager
+ import com.israadev.nuxlauncher.ui.components.*
++import com.israadev.nuxlauncher.ui.theme.Amber
+ import com.israadev.nuxlauncher.ui.theme.AmberUi
+ import com.israadev.nuxlauncher.ui.theme.NuxColors
+ import com.israadev.nuxlauncher.ui.theme.NuxSizes
+@@ -1320,211 +1321,132 @@ fun ModsScreen(
+     }
+     // --- DIALOG HAPUS ---
+     itemToDelete?.let { item ->
+-        NuxDialog(
++        AmberAlert(
+             onDismissRequest = { itemToDelete = null },
+-            modifier = Modifier
+-                .fillMaxWidth(0.6f)
+-                .wrapContentHeight(),
+-            compact = true
+-        ) {
+-            Column(
+-                modifier = Modifier
+-                    .fillMaxWidth()
+-                    .padding(horizontal = 20.dp, vertical = 16.dp),
+-                horizontalAlignment = Alignment.CenterHorizontally
+-            ) {
+-                Box(
+-                    modifier = Modifier
+-                        .size(40.dp)
+-                        .background(NuxColors.ErrorRed.copy(alpha = 0.18f), CircleShape),
+-                    contentAlignment = Alignment.Center
+-                ) {
+-                    Icon(
+-                        imageVector = Icons.Outlined.WarningAmber,
+-                        contentDescription = null,
+-                        tint = NuxColors.ErrorRed,
+-                        modifier = Modifier.size(20.dp)
+-                    )
+-                }
+-                Spacer(modifier = Modifier.height(10.dp))
+-                Text(
+-                    text = if (activeType == "modpacks") "Hapus modpack?" else if (activeType == WorldInstaller.ITEM_TYPE) "Hapus world?" else "Hapus ${item.category}?",
+-                    fontWeight = FontWeight.Black,
+-                    fontSize = 16.sp,
+-                    color = NuxColors.DarkGray
++            title = if (activeType == "modpacks") "Hapus modpack?" else if (activeType == WorldInstaller.ITEM_TYPE) "Hapus world?" else "Hapus ${item.category}?",
++            icon = "trash",
++            accent = Amber.Danger,
++            actions = {
++                AmberButton(
++                    text = "Batal",
++                    onClick = { itemToDelete = null },
++                    style = AmberButtonStyle.Ghost
+                 )
+-                Spacer(modifier = Modifier.height(6.dp))
+-                Text(
+-                    text = if (activeType == "modpacks") {
+-                        "Yakin ingin menghapus modpack \"${item.name}\"? Semua mod yang terpasang dari modpack ini juga akan dihapus dari instance."
+-                    } else if (activeType == WorldInstaller.ITEM_TYPE) {
+-                        "Yakin ingin menghapus world \"${item.name}\"? Semua bangunan dan progres di dalamnya hilang permanen dan tidak bisa dikembalikan."
+-                    } else {
+-                        "Yakin ingin menghapus \"${item.name}\" dari instance ini?"
+-                    },
+-                    fontSize = 12.sp,
+-                    lineHeight = 17.sp,
+-                    color = NuxColors.GrayNeutral,
+-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+-                )
+-                Spacer(modifier = Modifier.height(14.dp))
+-                Row(
+-                    modifier = Modifier.fillMaxWidth(),
+-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+-                ) {
+-                    NuxButton(
+-                        onClick = { itemToDelete = null },
+-                        backgroundColor = Color.Transparent,
+-                        cornerRadius = 20.dp,
+-                        modifier = Modifier.weight(1f)
+-                    ) {
+-                        Text("Batal", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+-                    }
+-                    NuxButton(
+-                        onClick = {
+-                            if (selectedInstance != null) {
+-                                scope.launch {
+-                                    val targetWorld = if (activeType == "datapacks") selectedWorld else null
+-                                    val deleted = NuxModManager.deleteItem(context, selectedInstance!!, activeType, item, targetWorld)
+-                                    itemToDelete = null
+-                                    reloadInstalled()
+-                                    val toastMsg = if (activeType == "modpacks") {
+-                                        "Modpack dan semua mod berhasil dihapus!"
+-                                    } else if (activeType == WorldInstaller.ITEM_TYPE && !deleted) {
+-                                        "Gagal menghapus world. Pastikan game sedang tidak berjalan."
+-                                    } else {
+-                                        "${item.name} berhasil dihapus!"
+-                                    }
+-                                    Toast.makeText(context, toastMsg, Toast.LENGTH_SHORT).show()
++                AmberButton(
++                    text = "Hapus",
++                    onClick = {
++                        if (selectedInstance != null) {
++                            scope.launch {
++                                val targetWorld = if (activeType == "datapacks") selectedWorld else null
++                                val deleted = NuxModManager.deleteItem(context, selectedInstance!!, activeType, item, targetWorld)
++                                itemToDelete = null
++                                reloadInstalled()
++                                val toastMsg = if (activeType == "modpacks") {
++                                    "Modpack dan semua mod berhasil dihapus!"
++                                } else if (activeType == WorldInstaller.ITEM_TYPE && !deleted) {
++                                    "Gagal menghapus world. Pastikan game sedang tidak berjalan."
++                                } else {
++                                    "${item.name} berhasil dihapus!"
+                                 }
++                                Toast.makeText(context, toastMsg, Toast.LENGTH_SHORT).show()
+                             }
+-                        },
+-                        backgroundColor = NuxColors.ErrorRed,
+-                        contentColor = NuxColors.DarkGray,
+-                        cornerRadius = 20.dp,
+-                        modifier = Modifier.weight(1f)
+-                    ) {
+-                        Text("Hapus", fontWeight = FontWeight.Black, fontSize = 13.sp)
+-                    }
+-                }
++                        }
++                    },
++                    style = AmberButtonStyle.Danger
++                )
+             }
++        ) {
++            Text(
++                text = if (activeType == "modpacks") {
++                    "Yakin ingin menghapus modpack \"${item.name}\"? Semua mod yang terpasang dari modpack ini juga akan dihapus dari instance."
++                } else if (activeType == WorldInstaller.ITEM_TYPE) {
++                    "Yakin ingin menghapus world \"${item.name}\"? Semua bangunan dan progres di dalamnya hilang permanen dan tidak bisa dikembalikan."
++                } else {
++                    "Yakin ingin menghapus \"${item.name}\" dari instance ini?"
++                },
++                color = Amber.TextDim,
++                fontSize = 14.sp,
++                lineHeight = 21.sp
++            )
+         }
+     }
+ 
+     // --- PROGRES IMPOR MODPACK ---
+     if (isImportingModpack) {
+         val importingWorld = activeType == WorldInstaller.ITEM_TYPE
+-        NuxDialog(
++        AmberAlert(
+             onDismissRequest = { /* Tidak bisa ditutup saat sedang mengunduh */ },
+-            modifier = Modifier
+-                .fillMaxWidth(0.6f)
+-                .wrapContentHeight(),
+-            compact = true
++            title = if (importingWorld) "Mengimpor world" else "Mengimpor & memasang modpack",
++            icon = "download",
++            accent = Amber.Yellow
+         ) {
+-            Column(
++            if (modpackImportName.isNotBlank()) {
++                Text(
++                    text = modpackImportName,
++                    fontSize = 13.sp,
++                    color = Amber.Yellow,
++                    fontWeight = FontWeight.SemiBold,
++                    maxLines = 1,
++                    overflow = TextOverflow.Ellipsis
++                )
++            }
++            Text(
++                text = if (modpackImportStatus.isNotBlank()) {
++                    modpackImportStatus
++                } else if (importingWorld) {
++                    "Membaca arsip world..."
++                } else {
++                    "Membaca daftar mod dan mengunduh file..."
++                },
++                fontSize = 13.sp,
++                lineHeight = 19.sp,
++                color = Amber.Text,
++                maxLines = 3,
++                overflow = TextOverflow.Ellipsis,
+                 modifier = Modifier
+                     .fillMaxWidth()
+-                    .padding(horizontal = 20.dp, vertical = 16.dp),
+-                horizontalAlignment = Alignment.CenterHorizontally
+-            ) {
+-                Box(
++                    .padding(top = 6.dp)
++            )
++            if (modpackImportTotal > 0) {
++                val progressRatio = (modpackImportCurrent.toFloat() / modpackImportTotal.toFloat()).coerceIn(0f, 1f)
++                LinearProgressIndicator(
++                    progress = { progressRatio },
+                     modifier = Modifier
+-                        .size(44.dp)
+-                        .clip(CircleShape)
+-                        .background(NuxColors.YellowPale)
+-                        .border(NuxSizes.GlassBorder, NuxColors.Yellow.copy(alpha = 0.45f), CircleShape),
+-                    contentAlignment = Alignment.Center
+-                ) {
+-                    AmberSpinner(
+-                        modifier = Modifier.size(22.dp),
+-                        color = NuxColors.Yellow,
+-                        strokeWidth = 2.5.dp
+-                    )
+-                }
+-
+-                Spacer(modifier = Modifier.height(10.dp))
+-
+-                Text(
+-                    text = if (importingWorld) "Mengimpor world" else "Mengimpor & memasang modpack",
+-                    fontWeight = FontWeight.Black,
+-                    fontSize = 15.5.sp,
+-                    color = NuxColors.DarkGray
++                        .padding(top = 12.dp)
++                        .fillMaxWidth()
++                        .height(6.dp)
++                        .clip(RoundedCornerShape(3.dp)),
++                    color = Amber.Yellow,
++                    trackColor = Color.White.copy(alpha = 0.12f)
+                 )
+-
+-                if (modpackImportName.isNotBlank()) {
+-                    Spacer(modifier = Modifier.height(3.dp))
+-                    Text(
+-                        text = modpackImportName,
+-                        fontSize = 12.sp,
+-                        color = NuxColors.Yellow,
+-                        fontWeight = FontWeight.SemiBold,
+-                        maxLines = 1,
+-                        overflow = TextOverflow.Ellipsis
+-                    )
+-                }
+-
+-                Spacer(modifier = Modifier.height(10.dp))
+-
+                 Text(
+-                    text = if (modpackImportStatus.isNotBlank()) {
+-                        modpackImportStatus
+-                    } else if (importingWorld) {
+-                        "Membaca arsip world..."
+-                    } else {
+-                        "Membaca daftar mod dan mengunduh file..."
+-                    },
++                    text = if (importingWorld) "$modpackImportCurrent / $modpackImportTotal file" else "$modpackImportCurrent / $modpackImportTotal file mod",
+                     fontSize = 12.sp,
+-                    color = NuxColors.GrayNeutral,
+-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+-                    maxLines = 2,
+-                    overflow = TextOverflow.Ellipsis,
+-                    modifier = Modifier.fillMaxWidth()
++                    color = Amber.TextDim,
++                    modifier = Modifier.padding(top = 6.dp)
+                 )
+-
+-                Spacer(modifier = Modifier.height(10.dp))
+-
+-                if (modpackImportTotal > 0) {
+-                    val progressRatio = (modpackImportCurrent.toFloat() / modpackImportTotal.toFloat()).coerceIn(0f, 1f)
+-                    LinearProgressIndicator(
+-                        progress = { progressRatio },
+-                        modifier = Modifier
+-                            .fillMaxWidth()
+-                            .height(6.dp)
+-                            .clip(RoundedCornerShape(3.dp)),
+-                        color = NuxColors.Yellow,
+-                        trackColor = NuxColors.SurfaceElevated
+-                    )
+-                    Spacer(modifier = Modifier.height(6.dp))
+-                    Text(
+-                        text = if (importingWorld) "$modpackImportCurrent / $modpackImportTotal file" else "$modpackImportCurrent / $modpackImportTotal file mod",
+-                        fontSize = 11.sp,
+-                        color = NuxColors.GrayNeutral
+-                    )
+-                } else {
+-                    AmberWaitBar(
+-                        modifier = Modifier
+-                            .fillMaxWidth()
+-                            .height(6.dp)
+-                            .clip(RoundedCornerShape(3.dp)),
+-                        color = NuxColors.Yellow,
+-                        trackColor = NuxColors.SurfaceElevated
+-                    )
+-                }
+-
+-                Spacer(modifier = Modifier.height(10.dp))
+-
+-                Text(
+-                    text = if (importingWorld) {
+-                        "Launcher sedang memeriksa dan mengekstrak world. Mohon tunggu."
+-                    } else {
+-                        "Launcher sedang membaca daftar mod dan mengunduh modpack. Mohon tunggu."
+-                    },
+-                    fontSize = 11.sp,
+-                    lineHeight = 16.sp,
+-                    color = NuxColors.GrayNeutral.copy(alpha = 0.75f),
+-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
++            } else {
++                AmberWaitBar(
++                    modifier = Modifier
++                        .padding(top = 12.dp)
++                        .fillMaxWidth()
++                        .height(6.dp)
++                        .clip(RoundedCornerShape(3.dp)),
++                    color = Amber.Yellow,
++                    trackColor = Color.White.copy(alpha = 0.12f)
+                 )
+             }
++            Text(
++                text = if (importingWorld) {
++                    "Launcher sedang memeriksa dan mengekstrak world. Mohon tunggu."
++                } else {
++                    "Launcher sedang membaca daftar mod dan mengunduh modpack. Mohon tunggu."
++                },
++                fontSize = 12.sp,
++                lineHeight = 17.sp,
++                color = Amber.TextFaint,
++                modifier = Modifier.padding(top = 12.dp)
++            )
+         }
+     }
+ 
+@@ -1837,76 +1759,53 @@ private fun CurseForgeKeyDialog(
+     onSave: (String) -> Unit
+ ) {
+     var text by remember { mutableStateOf("") }
+-    NuxDialog(
++    AmberAlert(
+         onDismissRequest = onDismiss,
+-        modifier = Modifier
+-            .fillMaxWidth(0.7f)
+-            .wrapContentHeight(),
+-        compact = true
+-    ) {
+-        Column(
+-            modifier = Modifier
+-                .fillMaxWidth()
+-                .padding(horizontal = 20.dp, vertical = 16.dp)
+-        ) {
+-            Text(
+-                text = "Kunci API CurseForge",
+-                fontWeight = FontWeight.Black,
+-                fontSize = 16.sp,
+-                color = NuxColors.DarkGray
+-            )
+-            Spacer(modifier = Modifier.height(6.dp))
+-            Text(
+-                text = if (hasOwnKey) {
+-                    "Kunci sudah tersimpan. Isi kunci baru untuk menggantinya, atau hapus kunci ini."
+-                } else {
+-                    "CurseForge butuh kunci API. Tempel kunci dari email CurseForge. " +
+-                        "Kunci hanya disimpan di HP ini dan hanya dikirim ke CurseForge."
+-                },
+-                fontSize = 12.sp,
+-                lineHeight = 17.sp,
+-                color = NuxColors.GrayNeutral
+-            )
+-            Spacer(modifier = Modifier.height(12.dp))
+-            NuxTextField(
+-                value = text,
+-                onValueChange = { text = it },
+-                placeholder = "Tempel kunci di sini",
+-                visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation()
++        title = "Kunci API CurseForge",
++        icon = "gear",
++        accent = Amber.Yellow,
++        actions = {
++            AmberButton(
++                text = "Batal",
++                onClick = onDismiss,
++                style = AmberButtonStyle.Ghost
+             )
+-            Spacer(modifier = Modifier.height(14.dp))
+-            Row(
+-                modifier = Modifier.fillMaxWidth(),
+-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+-            ) {
+-                NuxButton(
+-                    onClick = onDismiss,
+-                    backgroundColor = Color.Transparent,
+-                    cornerRadius = 20.dp,
+-                    modifier = Modifier.weight(1f)
+-                ) {
+-                    Text("Batal", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+-                }
+-                if (hasOwnKey) {
+-                    NuxButton(
+-                        onClick = { onSave("") },
+-                        backgroundColor = Color.Transparent,
+-                        cornerRadius = 20.dp,
+-                        modifier = Modifier.weight(1f)
+-                    ) {
+-                        Text("Hapus", fontWeight = FontWeight.Bold, fontSize = 13.sp)
+-                    }
+-                }
+-                NuxButton(
+-                    onClick = { if (text.isNotBlank()) onSave(text) },
+-                    enabled = text.isNotBlank(),
+-                    cornerRadius = 20.dp,
+-                    modifier = Modifier.weight(1f)
+-                ) {
+-                    Text("Simpan", fontWeight = FontWeight.Black, fontSize = 13.sp)
+-                }
++            if (hasOwnKey) {
++                AmberButton(
++                    text = "Hapus",
++                    onClick = { onSave("") },
++                    style = AmberButtonStyle.Ghost
++                )
+             }
++            AmberButton(
++                text = "Simpan",
++                onClick = { if (text.isNotBlank()) onSave(text) },
++                style = AmberButtonStyle.Primary,
++                enabled = text.isNotBlank()
++            )
+         }
++    ) {
++        Text(
++            text = if (hasOwnKey) {
++                "Kunci sudah tersimpan. Isi kunci baru untuk menggantinya, atau hapus kunci ini."
++            } else {
++                "CurseForge butuh kunci API. Tempel kunci dari email CurseForge. " +
++                    "Kunci hanya disimpan di HP ini dan hanya dikirim ke CurseForge."
++            },
++            color = Amber.TextDim,
++            fontSize = 14.sp,
++            lineHeight = 21.sp
++        )
++        OutlinedTextField(
++            value = text,
++            onValueChange = { text = it },
++            singleLine = true,
++            placeholder = { Text("Tempel kunci di sini") },
++            visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
++            modifier = Modifier
++                .fillMaxWidth()
++                .padding(top = 12.dp)
++        )
+     }
+ }
+ 
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index 7b95d2bc966b5d021f68dc249330b438be75ec70..a7dd8f1bcef179c1dcb70ec346455fbaa0821eb7 100644
+GIT binary patch
+delta 504
+zcmZ|L&nrYx6bJB5(r7|sVFnGZ*C<od6scKg%Gi+A%Z~+$uIHM$y*Kwg_uVlK8$%X$
+zn!C7viLjWmQvLuxii{$KtgJ<E7#Za(&#BM%oO86@boJufUyyGNk)nQ}L*zW66HZwg
+z3(U~CK8sQ-oG=^Zn8=xEh0}GykxN}cvS^+%(~l5BbQKM#lL~}_QM6g@c$La76P~gN
+z7wY2~LTc$1+EmL0gjM1NT2=QVG+VW#Z}=-ri~Sf?-LM%-A}x<Oqb&VriVcG>fs$Ww
+z@i}5ycD^3KhM+ccWwF$*oLy*?`cqimZuuIuF)XlLd+(4=F``B*kSNKhcgV23<Dp(x
+z6f9Dc$8tj0Y}#wZ$1}Do{1WYGb)HX4nS!pGGH~2k6FXJ^J#_zO`~GEhPP3R7Jh(@d
+zr@$|xW<Zu7g5I)f@&-;-Yy(=<$Od$&lWS;>4#!=m{#LIn%E$zv>5TW5p~1N8_*L5;
+O1m)#S;Lv`Av#w7r*{eYS
+
+delta 1150
+zcmb7@UuaWT9LM?9(xlQqiEUF8G(EjaO<i|Qw2QtJyluK#>SByl!9C2A<Rrc1_TJ06
+zH*1Y-8ebg3wE7zy5VgK3_|gfYh_JqvA#4wBR>9!tgJ4NfJNDwkxM@em#x{20aL?g>
+z&+qs7{_gMh^tJ23Irq$`r3?2ifd5HE$#A9{WF&Ev9H(4Y^&E+*R5NlUlwjOaEn+c~
+zaa$!PsHWNzz2e6w(1&;3?JZNPo-wB6HF-#M`~=Z$z2x*p@~3BnPBN2bj#s4z3?m=v
+z710$K!x`0uT_@Yn{KmagPSJEe$BlxX2@M&V!R0}Xrt@;zFi(Z3W=>EtK*I9gkFp4}
+zo#HbK8tWoayj=E)U2nmK-<7vu$?SH;3)4fCXRyS4=qdM!vn$}L>)$O(X$X4dDNfBH
+zL${f3A7E;30==jG*t@#P?_6`TTJn(s&(bs-*4XFNW*ICMeS1;{&oEvUkO5ND#wgE^
+zaC+*ml>Ol>(mS1a=5?zR`G{I%mONx|o$(~is0HgF<vF1|gwE!ys%f9l=_-vawl0Dn
+zUo31E^C=+cDThTk4Snlw_u=JoP`s}|BW}-2b&=h8c*#+3sZSbHA?JgP%6SqTXVZ2_
+z`sM1)l?RukK9V(b+aVwWBodV^;Z>mvXI^$g6eHhDxV+RO<`==eIWe3ZjgKhfN}R-!
+zqsNAmM2RJb<A?Cg^=;zoXW(wD8CND#j63eJRFp7LsmHH=^RMrl#HCf}K(p9{`>zFX
+z4g<KnBsn=Aqj|eoTzm$uj#?<EesNZ?In}UK3}T|vggtr?!*+eErs{01GF5mnvkL8K
+z7Twjr@h`g3d?n!xwFS*P9*lqap*Wj{E_|^-HVhims4yZz@1PCMq6f*!E}Sj(i$g!d
+z-Yf6D7{+~g)2_$-w?07@A%JFakCW5s249VCy&Fb#vtSE)3wDU`TWARUb1UHCGd*a&
+ziiueZcHr`o+#n4q<H|wou6(dws1EVy9r*F&LOUiZ9)YXitseGYlW-1$&iYq=znFgt
+zTmQ>MbIpV@nG!D}K%CN5r={%={_1;e(*6eCC@Ev(qaTkc@&Co{{Ba-7;U=8J77>07
+TP2z`Np#fWty6?9>hlRlJj=#CZ
+
+diff --git a/changelog/entries/20261228-popup-m3.txt b/changelog/entries/20261228-popup-m3.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..d1e9f06ce93cb27d9a4b239e15a49786b69e0ede
+GIT binary patch
+literal 3617
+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
+
+literal 0
+HcmV?d00001
+
+
+# FIN part=1/1 files=29

@@ -10,6 +10,7 @@ import com.israadev.nuxlauncher.ui.activities.ErrorActivity
 import com.israadev.nuxlauncher.ui.components.GameLoadingOverlay
 import com.israadev.nuxlauncher.ui.dialogs.ExitConfirmDialog
 import com.israadev.nuxlauncher.ui.dialogs.GameConsolePanel
+import com.israadev.nuxlauncher.ui.dialogs.GameLayoutChoice
 import com.israadev.nuxlauncher.ui.dialogs.GameMenuSheet
 import com.israadev.nuxlauncher.core.streamer.StreamerLogic
 import com.israadev.nuxlauncher.ui.streamer.StreamerEditorLayer
@@ -95,6 +96,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
+import com.israadev.nuxlauncher.core.controls.ControlPresetManager
 import com.israadev.nuxlauncher.core.renderer.GlErrorPolicy
 import com.israadev.nuxlauncher.core.renderer.MobileGluesConfig
 import com.israadev.nuxlauncher.core.renderer.ElfDeps
@@ -2221,6 +2223,22 @@ fun GameScreen(
     }
     val launcherSettings by SettingsManager.settings.collectAsState()
     val customButtons by ControlLayoutManager.buttons.collectAsState()
+
+    // Ganti layout kontrol dari menu tanpa keluar game. Hanya berlaku untuk sesi ini: pilihan layout instance di
+    // penyimpanan tidak berubah (lihat ControlLayoutManager.switchLayout). Daftar preset dibaca di thread latar setiap
+    // menu dibuka (berkas JSON kecil); selebihnya tidak ada pekerjaan berjalan.
+    var layoutChoices by remember { mutableStateOf<List<GameLayoutChoice>?>(null) }
+    var activeLayoutId by remember { mutableStateOf(ControlLayoutManager.activePresetId) }
+    var layoutSwitching by remember { mutableStateOf(false) }
+    // Naik tiap kali layout diganti: lapisan tombol disusun dari awal supaya tombol yang masih tertahan, toggle yang
+    // menyala, dan makro yang berjalan dari layout lama dilepas (tombol ber-id sama tidak ikut terbawa).
+    var layoutSwitchEpoch by remember { mutableIntStateOf(0) }
+    val layoutScope = rememberCoroutineScope()
+    LaunchedEffect(showInGameSettingsDialog) {
+        if (showInGameSettingsDialog) {
+            layoutChoices = withContext(Dispatchers.IO) { loadLayoutChoices(context) }
+        }
+    }
     val mouseControlMode = if (launcherSettings.mouseControlMode == "CLICK") MouseControlMode.CLICK else MouseControlMode.SLIDE
 
     // Kamera dengan gyro (lihat GyroLook). Sensor hanya hidup selama gyro dinyalakan dan game ada di depan layar;
@@ -2529,24 +2547,26 @@ fun GameScreen(
                     .fillMaxSize()
                     .then(if (ghostControls) Modifier.graphicsLayer { alpha = 0f } else Modifier)
             ) {
-                GameControlsLayer(
-                    buttons = customButtons,
-                    screenWidth = screenWidth,
-                    screenHeight = screenHeight,
-                    controlsVisible = isControlVisible,
-                    fpsMode = fpsMode,
-                    consoleVisible = isConsoleVisible,
-                    keyboardActive = isKeyboardRequested,
-                    fps = { currentFps },
-                    perfText = { perfText },
-                    perfWarn = { perfWarn },
-                    fpsHudEnabled = launcherSettings.showFpsHud,
-                    onFpsClick = { showInGameSettingsDialog = true },
-                    onToggleKeyboard = { isKeyboardRequested = !isKeyboardRequested },
-                    onToggleControls = { isControlVisible = !isControlVisible },
-                    onOpenMenu = { showInGameSettingsDialog = true },
-                    inMenu = gameCursorMode != CURSOR_DISABLED
-                )
+                key(layoutSwitchEpoch) {
+                    GameControlsLayer(
+                        buttons = customButtons,
+                        screenWidth = screenWidth,
+                        screenHeight = screenHeight,
+                        controlsVisible = isControlVisible,
+                        fpsMode = fpsMode,
+                        consoleVisible = isConsoleVisible,
+                        keyboardActive = isKeyboardRequested,
+                        fps = { currentFps },
+                        perfText = { perfText },
+                        perfWarn = { perfWarn },
+                        fpsHudEnabled = launcherSettings.showFpsHud,
+                        onFpsClick = { showInGameSettingsDialog = true },
+                        onToggleKeyboard = { isKeyboardRequested = !isKeyboardRequested },
+                        onToggleControls = { isControlVisible = !isControlVisible },
+                        onOpenMenu = { showInGameSettingsDialog = true },
+                        inMenu = gameCursorMode != CURSOR_DISABLED
+                    )
+                }
             }
         }
 
@@ -2723,6 +2743,24 @@ fun GameScreen(
                 showInGameSettingsDialog = false
                 isCustomGuiEditorActive = true
             },
+            layoutChoices = layoutChoices,
+            activeLayoutId = activeLayoutId,
+            onSwitchLayout = { choice ->
+                if (!layoutSwitching && choice.id != activeLayoutId) {
+                    layoutSwitching = true
+                    layoutScope.launch {
+                        // Membaca preset dari berkas: di thread latar, bukan di thread UI.
+                        val ok = withContext(Dispatchers.IO) { ControlLayoutManager.switchLayout(context, choice.id) }
+                        layoutSwitching = false
+                        if (ok) {
+                            activeLayoutId = ControlLayoutManager.activePresetId
+                            layoutSwitchEpoch++
+                        } else {
+                            Toast.makeText(context, "Preset tidak bisa dibaca", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+            },
             onToggleRecord = onToggleRecord,
             recordWithControls = launcherSettings.recordWithControls,
             onRecordWithControlsChange = { withControls ->
@@ -2742,6 +2780,19 @@ fun GameScreen(
         )
         }
     }
+}
+
+/**
+ * Pilihan layout untuk menu dalam game: layout global, lalu semua preset (terbaru di atas, urutan yang sama dengan
+ * daftar preset di Pengaturan). Membaca berkas, jadi panggil dari thread latar.
+ */
+private fun loadLayoutChoices(context: Context): List<GameLayoutChoice> {
+    val out = ArrayList<GameLayoutChoice>()
+    out.add(GameLayoutChoice(null, "Layout global"))
+    for (p in ControlPresetManager.list(ControlPresetManager.dir(context))) {
+        out.add(GameLayoutChoice(p.id, p.name, p.buttonCount))
+    }
+    return out
 }
 
 /**

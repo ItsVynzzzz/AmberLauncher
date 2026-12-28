@@ -675,6 +675,27 @@ object ControlLayoutManager {
         return true
     }
 
+    /** Id preset yang sedang dipakai sesi game ini; null = layout global. */
+    val activePresetId: String? get() = instancePresetId
+
+    /**
+     * Mengganti layout aktif di tengah game tanpa memulai ulang: [presetId] = preset tujuan, null = layout global.
+     * Hanya berlaku untuk sesi ini; pilihan layout instance di penyimpanan tidak berubah. Ubahan tombol sesudah
+     * ganti layout tersimpan ke layout yang sedang aktif. Mengembalikan false bila preset sudah dihapus atau rusak
+     * (layout tidak berubah). Membaca berkas, jadi panggil dari thread latar.
+     */
+    fun switchLayout(context: Context, presetId: String?): Boolean {
+        if (presetId.isNullOrBlank()) {
+            instancePresetId = null
+            init(context)
+            return true
+        }
+        val buttons = presetButtons(context, presetId) ?: return false
+        instancePresetId = presetId
+        _buttons.value = buttons
+        return true
+    }
+
     fun addButton(context: Context, button: CustomControlButton) {
         val current = _buttons.value.toMutableList()
         current.add(button)

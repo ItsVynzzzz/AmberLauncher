@@ -82,6 +82,12 @@ private enum class MenuPage(val label: String, val icon: String) {
 
 private class MenuKey(val label: String, val desc: String, val code: Int)
 
+/**
+ * Satu pilihan layout kontrol di menu dalam game. [id] null = layout global (Pengaturan), selain itu id preset.
+ * [buttonCount] 0 = jumlah tombol tidak ditampilkan.
+ */
+class GameLayoutChoice(val id: String?, val name: String, val buttonCount: Int = 0)
+
 private val MenuKeys = listOf(
     MenuKey("ESC", "Jeda", LwjglGlfwKeycode.GLFW_KEY_ESCAPE),
     MenuKey("T", "Chat", LwjglGlfwKeycode.GLFW_KEY_T),
@@ -169,6 +175,11 @@ fun GameMenuSheet(
     onToggleRecord: () -> Unit = {},
     recordWithControls: Boolean = false,
     onRecordWithControlsChange: (Boolean) -> Unit = {},
+    // Ganti layout tombol layar tanpa keluar dari game (hanya game Java, bersama [showScreenControls]). Selama
+    // [layoutChoices] null (daftar belum selesai dimuat, atau menu di atas mesin lain) pemilihnya tidak tampil.
+    layoutChoices: List<GameLayoutChoice>? = null,
+    activeLayoutId: String? = null,
+    onSwitchLayout: (GameLayoutChoice) -> Unit = {},
     settings: LauncherSettings? = null,
     onUpdateSettings: ((LauncherSettings) -> LauncherSettings) -> Unit = {},
     // Ukuran (lebar, tinggi) piksel bila mode resolusi "Kustom" sedang aktif; null = skala persen biasa.
@@ -355,6 +366,14 @@ fun GameMenuSheet(
                                             onDismissRequest()
                                             onOpenConsoleLog()
                                         }
+                                    )
+                                }
+                                if (showScreenControls && layoutChoices != null) {
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    LayoutSwitcher(
+                                        choices = layoutChoices,
+                                        activeId = activeLayoutId,
+                                        onSwitch = onSwitchLayout
                                     )
                                 }
                                 Spacer(modifier = Modifier.height(8.dp))
@@ -868,6 +887,119 @@ private fun ActionTile(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
+    }
+}
+
+/**
+ * Pemilih layout kontrol: satu baris berisi nama layout yang sedang dipakai; diketuk untuk membuka daftar layout
+ * lain (layout global dan semua preset), ketuk salah satunya untuk berganti saat itu juga. Daftar hanya disusun saat
+ * dibuka (tanpa animasi). Tanpa preset, yang tampil hanya petunjuk cara membuatnya.
+ */
+@Composable
+private fun LayoutSwitcher(
+    choices: List<GameLayoutChoice>,
+    activeId: String?,
+    onSwitch: (GameLayoutChoice) -> Unit
+) {
+    val c = rememberMenuPalette()
+    if (choices.size < 2) {
+        MenuHint(
+            text = "Belum ada preset kontrol. Buat di Pengaturan > Kontrol > Preset, lalu ganti layout langsung dari sini.",
+            modifier = Modifier.padding(horizontal = 6.dp)
+        )
+        return
+    }
+    var expanded by remember { mutableStateOf(false) }
+    val active = choices.firstOrNull { it.id == activeId } ?: choices.first()
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(46.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(c.container)
+                .amberTap { expanded = !expanded }
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Layout kontrol",
+                    color = c.onSurfaceVariant,
+                    fontSize = 10.sp,
+                    maxLines = 1
+                )
+                Text(
+                    text = active.name,
+                    color = c.onSurface,
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            AmberIcon(if (expanded) "chev_up" else "chev_down", 14.dp, c.onSurfaceVariant)
+        }
+        if (expanded) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(c.container)
+                    .padding(4.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                choices.forEach { choice ->
+                    val isActive = choice.id == active.id
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(44.dp)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(if (isActive) c.primaryContainer else Color.Transparent)
+                            .amberTap {
+                                expanded = false
+                                if (!isActive) onSwitch(choice)
+                            }
+                            .padding(horizontal = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                text = choice.name,
+                                color = c.onSurface,
+                                fontSize = 12.5.sp,
+                                fontWeight = if (isActive) FontWeight.Medium else FontWeight.Normal,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            if (choice.buttonCount > 0) {
+                                Text(
+                                    text = "Berisi ${choice.buttonCount} tombol",
+                                    color = if (isActive) c.onPrimaryContainer else c.onSurfaceVariant,
+                                    fontSize = 10.sp,
+                                    maxLines = 1
+                                )
+                            }
+                        }
+                        if (isActive) {
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Box(
+                                modifier = Modifier
+                                    .size(8.dp)
+                                    .clip(CircleShape)
+                                    .background(c.onPrimaryContainer)
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

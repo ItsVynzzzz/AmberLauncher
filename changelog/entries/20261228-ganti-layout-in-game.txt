@@ -1,0 +1,25 @@
+# judul: Ganti layout kontrol langsung dari dalam game
+[id]
++ Layout kontrol kini bisa diganti dari menu dalam game (halaman Utama, bagian "Layout kontrol"). Tidak perlu keluar dari game lalu masuk lagi hanya untuk memakai layout lain.
+~ Layout yang dipilih di dalam game berlaku untuk sesi bermain itu saja; layout bawaan instance tidak berubah. Tombol yang diatur setelah ganti layout tersimpan ke layout yang sedang aktif.
+[en]
++ You can now switch your control layout from the in-game menu (Home page, "Control layout" section). No need to leave the game and re-enter just to use another layout.
+~ A layout chosen in-game applies to that play session only; the instance's own layout stays unchanged. Button changes made after switching are saved to the layout that is active.
+[es]
++ Ahora puedes cambiar la disposición de controles desde el menú del juego (página Inicio, sección "Disposición de controles"). Ya no hace falta salir del juego y volver a entrar solo para usar otra disposición.
+~ La disposición elegida dentro del juego solo vale para esa sesión; la disposición propia de la instancia no cambia. Los botones que ajustes después de cambiar se guardan en la disposición activa.
+[fil]
++ Maaari mo nang palitan ang layout ng kontrol mula sa menu sa loob ng laro (pahina ng Home, seksyong "Layout ng kontrol"). Hindi mo na kailangang lumabas at pumasok ulit sa laro para lang gumamit ng ibang layout.
+~ Ang layout na pinili sa loob ng laro ay para lang sa session na iyon; hindi nagbabago ang sariling layout ng instance. Ang mga pagbabago sa button pagkatapos magpalit ay nase-save sa layout na aktibo.
+[pt]
++ Agora você pode trocar o layout dos controles pelo menu do jogo (página Início, seção "Layout dos controles"). Não é preciso sair do jogo e entrar de novo só para usar outro layout.
+~ O layout escolhido dentro do jogo vale apenas para aquela sessão; o layout próprio da instância não muda. Os ajustes de botões feitos depois da troca são salvos no layout ativo.
+[th]
++ สลับเลย์เอาต์ปุ่มควบคุมได้จากเมนูในเกมแล้ว (หน้าหลัก ส่วน "เลย์เอาต์ปุ่มควบคุม") ไม่ต้องออกจากเกมแล้วเข้าใหม่แค่เพื่อใช้เลย์เอาต์อื่น
+~ เลย์เอาต์ที่เลือกในเกมใช้ได้เฉพาะรอบเล่นนั้น เลย์เอาต์ของอินสแตนซ์ไม่เปลี่ยน ปุ่มที่ปรับหลังสลับจะถูกบันทึกลงเลย์เอาต์ที่ใช้อยู่
+[vi]
++ Giờ bạn có thể đổi bố cục điều khiển ngay trong menu game (trang Chính, mục "Bố cục điều khiển"). Không cần thoát game rồi vào lại chỉ để dùng bố cục khác.
+~ Bố cục chọn trong game chỉ có hiệu lực cho phiên chơi đó; bố cục riêng của phiên bản không thay đổi. Nút chỉnh sau khi đổi được lưu vào bố cục đang dùng.
+[zh]
++ 现在可以直接在游戏内菜单中切换控制布局（主页面的“控制布局”部分）。无需退出游戏再重新进入，就能使用另一个布局。
+~ 在游戏内选择的布局只在本次游玩中有效，实例自己的布局不会改变。切换后调整的按键会保存到当前使用的布局。

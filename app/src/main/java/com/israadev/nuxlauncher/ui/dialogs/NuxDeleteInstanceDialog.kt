@@ -44,13 +44,11 @@ fun NuxDeleteInstanceDialog(
             AmberButton(
                 text = "Batal",
                 onClick = onDismiss,
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Hapus",
                 onClick = onConfirm,
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Danger,
                 icon = "trash"
             )

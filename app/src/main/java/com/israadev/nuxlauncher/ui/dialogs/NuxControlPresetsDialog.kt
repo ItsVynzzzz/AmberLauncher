@@ -595,7 +595,6 @@ fun NuxControlPresetsDialog(onDismiss: () -> Unit, onOpenEditor: () -> Unit = {}
                 AmberButton(
                     text = "Batal",
                     onClick = { pending = null },
-                    modifier = Modifier.weight(1f),
                     style = AmberButtonStyle.Ghost
                 )
                 AmberButton(
@@ -614,18 +613,12 @@ fun NuxControlPresetsDialog(onDismiss: () -> Unit, onOpenEditor: () -> Unit = {}
                             onDismiss()
                         }
                     },
-                    modifier = Modifier.weight(1f),
                     style = AmberButtonStyle.Primary,
                     icon = "download"
                 )
             }
         ) {
-            // Teks bisa panjang di layar pendek: dibatasi tingginya dan bisa digulir supaya tombol tetap terlihat
-            Column(
-                modifier = Modifier
-                    .heightIn(max = 160.dp)
-                    .verticalScroll(rememberScrollState())
-            ) {
+            Column {
                 Text(
                     text = "Layout tombol saat ini akan diganti dengan preset \"${target.preset.name}\" (${target.buttons.size} tombol). Layout saat ini disimpan dulu supaya bisa dikembalikan.",
                     color = Amber.TextDim,

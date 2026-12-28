@@ -4,11 +4,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -21,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -54,7 +50,6 @@ fun AmberSpaceCleanup(onDismiss: () -> Unit) {
     var failed by remember { mutableStateOf(false) }
     var confirm by remember { mutableStateOf<SpaceCleaner.Item?>(null) }
     var working by remember { mutableStateOf(false) }
-    val maxBody = maxOf(160f, LocalConfiguration.current.screenHeightDp * 0.6f).dp
 
     LaunchedEffect(refresh) {
         report = null
@@ -89,17 +84,12 @@ fun AmberSpaceCleanup(onDismiss: () -> Unit) {
             AmberButton(
                 text = "Tutup",
                 onClick = onDismiss,
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost,
                 enabled = !working
             )
         }
     ) {
-        Column(
-            modifier = Modifier
-                .heightIn(max = maxBody)
-                .verticalScroll(rememberScrollState())
-        ) {
+        Column {
             Text(
                 text = "Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.",
                 color = Amber.TextDim,
@@ -317,7 +307,6 @@ private fun FolderList(title: String, folders: List<SpaceCleaner.Folder>) {
 
 @Composable
 private fun ConfirmDelete(item: SpaceCleaner.Item, onCancel: () -> Unit, onConfirm: () -> Unit) {
-    val maxBody = maxOf(140f, LocalConfiguration.current.screenHeightDp * 0.5f).dp
     AmberAlert(
         onDismissRequest = onCancel,
         title = "Hapus data ini?",
@@ -327,22 +316,16 @@ private fun ConfirmDelete(item: SpaceCleaner.Item, onCancel: () -> Unit, onConfi
             AmberButton(
                 text = "Batal",
                 onClick = onCancel,
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Hapus",
                 onClick = onConfirm,
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Danger
             )
         }
     ) {
-        Column(
-            modifier = Modifier
-                .heightIn(max = maxBody)
-                .verticalScroll(rememberScrollState())
-        ) {
+        Column {
             Text(
                 text = item.title,
                 color = Amber.Text,

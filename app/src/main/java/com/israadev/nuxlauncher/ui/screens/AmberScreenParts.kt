@@ -452,6 +452,7 @@ internal fun AmberPickerDialog(
             Spacer(modifier = Modifier.height(10.dp))
             Column(
                 modifier = Modifier
+                    .weight(1f, fill = false)
                     .heightIn(max = 220.dp)
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(6.dp)

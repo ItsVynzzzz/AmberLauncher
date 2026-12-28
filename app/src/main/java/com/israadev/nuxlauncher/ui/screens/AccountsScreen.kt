@@ -13,6 +13,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import com.israadev.nuxlauncher.ui.theme.amberGlass
+import com.israadev.nuxlauncher.ui.theme.Amber
 import com.israadev.nuxlauncher.ui.theme.AmberUi
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.IntOffset
@@ -902,74 +903,34 @@ internal fun DeleteAccountDialog(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
-    NuxDialog(
+    AmberAlert(
         onDismissRequest = onDismiss,
-        modifier = Modifier
-            .fillMaxWidth(0.55f)
-            .wrapContentHeight(),
-        compact = true
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(40.dp)
-                    .background(NuxColors.ErrorRed.copy(alpha = 0.18f), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Delete,
-                    contentDescription = null,
-                    tint = NuxColors.ErrorRed,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-            Spacer(modifier = Modifier.height(10.dp))
-            Text(
-                text = "Hapus akun?",
-                color = NuxColors.DarkGray,
-                fontWeight = FontWeight.Black,
-                fontSize = 16.sp
+        title = "Hapus akun?",
+        icon = "trash",
+        accent = Amber.Danger,
+        actions = {
+            AmberButton(
+                text = "Batal",
+                onClick = onDismiss,
+                style = AmberButtonStyle.Ghost
             )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = "Hapus profil '${target.username}' (${acctTypeLabel(target.safeAccountType)}) dari perangkat ini?",
-                color = NuxColors.GrayNeutral,
-                fontSize = 12.sp,
-                lineHeight = 17.sp
+            AmberButton(
+                text = "Hapus",
+                onClick = {
+                    AccountManager.removeAccount(context, target)
+                    Toast.makeText(context, "Profil '${target.username}' dihapus", Toast.LENGTH_SHORT).show()
+                    onDismiss()
+                },
+                style = AmberButtonStyle.Danger
             )
-            Spacer(modifier = Modifier.height(14.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                NuxButton(
-                    onClick = onDismiss,
-                    backgroundColor = Color.Transparent,
-                    cornerRadius = 20.dp,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Batal", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                }
-                NuxButton(
-                    onClick = {
-                        AccountManager.removeAccount(context, target)
-                        Toast.makeText(context, "Profil '${target.username}' dihapus", Toast.LENGTH_SHORT).show()
-                        onDismiss()
-                    },
-                    backgroundColor = NuxColors.ErrorRed,
-                    contentColor = NuxColors.DarkGray,
-                    cornerRadius = 20.dp,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Hapus", fontWeight = FontWeight.Black, fontSize = 13.sp)
-                }
-            }
         }
+    ) {
+        Text(
+            text = "Hapus profil '${target.username}' (${acctTypeLabel(target.safeAccountType)}) dari perangkat ini?",
+            color = Amber.TextDim,
+            fontSize = 14.sp,
+            lineHeight = 21.sp
+        )
     }
 }
 

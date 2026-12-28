@@ -7,6 +7,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import com.israadev.nuxlauncher.ui.i18n.Text
@@ -280,6 +282,10 @@ fun NuxDialog(
     containerColor: Color = NuxColors.Panel,
     containerEdge: Brush? = null,
     containerCorner: Dp? = null,
+    // true: isi dibungkus gulir vertikal, jadi isi yang lebih tinggi daripada layar (HP landscape, papan ketik
+    // terbuka) bisa digulir dan tidak terpotong. Hanya untuk isi tanpa daftar Lazy dan tanpa weight langsung di kolom
+    // terluar; dialog tinggi penuh (fillMaxHeight) mengatur gulirnya sendiri dan mengabaikan opsi ini.
+    scrollable: Boolean = false,
     overlay: @Composable BoxScope.() -> Unit = {},
     content: @Composable () -> Unit
 ) {
@@ -351,7 +357,13 @@ fun NuxDialog(
                     cornerRadius = containerCorner ?: (24.dp).resp(),
                     fillMaxHeight = fillMaxHeight
                 ) {
-                    content()
+                    if (scrollable && !fillMaxHeight) {
+                        Box(modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+                            content()
+                        }
+                    } else {
+                        content()
+                    }
                 }
                 overlay()
             }

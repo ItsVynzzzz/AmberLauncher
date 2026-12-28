@@ -85,13 +85,11 @@ fun NumberEditDialog(
             AmberButton(
                 text = "Batal",
                 onClick = onDismiss,
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Simpan",
                 onClick = { submit() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary,
                 enabled = valid
             )

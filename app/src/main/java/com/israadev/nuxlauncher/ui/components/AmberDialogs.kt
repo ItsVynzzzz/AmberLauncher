@@ -7,22 +7,22 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.israadev.nuxlauncher.ui.i18n.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -45,6 +45,11 @@ fun AmberButton(
     enabled: Boolean = true,
     height: Dp = 44.dp
 ) {
+    // Di dalam dialog Material 3 tombol ikut gaya M3 (tinggi mengikuti standar M3, bukan [height]).
+    if (LocalAmberM3Dialog.current) {
+        AmberM3Button(text, onClick, modifier, style, icon, enabled)
+        return
+    }
     val shape = RoundedCornerShape(12.dp)
     val fill = when (style) {
         AmberButtonStyle.Primary -> Amber.Yellow
@@ -87,8 +92,9 @@ fun AmberButton(
 }
 
 /**
- * Kerangka dialog kecil (konfirmasi, peringatan, proses): ikon berwarna + judul, isi, lalu baris
- * tombol (boleh kosong untuk dialog proses). Memakai NuxDialog sehingga tepi kaca dan latar redupnya sama dengan dialog lain.
+ * Kerangka dialog kecil (konfirmasi, peringatan, proses) bergaya Material 3: ikon berwarna + judul
+ * di atas, isi di tengah yang bisa digulir, lalu baris tombol di bawah (boleh kosong untuk dialog
+ * proses). Judul dan tombol selalu terlihat walau layarnya pendek; lihat [AmberM3Dialog].
  */
 @Composable
 fun AmberAlert(
@@ -97,19 +103,14 @@ fun AmberAlert(
     icon: String,
     accent: Color,
     modifier: Modifier = Modifier,
-    actions: (@Composable RowScope.() -> Unit)? = null,
+    actions: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    NuxDialog(
+    AmberM3Dialog(
         onDismissRequest = onDismissRequest,
-        modifier = Modifier.widthIn(max = 460.dp),
-        compact = true
-    ) {
-        Column(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(20.dp)
-        ) {
+        modifier = modifier,
+        maxWidth = 480.dp,
+        header = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
@@ -123,30 +124,35 @@ fun AmberAlert(
                 Spacer(modifier = Modifier.width(12.dp))
                 Text(
                     text = title,
-                    color = Amber.Text,
-                    fontSize = 19.sp,
-                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
             }
-            Spacer(modifier = Modifier.height(14.dp))
-            content()
-            if (actions != null) {
-                Spacer(modifier = Modifier.height(20.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    content = actions
-                )
-            }
-        }
-    }
+        },
+        actions = actions,
+        content = content
+    )
 }
 
 /** Kotak info kecil di dalam dialog (nama instance, dsb.): isian kaca + tepi tipis. */
 @Composable
 fun AmberInfoBox(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(12.dp)
+    if (LocalAmberM3Dialog.current) {
+        // Di dalam dialog M3: kotak tonal (satu tingkat lebih terang dari dialognya), tanpa garis tepi.
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(MaterialTheme.colorScheme.surfaceContainerHighest)
+                .padding(12.dp),
+            content = content
+        )
+        return
+    }
     Column(
         modifier = modifier
             .fillMaxWidth()

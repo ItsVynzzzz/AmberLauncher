@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.Amber
 import com.israadev.nuxlauncher.ui.theme.AmberUi
 import com.israadev.nuxlauncher.ui.theme.AmberStyle
 import com.israadev.nuxlauncher.ui.theme.AMBER_ACCENTS
@@ -1994,92 +1995,40 @@ fun SettingsScreen(
         }
     }
 
-    // Adreno GPU Warning Dialog (Persis seperti Zalith)
+    // Peringatan GPU Adreno untuk driver sistem Zink
     if (showAdrenoWarningDialog) {
-        androidx.compose.ui.window.Dialog(onDismissRequest = { showAdrenoWarningDialog = false }) {
-            GamepadWindowHook()
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.75f))
-                    .padding(16.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                NuxCard(
-                    modifier = Modifier
-                        .width(420.dp)
-                        .wrapContentHeight(),
-                    backgroundColor = NuxColors.SurfaceElevated,
-                    borderColor = NuxColors.DarkGray.copy(alpha = 0.40f),
-                    cornerRadius = NuxSizes.CornerRadiusLarge,
-                    fillMaxHeight = false
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(18.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("⚠️", fontSize = 16.sp)
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(
-                                text = "PERINGATAN DRIVER ADRENO",
-                                color = NuxColors.AmberDark,
-                                fontWeight = FontWeight.Black,
-                                fontSize = 13.sp
-                            )
-                        }
-                        Text(
-                            text = "Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?",
-                            color = NuxColors.GrayNeutral,
-                            fontSize = 11.sp,
-                            lineHeight = 16.sp
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Box(modifier = Modifier.weight(1f)) {
-                                NuxButton(
-                                    onClick = {
-                                        zinkPreferSystemDriver = false
-                                        commitSettings()
-                                        showAdrenoWarningDialog = false
-                                    },
-                                    backgroundColor = NuxColors.SurfaceInput,
-                                    contentColor = NuxColors.DarkGray,
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text(
-                                        "BATAL",
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 12.sp
-                                    )
-                                }
-                            }
-                            Box(modifier = Modifier.weight(1f)) {
-                                NuxButton(
-                                    onClick = {
-                                        zinkPreferSystemDriver = true
-                                        commitSettings()
-                                        showAdrenoWarningDialog = false
-                                    },
-                                    backgroundColor = NuxColors.Amber,
-                                    contentColor = Color.Black,
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    Text(
-                                        "AKTIFKAN",
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 12.sp
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
+        AmberAlert(
+            onDismissRequest = { showAdrenoWarningDialog = false },
+            title = "Peringatan driver Adreno",
+            icon = "warning",
+            accent = Amber.Yellow,
+            actions = {
+                AmberButton(
+                    text = "Batal",
+                    onClick = {
+                        zinkPreferSystemDriver = false
+                        commitSettings()
+                        showAdrenoWarningDialog = false
+                    },
+                    style = AmberButtonStyle.Ghost
+                )
+                AmberButton(
+                    text = "Aktifkan",
+                    onClick = {
+                        zinkPreferSystemDriver = true
+                        commitSettings()
+                        showAdrenoWarningDialog = false
+                    },
+                    style = AmberButtonStyle.Primary
+                )
             }
+        ) {
+            Text(
+                text = "Launcher mendeteksi perangkatmu menggunakan GPU Adreno. Mengaktifkan opsi ini dapat menyebabkan perender Zink tidak berfungsi atau crash. Apakah Anda yakin ingin mengaktifkannya?",
+                color = Amber.TextDim,
+                fontSize = 14.sp,
+                lineHeight = 21.sp
+            )
         }
     }
 

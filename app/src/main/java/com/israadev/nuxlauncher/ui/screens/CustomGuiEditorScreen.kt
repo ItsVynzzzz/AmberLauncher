@@ -46,7 +46,11 @@ import com.israadev.nuxlauncher.core.controls.EditorGrid
 import com.israadev.nuxlauncher.core.controls.MacroScript
 import com.israadev.nuxlauncher.core.controls.models.ControlShowMode
 import com.israadev.nuxlauncher.core.controls.models.CustomControlButton
+import com.israadev.nuxlauncher.ui.components.AmberAlert
+import com.israadev.nuxlauncher.ui.components.AmberButton
+import com.israadev.nuxlauncher.ui.components.AmberButtonStyle
 import com.israadev.nuxlauncher.ui.components.NuxButton
+import com.israadev.nuxlauncher.ui.theme.Amber
 import com.israadev.nuxlauncher.ui.components.NuxCard
 import com.israadev.nuxlauncher.ui.dialogs.NuxKeyPickerDialog
 import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
@@ -630,50 +634,35 @@ fun CustomGuiEditorScreen(
 
     // Reset Confirmation Dialog
     if (showResetConfirmDialog) {
-        Dialog(onDismissRequest = { showResetConfirmDialog = false }) {
-            com.israadev.nuxlauncher.ui.components.GamepadWindowHook()
-            NuxCard(
-                modifier = Modifier.width(320.dp),
-                backgroundColor = Color(0xFF171717),
-                shadowOffset = 6.dp,
-                cornerRadius = 16.dp
-            ) {
-                Column(
-                    modifier = Modifier.padding(18.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text("Reset Layout GUI?", fontWeight = FontWeight.Black, fontSize = 16.sp, color = Color.White)
-                    Text("Semua posisi tombol dan kustomisasi akan dikembalikan ke tata letak awal standar AmberLauncher.", fontSize = 12.sp, color = Color(0xFFE9E4CC))
-
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        NuxButton(
-                            onClick = { showResetConfirmDialog = false },
-                            modifier = Modifier.weight(1f).height(44.dp),
-                            backgroundColor = Color(0xFF242424),
-                            contentColor = Color.White,
-                            shadowOffset = 2.dp
-                        ) {
-                            Text("BATAL", fontWeight = FontWeight.Black, fontSize = 11.sp, color = Color.White)
-                        }
-
-                        NuxButton(
-                            onClick = {
-                                buttonsList = ControlLayoutManager.getDefaultButtons()
-                                selectedButtonId = null
-                                showResetConfirmDialog = false
-                                Toast.makeText(context, "Layout direset ke standar", Toast.LENGTH_SHORT).show()
-                            },
-                            modifier = Modifier.weight(1f).height(44.dp),
-                            backgroundColor = Color(0xFFC62828),
-                            contentColor = Color.White,
-                            shadowOffset = 2.dp
-                        ) {
-                            Text("RESET", fontWeight = FontWeight.Black, fontSize = 11.sp, color = Color.White)
-                        }
-                    }
-                }
+        AmberAlert(
+            onDismissRequest = { showResetConfirmDialog = false },
+            title = "Reset Layout GUI?",
+            icon = "warning",
+            accent = Amber.Danger,
+            actions = {
+                AmberButton(
+                    text = "Batal",
+                    onClick = { showResetConfirmDialog = false },
+                    style = AmberButtonStyle.Ghost
+                )
+                AmberButton(
+                    text = "Reset",
+                    onClick = {
+                        buttonsList = ControlLayoutManager.getDefaultButtons()
+                        selectedButtonId = null
+                        showResetConfirmDialog = false
+                        Toast.makeText(context, "Layout direset ke standar", Toast.LENGTH_SHORT).show()
+                    },
+                    style = AmberButtonStyle.Danger
+                )
             }
+        ) {
+            Text(
+                text = "Semua posisi tombol dan kustomisasi akan dikembalikan ke tata letak awal standar AmberLauncher.",
+                color = Amber.TextDim,
+                fontSize = 14.sp,
+                lineHeight = 21.sp
+            )
         }
     }
 }

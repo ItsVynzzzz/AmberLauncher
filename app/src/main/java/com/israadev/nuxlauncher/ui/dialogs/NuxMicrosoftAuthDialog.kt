@@ -155,7 +155,8 @@ fun NuxMicrosoftAuthDialog(
             isCancelled = true
             onDismiss()
         },
-        modifier = Modifier.fillMaxWidth(0.9f)
+        modifier = Modifier.fillMaxWidth(0.9f),
+        scrollable = true
     ) {
         Column(
             modifier = Modifier

@@ -1,0 +1,25 @@
+# judul: Popup tidak lagi terpotong, kini bergaya Material 3
+[id]
+! Popup "Pembaruan tersedia" dan popup lain di tengah layar tidak lagi terpotong di layar pendek atau HP landscape. Judul dan tombol selalu terlihat, bagian isi di tengah bisa digulir.
+~ Popup pembaruan, hapus, konfirmasi, peringatan, kunci API, dan latar belakang kini memakai gaya Material 3 yang sama: tombol rata kanan, pindah ke baris berikutnya bila layar sempit.
+[en]
+! The "Update available" popup and other centered popups are no longer cut off on short screens or landscape phones. The title and buttons always stay visible, and the middle part scrolls.
+~ The update, delete, confirmation, warning, API key, and background popups now share one Material 3 style: right-aligned buttons that wrap to the next line on narrow screens.
+[es]
+! La ventana "Actualización disponible" y otras ventanas centradas ya no se cortan en pantallas bajas o móviles en horizontal. El título y los botones siempre se ven, y la parte central se desplaza.
+~ Las ventanas de actualización, eliminación, confirmación, advertencia, clave de API y fondo ahora comparten un mismo estilo Material 3: botones alineados a la derecha que pasan a la línea siguiente en pantallas estrechas.
+[fil]
+! Hindi na naputol ang popup na "May available na update" at iba pang popup sa gitna sa maiikling screen o sa phone na naka-landscape. Laging nakikita ang pamagat at mga button, at ang gitnang bahagi ay nai-scroll.
+~ Iisa na ang istilong Material 3 ng mga popup ng update, pagbura, kumpirmasyon, babala, API key, at background: nakahanay sa kanan ang mga button at lumilipat sa susunod na linya kapag makitid ang screen.
+[pt]
+! O pop-up "Atualização disponível" e outros pop-ups centralizados não são mais cortados em telas baixas ou celulares na horizontal. O título e os botões ficam sempre visíveis, e a parte do meio rola.
+~ Os pop-ups de atualização, exclusão, confirmação, aviso, chave de API e plano de fundo agora seguem o mesmo estilo Material 3: botões alinhados à direita que passam para a linha seguinte em telas estreitas.
+[th]
+! ป๊อปอัป "มีอัปเดตใหม่" และป๊อปอัปกลางหน้าจออื่น ๆ ไม่ถูกตัดอีกต่อไปบนหน้าจอเตี้ยหรือมือถือแนวนอน ชื่อเรื่องและปุ่มจะเห็นตลอด ส่วนเนื้อหากลางเลื่อนได้
+~ ป๊อปอัปอัปเดต ลบ ยืนยัน คำเตือน คีย์ API และพื้นหลังใช้สไตล์ Material 3 เดียวกัน ปุ่มชิดขวาและขึ้นบรรทัดใหม่เมื่อหน้าจอแคบ
+[vi]
+! Hộp thoại "Có bản cập nhật" và các hộp thoại giữa màn hình khác không còn bị cắt trên màn hình thấp hoặc điện thoại nằm ngang. Tiêu đề và nút luôn hiển thị, phần nội dung ở giữa có thể cuộn.
+~ Các hộp thoại cập nhật, xóa, xác nhận, cảnh báo, khóa API và hình nền nay dùng chung kiểu Material 3: nút căn phải và xuống dòng khi màn hình hẹp.
+[zh]
+! “有可用更新”弹窗和其他居中弹窗在矮屏或横屏手机上不再被截断。标题和按钮始终可见，中间内容可滚动。
+~ 更新、删除、确认、警告、API 密钥和背景弹窗现在统一为 Material 3 风格：按钮靠右对齐，屏幕较窄时自动换行。

@@ -1,10 +1,7 @@
 package com.israadev.nuxlauncher.ui.dialogs
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -12,7 +9,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,9 +48,6 @@ fun AmberWhatsNewPrompt(enabled: Boolean) {
         WhatsNewStore.markSeen(context)
         notes = null
     }
-    // Sisakan ruang untuk judul dan tombol; tidak kurang dari 120dp dan tidak lebih dari 360dp
-    val maxListHeight = (LocalConfiguration.current.screenHeightDp - 220).coerceIn(120, 360).dp
-
     AmberAlert(
         onDismissRequest = close,
         title = "Yang baru",
@@ -64,7 +57,6 @@ fun AmberWhatsNewPrompt(enabled: Boolean) {
             AmberButton(
                 text = "Tutup",
                 onClick = close,
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary
             )
         }
@@ -76,12 +68,7 @@ fun AmberWhatsNewPrompt(enabled: Boolean) {
                 fontSize = 14.sp
             )
         }
-        Column(
-            modifier = Modifier
-                .padding(top = 10.dp)
-                .heightIn(max = maxListHeight)
-                .verticalScroll(rememberScrollState())
-        ) {
+        Column(modifier = Modifier.padding(top = 10.dp)) {
             WhatsNewList(notes = shown)
         }
     }

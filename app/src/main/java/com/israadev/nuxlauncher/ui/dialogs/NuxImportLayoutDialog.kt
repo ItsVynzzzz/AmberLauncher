@@ -35,13 +35,11 @@ fun NuxImportLayoutDialog(
             AmberButton(
                 text = "Batal",
                 onClick = onDismiss,
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Ganti layout",
                 onClick = onConfirm,
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary,
                 icon = "download"
             )

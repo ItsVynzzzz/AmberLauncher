@@ -42,13 +42,11 @@ fun AmberErrorDialog(
                     copyToClipboard(context, detail)
                     Toast.makeText(context, "Detail disalin", Toast.LENGTH_SHORT).show()
                 },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = if (onRetry != null) "Coba lagi" else "Tutup",
                 onClick = { if (onRetry != null) onRetry() else onDismiss() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary
             )
         }

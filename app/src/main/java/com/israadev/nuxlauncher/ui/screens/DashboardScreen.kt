@@ -166,7 +166,11 @@ import com.israadev.nuxlauncher.ui.components.HomeEffectBackLayer
 import com.israadev.nuxlauncher.ui.components.HomeEffectFrontLayer
 import com.israadev.nuxlauncher.ui.components.normalizeHomeEffect
 import com.israadev.nuxlauncher.ui.components.NuxButton
+import com.israadev.nuxlauncher.ui.components.AmberAlert
+import com.israadev.nuxlauncher.ui.components.AmberButton
+import com.israadev.nuxlauncher.ui.components.AmberButtonStyle
 import com.israadev.nuxlauncher.ui.components.NuxDialog
+import com.israadev.nuxlauncher.ui.theme.Amber
 import com.israadev.nuxlauncher.ui.components.NUX_NAV_ITEMS
 import com.israadev.nuxlauncher.ui.components.rememberIsResumed
 import com.israadev.nuxlauncher.ui.components.rememberPowerSaveMode
@@ -1859,87 +1863,39 @@ private fun BackgroundDialog(
     onReset: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    NuxDialog(
+    AmberAlert(
         onDismissRequest = onDismiss,
-        modifier = Modifier.widthIn(max = 460.dp)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "LATAR BELAKANG",
-                    color = NuxColors.DarkGray,
-                    fontWeight = FontWeight.Black,
-                    fontSize = 17.sp,
-                    letterSpacing = 0.5.sp,
-                    modifier = Modifier.weight(1f)
-                )
-                PickerIconButton(
-                    icon = Icons.Default.Close,
-                    description = "Tutup",
-                    tint = NuxColors.DarkGray,
-                    onClick = onDismiss
-                )
-            }
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = "Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD 60 fps " +
-                    "(MP4 H.264, maksimal 200 MB), tapi memakai baterai lebih banyak. " +
-                    "Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.",
-                color = NuxColors.GrayNeutral,
-                fontSize = 12.sp,
-                lineHeight = 17.sp
+        title = "Latar belakang",
+        icon = "sliders",
+        accent = Amber.Yellow,
+        actions = {
+            AmberButton(
+                text = "Tutup",
+                onClick = onDismiss,
+                style = AmberButtonStyle.Ghost
             )
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            NuxButton(
-                onClick = onPick,
-                backgroundColor = NuxColors.Yellow,
-                contentColor = NuxColors.Ink,
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Image,
-                    contentDescription = null,
-                    modifier = Modifier.size(22.dp)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "PILIH FOTO / GIF / VIDEO",
-                    fontWeight = FontWeight.Black,
-                    fontSize = 15.sp,
-                    letterSpacing = 0.5.sp
-                )
-            }
-
             if (hasCustom) {
-                Spacer(modifier = Modifier.height(10.dp))
-                NuxButton(
+                AmberButton(
+                    text = "Kembali ke bawaan",
                     onClick = onReset,
-                    backgroundColor = NuxColors.SurfaceWhite,
-                    contentColor = NuxColors.DarkGray,
-                    modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
-                ) {
-                    Text(
-                        text = "KEMBALI KE BAWAAN",
-                        fontWeight = FontWeight.Black,
-                        fontSize = 14.sp,
-                        letterSpacing = 0.5.sp
-                    )
-                }
+                    style = AmberButtonStyle.Ghost
+                )
             }
+            AmberButton(
+                text = "Pilih foto / GIF / video",
+                onClick = onPick,
+                style = AmberButtonStyle.Primary
+            )
         }
+    ) {
+        Text(
+            text = "Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD 60 fps " +
+                "(MP4 H.264, maksimal 200 MB), tapi memakai baterai lebih banyak. " +
+                "Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.",
+            color = Amber.TextDim,
+            fontSize = 14.sp,
+            lineHeight = 21.sp
+        )
     }
 }
 

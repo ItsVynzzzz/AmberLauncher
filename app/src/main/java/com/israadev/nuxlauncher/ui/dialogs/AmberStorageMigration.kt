@@ -4,12 +4,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -18,7 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
@@ -58,9 +54,6 @@ fun AmberStorageMigration() {
 @Composable
 private fun OfferDialog(s: UiState.Offer) {
     val context = LocalContext.current
-    // Isinya panjang: bisa digulir, dan tingginya dibatasi supaya tombol tetap terlihat di layar landscape
-    val maxBody = maxOf(140f, LocalConfiguration.current.screenHeightDp * 0.5f).dp
-
     AmberAlert(
         onDismissRequest = { StorageMigrationRunner.decline(context) },
         title = "Pindahkan data game",
@@ -70,23 +63,17 @@ private fun OfferDialog(s: UiState.Offer) {
             AmberButton(
                 text = "Tetap",
                 onClick = { StorageMigrationRunner.decline(context) },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Pindahkan",
                 onClick = { StorageMigrationRunner.start(context) },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary,
                 enabled = s.sizeBytes != null
             )
         }
     ) {
-        Column(
-            modifier = Modifier
-                .heightIn(max = maxBody)
-                .verticalScroll(rememberScrollState())
-        ) {
+        Column {
             Text(
                 text = "Dunia, mod, instance, dan file game akan dipindahkan dari folder lama ke folder milik " +
                     "AmberLauncher sendiri di Android/data. Semuanya dipindahkan utuh, tidak perlu mengunduh ulang.",
@@ -200,7 +187,6 @@ private fun RunningDialog(s: UiState.Running) {
             AmberButton(
                 text = "Batal",
                 onClick = { StorageMigrationRunner.cancel() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Danger,
                 enabled = cancelable
             )
@@ -262,7 +248,6 @@ private fun DoneDialog(s: UiState.Done) {
             AmberButton(
                 text = "Selesai",
                 onClick = { StorageMigrationRunner.dismiss() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary
             )
         }
@@ -304,7 +289,6 @@ private fun CancelledDialog() {
             AmberButton(
                 text = "Tutup",
                 onClick = { StorageMigrationRunner.dismiss() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary
             )
         }
@@ -339,7 +323,6 @@ private fun FailedDialog(s: UiState.Failed) {
             AmberButton(
                 text = "Tutup",
                 onClick = { StorageMigrationRunner.dismiss() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
         }

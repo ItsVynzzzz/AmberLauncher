@@ -58,6 +58,7 @@ import com.israadev.nuxlauncher.core.mods.WorldInstaller
 import com.israadev.nuxlauncher.core.mods.WorldExporter
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.components.*
+import com.israadev.nuxlauncher.ui.theme.Amber
 import com.israadev.nuxlauncher.ui.theme.AmberUi
 import com.israadev.nuxlauncher.ui.theme.NuxColors
 import com.israadev.nuxlauncher.ui.theme.NuxSizes
@@ -1320,211 +1321,132 @@ fun ModsScreen(
     }
     // --- DIALOG HAPUS ---
     itemToDelete?.let { item ->
-        NuxDialog(
+        AmberAlert(
             onDismissRequest = { itemToDelete = null },
-            modifier = Modifier
-                .fillMaxWidth(0.6f)
-                .wrapContentHeight(),
-            compact = true
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .background(NuxColors.ErrorRed.copy(alpha = 0.18f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.WarningAmber,
-                        contentDescription = null,
-                        tint = NuxColors.ErrorRed,
-                        modifier = Modifier.size(20.dp)
-                    )
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                Text(
-                    text = if (activeType == "modpacks") "Hapus modpack?" else if (activeType == WorldInstaller.ITEM_TYPE) "Hapus world?" else "Hapus ${item.category}?",
-                    fontWeight = FontWeight.Black,
-                    fontSize = 16.sp,
-                    color = NuxColors.DarkGray
+            title = if (activeType == "modpacks") "Hapus modpack?" else if (activeType == WorldInstaller.ITEM_TYPE) "Hapus world?" else "Hapus ${item.category}?",
+            icon = "trash",
+            accent = Amber.Danger,
+            actions = {
+                AmberButton(
+                    text = "Batal",
+                    onClick = { itemToDelete = null },
+                    style = AmberButtonStyle.Ghost
                 )
-                Spacer(modifier = Modifier.height(6.dp))
-                Text(
-                    text = if (activeType == "modpacks") {
-                        "Yakin ingin menghapus modpack \"${item.name}\"? Semua mod yang terpasang dari modpack ini juga akan dihapus dari instance."
-                    } else if (activeType == WorldInstaller.ITEM_TYPE) {
-                        "Yakin ingin menghapus world \"${item.name}\"? Semua bangunan dan progres di dalamnya hilang permanen dan tidak bisa dikembalikan."
-                    } else {
-                        "Yakin ingin menghapus \"${item.name}\" dari instance ini?"
-                    },
-                    fontSize = 12.sp,
-                    lineHeight = 17.sp,
-                    color = NuxColors.GrayNeutral,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(14.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    NuxButton(
-                        onClick = { itemToDelete = null },
-                        backgroundColor = Color.Transparent,
-                        cornerRadius = 20.dp,
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("Batal", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                    }
-                    NuxButton(
-                        onClick = {
-                            if (selectedInstance != null) {
-                                scope.launch {
-                                    val targetWorld = if (activeType == "datapacks") selectedWorld else null
-                                    val deleted = NuxModManager.deleteItem(context, selectedInstance!!, activeType, item, targetWorld)
-                                    itemToDelete = null
-                                    reloadInstalled()
-                                    val toastMsg = if (activeType == "modpacks") {
-                                        "Modpack dan semua mod berhasil dihapus!"
-                                    } else if (activeType == WorldInstaller.ITEM_TYPE && !deleted) {
-                                        "Gagal menghapus world. Pastikan game sedang tidak berjalan."
-                                    } else {
-                                        "${item.name} berhasil dihapus!"
-                                    }
-                                    Toast.makeText(context, toastMsg, Toast.LENGTH_SHORT).show()
+                AmberButton(
+                    text = "Hapus",
+                    onClick = {
+                        if (selectedInstance != null) {
+                            scope.launch {
+                                val targetWorld = if (activeType == "datapacks") selectedWorld else null
+                                val deleted = NuxModManager.deleteItem(context, selectedInstance!!, activeType, item, targetWorld)
+                                itemToDelete = null
+                                reloadInstalled()
+                                val toastMsg = if (activeType == "modpacks") {
+                                    "Modpack dan semua mod berhasil dihapus!"
+                                } else if (activeType == WorldInstaller.ITEM_TYPE && !deleted) {
+                                    "Gagal menghapus world. Pastikan game sedang tidak berjalan."
+                                } else {
+                                    "${item.name} berhasil dihapus!"
                                 }
+                                Toast.makeText(context, toastMsg, Toast.LENGTH_SHORT).show()
                             }
-                        },
-                        backgroundColor = NuxColors.ErrorRed,
-                        contentColor = NuxColors.DarkGray,
-                        cornerRadius = 20.dp,
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("Hapus", fontWeight = FontWeight.Black, fontSize = 13.sp)
-                    }
-                }
+                        }
+                    },
+                    style = AmberButtonStyle.Danger
+                )
             }
+        ) {
+            Text(
+                text = if (activeType == "modpacks") {
+                    "Yakin ingin menghapus modpack \"${item.name}\"? Semua mod yang terpasang dari modpack ini juga akan dihapus dari instance."
+                } else if (activeType == WorldInstaller.ITEM_TYPE) {
+                    "Yakin ingin menghapus world \"${item.name}\"? Semua bangunan dan progres di dalamnya hilang permanen dan tidak bisa dikembalikan."
+                } else {
+                    "Yakin ingin menghapus \"${item.name}\" dari instance ini?"
+                },
+                color = Amber.TextDim,
+                fontSize = 14.sp,
+                lineHeight = 21.sp
+            )
         }
     }
 
     // --- PROGRES IMPOR MODPACK ---
     if (isImportingModpack) {
         val importingWorld = activeType == WorldInstaller.ITEM_TYPE
-        NuxDialog(
+        AmberAlert(
             onDismissRequest = { /* Tidak bisa ditutup saat sedang mengunduh */ },
-            modifier = Modifier
-                .fillMaxWidth(0.6f)
-                .wrapContentHeight(),
-            compact = true
+            title = if (importingWorld) "Mengimpor world" else "Mengimpor & memasang modpack",
+            icon = "download",
+            accent = Amber.Yellow
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(44.dp)
-                        .clip(CircleShape)
-                        .background(NuxColors.YellowPale)
-                        .border(NuxSizes.GlassBorder, NuxColors.Yellow.copy(alpha = 0.45f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    AmberSpinner(
-                        modifier = Modifier.size(22.dp),
-                        color = NuxColors.Yellow,
-                        strokeWidth = 2.5.dp
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
+            if (modpackImportName.isNotBlank()) {
                 Text(
-                    text = if (importingWorld) "Mengimpor world" else "Mengimpor & memasang modpack",
-                    fontWeight = FontWeight.Black,
-                    fontSize = 15.5.sp,
-                    color = NuxColors.DarkGray
-                )
-
-                if (modpackImportName.isNotBlank()) {
-                    Spacer(modifier = Modifier.height(3.dp))
-                    Text(
-                        text = modpackImportName,
-                        fontSize = 12.sp,
-                        color = NuxColors.Yellow,
-                        fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Text(
-                    text = if (modpackImportStatus.isNotBlank()) {
-                        modpackImportStatus
-                    } else if (importingWorld) {
-                        "Membaca arsip world..."
-                    } else {
-                        "Membaca daftar mod dan mengunduh file..."
-                    },
-                    fontSize = 12.sp,
-                    color = NuxColors.GrayNeutral,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                if (modpackImportTotal > 0) {
-                    val progressRatio = (modpackImportCurrent.toFloat() / modpackImportTotal.toFloat()).coerceIn(0f, 1f)
-                    LinearProgressIndicator(
-                        progress = { progressRatio },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(3.dp)),
-                        color = NuxColors.Yellow,
-                        trackColor = NuxColors.SurfaceElevated
-                    )
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Text(
-                        text = if (importingWorld) "$modpackImportCurrent / $modpackImportTotal file" else "$modpackImportCurrent / $modpackImportTotal file mod",
-                        fontSize = 11.sp,
-                        color = NuxColors.GrayNeutral
-                    )
-                } else {
-                    AmberWaitBar(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(3.dp)),
-                        color = NuxColors.Yellow,
-                        trackColor = NuxColors.SurfaceElevated
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(10.dp))
-
-                Text(
-                    text = if (importingWorld) {
-                        "Launcher sedang memeriksa dan mengekstrak world. Mohon tunggu."
-                    } else {
-                        "Launcher sedang membaca daftar mod dan mengunduh modpack. Mohon tunggu."
-                    },
-                    fontSize = 11.sp,
-                    lineHeight = 16.sp,
-                    color = NuxColors.GrayNeutral.copy(alpha = 0.75f),
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                    text = modpackImportName,
+                    fontSize = 13.sp,
+                    color = Amber.Yellow,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
+            Text(
+                text = if (modpackImportStatus.isNotBlank()) {
+                    modpackImportStatus
+                } else if (importingWorld) {
+                    "Membaca arsip world..."
+                } else {
+                    "Membaca daftar mod dan mengunduh file..."
+                },
+                fontSize = 13.sp,
+                lineHeight = 19.sp,
+                color = Amber.Text,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 6.dp)
+            )
+            if (modpackImportTotal > 0) {
+                val progressRatio = (modpackImportCurrent.toFloat() / modpackImportTotal.toFloat()).coerceIn(0f, 1f)
+                LinearProgressIndicator(
+                    progress = { progressRatio },
+                    modifier = Modifier
+                        .padding(top = 12.dp)
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(3.dp)),
+                    color = Amber.Yellow,
+                    trackColor = Color.White.copy(alpha = 0.12f)
+                )
+                Text(
+                    text = if (importingWorld) "$modpackImportCurrent / $modpackImportTotal file" else "$modpackImportCurrent / $modpackImportTotal file mod",
+                    fontSize = 12.sp,
+                    color = Amber.TextDim,
+                    modifier = Modifier.padding(top = 6.dp)
+                )
+            } else {
+                AmberWaitBar(
+                    modifier = Modifier
+                        .padding(top = 12.dp)
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(3.dp)),
+                    color = Amber.Yellow,
+                    trackColor = Color.White.copy(alpha = 0.12f)
+                )
+            }
+            Text(
+                text = if (importingWorld) {
+                    "Launcher sedang memeriksa dan mengekstrak world. Mohon tunggu."
+                } else {
+                    "Launcher sedang membaca daftar mod dan mengunduh modpack. Mohon tunggu."
+                },
+                fontSize = 12.sp,
+                lineHeight = 17.sp,
+                color = Amber.TextFaint,
+                modifier = Modifier.padding(top = 12.dp)
+            )
         }
     }
 
@@ -1837,76 +1759,53 @@ private fun CurseForgeKeyDialog(
     onSave: (String) -> Unit
 ) {
     var text by remember { mutableStateOf("") }
-    NuxDialog(
+    AmberAlert(
         onDismissRequest = onDismiss,
-        modifier = Modifier
-            .fillMaxWidth(0.7f)
-            .wrapContentHeight(),
-        compact = true
+        title = "Kunci API CurseForge",
+        icon = "gear",
+        accent = Amber.Yellow,
+        actions = {
+            AmberButton(
+                text = "Batal",
+                onClick = onDismiss,
+                style = AmberButtonStyle.Ghost
+            )
+            if (hasOwnKey) {
+                AmberButton(
+                    text = "Hapus",
+                    onClick = { onSave("") },
+                    style = AmberButtonStyle.Ghost
+                )
+            }
+            AmberButton(
+                text = "Simpan",
+                onClick = { if (text.isNotBlank()) onSave(text) },
+                style = AmberButtonStyle.Primary,
+                enabled = text.isNotBlank()
+            )
+        }
     ) {
-        Column(
+        Text(
+            text = if (hasOwnKey) {
+                "Kunci sudah tersimpan. Isi kunci baru untuk menggantinya, atau hapus kunci ini."
+            } else {
+                "CurseForge butuh kunci API. Tempel kunci dari email CurseForge. " +
+                    "Kunci hanya disimpan di HP ini dan hanya dikirim ke CurseForge."
+            },
+            color = Amber.TextDim,
+            fontSize = 14.sp,
+            lineHeight = 21.sp
+        )
+        OutlinedTextField(
+            value = text,
+            onValueChange = { text = it },
+            singleLine = true,
+            placeholder = { Text("Tempel kunci di sini") },
+            visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation(),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp)
-        ) {
-            Text(
-                text = "Kunci API CurseForge",
-                fontWeight = FontWeight.Black,
-                fontSize = 16.sp,
-                color = NuxColors.DarkGray
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = if (hasOwnKey) {
-                    "Kunci sudah tersimpan. Isi kunci baru untuk menggantinya, atau hapus kunci ini."
-                } else {
-                    "CurseForge butuh kunci API. Tempel kunci dari email CurseForge. " +
-                        "Kunci hanya disimpan di HP ini dan hanya dikirim ke CurseForge."
-                },
-                fontSize = 12.sp,
-                lineHeight = 17.sp,
-                color = NuxColors.GrayNeutral
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-            NuxTextField(
-                value = text,
-                onValueChange = { text = it },
-                placeholder = "Tempel kunci di sini",
-                visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation()
-            )
-            Spacer(modifier = Modifier.height(14.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                NuxButton(
-                    onClick = onDismiss,
-                    backgroundColor = Color.Transparent,
-                    cornerRadius = 20.dp,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Batal", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                }
-                if (hasOwnKey) {
-                    NuxButton(
-                        onClick = { onSave("") },
-                        backgroundColor = Color.Transparent,
-                        cornerRadius = 20.dp,
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text("Hapus", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                    }
-                }
-                NuxButton(
-                    onClick = { if (text.isNotBlank()) onSave(text) },
-                    enabled = text.isNotBlank(),
-                    cornerRadius = 20.dp,
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Simpan", fontWeight = FontWeight.Black, fontSize = 13.sp)
-                }
-            }
-        }
+                .padding(top = 12.dp)
+        )
     }
 }
 

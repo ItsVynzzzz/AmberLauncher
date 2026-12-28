@@ -35,13 +35,11 @@ fun NuxRendererWarningDialog(
             AmberButton(
                 text = "Batal",
                 onClick = onDismiss,
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Tetap jalankan",
                 onClick = onConfirm,
-                modifier = Modifier.weight(1.3f),
                 style = AmberButtonStyle.Primary
             )
         }

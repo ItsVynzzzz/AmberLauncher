@@ -7,11 +7,8 @@ import android.net.Uri
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -84,19 +81,16 @@ private fun AvailableDialog(info: AppUpdate) {
             AmberButton(
                 text = "Nanti",
                 onClick = { UpdateManager.dismissPrompt() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Lewati",
                 onClick = { UpdateManager.skipVersion(context) },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Unduh",
                 onClick = { UpdateManager.startDownload(context) },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary
             )
         }
@@ -132,12 +126,7 @@ private fun AvailableDialog(info: AppUpdate) {
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold
                 )
-                Column(
-                    modifier = Modifier
-                        .padding(top = 6.dp)
-                        .heightIn(max = 160.dp)
-                        .verticalScroll(rememberScrollState())
-                ) {
+                Column(modifier = Modifier.padding(top = 6.dp)) {
                     if (whatsNew != null) {
                         WhatsNewList(notes = whatsNew)
                     } else {
@@ -168,13 +157,11 @@ private fun DownloadingDialog(s: UpdateState.Downloading) {
             AmberButton(
                 text = "Sembunyikan",
                 onClick = { UpdateManager.dismissPrompt() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Batal",
                 onClick = { UpdateManager.cancelDownload() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Danger
             )
         }
@@ -240,13 +227,11 @@ private fun ReadyDialog(s: UpdateState.ReadyToInstall) {
             AmberButton(
                 text = "Nanti",
                 onClick = { UpdateManager.dismissPrompt() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Pasang",
                 onClick = { UpdateManager.install(context) },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary
             )
         }
@@ -287,13 +272,11 @@ private fun PermissionDialog() {
             AmberButton(
                 text = "Nanti",
                 onClick = { UpdateManager.dismissPrompt() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Buka pengaturan",
                 onClick = { UpdateManager.openInstallPermissionSettings(context) },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary
             )
         }
@@ -325,7 +308,6 @@ private fun InstallingDialog(update: AppUpdate) {
             AmberButton(
                 text = "Tutup",
                 onClick = { UpdateManager.dismissPrompt() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
         }
@@ -367,19 +349,16 @@ private fun FailedDialog(s: UpdateState.ActionFailed) {
             AmberButton(
                 text = "Tutup",
                 onClick = { UpdateManager.dismissPrompt() },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Buka GitHub",
                 onClick = { openUrl(context, UpdateManager.releasePageUrl()) },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Ghost
             )
             AmberButton(
                 text = "Coba lagi",
                 onClick = { UpdateManager.startDownload(context) },
-                modifier = Modifier.weight(1f),
                 style = AmberButtonStyle.Primary
             )
         }

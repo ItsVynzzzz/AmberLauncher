@@ -44,7 +44,6 @@ fun AmberStorageIntro(
                         visible = false
                         onFinished()
                     },
-                    modifier = Modifier.weight(1f),
                     style = AmberButtonStyle.Ghost
                 )
                 AmberButton(
@@ -53,7 +52,6 @@ fun AmberStorageIntro(
                         visible = false
                         onOpenSettings()
                     },
-                    modifier = Modifier.weight(1f),
                     style = AmberButtonStyle.Primary
                 )
             }

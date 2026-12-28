@@ -1,0 +1,936 @@
+diff --git a/app/src/main/assets/lang/en/panel-layout.tsv b/app/src/main/assets/lang/en/panel-layout.tsv
+new file mode 100644
+index 0000000..a3d2a75
+--- /dev/null
++++ b/app/src/main/assets/lang/en/panel-layout.tsv
+@@ -0,0 +1,9 @@
++# Atur tata letak Home Panel
++Atur tata letak Panel	Edit Panel layout
++Geser dan ubah ukuran karakter serta tombol di Home Panel. Bisa dikembalikan ke bawaan kapan saja.	Move and resize the character and buttons on the Panel home. You can restore the default at any time.
++Karakter	Character
++Geser untuk memindahkan	Drag to move
++Grid	Grid
++Miring	Tilted
++Lurus	Flat
++Yakin reset?	Confirm reset?
+diff --git a/app/src/main/assets/lang/es/panel-layout.tsv b/app/src/main/assets/lang/es/panel-layout.tsv
+new file mode 100644
+index 0000000..fb090c4
+--- /dev/null
++++ b/app/src/main/assets/lang/es/panel-layout.tsv
+@@ -0,0 +1,9 @@
++# Atur tata letak Home Panel
++Atur tata letak Panel	Organizar el inicio Panel
++Geser dan ubah ukuran karakter serta tombol di Home Panel. Bisa dikembalikan ke bawaan kapan saja.	Mueve y cambia el tamaño del personaje y los botones del inicio Panel. Puedes volver al diseño original cuando quieras.
++Karakter	Personaje
++Geser untuk memindahkan	Arrastra para mover
++Grid	Cuadrícula
++Miring	Inclinado
++Lurus	Recto
++Yakin reset?	¿Restablecer?
+diff --git a/app/src/main/assets/lang/fil/panel-layout.tsv b/app/src/main/assets/lang/fil/panel-layout.tsv
+new file mode 100644
+index 0000000..84f928b
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/panel-layout.tsv
+@@ -0,0 +1,9 @@
++# Atur tata letak Home Panel
++Atur tata letak Panel	Ayusin ang layout ng Panel
++Geser dan ubah ukuran karakter serta tombol di Home Panel. Bisa dikembalikan ke bawaan kapan saja.	Ilipat at baguhin ang laki ng character at mga button sa Panel home. Maibabalik ang default kahit kailan.
++Karakter	Character
++Geser untuk memindahkan	I-drag para ilipat
++Grid	Grid
++Miring	Nakatagilid
++Lurus	Tuwid
++Yakin reset?	I-reset talaga?
+diff --git a/app/src/main/assets/lang/pt/panel-layout.tsv b/app/src/main/assets/lang/pt/panel-layout.tsv
+new file mode 100644
+index 0000000..63a1df8
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/panel-layout.tsv
+@@ -0,0 +1,9 @@
++# Atur tata letak Home Panel
++Atur tata letak Panel	Organizar a Home Panel
++Geser dan ubah ukuran karakter serta tombol di Home Panel. Bisa dikembalikan ke bawaan kapan saja.	Mova e redimensione o personagem e os botões da Home Panel. Você pode voltar ao padrão quando quiser.
++Karakter	Personagem
++Geser untuk memindahkan	Arraste para mover
++Grid	Grade
++Miring	Inclinado
++Lurus	Reto
++Yakin reset?	Confirmar reset?
+diff --git a/app/src/main/assets/lang/th/panel-layout.tsv b/app/src/main/assets/lang/th/panel-layout.tsv
+new file mode 100644
+index 0000000..9356b71
+--- /dev/null
++++ b/app/src/main/assets/lang/th/panel-layout.tsv
+@@ -0,0 +1,9 @@
++# Atur tata letak Home Panel
++Atur tata letak Panel	จัดเลย์เอาต์ Panel
++Geser dan ubah ukuran karakter serta tombol di Home Panel. Bisa dikembalikan ke bawaan kapan saja.	ย้ายและปรับขนาดตัวละครกับปุ่มในหน้าหลัก Panel คืนค่าเริ่มต้นได้ทุกเมื่อ
++Karakter	ตัวละคร
++Geser untuk memindahkan	ลากเพื่อย้าย
++Grid	ตาราง
++Miring	เอียง
++Lurus	ตรง
++Yakin reset?	ยืนยันรีเซ็ต?
+diff --git a/app/src/main/assets/lang/vi/panel-layout.tsv b/app/src/main/assets/lang/vi/panel-layout.tsv
+new file mode 100644
+index 0000000..9b6659a
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/panel-layout.tsv
+@@ -0,0 +1,9 @@
++# Atur tata letak Home Panel
++Atur tata letak Panel	Sắp xếp bố cục Panel
++Geser dan ubah ukuran karakter serta tombol di Home Panel. Bisa dikembalikan ke bawaan kapan saja.	Di chuyển và đổi kích thước nhân vật và các nút ở màn hình Panel. Có thể khôi phục mặc định bất cứ lúc nào.
++Karakter	Nhân vật
++Geser untuk memindahkan	Kéo để di chuyển
++Grid	Lưới
++Miring	Nghiêng
++Lurus	Thẳng
++Yakin reset?	Xác nhận đặt lại?
+diff --git a/app/src/main/assets/lang/zh/panel-layout.tsv b/app/src/main/assets/lang/zh/panel-layout.tsv
+new file mode 100644
+index 0000000..41b7ca7
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/panel-layout.tsv
+@@ -0,0 +1,9 @@
++# Atur tata letak Home Panel
++Atur tata letak Panel	编辑 Panel 布局
++Geser dan ubah ukuran karakter serta tombol di Home Panel. Bisa dikembalikan ke bawaan kapan saja.	移动并缩放 Panel 主页上的角色和按钮，随时可以恢复默认。
++Karakter	角色
++Geser untuk memindahkan	拖动即可移动
++Grid	网格
++Miring	倾斜
++Lurus	平直
++Yakin reset?	确认重置？
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+index c189bd2..16607a9 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+@@ -2,6 +2,7 @@ package com.israadev.nuxlauncher.core.models
+ 
+ import com.israadev.nuxlauncher.core.desktop.DesktopIconPos
+ import com.israadev.nuxlauncher.core.desktop.DesktopWidgetItem
++import com.israadev.nuxlauncher.core.panel.PanelPlacement
+ import com.israadev.nuxlauncher.core.streamer.StreamerItem
+ 
+ /**
+@@ -209,6 +210,10 @@ data class LauncherSettings(
+     // Home gaya Panel: karakter skin di kiri, ubin menu miring di kanan. Pilihan ketiga di Pengaturan > Tampilan >
+     // Tampilan Home. Bawaan mati; desktopMode menang bila keduanya menyala.
+     val panelHome: Boolean = false,
++    // Tata letak Home Panel yang diatur pengguna (kosong = bawaan), kartu miring atau lurus, dan grid saat mengatur.
++    val panelLayout: List<PanelPlacement> = emptyList(),
++    val panelTilt: Boolean = true,
++    val panelGrid: Boolean = false,
+ 
+     // Tata letak Mode Desktop. Posisi ikon dan widget disimpan sebagai nomor kolom/baris (bukan piksel) supaya tetap
+     // pas di layar yang ukurannya lain. Kosong = ikon mengalir seperti bawaan dan tidak ada widget.
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/panel/PanelLayout.kt b/app/src/main/java/com/israadev/nuxlauncher/core/panel/PanelLayout.kt
+new file mode 100644
+index 0000000..2a97b6b
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/panel/PanelLayout.kt
+@@ -0,0 +1,109 @@
++package com.israadev.nuxlauncher.core.panel
++
++import kotlin.math.roundToInt
++
++/*
++ * Tata letak Home gaya Panel yang diatur pengguna. Murni hitungan (tanpa Android). Posisi disimpan sebagai bagian dari
++ * layar (0..1), bukan piksel, supaya tetap masuk akal di layar yang ukurannya lain. Elemen yang tidak pernah disentuh
++ * tidak disimpan sama sekali dan memakai tempat bawaannya.
++ */
++
++/** Penempatan satu elemen. [x]/[y] = pusat elemen sebagai bagian 0..1 dari layar; negatif = masih di tempat bawaan. */
++data class PanelPlacement(
++    val id: String = "",
++    val x: Float = -1f,
++    val y: Float = -1f,
++    val scale: Float = 1f
++)
++
++/** Elemen yang bisa dipindah. [keepInside] = seluruh kotaknya harus di dalam layar (false: cukup titik tengahnya). */
++enum class PanelItem(
++    val id: String,
++    val label: String,
++    val minScale: Float,
++    val maxScale: Float,
++    val keepInside: Boolean = true
++) {
++    CHARACTER("character", "Karakter", 0.5f, 1.8f, keepInside = false),
++    PLAY("play", "PLAY", 0.7f, 1.5f),
++    ACCOUNTS("accounts", "Akun", 0.7f, 1.6f),
++    MODS("mods", "Mod", 0.7f, 1.6f),
++    SWITCH("switch", "Ganti instance", 0.7f, 1.6f),
++    EDIT("edit", "Ubah", 0.7f, 1.6f)
++}
++
++/** Kotak di layar Home, satuan bebas (di aplikasi: dp). */
++data class PanelRect(val left: Float, val top: Float, val width: Float, val height: Float) {
++    val centerX get() = left + width / 2f
++    val centerY get() = top + height / 2f
++}
++
++object PanelLayout {
++    const val SCALE_STEP = 0.1f
++
++    fun placement(layout: List<PanelPlacement>, item: PanelItem): PanelPlacement =
++        layout.firstOrNull { it.id == item.id } ?: PanelPlacement(item.id)
++
++    fun scaleOf(layout: List<PanelPlacement>, item: PanelItem): Float {
++        val scale = placement(layout, item).scale
++        return if (scale.isNaN()) 1f else scale.coerceIn(item.minScale, item.maxScale)
++    }
++
++    fun isCustom(layout: List<PanelPlacement>, item: PanelItem): Boolean {
++        val p = placement(layout, item)
++        return (p.x >= 0f && p.y >= 0f) || scaleOf(layout, item) != 1f
++    }
++
++    /** Kotak elemen di layar. Tanpa pengaturan pengguna persis sama dengan [default]. */
++    fun resolve(
++        layout: List<PanelPlacement>,
++        item: PanelItem,
++        default: PanelRect,
++        screenWidth: Float,
++        screenHeight: Float
++    ): PanelRect {
++        if (!isCustom(layout, item)) return default
++        val p = placement(layout, item)
++        val scale = scaleOf(layout, item)
++        val width = default.width * scale
++        val height = default.height * scale
++        val moved = p.x >= 0f && p.y >= 0f
++        val centerX = inside(if (moved) p.x * screenWidth else default.centerX, width, screenWidth, item.keepInside)
++        val centerY = inside(if (moved) p.y * screenHeight else default.centerY, height, screenHeight, item.keepInside)
++        return PanelRect(centerX - width / 2f, centerY - height / 2f, width, height)
++    }
++
++    private fun inside(center: Float, size: Float, screen: Float, whole: Boolean): Float = when {
++        !whole -> center.coerceIn(0f, screen)
++        size >= screen -> screen / 2f
++        else -> center.coerceIn(size / 2f, screen - size / 2f)
++    }
++
++    /** Pindahkan pusat [item] ke ([centerX], [centerY]); [grid] > 0 = menempel ke garis berjarak sekian. */
++    fun move(
++        layout: List<PanelPlacement>,
++        item: PanelItem,
++        size: PanelRect,
++        centerX: Float,
++        centerY: Float,
++        screenWidth: Float,
++        screenHeight: Float,
++        grid: Float = 0f
++    ): List<PanelPlacement> {
++        if (screenWidth <= 0f || screenHeight <= 0f) return layout
++        fun snap(value: Float) = if (grid > 0f) (value / grid).roundToInt() * grid else value
++        val x = inside(snap(centerX), size.width, screenWidth, item.keepInside)
++        val y = inside(snap(centerY), size.height, screenHeight, item.keepInside)
++        return replace(layout, placement(layout, item).copy(x = x / screenWidth, y = y / screenHeight))
++    }
++
++    /** Perbesar atau perkecil [item] satu langkah ([steps] boleh negatif). */
++    fun resize(layout: List<PanelPlacement>, item: PanelItem, steps: Int): List<PanelPlacement> {
++        val tenths = (scaleOf(layout, item) / SCALE_STEP).roundToInt() + steps
++        val scale = (tenths / 10f).coerceIn(item.minScale, item.maxScale)
++        return replace(layout, placement(layout, item).copy(scale = scale))
++    }
++
++    private fun replace(layout: List<PanelPlacement>, next: PanelPlacement): List<PanelPlacement> =
++        layout.filter { it.id != next.id } + next
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
+index bf4aa88..6842b4e 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
+@@ -204,6 +204,9 @@ fun DashboardScreen() {
+     // (dari Home = Home, dari layar kelola konten = layar kelola konten).
+     var modsInitialType by remember { mutableStateOf("mods") }
+     var modsBackTab by remember { mutableStateOf("home") }
++    // Home Panel sedang diatur tata letaknya (dibuka dari Pengaturan > Tampilan); batal bila pindah ke layar lain.
++    var editPanelLayout by remember { mutableStateOf(false) }
++    LaunchedEffect(currentTab) { if (currentTab != "home") editPanelLayout = false }
+ 
+     // Tombol Back sistem, gestur Back, dan tombol B gamepad: dari layar mana pun kembali ke layar asalnya
+     // (sama dengan panah kembali di tiap layar), bukan menutup launcher. Di Home Back tetap keluar seperti biasa.
+@@ -661,6 +664,8 @@ fun DashboardScreen() {
+                                 },
+                                 startInset = leftInset,
+                                 endInset = rightInset,
++                                editing = editPanelLayout,
++                                onEditingDone = { editPanelLayout = false },
+                                 modifier = Modifier.fillMaxSize()
+                             )
+                         } else {
+@@ -767,6 +772,10 @@ fun DashboardScreen() {
+                                 onOpenMods = openMods,
+                                 onOpenAccounts = { currentTab = "accounts" },
+                                 onOpenGuiEditor = { currentTab = "gui_editor" },
++                                onEditPanelLayout = {
++                                    editPanelLayout = true
++                                    currentTab = "home"
++                                },
+                                 onChangeBackground = { showBgDialog = true },
+                                 modifier = Modifier.fillMaxSize()
+                             )
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelEditor.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelEditor.kt
+new file mode 100644
+index 0000000..de8e84d
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelEditor.kt
+@@ -0,0 +1,197 @@
++package com.israadev.nuxlauncher.ui.screens
++
++import androidx.compose.foundation.Canvas
++import androidx.compose.foundation.background
++import androidx.compose.foundation.border
++import androidx.compose.foundation.gestures.detectDragGestures
++import androidx.compose.foundation.gestures.detectTapGestures
++import androidx.compose.foundation.horizontalScroll
++import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.Row
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.height
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.layout.widthIn
++import androidx.compose.foundation.rememberScrollState
++import androidx.compose.foundation.shape.CircleShape
++import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.key
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberUpdatedState
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Alignment
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.draw.clip
++import androidx.compose.ui.geometry.Offset
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.input.pointer.pointerInput
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import com.israadev.nuxlauncher.core.panel.PanelItem
++import com.israadev.nuxlauncher.core.panel.PanelRect
++import com.israadev.nuxlauncher.ui.components.clickable
++import com.israadev.nuxlauncher.ui.i18n.Text
++import com.israadev.nuxlauncher.ui.theme.AmberUi
++import com.israadev.nuxlauncher.ui.theme.NuxColors
++
++/** Elemen yang bisa dipegang di mode atur tata letak, beserta kotaknya sekarang (dp). */
++internal class PanelHandle(val item: PanelItem, val rect: PanelRect)
++
++/**
++ * Lapisan mode "Atur tata letak" di atas Home Panel: menahan semua sentuhan (tombol di bawahnya tidak ikut terpencet),
++ * memberi bingkai yang bisa digeser pada tiap elemen, dan bilah kecil untuk ukuran, grid, miring, reset, dan selesai.
++ */
++@Composable
++internal fun PanelEditor(
++    handles: List<PanelHandle>,
++    selected: PanelItem?,
++    onSelect: (PanelItem?) -> Unit,
++    scalePercent: Int?,
++    tilt: Boolean,
++    grid: Boolean,
++    screenHeight: Float,
++    onMove: (item: PanelItem, size: PanelRect, centerX: Float, centerY: Float) -> Unit,
++    onMoveEnd: () -> Unit,
++    onResize: (steps: Int) -> Unit,
++    onToggleTilt: () -> Unit,
++    onToggleGrid: () -> Unit,
++    onReset: () -> Unit,
++    onDone: () -> Unit
++) {
++    Box(
++        modifier = Modifier
++            .fillMaxSize()
++            .background(NuxColors.Ink.copy(alpha = 0.30f))
++            .pointerInput(Unit) { detectTapGestures { onSelect(null) } }
++    ) {
++        if (grid) {
++            Canvas(modifier = Modifier.fillMaxSize()) {
++                val step = PANEL_GRID_DP.dp.toPx()
++                val line = Color.White.copy(alpha = 0.10f)
++                var x = step
++                while (x < size.width) {
++                    drawLine(line, Offset(x, 0f), Offset(x, size.height))
++                    x += step
++                }
++                var y = step
++                while (y < size.height) {
++                    drawLine(line, Offset(0f, y), Offset(size.width, y))
++                    y += step
++                }
++            }
++        }
++
++        for (handle in handles) {
++            key(handle.item) {
++                val rect by rememberUpdatedState(handle.rect)
++                val move by rememberUpdatedState(onMove)
++                val moveEnd by rememberUpdatedState(onMoveEnd)
++                val select by rememberUpdatedState(onSelect)
++                // Posisi jari tanpa tempelan grid, supaya geseran kecil tidak hilang dibulatkan
++                val drag = remember { FloatArray(2) }
++                val active = selected == handle.item
++                val shape = RoundedCornerShape(14.dp)
++                Box(
++                    modifier = Modifier
++                        .panelPlace(handle.rect)
++                        .clip(shape)
++                        .background(Color.White.copy(alpha = if (active) 0.12f else 0f))
++                        .border(
++                            if (active) 2.5.dp else 1.dp,
++                            if (active) AmberUi.AccentSoft else Color.White.copy(alpha = 0.55f),
++                            shape
++                        )
++                        .pointerInput(Unit) { detectTapGestures { select(handle.item) } }
++                        .pointerInput(Unit) {
++                            detectDragGestures(
++                                onDragStart = {
++                                    select(handle.item)
++                                    drag[0] = rect.centerX
++                                    drag[1] = rect.centerY
++                                },
++                                onDragEnd = { moveEnd() },
++                                onDragCancel = { moveEnd() }
++                            ) { change, amount ->
++                                change.consume()
++                                drag[0] += amount.x.toDp().value
++                                drag[1] += amount.y.toDp().value
++                                move(handle.item, rect, drag[0], drag[1])
++                            }
++                        }
++                )
++            }
++        }
++
++        // Bilah pindah ke bawah bila elemen terpilih ada di atas, supaya tidak menutupi yang sedang diatur
++        var barAtBottom by remember { mutableStateOf(false) }
++        handles.firstOrNull { it.item == selected }?.let {
++            if (it.rect.centerY < screenHeight * 0.42f) barAtBottom = true
++            else if (it.rect.centerY > screenHeight * 0.58f) barAtBottom = false
++        }
++        var confirmReset by remember(selected) { mutableStateOf(false) }
++        Row(
++            modifier = Modifier
++                .align(if (barAtBottom) Alignment.BottomCenter else Alignment.TopCenter)
++                .padding(horizontal = 12.dp, vertical = 10.dp)
++                .height(48.dp)
++                .clip(CircleShape)
++                .background(NuxColors.Ink.copy(alpha = 0.92f))
++                .border(1.dp, Color.White.copy(alpha = 0.22f), CircleShape)
++                // Sentuhan di bilah tidak diteruskan ke lapisan di bawahnya
++                .pointerInput(Unit) { detectTapGestures { } }
++                .horizontalScroll(rememberScrollState())
++                .padding(horizontal = 8.dp),
++            horizontalArrangement = Arrangement.spacedBy(6.dp),
++            verticalAlignment = Alignment.CenterVertically
++        ) {
++            Text(
++                text = selected?.label ?: "Geser untuk memindahkan",
++                color = AmberUi.Text,
++                fontSize = 13.sp,
++                fontWeight = FontWeight.SemiBold,
++                maxLines = 1,
++                modifier = Modifier.padding(horizontal = 8.dp).widthIn(max = 180.dp)
++            )
++            if (scalePercent != null) {
++                BarButton("−", onClick = { onResize(-1) })
++                Text(text = "$scalePercent%", color = AmberUi.Text, fontSize = 13.sp, maxLines = 1)
++                BarButton("+", onClick = { onResize(1) })
++            }
++            BarButton("Grid", on = grid, onClick = onToggleGrid)
++            BarButton(if (tilt) "Miring" else "Lurus", on = tilt, onClick = onToggleTilt)
++            // Dua ketukan, supaya susunan yang sudah dibuat tidak hilang karena salah pencet
++            BarButton(if (confirmReset) "Yakin reset?" else "Reset") {
++                if (confirmReset) onReset()
++                confirmReset = !confirmReset
++            }
++            BarButton("Selesai", on = true, onClick = onDone)
++        }
++    }
++}
++
++@Composable
++private fun BarButton(label: String, on: Boolean = false, onClick: () -> Unit) {
++    Box(
++        modifier = Modifier
++            .height(34.dp)
++            .widthIn(min = 34.dp)
++            .clip(CircleShape)
++            .background(if (on) AmberUi.Accent else Color.White.copy(alpha = 0.10f))
++            .clickable { onClick() }
++            .padding(horizontal = 12.dp),
++        contentAlignment = Alignment.Center
++    ) {
++        Text(
++            text = label,
++            color = Color.White,
++            fontSize = 13.sp,
++            fontWeight = FontWeight.SemiBold,
++            maxLines = 1
++        )
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
+index 8df441c..48c59f1 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
+@@ -6,7 +6,7 @@ import androidx.compose.foundation.background
+ import androidx.compose.animation.core.animateDpAsState
+ import androidx.compose.foundation.border
+ import androidx.compose.foundation.interaction.collectIsPressedAsState
+-import androidx.compose.foundation.layout.wrapContentHeight
++import androidx.compose.foundation.layout.wrapContentSize
+ import androidx.compose.foundation.shape.CircleShape
+ import com.israadev.nuxlauncher.ui.components.snowCap
+ import com.israadev.nuxlauncher.ui.theme.AmberGlassKind
+@@ -15,6 +15,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
+ import androidx.compose.foundation.layout.Arrangement
+ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.BoxWithConstraints
++import androidx.compose.foundation.layout.RowScope
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.fillMaxHeight
+@@ -39,6 +40,8 @@ import androidx.compose.material.icons.outlined.SwapHoriz
+ import androidx.compose.material.icons.outlined.Tune
+ import androidx.compose.material3.Icon
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.CompositionLocalProvider
++import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.collectAsState
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableStateOf
+@@ -58,6 +61,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
+ import androidx.compose.ui.input.pointer.pointerInput
+ import androidx.compose.ui.layout.onGloballyPositioned
+ import androidx.compose.ui.layout.positionInRoot
++import androidx.compose.ui.platform.LocalDensity
++import androidx.compose.ui.unit.Density
+ import androidx.compose.ui.platform.LocalContext
+ import androidx.compose.ui.text.font.FontWeight
+ import androidx.compose.ui.text.style.TextOverflow
+@@ -69,6 +74,10 @@ import com.israadev.nuxlauncher.core.forge.ForgeFlavor
+ import com.israadev.nuxlauncher.core.launch.GameLauncher
+ import com.israadev.nuxlauncher.core.models.Instance
+ import com.israadev.nuxlauncher.core.models.UserAccount
++import com.israadev.nuxlauncher.core.panel.PanelItem
++import com.israadev.nuxlauncher.core.panel.PanelLayout
++import com.israadev.nuxlauncher.core.panel.PanelRect
++import com.israadev.nuxlauncher.core.settings.SettingsManager
+ import com.israadev.nuxlauncher.ui.components.HomeInfo
+ import com.israadev.nuxlauncher.ui.components.amberEnter
+ import com.israadev.nuxlauncher.ui.components.amberPress
+@@ -78,11 +87,13 @@ import com.israadev.nuxlauncher.ui.i18n.Tr
+ import com.israadev.nuxlauncher.ui.theme.AmberUi
+ import com.israadev.nuxlauncher.ui.theme.NuxColors
+ import androidx.compose.foundation.clickable as scrimClickable
++import kotlin.math.roundToInt
+ 
+ /*
+  * Home gaya Panel: karakter (skin akun aktif) besar di kiri, kartu menu kaca Amber yang miring berperspektif dan
+  * berjarak di kanan. Sisanya (Pengaturan, Tentang, status, akun) kecil di sudut supaya wallpaper tetap lega.
+  * Tombolnya hanya yang sudah ada di Home Default. Satu-satunya yang bergerak sendiri adalah karakternya ([LivingSkin]).
++ * Karakter dan kartu menu bisa dipindah dan diubah ukurannya ([PanelEditor]); tanpa diubah, susunannya sama persis.
+  */
+ 
+ private val CardShape = RoundedCornerShape(22.dp)
+@@ -94,6 +105,9 @@ private const val PANEL_TILT_DEG = -11f
+ /** Tinggi tumpukan kartu (PLAY 106 + jarak 14 + ubin 70 + jarak 14 + strip 46). */
+ private const val CLUSTER_HEIGHT_DP = 250
+ 
++/** Jarak garis grid saat mengatur tata letak. */
++internal const val PANEL_GRID_DP = 16f
++
+ @Composable
+ internal fun PanelHome(
+     instance: Instance?,
+@@ -110,6 +124,8 @@ internal fun PanelHome(
+     onNavigate: (String) -> Unit,
+     startInset: Dp,
+     endInset: Dp,
++    editing: Boolean,
++    onEditingDone: () -> Unit,
+     modifier: Modifier = Modifier
+ ) {
+     val context = LocalContext.current
+@@ -126,6 +142,23 @@ internal fun PanelHome(
+     val finger = remember { mutableStateOf<Offset?>(null) }
+     var panelOrigin by remember { mutableStateOf(Offset.Zero) }
+ 
++    val settings by SettingsManager.settings.collectAsState()
++    val tilt = settings.panelTilt
++    val grid = settings.panelGrid
++    // Salinan kerja: berubah terus selama digeser, baru disimpan saat jari diangkat
++    var layout by remember { mutableStateOf(settings.panelLayout) }
++    LaunchedEffect(settings.panelLayout) { layout = settings.panelLayout }
++    var selected by remember { mutableStateOf<PanelItem?>(null) }
++    fun saveLayout() {
++        SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(panelLayout = layout))
++    }
++    fun finishEditing() {
++        saveLayout()
++        selected = null
++        onEditingDone()
++    }
++    BackHandler(enabled = editing) { finishEditing() }
++
+     BoxWithConstraints(
+         modifier = modifier
+             .onGloballyPositioned { panelOrigin = it.positionInRoot() }
+@@ -159,24 +192,132 @@ internal fun PanelHome(
+                 )
+         )
+ 
+-        // Karakter hidup, berdiri utuh; pengaturan ukuran figur Home (50-130%) memperbesar atau mengecilkannya.
+-        // Ketuk, geser untuk memutar, dan kepalanya mengikuti jari.
+-        if (showSkin && account != null) {
+-            val figureHeight = (maxHeight - 64.dp) * (0.5f + 0.5f * skinScale)
+-            val figureTop = maxOf(8.dp, maxHeight - 24.dp - figureHeight)
++        // Tempat bawaan tiap elemen (dalam dp), sama dengan susunan sebelum bisa diatur
++        val screenWidth = maxWidth.value
++        val screenHeight = maxHeight.value
++        val cluster = clusterWidth.value
++        val clusterRight = screenWidth - endInset.value - 20f
++        val clusterLeft = clusterRight - cluster * fit
++        val clusterTop = screenHeight / 2f + 8f - CLUSTER_HEIGHT_DP / 2f * fit
++        fun inCluster(x: Float, y: Float, width: Float, height: Float) =
++            PanelRect(clusterLeft + x * fit, clusterTop + y * fit, width * fit, height * fit)
++        val accountsWidth = (cluster - 14f) / 2.35f
++        val switchWidth = (cluster * 0.86f - 8f) * 1.3f / 2.3f
++        val playDefault = inCluster(0f, 0f, cluster, 106f)
++        val accountsDefault = inCluster(0f, 120f, accountsWidth, 70f)
++        val modsDefault = inCluster(accountsWidth + 14f, 120f, cluster - 14f - accountsWidth, 70f)
++        val stripDefault = inCluster(cluster * 0.14f, 204f, cluster * 0.86f, 46f)
++        val switchDefault = inCluster(cluster * 0.14f, 204f, switchWidth, 46f)
++        val editDefault = inCluster(cluster * 0.14f + switchWidth + 8f, 204f, cluster * 0.86f - 8f - switchWidth, 46f)
++
++        // Karakter: ukuran figur Home (50-130%) tetap berlaku, lalu dikali ukuran dari mode atur tata letak
++        val figureHeight = (screenHeight - 64f) * (0.5f + 0.5f * skinScale)
++        val figureWidth = minOf(stageWidth.value, figureHeight * 0.6f)
++        val characterDefault = PanelRect(
++            left = startInset.value + (stageWidth.value - figureWidth) / 2f,
++            top = maxOf(8f, screenHeight - 24f - figureHeight),
++            width = figureWidth,
++            height = figureHeight
++        )
++
++        fun rectOf(item: PanelItem, default: PanelRect) =
++            PanelLayout.resolve(layout, item, default, screenWidth, screenHeight)
++
++        val showCharacter = showSkin && account != null
++        val characterRect = rectOf(PanelItem.CHARACTER, characterDefault)
++        val playRect = rectOf(PanelItem.PLAY, playDefault)
++        val accountsRect = rectOf(PanelItem.ACCOUNTS, accountsDefault)
++        val modsRect = rectOf(PanelItem.MODS, modsDefault)
++        val switchRect = rectOf(PanelItem.SWITCH, switchDefault)
++        val editRect = rectOf(PanelItem.EDIT, editDefault)
++        // Ganti instance dan Ubah menyatu dalam satu pil selama keduanya masih di tempat bawaan
++        val joinedStrip = !editing &&
++            !PanelLayout.isCustom(layout, PanelItem.SWITCH) && !PanelLayout.isCustom(layout, PanelItem.EDIT)
++
++        // Karakter hidup: ketuk, geser untuk memutar, dan kepalanya mengikuti jari
++        if (showCharacter && account != null) {
+             LivingSkin(
+                 account = account,
+                 finger = finger,
+                 cheering = launching,
+                 instanceKey = instance?.id,
++                modifier = Modifier.panelPlace(characterRect)
++            )
++        }
++
++        // Kartu menu. Semua miring mengelilingi titik yang sama, jadi di tempat bawaan terlihat sebagai satu bidang,
++        // dan bentuknya tidak berubah walau dipindah.
++        val pivotX = clusterRight
++        val pivotY = clusterTop + CLUSTER_HEIGHT_DP * 0.15f * fit
++
++        @Composable
++        fun Card(item: PanelItem?, rect: PanelRect, default: PanelRect, content: @Composable () -> Unit) {
++            val contentScale = fit * if (item == null) 1f else PanelLayout.scaleOf(layout, item)
++            val base = LocalDensity.current
++            Box(
+                 modifier = Modifier
+-                    .align(Alignment.TopStart)
+-                    .padding(start = startInset, top = figureTop)
+-                    .width(stageWidth)
+-                    .wrapContentHeight(align = Alignment.Top, unbounded = true)
+-                    .height(figureHeight)
++                    .panelPlace(rect)
++                    .amberEnter(delayMs = 60, riseDp = 14.dp)
++                    .graphicsLayer {
++                        if (tilt) {
++                            rotationY = PANEL_TILT_DEG
++                            cameraDistance = 10f * density * contentScale
++                            transformOrigin = TransformOrigin(
++                                (pivotX - default.left) / default.width,
++                                (pivotY - default.top) / default.height
++                            )
++                        }
++                    }
++            ) {
++                // Ukuran diubah lewat kerapatan layar, jadi teks dan kaca tetap tajam dan area sentuh ikut membesar
++                CompositionLocalProvider(
++                    LocalDensity provides Density(base.density * contentScale, base.fontScale),
++                    content = content
++                )
++            }
++        }
++
++        Card(PanelItem.PLAY, playRect, playDefault) {
++            PlayCard(
++                instance = instance,
++                isReady = isReady,
++                launching = launching,
++                onClick = if (instance != null) onPlay else onCreateInstance,
++                modifier = Modifier.fillMaxSize()
+             )
+         }
++        Card(PanelItem.ACCOUNTS, accountsRect, accountsDefault) {
++            GlassTile("Akun", Icons.Outlined.Person, Modifier.fillMaxSize()) { onNavigate("accounts") }
++        }
++        Card(PanelItem.MODS, modsRect, modsDefault) {
++            GlassTile("Mod", Icons.Outlined.FileDownload, Modifier.fillMaxSize()) { onNavigate("mods") }
++        }
++        if (joinedStrip) {
++            Card(null, stripDefault, stripDefault) {
++                StripPill(enabled = instance != null) {
++                    StripItem(
++                        "Ganti instance", Icons.Outlined.SwapHoriz, instance != null,
++                        Modifier.weight(1.3f), onPickInstance
++                    )
++                    Box(modifier = Modifier.width(1.dp).height(22.dp).background(Color.White.copy(alpha = 0.25f)))
++                    StripItem("Ubah", Icons.Outlined.Edit, instance != null, Modifier.weight(1f), onEditInstance)
++                }
++            }
++        } else {
++            Card(PanelItem.SWITCH, switchRect, switchDefault) {
++                StripPill(enabled = instance != null) {
++                    StripItem(
++                        "Ganti instance", Icons.Outlined.SwapHoriz, instance != null,
++                        Modifier.weight(1f), onPickInstance
++                    )
++                }
++            }
++            Card(PanelItem.EDIT, editRect, editDefault) {
++                StripPill(enabled = instance != null) {
++                    StripItem("Ubah", Icons.Outlined.Edit, instance != null, Modifier.weight(1f), onEditInstance)
++                }
++            }
++        }
+ 
+         // Kiri atas: Pengaturan dan Tentang
+         Row(
+@@ -273,66 +414,6 @@ internal fun PanelHome(
+             }
+         }
+ 
+-        // Kanan: kartu miring yang berjarak
+-        Column(
+-            modifier = Modifier
+-                .align(Alignment.CenterEnd)
+-                .padding(end = endInset + 20.dp)
+-                .offset(y = 8.dp)
+-                .width(clusterWidth)
+-                .graphicsLayer {
+-                    scaleX = fit
+-                    scaleY = fit
+-                    transformOrigin = TransformOrigin(1f, 0.5f)
+-                }
+-                .amberEnter(delayMs = 60, riseDp = 14.dp)
+-                .graphicsLayer {
+-                    rotationY = PANEL_TILT_DEG
+-                    cameraDistance = 10f * density
+-                    transformOrigin = TransformOrigin(1f, 0.15f)
+-                },
+-            verticalArrangement = Arrangement.spacedBy(14.dp)
+-        ) {
+-            PlayCard(
+-                instance = instance,
+-                isReady = isReady,
+-                launching = launching,
+-                onClick = if (instance != null) onPlay else onCreateInstance,
+-                modifier = Modifier.fillMaxWidth()
+-            )
+-
+-            Row(
+-                modifier = Modifier.fillMaxWidth().height(70.dp),
+-                horizontalArrangement = Arrangement.spacedBy(14.dp)
+-            ) {
+-                GlassTile("Akun", Icons.Outlined.Person, Modifier.weight(1f).fillMaxHeight()) {
+-                    onNavigate("accounts")
+-                }
+-                GlassTile("Mod", Icons.Outlined.FileDownload, Modifier.weight(1.35f).fillMaxHeight()) {
+-                    onNavigate("mods")
+-                }
+-            }
+-
+-            // Sengaja lebih pendek dan rata kanan, supaya tumpukannya tidak terasa satu kotak penuh
+-            Row(
+-                modifier = Modifier
+-                    .align(Alignment.End)
+-                    .fillMaxWidth(0.86f)
+-                    .height(46.dp)
+-                    .alpha(if (instance != null) 1f else 0.55f)
+-                    .clip(CircleShape)
+-                    .amberGlass(CircleShape, AmberGlassKind.Home),
+-                verticalAlignment = Alignment.CenterVertically
+-            ) {
+-                StripItem(
+-                    "Ganti instance", Icons.Outlined.SwapHoriz, instance != null,
+-                    Modifier.weight(1.3f), onPickInstance
+-                )
+-                Box(modifier = Modifier.width(1.dp).height(22.dp).background(Color.White.copy(alpha = 0.25f)))
+-                StripItem("Ubah", Icons.Outlined.Edit, instance != null, Modifier.weight(1f), onEditInstance)
+-            }
+-        }
+-
+         if (accountMenuOpen) {
+             Box(
+                 modifier = Modifier
+@@ -360,6 +441,51 @@ internal fun PanelHome(
+                     .width(280.dp)
+             )
+         }
++
++        if (editing) {
++            // Karakter paling bawah, supaya tombol yang menimpanya tetap bisa dipegang
++            val handles = buildList {
++                if (showCharacter) add(PanelHandle(PanelItem.CHARACTER, characterRect))
++                add(PanelHandle(PanelItem.PLAY, playRect))
++                add(PanelHandle(PanelItem.ACCOUNTS, accountsRect))
++                add(PanelHandle(PanelItem.MODS, modsRect))
++                add(PanelHandle(PanelItem.SWITCH, switchRect))
++                add(PanelHandle(PanelItem.EDIT, editRect))
++            }
++            PanelEditor(
++                handles = handles,
++                selected = selected,
++                onSelect = { selected = it },
++                scalePercent = selected?.let { (PanelLayout.scaleOf(layout, it) * 100f).roundToInt() },
++                tilt = tilt,
++                grid = grid,
++                screenHeight = screenHeight,
++                onMove = { item, size, x, y ->
++                    layout = PanelLayout.move(
++                        layout, item, size, x, y, screenWidth, screenHeight, if (grid) PANEL_GRID_DP else 0f
++                    )
++                },
++                onMoveEnd = { saveLayout() },
++                onResize = { steps ->
++                    selected?.let {
++                        layout = PanelLayout.resize(layout, it, steps)
++                        saveLayout()
++                    }
++                },
++                onToggleTilt = {
++                    SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(panelTilt = !tilt))
++                },
++                onToggleGrid = {
++                    SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(panelGrid = !grid))
++                },
++                onReset = {
++                    layout = emptyList()
++                    selected = null
++                    saveLayout()
++                },
++                onDone = { finishEditing() }
++            )
++        }
+     }
+ 
+     if (showAddAccount) {
+@@ -377,6 +503,25 @@ internal fun PanelHome(
+     }
+ }
+ 
++/** Letakkan elemen di [rect] (dp, dari kiri atas Home), boleh lebih besar dari ruang yang tersisa. */
++internal fun Modifier.panelPlace(rect: PanelRect): Modifier = this
++    .offset(x = rect.left.dp, y = rect.top.dp)
++    .wrapContentSize(Alignment.TopStart, unbounded = true)
++    .size(width = rect.width.dp, height = rect.height.dp)
++
++@Composable
++private fun StripPill(enabled: Boolean, content: @Composable RowScope.() -> Unit) {
++    Row(
++        modifier = Modifier
++            .fillMaxSize()
++            .alpha(if (enabled) 1f else 0.55f)
++            .clip(CircleShape)
++            .amberGlass(CircleShape, AmberGlassKind.Home),
++        verticalAlignment = Alignment.CenterVertically,
++        content = content
++    )
++}
++
+ @Composable
+ private fun RoundButton(icon: ImageVector, description: String, onClick: () -> Unit) {
+     Box(
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index a7dd8f1..f014572 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+@@ -95,6 +95,8 @@ fun SettingsScreen(
+     onOpenMods: () -> Unit = {},
+     onOpenAccounts: () -> Unit = {},
+     onOpenGuiEditor: () -> Unit = {},
++    // Membuka Home dalam mode atur tata letak (hanya untuk tampilan Home "Panel").
++    onEditPanelLayout: () -> Unit = {},
+     onChangeBackground: () -> Unit = {},
+     // Dipakai jendela Pengaturan di Mode Desktop: tanpa baris navigasi layar penuh (jendelanya punya bilah judul
+     // sendiri) dan sedikit lebih rapat. Isi dan perilaku pengaturannya persis sama.
+@@ -1441,6 +1443,15 @@ fun SettingsScreen(
+                                         commitSettings()
+                                     }
+                                 )
++                                if (panelOn && !desktopOn) {
++                                    SettingDivider()
++                                    SettingActionRow(
++                                        title = "Atur tata letak Panel",
++                                        desc = "Geser dan ubah ukuran karakter serta tombol di Home Panel. Bisa dikembalikan ke bawaan kapan saja.",
++                                        actionLabel = "Atur",
++                                        onClick = onEditPanelLayout
++                                    )
++                                }
+                             }
+ 
+                             // Hanya ada di build yang membawa SDK Discord (dibangun dari workflow resmi dengan SDK_TOKEN).
+diff --git a/changelog/entries/20261229-tata-letak-panel.txt b/changelog/entries/20261229-tata-letak-panel.txt
+new file mode 100644
+index 0000000..51b8fa7
+--- /dev/null
++++ b/changelog/entries/20261229-tata-letak-panel.txt
+@@ -0,0 +1,25 @@
++# judul: Atur tata letak Home Panel
++[id]
+++ Tata letak Home Panel bisa diatur sendiri: geser dan ubah ukuran karakter serta tombolnya. Buka Pengaturan > Tampilan.
+++ Kartu menu Panel bisa dibuat miring atau lurus.
++[en]
+++ Customize the Panel home layout: move and resize the character and buttons. Open Settings > Display.
+++ Panel menu cards can be tilted or flat.
++[es]
+++ Organiza el inicio Panel: mueve y cambia el tamaño del personaje y los botones. Ve a Ajustes.
+++ Las tarjetas pueden ir inclinadas o rectas.
++[fil]
+++ Puwede nang ayusin ang Panel home: ilipat at baguhin ang laki ng character at mga button. Nasa Settings.
+++ Puwedeng nakatagilid o tuwid ang mga card.
++[pt]
+++ Personalize a Home Panel: mova e redimensione o personagem e os botões. Abra as Configurações.
+++ Os cartões podem ficar inclinados ou retos.
++[th]
+++ จัดหน้าหลัก Panel เองได้: ย้ายและปรับขนาดตัวละครกับปุ่ม เปิดที่การตั้งค่า
+++ การ์ดเมนูเลือกให้เอียงหรือตรงได้
++[vi]
+++ Tự sắp xếp màn hình Panel: di chuyển và đổi cỡ nhân vật và các nút. Mở trong Cài đặt.
+++ Thẻ menu có thể nghiêng hoặc thẳng.
++[zh]
+++ 可自定义 Panel 主页布局：移动和缩放角色与按钮，在设置中打开。
+++ 菜单卡片可选择倾斜或平直。
+# FIN part=1/1 files=14

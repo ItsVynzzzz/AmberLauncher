@@ -2,6 +2,7 @@ package com.israadev.nuxlauncher.core.models
 
 import com.israadev.nuxlauncher.core.desktop.DesktopIconPos
 import com.israadev.nuxlauncher.core.desktop.DesktopWidgetItem
+import com.israadev.nuxlauncher.core.panel.PanelPlacement
 import com.israadev.nuxlauncher.core.streamer.StreamerItem
 
 /**
@@ -209,6 +210,10 @@ data class LauncherSettings(
     // Home gaya Panel: karakter skin di kiri, ubin menu miring di kanan. Pilihan ketiga di Pengaturan > Tampilan >
     // Tampilan Home. Bawaan mati; desktopMode menang bila keduanya menyala.
     val panelHome: Boolean = false,
+    // Tata letak Home Panel yang diatur pengguna (kosong = bawaan), kartu miring atau lurus, dan grid saat mengatur.
+    val panelLayout: List<PanelPlacement> = emptyList(),
+    val panelTilt: Boolean = true,
+    val panelGrid: Boolean = false,
 
     // Tata letak Mode Desktop. Posisi ikon dan widget disimpan sebagai nomor kolom/baris (bukan piksel) supaya tetap
     // pas di layar yang ukurannya lain. Kosong = ikon mengalir seperti bawaan dan tidak ada widget.

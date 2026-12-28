@@ -6,7 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import com.israadev.nuxlauncher.ui.components.snowCap
 import com.israadev.nuxlauncher.ui.theme.AmberGlassKind
@@ -15,6 +15,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -39,6 +40,8 @@ import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -58,6 +61,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,6 +74,10 @@ import com.israadev.nuxlauncher.core.forge.ForgeFlavor
 import com.israadev.nuxlauncher.core.launch.GameLauncher
 import com.israadev.nuxlauncher.core.models.Instance
 import com.israadev.nuxlauncher.core.models.UserAccount
+import com.israadev.nuxlauncher.core.panel.PanelItem
+import com.israadev.nuxlauncher.core.panel.PanelLayout
+import com.israadev.nuxlauncher.core.panel.PanelRect
+import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.components.HomeInfo
 import com.israadev.nuxlauncher.ui.components.amberEnter
 import com.israadev.nuxlauncher.ui.components.amberPress
@@ -78,11 +87,13 @@ import com.israadev.nuxlauncher.ui.i18n.Tr
 import com.israadev.nuxlauncher.ui.theme.AmberUi
 import com.israadev.nuxlauncher.ui.theme.NuxColors
 import androidx.compose.foundation.clickable as scrimClickable
+import kotlin.math.roundToInt
 
 /*
  * Home gaya Panel: karakter (skin akun aktif) besar di kiri, kartu menu kaca Amber yang miring berperspektif dan
  * berjarak di kanan. Sisanya (Pengaturan, Tentang, status, akun) kecil di sudut supaya wallpaper tetap lega.
  * Tombolnya hanya yang sudah ada di Home Default. Satu-satunya yang bergerak sendiri adalah karakternya ([LivingSkin]).
+ * Karakter dan kartu menu bisa dipindah dan diubah ukurannya ([PanelEditor]); tanpa diubah, susunannya sama persis.
  */
 
 private val CardShape = RoundedCornerShape(22.dp)
@@ -93,6 +104,9 @@ private const val PANEL_TILT_DEG = -11f
 
 /** Tinggi tumpukan kartu (PLAY 106 + jarak 14 + ubin 70 + jarak 14 + strip 46). */
 private const val CLUSTER_HEIGHT_DP = 250
+
+/** Jarak garis grid saat mengatur tata letak. */
+internal const val PANEL_GRID_DP = 16f
 
 @Composable
 internal fun PanelHome(
@@ -110,6 +124,8 @@ internal fun PanelHome(
     onNavigate: (String) -> Unit,
     startInset: Dp,
     endInset: Dp,
+    editing: Boolean,
+    onEditingDone: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -125,6 +141,23 @@ internal fun PanelHome(
     // Posisi jari di mana pun di layar, supaya kepala karakter mengikutinya. Hanya mengamati: sentuhan tidak dimakan.
     val finger = remember { mutableStateOf<Offset?>(null) }
     var panelOrigin by remember { mutableStateOf(Offset.Zero) }
+
+    val settings by SettingsManager.settings.collectAsState()
+    val tilt = settings.panelTilt
+    val grid = settings.panelGrid
+    // Salinan kerja: berubah terus selama digeser, baru disimpan saat jari diangkat
+    var layout by remember { mutableStateOf(settings.panelLayout) }
+    LaunchedEffect(settings.panelLayout) { layout = settings.panelLayout }
+    var selected by remember { mutableStateOf<PanelItem?>(null) }
+    fun saveLayout() {
+        SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(panelLayout = layout))
+    }
+    fun finishEditing() {
+        saveLayout()
+        selected = null
+        onEditingDone()
+    }
+    BackHandler(enabled = editing) { finishEditing() }
 
     BoxWithConstraints(
         modifier = modifier
@@ -159,23 +192,131 @@ internal fun PanelHome(
                 )
         )
 
-        // Karakter hidup, berdiri utuh; pengaturan ukuran figur Home (50-130%) memperbesar atau mengecilkannya.
-        // Ketuk, geser untuk memutar, dan kepalanya mengikuti jari.
-        if (showSkin && account != null) {
-            val figureHeight = (maxHeight - 64.dp) * (0.5f + 0.5f * skinScale)
-            val figureTop = maxOf(8.dp, maxHeight - 24.dp - figureHeight)
+        // Tempat bawaan tiap elemen (dalam dp), sama dengan susunan sebelum bisa diatur
+        val screenWidth = maxWidth.value
+        val screenHeight = maxHeight.value
+        val cluster = clusterWidth.value
+        val clusterRight = screenWidth - endInset.value - 20f
+        val clusterLeft = clusterRight - cluster * fit
+        val clusterTop = screenHeight / 2f + 8f - CLUSTER_HEIGHT_DP / 2f * fit
+        fun inCluster(x: Float, y: Float, width: Float, height: Float) =
+            PanelRect(clusterLeft + x * fit, clusterTop + y * fit, width * fit, height * fit)
+        val accountsWidth = (cluster - 14f) / 2.35f
+        val switchWidth = (cluster * 0.86f - 8f) * 1.3f / 2.3f
+        val playDefault = inCluster(0f, 0f, cluster, 106f)
+        val accountsDefault = inCluster(0f, 120f, accountsWidth, 70f)
+        val modsDefault = inCluster(accountsWidth + 14f, 120f, cluster - 14f - accountsWidth, 70f)
+        val stripDefault = inCluster(cluster * 0.14f, 204f, cluster * 0.86f, 46f)
+        val switchDefault = inCluster(cluster * 0.14f, 204f, switchWidth, 46f)
+        val editDefault = inCluster(cluster * 0.14f + switchWidth + 8f, 204f, cluster * 0.86f - 8f - switchWidth, 46f)
+
+        // Karakter: ukuran figur Home (50-130%) tetap berlaku, lalu dikali ukuran dari mode atur tata letak
+        val figureHeight = (screenHeight - 64f) * (0.5f + 0.5f * skinScale)
+        val figureWidth = minOf(stageWidth.value, figureHeight * 0.6f)
+        val characterDefault = PanelRect(
+            left = startInset.value + (stageWidth.value - figureWidth) / 2f,
+            top = maxOf(8f, screenHeight - 24f - figureHeight),
+            width = figureWidth,
+            height = figureHeight
+        )
+
+        fun rectOf(item: PanelItem, default: PanelRect) =
+            PanelLayout.resolve(layout, item, default, screenWidth, screenHeight)
+
+        val showCharacter = showSkin && account != null
+        val characterRect = rectOf(PanelItem.CHARACTER, characterDefault)
+        val playRect = rectOf(PanelItem.PLAY, playDefault)
+        val accountsRect = rectOf(PanelItem.ACCOUNTS, accountsDefault)
+        val modsRect = rectOf(PanelItem.MODS, modsDefault)
+        val switchRect = rectOf(PanelItem.SWITCH, switchDefault)
+        val editRect = rectOf(PanelItem.EDIT, editDefault)
+        // Ganti instance dan Ubah menyatu dalam satu pil selama keduanya masih di tempat bawaan
+        val joinedStrip = !editing &&
+            !PanelLayout.isCustom(layout, PanelItem.SWITCH) && !PanelLayout.isCustom(layout, PanelItem.EDIT)
+
+        // Karakter hidup: ketuk, geser untuk memutar, dan kepalanya mengikuti jari
+        if (showCharacter && account != null) {
             LivingSkin(
                 account = account,
                 finger = finger,
                 cheering = launching,
                 instanceKey = instance?.id,
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(start = startInset, top = figureTop)
-                    .width(stageWidth)
-                    .wrapContentHeight(align = Alignment.Top, unbounded = true)
-                    .height(figureHeight)
+                modifier = Modifier.panelPlace(characterRect)
             )
+        }
+
+        // Kartu menu. Semua miring mengelilingi titik yang sama, jadi di tempat bawaan terlihat sebagai satu bidang,
+        // dan bentuknya tidak berubah walau dipindah.
+        val pivotX = clusterRight
+        val pivotY = clusterTop + CLUSTER_HEIGHT_DP * 0.15f * fit
+
+        @Composable
+        fun Card(item: PanelItem?, rect: PanelRect, default: PanelRect, content: @Composable () -> Unit) {
+            val contentScale = fit * if (item == null) 1f else PanelLayout.scaleOf(layout, item)
+            val base = LocalDensity.current
+            Box(
+                modifier = Modifier
+                    .panelPlace(rect)
+                    .amberEnter(delayMs = 60, riseDp = 14.dp)
+                    .graphicsLayer {
+                        if (tilt) {
+                            rotationY = PANEL_TILT_DEG
+                            cameraDistance = 10f * density * contentScale
+                            transformOrigin = TransformOrigin(
+                                (pivotX - default.left) / default.width,
+                                (pivotY - default.top) / default.height
+                            )
+                        }
+                    }
+            ) {
+                // Ukuran diubah lewat kerapatan layar, jadi teks dan kaca tetap tajam dan area sentuh ikut membesar
+                CompositionLocalProvider(
+                    LocalDensity provides Density(base.density * contentScale, base.fontScale),
+                    content = content
+                )
+            }
+        }
+
+        Card(PanelItem.PLAY, playRect, playDefault) {
+            PlayCard(
+                instance = instance,
+                isReady = isReady,
+                launching = launching,
+                onClick = if (instance != null) onPlay else onCreateInstance,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+        Card(PanelItem.ACCOUNTS, accountsRect, accountsDefault) {
+            GlassTile("Akun", Icons.Outlined.Person, Modifier.fillMaxSize()) { onNavigate("accounts") }
+        }
+        Card(PanelItem.MODS, modsRect, modsDefault) {
+            GlassTile("Mod", Icons.Outlined.FileDownload, Modifier.fillMaxSize()) { onNavigate("mods") }
+        }
+        if (joinedStrip) {
+            Card(null, stripDefault, stripDefault) {
+                StripPill(enabled = instance != null) {
+                    StripItem(
+                        "Ganti instance", Icons.Outlined.SwapHoriz, instance != null,
+                        Modifier.weight(1.3f), onPickInstance
+                    )
+                    Box(modifier = Modifier.width(1.dp).height(22.dp).background(Color.White.copy(alpha = 0.25f)))
+                    StripItem("Ubah", Icons.Outlined.Edit, instance != null, Modifier.weight(1f), onEditInstance)
+                }
+            }
+        } else {
+            Card(PanelItem.SWITCH, switchRect, switchDefault) {
+                StripPill(enabled = instance != null) {
+                    StripItem(
+                        "Ganti instance", Icons.Outlined.SwapHoriz, instance != null,
+                        Modifier.weight(1f), onPickInstance
+                    )
+                }
+            }
+            Card(PanelItem.EDIT, editRect, editDefault) {
+                StripPill(enabled = instance != null) {
+                    StripItem("Ubah", Icons.Outlined.Edit, instance != null, Modifier.weight(1f), onEditInstance)
+                }
+            }
         }
 
         // Kiri atas: Pengaturan dan Tentang
@@ -273,66 +414,6 @@ internal fun PanelHome(
             }
         }
 
-        // Kanan: kartu miring yang berjarak
-        Column(
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .padding(end = endInset + 20.dp)
-                .offset(y = 8.dp)
-                .width(clusterWidth)
-                .graphicsLayer {
-                    scaleX = fit
-                    scaleY = fit
-                    transformOrigin = TransformOrigin(1f, 0.5f)
-                }
-                .amberEnter(delayMs = 60, riseDp = 14.dp)
-                .graphicsLayer {
-                    rotationY = PANEL_TILT_DEG
-                    cameraDistance = 10f * density
-                    transformOrigin = TransformOrigin(1f, 0.15f)
-                },
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            PlayCard(
-                instance = instance,
-                isReady = isReady,
-                launching = launching,
-                onClick = if (instance != null) onPlay else onCreateInstance,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth().height(70.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                GlassTile("Akun", Icons.Outlined.Person, Modifier.weight(1f).fillMaxHeight()) {
-                    onNavigate("accounts")
-                }
-                GlassTile("Mod", Icons.Outlined.FileDownload, Modifier.weight(1.35f).fillMaxHeight()) {
-                    onNavigate("mods")
-                }
-            }
-
-            // Sengaja lebih pendek dan rata kanan, supaya tumpukannya tidak terasa satu kotak penuh
-            Row(
-                modifier = Modifier
-                    .align(Alignment.End)
-                    .fillMaxWidth(0.86f)
-                    .height(46.dp)
-                    .alpha(if (instance != null) 1f else 0.55f)
-                    .clip(CircleShape)
-                    .amberGlass(CircleShape, AmberGlassKind.Home),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                StripItem(
-                    "Ganti instance", Icons.Outlined.SwapHoriz, instance != null,
-                    Modifier.weight(1.3f), onPickInstance
-                )
-                Box(modifier = Modifier.width(1.dp).height(22.dp).background(Color.White.copy(alpha = 0.25f)))
-                StripItem("Ubah", Icons.Outlined.Edit, instance != null, Modifier.weight(1f), onEditInstance)
-            }
-        }
-
         if (accountMenuOpen) {
             Box(
                 modifier = Modifier
@@ -360,6 +441,51 @@ internal fun PanelHome(
                     .width(280.dp)
             )
         }
+
+        if (editing) {
+            // Karakter paling bawah, supaya tombol yang menimpanya tetap bisa dipegang
+            val handles = buildList {
+                if (showCharacter) add(PanelHandle(PanelItem.CHARACTER, characterRect))
+                add(PanelHandle(PanelItem.PLAY, playRect))
+                add(PanelHandle(PanelItem.ACCOUNTS, accountsRect))
+                add(PanelHandle(PanelItem.MODS, modsRect))
+                add(PanelHandle(PanelItem.SWITCH, switchRect))
+                add(PanelHandle(PanelItem.EDIT, editRect))
+            }
+            PanelEditor(
+                handles = handles,
+                selected = selected,
+                onSelect = { selected = it },
+                scalePercent = selected?.let { (PanelLayout.scaleOf(layout, it) * 100f).roundToInt() },
+                tilt = tilt,
+                grid = grid,
+                screenHeight = screenHeight,
+                onMove = { item, size, x, y ->
+                    layout = PanelLayout.move(
+                        layout, item, size, x, y, screenWidth, screenHeight, if (grid) PANEL_GRID_DP else 0f
+                    )
+                },
+                onMoveEnd = { saveLayout() },
+                onResize = { steps ->
+                    selected?.let {
+                        layout = PanelLayout.resize(layout, it, steps)
+                        saveLayout()
+                    }
+                },
+                onToggleTilt = {
+                    SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(panelTilt = !tilt))
+                },
+                onToggleGrid = {
+                    SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(panelGrid = !grid))
+                },
+                onReset = {
+                    layout = emptyList()
+                    selected = null
+                    saveLayout()
+                },
+                onDone = { finishEditing() }
+            )
+        }
     }
 
     if (showAddAccount) {
@@ -375,6 +501,25 @@ internal fun PanelHome(
     accountToDelete?.let { target ->
         DeleteAccountDialog(target = target, onDismiss = { accountToDelete = null })
     }
+}
+
+/** Letakkan elemen di [rect] (dp, dari kiri atas Home), boleh lebih besar dari ruang yang tersisa. */
+internal fun Modifier.panelPlace(rect: PanelRect): Modifier = this
+    .offset(x = rect.left.dp, y = rect.top.dp)
+    .wrapContentSize(Alignment.TopStart, unbounded = true)
+    .size(width = rect.width.dp, height = rect.height.dp)
+
+@Composable
+private fun StripPill(enabled: Boolean, content: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxSize()
+            .alpha(if (enabled) 1f else 0.55f)
+            .clip(CircleShape)
+            .amberGlass(CircleShape, AmberGlassKind.Home),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content
+    )
 }
 
 @Composable

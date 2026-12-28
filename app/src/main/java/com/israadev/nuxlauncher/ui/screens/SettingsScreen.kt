@@ -95,6 +95,8 @@ fun SettingsScreen(
     onOpenMods: () -> Unit = {},
     onOpenAccounts: () -> Unit = {},
     onOpenGuiEditor: () -> Unit = {},
+    // Membuka Home dalam mode atur tata letak (hanya untuk tampilan Home "Panel").
+    onEditPanelLayout: () -> Unit = {},
     onChangeBackground: () -> Unit = {},
     // Dipakai jendela Pengaturan di Mode Desktop: tanpa baris navigasi layar penuh (jendelanya punya bilah judul
     // sendiri) dan sedikit lebih rapat. Isi dan perilaku pengaturannya persis sama.
@@ -1441,6 +1443,15 @@ fun SettingsScreen(
                                         commitSettings()
                                     }
                                 )
+                                if (panelOn && !desktopOn) {
+                                    SettingDivider()
+                                    SettingActionRow(
+                                        title = "Atur tata letak Panel",
+                                        desc = "Geser dan ubah ukuran karakter serta tombol di Home Panel. Bisa dikembalikan ke bawaan kapan saja.",
+                                        actionLabel = "Atur",
+                                        onClick = onEditPanelLayout
+                                    )
+                                }
                             }
 
                             // Hanya ada di build yang membawa SDK Discord (dibangun dari workflow resmi dengan SDK_TOKEN).

@@ -1,0 +1,25 @@
+# judul: Atur tata letak Home Panel
+[id]
++ Tata letak Home Panel bisa diatur sendiri: geser dan ubah ukuran karakter serta tombolnya. Buka Pengaturan > Tampilan.
++ Kartu menu Panel bisa dibuat miring atau lurus.
+[en]
++ Customize the Panel home layout: move and resize the character and buttons. Open Settings > Display.
++ Panel menu cards can be tilted or flat.
+[es]
++ Organiza el inicio Panel: mueve y cambia el tamaño del personaje y los botones. Ve a Ajustes.
++ Las tarjetas pueden ir inclinadas o rectas.
+[fil]
++ Puwede nang ayusin ang Panel home: ilipat at baguhin ang laki ng character at mga button. Nasa Settings.
++ Puwedeng nakatagilid o tuwid ang mga card.
+[pt]
++ Personalize a Home Panel: mova e redimensione o personagem e os botões. Abra as Configurações.
++ Os cartões podem ficar inclinados ou retos.
+[th]
++ จัดหน้าหลัก Panel เองได้: ย้ายและปรับขนาดตัวละครกับปุ่ม เปิดที่การตั้งค่า
++ การ์ดเมนูเลือกให้เอียงหรือตรงได้
+[vi]
++ Tự sắp xếp màn hình Panel: di chuyển và đổi cỡ nhân vật và các nút. Mở trong Cài đặt.
++ Thẻ menu có thể nghiêng hoặc thẳng.
+[zh]
++ 可自定义 Panel 主页布局：移动和缩放角色与按钮，在设置中打开。
++ 菜单卡片可选择倾斜或平直。

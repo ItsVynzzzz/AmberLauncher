@@ -204,6 +204,9 @@ fun DashboardScreen() {
     // (dari Home = Home, dari layar kelola konten = layar kelola konten).
     var modsInitialType by remember { mutableStateOf("mods") }
     var modsBackTab by remember { mutableStateOf("home") }
+    // Home Panel sedang diatur tata letaknya (dibuka dari Pengaturan > Tampilan); batal bila pindah ke layar lain.
+    var editPanelLayout by remember { mutableStateOf(false) }
+    LaunchedEffect(currentTab) { if (currentTab != "home") editPanelLayout = false }
 
     // Tombol Back sistem, gestur Back, dan tombol B gamepad: dari layar mana pun kembali ke layar asalnya
     // (sama dengan panah kembali di tiap layar), bukan menutup launcher. Di Home Back tetap keluar seperti biasa.
@@ -661,6 +664,8 @@ fun DashboardScreen() {
                                 },
                                 startInset = leftInset,
                                 endInset = rightInset,
+                                editing = editPanelLayout,
+                                onEditingDone = { editPanelLayout = false },
                                 modifier = Modifier.fillMaxSize()
                             )
                         } else {
@@ -767,6 +772,10 @@ fun DashboardScreen() {
                                 onOpenMods = openMods,
                                 onOpenAccounts = { currentTab = "accounts" },
                                 onOpenGuiEditor = { currentTab = "gui_editor" },
+                                onEditPanelLayout = {
+                                    editPanelLayout = true
+                                    currentTab = "home"
+                                },
                                 onChangeBackground = { showBgDialog = true },
                                 modifier = Modifier.fillMaxSize()
                             )

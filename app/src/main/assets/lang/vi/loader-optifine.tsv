@@ -1,0 +1,38 @@
+# Ganti versi loader dan OptiFine di Ubah instance.
+Versi loader	Phiên bản loader
+TERPASANG	ĐÃ CÀI
+Perbarui ke versi terbaru	Cập nhật lên phiên bản mới nhất
+Sudah versi terbaru.	Đã là phiên bản mới nhất.
+Ganti versi {0}?	Đổi phiên bản {0}?
+Dari {0} ke {1}. Mod, world, dan pengaturan instance tidak diubah. Launcher akan mengunduh loader baru sekarang.	Từ {0} sang {1}. Mod, thế giới và cài đặt của instance không bị thay đổi. Launcher sẽ tải loader mới ngay bây giờ.
+Ganti & unduh	Đổi & tải xuống
+Daftar versi tidak bisa dimuat	Không thể tải danh sách phiên bản
+Memuat daftar versi...	Đang tải danh sách phiên bản...
+SEMUA VERSI	TẤT CẢ PHIÊN BẢN
+Direkomendasikan	Khuyên dùng
+Uji coba	Thử nghiệm
+Ganti versi loader	Đổi phiên bản loader
+Belum ada OptiFine di folder mods instance ini.	Chưa có OptiFine trong thư mục mods của instance này.
+Nonaktif	Đã tắt
+Hapus OptiFine	Gỡ OptiFine
+Hapus OptiFine dari instance ini?	Gỡ OptiFine khỏi instance này?
+Berkas OptiFine di folder mods dihapus. Mod, world, dan pengaturan lain tidak disentuh.	Tệp OptiFine trong thư mục mods sẽ bị xóa. Mod, thế giới và các cài đặt khác không bị đụng tới.
+OptiFine dihapus	Đã gỡ OptiFine
+Tidak ada OptiFine yang bisa dihapus	Không có OptiFine để gỡ
+OptiFine butuh Forge	OptiFine cần Forge
+Di launcher ini OptiFine dipasang sebagai mod, jadi hanya bisa dipakai di instance Forge (dan NeoForge untuk beberapa versi baru). Instance ini memakai {0}. Buat instance Forge dengan Minecraft {1} untuk memakai OptiFine. Di Fabric, Sodium dan Iris menggantikan OptiFine.	Trong launcher này OptiFine được cài dưới dạng mod, nên chỉ chạy trên instance Forge (và NeoForge ở một số phiên bản mới). Instance này dùng {0}. Hãy tạo instance Forge với Minecraft {1} để dùng OptiFine. Trên Fabric, Sodium và Iris thay thế OptiFine.
+Daftar OptiFine tidak bisa dimuat	Không thể tải danh sách OptiFine
+Memuat daftar OptiFine...	Đang tải danh sách OptiFine...
+Tidak ada rilis untuk versi ini	Không có bản phát hành cho phiên bản này
+OptiFine belum punya rilis untuk Minecraft {0}.	OptiFine chưa có bản phát hành cho Minecraft {0}.
+RILIS OPTIFINE	CÁC BẢN OPTIFINE
+Sembunyikan preview	Ẩn bản preview
+Tampilkan preview	Hiện bản preview
+Untuk versi ini hanya ada rilis preview.	Phiên bản này chỉ có bản preview.
+Diunduh dari BMCLAPI (cadangan: optifine.net). OptiFine milik pengembangnya; launcher tidak menyimpan berkasnya dan hanya mengunduh atas permintaanmu.	Tải từ BMCLAPI (dự phòng: optifine.net). OptiFine thuộc về nhà phát triển của nó; launcher không lưu tệp và chỉ tải khi bạn yêu cầu.
+Syarat: {0}	Yêu cầu: {0}
+Pasang ulang	Cài lại
+Rilis ini untuk {0}, sedangkan instance memakai {1}.	Bản này dành cho {0}, nhưng instance đang dùng {1}.
+Butuh {0} {1} atau lebih baru; instance memakai {2}. Ganti versi loader dulu.	Cần {0} {1} trở lên; instance đang dùng {2}. Hãy đổi phiên bản loader trước.
+OptiFine {0} terpasang di folder mods	Đã cài OptiFine {0} vào thư mục mods
+Gagal memasang OptiFine: {0}	Không thể cài OptiFine: {0}

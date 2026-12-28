@@ -37,7 +37,14 @@ object FabricService {
      * Mengambil daftar versi Fabric Loader untuk versi game Minecraft tertentu. Minecraft 1.13.2 ke bawah
      * dilayani Legacy Fabric (server berbeda, bentuk data sama).
      */
-    suspend fun getFabricLoaders(gameVersion: String): Result<List<String>> = withContext(Dispatchers.IO) {
+    suspend fun getFabricLoaders(gameVersion: String): Result<List<String>> =
+        getFabricLoaderEntries(gameVersion).map { entries -> entries.map { it.version } }
+
+    /** Satu versi Fabric Loader beserta penandanya: [stable] false = versi uji coba. */
+    data class FabricLoaderEntry(val version: String, val stable: Boolean)
+
+    /** Seperti [getFabricLoaders], tetapi membawa tanda stabil/uji coba; terbaru lebih dulu (urutan dari server). */
+    suspend fun getFabricLoaderEntries(gameVersion: String): Result<List<FabricLoaderEntry>> = withContext(Dispatchers.IO) {
         val urls = if (LegacyFabric.appliesTo(gameVersion)) {
             listOf(LegacyFabric.loadersUrl(gameVersion))
         } else {
@@ -60,9 +67,9 @@ object FabricService {
                 val json = response.body?.string() ?: continue
                 val type = object : TypeToken<List<FabricLoaderItem>>() {}.type
                 val items: List<FabricLoaderItem> = gson.fromJson(json, type)
-                val versions = items.map { it.loader.version }
-                if (versions.isNotEmpty()) {
-                    return@withContext Result.success(versions)
+                val entries = items.map { FabricLoaderEntry(it.loader.version, it.loader.stable) }
+                if (entries.isNotEmpty()) {
+                    return@withContext Result.success(entries)
                 }
             } catch (e: Exception) {
                 lastException = e

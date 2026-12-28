@@ -1,0 +1,38 @@
+# Ganti versi loader dan OptiFine di Ubah instance.
+Versi loader	Bersyon ng loader
+TERPASANG	NAKA-INSTALL
+Perbarui ke versi terbaru	I-update sa pinakabagong bersyon
+Sudah versi terbaru.	Nasa pinakabagong bersyon na.
+Ganti versi {0}?	Palitan ang bersyon ng {0}?
+Dari {0} ke {1}. Mod, world, dan pengaturan instance tidak diubah. Launcher akan mengunduh loader baru sekarang.	Mula {0} papuntang {1}. Hindi magbabago ang mga mod, world, at setting ng instance. Ida-download na ng launcher ang bagong loader ngayon.
+Ganti & unduh	Palitan at i-download
+Daftar versi tidak bisa dimuat	Hindi ma-load ang listahan ng bersyon
+Memuat daftar versi...	Nilo-load ang listahan ng bersyon...
+SEMUA VERSI	LAHAT NG BERSYON
+Direkomendasikan	Inirerekomenda
+Uji coba	Eksperimental
+Ganti versi loader	Palitan ang bersyon ng loader
+Belum ada OptiFine di folder mods instance ini.	Wala pang OptiFine sa mods folder ng instance na ito.
+Nonaktif	Naka-disable
+Hapus OptiFine	Alisin ang OptiFine
+Hapus OptiFine dari instance ini?	Alisin ang OptiFine sa instance na ito?
+Berkas OptiFine di folder mods dihapus. Mod, world, dan pengaturan lain tidak disentuh.	Buburahin ang OptiFine file sa mods folder. Hindi gagalawin ang mga mod, world, at iba pang setting.
+OptiFine dihapus	Naalis ang OptiFine
+Tidak ada OptiFine yang bisa dihapus	Walang OptiFine na maaalis
+OptiFine butuh Forge	Kailangan ng OptiFine ang Forge
+Di launcher ini OptiFine dipasang sebagai mod, jadi hanya bisa dipakai di instance Forge (dan NeoForge untuk beberapa versi baru). Instance ini memakai {0}. Buat instance Forge dengan Minecraft {1} untuk memakai OptiFine. Di Fabric, Sodium dan Iris menggantikan OptiFine.	Sa launcher na ito, naka-install ang OptiFine bilang mod, kaya sa mga Forge instance lang ito gagana (at NeoForge sa ilang mas bagong bersyon). Ang instance na ito ay gumagamit ng {0}. Gumawa ng Forge instance na may Minecraft {1} para magamit ang OptiFine. Sa Fabric, pinapalitan ng Sodium at Iris ang OptiFine.
+Daftar OptiFine tidak bisa dimuat	Hindi ma-load ang listahan ng OptiFine
+Memuat daftar OptiFine...	Nilo-load ang listahan ng OptiFine...
+Tidak ada rilis untuk versi ini	Walang release para sa bersyong ito
+OptiFine belum punya rilis untuk Minecraft {0}.	Wala pang release ang OptiFine para sa Minecraft {0}.
+RILIS OPTIFINE	MGA RELEASE NG OPTIFINE
+Sembunyikan preview	Itago ang mga preview
+Tampilkan preview	Ipakita ang mga preview
+Untuk versi ini hanya ada rilis preview.	Mga preview release lang ang meron para sa bersyong ito.
+Diunduh dari BMCLAPI (cadangan: optifine.net). OptiFine milik pengembangnya; launcher tidak menyimpan berkasnya dan hanya mengunduh atas permintaanmu.	Dina-download mula sa BMCLAPI (backup: optifine.net). Pag-aari ng developer nito ang OptiFine; hindi iniimbak ng launcher ang file at nagda-download lang ito kapag hiniling mo.
+Syarat: {0}	Kailangan: {0}
+Pasang ulang	I-install ulit
+Rilis ini untuk {0}, sedangkan instance memakai {1}.	Para sa {0} ang release na ito, pero {1} ang gamit ng instance.
+Butuh {0} {1} atau lebih baru; instance memakai {2}. Ganti versi loader dulu.	Kailangan ng {0} {1} o mas bago; {2} ang gamit ng instance. Palitan muna ang bersyon ng loader.
+OptiFine {0} terpasang di folder mods	Na-install ang OptiFine {0} sa mods folder
+Gagal memasang OptiFine: {0}	Hindi na-install ang OptiFine: {0}

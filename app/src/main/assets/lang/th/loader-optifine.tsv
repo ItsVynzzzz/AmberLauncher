@@ -1,0 +1,38 @@
+# Ganti versi loader dan OptiFine di Ubah instance.
+Versi loader	เวอร์ชัน loader
+TERPASANG	ติดตั้งแล้ว
+Perbarui ke versi terbaru	อัปเดตเป็นเวอร์ชันล่าสุด
+Sudah versi terbaru.	เป็นเวอร์ชันล่าสุดแล้ว
+Ganti versi {0}?	เปลี่ยนเวอร์ชัน {0} หรือไม่?
+Dari {0} ke {1}. Mod, world, dan pengaturan instance tidak diubah. Launcher akan mengunduh loader baru sekarang.	จาก {0} เป็น {1} Mod โลก และการตั้งค่าของ instance จะไม่เปลี่ยนแปลง ตัวเปิดเกมจะดาวน์โหลด loader ใหม่ทันที
+Ganti & unduh	เปลี่ยนและดาวน์โหลด
+Daftar versi tidak bisa dimuat	โหลดรายการเวอร์ชันไม่ได้
+Memuat daftar versi...	กำลังโหลดรายการเวอร์ชัน...
+SEMUA VERSI	ทุกเวอร์ชัน
+Direkomendasikan	แนะนำ
+Uji coba	ทดลอง
+Ganti versi loader	เปลี่ยนเวอร์ชัน loader
+Belum ada OptiFine di folder mods instance ini.	ยังไม่มี OptiFine ในโฟลเดอร์ mods ของ instance นี้
+Nonaktif	ปิดใช้งาน
+Hapus OptiFine	ลบ OptiFine
+Hapus OptiFine dari instance ini?	ลบ OptiFine ออกจาก instance นี้หรือไม่?
+Berkas OptiFine di folder mods dihapus. Mod, world, dan pengaturan lain tidak disentuh.	ไฟล์ OptiFine ในโฟลเดอร์ mods จะถูกลบ Mod โลก และการตั้งค่าอื่นจะไม่ถูกแตะต้อง
+OptiFine dihapus	ลบ OptiFine แล้ว
+Tidak ada OptiFine yang bisa dihapus	ไม่มี OptiFine ให้ลบ
+OptiFine butuh Forge	OptiFine ต้องใช้ Forge
+Di launcher ini OptiFine dipasang sebagai mod, jadi hanya bisa dipakai di instance Forge (dan NeoForge untuk beberapa versi baru). Instance ini memakai {0}. Buat instance Forge dengan Minecraft {1} untuk memakai OptiFine. Di Fabric, Sodium dan Iris menggantikan OptiFine.	ในตัวเปิดเกมนี้ OptiFine ติดตั้งเป็น mod จึงใช้ได้เฉพาะ instance แบบ Forge (และ NeoForge ในบางเวอร์ชันใหม่) instance นี้ใช้ {0} สร้าง instance Forge ที่ใช้ Minecraft {1} เพื่อใช้ OptiFine ส่วน Fabric ให้ใช้ Sodium และ Iris แทน OptiFine
+Daftar OptiFine tidak bisa dimuat	โหลดรายการ OptiFine ไม่ได้
+Memuat daftar OptiFine...	กำลังโหลดรายการ OptiFine...
+Tidak ada rilis untuk versi ini	ไม่มีรุ่นสำหรับเวอร์ชันนี้
+OptiFine belum punya rilis untuk Minecraft {0}.	OptiFine ยังไม่มีรุ่นสำหรับ Minecraft {0}
+RILIS OPTIFINE	รุ่นของ OPTIFINE
+Sembunyikan preview	ซ่อนรุ่นพรีวิว
+Tampilkan preview	แสดงรุ่นพรีวิว
+Untuk versi ini hanya ada rilis preview.	เวอร์ชันนี้มีเฉพาะรุ่นพรีวิว
+Diunduh dari BMCLAPI (cadangan: optifine.net). OptiFine milik pengembangnya; launcher tidak menyimpan berkasnya dan hanya mengunduh atas permintaanmu.	ดาวน์โหลดจาก BMCLAPI (สำรอง: optifine.net) OptiFine เป็นของผู้พัฒนา ตัวเปิดเกมไม่เก็บไฟล์ไว้และดาวน์โหลดเมื่อคุณสั่งเท่านั้น
+Syarat: {0}	ต้องใช้: {0}
+Pasang ulang	ติดตั้งซ้ำ
+Rilis ini untuk {0}, sedangkan instance memakai {1}.	รุ่นนี้สำหรับ {0} แต่ instance ใช้ {1}
+Butuh {0} {1} atau lebih baru; instance memakai {2}. Ganti versi loader dulu.	ต้องใช้ {0} {1} หรือใหม่กว่า แต่ instance ใช้ {2} โปรดเปลี่ยนเวอร์ชัน loader ก่อน
+OptiFine {0} terpasang di folder mods	ติดตั้ง OptiFine {0} ในโฟลเดอร์ mods แล้ว
+Gagal memasang OptiFine: {0}	ติดตั้ง OptiFine ไม่สำเร็จ: {0}

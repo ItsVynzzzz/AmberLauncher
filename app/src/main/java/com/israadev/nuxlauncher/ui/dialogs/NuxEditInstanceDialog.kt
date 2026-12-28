@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.DeleteOutline
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.runtime.Composable
@@ -47,8 +49,10 @@ import androidx.compose.ui.unit.sp
 import com.israadev.nuxlauncher.core.horizon.StarlingEngine
 import com.israadev.nuxlauncher.core.controls.ControlPresetManager
 import com.israadev.nuxlauncher.core.instance.InstanceManager
+import com.israadev.nuxlauncher.core.loader.LoaderVersions
 import com.israadev.nuxlauncher.core.models.Instance
 import com.israadev.nuxlauncher.core.mods.NuxModManager
+import com.israadev.nuxlauncher.core.optifine.OptiFineService
 import com.israadev.nuxlauncher.core.runtime.JavaRuntimeManager
 import com.israadev.nuxlauncher.ui.components.AmberActionPill
 import com.israadev.nuxlauncher.ui.components.AmberChoicePill
@@ -82,7 +86,10 @@ fun NuxEditInstanceDialog(
     onInstanceDeleted: (Instance) -> Unit,
     onOpenContent: () -> Unit,
     // Cek ulang berkas game dan unduh yang kurang atau rusak (null = tombolnya tidak ditampilkan)
-    onRepair: (() -> Unit)? = null
+    onRepair: (() -> Unit)? = null,
+    // Ganti versi loader (Fabric/Forge/NeoForge) tanpa membuat instance baru. Menerima versi baru yang sudah
+    // dikonfirmasi; pemanggil menyimpannya dan mengunduh loader barunya (null = tombolnya tidak ditampilkan)
+    onChangeLoader: ((String) -> Unit)? = null
 ) {
     val context = LocalContext.current
     var editName by remember { mutableStateOf(instance.name) }
@@ -93,6 +100,10 @@ fun NuxEditInstanceDialog(
     var showInstanceSettings by remember { mutableStateOf(false) }
     var showControls by remember { mutableStateOf(false) }
     var showStorage by remember { mutableStateOf(false) }
+    var showLoader by remember { mutableStateOf(false) }
+    var showOptiFine by remember { mutableStateOf(false) }
+    // Nama rilis OptiFine yang terpasang di folder mods (null = tidak ada), untuk keterangan pil OptiFine.
+    var optiLabel by remember { mutableStateOf<String?>(null) }
     var modCount by remember { mutableStateOf<Int?>(null) }
     // Nama preset kontrol milik instance ini (null = ikut global atau preset sudah dihapus), untuk keterangan kotak Kontrol.
     var controlName by remember { mutableStateOf<String?>(null) }
@@ -108,6 +119,12 @@ fun NuxEditInstanceDialog(
             files?.count { f ->
                 f.isFile && (f.name.endsWith(".jar", true) || f.name.endsWith(".jar.disabled", true))
             } ?: 0
+        }
+    }
+
+    LaunchedEffect(instance.id, showOptiFine) {
+        optiLabel = withContext(Dispatchers.IO) {
+            OptiFineService.findInstalled(context, instance).firstOrNull()?.label
         }
     }
 
@@ -212,6 +229,24 @@ fun NuxEditInstanceDialog(
             showChevron = true,
             onClick = onOpenContent
         )
+        if (onChangeLoader != null && LoaderVersions.supports(instance.loader)) {
+            AmberActionPill(
+                icon = Icons.Outlined.SwapHoriz,
+                label = "Ganti versi loader",
+                trailing = instance.loaderVersion.ifBlank { null },
+                showChevron = true,
+                onClick = { showLoader = true }
+            )
+        }
+        if (!rustEngine) {
+            AmberActionPill(
+                icon = Icons.Outlined.Bolt,
+                label = "OptiFine",
+                trailing = optiLabel,
+                showChevron = true,
+                onClick = { showOptiFine = true }
+            )
+        }
         AmberActionPill(
             icon = Icons.Outlined.Folder,
             label = "Buka folder instance",
@@ -343,6 +378,33 @@ fun NuxEditInstanceDialog(
         NuxInstanceStorageDialog(
             instance = instance,
             onDismiss = { showStorage = false }
+        )
+    }
+
+    if (showLoader && onChangeLoader != null) {
+        // Hanya memilih versi; setelah dikonfirmasi pemanggil menyimpannya dan menjalankan alur UNDUH.
+        NuxLoaderVersionDialog(
+            instance = instance,
+            onDismiss = { showLoader = false },
+            onApply = { version ->
+                showLoader = false
+                onChangeLoader(version)
+            }
+        )
+    }
+
+    if (showOptiFine) {
+        NuxOptiFineDialog(
+            instance = instance,
+            onDismiss = { showOptiFine = false },
+            onOpenLoader = if (onChangeLoader != null && LoaderVersions.supports(instance.loader)) {
+                {
+                    showOptiFine = false
+                    showLoader = true
+                }
+            } else {
+                null
+            }
         )
     }
 }

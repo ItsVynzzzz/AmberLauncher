@@ -869,6 +869,16 @@ fun DashboardScreen() {
                             installInstance(marked)
                         }
                     },
+                    // Ganti versi loader: simpan versi baru lalu jalankan alur UNDUH. Game, mod, world, dan pengaturan
+                    // instance tetap; hanya loader baru yang diunduh (berkas yang sudah ada dipakai apa adanya).
+                    onChangeLoader = if (StarlingEngine.isEngine(inst.loader)) null else {
+                        { newVersion ->
+                            showEditInstanceDialog = false
+                            val switched = inst.copy(loaderVersion = newVersion, isDownloaded = false)
+                            InstanceManager.updateInstance(context, switched)
+                            installInstance(switched)
+                        }
+                    },
                     onInstanceDeleted = { toDelete ->
                         InstanceManager.deleteInstance(context, toDelete.id)
                         Toast.makeText(context, "Instance ${toDelete.name} berhasil dihapus!", Toast.LENGTH_SHORT).show()

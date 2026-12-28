@@ -1,0 +1,33 @@
+# judul: Ganti versi loader dan pasang OptiFine tanpa instance baru
+[id]
++ Ubah instance punya tombol "Ganti versi loader" untuk Fabric, Forge, dan NeoForge. Pilih versi lain (naik atau turun), launcher mengunduh loader barunya, dan mod, world, serta pengaturan instance tetap utuh. Tidak perlu membuat instance baru hanya untuk memperbarui loader.
++ Tombol "OptiFine" di Ubah instance: pilih rilis yang cocok dengan versi Minecraft instance, lalu pasang sebagai mod di instance Forge (NeoForge untuk rilis yang mendukungnya). Memasang rilis lain otomatis menggantikan yang lama, dan ada tombol untuk menghapusnya.
++ OptiFine memberi peringatan bila rilisnya meminta Forge yang lebih baru dari yang dipakai instance, dengan jalan pintas ke "Ganti versi loader".
+[en]
++ Edit instance now has a "Change loader version" button for Fabric, Forge, and NeoForge. Pick another version (up or down), the launcher downloads the new loader, and mods, worlds, and instance settings stay intact. No need to create a new instance just to update the loader.
++ New "OptiFine" button in Edit instance: pick a release that matches the instance's Minecraft version and install it as a mod on a Forge instance (NeoForge for releases that support it). Installing another release replaces the old one, and there is a button to remove it.
++ OptiFine warns when a release needs a newer Forge than the instance uses, with a shortcut to "Change loader version".
+[es]
++ Editar instancia ahora tiene el botón "Cambiar versión del loader" para Fabric, Forge y NeoForge. Elige otra versión (más nueva o más antigua), el launcher descarga el nuevo loader y los mods, mundos y ajustes de la instancia siguen intactos. No hace falta crear otra instancia solo para actualizar el loader.
++ Nuevo botón "OptiFine" en Editar instancia: elige una versión que coincida con el Minecraft de la instancia e instálala como mod en una instancia Forge (NeoForge en las versiones que lo admiten). Instalar otra versión reemplaza la anterior, y hay un botón para quitarla.
++ OptiFine avisa si una versión pide un Forge más reciente que el de la instancia, con un acceso directo a "Cambiar versión del loader".
+[fil]
++ May "Palitan ang bersyon ng loader" na button na sa Ubah instance para sa Fabric, Forge, at NeoForge. Pumili ng ibang bersyon (mas bago o mas luma), ida-download ng launcher ang bagong loader, at mananatiling buo ang mga mod, world, at setting ng instance. Hindi mo na kailangang gumawa ng bagong instance para lang mag-update ng loader.
++ Bagong "OptiFine" na button sa Ubah instance: pumili ng release na tugma sa Minecraft version ng instance at i-install ito bilang mod sa Forge instance (NeoForge para sa mga release na sumusuporta). Papalitan ng bagong install ang luma, at may button para alisin ito.
++ Magbababala ang OptiFine kapag mas bagong Forge ang kailangan ng release kaysa sa gamit ng instance, may shortcut papunta sa "Palitan ang bersyon ng loader".
+[pt]
++ Editar instância agora tem o botão "Trocar versão do loader" para Fabric, Forge e NeoForge. Escolha outra versão (mais nova ou mais antiga), o launcher baixa o novo loader e os mods, mundos e configurações da instância continuam intactos. Não precisa criar outra instância só para atualizar o loader.
++ Novo botão "OptiFine" em Editar instância: escolha uma versão que combine com o Minecraft da instância e instale como mod em uma instância Forge (NeoForge nas versões que suportam). Instalar outra versão substitui a anterior, e há um botão para removê-la.
++ O OptiFine avisa quando uma versão pede um Forge mais novo do que o da instância, com atalho para "Trocar versão do loader".
+[th]
++ หน้าแก้ไข instance มีปุ่ม "เปลี่ยนเวอร์ชัน loader" สำหรับ Fabric, Forge และ NeoForge เลือกเวอร์ชันอื่นได้ (ใหม่กว่าหรือเก่ากว่า) ตัวเปิดเกมจะดาวน์โหลด loader ใหม่ให้ และ Mod โลก กับการตั้งค่าของ instance ยังอยู่ครบ ไม่ต้องสร้าง instance ใหม่เพียงเพื่ออัปเดต loader
++ ปุ่ม "OptiFine" ใหม่ในหน้าแก้ไข instance: เลือกรุ่นที่ตรงกับเวอร์ชัน Minecraft ของ instance แล้วติดตั้งเป็น mod ใน instance แบบ Forge (NeoForge สำหรับรุ่นที่รองรับ) การติดตั้งรุ่นอื่นจะแทนที่รุ่นเดิม และมีปุ่มลบออกด้วย
++ OptiFine จะเตือนเมื่อรุ่นที่เลือกต้องใช้ Forge ใหม่กว่าที่ instance ใช้อยู่ พร้อมทางลัดไป "เปลี่ยนเวอร์ชัน loader"
+[vi]
++ Màn hình sửa instance có nút "Đổi phiên bản loader" cho Fabric, Forge và NeoForge. Chọn phiên bản khác (cao hơn hoặc thấp hơn), launcher tải loader mới, còn mod, thế giới và cài đặt instance vẫn nguyên vẹn. Không cần tạo instance mới chỉ để cập nhật loader.
++ Nút "OptiFine" mới trong màn hình sửa instance: chọn bản khớp với phiên bản Minecraft của instance rồi cài như một mod vào instance Forge (NeoForge với các bản có hỗ trợ). Cài bản khác sẽ thay bản cũ, và có nút để gỡ.
++ OptiFine cảnh báo khi một bản cần Forge mới hơn bản instance đang dùng, kèm lối tắt tới "Đổi phiên bản loader".
+[zh]
++ 编辑实例页面新增“更换加载器版本”按钮，支持 Fabric、Forge 和 NeoForge。选择其他版本（升级或降级），启动器会下载新的加载器，模组、存档和实例设置保持不变。无需只为更新加载器而新建实例。
++ 编辑实例页面新增“OptiFine”按钮：选择与实例 Minecraft 版本匹配的发行版，并作为模组安装到 Forge 实例（支持的发行版也可用于 NeoForge）。安装其他发行版会替换旧的，并提供移除按钮。
++ 当某个发行版要求比实例更新的 Forge 时，OptiFine 会给出提示，并提供跳转到“更换加载器版本”的快捷入口。

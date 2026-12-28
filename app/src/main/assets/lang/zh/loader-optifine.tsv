@@ -1,0 +1,38 @@
+# Ganti versi loader dan OptiFine di Ubah instance.
+Versi loader	加载器版本
+TERPASANG	已安装
+Perbarui ke versi terbaru	更新到最新版本
+Sudah versi terbaru.	已是最新版本。
+Ganti versi {0}?	更换 {0} 版本？
+Dari {0} ke {1}. Mod, world, dan pengaturan instance tidak diubah. Launcher akan mengunduh loader baru sekarang.	从 {0} 到 {1}。模组、存档和实例设置不会改变。启动器现在会下载新的加载器。
+Ganti & unduh	更换并下载
+Daftar versi tidak bisa dimuat	无法加载版本列表
+Memuat daftar versi...	正在加载版本列表...
+SEMUA VERSI	所有版本
+Direkomendasikan	推荐
+Uji coba	测试版
+Ganti versi loader	更换加载器版本
+Belum ada OptiFine di folder mods instance ini.	此实例的 mods 文件夹里还没有 OptiFine。
+Nonaktif	已停用
+Hapus OptiFine	移除 OptiFine
+Hapus OptiFine dari instance ini?	从此实例移除 OptiFine？
+Berkas OptiFine di folder mods dihapus. Mod, world, dan pengaturan lain tidak disentuh.	mods 文件夹中的 OptiFine 文件会被删除。模组、存档和其他设置不受影响。
+OptiFine dihapus	已移除 OptiFine
+Tidak ada OptiFine yang bisa dihapus	没有可移除的 OptiFine
+OptiFine butuh Forge	OptiFine 需要 Forge
+Di launcher ini OptiFine dipasang sebagai mod, jadi hanya bisa dipakai di instance Forge (dan NeoForge untuk beberapa versi baru). Instance ini memakai {0}. Buat instance Forge dengan Minecraft {1} untuk memakai OptiFine. Di Fabric, Sodium dan Iris menggantikan OptiFine.	在此启动器中 OptiFine 以模组方式安装，因此只能用于 Forge 实例（部分较新版本也支持 NeoForge）。此实例使用 {0}。请创建 Minecraft {1} 的 Forge 实例来使用 OptiFine。Fabric 上请用 Sodium 和 Iris 代替 OptiFine。
+Daftar OptiFine tidak bisa dimuat	无法加载 OptiFine 列表
+Memuat daftar OptiFine...	正在加载 OptiFine 列表...
+Tidak ada rilis untuk versi ini	此版本没有可用发行版
+OptiFine belum punya rilis untuk Minecraft {0}.	OptiFine 暂无 Minecraft {0} 的发行版。
+RILIS OPTIFINE	OPTIFINE 发行版
+Sembunyikan preview	隐藏预览版
+Tampilkan preview	显示预览版
+Untuk versi ini hanya ada rilis preview.	此版本只有预览版。
+Diunduh dari BMCLAPI (cadangan: optifine.net). OptiFine milik pengembangnya; launcher tidak menyimpan berkasnya dan hanya mengunduh atas permintaanmu.	从 BMCLAPI 下载（备用：optifine.net）。OptiFine 归其开发者所有；启动器不保存该文件，只在你要求时下载。
+Syarat: {0}	需要：{0}
+Pasang ulang	重新安装
+Rilis ini untuk {0}, sedangkan instance memakai {1}.	此发行版适用于 {0}，但实例使用的是 {1}。
+Butuh {0} {1} atau lebih baru; instance memakai {2}. Ganti versi loader dulu.	需要 {0} {1} 或更高版本；实例使用的是 {2}。请先更换加载器版本。
+OptiFine {0} terpasang di folder mods	已将 OptiFine {0} 安装到 mods 文件夹
+Gagal memasang OptiFine: {0}	无法安装 OptiFine：{0}

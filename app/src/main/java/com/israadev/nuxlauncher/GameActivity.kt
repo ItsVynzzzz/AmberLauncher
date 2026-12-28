@@ -1916,6 +1916,12 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                         "RAM HP total $deviceTotalRamMb MB, " +
                         "tersedia ${SettingsManager.getAvailableDeviceMemoryMb(this)} MB"
                 )
+                LoggerBridge.append(
+                    "▷ [Konfigurasi] sidik=" + DeviceProfiles.configFingerprint(
+                        profileFlags, heapMaxMb, heapInitMb, activeSettings.selectedRenderer,
+                        activeSettings.resolutionRatio, activeSettings.generalGcMode
+                    ) + " | sama di semua versi bila pengaturan performa sama"
+                )
                 if (activeSettings.customJvmArgs.isNotBlank()) {
                     activeSettings.customJvmArgs.split(" ")
                         .map { it.trim() }

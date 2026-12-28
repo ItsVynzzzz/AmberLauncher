@@ -127,6 +127,22 @@ object DeviceProfiles {
     )
 
     /**
+     * Sidik konfigurasi performa (8 digit heksa) dari nilai yang benar-benar dipakai game: flag JVM, heap,
+     * renderer, skala resolusi, dan mode optimasi. Tidak memuat versi launcher, jadi sama di semua versi bila
+     * pengaturannya sama. Di log, dua sesi dengan sidik sama berarti beda FPS di antaranya bukan karena
+     * pengaturan ini (melainkan HP, suhu, mod, server, atau dunia yang dimainkan).
+     */
+    fun configFingerprint(
+        flags: List<String>, heapMaxMb: Int, heapInitMb: Int, renderer: String, resolutionRatio: Int, gcMode: String
+    ): String {
+        val text = listOf(flags.joinToString(" "), heapMaxMb, heapInitMb, renderer, resolutionRatio, gcMode)
+            .joinToString("|")
+        val crc = java.util.zip.CRC32()
+        crc.update(text.toByteArray(Charsets.UTF_8))
+        return String.format("%08x", crc.value)
+    }
+
+    /**
      * Flag JIT dan metaspace yang mencegah GC penuh berulang (lihat [JIT_STABILITY_FLAGS]). Kosong bila launcher
      * tidak memasang flag GC apa pun (mode Default, atau pengguna memilih GC sendiri), supaya "Default" tetap
      * berarti tanpa penyetelan. Flag yang sudah diatur sendiri oleh pengguna di argumen JVM kustom tidak ditimpa.

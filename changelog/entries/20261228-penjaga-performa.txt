@@ -1,0 +1,5 @@
+# judul: Penjaga performa: pengaturan performa tidak bisa turun diam-diam
+[id]
+~ Penjaga performa baru: build gagal bila pengaturan yang memengaruhi FPS berubah tanpa disengaja. Log game kini mencatat FPS rata-rata dan terendah tiap 30 detik serta sidik konfigurasi, supaya log dari versi berbeda bisa dibandingkan.
+[en]
+~ New performance guard: the build fails if a setting that affects FPS changes unintentionally. The game log now records average and lowest FPS every 30 seconds plus a configuration fingerprint, so logs from different versions can be compared.

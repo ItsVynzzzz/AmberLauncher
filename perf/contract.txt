@@ -1,0 +1,31 @@
+# Kontrak performa AmberLauncher (jalur Java).
+# Tiap aturan mengunci satu pengaturan yang terbukti memengaruhi FPS atau jeda di HP. scripts/perf-guard.py
+# memeriksanya sebelum setiap build; bila kode berbeda dari kontrak, build gagal. Format dan cara memperbarui
+# ada di kepala scripts/perf-guard.py.
+#
+# JVM: flag GC dan JIT (lihat DeviceProfile.kt)
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:MetaspaceSize=([^"]+)";;256m;;Tanpa ini Serial membekukan game ±1 detik tiap kali metaspace tumbuh ("Full (Metadata GC Threshold)" di log G80)
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:SweeperThreshold=([^"]+)";;50;;Bawaan JDK 21 (15%) memicu GC penuh 1 sampai 3 detik tiap beberapa MB kode JIT baru ("Full (CodeCache GC Threshold)" di log A3X)
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:NewRatio=(\d+)";;3;;Ukuran generasi muda mode Performa (Serial): jeda GC ringan dan jarang
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;G1_MAX_YOUNG_PERCENT = (\d+);;30;;Batas generasi muda G1 pada mode Auto
+terlarang;;app/src/main/java/;;"-XX:ReservedCodeCacheSize;;;;Code cache dikecilkan (48 MB) membuat GC penuh 1 sampai 3 detik terpicu tiap ±7 MB kode baru (log A3X: 8,7 dtk dari 30 dtk habis untuk GC)
+#
+# JVM: argumen tetap di GameActivity.kt
+nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;jvmArgs.add\("(-XX:-UsePerfData)"\);;-XX:-UsePerfData;;Menghindari tulis berkas statistik JVM di penyimpanan yang lambat (eMMC)
+nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;jvmArgs.add\("(-Dorg.lwjgl.system.allocator=system)"\);;-Dorg.lwjgl.system.allocator=system;;Alokator native sistem untuk LWJGL
+#
+# Pengaturan bawaan launcher (LauncherSettings.kt)
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val resolutionRatio: Int = (\d+);;100;;Skala resolusi bawaan
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val generalGcMode: String = "(\w+)";;auto;;Mode optimasi bawaan
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val autoOptimizeMinecraft: Boolean = (\w+);;true;;Opsi grafis hemat di options.txt aktif bawaan
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val ramMb: Int = (\d+);;1536;;RAM game bawaan
+#
+# MobileGlues (renderer plugin yang dipakai di HP uji)
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/renderer/MobileGluesConfig.kt;;CACHE_MIB = (\d+);;30;;Cache terjemahan shader menghindari terjemahan ulang di CPU yang lambat
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/renderer/MobileGluesConfig.kt;;json.put\("enableNoError", (\d)\);;0;;Mode tanpa pengecekan error GL belum diuji aman
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/renderer/MobileGluesConfig.kt;;json.put\("enableANGLE", (\d)\);;0;;ANGLE mati bawaan
+#
+# Jarak pandang awal instance baru (options.txt), mengikuti RAM HP
+nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;totalRamForOptions >= 7000 -> "(\d+)";;6;;Jarak pandang awal HP RAM 7 GB ke atas
+nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;totalRamForOptions >= 5000 -> "(\d+)";;4;;Jarak pandang awal HP RAM 5 sampai 7 GB
+nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;(?s)totalRamForOptions >= 5000 -> "\d+"\s*else -> "(\d+)";;2;;Jarak pandang awal HP RAM kecil (acuan Oppo A3X)

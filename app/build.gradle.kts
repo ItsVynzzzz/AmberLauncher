@@ -334,6 +334,30 @@ val buildLtw by tasks.registering(Exec::class) {
 
 tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(buildLtw) }
 
+// ---- Penjaga performa: build gagal bila pengaturan performa berubah tanpa disengaja ----
+// scripts/perf-guard.py membandingkan nilai-nilai yang memengaruhi FPS (flag JVM, pengaturan bawaan, konfigurasi
+// renderer) dengan perf/contract.txt. Beda dari kontrak berarti build GAGAL, jadi sebuah patch tidak bisa
+// menurunkan performa diam-diam; perubahan yang disengaja harus memperbarui kontraknya di patch yang sama
+// (cara kerjanya ada di docs/penjaga-performa.md). Dilewati bila python3 tidak ada.
+val hasPython3 = try {
+    ProcessBuilder("python3", "--version").redirectErrorStream(true).start().waitFor() == 0
+} catch (e: Exception) {
+    false
+}
+
+val verifyPerfContract by tasks.registering(Exec::class) {
+    group = "amber"
+    description = "Memeriksa pengaturan performa terhadap perf/contract.txt"
+    workingDir = rootDir
+    commandLine("python3", "scripts/perf-guard.py")
+    outputs.upToDateWhen { false }
+    enabled = hasPython3 &&
+        File(rootDir, "scripts/perf-guard.py").isFile &&
+        File(rootDir, "perf/contract.txt").isFile
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(verifyPerfContract) }
+
 dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)

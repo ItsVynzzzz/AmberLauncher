@@ -7,11 +7,15 @@ import android.os.SystemClock
 import android.system.Os
 import android.system.OsConstants
 import com.movtery.zalithlauncher.bridge.LoggerBridge
+import org.lwjgl.glfw.CallbackBridge
 import java.io.File
 import java.io.RandomAccessFile
 
 /** Selang antar laporan kinerja di log (milidetik). */
 private const val REPORT_INTERVAL_MS = 30_000L
+
+/** Selang membaca FPS game selama satu jendela laporan (milidetik). */
+private const val FPS_SAMPLE_MS = 2_000L
 
 /** Selang mencari thread render saat game masih memuat (milidetik). */
 private const val FIND_INTERVAL_MS = 1_000L
@@ -100,6 +104,27 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
         var slow = 0
     }
 
+    /** FPS game yang terbaca selama satu jendela laporan: rata-rata dan yang terendah (sampel 0 diabaikan). */
+    private class FpsStats {
+        var count = 0
+        var sum = 0L
+        var min = Int.MAX_VALUE
+
+        fun add(value: Int) {
+            if (value <= 0) return
+            count++
+            sum += value
+            if (value < min) min = value
+        }
+    }
+
+    /** FPS yang dihitung mesin game; 0 bila belum terbaca. Hanya membaca, tidak mengubah apa pun. */
+    private fun readFps(): Int = try {
+        CallbackBridge.getCurrentFps()
+    } catch (_: Throwable) {
+        0
+    }
+
     private fun monitorLoop() {
         try {
             android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND)
@@ -114,11 +139,19 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
             )
             var prev = takeSample(tid)
             while (running) {
-                Thread.sleep(REPORT_INTERVAL_MS)
+                // Satu jendela laporan: tidur per FPS_SAMPLE_MS sambil membaca FPS, total tetap REPORT_INTERVAL_MS.
+                val fps = FpsStats()
+                val windowEnd = SystemClock.elapsedRealtime() + REPORT_INTERVAL_MS
+                while (running) {
+                    val left = windowEnd - SystemClock.elapsedRealtime()
+                    if (left <= 0L) break
+                    Thread.sleep(minOf(FPS_SAMPLE_MS, left))
+                    fps.add(readFps())
+                }
                 if (!running) break
                 val now = takeSample(tid)
                 if (now.renderTicks < 0L) break
-                report(prev, now)
+                report(prev, now, fps)
                 prev = now
             }
         } catch (_: InterruptedException) {
@@ -161,7 +194,7 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
         )
     }
 
-    private fun report(prev: Sample, now: Sample) {
+    private fun report(prev: Sample, now: Sample, fps: FpsStats) {
         try {
             val wallMs = now.timeMs - prev.timeMs
             if (wallMs <= 0L) return
@@ -176,6 +209,9 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
                 sb.append(", menunggu giliran CPU ").append(waitPct).append('%')
             }
             sb.append(" | proses: ").append(tenths(coresTenths)).append(" inti")
+            if (fps.count > 0) {
+                sb.append(" | FPS: rata-rata ").append(fps.sum / fps.count).append(", terendah ").append(fps.min)
+            }
 
             val gc = drainGcLog()
             if (gc != null) {

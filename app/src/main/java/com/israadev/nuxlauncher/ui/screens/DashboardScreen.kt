@@ -1575,15 +1575,35 @@ private fun HomeMainButton(
     }
 }
 
-/** Sisa RAM HP (dibulatkan 100 MB), diperbarui tiap 5 detik selama Home tampil. */
+/** Angka RAM bebas terakhir yang terbaca (sudah dibulatkan); -1 sebelum ada pembacaan. */
+@Volatile
+private var lastFreeRamBucket = -1
+
+/**
+ * Membaca sisa RAM lewat ActivityManager. Ini panggilan ke proses sistem (binder) yang bisa tertahan beberapa detik
+ * saat HP sedang sesak, jadi jangan dipanggil berulang dari thread utama.
+ */
+internal fun readFreeRamBucket(context: Context): Int =
+    HomeInfo.ramBucket(SettingsManager.getAvailableDeviceMemoryMb(context)).also { lastFreeRamBucket = it }
+
+/** Angka terakhir bila sudah pernah dibaca, kalau belum satu pembacaan awal (hanya sekali seumur proses). */
+internal fun firstFreeRamBucket(context: Context): Int =
+    lastFreeRamBucket.takeIf { it >= 0 } ?: readFreeRamBucket(context)
+
+/**
+ * Sisa RAM HP (dibulatkan 100 MB), diperbarui tiap 5 detik selama Home tampil di depan. Pembacaannya dikerjakan di
+ * thread latar supaya layar tidak ikut macet bila sistem lambat menjawab, dan berhenti saat aplikasi di belakang.
+ */
 @Composable
 internal fun rememberFreeRamMb(): Int {
     val context = LocalContext.current.applicationContext
-    val initial = remember { HomeInfo.ramBucket(SettingsManager.getAvailableDeviceMemoryMb(context)) }
-    val state = produceState(initialValue = initial) {
+    val resumed = rememberIsResumed()
+    val initial = remember { firstFreeRamBucket(context) }
+    val state = produceState(initialValue = initial, key1 = resumed) {
+        if (!resumed) return@produceState
         while (true) {
+            value = withContext(Dispatchers.Default) { readFreeRamBucket(context) }
             delay(5000L)
-            value = HomeInfo.ramBucket(SettingsManager.getAvailableDeviceMemoryMb(context))
         }
     }
     return state.value

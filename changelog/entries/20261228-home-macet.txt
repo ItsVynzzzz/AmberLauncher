@@ -1,0 +1,33 @@
+# judul: Home tidak mudah macet saat dibiarkan diam
+[id]
+! Home bisa macet sampai muncul "AmberLauncher tidak menanggapi" walau hanya didiamkan. Pembacaan sisa RAM di Home (tiap 5 detik) sekarang dikerjakan di belakang layar, bukan di thread utama, dan berhenti saat aplikasi di belakang, jadi layar tidak ikut tertahan bila sistem HP sedang lambat menjawab.
+~ Karakter di Home Panel yang sedang tidur menggambar lebih jarang (sekitar 7 frame per detik), lebih ringan untuk HP lemah.
++ Khusus build uji: bila layar launcher macet lebih dari 3 detik, jejak penyebabnya otomatis tercatat di log launcher (Pengaturan > Log game), sehingga bisa dilacak bila masih terjadi.
+[en]
+! Home could freeze until "AmberLauncher isn't responding" appeared even when left idle. Reading free RAM on Home (every 5 seconds) now happens in the background instead of on the main thread, and stops while the app is in the background, so the screen no longer stalls when the phone's system is slow to answer.
+~ The sleeping character on the Panel Home redraws less often (about 7 frames per second), which is lighter on low-end phones.
++ Test builds only: if the launcher screen freezes for more than 3 seconds, the cause is recorded automatically in the launcher log (Settings > Game log), so it can be tracked down if it still happens.
+[es]
+! La pantalla de inicio podía congelarse hasta mostrar "AmberLauncher no responde" aunque se dejara quieta. La lectura de la RAM libre en Inicio (cada 5 segundos) ahora se hace en segundo plano y no en el hilo principal, y se detiene cuando la app está en segundo plano, así la pantalla ya no se bloquea si el sistema del teléfono tarda en responder.
+~ El personaje dormido del Inicio Panel se redibuja con menos frecuencia (unos 7 fotogramas por segundo), más ligero para teléfonos modestos.
++ Solo en versiones de prueba: si la pantalla del launcher se congela más de 3 segundos, la causa se guarda automáticamente en el registro del launcher (Ajustes > Registro del juego), para poder rastrearla si sigue ocurriendo.
+[fil]
+! Maaaring mag-freeze ang Home hanggang lumabas ang "AmberLauncher ay hindi tumutugon" kahit nakatambay lang. Ang pagbasa ng libreng RAM sa Home (kada 5 segundo) ay ginagawa na ngayon sa background sa halip na sa main thread, at humihinto kapag nasa background ang app, kaya hindi na nahihinto ang screen kapag mabagal sumagot ang system ng phone.
+~ Mas madalang nang mag-redraw ang natutulog na character sa Panel Home (mga 7 frame kada segundo), mas magaan para sa mahihinang phone.
++ Sa test build lang: kapag nag-freeze ang screen ng launcher nang higit 3 segundo, awtomatikong itatala ang sanhi sa log ng launcher (Settings > Game log), para masubaybayan kung mangyari pa rin.
+[pt]
+! A tela inicial podia travar até aparecer "AmberLauncher não está respondendo", mesmo deixada parada. A leitura da RAM livre na Início (a cada 5 segundos) agora é feita em segundo plano, e não na thread principal, e para quando o app está em segundo plano, então a tela não trava mais se o sistema do celular demorar a responder.
+~ O personagem dormindo no Início Painel redesenha com menos frequência (cerca de 7 quadros por segundo), mais leve para celulares fracos.
++ Somente em versões de teste: se a tela do launcher travar por mais de 3 segundos, a causa é registrada automaticamente no log do launcher (Configurações > Log do jogo), para poder rastrear caso ainda aconteça.
+[th]
+! หน้าหลักอาจค้างจนขึ้นว่า "AmberLauncher ไม่ตอบสนอง" ทั้งที่แค่ปล่อยไว้เฉย ๆ ตอนนี้การอ่านค่า RAM ว่างบนหน้าหลัก (ทุก 5 วินาที) ทำงานเบื้องหลังแทนเธรดหลัก และหยุดเมื่อแอปอยู่เบื้องหลัง หน้าจอจึงไม่ค้างตามเมื่อระบบของโทรศัพท์ตอบช้า
+~ ตัวละครที่กำลังหลับบนหน้าหลักแบบแผงวาดใหม่น้อยลง (ประมาณ 7 เฟรมต่อวินาที) เบากว่าสำหรับโทรศัพท์สเปกต่ำ
++ เฉพาะบิลด์ทดสอบ: หากหน้าจอแลนเชอร์ค้างเกิน 3 วินาที ระบบจะบันทึกสาเหตุลงในล็อกของแลนเชอร์โดยอัตโนมัติ (การตั้งค่า > ล็อกเกม) เพื่อใช้ไล่หาสาเหตุหากยังเกิดขึ้นอีก
+[vi]
+! Màn hình Home có thể bị đơ đến khi hiện "AmberLauncher không phản hồi" dù chỉ để yên. Việc đọc RAM trống trên Home (mỗi 5 giây) giờ chạy ở nền thay vì luồng chính, và dừng khi ứng dụng ở nền, nên màn hình không còn bị kẹt khi hệ thống điện thoại phản hồi chậm.
+~ Nhân vật đang ngủ ở Home dạng Bảng vẽ lại thưa hơn (khoảng 7 khung hình mỗi giây), nhẹ hơn cho điện thoại yếu.
++ Chỉ ở bản thử nghiệm: nếu màn hình launcher đơ quá 3 giây, nguyên nhân sẽ tự động được ghi vào nhật ký launcher (Cài đặt > Nhật ký game), để có thể truy tìm nếu lỗi vẫn xảy ra.
+[zh]
+! 主页即使只是放着不动，也可能卡死并弹出“AmberLauncher 没有响应”。现在主页读取剩余内存（每 5 秒一次）改为在后台进行，而不是在主线程，并且应用进入后台时会停止，因此手机系统响应缓慢时界面也不会跟着卡住。
+~ 面板主页里正在睡觉的角色重绘频率降低（约每秒 7 帧），对低端手机更省力。
++ 仅限测试版：如果启动器界面卡住超过 3 秒，原因会自动记录到启动器日志（设置 > 游戏日志），方便在问题仍然出现时追查。

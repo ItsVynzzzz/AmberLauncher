@@ -99,7 +99,8 @@ internal fun LivingSkin(
                 pokes.receive()
                 last = SystemClock.uptimeMillis()
             }
-            delay(if (actor.sleeping) 90L else 33L)
+            // Tertidur: napasnya sangat pelan, jadi sekitar 7 frame per detik sudah mulus dan GPU HP lemah tidak terbebani
+            delay(if (actor.sleeping) 140L else 33L)
             val now = SystemClock.uptimeMillis()
             busy = actor.update(((now - last) / 1000f).coerceAtMost(0.1f), idle = motion)
             last = now

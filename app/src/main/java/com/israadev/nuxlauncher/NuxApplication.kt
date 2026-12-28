@@ -21,6 +21,14 @@ class NuxApplication : Application() {
         } catch (_: Throwable) {
         }
 
+        // Build uji saja: bila layar launcher macet, jejak thread utama dicatat ke buku harian supaya penyebabnya terlihat.
+        if (BuildConfig.VERSION_NAME.contains("-uji") && isLauncherProcess()) {
+            try {
+                com.israadev.nuxlauncher.core.crash.MainThreadWatchdog.start()
+            } catch (_: Throwable) {
+            }
+        }
+
         // Bahasa tampilan (Indonesia / English). Dipanggil di tiap proses, termasuk proses game. Proses mesin Rust
         // (:horizon) tidak menampilkan layar launcher, jadi kamusnya tidak perlu dimuat di sana.
         if (!isEngineProcess()) {

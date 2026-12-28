@@ -2207,13 +2207,12 @@ internal class BatteryState(val percent: Int, val charging: Boolean)
 internal fun rememberDesktopFreeRamMb(): Int {
     val context = LocalContext.current.applicationContext
     val resumed = rememberIsResumed()
-    val state = produceState(
-        initialValue = HomeInfo.ramBucket(SettingsManager.getAvailableDeviceMemoryMb(context)),
-        key1 = resumed
-    ) {
+    val initial = remember { firstFreeRamBucket(context) }
+    val state = produceState(initialValue = initial, key1 = resumed) {
         if (!resumed) return@produceState
         while (true) {
-            value = HomeInfo.ramBucket(SettingsManager.getAvailableDeviceMemoryMb(context))
+            // Panggilan ke sistem: di thread latar supaya layar tidak ikut macet bila sistem lambat menjawab
+            value = withContext(Dispatchers.Default) { readFreeRamBucket(context) }
             delay(5000L)
         }
     }

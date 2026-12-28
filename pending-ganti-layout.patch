@@ -1,0 +1,446 @@
+diff --git a/app/src/main/assets/lang/en/layout-switch.tsv b/app/src/main/assets/lang/en/layout-switch.tsv
+new file mode 100644
+index 0000000..cf78962
+--- /dev/null
++++ b/app/src/main/assets/lang/en/layout-switch.tsv
+@@ -0,0 +1,4 @@
++# Ganti layout kontrol dari menu dalam game
++Layout kontrol	Control layout
++Layout global	Global layout
++Belum ada preset kontrol. Buat di Pengaturan > Kontrol > Preset, lalu ganti layout langsung dari sini.	No control presets yet. Create one in Settings > Controls > Presets, then switch layouts right from here.
+diff --git a/app/src/main/assets/lang/es/layout-switch.tsv b/app/src/main/assets/lang/es/layout-switch.tsv
+new file mode 100644
+index 0000000..be5fb69
+--- /dev/null
++++ b/app/src/main/assets/lang/es/layout-switch.tsv
+@@ -0,0 +1,4 @@
++# Ganti layout kontrol dari menu dalam game
++Layout kontrol	Disposici\u00f3n de controles
++Layout global	Disposici\u00f3n global
++Belum ada preset kontrol. Buat di Pengaturan > Kontrol > Preset, lalu ganti layout langsung dari sini.	A\u00fan no hay presets de controles. Crea uno en Ajustes > Controles > Presets y luego cambia de disposici\u00f3n desde aqu\u00ed.
+diff --git a/app/src/main/assets/lang/fil/layout-switch.tsv b/app/src/main/assets/lang/fil/layout-switch.tsv
+new file mode 100644
+index 0000000..274c611
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/layout-switch.tsv
+@@ -0,0 +1,4 @@
++# Ganti layout kontrol dari menu dalam game
++Layout kontrol	Layout ng kontrol
++Layout global	Global na layout
++Belum ada preset kontrol. Buat di Pengaturan > Kontrol > Preset, lalu ganti layout langsung dari sini.	Wala pang preset ng kontrol. Gumawa sa Mga Setting > Controls > Mga preset, saka magpalit ng layout mula rito.
+diff --git a/app/src/main/assets/lang/pt/layout-switch.tsv b/app/src/main/assets/lang/pt/layout-switch.tsv
+new file mode 100644
+index 0000000..85c53da
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/layout-switch.tsv
+@@ -0,0 +1,4 @@
++# Ganti layout kontrol dari menu dalam game
++Layout kontrol	Layout dos controles
++Layout global	Layout global
++Belum ada preset kontrol. Buat di Pengaturan > Kontrol > Preset, lalu ganti layout langsung dari sini.	Ainda n\u00e3o h\u00e1 predefini\u00e7\u00f5es de controles. Crie uma em Configura\u00e7\u00f5es > Controles > Predefini\u00e7\u00f5es e depois troque de layout direto daqui.
+diff --git a/app/src/main/assets/lang/th/layout-switch.tsv b/app/src/main/assets/lang/th/layout-switch.tsv
+new file mode 100644
+index 0000000..b02ee13
+--- /dev/null
++++ b/app/src/main/assets/lang/th/layout-switch.tsv
+@@ -0,0 +1,4 @@
++# Ganti layout kontrol dari menu dalam game
++Layout kontrol	\u0e40\u0e25\u0e22\u0e4c\u0e40\u0e2d\u0e32\u0e15\u0e4c\u0e1b\u0e38\u0e48\u0e21\u0e04\u0e27\u0e1a\u0e04\u0e38\u0e21
++Layout global	\u0e40\u0e25\u0e22\u0e4c\u0e40\u0e2d\u0e32\u0e15\u0e4c\u0e2a\u0e48\u0e27\u0e19\u0e01\u0e25\u0e32\u0e07
++Belum ada preset kontrol. Buat di Pengaturan > Kontrol > Preset, lalu ganti layout langsung dari sini.	\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e21\u0e35\u0e1e\u0e23\u0e35\u0e40\u0e0b\u0e47\u0e15\u0e1b\u0e38\u0e48\u0e21\u0e04\u0e27\u0e1a\u0e04\u0e38\u0e21 \u0e2a\u0e23\u0e49\u0e32\u0e07\u0e44\u0e14\u0e49\u0e17\u0e35\u0e48 \u0e01\u0e32\u0e23\u0e15\u0e31\u0e49\u0e07\u0e04\u0e48\u0e32 > \u0e01\u0e32\u0e23\u0e04\u0e27\u0e1a\u0e04\u0e38\u0e21 > \u0e1e\u0e23\u0e35\u0e40\u0e0b\u0e47\u0e15 \u0e41\u0e25\u0e49\u0e27\u0e2a\u0e25\u0e31\u0e1a\u0e40\u0e25\u0e22\u0e4c\u0e40\u0e2d\u0e32\u0e15\u0e4c\u0e08\u0e32\u0e01\u0e15\u0e23\u0e07\u0e19\u0e35\u0e49\u0e44\u0e14\u0e49\u0e40\u0e25\u0e22
+diff --git a/app/src/main/assets/lang/vi/layout-switch.tsv b/app/src/main/assets/lang/vi/layout-switch.tsv
+new file mode 100644
+index 0000000..bd9c425
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/layout-switch.tsv
+@@ -0,0 +1,4 @@
++# Ganti layout kontrol dari menu dalam game
++Layout kontrol	B\u1ed1 c\u1ee5c \u0111i\u1ec1u khi\u1ec3n
++Layout global	B\u1ed1 c\u1ee5c chung
++Belum ada preset kontrol. Buat di Pengaturan > Kontrol > Preset, lalu ganti layout langsung dari sini.	Ch\u01b0a c\u00f3 m\u1eabu \u0111i\u1ec1u khi\u1ec3n n\u00e0o. H\u00e3y t\u1ea1o trong C\u00e0i \u0111\u1eb7t > \u0110i\u1ec1u khi\u1ec3n > M\u1eabu, r\u1ed3i \u0111\u1ed5i b\u1ed1 c\u1ee5c ngay t\u1ea1i \u0111\u00e2y.
+diff --git a/app/src/main/assets/lang/zh/layout-switch.tsv b/app/src/main/assets/lang/zh/layout-switch.tsv
+new file mode 100644
+index 0000000..6c8cbcc
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/layout-switch.tsv
+@@ -0,0 +1,4 @@
++# Ganti layout kontrol dari menu dalam game
++Layout kontrol	\u63a7\u5236\u5e03\u5c40
++Layout global	\u5168\u5c40\u5e03\u5c40
++Belum ada preset kontrol. Buat di Pengaturan > Kontrol > Preset, lalu ganti layout langsung dari sini.	\u8fd8\u6ca1\u6709\u63a7\u5236\u9884\u8bbe\u3002\u8bf7\u5728 \u8bbe\u7f6e > \u63a7\u5236 > \u9884\u8bbe \u4e2d\u521b\u5efa\uff0c\u4e4b\u540e\u5373\u53ef\u5728\u8fd9\u91cc\u76f4\u63a5\u5207\u6362\u5e03\u5c40\u3002
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index abc5860..aa58b25 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -10,6 +10,7 @@ import com.israadev.nuxlauncher.ui.activities.ErrorActivity
+ import com.israadev.nuxlauncher.ui.components.GameLoadingOverlay
+ import com.israadev.nuxlauncher.ui.dialogs.ExitConfirmDialog
+ import com.israadev.nuxlauncher.ui.dialogs.GameConsolePanel
++import com.israadev.nuxlauncher.ui.dialogs.GameLayoutChoice
+ import com.israadev.nuxlauncher.ui.dialogs.GameMenuSheet
+ import com.israadev.nuxlauncher.core.streamer.StreamerLogic
+ import com.israadev.nuxlauncher.ui.streamer.StreamerEditorLayer
+@@ -95,6 +96,7 @@ import androidx.compose.ui.viewinterop.AndroidView
+ import androidx.compose.ui.window.Dialog
+ import androidx.compose.ui.window.DialogProperties
+ import com.israadev.nuxlauncher.core.controls.ControlLayoutManager
++import com.israadev.nuxlauncher.core.controls.ControlPresetManager
+ import com.israadev.nuxlauncher.core.renderer.GlErrorPolicy
+ import com.israadev.nuxlauncher.core.renderer.MobileGluesConfig
+ import com.israadev.nuxlauncher.core.renderer.ElfDeps
+@@ -2221,6 +2223,22 @@ fun GameScreen(
+     }
+     val launcherSettings by SettingsManager.settings.collectAsState()
+     val customButtons by ControlLayoutManager.buttons.collectAsState()
++
++    // Ganti layout kontrol dari menu tanpa keluar game. Hanya berlaku untuk sesi ini: pilihan layout instance di
++    // penyimpanan tidak berubah (lihat ControlLayoutManager.switchLayout). Daftar preset dibaca di thread latar setiap
++    // menu dibuka (berkas JSON kecil); selebihnya tidak ada pekerjaan berjalan.
++    var layoutChoices by remember { mutableStateOf<List<GameLayoutChoice>?>(null) }
++    var activeLayoutId by remember { mutableStateOf(ControlLayoutManager.activePresetId) }
++    var layoutSwitching by remember { mutableStateOf(false) }
++    // Naik tiap kali layout diganti: lapisan tombol disusun dari awal supaya tombol yang masih tertahan, toggle yang
++    // menyala, dan makro yang berjalan dari layout lama dilepas (tombol ber-id sama tidak ikut terbawa).
++    var layoutSwitchEpoch by remember { mutableIntStateOf(0) }
++    val layoutScope = rememberCoroutineScope()
++    LaunchedEffect(showInGameSettingsDialog) {
++        if (showInGameSettingsDialog) {
++            layoutChoices = withContext(Dispatchers.IO) { loadLayoutChoices(context) }
++        }
++    }
+     val mouseControlMode = if (launcherSettings.mouseControlMode == "CLICK") MouseControlMode.CLICK else MouseControlMode.SLIDE
+ 
+     // Kamera dengan gyro (lihat GyroLook). Sensor hanya hidup selama gyro dinyalakan dan game ada di depan layar;
+@@ -2529,24 +2547,26 @@ fun GameScreen(
+                     .fillMaxSize()
+                     .then(if (ghostControls) Modifier.graphicsLayer { alpha = 0f } else Modifier)
+             ) {
+-                GameControlsLayer(
+-                    buttons = customButtons,
+-                    screenWidth = screenWidth,
+-                    screenHeight = screenHeight,
+-                    controlsVisible = isControlVisible,
+-                    fpsMode = fpsMode,
+-                    consoleVisible = isConsoleVisible,
+-                    keyboardActive = isKeyboardRequested,
+-                    fps = { currentFps },
+-                    perfText = { perfText },
+-                    perfWarn = { perfWarn },
+-                    fpsHudEnabled = launcherSettings.showFpsHud,
+-                    onFpsClick = { showInGameSettingsDialog = true },
+-                    onToggleKeyboard = { isKeyboardRequested = !isKeyboardRequested },
+-                    onToggleControls = { isControlVisible = !isControlVisible },
+-                    onOpenMenu = { showInGameSettingsDialog = true },
+-                    inMenu = gameCursorMode != CURSOR_DISABLED
+-                )
++                key(layoutSwitchEpoch) {
++                    GameControlsLayer(
++                        buttons = customButtons,
++                        screenWidth = screenWidth,
++                        screenHeight = screenHeight,
++                        controlsVisible = isControlVisible,
++                        fpsMode = fpsMode,
++                        consoleVisible = isConsoleVisible,
++                        keyboardActive = isKeyboardRequested,
++                        fps = { currentFps },
++                        perfText = { perfText },
++                        perfWarn = { perfWarn },
++                        fpsHudEnabled = launcherSettings.showFpsHud,
++                        onFpsClick = { showInGameSettingsDialog = true },
++                        onToggleKeyboard = { isKeyboardRequested = !isKeyboardRequested },
++                        onToggleControls = { isControlVisible = !isControlVisible },
++                        onOpenMenu = { showInGameSettingsDialog = true },
++                        inMenu = gameCursorMode != CURSOR_DISABLED
++                    )
++                }
+             }
+         }
+ 
+@@ -2723,6 +2743,24 @@ fun GameScreen(
+                 showInGameSettingsDialog = false
+                 isCustomGuiEditorActive = true
+             },
++            layoutChoices = layoutChoices,
++            activeLayoutId = activeLayoutId,
++            onSwitchLayout = { choice ->
++                if (!layoutSwitching && choice.id != activeLayoutId) {
++                    layoutSwitching = true
++                    layoutScope.launch {
++                        // Membaca preset dari berkas: di thread latar, bukan di thread UI.
++                        val ok = withContext(Dispatchers.IO) { ControlLayoutManager.switchLayout(context, choice.id) }
++                        layoutSwitching = false
++                        if (ok) {
++                            activeLayoutId = ControlLayoutManager.activePresetId
++                            layoutSwitchEpoch++
++                        } else {
++                            Toast.makeText(context, "Preset tidak bisa dibaca", Toast.LENGTH_SHORT).show()
++                        }
++                    }
++                }
++            },
+             onToggleRecord = onToggleRecord,
+             recordWithControls = launcherSettings.recordWithControls,
+             onRecordWithControlsChange = { withControls ->
+@@ -2744,6 +2782,19 @@ fun GameScreen(
+     }
+ }
+ 
++/**
++ * Pilihan layout untuk menu dalam game: layout global, lalu semua preset (terbaru di atas, urutan yang sama dengan
++ * daftar preset di Pengaturan). Membaca berkas, jadi panggil dari thread latar.
++ */
++private fun loadLayoutChoices(context: Context): List<GameLayoutChoice> {
++    val out = ArrayList<GameLayoutChoice>()
++    out.add(GameLayoutChoice(null, "Layout global"))
++    for (p in ControlPresetManager.list(ControlPresetManager.dir(context))) {
++        out.add(GameLayoutChoice(p.id, p.name, p.buttonCount))
++    }
++    return out
++}
++
+ /**
+  * Kursor menu game, dalam bentuk yang mengikuti kursor game (panah, tangan, kolom teks, dst.). Posisinya diberikan
+  * lewat lambda dan hanya dibaca saat lapisan digeser (graphicsLayer): menggerakkan kursor tidak menyusun ulang
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutManager.kt b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutManager.kt
+index 9fe898f..ddf0088 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutManager.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/controls/ControlLayoutManager.kt
+@@ -675,6 +675,27 @@ object ControlLayoutManager {
+         return true
+     }
+ 
++    /** Id preset yang sedang dipakai sesi game ini; null = layout global. */
++    val activePresetId: String? get() = instancePresetId
++
++    /**
++     * Mengganti layout aktif di tengah game tanpa memulai ulang: [presetId] = preset tujuan, null = layout global.
++     * Hanya berlaku untuk sesi ini; pilihan layout instance di penyimpanan tidak berubah. Ubahan tombol sesudah
++     * ganti layout tersimpan ke layout yang sedang aktif. Mengembalikan false bila preset sudah dihapus atau rusak
++     * (layout tidak berubah). Membaca berkas, jadi panggil dari thread latar.
++     */
++    fun switchLayout(context: Context, presetId: String?): Boolean {
++        if (presetId.isNullOrBlank()) {
++            instancePresetId = null
++            init(context)
++            return true
++        }
++        val buttons = presetButtons(context, presetId) ?: return false
++        instancePresetId = presetId
++        _buttons.value = buttons
++        return true
++    }
++
+     fun addButton(context: Context, button: CustomControlButton) {
+         val current = _buttons.value.toMutableList()
+         current.add(button)
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt
+index 3c5cf1f..295516f 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/GameMenuSheet.kt
+@@ -82,6 +82,12 @@ private enum class MenuPage(val label: String, val icon: String) {
+ 
+ private class MenuKey(val label: String, val desc: String, val code: Int)
+ 
++/**
++ * Satu pilihan layout kontrol di menu dalam game. [id] null = layout global (Pengaturan), selain itu id preset.
++ * [buttonCount] 0 = jumlah tombol tidak ditampilkan.
++ */
++class GameLayoutChoice(val id: String?, val name: String, val buttonCount: Int = 0)
++
+ private val MenuKeys = listOf(
+     MenuKey("ESC", "Jeda", LwjglGlfwKeycode.GLFW_KEY_ESCAPE),
+     MenuKey("T", "Chat", LwjglGlfwKeycode.GLFW_KEY_T),
+@@ -169,6 +175,11 @@ fun GameMenuSheet(
+     onToggleRecord: () -> Unit = {},
+     recordWithControls: Boolean = false,
+     onRecordWithControlsChange: (Boolean) -> Unit = {},
++    // Ganti layout tombol layar tanpa keluar dari game (hanya game Java, bersama [showScreenControls]). Selama
++    // [layoutChoices] null (daftar belum selesai dimuat, atau menu di atas mesin lain) pemilihnya tidak tampil.
++    layoutChoices: List<GameLayoutChoice>? = null,
++    activeLayoutId: String? = null,
++    onSwitchLayout: (GameLayoutChoice) -> Unit = {},
+     settings: LauncherSettings? = null,
+     onUpdateSettings: ((LauncherSettings) -> LauncherSettings) -> Unit = {},
+     // Ukuran (lebar, tinggi) piksel bila mode resolusi "Kustom" sedang aktif; null = skala persen biasa.
+@@ -357,6 +368,14 @@ fun GameMenuSheet(
+                                         }
+                                     )
+                                 }
++                                if (showScreenControls && layoutChoices != null) {
++                                    Spacer(modifier = Modifier.height(8.dp))
++                                    LayoutSwitcher(
++                                        choices = layoutChoices,
++                                        activeId = activeLayoutId,
++                                        onSwitch = onSwitchLayout
++                                    )
++                                }
+                                 Spacer(modifier = Modifier.height(8.dp))
+                                 RecordBar(onClick = {
+                                     onDismissRequest()
+@@ -871,6 +890,119 @@ private fun ActionTile(
+     }
+ }
+ 
++/**
++ * Pemilih layout kontrol: satu baris berisi nama layout yang sedang dipakai; diketuk untuk membuka daftar layout
++ * lain (layout global dan semua preset), ketuk salah satunya untuk berganti saat itu juga. Daftar hanya disusun saat
++ * dibuka (tanpa animasi). Tanpa preset, yang tampil hanya petunjuk cara membuatnya.
++ */
++@Composable
++private fun LayoutSwitcher(
++    choices: List<GameLayoutChoice>,
++    activeId: String?,
++    onSwitch: (GameLayoutChoice) -> Unit
++) {
++    val c = rememberMenuPalette()
++    if (choices.size < 2) {
++        MenuHint(
++            text = "Belum ada preset kontrol. Buat di Pengaturan > Kontrol > Preset, lalu ganti layout langsung dari sini.",
++            modifier = Modifier.padding(horizontal = 6.dp)
++        )
++        return
++    }
++    var expanded by remember { mutableStateOf(false) }
++    val active = choices.firstOrNull { it.id == activeId } ?: choices.first()
++    Column(modifier = Modifier.fillMaxWidth()) {
++        Row(
++            modifier = Modifier
++                .fillMaxWidth()
++                .height(46.dp)
++                .clip(RoundedCornerShape(12.dp))
++                .background(c.container)
++                .amberTap { expanded = !expanded }
++                .padding(horizontal = 12.dp),
++            verticalAlignment = Alignment.CenterVertically
++        ) {
++            Column(modifier = Modifier.weight(1f)) {
++                Text(
++                    text = "Layout kontrol",
++                    color = c.onSurfaceVariant,
++                    fontSize = 10.sp,
++                    maxLines = 1
++                )
++                Text(
++                    text = active.name,
++                    color = c.onSurface,
++                    fontSize = 12.5.sp,
++                    fontWeight = FontWeight.Medium,
++                    maxLines = 1,
++                    overflow = TextOverflow.Ellipsis
++                )
++            }
++            Spacer(modifier = Modifier.width(8.dp))
++            AmberIcon(if (expanded) "chev_up" else "chev_down", 14.dp, c.onSurfaceVariant)
++        }
++        if (expanded) {
++            Column(
++                modifier = Modifier
++                    .fillMaxWidth()
++                    .padding(top = 4.dp)
++                    .clip(RoundedCornerShape(12.dp))
++                    .background(c.container)
++                    .padding(4.dp),
++                verticalArrangement = Arrangement.spacedBy(2.dp)
++            ) {
++                choices.forEach { choice ->
++                    val isActive = choice.id == active.id
++                    Row(
++                        modifier = Modifier
++                            .fillMaxWidth()
++                            .height(44.dp)
++                            .clip(RoundedCornerShape(9.dp))
++                            .background(if (isActive) c.primaryContainer else Color.Transparent)
++                            .amberTap {
++                                expanded = false
++                                if (!isActive) onSwitch(choice)
++                            }
++                            .padding(horizontal = 10.dp),
++                        verticalAlignment = Alignment.CenterVertically
++                    ) {
++                        Column(
++                            modifier = Modifier.weight(1f),
++                            verticalArrangement = Arrangement.Center
++                        ) {
++                            Text(
++                                text = choice.name,
++                                color = c.onSurface,
++                                fontSize = 12.5.sp,
++                                fontWeight = if (isActive) FontWeight.Medium else FontWeight.Normal,
++                                maxLines = 1,
++                                overflow = TextOverflow.Ellipsis
++                            )
++                            if (choice.buttonCount > 0) {
++                                Text(
++                                    text = "Berisi ${choice.buttonCount} tombol",
++                                    color = if (isActive) c.onPrimaryContainer else c.onSurfaceVariant,
++                                    fontSize = 10.sp,
++                                    maxLines = 1
++                                )
++                            }
++                        }
++                        if (isActive) {
++                            Spacer(modifier = Modifier.width(8.dp))
++                            Box(
++                                modifier = Modifier
++                                    .size(8.dp)
++                                    .clip(CircleShape)
++                                    .background(c.onPrimaryContainer)
++                            )
++                        }
++                    }
++                }
++            }
++        }
++    }
++}
++
+ /** Pintasan tombol keyboard, tiga kolom. Mengirim satu ketukan tombol ke game. */
+ @Composable
+ private fun KeyGrid(onSend: (Int) -> Unit) {
+diff --git a/changelog/entries/20261228-ganti-layout-in-game.txt b/changelog/entries/20261228-ganti-layout-in-game.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..11f9141a7ea7a1cd85d5b4abc3a65b24c45d7a42
+GIT binary patch
+literal 3537
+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
+
+literal 0
+HcmV?d00001
+
+
+# FIN part=1/1 files=11

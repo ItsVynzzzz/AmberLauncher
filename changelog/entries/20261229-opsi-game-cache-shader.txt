@@ -1,0 +1,5 @@
+# judul: Log game mencatat opsi game yang berlaku dan ukuran cache shader
+[id]
+~ Log game kini mencatat opsi game yang benar-benar berlaku (jarak render, partikel, dan lainnya) serta ukuran cache shader saat game mulai dan berhenti, untuk melacak penyebab FPS turun setelah pembaruan.
+[en]
+~ The game log now records the game options actually in effect (render distance, particles and more) and the shader cache sizes when the game starts and stops, to trace why FPS drops after an update.

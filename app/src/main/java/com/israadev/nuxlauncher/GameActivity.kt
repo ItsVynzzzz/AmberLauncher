@@ -313,6 +313,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         PhysicalMacroTriggers.releaseAll()
         MouseDiag.summary("berhenti")
         MouseDiag.clicks("berhenti")
+        LoggerBridge.append("▷ [Cache shader] berhenti: ${com.israadev.nuxlauncher.core.perf.GameDiag.shaderCacheSummary(this)}")
         MouseDiag.devices()
         TouchDiag.report(packageManager, MouseDiag.sink)
         ScreenRecorder.hold(ScreenRecorder.Hold.SCREEN)
@@ -1281,6 +1282,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                     LoggerBridge.append("▷ [Graphics] preferredGraphicsBackend=${MCOptions.get("preferredGraphicsBackend") ?: "(belum ada)"}, permukaan game=${if (useTextureView) "TextureView" else "SurfaceView"}, renderer=${activeSettings.selectedRenderer}, rotasi layar=${displayRotation} derajat")
                 }
                 LoggerBridge.append("▷ [MCOptions] Minecraft options verified (res=${targetWidth}x${targetHeight}, autoOptimize=${activeSettings.autoOptimizeMinecraft})")
+                LoggerBridge.append("▷ [Opsi game] ${com.israadev.nuxlauncher.core.perf.GameDiag.effectiveOptions()}")
+                LoggerBridge.append("▷ [Cache shader] mulai: ${com.israadev.nuxlauncher.core.perf.GameDiag.shaderCacheSummary(this)}")
 
                 // Verify & Ensure OpenJDK Runtime is fully installed
                 if (!com.israadev.nuxlauncher.core.runtime.JavaRuntimeManager.isRuntimeInstalled(this@GameActivity, runtimeName)) {

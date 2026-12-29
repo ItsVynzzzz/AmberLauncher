@@ -1,0 +1,87 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+index aa58b25..15098be 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt
+@@ -313,6 +313,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+         PhysicalMacroTriggers.releaseAll()
+         MouseDiag.summary("berhenti")
+         MouseDiag.clicks("berhenti")
++        LoggerBridge.append("▷ [Cache shader] berhenti: ${com.israadev.nuxlauncher.core.perf.GameDiag.shaderCacheSummary(this)}")
+         MouseDiag.devices()
+         TouchDiag.report(packageManager, MouseDiag.sink)
+         ScreenRecorder.hold(ScreenRecorder.Hold.SCREEN)
+@@ -1281,6 +1282,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
+                     LoggerBridge.append("▷ [Graphics] preferredGraphicsBackend=${MCOptions.get("preferredGraphicsBackend") ?: "(belum ada)"}, permukaan game=${if (useTextureView) "TextureView" else "SurfaceView"}, renderer=${activeSettings.selectedRenderer}, rotasi layar=${displayRotation} derajat")
+                 }
+                 LoggerBridge.append("▷ [MCOptions] Minecraft options verified (res=${targetWidth}x${targetHeight}, autoOptimize=${activeSettings.autoOptimizeMinecraft})")
++                LoggerBridge.append("▷ [Opsi game] ${com.israadev.nuxlauncher.core.perf.GameDiag.effectiveOptions()}")
++                LoggerBridge.append("▷ [Cache shader] mulai: ${com.israadev.nuxlauncher.core.perf.GameDiag.shaderCacheSummary(this)}")
+ 
+                 // Verify & Ensure OpenJDK Runtime is fully installed
+                 if (!com.israadev.nuxlauncher.core.runtime.JavaRuntimeManager.isRuntimeInstalled(this@GameActivity, runtimeName)) {
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/perf/GameDiag.kt b/app/src/main/java/com/israadev/nuxlauncher/core/perf/GameDiag.kt
+new file mode 100644
+index 0000000..28c0f61
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/perf/GameDiag.kt
+@@ -0,0 +1,48 @@
++package com.israadev.nuxlauncher.core.perf
++
++import android.content.Context
++import com.israadev.nuxlauncher.core.game.MCOptions
++import java.io.File
++import java.util.Locale
++
++/**
++ * Dua data yang menentukan beban per frame dan tidak terlihat di log lain, supaya penurunan FPS bisa dilacak ke
++ * sebabnya dan tidak ditebak:
++ *
++ * - Opsi game yang benar-benar berlaku (options.txt setelah diedit launcher). Launcher hanya mengisi nilai hemat
++ *   bila kuncinya belum ada, jadi instance lama bisa saja masih memakai jarak render besar dari awal dibuat.
++ * - Ukuran cache shader. Cache shader GPU milik driver tersimpan di code_cache aplikasi, yang oleh Android
++ *   DIHAPUS setiap kali aplikasi diperbarui; setelah itu semua shader dikompilasi ulang oleh driver di thread
++ *   render, yang terasa sebagai FPS rendah dan patah-patah sampai cache terisi lagi. Cache terjemahan shader
++ *   MobileGlues (glsl_cache.tmp) ada di files/ dan tidak ikut terhapus.
++ */
++object GameDiag {
++    private val OPTION_KEYS = listOf(
++        "renderDistance", "simulationDistance", "graphicsMode", "particles", "entityDistanceScaling",
++        "biomeBlendRadius", "maxFps", "enableVsync", "ao", "mipmapLevels", "clouds", "entityShadows"
++    )
++
++    /** Satu baris berisi nilai opsi game yang berlaku; "-" bila kuncinya tidak ada di options.txt. */
++    fun effectiveOptions(): String =
++        OPTION_KEYS.joinToString(" ") { key -> "$key=${MCOptions.get(key) ?: "-"}" }
++
++    private fun kb(bytes: Long): String = String.format(Locale.US, "%.1f MB", bytes / 1024.0 / 1024.0)
++
++    private fun sizeOf(file: File): String =
++        if (file.isFile) kb(file.length()) else "tidak ada"
++
++    /**
++     * Ukuran cache shader: cache shader GPU driver dan Skia (di code_cache, dihapus saat pembaruan aplikasi) serta
++     * cache terjemahan MobileGlues. Dipanggil saat game dimulai dan saat berhenti; bila angka "driver GPU" saat mulai
++     * kecil lalu membesar selama sesi, driver sedang mengompilasi ulang shader.
++     */
++    fun shaderCacheSummary(context: Context): String = try {
++        val code = context.codeCacheDir
++        val driver = File(code, "com.android.opengl.shaders_cache")
++        val skia = File(code, "com.android.skia.shaders_cache")
++        val mg = File(context.filesDir, "mobileglues/glsl_cache.tmp")
++        "cache driver GPU ${sizeOf(driver)}, Skia ${sizeOf(skia)}, terjemahan MobileGlues ${sizeOf(mg)}"
++    } catch (_: Throwable) {
++        "cache shader tidak terbaca"
++    }
++}
+diff --git a/changelog/entries/20261229-opsi-game-cache-shader.txt b/changelog/entries/20261229-opsi-game-cache-shader.txt
+new file mode 100644
+index 0000000..5fc0708
+--- /dev/null
++++ b/changelog/entries/20261229-opsi-game-cache-shader.txt
+@@ -0,0 +1,5 @@
++# judul: Log game mencatat opsi game yang berlaku dan ukuran cache shader
++[id]
++~ Log game kini mencatat opsi game yang benar-benar berlaku (jarak render, partikel, dan lainnya) serta ukuran cache shader saat game mulai dan berhenti, untuk melacak penyebab FPS turun setelah pembaruan.
++[en]
++~ The game log now records the game options actually in effect (render distance, particles and more) and the shader cache sizes when the game starts and stops, to trace why FPS drops after an update.
+# FIN part=1/1 files=3

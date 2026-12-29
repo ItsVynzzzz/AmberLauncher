@@ -3,6 +3,7 @@ package com.israadev.nuxlauncher.core.models
 import com.israadev.nuxlauncher.core.desktop.DesktopIconPos
 import com.israadev.nuxlauncher.core.desktop.DesktopWidgetItem
 import com.israadev.nuxlauncher.core.panel.PanelPlacement
+import com.israadev.nuxlauncher.core.panel.PanelPreset
 import com.israadev.nuxlauncher.core.streamer.StreamerItem
 
 /**
@@ -214,6 +215,7 @@ data class LauncherSettings(
     val panelLayout: List<PanelPlacement> = emptyList(),
     val panelTilt: Boolean = true,
     val panelGrid: Boolean = false,
+    val panelPresets: List<PanelPreset> = emptyList(),
 
     // Tata letak Mode Desktop. Posisi ikon dan widget disimpan sebagai nomor kolom/baris (bukan piksel) supaya tetap
     // pas di layar yang ukurannya lain. Kosong = ikon mengalir seperti bawaan dan tidak ada widget.

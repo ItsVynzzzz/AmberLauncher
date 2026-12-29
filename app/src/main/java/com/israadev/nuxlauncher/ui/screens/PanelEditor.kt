@@ -41,6 +41,8 @@ import androidx.compose.ui.unit.sp
 import com.israadev.nuxlauncher.core.panel.PanelItem
 import com.israadev.nuxlauncher.core.panel.PanelLayout
 import com.israadev.nuxlauncher.core.panel.PanelPlacement
+import com.israadev.nuxlauncher.core.panel.PanelPreset
+import com.israadev.nuxlauncher.core.panel.PanelPresets
 import com.israadev.nuxlauncher.core.panel.PanelRect
 import com.israadev.nuxlauncher.ui.components.NuxTextField
 import com.israadev.nuxlauncher.ui.components.clickable
@@ -56,7 +58,7 @@ internal class PanelHandle(val item: PanelItem, val rect: PanelRect)
 /** Satu pilihan di daftar tambah: fungsi, instance, atau elemen bawaan yang sedang disembunyikan. */
 internal class PanelAddable(val id: String, val label: String, val instance: Boolean = false, val hidden: Boolean = false)
 
-private enum class Sheet { NONE, PROPERTIES, ADD }
+private enum class Sheet { NONE, PROPERTIES, ADD, PRESETS }
 
 /**
  * Lapisan mode "Atur tata letak" di atas Home Panel: menahan semua sentuhan (tombol di bawahnya tidak ikut terpencet),
@@ -82,6 +84,9 @@ internal fun PanelEditor(
     onAdd: (PanelAddable) -> Unit,
     onToggleTilt: () -> Unit,
     onToggleGrid: () -> Unit,
+    presets: List<PanelPreset>,
+    onPresetsChange: (List<PanelPreset>) -> Unit,
+    onUsePreset: (PanelPreset) -> Unit,
     onReset: () -> Unit,
     onDone: () -> Unit
 ) {
@@ -168,7 +173,9 @@ internal fun PanelEditor(
         }
         var confirmReset by remember(selected) { mutableStateOf(false) }
 
-        if (sheet == Sheet.ADD || (sheet == Sheet.PROPERTIES && selected != null && look != null)) {
+        if (sheet == Sheet.ADD || sheet == Sheet.PRESETS ||
+            (sheet == Sheet.PROPERTIES && selected != null && look != null)
+        ) {
             Column(
                 modifier = Modifier
                     .align(if (sheetAtStart) Alignment.CenterStart else Alignment.CenterEnd)
@@ -185,7 +192,11 @@ internal fun PanelEditor(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = if (sheet == Sheet.ADD) "Tambah tombol" else selected?.label.orEmpty(),
+                        text = when (sheet) {
+                            Sheet.ADD -> "Tambah tombol"
+                            Sheet.PRESETS -> "Simpan / Muat"
+                            else -> selected?.label.orEmpty()
+                        },
                         color = AmberUi.Text,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
@@ -201,6 +212,17 @@ internal fun PanelEditor(
                             sheet = Sheet.NONE
                         }
                     }
+                } else if (sheet == Sheet.PRESETS) {
+                    Presets(
+                        presets = presets,
+                        layout = layout,
+                        tilt = tilt,
+                        onChange = onPresetsChange,
+                        onUse = {
+                            sheet = Sheet.NONE
+                            onUsePreset(it)
+                        }
+                    )
                 } else if (selected != null && look != null) {
                     Properties(selected, look, layout, onChange, onRemove = {
                         sheet = Sheet.NONE
@@ -248,6 +270,9 @@ internal fun PanelEditor(
             }
             BarButton("+ Tombol", on = sheet == Sheet.ADD) {
                 sheet = if (sheet == Sheet.ADD) Sheet.NONE else Sheet.ADD
+            }
+            BarButton("Simpan / Muat", on = sheet == Sheet.PRESETS) {
+                sheet = if (sheet == Sheet.PRESETS) Sheet.NONE else Sheet.PRESETS
             }
             BarButton("Grid", on = grid, onClick = onToggleGrid)
             BarButton(if (tilt) "Miring" else "Lurus", on = tilt, onClick = onToggleTilt)
@@ -339,6 +364,114 @@ private fun Properties(
         if (item.canHide) BarButton(if (item.isAdded) "Hapus tombol" else "Sembunyikan", onClick = onRemove)
         BarButton("Reset elemen", onClick = onResetItem)
     }
+}
+
+/** Simpan susunan sekarang dengan nama, lalu pakai, timpa, atau hapus yang tersimpan. */
+@Composable
+private fun Presets(
+    presets: List<PanelPreset>,
+    layout: List<PanelPlacement>,
+    tilt: Boolean,
+    onChange: (List<PanelPreset>) -> Unit,
+    onUse: (PanelPreset) -> Unit
+) {
+    var name by remember { mutableStateOf("") }
+    // Aksi yang menunggu ketukan kedua, misalnya "hapus:Nama"
+    var armed by remember { mutableStateOf("") }
+    val suggested = PanelPresets.nextName(presets, Tr.t("Tata letak"))
+    val target = name.trim().ifEmpty { suggested }
+
+    Caption("Nama")
+    NuxTextField(
+        value = name,
+        onValueChange = {
+            name = it.take(PanelPresets.NAME_MAX)
+            armed = ""
+        },
+        placeholder = suggested
+    )
+    if (PanelPresets.canSave(presets, target)) {
+        // Nama yang sudah dipakai berarti menimpa, jadi perlu dua ketukan
+        val replaces = PanelPresets.find(presets, target) != null
+        BarButton(if (armed == "simpan") "Yakin timpa?" else "Simpan susunan ini", on = true) {
+            if (replaces && armed != "simpan") {
+                armed = "simpan"
+            } else {
+                onChange(PanelPresets.save(presets, target, layout, tilt))
+                name = ""
+                armed = ""
+            }
+        }
+    } else {
+        Note("Slot penuh. Hapus atau timpa salah satu.")
+    }
+
+    if (presets.isEmpty()) Note("Belum ada susunan tersimpan.")
+    for (preset in presets) {
+        key(preset.name) {
+            val active = PanelPresets.matches(preset, layout, tilt)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(Color.White.copy(alpha = 0.09f))
+                    .border(1.dp, if (active) AmberUi.AccentSoft else Color.Transparent, RoundedCornerShape(14.dp))
+                    .padding(10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                // Nama buatan pengguna tidak diterjemahkan
+                androidx.compose.material3.Text(
+                    text = preset.name,
+                    color = AmberUi.Text,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1
+                )
+                if (active) Text(text = "Sedang dipakai", color = AmberUi.AccentSoft, fontSize = 12.sp, maxLines = 1)
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    val use = "pakai:${preset.name}"
+                    val replace = "timpa:${preset.name}"
+                    val delete = "hapus:${preset.name}"
+                    if (!active) {
+                        BarButton(if (armed == use) "Yakin pakai?" else "Pakai") {
+                            // Susunan yang belum disimpan akan hilang, jadi ditanya dulu
+                            if (armed != use && PanelPresets.unsaved(presets, layout, tilt)) {
+                                armed = use
+                            } else {
+                                armed = ""
+                                onUse(preset)
+                            }
+                        }
+                        BarButton(if (armed == replace) "Yakin timpa?" else "Timpa") {
+                            if (armed != replace) {
+                                armed = replace
+                            } else {
+                                armed = ""
+                                onChange(PanelPresets.save(presets, preset.name, layout, tilt))
+                            }
+                        }
+                    }
+                    BarButton(if (armed == delete) "Hapus ini?" else "Hapus") {
+                        if (armed != delete) {
+                            armed = delete
+                        } else {
+                            armed = ""
+                            onChange(PanelPresets.remove(presets, preset.name))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Keterangan yang boleh lebih dari satu baris. */
+@Composable
+private fun Note(text: String) {
+    Text(text = text, color = AmberUi.TextDim, fontSize = 12.sp)
 }
 
 @Composable

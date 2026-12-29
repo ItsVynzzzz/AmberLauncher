@@ -587,6 +587,18 @@ internal fun PanelHome(
                 onToggleGrid = {
                     SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(panelGrid = !grid))
                 },
+                presets = settings.panelPresets,
+                onPresetsChange = {
+                    SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(panelPresets = it))
+                },
+                onUsePreset = { preset ->
+                    layout = preset.layout
+                    selected = null
+                    SettingsManager.updateSettings(
+                        context,
+                        SettingsManager.settings.value.copy(panelLayout = preset.layout, panelTilt = preset.tilt)
+                    )
+                },
                 onReset = {
                     change(emptyList())
                     selected = null

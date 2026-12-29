@@ -88,6 +88,59 @@ data class PanelRect(val left: Float, val top: Float, val width: Float, val heig
         top < other.top + other.height && other.top < top + height
 }
 
+/** Satu tata letak yang disimpan pengguna: semua ubahan elemen dan miring/lurusnya kartu. */
+data class PanelPreset(
+    val name: String = "",
+    val layout: List<PanelPlacement> = emptyList(),
+    val tilt: Boolean = true
+)
+
+/** Daftar tata letak tersimpan. Nama jadi pengenalnya (huruf besar/kecil dianggap sama). */
+object PanelPresets {
+    const val MAX = 8
+    const val NAME_MAX = 24
+
+    private fun clean(name: String) = name.trim().take(NAME_MAX).trim()
+
+    fun find(presets: List<PanelPreset>, name: String): PanelPreset? =
+        presets.firstOrNull { it.name.equals(clean(name), ignoreCase = true) }
+
+    /** Nama bawaan untuk simpanan baru: "[base] n" dengan n terkecil yang belum dipakai. */
+    fun nextName(presets: List<PanelPreset>, base: String): String {
+        var n = 1
+        while (find(presets, "$base $n") != null) n++
+        return clean("$base $n")
+    }
+
+    /** Masih bisa disimpan dengan nama ini: menimpa yang namanya sama, atau masih ada slot. */
+    fun canSave(presets: List<PanelPreset>, name: String): Boolean = find(presets, name) != null || presets.size < MAX
+
+    /** Simpan. Nama yang sudah ada ditimpa di tempatnya; bila slot penuh atau nama kosong, daftar tidak berubah. */
+    fun save(
+        presets: List<PanelPreset>,
+        name: String,
+        layout: List<PanelPlacement>,
+        tilt: Boolean
+    ): List<PanelPreset> {
+        val title = clean(name)
+        if (title.isEmpty() || !canSave(presets, title)) return presets
+        val old = find(presets, title) ?: return presets + PanelPreset(title, layout, tilt)
+        return presets.map { if (it === old) PanelPreset(old.name, layout, tilt) else it }
+    }
+
+    fun remove(presets: List<PanelPreset>, name: String): List<PanelPreset> {
+        val old = find(presets, name) ?: return presets
+        return presets.filter { it !== old }
+    }
+
+    fun matches(preset: PanelPreset, layout: List<PanelPlacement>, tilt: Boolean): Boolean =
+        preset.tilt == tilt && preset.layout == layout
+
+    /** Susunan sekarang akan hilang bila diganti: bukan bawaan dan belum tersimpan di mana pun. */
+    fun unsaved(presets: List<PanelPreset>, layout: List<PanelPlacement>, tilt: Boolean): Boolean =
+        layout.isNotEmpty() && presets.none { matches(it, layout, tilt) }
+}
+
 object PanelLayout {
     const val MIN_STRETCH = 0.6f
     const val MAX_STRETCH = 2.5f

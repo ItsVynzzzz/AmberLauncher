@@ -1,0 +1,17 @@
+# judul: Simpan dan muat tata letak Home Panel
+[id]
++ Susunan Home Panel bisa disimpan sampai 8 buah, lalu dipakai, ditimpa, atau dihapus.
+[en]
++ Save up to 8 Panel home layouts, then use, overwrite, or delete them.
+[es]
++ Guarda hasta 8 diseños del inicio Panel para usarlos, sobrescribirlos o eliminarlos.
+[fil]
++ Makakapag-save ng hanggang 8 layout ng Panel home para gamitin, patungan, o burahin.
+[pt]
++ Salve até 8 layouts do início Panel para usar, substituir ou excluir.
+[th]
++ บันทึกเลย์เอาต์หน้าแรกแบบ Panel ได้สูงสุด 8 แบบ แล้วเลือกใช้ เขียนทับ หรือลบได้
+[vi]
++ Lưu tối đa 8 bố cục màn hình chính Panel để dùng, ghi đè hoặc xóa.
+[zh]
++ 可保存最多 8 套 Panel 主页布局，随时使用、覆盖或删除。

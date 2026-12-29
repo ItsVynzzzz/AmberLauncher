@@ -1,0 +1,33 @@
+# judul: Tombol tambahan dan gaya tiap tombol di Home Panel
+[id]
++ Home Panel bisa ditambah tombol: Wardrobe, renderer, shader, main instance tertentu, dan lainnya.
++ Tiap tombol bisa diatur: lebar, tinggi, warna, bentuk, gaya, isi, nama, atau disembunyikan.
+~ Pengaturan, Tentang, status, dan akun juga bisa dipindah.
+[en]
++ Add buttons to the Panel home: Wardrobe, renderer, shaders, quick play an instance, and more.
++ Style each button: width, height, color, shape, look, content, name, or hide it.
+~ Settings, About, status, and account can be moved too.
+[es]
++ Añade botones al inicio Panel: vestuario, renderizador, shaders, juego rápido y más.
++ Ajusta cada botón: ancho, alto, color, forma, estilo, contenido, nombre u ocúltalo.
+~ Ajustes, Acerca de, estado y cuenta también se mueven.
+[fil]
++ Magdagdag ng button sa Panel home: wardrobe, renderer, shader, diretsong laro, at iba pa.
++ Ayusin ang bawat button: lapad, taas, kulay, hugis, estilo, laman, pangalan, o itago.
+~ Puwede ring ilipat ang Settings, About, status, at account.
+[pt]
++ Adicione botões à Home Panel: guarda-roupa, renderizador, shaders, jogo rápido e mais.
++ Ajuste cada botão: largura, altura, cor, forma, estilo, conteúdo, nome ou oculte.
+~ Configurações, Sobre, status e conta também podem ser movidos.
+[th]
++ เพิ่มปุ่มในหน้าหลัก Panel ได้: ตู้เสื้อผ้า ตัวเรนเดอร์ เชดเดอร์ เล่นทันที และอื่น ๆ
++ ปรับได้ทุกปุ่ม: ความกว้าง สูง สี รูปทรง สไตล์ เนื้อหา ชื่อ หรือซ่อน
+~ ย้ายการตั้งค่า เกี่ยวกับ สถานะ และบัญชีได้ด้วย
+[vi]
++ Thêm nút vào màn hình Panel: tủ đồ, trình kết xuất, shader, chơi ngay và hơn thế.
++ Chỉnh từng nút: rộng, cao, màu, hình dạng, kiểu, nội dung, tên hoặc ẩn đi.
+~ Cài đặt, Giới thiệu, trạng thái và tài khoản cũng di chuyển được.
+[zh]
++ Panel 主页可添加按钮：衣橱、渲染器、光影、快速启动实例等。
++ 每个按钮都可调整：宽度、高度、颜色、形状、样式、内容、名称，或隐藏。
+~ 设置、关于、状态和账号也可以移动。

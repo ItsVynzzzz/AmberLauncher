@@ -5,54 +5,116 @@ import kotlin.math.roundToInt
 /*
  * Tata letak Home gaya Panel yang diatur pengguna. Murni hitungan (tanpa Android). Posisi disimpan sebagai bagian dari
  * layar (0..1), bukan piksel, supaya tetap masuk akal di layar yang ukurannya lain. Elemen yang tidak pernah disentuh
- * tidak disimpan sama sekali dan memakai tempat bawaannya.
+ * tidak disimpan sama sekali dan memakai tempat serta tampilan bawaannya.
  */
 
-/** Penempatan satu elemen. [x]/[y] = pusat elemen sebagai bagian 0..1 dari layar; negatif = masih di tempat bawaan. */
+/**
+ * Pengaturan satu elemen. [x]/[y] = pusat elemen sebagai bagian 0..1 dari layar; negatif = masih di tempat bawaan.
+ * [style], [shape], [content], [color], dan [label] kosong = bawaan. Tombol tambahan (id berawalan "x.") ada di Home
+ * selama entrinya ada di daftar.
+ */
 data class PanelPlacement(
     val id: String = "",
     val x: Float = -1f,
     val y: Float = -1f,
-    val scale: Float = 1f
-)
+    val scale: Float = 1f,
+    val wide: Float = 1f,
+    val tall: Float = 1f,
+    val alpha: Float = 1f,
+    val hidden: Boolean = false,
+    val style: String = "",
+    val shape: String = "",
+    val content: String = "",
+    val color: String = "",
+    val label: String = ""
+) {
+    val moved get() = x >= 0f && y >= 0f
 
-/** Elemen yang bisa dipindah. [keepInside] = seluruh kotaknya harus di dalam layar (false: cukup titik tengahnya). */
-enum class PanelItem(
+    /** Tampilan tombolnya diubah, jadi digambar sebagai tombol kustom. */
+    val styled get() = style.isNotEmpty() || shape.isNotEmpty() || content.isNotEmpty() ||
+        color.isNotEmpty() || label.isNotEmpty()
+}
+
+/**
+ * Elemen yang bisa diatur. [keepInside] = seluruh kotaknya harus di dalam layar (false: cukup titik tengahnya).
+ * [canStretch] lebar dan tinggi terpisah, [canHide] boleh disembunyikan, [canStyle] gaya/bentuk/isi/nama,
+ * [canColor] warna latar.
+ */
+data class PanelItem(
     val id: String,
     val label: String,
-    val minScale: Float,
-    val maxScale: Float,
-    val keepInside: Boolean = true
+    val minScale: Float = 0.6f,
+    val maxScale: Float = 2f,
+    val keepInside: Boolean = true,
+    val canStretch: Boolean = true,
+    val canHide: Boolean = true,
+    val canStyle: Boolean = true,
+    val canColor: Boolean = true
 ) {
-    CHARACTER("character", "Karakter", 0.5f, 1.8f, keepInside = false),
-    PLAY("play", "PLAY", 0.7f, 1.5f),
-    ACCOUNTS("accounts", "Akun", 0.7f, 1.6f),
-    MODS("mods", "Mod", 0.7f, 1.6f),
-    SWITCH("switch", "Ganti instance", 0.7f, 1.6f),
-    EDIT("edit", "Ubah", 0.7f, 1.6f)
+    val isAdded get() = id.startsWith(ADDED_PREFIX)
+
+    companion object {
+        const val ADDED_PREFIX = "x."
+
+        /** Tombol "main instance tertentu": awalan ini diikuti id instance. */
+        const val PLAY_PREFIX = "x.play."
+
+        val CHARACTER = PanelItem(
+            "character", "Karakter", 0.5f, 1.8f, keepInside = false,
+            canStretch = false, canStyle = false, canColor = false
+        )
+        val PLAY = PanelItem("play", "PLAY", canHide = false, canStyle = false)
+        val ACCOUNTS = PanelItem("accounts", "Akun")
+        val MODS = PanelItem("mods", "Mod")
+        val SWITCH = PanelItem("switch", "Ganti instance")
+        val EDIT = PanelItem("edit", "Ubah")
+
+        // Pengaturan tidak bisa disembunyikan: jalan masuk untuk mengatur ulang tata letak
+        val SETTINGS = PanelItem("settings", "Pengaturan", canHide = false)
+        val ABOUT = PanelItem("about", "Tentang")
+        val STATUS = PanelItem("status", "Status", canStretch = false, canStyle = false, canColor = false)
+        val ACCOUNT = PanelItem("account", "Akun aktif", canStretch = false, canStyle = false, canColor = false)
+
+        val BUILT_IN = listOf(CHARACTER, PLAY, ACCOUNTS, MODS, SWITCH, EDIT, ABOUT, STATUS, ACCOUNT, SETTINGS)
+    }
 }
 
 /** Kotak di layar Home, satuan bebas (di aplikasi: dp). */
 data class PanelRect(val left: Float, val top: Float, val width: Float, val height: Float) {
     val centerX get() = left + width / 2f
     val centerY get() = top + height / 2f
+
+    fun overlaps(other: PanelRect): Boolean = left < other.left + other.width && other.left < left + width &&
+        top < other.top + other.height && other.top < top + height
 }
 
 object PanelLayout {
-    const val SCALE_STEP = 0.1f
+    const val MIN_STRETCH = 0.6f
+    const val MAX_STRETCH = 2.5f
+    const val MIN_ALPHA = 0.3f
+    const val ADDED_WIDTH = 132f
+    const val ADDED_HEIGHT = 52f
 
-    fun placement(layout: List<PanelPlacement>, item: PanelItem): PanelPlacement =
-        layout.firstOrNull { it.id == item.id } ?: PanelPlacement(item.id)
+    fun placement(layout: List<PanelPlacement>, id: String): PanelPlacement =
+        layout.firstOrNull { it.id == id } ?: PanelPlacement(id)
 
-    fun scaleOf(layout: List<PanelPlacement>, item: PanelItem): Float {
-        val scale = placement(layout, item).scale
-        return if (scale.isNaN()) 1f else scale.coerceIn(item.minScale, item.maxScale)
-    }
+    private fun safe(value: Float, min: Float, max: Float) = if (value.isNaN()) 1f else value.coerceIn(min, max)
 
-    fun isCustom(layout: List<PanelPlacement>, item: PanelItem): Boolean {
-        val p = placement(layout, item)
-        return (p.x >= 0f && p.y >= 0f) || scaleOf(layout, item) != 1f
-    }
+    fun scaleOf(layout: List<PanelPlacement>, item: PanelItem) =
+        safe(placement(layout, item.id).scale, item.minScale, item.maxScale)
+
+    fun wideOf(layout: List<PanelPlacement>, item: PanelItem) =
+        if (item.canStretch) safe(placement(layout, item.id).wide, MIN_STRETCH, MAX_STRETCH) else 1f
+
+    fun tallOf(layout: List<PanelPlacement>, item: PanelItem) =
+        if (item.canStretch) safe(placement(layout, item.id).tall, MIN_STRETCH, MAX_STRETCH) else 1f
+
+    fun alphaOf(layout: List<PanelPlacement>, item: PanelItem) =
+        safe(placement(layout, item.id).alpha, MIN_ALPHA, 1f)
+
+    /** Satu langkah 10% dari [value], dibulatkan supaya kembali tepat ke 100%. */
+    fun step(value: Float, steps: Int, min: Float, max: Float): Float =
+        (((value * 10f).roundToInt() + steps) / 10f).coerceIn(min, max)
 
     /** Kotak elemen di layar. Tanpa pengaturan pengguna persis sama dengan [default]. */
     fun resolve(
@@ -62,14 +124,12 @@ object PanelLayout {
         screenWidth: Float,
         screenHeight: Float
     ): PanelRect {
-        if (!isCustom(layout, item)) return default
-        val p = placement(layout, item)
-        val scale = scaleOf(layout, item)
-        val width = default.width * scale
-        val height = default.height * scale
-        val moved = p.x >= 0f && p.y >= 0f
-        val centerX = inside(if (moved) p.x * screenWidth else default.centerX, width, screenWidth, item.keepInside)
-        val centerY = inside(if (moved) p.y * screenHeight else default.centerY, height, screenHeight, item.keepInside)
+        val p = placement(layout, item.id)
+        val width = default.width * scaleOf(layout, item) * wideOf(layout, item)
+        val height = default.height * scaleOf(layout, item) * tallOf(layout, item)
+        if (!p.moved && width == default.width && height == default.height) return default
+        val centerX = inside(if (p.moved) p.x * screenWidth else default.centerX, width, screenWidth, item.keepInside)
+        val centerY = inside(if (p.moved) p.y * screenHeight else default.centerY, height, screenHeight, item.keepInside)
         return PanelRect(centerX - width / 2f, centerY - height / 2f, width, height)
     }
 
@@ -94,16 +154,53 @@ object PanelLayout {
         fun snap(value: Float) = if (grid > 0f) (value / grid).roundToInt() * grid else value
         val x = inside(snap(centerX), size.width, screenWidth, item.keepInside)
         val y = inside(snap(centerY), size.height, screenHeight, item.keepInside)
-        return replace(layout, placement(layout, item).copy(x = x / screenWidth, y = y / screenHeight))
+        return update(layout, item.id) { it.copy(x = x / screenWidth, y = y / screenHeight) }
     }
 
-    /** Perbesar atau perkecil [item] satu langkah ([steps] boleh negatif). */
-    fun resize(layout: List<PanelPlacement>, item: PanelItem, steps: Int): List<PanelPlacement> {
-        val tenths = (scaleOf(layout, item) / SCALE_STEP).roundToInt() + steps
-        val scale = (tenths / 10f).coerceIn(item.minScale, item.maxScale)
-        return replace(layout, placement(layout, item).copy(scale = scale))
-    }
+    /** Ubah entri [id] (dibuat bila belum ada). Urutan daftar dipertahankan. */
+    fun update(
+        layout: List<PanelPlacement>,
+        id: String,
+        change: (PanelPlacement) -> PanelPlacement
+    ): List<PanelPlacement> =
+        if (layout.any { it.id == id }) layout.map { if (it.id == id) change(it) else it }
+        else layout + change(PanelPlacement(id))
 
-    private fun replace(layout: List<PanelPlacement>, next: PanelPlacement): List<PanelPlacement> =
-        layout.filter { it.id != next.id } + next
+    fun remove(layout: List<PanelPlacement>, id: String): List<PanelPlacement> = layout.filter { it.id != id }
+
+    /** Kembalikan satu elemen ke bawaan; tombol tambahan tetap ada di tempatnya, hanya tampilannya yang kembali. */
+    fun reset(layout: List<PanelPlacement>, item: PanelItem): List<PanelPlacement> =
+        if (item.isAdded) update(layout, item.id) { PanelPlacement(item.id, it.x, it.y) }
+        else remove(layout, item.id)
+
+    fun added(layout: List<PanelPlacement>): List<PanelPlacement> =
+        layout.filter { it.id.startsWith(PanelItem.ADDED_PREFIX) }
+
+    /** Tambahkan tombol [id] di tempat kosong pertama (menghindari [occupied]); tidak ada tempat = tengah layar. */
+    fun add(
+        layout: List<PanelPlacement>,
+        id: String,
+        occupied: List<PanelRect>,
+        screenWidth: Float,
+        screenHeight: Float
+    ): List<PanelPlacement> {
+        if (screenWidth <= 0f || screenHeight <= 0f || layout.any { it.id == id }) return layout
+        var spot = PanelRect(
+            (screenWidth - ADDED_WIDTH) / 2f, (screenHeight - ADDED_HEIGHT) / 2f, ADDED_WIDTH, ADDED_HEIGHT
+        )
+        var top = 56f
+        search@ while (top + ADDED_HEIGHT <= screenHeight - 8f) {
+            var left = 16f
+            while (left + ADDED_WIDTH <= screenWidth - 16f) {
+                val candidate = PanelRect(left, top, ADDED_WIDTH, ADDED_HEIGHT)
+                if (occupied.none { it.overlaps(candidate) }) {
+                    spot = candidate
+                    break@search
+                }
+                left += 16f
+            }
+            top += 12f
+        }
+        return layout + PanelPlacement(id, spot.centerX / screenWidth, spot.centerY / screenHeight)
+    }
 }

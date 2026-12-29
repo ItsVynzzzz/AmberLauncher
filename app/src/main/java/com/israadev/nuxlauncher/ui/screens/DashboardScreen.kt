@@ -206,13 +206,14 @@ fun DashboardScreen() {
     var modsBackTab by remember { mutableStateOf("home") }
     // Home Panel sedang diatur tata letaknya (dibuka dari Pengaturan > Tampilan); batal bila pindah ke layar lain.
     var editPanelLayout by remember { mutableStateOf(false) }
+    var guiBackTab by remember { mutableStateOf("settings") }
     LaunchedEffect(currentTab) { if (currentTab != "home") editPanelLayout = false }
 
     // Tombol Back sistem, gestur Back, dan tombol B gamepad: dari layar mana pun kembali ke layar asalnya
     // (sama dengan panah kembali di tiap layar), bukan menutup launcher. Di Home Back tetap keluar seperti biasa.
     BackHandler(enabled = currentTab != "home") {
         currentTab = when (currentTab) {
-            "gui_editor" -> "settings"
+            "gui_editor" -> guiBackTab
             "mods" -> modsBackTab
             else -> "home"
         }
@@ -503,7 +504,7 @@ fun DashboardScreen() {
 
     if (currentTab == "gui_editor") {
         CustomGuiEditorScreen(
-            onNavigateBack = { currentTab = "settings" },
+            onNavigateBack = { currentTab = guiBackTab },
             modifier = Modifier.fillMaxSize()
         )
     } else {
@@ -656,6 +657,7 @@ fun DashboardScreen() {
                                 onCreateInstance = { currentTab = "create_instance" },
                                 onEditInstance = { showEditInstanceDialog = true },
                                 onNavigate = { tab ->
+                                    if (tab == "gui_editor") guiBackTab = "home"
                                     if (tab == "mods") {
                                         modsInitialType = "mods"
                                         modsBackTab = "home"
@@ -666,6 +668,17 @@ fun DashboardScreen() {
                                 endInset = rightInset,
                                 editing = editPanelLayout,
                                 onEditingDone = { editPanelLayout = false },
+                                onStartEditing = { editPanelLayout = true },
+                                onPlayInstance = { inst ->
+                                    InstanceManager.selectInstance(inst)
+                                    startInstance(inst)
+                                },
+                                onBrowse = { type ->
+                                    modsInitialType = type
+                                    modsBackTab = "home"
+                                    currentTab = "mods"
+                                },
+                                onChangeWallpaper = { showBgDialog = true },
                                 modifier = Modifier.fillMaxSize()
                             )
                         } else {
@@ -771,7 +784,10 @@ fun DashboardScreen() {
                                 onNavigateBack = { currentTab = "home" },
                                 onOpenMods = openMods,
                                 onOpenAccounts = { currentTab = "accounts" },
-                                onOpenGuiEditor = { currentTab = "gui_editor" },
+                                onOpenGuiEditor = {
+                                    guiBackTab = "settings"
+                                    currentTab = "gui_editor"
+                                },
                                 onEditPanelLayout = {
                                     editPanelLayout = true
                                     currentTab = "home"

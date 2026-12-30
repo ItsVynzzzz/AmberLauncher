@@ -1,0 +1,25 @@
+# judul: Geser antar tombol kini berlaku untuk semua tombol
+[id]
+! "Geser antar tombol" sebelumnya hanya bekerja untuk tombol keyboard biasa seperti W, A, S, D. Sekarang semua tombol bisa dilewati dan dijadikan titik awal geseran: tombol serang/pakai, tombol kunci (mis. Shift), tombol makro, kombo, dan turbo.
+~ Tombol kunci dan makro yang digeseri jari kini bertahan sampai jari terakhir terangkat, tidak lagi terlepas begitu jari keluar dari kotak tombolnya. Pengaturan "Geser antar tombol" tetap bisa dimatikan.
+[en]
+! "Slide between buttons" used to work only for plain keyboard buttons such as W, A, S, D. Now every button can be slid over and used as the starting point: attack/use buttons, toggle buttons (e.g. Shift), macro, combo and turbo buttons.
+~ Toggle and macro buttons now stay active until the last finger lifts, instead of releasing as soon as the finger leaves the button box. The "Slide between buttons" setting can still be turned off.
+[es]
+! "Deslizar entre botones" antes solo funcionaba con botones de teclado normales como W, A, S, D. Ahora cualquier botón se puede cruzar y usar como punto de partida: ataque/uso, botones de bloqueo (p. ej. Shift), macros, combos y turbo.
+~ Los botones de bloqueo y las macros ahora siguen activos hasta que se levanta el último dedo, en lugar de soltarse al salir el dedo del botón. El ajuste "Deslizar entre botones" se puede seguir desactivando.
+[fil]
+! Dati, gumagana lang ang "Dumulas sa pagitan ng mga button" sa mga karaniwang keyboard button gaya ng W, A, S, D. Ngayon, lahat ng button ay maaaring daanan at gawing panimulang punto: attack/use, toggle button (hal. Shift), macro, combo at turbo.
+~ Ang mga toggle at macro button ay nananatiling aktibo hanggang maiangat ang huling daliri, sa halip na mabitawan agad paglabas ng daliri sa kahon ng button. Maaari pa ring i-off ang setting na "Dumulas sa pagitan ng mga button".
+[pt]
+! "Deslizar entre botões" antes só funcionava com botões de teclado comuns como W, A, S, D. Agora qualquer botão pode ser atravessado e usado como ponto de partida: ataque/uso, botões de alternância (ex.: Shift), macros, combos e turbo.
+~ Botões de alternância e macros agora continuam ativos até o último dedo sair, em vez de soltar assim que o dedo deixa a caixa do botão. A opção "Deslizar entre botões" ainda pode ser desligada.
+[th]
+! ก่อนหน้านี้ "ลากข้ามปุ่ม" ใช้ได้เฉพาะปุ่มคีย์บอร์ดทั่วไปอย่าง W, A, S, D ตอนนี้ทุกปุ่มสามารถลากผ่านและใช้เป็นจุดเริ่มต้นได้ ทั้งปุ่มโจมตี/ใช้ ปุ่มสลับ (เช่น Shift) แมโคร คอมโบ และเทอร์โบ
+~ ปุ่มสลับและแมโครจะทำงานต่อจนกว่านิ้วสุดท้ายจะยกขึ้น ไม่ปล่อยทันทีที่นิ้วออกจากกรอบปุ่ม และยังปิดการตั้งค่า "ลากข้ามปุ่ม" ได้เหมือนเดิม
+[vi]
+! "Trượt giữa các nút" trước đây chỉ hoạt động với nút bàn phím thường như W, A, S, D. Giờ mọi nút đều có thể trượt qua và làm điểm bắt đầu: nút tấn công/dùng, nút khóa (vd. Shift), macro, combo và turbo.
+~ Nút khóa và macro giờ giữ nguyên cho đến khi ngón tay cuối cùng nhấc lên, thay vì nhả ngay khi ngón tay rời khung nút. Vẫn có thể tắt cài đặt "Trượt giữa các nút".
+[zh]
+! “在按键间滑动”以前只对 W、A、S、D 这类普通键盘按键有效。现在所有按键都可以被滑过并作为起点：攻击/使用键、切换键（如 Shift）、宏、组合键和连发键。
+~ 切换键和宏现在会保持到最后一根手指抬起，而不是手指一离开按键框就松开。“在按键间滑动”设置仍可关闭。

@@ -147,3 +147,5 @@ Ukuran UI	ขนาด UI
 Perbesar atau perkecil seluruh tampilan launcher (menu, tombol, dan teks). Bawaan 100%. Di layar sempit batas atasnya turun sendiri supaya tombol tidak terpotong.	ขยายหรือย่อทั้งหน้าจอของแลนเชอร์ (เมนู ปุ่ม และข้อความ) ค่าเริ่มต้นคือ 100% บนหน้าจอแคบ ขีดจำกัดสูงสุดจะลดลงเองเพื่อไม่ให้ปุ่มถูกตัด
 Ukuran skin di Home	ขนาดสกินในหน้า Home
 Besar figur skin di Home saja, terpisah dari Ukuran UI. Bawaan 100%.	ขนาดตัวละครสกินเฉพาะในหน้า Home แยกจากขนาด UI ค่าเริ่มต้นคือ 100%
+Uji mesin murni (tanpa sistem tambahan Amber)	ทดสอบเอนจินล้วน (ไม่มีระบบเสริมของ Amber)
+Mematikan pemantau kinerja, Discord, penyesuaian suhu, salinan log ke layar, dan tampilan FPS saat bermain, untuk membandingkan FPS dengan dan tanpa sistem tambahan Amber. Bandingkan lewat FPS bawaan Minecraft (F3) di tempat yang sama. Matikan lagi setelah selesai menguji.	ปิดตัวติดตามประสิทธิภาพ Discord การปรับตามอุณหภูมิ การคัดลอกบันทึกขึ้นหน้าจอ และการแสดง FPS ขณะเล่น เพื่อเปรียบเทียบ FPS เมื่อมีและไม่มีระบบเสริมของ Amber ให้เปรียบเทียบด้วย FPS ของ Minecraft เอง (F3) ในจุดเดียวกัน ปิดอีกครั้งเมื่อทดสอบเสร็จ

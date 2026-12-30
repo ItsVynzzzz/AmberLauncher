@@ -143,3 +143,5 @@ Ukuran UI	界面大小
 Perbesar atau perkecil seluruh tampilan launcher (menu, tombol, dan teks). Bawaan 100%. Di layar sempit batas atasnya turun sendiri supaya tombol tidak terpotong.	放大或缩小整个启动器界面（菜单、按钮和文字）。默认为 100%。在窄屏幕上，上限会自动降低，以免按钮被截断。
 Ukuran skin di Home	主页皮肤大小
 Besar figur skin di Home saja, terpisah dari Ukuran UI. Bawaan 100%.	仅调整主页上皮肤角色的大小，与界面大小相互独立。默认为 100%。
+Uji mesin murni (tanpa sistem tambahan Amber)	纯引擎测试（不含 Amber 附加系统）
+Mematikan pemantau kinerja, Discord, penyesuaian suhu, salinan log ke layar, dan tampilan FPS saat bermain, untuk membandingkan FPS dengan dan tanpa sistem tambahan Amber. Bandingkan lewat FPS bawaan Minecraft (F3) di tempat yang sama. Matikan lagi setelah selesai menguji.	游玩时关闭性能监视器、Discord、温度调节、屏幕日志复制和 FPS 显示，以便比较有无 Amber 附加系统时的 FPS。请在同一地点用 Minecraft 自带的 FPS（F3）对比。测试完成后记得关闭。

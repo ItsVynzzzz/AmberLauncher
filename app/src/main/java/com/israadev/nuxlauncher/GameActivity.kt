@@ -189,6 +189,12 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         // Setelah sesi ketik layar berakhir, tombol sisa dari keyboard layar yang datang dalam rentang ini
         // tidak dianggap keyboard fisik (tidak menyembunyikan kontrol).
         private const val SOFT_KEY_GRACE_MS = 1500L
+
+        /** Penyesuaian resolusi saat HP panas (lihat thermalEvaluate): jeda pertama, selang cek, dan jarak antar perubahan. */
+        private const val THERMAL_FIRST_MS = 20_000L
+        private const val THERMAL_POLL_MS = 15_000L
+        private const val THERMAL_LOWER_GAP_MS = 30_000L
+        private const val THERMAL_RAISE_GAP_MS = 90_000L
     }
 
     private val liveLogs = mutableStateListOf<String>()
@@ -418,6 +424,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
     override fun onDestroy() {
         super.onDestroy()
+        thermalHandler.removeCallbacks(thermalTick)
         MouseDiag.sink = null
         archiveGameLogOnce()
         // Hapus presence Discord dulu (menunggu paling lama 0,8 detik); proses ini dimatikan paksa di bawah.
@@ -489,7 +496,9 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
     private fun getScaledDisplayDimensions(): Pair<Int, Int> {
         val settings = SettingsManager.settings.value
-        val ratio = (settings.resolutionRatio / 100f).coerceIn(0.35f, 1.5f)
+        // Skala tambahan saat HP panas (lihat thermalEvaluate); 100 berarti tidak ada pembatasan.
+        val thermal = thermalScalePercent / 100f
+        val ratio = (settings.resolutionRatio / 100f * thermal).coerceIn(0.35f, 1.5f)
         val (rawW, rawH) = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val bounds = windowManager.currentWindowMetrics.bounds
             Pair(bounds.width(), bounds.height())
@@ -503,7 +512,13 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         val screenW = maxOf(rawW, rawH)
         val screenH = minOf(rawW, rawH)
         // Mode "Kustom": ukuran piksel yang diketik pemain (Pengaturan > Resolusi dan FPS), bukan persen layar.
-        if (settings.customResolution) return CustomResolution.gameSize(settings, screenW, screenH)
+        if (settings.customResolution) {
+            val (customW, customH) = CustomResolution.gameSize(settings, screenW, screenH)
+            return Pair(
+                (customW * thermal).roundToInt().coerceAtLeast((screenW * 0.35f).roundToInt()),
+                (customH * thermal).roundToInt().coerceAtLeast((screenH * 0.35f).roundToInt())
+            )
+        }
         val width = (screenW * ratio).roundToInt()
         val height = (screenH * ratio).roundToInt()
         return Pair(width, height)
@@ -518,6 +533,51 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
             st.setDefaultBufferSize(w, h)
         } catch (_: Throwable) {
         }
+    }
+
+    // ---- Penyesuaian resolusi saat HP panas ----
+    // Di log HP uji, FPS jatuh bertahap mengikuti suhu: 58 FPS di "panas sedang", 31-34 di "panas berat", lalu 5-10
+    // saat prosesor ditekan habis oleh Android. Karena itu, bila Android melaporkan status panas MODERATE atau lebih,
+    // resolusi game diturunkan sementara (beban GPU dan panasnya berkurang) dan dikembalikan setelah HP dingin.
+    // Hanya di mode optimasi Auto dan Performa; "Default" berarti tanpa penyetelan dari launcher.
+    // Pengaturan resolusi pemain tidak diubah: skala ini hanya pengali sementara.
+    @Volatile private var thermalScalePercent = 100
+    private var thermalLastChangeMs = 0L
+    private val thermalHandler by lazy { android.os.Handler(android.os.Looper.getMainLooper()) }
+    private val thermalTick = object : Runnable {
+        override fun run() {
+            thermalEvaluate()
+            thermalHandler.postDelayed(this, THERMAL_POLL_MS)
+        }
+    }
+
+    /** True bila "Uji mesin murni" menyala: sistem tambahan Amber tidak dijalankan selama bermain. */
+    private val bareEngine: Boolean get() = SettingsManager.settings.value.bareEngineTest
+
+    private fun thermalEvaluate() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        if (surfaceHolderRef == null && gameTextureView == null) return
+        val mode = DeviceProfiles.normalizeGeneralGcMode(SettingsManager.settings.value.generalGcMode)
+        val status = try {
+            (getSystemService(POWER_SERVICE) as android.os.PowerManager).currentThermalStatus
+        } catch (_: Throwable) {
+            return
+        }
+        val wanted = if (mode == DeviceProfiles.GC_DEFAULT || bareEngine) 100 else when {
+            status >= 4 -> 50
+            status == 3 -> 65
+            status == 2 -> 80
+            else -> 100
+        }
+        if (wanted == thermalScalePercent) return
+        val now = SystemClock.elapsedRealtime()
+        val lowering = wanted < thermalScalePercent
+        // Turun cepat (30 detik antar perubahan), naik pelan (90 detik) supaya tidak bolak-balik dan tidak patah-patah.
+        if (now - thermalLastChangeMs < (if (lowering) THERMAL_LOWER_GAP_MS else THERMAL_RAISE_GAP_MS)) return
+        thermalScalePercent = wanted
+        thermalLastChangeMs = now
+        LoggerBridge.append("▷ [Suhu] Status panas Android $status: skala resolusi tambahan $wanted%")
+        pushResolutionToSurface("${SettingsManager.settings.value.resolutionRatio}% x $wanted% (suhu)")
     }
 
     /** Skala persen dari menu dalam game. Memilihnya berarti keluar dari mode ukuran kustom (bila sedang aktif). */
@@ -624,6 +684,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        thermalHandler.postDelayed(thermalTick, THERMAL_FIRST_MS)
         PhysicalMouseChecker.initChecker(this)
         // Activity baru belum memegang pointer capture, apa pun keadaan activity sebelumnya.
         LauncherMouse.captureHeld.value = false
@@ -691,7 +752,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
         // Discord Rich Presence (opsional): hanya pada build yang membawa SDK dan bila pemain menyalakannya.
         // Tanpa aplikasi Discord di HP ini, attach() langsung menyerah dan tidak ada yang berjalan.
-        if (BuildConfig.HAS_DISCORD_SDK && SettingsManager.settings.value.discordRpcEnabled) {
+        if (BuildConfig.HAS_DISCORD_SDK && SettingsManager.settings.value.discordRpcEnabled && !bareEngine) {
             val rpc = SettingsManager.settings.value
             DiscordPresence.startGame(
                 this, mcVersion, loader, instanceName,
@@ -851,7 +912,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         } catch (_: Throwable) {}
 
         LoggerBridge.setListener { text ->
-            if (text != null) {
+            // Uji mesin murni: baris log tetap dibaca (supaya pipa keluaran game tidak penuh) tetapi tidak diproses.
+            if (text != null && !bareEngine) {
                 // Discord: baca server dari log (langsung kembali bila fitur mati atau build tanpa SDK)
                 if (BuildConfig.HAS_DISCORD_SDK) DiscordPresence.onGameLogLine(text)
                 pendingLogs.offer(text)
@@ -2037,12 +2099,16 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                 )
                 liveLogs.add("[Amber Engine] Memulai eksekusi VMLauncher.launchJVM()...")
                 // Pemantau hanya mencatat ke log tiap 30 detik; tidak mengubah apa pun pada game.
-                val perfMonitor = GamePerfMonitor(this, gcLogFile)
-                perfMonitor.start()
+                // Uji mesin murni: tanpa pemantau sama sekali.
+                val perfMonitor = if (bareEngine) null else GamePerfMonitor(this, gcLogFile)
+                perfMonitor?.start()
+                if (bareEngine) {
+                    LoggerBridge.append("▷ [Uji] Mesin murni: pemantau kinerja, Discord, penyesuaian suhu, salinan log, dan HUD FPS dimatikan")
+                }
                 val exitCode = try {
                     VMLauncher.launchJVM(jvmArgs.toTypedArray())
                 } finally {
-                    perfMonitor.stop()
+                    perfMonitor?.stop()
                 }
                 liveLogs.add("[Amber Engine] JVM selesai dengan kode keluar: $exitCode")
                 runOnUiThread {
@@ -2197,7 +2263,7 @@ fun GameScreen(
         while (isActive) {
             // Tampilan FPS dan RAM dimatikan di Pengaturan atau menu: tidak ada yang membaca angkanya (kecuali menu atau
             // panel log yang sedang terbuka), jadi pembacaan dan penggambarannya dilewati sama sekali.
-            val hudShown = SettingsManager.settings.value.showFpsHud && wantPerfHint
+            val hudShown = SettingsManager.settings.value.showFpsHud && wantPerfHint && !SettingsManager.settings.value.bareEngineTest
             if (hudShown || showInGameSettingsDialog || isConsoleVisible) {
                 try {
                     currentFps = CallbackBridge.getCurrentFps()
@@ -2562,7 +2628,7 @@ fun GameScreen(
                         fps = { currentFps },
                         perfText = { perfText },
                         perfWarn = { perfWarn },
-                        fpsHudEnabled = launcherSettings.showFpsHud,
+                        fpsHudEnabled = launcherSettings.showFpsHud && !launcherSettings.bareEngineTest,
                         onFpsClick = { showInGameSettingsDialog = true },
                         onToggleKeyboard = { isKeyboardRequested = !isKeyboardRequested },
                         onToggleControls = { isControlVisible = !isControlVisible },

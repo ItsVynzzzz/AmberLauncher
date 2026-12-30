@@ -94,6 +94,15 @@ fun DeviceProfileCard() {
                     SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(generalGcMode = modeId))
                 }
             )
+            SettingDivider()
+            SettingSwitchRow(
+                title = "Uji mesin murni (tanpa sistem tambahan Amber)",
+                desc = "Mematikan pemantau kinerja, Discord, penyesuaian suhu, salinan log ke layar, dan tampilan FPS saat bermain, untuk membandingkan FPS dengan dan tanpa sistem tambahan Amber. Bandingkan lewat FPS bawaan Minecraft (F3) di tempat yang sama. Matikan lagi setelah selesai menguji.",
+                checked = settings.bareEngineTest,
+                onCheckedChange = { on ->
+                    SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(bareEngineTest = on))
+                }
+            )
             Text(
                 text = "Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.",
                 fontSize = 11.sp,

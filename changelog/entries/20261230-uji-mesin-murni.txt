@@ -1,0 +1,5 @@
+# judul: Uji mesin murni dan resolusi turun sementara saat HP panas
+[id]
+~ Saklar baru "Uji mesin murni" di Pengaturan > Optimasi performa mematikan sistem tambahan Amber saat bermain (pemantau kinerja, Discord, salinan log, HUD FPS) supaya FPS bisa dibandingkan dengan dan tanpa sistem itu. Juga: saat Android melaporkan HP panas, resolusi game turun sementara ke 80%, 65%, atau 50% lalu kembali setelah dingin (mode Auto dan Performa).
+[en]
+~ New "Bare engine test" switch in Settings > Performance tuning turns off Amber's extra systems while playing (performance monitor, Discord, log copy, FPS HUD) so FPS can be compared with and without them. Also: when Android reports the phone as hot, game resolution temporarily drops to 80%, 65% or 50% and returns once it cools (Auto and Performance modes).

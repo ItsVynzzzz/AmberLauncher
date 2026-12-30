@@ -5,10 +5,10 @@ import androidx.compose.ui.geometry.Size
 
 /**
  * Geser antar tombol. Satu jari yang mulai di tombol W tetap "dimiliki" tombol W walau jarinya sudah keluar
- * dari kotaknya, jadi tanpa bantuan, menggeser ke D tidak menekan D. Di sini tiap tombol keyboard biasa mendaftar
- * (posisi dan ukurannya di layar), lalu gesture tombol yang sedang ditahan bertanya "tombol mana di bawah
- * jariku sekarang?" dan memindahkan tekanan: tombol baru ditekan dulu, baru tombol lama dilepas, supaya
- * gerakan berpindah-pindah tidak tersendat sesaat.
+ * dari kotaknya, jadi tanpa bantuan, menggeser ke D tidak menekan D. Di sini tiap tombol (keyboard, mouse,
+ * kunci, makro) mendaftar (posisi dan ukurannya di layar), lalu gesture tombol yang sedang ditahan bertanya
+ * "tombol mana di bawah jariku sekarang?" dan memindahkan tekanan: tombol baru ditekan dulu, baru tombol lama
+ * dilepas, supaya gerakan berpindah-pindah tidak tersendat sesaat.
  *
  * Tiap tombol menghitung berapa jari yang menahannya ([Target.holds]). Tombol baru benar-benar ditekan pada
  * jari pertama dan dilepas pada jari terakhir, jadi dua jari di tombol yang sama atau satu jari yang melintas
@@ -20,8 +20,8 @@ internal object ButtonSlide {
 
     class Target(
         /**
-         * Tombol keyboard biasa yang boleh dilewati jari. Tombol mouse (pukul/pakai) tidak: terlewat satu kali
-         * saat berlari berarti memukul tanpa sengaja.
+         * Tombol yang boleh dilewati jari: semua tombol yang menekan sesuatu, termasuk tombol serang/pakai, tombol
+         * kunci, dan makro. Hanya tombol yang cuma mengatur layer yang tidak.
          */
         val slideable: Boolean
     ) {

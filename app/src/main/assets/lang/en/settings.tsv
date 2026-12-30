@@ -150,3 +150,5 @@ Ukuran UI	UI size
 Perbesar atau perkecil seluruh tampilan launcher (menu, tombol, dan teks). Bawaan 100%. Di layar sempit batas atasnya turun sendiri supaya tombol tidak terpotong.	Make the whole launcher interface (menus, buttons and text) bigger or smaller. Default is 100%. On narrow screens the upper limit lowers itself so buttons don't get cut off.
 Ukuran skin di Home	Skin size on Home
 Besar figur skin di Home saja, terpisah dari Ukuran UI. Bawaan 100%.	Size of the skin figure on Home only, separate from UI size. Default is 100%.
+Uji mesin murni (tanpa sistem tambahan Amber)	Bare engine test (no extra Amber systems)
+Mematikan pemantau kinerja, Discord, penyesuaian suhu, salinan log ke layar, dan tampilan FPS saat bermain, untuk membandingkan FPS dengan dan tanpa sistem tambahan Amber. Bandingkan lewat FPS bawaan Minecraft (F3) di tempat yang sama. Matikan lagi setelah selesai menguji.	Turns off the performance monitor, Discord, temperature adjustment, on-screen log copy and FPS display while playing, so you can compare FPS with and without Amber's extra systems. Compare using Minecraft's own FPS (F3) in the same spot. Turn it off again after testing.

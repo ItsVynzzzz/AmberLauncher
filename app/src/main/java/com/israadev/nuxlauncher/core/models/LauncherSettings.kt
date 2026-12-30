@@ -133,6 +133,9 @@ data class LauncherSettings(
     // Mode optimasi JVM di semua HP: "auto" (tampil: Auto, bawaan launcher), "serial" (tampil: Performa),
     // atau "default" (tampil: Default, tanpa flag GC tambahan dari launcher).
     val generalGcMode: String = "auto",
+    // Uji mesin murni: mematikan sistem tambahan Amber selama bermain (pemantau kinerja, Discord, penyesuaian suhu,
+    // salinan log ke layar, HUD FPS) untuk membandingkan FPS dengan dan tanpa sistem itu. Harus mati bawaan.
+    val bareEngineTest: Boolean = false,
 
     // MobileGlues: launcher memberi folder config sendiri (MG_DIR_PATH) supaya MobileGlues membaca config.json
     // dan cache terjemahan shader menyala. Mati = MobileGlues memakai bawaan paksanya (tanpa cache).

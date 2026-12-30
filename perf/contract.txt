@@ -29,3 +29,13 @@ nilai;;app/src/main/java/com/israadev/nuxlauncher/core/renderer/MobileGluesConfi
 nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;totalRamForOptions >= 7000 -> "(\d+)";;6;;Jarak pandang awal HP RAM 7 GB ke atas
 nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;totalRamForOptions >= 5000 -> "(\d+)";;4;;Jarak pandang awal HP RAM 5 sampai 7 GB
 nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;(?s)totalRamForOptions >= 5000 -> "\d+"\s*else -> "(\d+)";;2;;Jarak pandang awal HP RAM kecil (acuan Oppo A3X)
+#
+# Penyesuaian resolusi saat HP panas (GameActivity.kt). Di log HP uji FPS jatuh dari 58 ke 5-10 saat status panas naik.
+nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;status >= 4 -> (\d+);;50;;Skala resolusi tambahan saat status panas kritis atau lebih
+nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;status == 3 -> (\d+);;65;;Skala resolusi tambahan saat status panas berat (SEVERE)
+nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;status == 2 -> (\d+);;80;;Skala resolusi tambahan saat status panas sedang (MODERATE)
+nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;(thermalHandler\.postDelayed\(thermalTick, THERMAL_FIRST_MS\));;thermalHandler.postDelayed(thermalTick, THERMAL_FIRST_MS);;Pemantau suhu harus dijalankan saat game dibuka; tanpa baris ini resolusi tidak pernah turun saat panas
+nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;(val thermal = thermalScalePercent / 100f);;val thermal = thermalScalePercent / 100f;;Skala suhu harus ikut menentukan ukuran game
+#
+# Uji mesin murni: saklar pembanding FPS dengan dan tanpa sistem tambahan Amber. Harus mati bawaan.
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val bareEngineTest: Boolean = (\w+);;false;;Bila menyala bawaan, semua pemain kehilangan Discord, HUD FPS, dan pemantau kinerja tanpa sadar

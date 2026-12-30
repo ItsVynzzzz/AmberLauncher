@@ -67,7 +67,9 @@ import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
 import com.movtery.zalithlauncher.bridge.CURSOR_DISABLED
 import com.movtery.zalithlauncher.bridge.ZLBridgeStates
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
@@ -498,6 +500,11 @@ private fun SystemIconButton(
     )
 }
 
+/** Penanda "jari terakhir sudah lepas" untuk tombol toggle/makro yang ditekan lewat geser antar tombol. */
+private class SlideRelease {
+    var signal: CompletableDeferred<Unit>? = null
+}
+
 /**
  * Menjalankan [block] tiap ada jari BARU yang menyentuh tombol. Sengaja bukan awaitEachGesture + awaitFirstDown:
  * keduanya menunggu SEMUA jari terangkat dulu, jadi satu jari lain atau telapak tangan yang cuma menempel di
@@ -714,21 +721,198 @@ fun CustomVirtualButton(
     // Tombol yang boleh memutar kamera bila digeser (hanya bila dinyalakan di Pengaturan, lihat di bawah).
     val lookDrag = button.isMouseButton || button.keyCode == LwjglGlfwKeycode.GLFW_KEY_SPACE
 
-    // Geser antar tombol (lihat ButtonSlide): tombol biasa mendaftar dengan posisinya di layar, dan cara
-    // menekan/melepasnya (termasuk tampilan tertekan) dititipkan lewat setDown. Hanya tombol "tahan = aktif".
-    val slideTarget = remember(button.id, button.isMouseButton, button.layerOnly) {
-        ButtonSlide.Target(slideable = !button.isMouseButton && !button.layerOnly)
-    }
-    val applyDown = rememberUpdatedState<(Boolean) -> Unit> { down ->
-        isPressed = down
-        sendPress(down)
-    }
-    if (simple) {
-        DisposableEffect(slideTarget) {
-            slideTarget.setDown = { down -> applyDown.value(down) }
-            ButtonSlide.register(slideTarget)
-            onDispose { ButtonSlide.unregister(slideTarget) }
+    // Aksi menekan tombol toggle/makro/turbo/kombo. [waitRelease] menunggu sampai jari terakhir yang menahan
+    // tombol ini terangkat; dipakai bersama oleh sentuhan langsung dan oleh jari yang bergeser masuk (ButtonSlide).
+    suspend fun runPress(waitRelease: suspend () -> Unit) {
+        if (button.isMacro) {
+            when (button.macroType) {
+                "COMMAND" -> {
+                    val cmd = button.macroCommand.trim()
+                    if (cmd.isNotEmpty()) {
+                        isPressed = true
+                        macroTypingScope.launch {
+                            try {
+                                if (cmd.startsWith("/")) {
+                                    CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_SLASH, true)
+                                    delay(20)
+                                    CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_SLASH, false)
+                                    delay(50)
+                                    val chars = cmd.substring(1)
+                                    for (ch in chars) {
+                                        CallbackBridge.sendChar(ch, 0)
+                                        delay(10)
+                                    }
+                                } else {
+                                    CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_T, true)
+                                    delay(20)
+                                    CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_T, false)
+                                    delay(50)
+                                    for (ch in cmd) {
+                                        CallbackBridge.sendChar(ch, 0)
+                                        delay(10)
+                                    }
+                                }
+                                delay(40)
+                                CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_ENTER, true)
+                                delay(25)
+                                CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_ENTER, false)
+                            } finally {
+                                delay(50)
+                                isPressed = false
+                            }
+                        }
+                        waitRelease()
+                    }
+                }
+                "COMBO" -> {
+                    val comboKeys = if (button.macroComboKeys.isNotEmpty()) {
+                        button.macroComboKeys
+                    } else if (button.macroComboKey != 0) {
+                        listOf(button.macroComboKey)
+                    } else emptyList()
+
+                    if (button.isToggle) {
+                        isPressed = !isPressed
+                        if (isPressed) {
+                            for (k in comboKeys) {
+                                CallbackBridge.sendKeyPress(k, true)
+                                delay(12)
+                            }
+                            sendPress(true)
+                        } else {
+                            sendPress(false)
+                            for (k in comboKeys.reversed()) {
+                                CallbackBridge.sendKeyPress(k, false)
+                                delay(12)
+                            }
+                        }
+                    } else {
+                        isPressed = true
+                        for (k in comboKeys) {
+                            CallbackBridge.sendKeyPress(k, true)
+                            delay(12)
+                        }
+                        sendPress(true)
+                        waitRelease()
+                        sendPress(false)
+                        for (k in comboKeys.reversed()) {
+                            CallbackBridge.sendKeyPress(k, false)
+                            delay(12)
+                        }
+                        isPressed = false
+                    }
+                }
+                "SEQUENCE" -> {
+                    val id = button.id
+                    val mode = button.macroRunMode
+                    if (MacroRegistry.isRunning(id)) {
+                        // Ketuk saat makro berjalan = hentikan (tombol dilepas pun melepas semua tombol tertahan).
+                        MacroRegistry.stop(id)
+                    } else if (script.isNotEmpty()) {
+                        val repeat = if (mode == MacroRunMode.ONCE) {
+                            button.macroRepeat.coerceIn(1, MacroScript.MAX_REPEAT)
+                        } else {
+                            0 // tanpa batas, berhenti saat dilepas / diketuk lagi
+                        }
+                        val loopDelay = button.macroLoopDelayMs.toLong()
+                        val jitterPct = button.macroJitterPercent
+                        MacroRegistry.start(id, macroTypingScope) {
+                            MacroRunner.run(BridgeMacroIO, script, repeat, loopDelay, jitterPct)
+                        }
+                        if (mode == MacroRunMode.HOLD) {
+                            waitRelease()
+                            MacroRegistry.stop(id)
+                        }
+                    }
+                }
+                "TURBO" -> {
+                    val interval = button.macroTurboIntervalMs.coerceAtLeast(30L)
+                    val downTime = (interval / 2).coerceAtLeast(15L)
+                    val upTime = (interval - downTime).coerceAtLeast(15L)
+
+                    if (button.isToggle) {
+                        isPressed = !isPressed
+                        if (isPressed) {
+                            turboJob = coroutineScope.launch {
+                                while (isActive) {
+                                    sendPress(true)
+                                    delay(MacroRunner.jitter(downTime, button.macroJitterPercent))
+                                    sendPress(false)
+                                    delay(MacroRunner.jitter(upTime, button.macroJitterPercent))
+                                }
+                            }
+                        } else {
+                            turboJob?.cancel()
+                            turboJob = null
+                            sendPress(false)
+                        }
+                    } else {
+                        isPressed = true
+                        val job = coroutineScope.launch {
+                            while (isActive) {
+                                sendPress(true)
+                                delay(MacroRunner.jitter(downTime, button.macroJitterPercent))
+                                sendPress(false)
+                                delay(MacroRunner.jitter(upTime, button.macroJitterPercent))
+                            }
+                        }
+                        waitRelease()
+                        job.cancel()
+                        sendPress(false)
+                        isPressed = false
+                    }
+                }
+                else -> {
+                    if (button.isToggle) {
+                        isPressed = !isPressed
+                        sendPress(isPressed)
+                    } else {
+                        isPressed = true
+                        sendPress(true)
+                        waitRelease()
+                        isPressed = false
+                        sendPress(false)
+                    }
+                }
+            }
+        } else {
+            if (button.isToggle) {
+                isPressed = !isPressed
+                sendPress(isPressed)
+            } else {
+                isPressed = true
+                sendPress(true)
+                waitRelease()
+                isPressed = false
+                sendPress(false)
+            }
         }
+    }
+
+    // Geser antar tombol (lihat ButtonSlide): semua tombol (keyboard, mouse, kunci, makro) mendaftar dengan posisinya
+    // di layar, dan cara menekan/melepasnya dititipkan lewat setDown. Tombol biasa menekan/melepas langsung; tombol
+    // kunci dan makro menjalankan aksi tekannya, lalu "melepas" saat jari terakhir terangkat.
+    val slideTarget = remember(button.id, button.layerOnly) {
+        ButtonSlide.Target(slideable = !button.layerOnly)
+    }
+    val slideRelease = remember { SlideRelease() }
+    val applyDown = rememberUpdatedState<(Boolean) -> Unit> { down ->
+        if (simple) {
+            isPressed = down
+            sendPress(down)
+        } else if (down) {
+            val signal = CompletableDeferred<Unit>()
+            slideRelease.signal = signal
+            coroutineScope.launch(start = CoroutineStart.UNDISPATCHED) { runPress { signal.await() } }
+        } else {
+            slideRelease.signal?.complete(Unit)
+            slideRelease.signal = null
+        }
+    }
+    DisposableEffect(slideTarget) {
+        slideTarget.setDown = { down -> applyDown.value(down) }
+        ButtonSlide.register(slideTarget)
+        onDispose { ButtonSlide.unregister(slideTarget) }
     }
 
     val base = modifier
@@ -736,7 +920,7 @@ fun CustomVirtualButton(
         .drawBehind { drawControlButton(spec, isPressed || (isSequence && MacroRegistry.isRunning(button.id))) }
         .then(layerGate)
         .then(
-            if (simple && !button.isMouseButton && !button.layerOnly) {
+            if (!button.layerOnly) {
                 Modifier.onGloballyPositioned { c ->
                     slideTarget.origin = c.positionInRoot()
                     slideTarget.size = c.size.toSize()
@@ -747,230 +931,57 @@ fun CustomVirtualButton(
         )
 
     Box(
-        modifier = if (simple) {
-            base.pointerInput(button.id, button.isMouseButton, button.mouseButton, button.keyCode, button.lookThrough) {
-                val slop = 6.dp.toPx()
-                val slideInset = 4.dp.toPx()
-                awaitEachNewFinger { down ->
-                    down.consume()
-                    ButtonSlide.press(slideTarget)
-                    // Dibaca tiap jari menyentuh tombol, jadi mengubah pengaturan langsung berlaku.
-                    val settings = SettingsManager.settings.value
-                    // "Tembus sentuhan" (dari layout Zalith 2) memutar kamera tanpa menunggu pengaturan global.
-                    val canLook = (lookDrag && settings.buttonLookDrag) || button.lookThrough
-                    // Tombol yang memutar kamera saat digeser (lompat/pukul bila "Geser kamera dari tombol" nyala)
-                    // tidak ikut berpindah tombol: geserannya sudah punya arti lain.
-                    val canSlide = settings.buttonSlide && slideTarget.slideable && !canLook
-                    // Tombol yang sedang ditekan jari ini; berpindah saat jari masuk ke tombol lain.
-                    var current = slideTarget
-                    var last = down.position
-                    var looking = false
-                    try {
-                        while (true) {
-                            val event = awaitPointerEvent()
-                            val change = event.changes.firstFast { it.id == down.id } ?: break
-                            if (!change.pressed) {
-                                change.consume()
-                                break
-                            }
-                            if (canSlide) {
-                                val next = ButtonSlide.find(slideTarget.origin + change.position, slideInset, current)
-                                if (next != null) {
-                                    ButtonHaptics.tick()
-                                    // Tombol baru ditekan dulu, baru yang lama dilepas, supaya tidak ada jeda.
-                                    ButtonSlide.press(next)
-                                    ButtonSlide.release(current)
-                                    current = next
-                                }
-                            }
-                            val delta = change.position - last
-                            last = change.position
-                            if (canLook) {
-                                if (!looking && (change.position - down.position).getDistance() > slop) {
-                                    looking = true
-                                }
-                                if (looking && ZLBridgeStates.cursorMode.value == CURSOR_DISABLED) {
-                                    val sens = SettingsManager.settings.value.captureSensitivity / 100f
-                                    CallbackBridge.sendCursorDelta(delta.x * sens, delta.y * sens)
-                                }
-                            }
+        modifier = base.pointerInput(button.id, button.isMouseButton, button.mouseButton, button.keyCode, button.lookThrough, simple) {
+            val slop = 6.dp.toPx()
+            val slideInset = 4.dp.toPx()
+            awaitEachNewFinger { down ->
+                down.consume()
+                ButtonSlide.press(slideTarget)
+                // Dibaca tiap jari menyentuh tombol, jadi mengubah pengaturan langsung berlaku.
+                val settings = SettingsManager.settings.value
+                // "Tembus sentuhan" (dari layout Zalith 2) memutar kamera tanpa menunggu pengaturan global.
+                val canLook = simple && ((lookDrag && settings.buttonLookDrag) || button.lookThrough)
+                // Tombol yang memutar kamera saat digeser (lompat/pukul bila "Geser kamera dari tombol" nyala)
+                // tidak ikut berpindah tombol: geserannya sudah punya arti lain.
+                val canSlide = settings.buttonSlide && slideTarget.slideable && !canLook
+                // Tombol yang sedang ditekan jari ini; berpindah saat jari masuk ke tombol lain.
+                var current = slideTarget
+                var last = down.position
+                var looking = false
+                try {
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val change = event.changes.firstFast { it.id == down.id } ?: break
+                        if (!change.pressed) {
                             change.consume()
+                            break
                         }
-                    } finally {
-                        ButtonSlide.release(current)
+                        if (canSlide) {
+                            val next = ButtonSlide.find(slideTarget.origin + change.position, slideInset, current)
+                            if (next != null) {
+                                ButtonHaptics.tick()
+                                // Tombol baru ditekan dulu, baru yang lama dilepas, supaya tidak ada jeda.
+                                ButtonSlide.press(next)
+                                ButtonSlide.release(current)
+                                current = next
+                            }
+                        }
+                        val delta = change.position - last
+                        last = change.position
+                        if (canLook) {
+                            if (!looking && (change.position - down.position).getDistance() > slop) {
+                                looking = true
+                            }
+                            if (looking && ZLBridgeStates.cursorMode.value == CURSOR_DISABLED) {
+                                val sens = SettingsManager.settings.value.captureSensitivity / 100f
+                                CallbackBridge.sendCursorDelta(delta.x * sens, delta.y * sens)
+                            }
+                        }
+                        change.consume()
                     }
+                } finally {
+                    ButtonSlide.release(current)
                 }
-            }
-        } else {
-            base.pointerInput(button.id, button.isToggle, button.isMacro, button.macroType, button.macroCommand, button.macroComboKey, button.macroComboKeys, button.macroTurboIntervalMs, button.macroSteps, button.macroRunMode, button.macroRepeat, button.macroLoopDelayMs, button.macroJitterPercent) {
-                detectTapGestures(
-                    onPress = {
-                        ButtonHaptics.tick()
-                        if (button.isMacro) {
-                            when (button.macroType) {
-                                "COMMAND" -> {
-                                    val cmd = button.macroCommand.trim()
-                                    if (cmd.isNotEmpty()) {
-                                        isPressed = true
-                                        macroTypingScope.launch {
-                                            try {
-                                                if (cmd.startsWith("/")) {
-                                                    CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_SLASH, true)
-                                                    delay(20)
-                                                    CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_SLASH, false)
-                                                    delay(50)
-                                                    val chars = cmd.substring(1)
-                                                    for (ch in chars) {
-                                                        CallbackBridge.sendChar(ch, 0)
-                                                        delay(10)
-                                                    }
-                                                } else {
-                                                    CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_T, true)
-                                                    delay(20)
-                                                    CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_T, false)
-                                                    delay(50)
-                                                    for (ch in cmd) {
-                                                        CallbackBridge.sendChar(ch, 0)
-                                                        delay(10)
-                                                    }
-                                                }
-                                                delay(40)
-                                                CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_ENTER, true)
-                                                delay(25)
-                                                CallbackBridge.sendKeyPress(LwjglGlfwKeycode.GLFW_KEY_ENTER, false)
-                                            } finally {
-                                                delay(50)
-                                                isPressed = false
-                                            }
-                                        }
-                                        tryAwaitRelease()
-                                    }
-                                }
-                                "COMBO" -> {
-                                    val comboKeys = if (button.macroComboKeys.isNotEmpty()) {
-                                        button.macroComboKeys
-                                    } else if (button.macroComboKey != 0) {
-                                        listOf(button.macroComboKey)
-                                    } else emptyList()
-
-                                    if (button.isToggle) {
-                                        isPressed = !isPressed
-                                        if (isPressed) {
-                                            for (k in comboKeys) {
-                                                CallbackBridge.sendKeyPress(k, true)
-                                                delay(12)
-                                            }
-                                            sendPress(true)
-                                        } else {
-                                            sendPress(false)
-                                            for (k in comboKeys.reversed()) {
-                                                CallbackBridge.sendKeyPress(k, false)
-                                                delay(12)
-                                            }
-                                        }
-                                    } else {
-                                        isPressed = true
-                                        for (k in comboKeys) {
-                                            CallbackBridge.sendKeyPress(k, true)
-                                            delay(12)
-                                        }
-                                        sendPress(true)
-                                        tryAwaitRelease()
-                                        sendPress(false)
-                                        for (k in comboKeys.reversed()) {
-                                            CallbackBridge.sendKeyPress(k, false)
-                                            delay(12)
-                                        }
-                                        isPressed = false
-                                    }
-                                }
-                                "SEQUENCE" -> {
-                                    val id = button.id
-                                    val mode = button.macroRunMode
-                                    if (MacroRegistry.isRunning(id)) {
-                                        // Ketuk saat makro berjalan = hentikan (tombol dilepas pun melepas semua tombol tertahan).
-                                        MacroRegistry.stop(id)
-                                    } else if (script.isNotEmpty()) {
-                                        val repeat = if (mode == MacroRunMode.ONCE) {
-                                            button.macroRepeat.coerceIn(1, MacroScript.MAX_REPEAT)
-                                        } else {
-                                            0 // tanpa batas, berhenti saat dilepas / diketuk lagi
-                                        }
-                                        val loopDelay = button.macroLoopDelayMs.toLong()
-                                        val jitterPct = button.macroJitterPercent
-                                        MacroRegistry.start(id, macroTypingScope) {
-                                            MacroRunner.run(BridgeMacroIO, script, repeat, loopDelay, jitterPct)
-                                        }
-                                        if (mode == MacroRunMode.HOLD) {
-                                            tryAwaitRelease()
-                                            MacroRegistry.stop(id)
-                                        }
-                                    }
-                                }
-                                "TURBO" -> {
-                                    val interval = button.macroTurboIntervalMs.coerceAtLeast(30L)
-                                    val downTime = (interval / 2).coerceAtLeast(15L)
-                                    val upTime = (interval - downTime).coerceAtLeast(15L)
-
-                                    if (button.isToggle) {
-                                        isPressed = !isPressed
-                                        if (isPressed) {
-                                            turboJob = coroutineScope.launch {
-                                                while (isActive) {
-                                                    sendPress(true)
-                                                    delay(MacroRunner.jitter(downTime, button.macroJitterPercent))
-                                                    sendPress(false)
-                                                    delay(MacroRunner.jitter(upTime, button.macroJitterPercent))
-                                                }
-                                            }
-                                        } else {
-                                            turboJob?.cancel()
-                                            turboJob = null
-                                            sendPress(false)
-                                        }
-                                    } else {
-                                        isPressed = true
-                                        val job = coroutineScope.launch {
-                                            while (isActive) {
-                                                sendPress(true)
-                                                delay(MacroRunner.jitter(downTime, button.macroJitterPercent))
-                                                sendPress(false)
-                                                delay(MacroRunner.jitter(upTime, button.macroJitterPercent))
-                                            }
-                                        }
-                                        tryAwaitRelease()
-                                        job.cancel()
-                                        sendPress(false)
-                                        isPressed = false
-                                    }
-                                }
-                                else -> {
-                                    if (button.isToggle) {
-                                        isPressed = !isPressed
-                                        sendPress(isPressed)
-                                    } else {
-                                        isPressed = true
-                                        sendPress(true)
-                                        tryAwaitRelease()
-                                        isPressed = false
-                                        sendPress(false)
-                                    }
-                                }
-                            }
-                        } else {
-                            if (button.isToggle) {
-                                isPressed = !isPressed
-                                sendPress(isPressed)
-                            } else {
-                                isPressed = true
-                                sendPress(true)
-                                tryAwaitRelease()
-                                isPressed = false
-                                sendPress(false)
-                            }
-                        }
-                    }
-                )
             }
         }
     )

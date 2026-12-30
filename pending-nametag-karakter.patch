@@ -1,0 +1,614 @@
+diff --git a/app/src/main/assets/lang/en/home-nametag.tsv b/app/src/main/assets/lang/en/home-nametag.tsv
+new file mode 100644
+index 0000000..cdb8b4e
+--- /dev/null
++++ b/app/src/main/assets/lang/en/home-nametag.tsv
+@@ -0,0 +1,3 @@
++# Label nama pemain di atas karakter Home
++Nama pemain di atas skin	Player name above skin
++Label nama akun aktif di atas kepala karakter di Home, seperti di dalam game. Bawaan nyala.	A label with the active account's name above the character's head on Home, just like in the game. On by default.
+diff --git a/app/src/main/assets/lang/es/home-nametag.tsv b/app/src/main/assets/lang/es/home-nametag.tsv
+new file mode 100644
+index 0000000..8274b7d
+--- /dev/null
++++ b/app/src/main/assets/lang/es/home-nametag.tsv
+@@ -0,0 +1,3 @@
++# Label nama pemain di atas karakter Home
++Nama pemain di atas skin	Nombre del jugador sobre el skin
++Label nama akun aktif di atas kepala karakter di Home, seperti di dalam game. Bawaan nyala.	Una etiqueta con el nombre de la cuenta activa sobre la cabeza del personaje en Home, igual que en el juego. Activado de forma predeterminada.
+diff --git a/app/src/main/assets/lang/fil/home-nametag.tsv b/app/src/main/assets/lang/fil/home-nametag.tsv
+new file mode 100644
+index 0000000..58ccd8f
+--- /dev/null
++++ b/app/src/main/assets/lang/fil/home-nametag.tsv
+@@ -0,0 +1,3 @@
++# Label nama pemain di atas karakter Home
++Nama pemain di atas skin	Pangalan ng manlalaro sa ibabaw ng skin
++Label nama akun aktif di atas kepala karakter di Home, seperti di dalam game. Bawaan nyala.	Label na may pangalan ng aktibong account sa ibabaw ng ulo ng karakter sa Home, tulad sa loob ng laro. Naka-on bilang default.
+diff --git a/app/src/main/assets/lang/pt/home-nametag.tsv b/app/src/main/assets/lang/pt/home-nametag.tsv
+new file mode 100644
+index 0000000..b1f18e1
+--- /dev/null
++++ b/app/src/main/assets/lang/pt/home-nametag.tsv
+@@ -0,0 +1,3 @@
++# Label nama pemain di atas karakter Home
++Nama pemain di atas skin	Nome do jogador acima da skin
++Label nama akun aktif di atas kepala karakter di Home, seperti di dalam game. Bawaan nyala.	Um r\u00f3tulo com o nome da conta ativa acima da cabe\u00e7a do personagem na Home, como dentro do jogo. Ativado por padr\u00e3o.
+diff --git a/app/src/main/assets/lang/th/home-nametag.tsv b/app/src/main/assets/lang/th/home-nametag.tsv
+new file mode 100644
+index 0000000..4898100
+--- /dev/null
++++ b/app/src/main/assets/lang/th/home-nametag.tsv
+@@ -0,0 +1,3 @@
++# Label nama pemain di atas karakter Home
++Nama pemain di atas skin	\u0e0a\u0e37\u0e48\u0e2d\u0e1c\u0e39\u0e49\u0e40\u0e25\u0e48\u0e19\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e2a\u0e01\u0e34\u0e19
++Label nama akun aktif di atas kepala karakter di Home, seperti di dalam game. Bawaan nyala.	\u0e1b\u0e49\u0e32\u0e22\u0e0a\u0e37\u0e48\u0e2d\u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49\u0e07\u0e32\u0e19\u0e2d\u0e22\u0e39\u0e48\u0e40\u0e2b\u0e19\u0e37\u0e2d\u0e2b\u0e31\u0e27\u0e15\u0e31\u0e27\u0e25\u0e30\u0e04\u0e23\u0e43\u0e19\u0e2b\u0e19\u0e49\u0e32 Home \u0e40\u0e2b\u0e21\u0e37\u0e2d\u0e19\u0e43\u0e19\u0e40\u0e01\u0e21 \u0e40\u0e1b\u0e34\u0e14\u0e44\u0e27\u0e49\u0e40\u0e1b\u0e47\u0e19\u0e04\u0e48\u0e32\u0e40\u0e23\u0e34\u0e48\u0e21\u0e15\u0e49\u0e19
+diff --git a/app/src/main/assets/lang/vi/home-nametag.tsv b/app/src/main/assets/lang/vi/home-nametag.tsv
+new file mode 100644
+index 0000000..a0b0545
+--- /dev/null
++++ b/app/src/main/assets/lang/vi/home-nametag.tsv
+@@ -0,0 +1,3 @@
++# Label nama pemain di atas karakter Home
++Nama pemain di atas skin	T\u00ean ng\u01b0\u1eddi ch\u01a1i ph\u00eda tr\u00ean skin
++Label nama akun aktif di atas kepala karakter di Home, seperti di dalam game. Bawaan nyala.	Nh\u00e3n t\u00ean t\u00e0i kho\u1ea3n \u0111ang d\u00f9ng ph\u00eda tr\u00ean \u0111\u1ea7u nh\u00e2n v\u1eadt \u1edf Home, gi\u1ed1ng nh\u01b0 trong game. M\u1eb7c \u0111\u1ecbnh b\u1eadt.
+diff --git a/app/src/main/assets/lang/zh/home-nametag.tsv b/app/src/main/assets/lang/zh/home-nametag.tsv
+new file mode 100644
+index 0000000..8b41ccc
+--- /dev/null
++++ b/app/src/main/assets/lang/zh/home-nametag.tsv
+@@ -0,0 +1,3 @@
++# Label nama pemain di atas karakter Home
++Nama pemain di atas skin	\u76ae\u80a4\u4e0a\u65b9\u663e\u793a\u73a9\u5bb6\u540d
++Label nama akun aktif di atas kepala karakter di Home, seperti di dalam game. Bawaan nyala.	\u5728\u4e3b\u9875\u89d2\u8272\u5934\u9876\u663e\u793a\u5f53\u524d\u8d26\u53f7\u540d\u79f0\u7684\u6807\u7b7e\uff0c\u548c\u6e38\u620f\u5185\u4e00\u6837\u3002\u9ed8\u8ba4\u5f00\u542f\u3002
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+index 8bd7fbf..adb4b56 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt
+@@ -200,6 +200,8 @@ data class LauncherSettings(
+     // Pratinjau skin akun aktif di Home (figur diam di kanan atas tombol PLAY, geser untuk memutar).
+     // Digambar di kanvas tanpa animasi, tapi bisa dimatikan untuk HP yang sangat lemah.
+     val homeSkinPreview: Boolean = true,
++    // Label nama pemain di atas kepala figur skin di Home (hanya tampil bila homeSkinPreview menyala).
++    val homeNametag: Boolean = true,
+ 
+     // Penyesuaian ukuran, dua pengaturan terpisah. 100 = ukuran bawaan (tidak mengubah apa pun).
+     // uiScalePercent: seluruh UI launcher (70 - 130). homeSkinScalePercent: hanya figur skin di Home (50 - 130).
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/components/PlayerNametag.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/components/PlayerNametag.kt
+new file mode 100644
+index 0000000..a2507a0
+--- /dev/null
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/components/PlayerNametag.kt
+@@ -0,0 +1,78 @@
++package com.israadev.nuxlauncher.ui.components
++
++import androidx.compose.foundation.background
++import androidx.compose.foundation.border
++import androidx.compose.foundation.layout.fillMaxSize
++import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.shape.RoundedCornerShape
++import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.graphics.Color
++import androidx.compose.ui.layout.Layout
++import androidx.compose.ui.text.font.FontWeight
++import androidx.compose.ui.text.style.TextOverflow
++import androidx.compose.ui.unit.Constraints
++import androidx.compose.ui.unit.Dp
++import androidx.compose.ui.unit.dp
++import androidx.compose.ui.unit.sp
++import kotlin.math.roundToInt
++
++/** Ruang di atas kepala figur (dp) yang disisakan untuk nametag: tinggi label ditambah celah ke topi. */
++internal const val NAMETAG_RESERVE_DP = 24f
++
++private const val NAMETAG_GAP_DP = 3f
++private val NametagFill = Color.Black.copy(alpha = 0.45f)
++private val NametagLine = Color.White.copy(alpha = 0.14f)
++
++/**
++ * Label nama pemain seperti di dalam game: kotak gelap transparan berisi nama putih. Nama pemain tampil apa adanya
++ * (tidak diterjemahkan), satu baris, dan dipotong dengan "..." bila lebih lebar dari ruangnya.
++ */
++@Composable
++internal fun PlayerNametag(name: String, modifier: Modifier = Modifier) {
++    val shape = RoundedCornerShape(4.dp)
++    Text(
++        text = name,
++        color = Color.White,
++        fontSize = 11.sp,
++        fontWeight = FontWeight.Medium,
++        letterSpacing = 0.2.sp,
++        maxLines = 1,
++        overflow = TextOverflow.Ellipsis,
++        modifier = modifier
++            .background(NametagFill, shape)
++            .border(1.dp, NametagLine, shape)
++            .padding(horizontal = 7.dp, vertical = 2.dp)
++    )
++}
++
++/**
++ * Menaruh [PlayerNametag] rata tengah tepat di atas puncak kepala figur. [headTop] menerima lebar dan tinggi area
++ * gambar figur (piksel, di luar [inset] atas dan bawah) dan mengembalikan sumbu y puncak topi di area itu; rumusnya
++ * harus sama dengan yang dipakai penggambar figur. Lapisan ini memenuhi ukuran induknya, tetapi tidak menangani
++ * sentuhan dan hanya menaruh satu label, jadi geser dan ketuk pada figur di belakangnya tetap jalan.
++ */
++@Composable
++internal fun NametagAboveHead(
++    name: String,
++    inset: Dp,
++    headTop: (width: Float, height: Float) -> Float,
++    modifier: Modifier = Modifier
++) {
++    Layout(
++        content = { PlayerNametag(name) },
++        modifier = modifier.fillMaxSize()
++    ) { measurables, constraints ->
++        val width = if (constraints.hasBoundedWidth) constraints.maxWidth else constraints.minWidth
++        val height = if (constraints.hasBoundedHeight) constraints.maxHeight else constraints.minHeight
++        val tag = measurables.first().measure(Constraints(maxWidth = width.coerceAtLeast(0)))
++        val pad = inset.roundToPx()
++        val gap = NAMETAG_GAP_DP.dp.roundToPx()
++        val top = pad + headTop(width.toFloat(), (height - 2 * pad).coerceAtLeast(0).toFloat())
++        val y = (top - gap - tag.height).roundToInt()
++        layout(width, height) {
++            tag.place((width - tag.width) / 2, y)
++        }
++    }
++}
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt
+index 01e8a10..333cddb 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/AccountsScreen.kt
+@@ -58,6 +58,7 @@ import android.graphics.Bitmap
+ import com.israadev.nuxlauncher.core.skin.SkinUtils
+ import androidx.compose.ui.platform.LocalClipboardManager
+ import androidx.compose.ui.platform.LocalContext
++import androidx.compose.ui.platform.LocalDensity
+ import androidx.compose.ui.text.AnnotatedString
+ import androidx.compose.ui.text.font.FontFamily
+ import androidx.compose.ui.text.font.FontWeight
+@@ -668,7 +669,9 @@ internal fun AccountSkinPreview(
+     modifier: Modifier = Modifier,
+     forHome: Boolean = false,
+     // Pengali ukuran figur (1 = muat pas di ruangnya). Kaki tetap di tempat; figur tumbuh ke atas dan samping.
+-    scale: Float = 1f
++    scale: Float = 1f,
++    // Nama pemain di atas kepala (null = tanpa label). Figur disisakan ruang di atas supaya labelnya tidak keluar area.
++    nametag: String? = null
+ ) {
+     val textures = rememberSkinTextures(account, forHome)
+     val skin = textures.skin
+@@ -695,18 +698,39 @@ internal fun AccountSkinPreview(
+             )
+         }
+     } else {
+-        Canvas(
+-            modifier = modifier
+-                .padding(vertical = 6.dp)
+-                .pointerInput(account.id) {
+-                    detectHorizontalDragGestures { _, dragX -> angle += dragX * 0.012f }
+-                }
+-        ) {
+-            drawSkin3D(skin, cape, slim, angle, scale)
++        val tagName = nametag?.takeIf { it.isNotBlank() }
++        val reserve = if (tagName != null) with(LocalDensity.current) { NAMETAG_RESERVE_DP.dp.toPx() } else 0f
++        Box(modifier = modifier) {
++            Canvas(
++                modifier = Modifier
++                    .fillMaxSize()
++                    .padding(vertical = 6.dp)
++                    .pointerInput(account.id) {
++                        detectHorizontalDragGestures { _, dragX -> angle += dragX * 0.012f }
++                    }
++            ) {
++                drawSkin3D(skin, cape, slim, angle, scale, reserve)
++            }
++            if (tagName != null) {
++                NametagAboveHead(
++                    name = tagName,
++                    inset = 6.dp,
++                    headTop = { w, h -> skinHatTop(w, h, scale, reserve) }
++                )
++            }
+         }
+     }
+ }
+ 
++/** Sumbu y puncak topi figur di kanvas [w] x [h]; rumus yang sama dengan [drawSkin3D]. */
++private fun skinHatTop(w: Float, h: Float, scale: Float, reserve: Float): Float {
++    val fitUnit = minOf(w / 17.2f, (h - reserve) / 33.2f)
++    if (fitUnit <= 0f) return 0f
++    val unit = fitUnit * scale.coerceIn(0.2f, 3f)
++    val oy = (h + reserve - 32f * fitUnit) / 2f + 32f * fitUnit - 32f * unit
++    return oy - 0.5f * unit
++}
++
+ /**
+  * Satu kotak bagian tubuh: posisi (pusat x, sisi atas) dan ukuran dalam piksel skin, plus asal tekstur.
+  * [grow] = seberapa jauh lapisan luar (topi, jaket, lengan baju, celana) menggembung ke tiap arah, dalam
+@@ -741,16 +765,20 @@ private fun skinShade(facing: Float): ColorFilter {
+  * badannya, seperti di game, jadi punya ketebalan dan tidak terlihat seperti tempelan rata. Tiap sisi juga
+  * diberi bayangan halus menurut seberapa miring ia terhadap kamera, supaya badan terasa bervolume.
+  */
+-private fun DrawScope.drawSkin3D(img: ImageBitmap, cape: ImageBitmap?, slim: Boolean, angle: Float, scale: Float = 1f) {
++private fun DrawScope.drawSkin3D(
++    img: ImageBitmap, cape: ImageBitmap?, slim: Boolean, angle: Float, scale: Float = 1f,
++    // Ruang di atas (px) yang dikosongkan untuk nametag; 0 = figur memakai seluruh tinggi seperti biasa
++    reserveTop: Float = 0f
++) {
+     val legacy = img.height < 64
+     val armW = if (slim) 3 else 4
+     // Ruang tambahan untuk lapisan luar yang menggembung (topi 0,5 di atas kepala) dan lengan yang berputar
+-    val fitUnit = minOf(size.width / 17.2f, size.height / 33.2f)
++    val fitUnit = minOf(size.width / 17.2f, (size.height - reserveTop) / 33.2f)
+     if (fitUnit <= 0f) return
+     val unit = fitUnit * scale.coerceIn(0.2f, 3f)
+     val ox = size.width / 2f
+-    // Garis tanah ditentukan ukuran yang muat pas; pada skala 1 hasilnya sama persis dengan sebelumnya
+-    val oy = (size.height - 32f * fitUnit) / 2f + 32f * fitUnit - 32f * unit
++    // Garis tanah ditentukan ukuran yang muat pas; pada skala 1 dan tanpa ruang sisa hasilnya sama persis dengan sebelumnya
++    val oy = (size.height + reserveTop - 32f * fitUnit) / 2f + 32f * fitUnit - 32f * unit
+     val cosA = cos(angle)
+     val sinA = sin(angle)
+     val frontShade = skinShade(abs(cosA))
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
+index 654b0c4..db047c4 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/DashboardScreen.kt
+@@ -649,6 +649,7 @@ fun DashboardScreen() {
+                                 isReady = isInstanceReady,
+                                 account = currentAccount,
+                                 showSkin = launcherSettings.homeSkinPreview,
++                                showNametag = launcherSettings.homeNametag,
+                                 skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
+                                 rendererLabel = rendererLabel,
+                                 onOpenAbout = { showAboutDialog = true },
+@@ -687,6 +688,7 @@ fun DashboardScreen() {
+                                 isReady = isInstanceReady,
+                                 account = currentAccount,
+                                 showSkin = launcherSettings.homeSkinPreview,
++                                showNametag = launcherSettings.homeNametag,
+                                 skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
+                                 rendererLabel = rendererLabel,
+                                 onOpenAbout = { showAboutDialog = true },
+@@ -1019,6 +1021,7 @@ private fun HomeScene(
+     isReady: Boolean,
+     account: UserAccount?,
+     showSkin: Boolean,
++    showNametag: Boolean,
+     skinScale: Float,
+     rendererLabel: String,
+     onOpenAbout: () -> Unit,
+@@ -1086,6 +1089,7 @@ private fun HomeScene(
+                 account = account,
+                 forHome = true,
+                 scale = skinScale,
++                nametag = if (showNametag) account.username else null,
+                 modifier = Modifier
+                     .align(Alignment.BottomEnd)
+                     .padding(
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/LivingSkin.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/LivingSkin.kt
+index f7f1418..4aae563 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/LivingSkin.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/LivingSkin.kt
+@@ -11,6 +11,7 @@ import androidx.compose.foundation.Canvas
+ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+ import androidx.compose.foundation.gestures.detectTapGestures
+ import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.LaunchedEffect
+@@ -19,6 +20,7 @@ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.mutableIntStateOf
+ import androidx.compose.runtime.mutableStateOf
+ import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberUpdatedState
+ import androidx.compose.runtime.setValue
+ import androidx.compose.runtime.snapshotFlow
+ import androidx.compose.ui.Modifier
+@@ -32,6 +34,7 @@ import androidx.compose.ui.graphics.nativeCanvas
+ import androidx.compose.ui.input.pointer.pointerInput
+ import androidx.compose.ui.layout.onGloballyPositioned
+ import androidx.compose.ui.layout.positionInRoot
++import androidx.compose.ui.platform.LocalDensity
+ import androidx.compose.ui.unit.IntSize
+ import androidx.compose.ui.unit.dp
+ import com.israadev.nuxlauncher.core.models.UserAccount
+@@ -41,6 +44,8 @@ import com.israadev.nuxlauncher.core.skin.SkinQuad
+ import com.israadev.nuxlauncher.core.skin.SkinRig
+ import com.israadev.nuxlauncher.core.skin.SkinTouch
+ import com.israadev.nuxlauncher.ui.components.LocalAmberMotion
++import com.israadev.nuxlauncher.ui.components.NAMETAG_RESERVE_DP
++import com.israadev.nuxlauncher.ui.components.NametagAboveHead
+ import com.israadev.nuxlauncher.ui.components.rememberIsResumed
+ import kotlinx.coroutines.channels.Channel
+ import kotlinx.coroutines.delay
+@@ -50,11 +55,14 @@ import kotlin.math.max
+ import kotlin.math.roundToInt
+ 
+ /** Letak figur di kanvas: piksel layar per piksel skin, tengah, garis tanah, dan tinggi kepala. */
+-private class Stage(width: Float, height: Float) {
+-    val unit = minOf(width / 17.2f, height / 33.2f)
++private class Stage(width: Float, height: Float, reserveTop: Float = 0f) {
++    // [reserveTop] = ruang di atas (px) yang dikosongkan untuk nametag; 0 = figur memakai seluruh tinggi
++    val unit = minOf(width / 17.2f, (height - reserveTop) / 33.2f)
+     val centerX = width / 2f
+-    val ground = (height + 32f * unit) / 2f
++    val ground = (height + reserveTop + 32f * unit) / 2f
+     val headY = ground - 28f * unit
++    /** Puncak topi (topi menggembung 0,5 piksel di atas kepala). */
++    val hatTop = ground - 32.5f * unit
+ }
+ 
+ /**
+@@ -63,6 +71,7 @@ private class Stage(width: Float, height: Float) {
+  * mengikuti [finger] (posisi jari di root). Bersorak saat [cheering], mengangguk saat [instanceKey] berganti.
+  * Hemat daya: 30 fps hanya menggambar ulang lapisan ini, berhenti saat aplikasi di belakang, dan tidak bergerak
+  * sendiri bila gerak antarmuka dimatikan atau Penghemat Baterai menyala.
++ * Bila [nametag] berisi nama, labelnya berdiri diam di atas kepala (figur disisakan ruang di atas untuk itu).
+  */
+ @Composable
+ internal fun LivingSkin(
+@@ -70,7 +79,8 @@ internal fun LivingSkin(
+     finger: State<Offset?>,
+     cheering: Boolean,
+     instanceKey: String?,
+-    modifier: Modifier = Modifier
++    modifier: Modifier = Modifier,
++    nametag: String? = null
+ ) {
+     val textures = rememberSkinTextures(account, forHome = true)
+     val skin = textures.skin
+@@ -88,6 +98,10 @@ internal fun LivingSkin(
+     var position by remember { mutableStateOf(Offset.Zero) }
+     var canvasSize by remember { mutableStateOf(IntSize.Zero) }
+     var shownInstance by remember(actor) { mutableStateOf(instanceKey) }
++    val tagName = nametag?.takeIf { it.isNotBlank() }
++    val reservePx = if (tagName != null) with(LocalDensity.current) { NAMETAG_RESERVE_DP.dp.toPx() } else 0f
++    // Dibaca di dalam lambda sentuhan dan gambar, jadi menyalakan atau mematikan label langsung berlaku
++    val reserve = rememberUpdatedState(reservePx)
+ 
+     LaunchedEffect(actor, motion, resumed) {
+         if (!resumed) return@LaunchedEffect
+@@ -131,7 +145,7 @@ internal fun LivingSkin(
+     }
+     LaunchedEffect(actor) {
+         snapshotFlow { finger.value }.collect { point ->
+-            val stage = Stage(canvasSize.width.toFloat(), canvasSize.height.toFloat())
++            val stage = Stage(canvasSize.width.toFloat(), canvasSize.height.toFloat(), reserve.value)
+             if (point != null && stage.unit > 0f) {
+                 actor.lookAt(
+                     (point.x - position.x - stage.centerX) / stage.unit,
+@@ -148,56 +162,66 @@ internal fun LivingSkin(
+     val cape = remember(textures.cape) { textures.cape?.asAndroidBitmap() }
+     val painter = remember { QuadPainter() }
+ 
+-    Canvas(
+-        modifier = modifier
+-            .padding(vertical = 6.dp)
+-            .onGloballyPositioned {
+-                position = it.positionInRoot()
+-                canvasSize = it.size
+-            }
+-            .pointerInput(actor) {
+-                detectTapGestures(onTap = { at ->
+-                    val stage = Stage(size.width.toFloat(), size.height.toFloat())
+-                    val x = (at.x - stage.centerX) / stage.unit
+-                    val y = (stage.ground - at.y) / stage.unit
+-                    // Ketukan di ruang kosong sekitar figur diabaikan
+-                    if (abs(x) <= 10f && y in 0f..35f) {
+-                        actor.tap(
+-                            when {
+-                                y >= 24f -> SkinTouch.HEAD
+-                                y >= 12f -> SkinTouch.BODY
+-                                else -> SkinTouch.LEGS
+-                            }
+-                        )
++    Box(modifier = modifier) {
++        Canvas(
++            modifier = Modifier
++                .fillMaxSize()
++                .padding(vertical = 6.dp)
++                .onGloballyPositioned {
++                    position = it.positionInRoot()
++                    canvasSize = it.size
++                }
++                .pointerInput(actor) {
++                    detectTapGestures(onTap = { at ->
++                        val stage = Stage(size.width.toFloat(), size.height.toFloat(), reserve.value)
++                        val x = (at.x - stage.centerX) / stage.unit
++                        val y = (stage.ground - at.y) / stage.unit
++                        // Ketukan di ruang kosong sekitar figur diabaikan
++                        if (abs(x) <= 10f && y in 0f..35f) {
++                            actor.tap(
++                                when {
++                                    y >= 24f -> SkinTouch.HEAD
++                                    y >= 12f -> SkinTouch.BODY
++                                    else -> SkinTouch.LEGS
++                                }
++                            )
++                            pokes.trySend(Unit)
++                        }
++                    })
++                }
++                .pointerInput(actor) {
++                    detectHorizontalDragGestures { _, dragX ->
++                        actor.drag(dragX * 0.012f)
+                         pokes.trySend(Unit)
+                     }
+-                })
+-            }
+-            .pointerInput(actor) {
+-                detectHorizontalDragGestures { _, dragX ->
+-                    actor.drag(dragX * 0.012f)
+-                    pokes.trySend(Unit)
+                 }
+-            }
+-            .graphicsLayer()
+-    ) {
+-        // Membaca penghitung frame di sini membuat kanvas digambar ulang tiap frame
+-        if (frame.intValue < 0) return@Canvas
+-        val stage = Stage(size.width, size.height)
+-        if (stage.unit <= 0f) return@Canvas
+-        val pose = actor.pose
+-
+-        // Bayangan di bawah kaki, mengecil saat melompat
+-        val half = 6f * stage.unit * (1f - pose.bob * 0.06f)
+-        drawOval(
+-            color = Color.Black.copy(alpha = 0.32f),
+-            topLeft = Offset(stage.centerX - half, stage.ground - stage.unit * 0.3f),
+-            size = Size(half * 2f, stage.unit * 1.3f)
+-        )
+-
+-        val legacy = bitmap.height * 2 <= bitmap.width
+-        val quads = SkinRig.build(pose, textures.slim, legacy, cape != null)
+-        drawIntoCanvas { painter.draw(it.nativeCanvas, bitmap, cape, quads, stage) }
++                .graphicsLayer()
++        ) {
++            // Membaca penghitung frame di sini membuat kanvas digambar ulang tiap frame
++            if (frame.intValue < 0) return@Canvas
++            val stage = Stage(size.width, size.height, reserve.value)
++            if (stage.unit <= 0f) return@Canvas
++            val pose = actor.pose
++
++            // Bayangan di bawah kaki, mengecil saat melompat
++            val half = 6f * stage.unit * (1f - pose.bob * 0.06f)
++            drawOval(
++                color = Color.Black.copy(alpha = 0.32f),
++                topLeft = Offset(stage.centerX - half, stage.ground - stage.unit * 0.3f),
++                size = Size(half * 2f, stage.unit * 1.3f)
++            )
++
++            val legacy = bitmap.height * 2 <= bitmap.width
++            val quads = SkinRig.build(pose, textures.slim, legacy, cape != null)
++            drawIntoCanvas { painter.draw(it.nativeCanvas, bitmap, cape, quads, stage) }
++        }
++        if (tagName != null) {
++            NametagAboveHead(
++                name = tagName,
++                inset = 6.dp,
++                headTop = { w, h -> Stage(w, h, reserve.value).hatTop }
++            )
++        }
+     }
+ }
+ 
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
+index 129d6d6..e9b45c6 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
+@@ -129,6 +129,7 @@ internal fun PanelHome(
+     isReady: Boolean,
+     account: UserAccount?,
+     showSkin: Boolean,
++    showNametag: Boolean,
+     skinScale: Float,
+     rendererLabel: String,
+     onOpenAbout: () -> Unit,
+@@ -310,7 +311,8 @@ internal fun PanelHome(
+                 finger = finger,
+                 cheering = launching,
+                 instanceKey = instance?.id,
+-                modifier = Modifier.panelPlace(rectOf(PanelItem.CHARACTER)).graphicsLayer { alpha = opacity }
++                modifier = Modifier.panelPlace(rectOf(PanelItem.CHARACTER)).graphicsLayer { alpha = opacity },
++                nametag = if (showNametag) account.username else null
+             )
+         }
+ 
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index f014572..d1fc1e4 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+@@ -239,6 +239,7 @@ fun SettingsScreen(
+     var homeEffect by remember(currentSettings.homeEffect) { mutableStateOf(normalizeHomeEffect(currentSettings.homeEffect)) }
+     var snowAmount by remember(currentSettings.snowAmount) { mutableIntStateOf(currentSettings.snowAmount.coerceIn(10, 100)) }
+     var homeSkinOn by remember(currentSettings.homeSkinPreview) { mutableStateOf(currentSettings.homeSkinPreview) }
++    var homeNametagOn by remember(currentSettings.homeNametag) { mutableStateOf(currentSettings.homeNametag) }
+     var desktopOn by remember(currentSettings.desktopMode) { mutableStateOf(currentSettings.desktopMode) }
+     var panelOn by remember(currentSettings.panelHome) { mutableStateOf(currentSettings.panelHome) }
+     // Dua ukuran terpisah. Nilai sementara selama menggeser; baru disimpan saat jari diangkat, supaya
+@@ -325,6 +326,7 @@ fun SettingsScreen(
+             homeEffect = homeEffect,
+             snowAmount = snowAmount,
+             homeSkinPreview = homeSkinOn,
++            homeNametag = homeNametagOn,
+             desktopMode = desktopOn,
+             panelHome = panelOn,
+             uiScalePercent = uiScalePct,
+@@ -1770,6 +1772,16 @@ fun SettingsScreen(
+                                     }
+                                 )
+                                 if (homeSkinOn) {
++                                    SettingDivider()
++                                    SettingSwitchRow(
++                                        title = "Nama pemain di atas skin",
++                                        desc = "Label nama akun aktif di atas kepala karakter di Home, seperti di dalam game. Bawaan nyala.",
++                                        checked = homeNametagOn,
++                                        onCheckedChange = {
++                                            homeNametagOn = it
++                                            commitSettings()
++                                        }
++                                    )
+                                     SettingDivider()
+                                     SettingSliderRow(
+                                         title = "Ukuran skin di Home",
+@@ -1940,6 +1952,7 @@ fun SettingsScreen(
+                         homeEffect = normalizeHomeEffect(reset.homeEffect)
+                         snowAmount = reset.snowAmount
+                         homeSkinOn = reset.homeSkinPreview
++                        homeNametagOn = reset.homeNametag
+                         desktopOn = reset.desktopMode
+                         panelOn = reset.panelHome
+                         uiScalePct = reset.uiScalePercent
+diff --git a/changelog/entries/20261230-nametag-karakter-home.txt b/changelog/entries/20261230-nametag-karakter-home.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..7ece8ddf11030220b7e7c679f3b0610f66917e2d
+GIT binary patch
+literal 3535
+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
+Q=k^v~6_1+5<^o0h9|1_T`Tzg`
+
+literal 0
+HcmV?d00001
+
+
+# FIN part=1/1 files=15

@@ -649,6 +649,7 @@ fun DashboardScreen() {
                                 isReady = isInstanceReady,
                                 account = currentAccount,
                                 showSkin = launcherSettings.homeSkinPreview,
+                                showNametag = launcherSettings.homeNametag,
                                 skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
                                 rendererLabel = rendererLabel,
                                 onOpenAbout = { showAboutDialog = true },
@@ -687,6 +688,7 @@ fun DashboardScreen() {
                                 isReady = isInstanceReady,
                                 account = currentAccount,
                                 showSkin = launcherSettings.homeSkinPreview,
+                                showNametag = launcherSettings.homeNametag,
                                 skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
                                 rendererLabel = rendererLabel,
                                 onOpenAbout = { showAboutDialog = true },
@@ -1019,6 +1021,7 @@ private fun HomeScene(
     isReady: Boolean,
     account: UserAccount?,
     showSkin: Boolean,
+    showNametag: Boolean,
     skinScale: Float,
     rendererLabel: String,
     onOpenAbout: () -> Unit,
@@ -1086,6 +1089,7 @@ private fun HomeScene(
                 account = account,
                 forHome = true,
                 scale = skinScale,
+                nametag = if (showNametag) account.username else null,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(

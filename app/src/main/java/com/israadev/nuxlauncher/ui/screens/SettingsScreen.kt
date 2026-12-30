@@ -239,6 +239,7 @@ fun SettingsScreen(
     var homeEffect by remember(currentSettings.homeEffect) { mutableStateOf(normalizeHomeEffect(currentSettings.homeEffect)) }
     var snowAmount by remember(currentSettings.snowAmount) { mutableIntStateOf(currentSettings.snowAmount.coerceIn(10, 100)) }
     var homeSkinOn by remember(currentSettings.homeSkinPreview) { mutableStateOf(currentSettings.homeSkinPreview) }
+    var homeNametagOn by remember(currentSettings.homeNametag) { mutableStateOf(currentSettings.homeNametag) }
     var desktopOn by remember(currentSettings.desktopMode) { mutableStateOf(currentSettings.desktopMode) }
     var panelOn by remember(currentSettings.panelHome) { mutableStateOf(currentSettings.panelHome) }
     // Dua ukuran terpisah. Nilai sementara selama menggeser; baru disimpan saat jari diangkat, supaya
@@ -325,6 +326,7 @@ fun SettingsScreen(
             homeEffect = homeEffect,
             snowAmount = snowAmount,
             homeSkinPreview = homeSkinOn,
+            homeNametag = homeNametagOn,
             desktopMode = desktopOn,
             panelHome = panelOn,
             uiScalePercent = uiScalePct,
@@ -1771,6 +1773,16 @@ fun SettingsScreen(
                                 )
                                 if (homeSkinOn) {
                                     SettingDivider()
+                                    SettingSwitchRow(
+                                        title = "Nama pemain di atas skin",
+                                        desc = "Label nama akun aktif di atas kepala karakter di Home, seperti di dalam game. Bawaan nyala.",
+                                        checked = homeNametagOn,
+                                        onCheckedChange = {
+                                            homeNametagOn = it
+                                            commitSettings()
+                                        }
+                                    )
+                                    SettingDivider()
                                     SettingSliderRow(
                                         title = "Ukuran skin di Home",
                                         desc = "Besar figur skin di Home saja, terpisah dari Ukuran UI. Bawaan 100%.",
@@ -1940,6 +1952,7 @@ fun SettingsScreen(
                         homeEffect = normalizeHomeEffect(reset.homeEffect)
                         snowAmount = reset.snowAmount
                         homeSkinOn = reset.homeSkinPreview
+                        homeNametagOn = reset.homeNametag
                         desktopOn = reset.desktopMode
                         panelOn = reset.panelHome
                         uiScalePct = reset.uiScalePercent

@@ -1,0 +1,25 @@
+# judul: Nama pemain di atas karakter di Home
+[id]
++ Nama akun aktif kini tampil di atas kepala karakter di Home (Home Default dan Home Panel), seperti label nama di dalam game. Bisa dimatikan di Pengaturan > Tampilan > Latar & efek, bawaannya nyala.
+~ Saat label nama menyala, figur karakter sedikit mengecil untuk memberi ruang di atas kepalanya; matikan labelnya untuk ukuran penuh.
+[en]
++ The active account's name now shows above the character's head on Home (both Default and Panel Home), like the name label in the game. You can turn it off in Settings > Display > Background & effects; it is on by default.
+~ While the name label is on, the character is drawn slightly smaller to leave room above its head; turn the label off for full size.
+[es]
++ El nombre de la cuenta activa ahora aparece sobre la cabeza del personaje en Home (Home predeterminado y Home Panel), como la etiqueta de nombre del juego. Puedes desactivarlo en Ajustes > Pantalla > Fondo y efectos; viene activado.
+~ Con la etiqueta de nombre activada, el personaje se dibuja un poco más pequeño para dejar espacio sobre su cabeza; desactívala para el tamaño completo.
+[fil]
++ Makikita na ang pangalan ng aktibong account sa ibabaw ng ulo ng karakter sa Home (Default at Panel Home), tulad ng name label sa loob ng laro. Maaari itong i-off sa Mga Setting > Display > Background at effect; naka-on ito bilang default.
+~ Habang naka-on ang name label, bahagyang mas maliit ang karakter para magkaroon ng espasyo sa ibabaw ng ulo; i-off ang label para sa buong laki.
+[pt]
++ O nome da conta ativa agora aparece acima da cabeça do personagem na Home (Home padrão e Home Painel), como o rótulo de nome do jogo. Você pode desativar em Configurações > Tela > Plano de fundo e efeitos; vem ativado por padrão.
+~ Com o rótulo de nome ativado, o personagem é desenhado um pouco menor para deixar espaço acima da cabeça; desative o rótulo para o tamanho completo.
+[th]
++ ตอนนี้ชื่อบัญชีที่ใช้งานอยู่แสดงเหนือหัวตัวละครในหน้า Home (ทั้ง Home ค่าเริ่มต้นและ Home แบบแผง) เหมือนป้ายชื่อในเกม ปิดได้ที่ การตั้งค่า > การแสดงผล > พื้นหลังและเอฟเฟกต์ และเปิดไว้เป็นค่าเริ่มต้น
+~ เมื่อเปิดป้ายชื่อ ตัวละครจะถูกวาดเล็กลงเล็กน้อยเพื่อเว้นที่เหนือหัว ปิดป้ายชื่อเพื่อให้ได้ขนาดเต็ม
+[vi]
++ Tên tài khoản đang dùng giờ hiển thị phía trên đầu nhân vật ở Home (cả Home mặc định và Home dạng bảng), giống nhãn tên trong game. Có thể tắt tại Cài đặt > Hiển thị > Nền và hiệu ứng; mặc định là bật.
+~ Khi bật nhãn tên, nhân vật được vẽ nhỏ hơn một chút để chừa chỗ phía trên đầu; hãy tắt nhãn để có kích thước đầy đủ.
+[zh]
++ 现在主页（默认主页和面板主页）会在角色头顶显示当前账号名称，就像游戏里的名字标签。可在 设置 > 显示 > 背景和特效 中关闭，默认开启。
+~ 开启名字标签时，角色会略微缩小，为头顶留出空间；关闭标签即可恢复完整大小。

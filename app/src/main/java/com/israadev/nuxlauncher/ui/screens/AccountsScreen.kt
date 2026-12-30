@@ -58,6 +58,7 @@ import android.graphics.Bitmap
 import com.israadev.nuxlauncher.core.skin.SkinUtils
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -668,7 +669,9 @@ internal fun AccountSkinPreview(
     modifier: Modifier = Modifier,
     forHome: Boolean = false,
     // Pengali ukuran figur (1 = muat pas di ruangnya). Kaki tetap di tempat; figur tumbuh ke atas dan samping.
-    scale: Float = 1f
+    scale: Float = 1f,
+    // Nama pemain di atas kepala (null = tanpa label). Figur disisakan ruang di atas supaya labelnya tidak keluar area.
+    nametag: String? = null
 ) {
     val textures = rememberSkinTextures(account, forHome)
     val skin = textures.skin
@@ -695,16 +698,37 @@ internal fun AccountSkinPreview(
             )
         }
     } else {
-        Canvas(
-            modifier = modifier
-                .padding(vertical = 6.dp)
-                .pointerInput(account.id) {
-                    detectHorizontalDragGestures { _, dragX -> angle += dragX * 0.012f }
-                }
-        ) {
-            drawSkin3D(skin, cape, slim, angle, scale)
+        val tagName = nametag?.takeIf { it.isNotBlank() }
+        val reserve = if (tagName != null) with(LocalDensity.current) { NAMETAG_RESERVE_DP.dp.toPx() } else 0f
+        Box(modifier = modifier) {
+            Canvas(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(vertical = 6.dp)
+                    .pointerInput(account.id) {
+                        detectHorizontalDragGestures { _, dragX -> angle += dragX * 0.012f }
+                    }
+            ) {
+                drawSkin3D(skin, cape, slim, angle, scale, reserve)
+            }
+            if (tagName != null) {
+                NametagAboveHead(
+                    name = tagName,
+                    inset = 6.dp,
+                    headTop = { w, h -> skinHatTop(w, h, scale, reserve) }
+                )
+            }
         }
     }
+}
+
+/** Sumbu y puncak topi figur di kanvas [w] x [h]; rumus yang sama dengan [drawSkin3D]. */
+private fun skinHatTop(w: Float, h: Float, scale: Float, reserve: Float): Float {
+    val fitUnit = minOf(w / 17.2f, (h - reserve) / 33.2f)
+    if (fitUnit <= 0f) return 0f
+    val unit = fitUnit * scale.coerceIn(0.2f, 3f)
+    val oy = (h + reserve - 32f * fitUnit) / 2f + 32f * fitUnit - 32f * unit
+    return oy - 0.5f * unit
 }
 
 /**
@@ -741,16 +765,20 @@ private fun skinShade(facing: Float): ColorFilter {
  * badannya, seperti di game, jadi punya ketebalan dan tidak terlihat seperti tempelan rata. Tiap sisi juga
  * diberi bayangan halus menurut seberapa miring ia terhadap kamera, supaya badan terasa bervolume.
  */
-private fun DrawScope.drawSkin3D(img: ImageBitmap, cape: ImageBitmap?, slim: Boolean, angle: Float, scale: Float = 1f) {
+private fun DrawScope.drawSkin3D(
+    img: ImageBitmap, cape: ImageBitmap?, slim: Boolean, angle: Float, scale: Float = 1f,
+    // Ruang di atas (px) yang dikosongkan untuk nametag; 0 = figur memakai seluruh tinggi seperti biasa
+    reserveTop: Float = 0f
+) {
     val legacy = img.height < 64
     val armW = if (slim) 3 else 4
     // Ruang tambahan untuk lapisan luar yang menggembung (topi 0,5 di atas kepala) dan lengan yang berputar
-    val fitUnit = minOf(size.width / 17.2f, size.height / 33.2f)
+    val fitUnit = minOf(size.width / 17.2f, (size.height - reserveTop) / 33.2f)
     if (fitUnit <= 0f) return
     val unit = fitUnit * scale.coerceIn(0.2f, 3f)
     val ox = size.width / 2f
-    // Garis tanah ditentukan ukuran yang muat pas; pada skala 1 hasilnya sama persis dengan sebelumnya
-    val oy = (size.height - 32f * fitUnit) / 2f + 32f * fitUnit - 32f * unit
+    // Garis tanah ditentukan ukuran yang muat pas; pada skala 1 dan tanpa ruang sisa hasilnya sama persis dengan sebelumnya
+    val oy = (size.height + reserveTop - 32f * fitUnit) / 2f + 32f * fitUnit - 32f * unit
     val cosA = cos(angle)
     val sinA = sin(angle)
     val frontShade = skinShade(abs(cosA))

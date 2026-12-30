@@ -129,6 +129,7 @@ internal fun PanelHome(
     isReady: Boolean,
     account: UserAccount?,
     showSkin: Boolean,
+    showNametag: Boolean,
     skinScale: Float,
     rendererLabel: String,
     onOpenAbout: () -> Unit,
@@ -310,7 +311,8 @@ internal fun PanelHome(
                 finger = finger,
                 cheering = launching,
                 instanceKey = instance?.id,
-                modifier = Modifier.panelPlace(rectOf(PanelItem.CHARACTER)).graphicsLayer { alpha = opacity }
+                modifier = Modifier.panelPlace(rectOf(PanelItem.CHARACTER)).graphicsLayer { alpha = opacity },
+                nametag = if (showNametag) account.username else null
             )
         }
 

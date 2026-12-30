@@ -11,6 +11,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -32,6 +34,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.israadev.nuxlauncher.core.models.UserAccount
@@ -41,6 +44,8 @@ import com.israadev.nuxlauncher.core.skin.SkinQuad
 import com.israadev.nuxlauncher.core.skin.SkinRig
 import com.israadev.nuxlauncher.core.skin.SkinTouch
 import com.israadev.nuxlauncher.ui.components.LocalAmberMotion
+import com.israadev.nuxlauncher.ui.components.NAMETAG_RESERVE_DP
+import com.israadev.nuxlauncher.ui.components.NametagAboveHead
 import com.israadev.nuxlauncher.ui.components.rememberIsResumed
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -50,11 +55,14 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /** Letak figur di kanvas: piksel layar per piksel skin, tengah, garis tanah, dan tinggi kepala. */
-private class Stage(width: Float, height: Float) {
-    val unit = minOf(width / 17.2f, height / 33.2f)
+private class Stage(width: Float, height: Float, reserveTop: Float = 0f) {
+    // [reserveTop] = ruang di atas (px) yang dikosongkan untuk nametag; 0 = figur memakai seluruh tinggi
+    val unit = minOf(width / 17.2f, (height - reserveTop) / 33.2f)
     val centerX = width / 2f
-    val ground = (height + 32f * unit) / 2f
+    val ground = (height + reserveTop + 32f * unit) / 2f
     val headY = ground - 28f * unit
+    /** Puncak topi (topi menggembung 0,5 piksel di atas kepala). */
+    val hatTop = ground - 32.5f * unit
 }
 
 /**
@@ -63,6 +71,7 @@ private class Stage(width: Float, height: Float) {
  * mengikuti [finger] (posisi jari di root). Bersorak saat [cheering], mengangguk saat [instanceKey] berganti.
  * Hemat daya: 30 fps hanya menggambar ulang lapisan ini, berhenti saat aplikasi di belakang, dan tidak bergerak
  * sendiri bila gerak antarmuka dimatikan atau Penghemat Baterai menyala.
+ * Bila [nametag] berisi nama, labelnya berdiri diam di atas kepala (figur disisakan ruang di atas untuk itu).
  */
 @Composable
 internal fun LivingSkin(
@@ -70,7 +79,8 @@ internal fun LivingSkin(
     finger: State<Offset?>,
     cheering: Boolean,
     instanceKey: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    nametag: String? = null
 ) {
     val textures = rememberSkinTextures(account, forHome = true)
     val skin = textures.skin
@@ -88,6 +98,10 @@ internal fun LivingSkin(
     var position by remember { mutableStateOf(Offset.Zero) }
     var canvasSize by remember { mutableStateOf(IntSize.Zero) }
     var shownInstance by remember(actor) { mutableStateOf(instanceKey) }
+    val tagName = nametag?.takeIf { it.isNotBlank() }
+    val reservePx = if (tagName != null) with(LocalDensity.current) { NAMETAG_RESERVE_DP.dp.toPx() } else 0f
+    // Dibaca di dalam lambda sentuhan dan gambar, jadi menyalakan atau mematikan label langsung berlaku
+    val reserve = rememberUpdatedState(reservePx)
 
     LaunchedEffect(actor, motion, resumed) {
         if (!resumed) return@LaunchedEffect
@@ -131,7 +145,7 @@ internal fun LivingSkin(
     }
     LaunchedEffect(actor) {
         snapshotFlow { finger.value }.collect { point ->
-            val stage = Stage(canvasSize.width.toFloat(), canvasSize.height.toFloat())
+            val stage = Stage(canvasSize.width.toFloat(), canvasSize.height.toFloat(), reserve.value)
             if (point != null && stage.unit > 0f) {
                 actor.lookAt(
                     (point.x - position.x - stage.centerX) / stage.unit,
@@ -148,56 +162,66 @@ internal fun LivingSkin(
     val cape = remember(textures.cape) { textures.cape?.asAndroidBitmap() }
     val painter = remember { QuadPainter() }
 
-    Canvas(
-        modifier = modifier
-            .padding(vertical = 6.dp)
-            .onGloballyPositioned {
-                position = it.positionInRoot()
-                canvasSize = it.size
-            }
-            .pointerInput(actor) {
-                detectTapGestures(onTap = { at ->
-                    val stage = Stage(size.width.toFloat(), size.height.toFloat())
-                    val x = (at.x - stage.centerX) / stage.unit
-                    val y = (stage.ground - at.y) / stage.unit
-                    // Ketukan di ruang kosong sekitar figur diabaikan
-                    if (abs(x) <= 10f && y in 0f..35f) {
-                        actor.tap(
-                            when {
-                                y >= 24f -> SkinTouch.HEAD
-                                y >= 12f -> SkinTouch.BODY
-                                else -> SkinTouch.LEGS
-                            }
-                        )
+    Box(modifier = modifier) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(vertical = 6.dp)
+                .onGloballyPositioned {
+                    position = it.positionInRoot()
+                    canvasSize = it.size
+                }
+                .pointerInput(actor) {
+                    detectTapGestures(onTap = { at ->
+                        val stage = Stage(size.width.toFloat(), size.height.toFloat(), reserve.value)
+                        val x = (at.x - stage.centerX) / stage.unit
+                        val y = (stage.ground - at.y) / stage.unit
+                        // Ketukan di ruang kosong sekitar figur diabaikan
+                        if (abs(x) <= 10f && y in 0f..35f) {
+                            actor.tap(
+                                when {
+                                    y >= 24f -> SkinTouch.HEAD
+                                    y >= 12f -> SkinTouch.BODY
+                                    else -> SkinTouch.LEGS
+                                }
+                            )
+                            pokes.trySend(Unit)
+                        }
+                    })
+                }
+                .pointerInput(actor) {
+                    detectHorizontalDragGestures { _, dragX ->
+                        actor.drag(dragX * 0.012f)
                         pokes.trySend(Unit)
                     }
-                })
-            }
-            .pointerInput(actor) {
-                detectHorizontalDragGestures { _, dragX ->
-                    actor.drag(dragX * 0.012f)
-                    pokes.trySend(Unit)
                 }
-            }
-            .graphicsLayer()
-    ) {
-        // Membaca penghitung frame di sini membuat kanvas digambar ulang tiap frame
-        if (frame.intValue < 0) return@Canvas
-        val stage = Stage(size.width, size.height)
-        if (stage.unit <= 0f) return@Canvas
-        val pose = actor.pose
+                .graphicsLayer()
+        ) {
+            // Membaca penghitung frame di sini membuat kanvas digambar ulang tiap frame
+            if (frame.intValue < 0) return@Canvas
+            val stage = Stage(size.width, size.height, reserve.value)
+            if (stage.unit <= 0f) return@Canvas
+            val pose = actor.pose
 
-        // Bayangan di bawah kaki, mengecil saat melompat
-        val half = 6f * stage.unit * (1f - pose.bob * 0.06f)
-        drawOval(
-            color = Color.Black.copy(alpha = 0.32f),
-            topLeft = Offset(stage.centerX - half, stage.ground - stage.unit * 0.3f),
-            size = Size(half * 2f, stage.unit * 1.3f)
-        )
+            // Bayangan di bawah kaki, mengecil saat melompat
+            val half = 6f * stage.unit * (1f - pose.bob * 0.06f)
+            drawOval(
+                color = Color.Black.copy(alpha = 0.32f),
+                topLeft = Offset(stage.centerX - half, stage.ground - stage.unit * 0.3f),
+                size = Size(half * 2f, stage.unit * 1.3f)
+            )
 
-        val legacy = bitmap.height * 2 <= bitmap.width
-        val quads = SkinRig.build(pose, textures.slim, legacy, cape != null)
-        drawIntoCanvas { painter.draw(it.nativeCanvas, bitmap, cape, quads, stage) }
+            val legacy = bitmap.height * 2 <= bitmap.width
+            val quads = SkinRig.build(pose, textures.slim, legacy, cape != null)
+            drawIntoCanvas { painter.draw(it.nativeCanvas, bitmap, cape, quads, stage) }
+        }
+        if (tagName != null) {
+            NametagAboveHead(
+                name = tagName,
+                inset = 6.dp,
+                headTop = { w, h -> Stage(w, h, reserve.value).hatTop }
+            )
+        }
     }
 }
 

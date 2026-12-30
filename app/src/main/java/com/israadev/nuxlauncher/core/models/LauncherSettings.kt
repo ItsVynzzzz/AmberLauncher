@@ -200,6 +200,8 @@ data class LauncherSettings(
     // Pratinjau skin akun aktif di Home (figur diam di kanan atas tombol PLAY, geser untuk memutar).
     // Digambar di kanvas tanpa animasi, tapi bisa dimatikan untuk HP yang sangat lemah.
     val homeSkinPreview: Boolean = true,
+    // Label nama pemain di atas kepala figur skin di Home (hanya tampil bila homeSkinPreview menyala).
+    val homeNametag: Boolean = true,
 
     // Penyesuaian ukuran, dua pengaturan terpisah. 100 = ukuran bawaan (tidak mengubah apa pun).
     // uiScalePercent: seluruh UI launcher (70 - 130). homeSkinScalePercent: hanya figur skin di Home (50 - 130).

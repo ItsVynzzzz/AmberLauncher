@@ -159,6 +159,21 @@ object UpdateManager {
         runCheck(app, manual = false)
     }
 
+    /** Ganti channel: buang tawaran dari channel lama lalu periksa ulang. */
+    fun setNightly(context: Context, on: Boolean) {
+        val app = context.applicationContext
+        if (_state.value is UpdateState.Installing) return
+        downloadToken?.cancel()
+        downloadJob?.cancel()
+        downloadJob = null
+        pendingInstall = null
+        dismissedTag = null
+        UpdateStore.setNightly(app, on)
+        _promptOpen.value = false
+        _state.value = UpdateState.Idle
+        checkNow(app)
+    }
+
     private suspend fun runCheck(app: Context, manual: Boolean) {
         if (manual) _state.value = UpdateState.Checking
         lastAttemptAt = System.currentTimeMillis()

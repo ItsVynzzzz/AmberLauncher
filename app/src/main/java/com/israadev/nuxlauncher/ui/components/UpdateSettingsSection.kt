@@ -16,6 +16,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,7 +56,7 @@ fun UpdateSettingsSection() {
 
     SettingRowText(
         title = "Versi terpasang",
-        desc = "$versionName · build $versionCode · $bits"
+        desc = "${UpdateChecker.channelName(versionName)} · $versionName · build $versionCode · $bits"
     )
     SettingDivider()
 
@@ -130,6 +132,20 @@ fun UpdateSettingsSection() {
             )
         }
     }
+
+    SettingDivider()
+    var nightly by remember { mutableStateOf(UpdateChecker.isNightly(context)) }
+    SettingSwitchRow(
+        title = "Terima versi Nightly",
+        desc = "Nightly: fitur terbaru, bisa ada bug. Mati: hanya Release yang stabil. Kembali ke Release berlaku saat ada Release yang lebih baru.",
+        checked = nightly,
+        onCheckedChange = { on ->
+            if (state !is UpdateState.Installing) {
+                nightly = on
+                UpdateManager.setNightly(context, on)
+            }
+        }
+    )
 
     SettingDivider()
     SettingSwitchRow(

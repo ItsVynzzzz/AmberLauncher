@@ -23,7 +23,7 @@ object UpdateChecker {
         data class Failed(val failure: UpdateFailure) : Result
     }
 
-    private const val PER_PAGE = 10
+    private const val PER_PAGE = 30
 
     private val client = HttpClients.base.newBuilder()
         .connectTimeout(10, TimeUnit.SECONDS)
@@ -39,6 +39,13 @@ object UpdateChecker {
     } catch (_: Exception) {
         ""
     }
+
+    /** Channel pilihan pengguna; bila belum pernah memilih, mengikuti APK yang terpasang. */
+    fun isNightly(context: Context): Boolean =
+        UpdateStore.nightly(context) ?: (AppVersion.parse(currentVersionName(context))?.isNightly == true)
+
+    fun channelName(versionName: String): String =
+        if (AppVersion.parse(versionName)?.isNightly == true) "Nightly" else "Release"
 
     fun currentVersionCode(context: Context): Long = try {
         PackageInfoCompat.getLongVersionCode(context.packageManager.getPackageInfo(context.packageName, 0))
@@ -58,7 +65,7 @@ object UpdateChecker {
         val cache = UpdateStore.readCache(context) ?: return null
         val current = currentVersion(currentVersionName(context))
         return try {
-            toResult(ReleaseParser.evaluateJson(cache.body, current, wants32BitApk()))
+            toResult(ReleaseParser.evaluateJson(cache.body, current, wants32BitApk(), isNightly(context)))
         } catch (_: Exception) {
             null
         }
@@ -77,7 +84,7 @@ object UpdateChecker {
         when (val fetched = ReleaseFetcher.fetch(client, url, "AmberLauncher/$name", cache?.etag)) {
             is ReleaseFetcher.Result.Fresh -> {
                 val evaluation = try {
-                    ReleaseParser.evaluateJson(fetched.body, current, wants32BitApk())
+                    ReleaseParser.evaluateJson(fetched.body, current, wants32BitApk(), isNightly(app))
                 } catch (_: Exception) {
                     return@withContext Result.Failed(
                         UpdateFailure(FailureKind.BAD_RESPONSE, "Balasan GitHub tidak bisa dibaca.")

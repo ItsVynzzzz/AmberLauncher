@@ -38,6 +38,7 @@ sealed interface Evaluation {
  */
 object ReleaseParser {
     private const val MAX_NOTES_CHARS = 1200
+    private val NIGHTLY_NAME = Regex("""(\d+\.\d+\.\d+-nightly\.\d+)""")
 
     /** Mengurai daftar rilis. Melempar exception bila isinya bukan daftar rilis GitHub. */
     fun parse(json: String): List<ReleaseInfo> {
@@ -50,24 +51,30 @@ object ReleaseParser {
             if (release.bool("draft")) continue
 
             val tag = release.str("tag_name") ?: continue
-            val version = AppVersion.parse(tag) ?: continue
+            // Release "nightly" memakai tag tetap, jadi nomor versinya dibaca dari nama APK.
+            val assets = parseAssets(release.get("assets"))
+            val version = AppVersion.parse(
+                if (tag == "nightly") assets.firstNotNullOfOrNull { NIGHTLY_NAME.find(it.name)?.groupValues?.get(1) }
+                else tag
+            ) ?: continue
             val pageUrl = release.str("html_url")?.takeIf { isOfficialUrl(it) } ?: continue
             out += ReleaseInfo(
                 tag = tag,
                 version = version,
                 notes = release.str("body").orEmpty(),
                 pageUrl = pageUrl,
-                apks = parseAssets(release.get("assets"))
+                apks = assets
             )
         }
         return out
     }
 
-    fun evaluate(releases: List<ReleaseInfo>, current: AppVersion, want32Bit: Boolean): Evaluation {
+    fun evaluate(releases: List<ReleaseInfo>, current: AppVersion, want32Bit: Boolean, nightly: Boolean = false): Evaluation {
         var best: Pair<ReleaseInfo, ApkAsset>? = null
         var newestWithoutApk: ReleaseInfo? = null
         for (release in releases) {
             if (release.version <= current) continue
+            if (!nightly && release.version.isNightly) continue
             val apk = chooseApk(release.apks, want32Bit)
             if (apk != null) {
                 val b = best
@@ -82,8 +89,8 @@ object ReleaseParser {
             val (release, apk) = b
             return Evaluation.Newer(
                 AppUpdate(
-                    tag = release.tag,
-                    versionName = release.tag.removePrefix("v"),
+                    tag = "v${release.version}",
+                    versionName = release.version.toString(),
                     notes = release.notes,
                     pageUrl = release.pageUrl,
                     apk = apk
@@ -95,8 +102,8 @@ object ReleaseParser {
         return Evaluation.UpToDate
     }
 
-    fun evaluateJson(json: String, current: AppVersion, want32Bit: Boolean): Evaluation =
-        evaluate(parse(json), current, want32Bit)
+    fun evaluateJson(json: String, current: AppVersion, want32Bit: Boolean, nightly: Boolean = false): Evaluation =
+        evaluate(parse(json), current, want32Bit, nightly)
 
     /** APK "...32bit..." untuk HP 32-bit, APK lainnya untuk 64-bit. */
     fun chooseApk(apks: List<ApkAsset>, want32Bit: Boolean): ApkAsset? =

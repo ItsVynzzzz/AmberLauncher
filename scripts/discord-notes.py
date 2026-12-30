@@ -46,10 +46,10 @@ KIND_COUNT = {
 EMOJI = {"new": "✨", "improve": "🔧", "fix": "🐞"}
 # Pesan Discord sengaja ringkas supaya sekali lihat terbaca di HP: tiap butir hanya judulnya (kalimat pertama,
 # dipotong sebelum titik dua), dan tiap bagian dibatasi. Isi lengkap ada di halaman Release.
-CARD_NAME = {"id": {"rilis": "AmberLauncher %s", "uji": "Build uji %s"},
-             "en": {"rilis": "AmberLauncher %s", "uji": "Test build %s"}}
-CARD_FOOT = {"id": {"rilis": "Rilis", "uji": "Build uji, bukan rilis"},
-             "en": {"rilis": "Release", "uji": "Test build, not a release"}}
+CARD_NAME = {"id": {"rilis": "AmberLauncher %s", "uji": "Nightly %s"},
+             "en": {"rilis": "AmberLauncher %s", "uji": "Nightly build %s"}}
+CARD_FOOT = {"id": {"rilis": "Rilis", "uji": "Nightly, bukan rilis stabil"},
+             "en": {"rilis": "Release", "uji": "Nightly, not a stable release"}}
 HEAD_LIMIT = 100
 MAX_PER_KIND = {"new": 5, "improve": 3, "fix": 4}
 SUMMARY_FROM = 7        # ringkasan jumlah di paling atas baru muncul bila perubahannya lebih banyak dari ini

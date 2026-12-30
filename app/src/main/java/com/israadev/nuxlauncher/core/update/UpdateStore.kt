@@ -57,6 +57,13 @@ internal object UpdateStore {
         prefs(context).edit().putString(KEY_SKIPPED_TAG, tag).apply()
     }
 
+    fun nightly(context: Context): Boolean? =
+        prefs(context).let { if (it.contains("update_nightly")) it.getBoolean("update_nightly", false) else null }
+
+    fun setNightly(context: Context, on: Boolean) {
+        prefs(context).edit().putBoolean("update_nightly", on).apply()
+    }
+
     fun blockedUntil(context: Context): Long = prefs(context).getLong(KEY_BLOCKED_UNTIL, 0L)
 
     fun setBlockedUntil(context: Context, untilMillis: Long) {

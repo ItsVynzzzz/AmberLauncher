@@ -96,7 +96,7 @@ private fun AvailableDialog(info: AppUpdate) {
         }
     ) {
         Text(
-            text = "Versi ${info.versionName} sudah tersedia. Kamu memakai versi $current.",
+            text = "${com.israadev.nuxlauncher.core.update.UpdateChecker.channelName(info.versionName)} ${info.versionName} sudah tersedia. Kamu memakai versi $current.",
             color = Amber.Text,
             fontSize = 14.sp,
             lineHeight = 21.sp

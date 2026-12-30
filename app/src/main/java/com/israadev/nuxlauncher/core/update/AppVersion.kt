@@ -14,6 +14,8 @@ class AppVersion private constructor(
     private val label: List<String>
 ) : Comparable<AppVersion> {
 
+    val isNightly: Boolean get() = label.firstOrNull() == "nightly"
+
     override fun compareTo(other: AppVersion): Int {
         for (i in 0 until 3) {
             val c = core[i].compareTo(other.core[i])
@@ -57,7 +59,7 @@ class AppVersion private constructor(
         fun parse(text: String?): AppVersion? {
             val m = PATTERN.matchEntire(text?.trim().orEmpty()) ?: return null
             val core = (1..3).map { m.groupValues[it].toLongOrNull() ?: return null }
-            val label = m.groupValues[4].takeIf { it.isNotEmpty() }?.split('.') ?: emptyList()
+            val label = m.groupValues[4].takeIf { it.isNotEmpty() }?.split('.')?.map { if (it == "uji") "nightly" else it } ?: emptyList()
             if (label.any { it.isEmpty() }) return null
             return AppVersion(core, label)
         }

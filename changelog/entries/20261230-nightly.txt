@@ -1,0 +1,4 @@
+[id]
++ Pilihan channel Release atau Nightly di Pengaturan > Pembaruan, bisa diperbarui langsung dari aplikasi
+[en]
++ Choose the Release or Nightly channel in Settings > Updates and update from inside the app

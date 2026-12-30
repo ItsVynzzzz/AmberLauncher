@@ -1,8 +1,8 @@
 name: Build APK
 
 # Cara pakai singkat:
-#  - Upload patch (pending-*.patch) ke repo: dibangun sebagai BUILD UJI. APK-nya ditaruh di satu Release bernama
-#    "uji" yang ditimpa tiap build. Itu BUKAN rilis, jadi aplikasi pengguna tidak menawarkan pembaruan.
+#  - Upload patch (pending-*.patch) ke repo: dibangun sebagai BUILD NIGHTLY. APK-nya ditaruh di satu Release bernama
+#    "nightly" yang ditimpa tiap build. Hanya pengguna yang memilih channel Nightly yang ditawari.
 #    Patch yang hanya mengubah dokumen (README, docs, ...) cukup disimpan ke repo, tanpa build dan tanpa APK.
 #  - Run workflow manual: dibangun seperti biasa. Centang "rilis" hanya bila memang mau menerbitkan versi baru
 #    (inilah satu-satunya yang membuat pengguna aplikasi ditawari pembaruan).
@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       rilis:
-        description: "Terbitkan sebagai rilis versi baru (pengguna aplikasi akan ditawari pembaruan). Kosongkan untuk build uji."
+        description: "Terbitkan sebagai rilis versi baru (pengguna aplikasi akan ditawari pembaruan). Kosongkan untuk build nightly."
         type: boolean
         default: false
       jenis:
@@ -245,12 +245,12 @@ jobs:
               REASON="patch hanya mengubah dokumen atau berkas yang tidak masuk APK"
             fi
           else
-            # Tanpa patch: bandingkan dengan acuan terakhir, yaitu rilis bernomor atau build uji, mana yang lebih baru.
+            # Tanpa patch: bandingkan dengan acuan terakhir, yaitu rilis bernomor atau build nightly, mana yang lebih baru.
             PREV=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)
             REF="$PREV"
-            if git rev-parse -q --verify refs/tags/uji > /dev/null 2>&1 \
-              && { [ -z "$PREV" ] || git merge-base --is-ancestor "$PREV" refs/tags/uji; }; then
-              REF=refs/tags/uji
+            if git rev-parse -q --verify refs/tags/nightly > /dev/null 2>&1 \
+              && { [ -z "$PREV" ] || git merge-base --is-ancestor "$PREV" refs/tags/nightly; }; then
+              REF=refs/tags/nightly
             fi
             if [ -z "$REF" ]; then
               BUILD=true
@@ -459,7 +459,7 @@ jobs:
         run: bash scripts/build-horizon-engine.sh --publish
 
   # Tahap 2: build APK. Hanya jalan bila tahap 1 lolos dan memang ada yang masuk APK. Tanpa centang "rilis" hasilnya
-  # build uji (Release "uji", ditimpa tiap build, tidak ditawarkan aplikasi sebagai pembaruan); dengan centang "rilis"
+  # build nightly (Release "nightly", ditimpa tiap build, tidak ditawarkan aplikasi sebagai pembaruan); dengan centang "rilis"
   # hasilnya rilis bernomor baru.
   build:
     name: Build APK
@@ -565,9 +565,9 @@ jobs:
       # v0.1.0-beta.74 diabaikan). Tanpa rilis bersih sebelumnya, versi = isi VERSION. Bila VERSION sengaja
       # dinaikkan melewati rilis terakhir, VERSION yang dipakai. Selain itu rilis terakhir dinaikkan sesuai
       # "jenis". Run yang dibatalkan atau gagal tidak memakai nomor karena tag baru dibuat di langkah Release.
-      # Build uji (tanpa centang "rilis"): tidak membuat tag bernomor. Namanya <versi rilis berikutnya>-uji.<run>
-      # (mis. 1.0.1-uji.130): lebih baru daripada rilis terakhir, tetapi lebih lama daripada rilis berikutnya,
-      # jadi build uji tidak pernah dianggap pembaruan dan rilis resmi berikutnya tetap ditawarkan.
+      # Build nightly (tanpa centang "rilis"): tidak membuat tag bernomor. Namanya <versi rilis berikutnya>-nightly.<run>
+      # (mis. 1.0.1-nightly.130): lebih baru daripada rilis terakhir, tetapi lebih lama daripada rilis berikutnya,
+      # jadi build nightly tidak pernah dianggap pembaruan dan rilis resmi berikutnya tetap ditawarkan.
       - name: Tentukan nomor versi
         run: |
           BASE=""
@@ -596,8 +596,8 @@ jobs:
             VERSION_NAME="$NEXT_REL"
             RELEASE_TAG="v${VERSION_NAME}"
           else
-            VERSION_NAME="${NEXT_REL}-uji.${GITHUB_RUN_NUMBER}"
-            RELEASE_TAG="uji"
+            VERSION_NAME="${NEXT_REL}-nightly.${GITHUB_RUN_NUMBER}"
+            RELEASE_TAG="nightly"
           fi
           # Tag rilis terdekat sebelumnya (seri versi apa pun) sebagai batas catatan perubahan
           PREV_TAG="$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null || true)"
@@ -707,9 +707,9 @@ jobs:
       # APK 32-bit dibangun terpisah (scripts/build-arm32.sh, ada setelah patch 32-bit diterapkan) dan
       # TIDAK boleh menggagalkan APK 64-bit: bila langkah ini gagal, rilis tetap terbit dengan APK
       # 64-bit saja dan penyebabnya bisa dibaca di log langkah ini. Skrip bekerja di salinan repo,
-      # jadi pohon kerja asli tidak berubah. Hanya untuk rilis: build uji cukup 64-bit (lebih cepat).
+      # jadi pohon kerja asli tidak berubah. Dibangun untuk Release dan Nightly.
       - name: Bangun APK 32-bit (armeabi-v7a)
-        if: hashFiles('scripts/build-arm32.sh') != '' && env.RILIS == 'true'
+        if: hashFiles('scripts/build-arm32.sh') != ''
         continue-on-error: true
         env:
           AMBER_KEYSTORE_PASSWORD: ${{ secrets.AMBER_KEYSTORE_PASSWORD }}
@@ -724,7 +724,7 @@ jobs:
           if [ -f "$SRC" ]; then
             mv "$SRC" "dist/AmberLauncher-${VERSION_NAME}-32bit-armeabi-v7a-OLD-PHONES-ONLY.apk"
           else
-            echo "Tidak ada APK 32-bit pada build ini (build uji tidak membuatnya); hanya APK 64-bit."
+            echo "Tidak ada APK 32-bit pada build ini (lihat log langkah Bangun APK 32-bit); hanya APK 64-bit."
           fi
           ls -lh dist
 
@@ -774,7 +774,7 @@ jobs:
       # Catatan perubahan diambil dari judul commit sejak rilis sebelumnya, jadi tulis judul commit
       # yang jelas. Judul bawaan GitHub (mis. "Add files via upload") dan commit bot disaring.
       # Rilis (centang "rilis"): Release bernomor baru, ditawarkan aplikasi sebagai pembaruan.
-      # Build uji: satu Release "uji" yang dihapus dan dibuat ulang tiap build, tidak pernah ditawarkan.
+      # Build nightly: satu Release "nightly" yang dihapus dan dibuat ulang tiap build, tidak pernah ditawarkan.
       - name: Buat Release dengan catatan perubahan
         env:
           GH_TOKEN: ${{ github.token }}
@@ -793,7 +793,7 @@ jobs:
           # unduhan sengaja memuat tautan "https://" atau diawali "#": aplikasi menyaring baris seperti itu
           # saat menampilkan catatan di pop-up pembaruan, jadi panduan ini tidak ikut muncul di sana.
           {
-            echo "## What's new in ${VERSION_NAME}"
+            echo "## ✅ Release ${VERSION_NAME}"
             echo
             if [ -s "$RUNNER_TEMP/whatsnew.md" ]; then
               cat "$RUNNER_TEMP/whatsnew.md"
@@ -817,41 +817,34 @@ jobs:
           cat "$NOTES"
 
           if [ "$RILIS" != true ]; then
-            # Build uji: catatan sendiri, lalu Release "uji" dibuat ulang (tag ikut dipindah ke commit ini).
             {
-              echo "## Build uji, bukan rilis"
+              echo "## 🌙 Nightly ${VERSION_NAME} (bukan rilis stabil)"
               echo
-              echo "Versi ${VERSION_NAME}, dibangun otomatis dari commit \`$(git rev-parse --short HEAD)\` pada $(date -u '+%Y-%m-%d %H:%M UTC'). Berkas di sini ditimpa oleh build uji berikutnya. Aplikasi pengguna tidak menawarkannya sebagai pembaruan; hanya rilis bernomor yang ditawarkan."
+              if [ -s "$RUNNER_TEMP/whatsnew.md" ]; then cat "$RUNNER_TEMP/whatsnew.md"
+              elif [ -n "$LOG" ]; then printf '%s\n' "$LOG" | sed 's/^/- /'
+              else echo "- Perbaikan kecil."; fi
               echo
-              echo "- **64-bit (arm64-v8a):** [${APK64}](${BASE}/${APK64})"
-              if [ "${MESIN_GAGAL:-}" = true ]; then
-                echo "- Peringatan: mesin Rust gagal dibangun, APK ini tanpa mesin Rust."
-              fi
-              echo
-              echo "### Perubahan sejak ${PREV_TAG:-awal}"
-              echo
-              if [ -n "$LOG" ]; then
-                printf '%s\n' "$LOG" | sed 's/^/- /'
-              else
-                echo "- Perbaikan kecil."
-              fi
+              echo "### Unduh 64-bit: https://github.com/${GITHUB_REPOSITORY}/releases/download/nightly/${APK64}"
+              if ls dist/*-32bit-*.apk > /dev/null 2>&1; then echo "### Unduh 32-bit (HP lama): https://github.com/${GITHUB_REPOSITORY}/releases/download/nightly/${APK32}"; fi
+              if [ "${MESIN_GAGAL:-}" = true ]; then echo "- Peringatan: APK ini tanpa mesin Rust."; fi
             } > "$NOTES"
             gh release delete uji --cleanup-tag --yes > /dev/null 2>&1 || true
-            gh release create uji dist/*.apk --target "$(git rev-parse HEAD)" --prerelease --title "Build uji terbaru (bukan rilis)" --notes-file "$NOTES"
+            gh release delete nightly --cleanup-tag --yes > /dev/null 2>&1 || true
+            gh release create nightly dist/*.apk --target "$(git rev-parse HEAD)" --prerelease --title "🌙 Nightly ${VERSION_NAME}" --notes-file "$NOTES"
             exit 0
           fi
 
           # Versi dengan tanda "-" ditandai pra-rilis (rilis bersih seperti 1.0.0 tidak)
           PRE=""
           case "$VERSION_NAME" in *-*) PRE="--prerelease" ;; esac
-          if ! gh release create "$RELEASE_TAG" dist/*.apk --target "$(git rev-parse HEAD)" --title "AmberLauncher ${VERSION_NAME}" --notes-file "$NOTES" $PRE; then
+          if ! gh release create "$RELEASE_TAG" dist/*.apk --target "$(git rev-parse HEAD)" --title "✅ Release ${VERSION_NAME}" --notes-file "$NOTES" $PRE; then
             # Bila dijalankan ulang dan rilisnya sudah ada, cukup timpa berkas APK-nya
             gh release upload "$RELEASE_TAG" dist/*.apk --clobber
           fi
 
       # Catatan perubahan ke Discord (opsional): bila Secrets DISCORD_CHANGELOG_WEBHOOK diisi (URL webhook sebuah
       # saluran Discord), catatan changelog dikirim sebagai satu pesan rapi berisi butir baru/peningkatan/perbaikan.
-      # Build uji dengan patch: hanya catatan dari patch itu. Rilis: semua catatan sejak rilis sebelumnya. Gagal
+      # Build nightly dengan patch: hanya catatan dari patch itu. Rilis: semua catatan sejak rilis sebelumnya. Gagal
       # kirim tidak pernah menggagalkan build. Lihat changelog/README.md.
       - name: Kirim catatan ke Discord (opsional)
         if: success()
@@ -875,7 +868,7 @@ jobs:
             SRC=(--added-in HEAD)
             JENIS=uji
           else
-            echo "Build uji tanpa patch: tidak ada catatan baru untuk dikirim."
+            echo "Build nightly tanpa patch: tidak ada catatan baru untuk dikirim."
             exit 0
           fi
           RC=0
@@ -903,11 +896,11 @@ jobs:
               echo
               echo "Pengguna aplikasi akan ditawari pembaruan ini."
             else
-              echo "### Selesai: build uji ${VERSION_NAME}"
+              echo "### Selesai: build nightly ${VERSION_NAME}"
               echo
-              echo "APK ada di: https://github.com/${GITHUB_REPOSITORY}/releases/tag/uji (ditimpa tiap build uji)."
+              echo "APK ada di: https://github.com/${GITHUB_REPOSITORY}/releases/tag/nightly (ditimpa tiap build nightly)."
               echo
-              echo "Ini bukan rilis: aplikasi pengguna tidak menawarkannya sebagai pembaruan. Untuk menerbitkan versi baru, jalankan workflow ini manual dan centang *rilis*."
+              echo "Ini bukan rilis: hanya pengguna channel Nightly yang ditawari. Untuk menerbitkan versi baru, jalankan workflow ini manual dan centang *rilis*."
             fi
             if [ -n "$PATCHES" ]; then
               echo

@@ -1,0 +1,5 @@
+# judul: Video latar Home tanpa batas ukuran, resolusi, atau format
+[id]
+~ Video latar Home kini bebas: tidak ada lagi batas 200 MB maupun resolusi 2560 px, jadi video 4K dan format apa pun yang bisa dimainkan HP (MP4, MKV, WebM, H.264, HEVC, VP9, AV1) bisa dipakai. Syaratnya hanya HP punya decoder untuk video itu dan ruang penyimpanan cukup.
+[en]
+~ Home background videos are now unrestricted: the 200 MB and 2560 px limits are gone, so 4K videos and any format the phone can play (MP4, MKV, WebM, H.264, HEVC, VP9, AV1) can be used. The only requirements are a decoder on the phone and enough storage space.

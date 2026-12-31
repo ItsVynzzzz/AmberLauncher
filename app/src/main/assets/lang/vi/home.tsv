@@ -2,8 +2,9 @@
 Memproses berkas...	\u0110ang x\u1eed l\u00fd t\u1ec7p...
 Video dipasang sebagai latar. Suara dan ambient diatur di Pengaturan > Tampilan > Latar & efek	Đã đặt video làm hình nền. Âm thanh và ánh sáng môi trường được chỉnh trong Cài đặt > Giao diện > Hình nền & hiệu ứng
 Latar belakang diganti	\u0110\u00e3 \u0111\u1ed5i h\u00ecnh n\u1ec1n
-Terlalu besar: foto atau GIF maksimal 30 MB, video maksimal 200 MB dan resolusi 2560 px	Qu\u00e1 l\u1edbn: \u1ea3nh ho\u1eb7c GIF t\u1ed1i \u0111a 30 MB, video t\u1ed1i \u0111a 200 MB v\u00e0 \u0111\u1ed9 ph\u00e2n gi\u1ea3i 2560 px
-Berkas tidak bisa dipakai. Pakai foto, GIF, atau video MP4 (H.264)	Kh\u00f4ng d\u00f9ng \u0111\u01b0\u1ee3c t\u1ec7p n\u00e0y. H\u00e3y d\u00f9ng \u1ea3nh, GIF ho\u1eb7c video MP4 (H.264)
+Terlalu besar: foto atau GIF maksimal 30 MB	Quá lớn: ảnh hoặc GIF tối đa 30 MB
+Berkas tidak bisa dipakai. HP ini tidak bisa membaca atau memutar berkas itu (codec atau format belum didukung perangkat)	Không dùng được tệp này. Điện thoại này không đọc hoặc phát được tệp đó (thiết bị không hỗ trợ codec hoặc định dạng)
+Ruang penyimpanan HP tidak cukup untuk video ini	Bộ nhớ điện thoại không đủ cho video này
 Silakan buat atau pilih akun terlebih dahulu!	H\u00e3y t\u1ea1o ho\u1eb7c ch\u1ecdn t\u00e0i kho\u1ea3n tr\u01b0\u1edbc!
 Menyiapkan OpenJDK ({0})...	\u0110ang chu\u1ea9n b\u1ecb OpenJDK ({0})...
 Instalasi selesai! Tekan PLAY untuk bermain.	C\u00e0i \u0111\u1eb7t xong! Nh\u1ea5n CH\u01a0I \u0111\u1ec3 b\u1eaft \u0111\u1ea7u.
@@ -27,7 +28,7 @@ Buat instance Minecraft pertamamu untuk mulai bermain.	H\u00e3y t\u1ea1o instanc
 TAMBAH	TH\u00caM
 Video tidak bisa diputar di HP ini, latar memakai gambar diam	\u0110i\u1ec7n tho\u1ea1i n\u00e0y kh\u00f4ng ph\u00e1t \u0111\u01b0\u1ee3c video n\u00ean h\u00ecnh n\u1ec1n d\u00f9ng \u1ea3nh t\u0129nh
 LATAR BELAKANG	H\u00ccNH N\u1ec0N
-Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD 60 fps (MP4 H.264, maksimal 200 MB), tapi memakai baterai lebih banyak. Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.	Ảnh nhẹ nhất. GIF chuyển động với tải nhẹ. Video mượt nhất và có thể là HD 60 fps (MP4 H.264, tối đa 200 MB), nhưng tốn pin hơn. Âm thanh video, ánh sáng môi trường và tiết kiệm pin được chỉnh trong Cài đặt > Giao diện > Hình nền & hiệu ứng.
+Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD, bahkan 4K, selama HP bisa memutarnya (format apa pun yang didukung perangkat), tapi memakai baterai lebih banyak. Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.	Ảnh nhẹ nhất. GIF chuyển động với tải nhẹ. Video mượt nhất và có thể là HD, thậm chí 4K, miễn là điện thoại phát được (mọi định dạng thiết bị hỗ trợ), nhưng tốn pin hơn. Âm thanh video, ánh sáng môi trường và tiết kiệm pin được chỉnh trong Cài đặt > Giao diện > Hình nền & hiệu ứng.
 PILIH FOTO / GIF / VIDEO	CH\u1eccN \u1ea2NH / GIF / VIDEO
 KEMBALI KE BAWAAN	KH\u00d4I PH\u1ee4C M\u1eb6C \u0110\u1ecaNH
 PILIH INSTANCE	CH\u1eccN INSTANCE

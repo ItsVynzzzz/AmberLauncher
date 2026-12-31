@@ -294,12 +294,17 @@ fun DashboardScreen() {
                     }
                     BgImportResult.TOO_BIG -> Toast.makeText(
                         context,
-                        "Terlalu besar: foto atau GIF maksimal 30 MB, video maksimal 200 MB dan resolusi 2560 px",
+                        "Terlalu besar: foto atau GIF maksimal 30 MB",
+                        Toast.LENGTH_LONG
+                    ).show()
+                    BgImportResult.NO_SPACE -> Toast.makeText(
+                        context,
+                        "Ruang penyimpanan HP tidak cukup untuk video ini",
                         Toast.LENGTH_LONG
                     ).show()
                     BgImportResult.UNSUPPORTED -> Toast.makeText(
                         context,
-                        "Berkas tidak bisa dipakai. Pakai foto, GIF, atau video MP4 (H.264)",
+                        "Berkas tidak bisa dipakai. HP ini tidak bisa membaca atau memutar berkas itu (codec atau format belum didukung perangkat)",
                         Toast.LENGTH_LONG
                     ).show()
                 }
@@ -1948,8 +1953,8 @@ private fun BackgroundDialog(
         }
     ) {
         Text(
-            text = "Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD 60 fps " +
-                "(MP4 H.264, maksimal 200 MB), tapi memakai baterai lebih banyak. " +
+            text = "Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD, bahkan 4K, " +
+                "selama HP bisa memutarnya (format apa pun yang didukung perangkat), tapi memakai baterai lebih banyak. " +
                 "Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.",
             color = Amber.TextDim,
             fontSize = 14.sp,

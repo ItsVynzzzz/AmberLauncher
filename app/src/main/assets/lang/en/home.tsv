@@ -2,8 +2,9 @@
 Memproses berkas...	Processing file...
 Video dipasang sebagai latar. Suara dan ambient diatur di Pengaturan > Tampilan > Latar & efek	Video set as background. Sound and ambient are set in Settings > Display > Background & effects
 Latar belakang diganti	Background changed
-Terlalu besar: foto atau GIF maksimal 30 MB, video maksimal 200 MB dan resolusi 2560 px	Too large: photos or GIFs up to 30 MB, videos up to 200 MB and 2560 px resolution
-Berkas tidak bisa dipakai. Pakai foto, GIF, atau video MP4 (H.264)	This file cannot be used. Use a photo, a GIF, or an MP4 (H.264) video
+Terlalu besar: foto atau GIF maksimal 30 MB	Too large: photos or GIFs up to 30 MB
+Berkas tidak bisa dipakai. HP ini tidak bisa membaca atau memutar berkas itu (codec atau format belum didukung perangkat)	This file cannot be used. This phone cannot read or play it (codec or format not supported by the device)
+Ruang penyimpanan HP tidak cukup untuk video ini	Not enough storage space on the phone for this video
 Silakan buat atau pilih akun terlebih dahulu!	Please create or select an account first!
 Menyiapkan OpenJDK ({0})...	Preparing OpenJDK ({0})...
 Instalasi selesai! Tekan PLAY untuk bermain.	Installation complete! Press PLAY to start playing.
@@ -27,7 +28,7 @@ Buat instance Minecraft pertamamu untuk mulai bermain.	Create your first Minecra
 TAMBAH	ADD
 Video tidak bisa diputar di HP ini, latar memakai gambar diam	This phone can't play the video, so the background uses a still image
 LATAR BELAKANG	BACKGROUND
-Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD 60 fps (MP4 H.264, maksimal 200 MB), tapi memakai baterai lebih banyak. Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.	Photos are the lightest. GIFs move with little load. Videos are the smoothest and can be HD 60 fps (MP4 H.264, up to 200 MB), but use more battery. Video sound, ambient, and battery saver are set in Settings > Display > Background & effects.
+Foto paling ringan. GIF bergerak dengan ringan. Video paling halus dan bisa HD, bahkan 4K, selama HP bisa memutarnya (format apa pun yang didukung perangkat), tapi memakai baterai lebih banyak. Suara video, ambient, dan hemat baterai diatur di Pengaturan > Tampilan > Latar & efek.	Photos are the lightest. GIFs move with little load. Videos are the smoothest and can be HD, even 4K, as long as the phone can play them (any format the device supports), but use more battery. Video sound, ambient, and battery saver are set in Settings > Display > Background & effects.
 PILIH FOTO / GIF / VIDEO	CHOOSE PHOTO / GIF / VIDEO
 KEMBALI KE BAWAAN	RESTORE DEFAULT
 PILIH INSTANCE	CHOOSE INSTANCE

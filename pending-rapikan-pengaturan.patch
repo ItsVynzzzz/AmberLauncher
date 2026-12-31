@@ -1,0 +1,821 @@
+diff --git a/app/src/main/assets/lang/en/kelola-ruang.tsv b/app/src/main/assets/lang/en/kelola-ruang.tsv
+index 4316d32..390e334 100644
+--- a/app/src/main/assets/lang/en/kelola-ruang.tsv
++++ b/app/src/main/assets/lang/en/kelola-ruang.tsv
+@@ -1,4 +1,4 @@
+-# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++# Kelola ruang: Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+ Kelola ruang	Manage space
+ Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	See what is filling your storage and delete unused leftovers: the old Rust engine, leftover downloads and game preparation, versions and assets with no instance, and cache. Worlds and mods are not deleted.
+ Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	App data that is no longer used. Your worlds, mods, accounts, and settings are never on the delete list.
+diff --git a/app/src/main/assets/lang/en/pengaturan-tab.tsv b/app/src/main/assets/lang/en/pengaturan-tab.tsv
+index 4ee9301..ab97496 100644
+--- a/app/src/main/assets/lang/en/pengaturan-tab.tsv
++++ b/app/src/main/assets/lang/en/pengaturan-tab.tsv
+@@ -14,3 +14,6 @@ Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di
+ Buka Sentuh	Open Touch
+ Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	No need to turn anything on or set anything up. A physical mouse and keyboard work right away. On-screen buttons hide by themselves when a mouse is used.
+ Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	No need to turn anything on or set anything up. Plug in a controller (gamepad) and play: left stick walks, right stick looks, A jumps, RT attacks, LT places/uses, Y opens the inventory, Start = Esc. In menus the stick moves the cursor. On-screen buttons hide by themselves when a controller is used. If a controller mod (e.g. Controlify) is detected, the controller is handed straight to the mod.
++Keyboard & controller	Keyboard & controller
++Game & grafis	Game & graphics
++Bantuan & info	Help & info
+diff --git a/app/src/main/assets/lang/en/tambahan.tsv b/app/src/main/assets/lang/en/tambahan.tsv
+index c747aaf..d1db7d6 100644
+--- a/app/src/main/assets/lang/en/tambahan.tsv
++++ b/app/src/main/assets/lang/en/tambahan.tsv
+@@ -179,7 +179,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
+ Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	Your phone's storage is full. Free up some space (about 500 MB for one version), then try again.
+ Terjadi masalah yang tidak terduga. Coba lagi.	Something unexpected went wrong. Try again.
+ Game langsung tertutup atau tidak mau mulai	The game closes right away or won't start
+-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Open Settings > About > Game logs. The last cause is recorded there; share it if you ask for help.
++Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Open Settings > App > Game logs. The last cause is recorded there; share it if you ask for help.
+ Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	If the message mentions a missing file or library: open Edit instance (the pencil icon on Home) and tap "Verify & repair".
+ Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	Lower "Game memory (RAM)" in Settings > Game. Asking for too much RAM for your phone can make Android close the game.
+ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	Try another Java version in Edit instance (for example Java 17 or 21 for newer Minecraft, Java 8 for older versions).
+@@ -203,7 +203,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia
+ Namanya 3-16 karakter: huruf, angka, atau garis bawah.	The name must be 3-16 characters: letters, digits, or underscores.
+ Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	Most online servers only accept official accounts, so offline accounts are usually rejected there.
+ Di mana dunia dan mod disimpan? Cara mencadangkan	Where are worlds and mods stored? How to back them up
+-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	See the location in Settings > About > Data storage ("Data location").
++Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	See the location in Settings > App > Data storage ("Data location").
+ Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	Every instance has its own folder. Tap "Open instance folder" in Edit instance to go there; worlds are in the saves folder.
+ Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Data in AmberLauncher's own folder (Android/data) is deleted along with the app if you uninstall it, so copy important worlds somewhere else first.
+ Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	If your data is still in the old nuxlauncher folder, the "Move" button in Data storage moves it to Android/data without needing all-files access.
+diff --git a/app/src/main/assets/lang/es/kelola-ruang.tsv b/app/src/main/assets/lang/es/kelola-ruang.tsv
+index a5a621b..d390979 100644
+--- a/app/src/main/assets/lang/es/kelola-ruang.tsv
++++ b/app/src/main/assets/lang/es/kelola-ruang.tsv
+@@ -1,4 +1,4 @@
+-# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++# Kelola ruang: Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+ Kelola ruang	Gestionar espacio
+ Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Mira qué llena tu almacenamiento y borra lo que ya no se usa: el motor Rust antiguo, restos de descargas y de la preparación del juego, versiones y recursos sin instancia, y la caché. Los mundos y los mods no se borran.
+ Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Datos de la aplicación que ya no se usan. Tus mundos, mods, cuentas y ajustes nunca están en la lista de borrado.
+diff --git a/app/src/main/assets/lang/es/pengaturan-tab.tsv b/app/src/main/assets/lang/es/pengaturan-tab.tsv
+index 3c48f16..f799750 100644
+--- a/app/src/main/assets/lang/es/pengaturan-tab.tsv
++++ b/app/src/main/assets/lang/es/pengaturan-tab.tsv
+@@ -16,3 +16,6 @@ Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di
+ Buka Sentuh	Abrir Táctil
+ Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	No hace falta activar ni configurar nada. El ratón y el teclado físicos funcionan al instante. Los botones en pantalla se ocultan solos cuando se usa un ratón.
+ Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	No hace falta activar ni configurar nada. Conecta un mando (gamepad) y juega: stick izquierdo para caminar, stick derecho para mirar, A salta, RT ataca, LT coloca/usa, Y abre el inventario, Start = Esc. En los menús el stick mueve el cursor. Los botones en pantalla se ocultan solos cuando se usa un mando. Si se detecta un mod de mando (p. ej. Controlify), el mando se cede directamente al mod.
++Keyboard & controller	Teclado y mando
++Game & grafis	Juego y gráficos
++Bantuan & info	Ayuda e información
+diff --git a/app/src/main/assets/lang/es/tambahan.tsv b/app/src/main/assets/lang/es/tambahan.tsv
+index 3474744..9a97152 100644
+--- a/app/src/main/assets/lang/es/tambahan.tsv
++++ b/app/src/main/assets/lang/es/tambahan.tsv
+@@ -181,7 +181,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
+ Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	El almacenamiento del teléfono está lleno. Libera espacio (unos 500 MB por versión) e inténtalo de nuevo.
+ Terjadi masalah yang tidak terduga. Coba lagi.	Ocurrió un problema inesperado. Inténtalo de nuevo.
+ Game langsung tertutup atau tidak mau mulai	El juego se cierra enseguida o no arranca
+-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Abre Ajustes > Acerca de > Registros del juego. Allí queda anotada la última causa; compártela si pides ayuda.
++Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Abre Ajustes > Aplicación > Registros del juego. Allí queda anotada la última causa; compártela si pides ayuda.
+ Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	Si el mensaje menciona un archivo o una biblioteca que falta: abre Editar instancia (el icono de lápiz en Inicio) y pulsa "Verificar y reparar".
+ Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	Baja "Memoria del juego (RAM)" en Ajustes > Juego. Pedir demasiada RAM para tu teléfono puede hacer que Android cierre el juego.
+ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	Prueba otra versión de Java en Editar instancia (por ejemplo, Java 17 o 21 para Minecraft reciente, Java 8 para versiones antiguas).
+@@ -205,7 +205,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia
+ Namanya 3-16 karakter: huruf, angka, atau garis bawah.	El nombre debe tener de 3 a 16 caracteres: letras, números o guiones bajos.
+ Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	La mayoría de los servidores en línea solo aceptan cuentas oficiales, así que las cuentas sin conexión suelen ser rechazadas allí.
+ Di mana dunia dan mod disimpan? Cara mencadangkan	¿Dónde se guardan los mundos y los mods? Cómo hacer copias de seguridad
+-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	Mira la ubicación en Ajustes > Acerca de > Almacenamiento de datos ("Ubicación de los datos").
++Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	Mira la ubicación en Ajustes > Aplicación > Almacenamiento de datos ("Ubicación de los datos").
+ Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	Cada instancia tiene su propia carpeta. Pulsa "Abrir carpeta de la instancia" en Editar instancia para ir allí; los mundos están en la carpeta saves.
+ Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Los datos en la carpeta propia de AmberLauncher (Android/data) se borran junto con la aplicación si la desinstalas, así que copia antes los mundos importantes a otro sitio.
+ Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	Si tus datos siguen en la carpeta antigua nuxlauncher, el botón "Mover" de Almacenamiento de datos los pasa a Android/data sin necesitar acceso a todos los archivos.
+diff --git a/app/src/main/assets/lang/fil/kelola-ruang.tsv b/app/src/main/assets/lang/fil/kelola-ruang.tsv
+index 9154590..c75f1e2 100644
+--- a/app/src/main/assets/lang/fil/kelola-ruang.tsv
++++ b/app/src/main/assets/lang/fil/kelola-ruang.tsv
+@@ -1,4 +1,4 @@
+-# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++# Kelola ruang: Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+ Kelola ruang	Pamahalaan ang espasyo
+ Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Tingnan kung ano ang pumupuno sa storage at burahin ang mga natirang hindi na ginagamit: lumang Rust engine, natirang download at paghahanda ng laro, mga bersyon at asset na walang instance, at cache. Hindi buburahin ang mga mundo at mod.
+ Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Mga data ng app na hindi na ginagamit. Ang iyong mga mundo, mod, account, at setting ay hindi kailanman nasa listahan ng buburahin.
+diff --git a/app/src/main/assets/lang/fil/pengaturan-tab.tsv b/app/src/main/assets/lang/fil/pengaturan-tab.tsv
+index 83f4bbc..e917ae0 100644
+--- a/app/src/main/assets/lang/fil/pengaturan-tab.tsv
++++ b/app/src/main/assets/lang/fil/pengaturan-tab.tsv
+@@ -15,3 +15,6 @@ Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di
+ Buka Sentuh	Buksan ang Touch
+ Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	Hindi kailangang i-on o i-set up. Gumagana agad ang physical mouse at keyboard. Kusang nagtatago ang mga on-screen button kapag gumagamit ng mouse.
+ Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	Hindi kailangang i-on o i-set up. Isaksak ang controller (gamepad) at maglaro: ang kaliwang stick ay lumalakad, ang kanang stick ay tumitingin, A ay talon, RT ay umaatake, LT ay naglalagay/gumagamit, Y ay nagbubukas ng inventory, Start = Esc. Sa mga menu, ginagalaw ng stick ang cursor. Kusang nagtatago ang mga on-screen button kapag gumagamit ng controller. Kung may matukoy na controller mod (hal. Controlify), direktang ibinibigay sa mod ang controller.
++Keyboard & controller	Keyboard at controller
++Game & grafis	Laro at graphics
++Bantuan & info	Tulong at impormasyon
+diff --git a/app/src/main/assets/lang/fil/tambahan.tsv b/app/src/main/assets/lang/fil/tambahan.tsv
+index f4229b0..9f56bce 100644
+--- a/app/src/main/assets/lang/fil/tambahan.tsv
++++ b/app/src/main/assets/lang/fil/tambahan.tsv
+@@ -183,7 +183,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
+ Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	Puno na ang storage ng phone. Maglaan ng espasyo (humigit-kumulang 500 MB para sa isang bersyon), saka subukan ulit.
+ Terjadi masalah yang tidak terduga. Coba lagi.	May hindi inaasahang problema. Subukan ulit.
+ Game langsung tertutup atau tidak mau mulai	Agad na nagsasara o hindi nagsisimula ang game
+-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Buksan ang Mga Setting > Tungkol > Mga log ng game. Nakatala doon ang huling sanhi; ibahagi ito kapag humihingi ng tulong.
++Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Buksan ang Mga Setting > App > Mga log ng game. Nakatala doon ang huling sanhi; ibahagi ito kapag humihingi ng tulong.
+ Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	Kung binabanggit ng mensahe ang nawawalang file o library: buksan ang I-edit ang instance (ang icon na lapis sa Home) at pindutin ang "I-verify at ayusin".
+ Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	Ibaba ang "Memory ng game (RAM)" sa Mga Setting > Game. Ang paghingi ng sobrang RAM para sa phone mo ay maaaring magpasara ng game sa Android.
+ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	Subukan ang ibang bersyon ng Java sa I-edit ang instance (halimbawa Java 17 o 21 para sa bagong Minecraft, Java 8 para sa luma).
+@@ -207,7 +207,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia
+ Namanya 3-16 karakter: huruf, angka, atau garis bawah.	Dapat 3-16 na character ang pangalan: letra, numero, o underscore.
+ Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	Karamihan ng online server ay opisyal na account lang ang tinatanggap, kaya kadalasang tinatanggihan doon ang mga offline account.
+ Di mana dunia dan mod disimpan? Cara mencadangkan	Saan naka-save ang mga mundo at mod? Paano mag-back up
+-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	Tingnan ang lokasyon sa Mga Setting > Tungkol > Storage ng data ("Lokasyon ng data").
++Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	Tingnan ang lokasyon sa Mga Setting > App > Storage ng data ("Lokasyon ng data").
+ Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	May sariling folder ang bawat instance. Pindutin ang "Buksan ang folder ng instance" sa I-edit ang instance para pumunta roon; nasa folder na saves ang mga mundo.
+ Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Nabubura kasama ng app ang data sa sariling folder ng AmberLauncher (Android/data) kapag ina-uninstall ito, kaya kopyahin muna sa ibang lugar ang mahahalagang mundo.
+ Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	Kung nasa lumang folder na nuxlauncher pa ang data mo, inililipat ito ng button na "Ilipat" sa Storage ng data papunta sa Android/data nang hindi kailangan ng access sa lahat ng file.
+diff --git a/app/src/main/assets/lang/pt/kelola-ruang.tsv b/app/src/main/assets/lang/pt/kelola-ruang.tsv
+index cc8ba03..b4c1a82 100644
+--- a/app/src/main/assets/lang/pt/kelola-ruang.tsv
++++ b/app/src/main/assets/lang/pt/kelola-ruang.tsv
+@@ -1,4 +1,4 @@
+-# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++# Kelola ruang: Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+ Kelola ruang	Gerenciar espaço
+ Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Veja o que está ocupando o armazenamento e apague as sobras que não são mais usadas: o motor Rust antigo, restos de downloads e da preparação do jogo, versões e recursos sem instância, e o cache. Mundos e mods não são apagados.
+ Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Dados do aplicativo que não são mais usados. Seus mundos, mods, contas e configurações nunca entram na lista de exclusão.
+diff --git a/app/src/main/assets/lang/pt/pengaturan-tab.tsv b/app/src/main/assets/lang/pt/pengaturan-tab.tsv
+index 269eafd..47b44cb 100644
+--- a/app/src/main/assets/lang/pt/pengaturan-tab.tsv
++++ b/app/src/main/assets/lang/pt/pengaturan-tab.tsv
+@@ -16,3 +16,6 @@ Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di
+ Buka Sentuh	Abrir Toque
+ Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	Não precisa ativar nem configurar. Mouse e teclado físicos funcionam na hora. Os botões da tela se escondem sozinhos quando um mouse é usado.
+ Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	Não precisa ativar nem configurar. Conecte um controle (gamepad) e jogue: o analógico esquerdo anda, o direito move a câmera, A pula, RT ataca, LT coloca, Y abre o inventário, Start = Esc. Nos menus, o analógico move o cursor. Os botões da tela se escondem sozinhos quando um controle é usado. Se um mod de controle (por exemplo, o Controlify) for detectado, o controle é entregue diretamente ao mod.
++Keyboard & controller	Teclado e controle
++Game & grafis	Jogo e gráficos
++Bantuan & info	Ajuda e informações
+diff --git a/app/src/main/assets/lang/pt/tambahan.tsv b/app/src/main/assets/lang/pt/tambahan.tsv
+index 157e4fb..cd8d5ba 100644
+--- a/app/src/main/assets/lang/pt/tambahan.tsv
++++ b/app/src/main/assets/lang/pt/tambahan.tsv
+@@ -181,7 +181,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
+ Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	O armazenamento do celular está cheio. Libere espaço (cerca de 500 MB por versão) e tente novamente.
+ Terjadi masalah yang tidak terduga. Coba lagi.	Ocorreu um problema inesperado. Tente novamente.
+ Game langsung tertutup atau tidak mau mulai	O jogo fecha na hora ou não inicia
+-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Abra Configurações > Sobre > Log do jogo. A última causa fica registrada ali; compartilhe o conteúdo ao pedir ajuda.
++Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Abra Configurações > Aplicativo > Log do jogo. A última causa fica registrada ali; compartilhe o conteúdo ao pedir ajuda.
+ Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	Se a mensagem citar um arquivo ou biblioteca ausente: abra Editar instância (o ícone de lápis na tela Início) e toque em "Verificar e reparar".
+ Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	Diminua a "Memória do jogo (RAM)" em Configurações > Jogo. Pedir RAM demais para o celular pode fazer o Android fechar o jogo.
+ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	Tente outra versão do Java em Editar instância (por exemplo, Java 17 ou 21 para Minecraft recente, Java 8 para versões antigas).
+@@ -205,7 +205,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia
+ Namanya 3-16 karakter: huruf, angka, atau garis bawah.	O nome deve ter de 3 a 16 caracteres: letras, números ou sublinhados.
+ Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	A maioria dos servidores online só aceita contas oficiais, então contas offline costumam ser recusadas lá.
+ Di mana dunia dan mod disimpan? Cara mencadangkan	Onde ficam os mundos e os mods? Como fazer backup
+-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	Veja o local em Configurações > Sobre > Armazenamento de dados ("Local dos dados").
++Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	Veja o local em Configurações > Aplicativo > Armazenamento de dados ("Local dos dados").
+ Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	Cada instância tem sua própria pasta. Toque em "Abrir pasta da instância" em Editar instância para ir até ela; os mundos ficam na pasta saves.
+ Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Os dados na pasta própria do AmberLauncher (Android/data) são apagados junto com o app se você o desinstalar, então copie antes os mundos importantes para outro lugar.
+ Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	Se seus dados ainda estão na pasta antiga nuxlauncher, o botão "Mover" em Armazenamento de dados os leva para Android/data sem precisar de acesso a todos os arquivos.
+diff --git a/app/src/main/assets/lang/th/kelola-ruang.tsv b/app/src/main/assets/lang/th/kelola-ruang.tsv
+index 9921b2f..680c6d7 100644
+--- a/app/src/main/assets/lang/th/kelola-ruang.tsv
++++ b/app/src/main/assets/lang/th/kelola-ruang.tsv
+@@ -1,4 +1,4 @@
+-# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++# Kelola ruang: Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+ Kelola ruang	จัดการพื้นที่
+ Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	ดูว่าอะไรกินพื้นที่เก็บข้อมูล และลบส่วนที่เหลือซึ่งไม่ได้ใช้แล้ว เช่น เอนจิน Rust เก่า ไฟล์ดาวน์โหลดและไฟล์เตรียมเกมที่ตกค้าง เวอร์ชันและแอสเซตที่ไม่มีอินสแตนซ์ และแคช โดยโลกและม็อดจะไม่ถูกลบ
+ Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	ข้อมูลของแอปที่ไม่ได้ใช้แล้ว โลก ม็อด บัญชี และการตั้งค่าของคุณจะไม่อยู่ในรายการที่ลบเลย
+diff --git a/app/src/main/assets/lang/th/pengaturan-tab.tsv b/app/src/main/assets/lang/th/pengaturan-tab.tsv
+index 4eb1df2..6978023 100644
+--- a/app/src/main/assets/lang/th/pengaturan-tab.tsv
++++ b/app/src/main/assets/lang/th/pengaturan-tab.tsv
+@@ -16,3 +16,6 @@ Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di
+ Buka Sentuh	เปิดสัมผัส
+ Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	ไม่ต้องเปิดหรือตั้งค่าอะไร เมาส์และคีย์บอร์ดจริงใช้ได้ทันที ปุ่มบนหน้าจอจะซ่อนเองเมื่อใช้เมาส์
+ Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	ไม่ต้องเปิดหรือตั้งค่าอะไร เสียบคอนโทรลเลอร์ (เกมแพด) แล้วเล่นได้เลย: สติ๊กซ้ายเดิน สติ๊กขวามองรอบๆ A กระโดด RT โจมตี LT วาง/ใช้ Y เปิดช่องเก็บของ Start = Esc ในเมนูสติ๊กจะขยับเคอร์เซอร์ ปุ่มบนหน้าจอจะซ่อนเองเมื่อใช้คอนโทรลเลอร์ หากตรวจพบ Mod คอนโทรลเลอร์ (เช่น Controlify) คอนโทรลเลอร์จะถูกส่งให้ Mod โดยตรง
++Keyboard & controller	คีย์บอร์ดและคอนโทรลเลอร์
++Game & grafis	เกมและกราฟิก
++Bantuan & info	ความช่วยเหลือและข้อมูล
+diff --git a/app/src/main/assets/lang/th/tambahan.tsv b/app/src/main/assets/lang/th/tambahan.tsv
+index 82daf58..bde0b4d 100644
+--- a/app/src/main/assets/lang/th/tambahan.tsv
++++ b/app/src/main/assets/lang/th/tambahan.tsv
+@@ -181,7 +181,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
+ Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	พื้นที่เก็บข้อมูลของมือถือเต็ม เคลียร์พื้นที่ (ประมาณ 500 MB ต่อหนึ่งเวอร์ชัน) แล้วลองอีกครั้ง
+ Terjadi masalah yang tidak terduga. Coba lagi.	เกิดปัญหาที่ไม่คาดคิด ลองอีกครั้ง
+ Game langsung tertutup atau tidak mau mulai	เกมปิดทันทีหรือเริ่มไม่ขึ้น
+-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	เปิด การตั้งค่า > เกี่ยวกับ > ล็อกเกม สาเหตุล่าสุดถูกบันทึกไว้ที่นั่น แชร์เนื้อหานั้นเมื่อขอความช่วยเหลือ
++Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	เปิด การตั้งค่า > แอป > ล็อกเกม สาเหตุล่าสุดถูกบันทึกไว้ที่นั่น แชร์เนื้อหานั้นเมื่อขอความช่วยเหลือ
+ Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	หากข้อความระบุว่าไฟล์หรือไลบรารีหาย: เปิด แก้ไข instance (ไอคอนดินสอที่หน้าหลัก) แล้วกด "ตรวจสอบและซ่อมแซม"
+ Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	ลด "หน่วยความจำเกม (RAM)" ใน การตั้งค่า > เกม การขอ RAM มากเกินไปสำหรับมือถืออาจทำให้ Android ปิดเกม
+ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	ลองใช้ Java เวอร์ชันอื่นใน แก้ไข instance (เช่น Java 17 หรือ 21 สำหรับ Minecraft ใหม่ Java 8 สำหรับรุ่นเก่า)
+@@ -205,7 +205,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia
+ Namanya 3-16 karakter: huruf, angka, atau garis bawah.	ชื่อต้องมี 3-16 ตัว เป็นตัวอักษร ตัวเลข หรือขีดล่าง
+ Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	เซิร์ฟเวอร์ออนไลน์ส่วนใหญ่รับเฉพาะบัญชีทางการ บัญชีออฟไลน์จึงมักถูกปฏิเสธที่นั่น
+ Di mana dunia dan mod disimpan? Cara mencadangkan	โลกและมอดเก็บไว้ที่ไหน วิธีสำรองข้อมูล
+-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	ดูตำแหน่งได้ที่ การตั้งค่า > เกี่ยวกับ > ที่เก็บข้อมูล ("ตำแหน่งข้อมูล")
++Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	ดูตำแหน่งได้ที่ การตั้งค่า > แอป > ที่เก็บข้อมูล ("ตำแหน่งข้อมูล")
+ Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	แต่ละ instance มีโฟลเดอร์ของตัวเอง กด "เปิดโฟลเดอร์ instance" ใน แก้ไข instance เพื่อไปที่นั่น โลกอยู่ในโฟลเดอร์ saves
+ Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	ข้อมูลในโฟลเดอร์ของ AmberLauncher เอง (Android/data) จะถูกลบไปพร้อมแอปเมื่อถอนการติดตั้ง ดังนั้นควรคัดลอกโลกที่สำคัญไปเก็บที่อื่นก่อน
+ Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	หากข้อมูลของคุณยังอยู่ในโฟลเดอร์ nuxlauncher เดิม ปุ่ม "ย้าย" ในที่เก็บข้อมูลจะย้ายไปที่ Android/data โดยไม่ต้องใช้สิทธิ์เข้าถึงไฟล์ทั้งหมด
+diff --git a/app/src/main/assets/lang/vi/kelola-ruang.tsv b/app/src/main/assets/lang/vi/kelola-ruang.tsv
+index 6a53edc..3a5bf2a 100644
+--- a/app/src/main/assets/lang/vi/kelola-ruang.tsv
++++ b/app/src/main/assets/lang/vi/kelola-ruang.tsv
+@@ -1,4 +1,4 @@
+-# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++# Kelola ruang: Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+ Kelola ruang	Quản lý dung lượng
+ Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Xem thứ gì đang chiếm bộ nhớ và xóa phần dư không còn dùng: engine Rust cũ, tệp tải về và tệp chuẩn bị game còn sót, phiên bản và tài nguyên không có instance, cùng bộ nhớ đệm. Thế giới và mod sẽ không bị xóa.
+ Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Dữ liệu ứng dụng không còn dùng. Thế giới, mod, tài khoản và cài đặt của bạn không bao giờ nằm trong danh sách xóa.
+diff --git a/app/src/main/assets/lang/vi/pengaturan-tab.tsv b/app/src/main/assets/lang/vi/pengaturan-tab.tsv
+index 1cce33a..dad33b8 100644
+--- a/app/src/main/assets/lang/vi/pengaturan-tab.tsv
++++ b/app/src/main/assets/lang/vi/pengaturan-tab.tsv
+@@ -16,3 +16,6 @@ Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di
+ Buka Sentuh	Mở Cảm ứng
+ Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	Không cần bật hay cài đặt gì. Chuột và bàn phím vật lý dùng được ngay. Nút trên màn hình tự ẩn khi dùng chuột.
+ Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	Không cần bật hay cài đặt gì. Cắm tay cầm (gamepad) rồi chơi: cần trái để đi, cần phải xoay camera, A nhảy, RT đánh, LT đặt/dùng, Y mở túi đồ, Start = Esc. Trong menu, cần gạt di chuyển con trỏ. Nút trên màn hình tự ẩn khi dùng tay cầm. Nếu phát hiện mod tay cầm (ví dụ Controlify), tay cầm được giao thẳng cho mod.
++Keyboard & controller	Bàn phím và tay cầm
++Game & grafis	Trò chơi và đồ họa
++Bantuan & info	Trợ giúp và thông tin
+diff --git a/app/src/main/assets/lang/vi/tambahan.tsv b/app/src/main/assets/lang/vi/tambahan.tsv
+index 243cf44..dbd2d4c 100644
+--- a/app/src/main/assets/lang/vi/tambahan.tsv
++++ b/app/src/main/assets/lang/vi/tambahan.tsv
+@@ -181,7 +181,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
+ Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	Bộ nhớ điện thoại đã đầy. Hãy giải phóng dung lượng (khoảng 500 MB cho một phiên bản) rồi thử lại.
+ Terjadi masalah yang tidak terduga. Coba lagi.	Đã xảy ra sự cố bất ngờ. Hãy thử lại.
+ Game langsung tertutup atau tidak mau mulai	Game tự đóng ngay hoặc không chịu khởi động
+-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Mở Cài đặt > Giới thiệu > Nhật ký game. Nguyên nhân gần nhất được ghi ở đó; hãy chia sẻ nội dung này khi nhờ trợ giúp.
++Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Mở Cài đặt > Ứng dụng > Nhật ký game. Nguyên nhân gần nhất được ghi ở đó; hãy chia sẻ nội dung này khi nhờ trợ giúp.
+ Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	Nếu thông báo nhắc đến file hoặc thư viện bị thiếu: mở Sửa instance (biểu tượng bút chì ở màn hình chính) rồi nhấn "Xác minh & sửa chữa".
+ Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	Giảm "Bộ nhớ game (RAM)" trong Cài đặt > Game. Yêu cầu quá nhiều RAM so với điện thoại có thể khiến Android đóng game.
+ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	Thử phiên bản Java khác trong Sửa instance (ví dụ Java 17 hoặc 21 cho Minecraft mới, Java 8 cho bản cũ).
+@@ -205,7 +205,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia
+ Namanya 3-16 karakter: huruf, angka, atau garis bawah.	Tên dài 3-16 ký tự: chữ cái, chữ số hoặc dấu gạch dưới.
+ Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	Hầu hết máy chủ online chỉ nhận tài khoản chính thức, nên tài khoản offline thường bị từ chối ở đó.
+ Di mana dunia dan mod disimpan? Cara mencadangkan	Thế giới và mod được lưu ở đâu? Cách sao lưu
+-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	Xem vị trí trong Cài đặt > Giới thiệu > Lưu trữ dữ liệu ("Vị trí dữ liệu").
++Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	Xem vị trí trong Cài đặt > Ứng dụng > Lưu trữ dữ liệu ("Vị trí dữ liệu").
+ Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	Mỗi instance có thư mục riêng. Nhấn "Mở thư mục instance" trong Sửa instance để đến đó; thế giới nằm trong thư mục saves.
+ Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Dữ liệu trong thư mục riêng của AmberLauncher (Android/data) sẽ bị xóa cùng ứng dụng khi gỡ cài đặt, nên hãy sao chép các thế giới quan trọng sang nơi khác trước.
+ Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	Nếu dữ liệu của bạn vẫn nằm trong thư mục nuxlauncher cũ, nút "Chuyển" trong Lưu trữ dữ liệu sẽ chuyển nó sang Android/data mà không cần quyền truy cập mọi file.
+diff --git a/app/src/main/assets/lang/zh/kelola-ruang.tsv b/app/src/main/assets/lang/zh/kelola-ruang.tsv
+index 5c02476..dfc1d59 100644
+--- a/app/src/main/assets/lang/zh/kelola-ruang.tsv
++++ b/app/src/main/assets/lang/zh/kelola-ruang.tsv
+@@ -1,4 +1,4 @@
+-# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
++# Kelola ruang: Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+ Kelola ruang	管理存储空间
+ Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	查看是什么占满了存储空间，并删除不再使用的残留：旧的 Rust 引擎、残留的下载和游戏准备文件、没有实例的版本和资源，以及缓存。世界和模组不会被删除。
+ Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	不再使用的应用数据。你的世界、模组、账号和设置永远不会出现在删除列表中。
+diff --git a/app/src/main/assets/lang/zh/pengaturan-tab.tsv b/app/src/main/assets/lang/zh/pengaturan-tab.tsv
+index 7c52071..684928b 100644
+--- a/app/src/main/assets/lang/zh/pengaturan-tab.tsv
++++ b/app/src/main/assets/lang/zh/pengaturan-tab.tsv
+@@ -16,3 +16,6 @@ Stick memakai Sensitivitas kamera dan Sensitivitas kursor virtual yang diatur di
+ Buka Sentuh	打开触控
+ Tidak perlu dinyalakan atau diatur. Mouse dan keyboard fisik langsung bisa dipakai. Tombol layar tersembunyi sendiri saat mouse dipakai.	无需开启或设置。实体鼠标和键盘即插即用。使用鼠标时，屏幕按键会自动隐藏。
+ Tidak perlu dinyalakan atau diatur. Colok controller (gamepad) lalu main: stick kiri jalan, stick kanan kamera, A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. Tombol layar tersembunyi sendiri saat controller dipakai. Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod.	无需开启或设置。插上手柄（gamepad）即可游玩：左摇杆移动，右摇杆转动视角，A 跳跃，RT 攻击，LT 放置/使用，Y 打开物品栏，Start = Esc。在菜单中，摇杆用于移动光标。使用手柄时，屏幕按键会自动隐藏。如果检测到手柄模组（例如 Controlify），手柄会直接交给该模组处理。
++Keyboard & controller	键盘与手柄
++Game & grafis	游戏与图形
++Bantuan & info	帮助与信息
+diff --git a/app/src/main/assets/lang/zh/tambahan.tsv b/app/src/main/assets/lang/zh/tambahan.tsv
+index 55f0d41..ad426b5 100644
+--- a/app/src/main/assets/lang/zh/tambahan.tsv
++++ b/app/src/main/assets/lang/zh/tambahan.tsv
+@@ -185,7 +185,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
+ Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	手机存储空间已满。请释放一些空间（一个版本约需 500 MB）后重试。
+ Terjadi masalah yang tidak terduga. Coba lagi.	发生了意外问题。请重试。
+ Game langsung tertutup atau tidak mau mulai	游戏立即闪退或无法启动
+-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	打开 设置 > 关于 > 游戏日志。最近一次的原因记录在那里；求助时请分享其中的内容。
++Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	打开 设置 > 应用 > 游戏日志。最近一次的原因记录在那里；求助时请分享其中的内容。
+ Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	如果提示信息提到缺少文件或库：打开 编辑实例（主页上的铅笔图标），然后点击“验证并修复”。
+ Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	在 设置 > 游戏 中调低“游戏内存（RAM）”。向手机申请过多内存可能导致 Android 关闭游戏。
+ Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	在 编辑实例 中尝试其他 Java 版本（例如较新的 Minecraft 用 Java 17 或 21，旧版本用 Java 8）。
+@@ -209,7 +209,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia
+ Namanya 3-16 karakter: huruf, angka, atau garis bawah.	名称为 3-16 个字符：字母、数字或下划线。
+ Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	大多数在线服务器只接受正版账号，所以离线账号通常会被拒绝。
+ Di mana dunia dan mod disimpan? Cara mencadangkan	世界和模组存放在哪里？如何备份
+-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	在 设置 > 关于 > 数据存储（“数据位置”）中查看位置。
++Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	在 设置 > 应用 > 数据存储（“数据位置”）中查看位置。
+ Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	每个实例都有自己的文件夹。在 编辑实例 中点击“打开实例文件夹”即可前往；世界在 saves 文件夹中。
+ Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	AmberLauncher 自己的文件夹（Android/data）里的数据会在卸载应用时一并删除，所以请先把重要的世界复制到别处。
+ Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	如果你的数据仍在旧的 nuxlauncher 文件夹，数据存储 中的“移动”按钮会把它移到 Android/data，无需“所有文件”访问权限。
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/storage/SpaceCleaner.kt b/app/src/main/java/com/israadev/nuxlauncher/core/storage/SpaceCleaner.kt
+index 4808ef7..1a4851e 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/storage/SpaceCleaner.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/storage/SpaceCleaner.kt
+@@ -6,7 +6,7 @@ import java.io.File
+ import java.nio.file.Files
+ 
+ /**
+- * Mencari data aplikasi yang tidak lagi dipakai dan menghapusnya atas perintah pemain (Pengaturan > Tentang >
++ * Mencari data aplikasi yang tidak lagi dipakai dan menghapusnya atas perintah pemain (Pengaturan > Aplikasi >
+  * Penyimpanan data > Kelola ruang). Tanpa ketergantungan Android, jadi bisa diuji di JVM; yang mengumpulkan folder dan
+  * daftar instance ada di [SpaceScanner].
+  *
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/discord/DiscordLauncherPresence.kt b/app/src/main/java/com/israadev/nuxlauncher/discord/DiscordLauncherPresence.kt
+index 7b14b00..813cbb7 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/discord/DiscordLauncherPresence.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/discord/DiscordLauncherPresence.kt
+@@ -9,7 +9,7 @@ import com.israadev.nuxlauncher.core.settings.SettingsManager
+ 
+ /**
+  * Discord Rich Presence saat launcher terbuka dan pemain belum bermain ("Getting ready to play"), di proses utama.
+- * Opsional lewat Pengaturan > Tampilan > Discord, dan bawaannya mati.
++ * Opsional lewat Pengaturan > Aplikasi > Discord, dan bawaannya mati.
+  *
+  * Hanya berjalan selama MainActivity di depan. Begitu layarnya ditinggalkan (mis. game dibuka), presence dihapus
+  * dan klien SDK dilepas dengan segera, jadi tidak ada pekerjaan latar yang tersisa saat bermain dan tidak
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/discord/DiscordPresenceText.kt b/app/src/main/java/com/israadev/nuxlauncher/discord/DiscordPresenceText.kt
+index ab4fc6f..80dfa1e 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/discord/DiscordPresenceText.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/discord/DiscordPresenceText.kt
+@@ -4,7 +4,7 @@ import java.util.Locale
+ 
+ /**
+  * Teks Rich Presence per bahasa. Teks ini tampil di profil Discord ORANG LAIN, jadi mengikuti bahasa pemain
+- * (bahasa yang dipilih di Pengaturan > Tampilan, atau bahasa HP bila memilih "Ikuti sistem"), dan jatuh ke bahasa
++ * (bahasa yang dipilih di Pengaturan > Aplikasi, atau bahasa HP bila memilih "Ikuti sistem"), dan jatuh ke bahasa
+  * Inggris bila bahasanya belum ada di sini. Nama game, versi, dan loader (Minecraft, Fabric, ...) tidak diterjemahkan.
+  *
+  * Terjemahan ditulis oleh AI dan belum ditinjau penutur asli: perbaiki langsung di [table] bila ada yang janggal.
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberHelpDialog.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberHelpDialog.kt
+index bb74f68..263ec4c 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberHelpDialog.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberHelpDialog.kt
+@@ -39,7 +39,7 @@ private val HELP_TOPICS = listOf(
+     HelpTopic(
+         "Game langsung tertutup atau tidak mau mulai",
+         listOf(
+-            "Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.",
++            "Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.",
+             "Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan \"Verifikasi & perbaiki\".",
+             "Turunkan \"Memori game (RAM)\" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.",
+             "Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama)."
+@@ -88,7 +88,7 @@ private val HELP_TOPICS = listOf(
+     HelpTopic(
+         "Di mana dunia dan mod disimpan? Cara mencadangkan",
+         listOf(
+-            "Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data (\"Lokasi data\").",
++            "Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data (\"Lokasi data\").",
+             "Setiap instance punya folder sendiri. Tekan \"Buka folder instance\" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.",
+             "Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.",
+             "Bila datamu masih di folder nuxlauncher yang lama, tombol \"Pindahkan\" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file."
+@@ -104,7 +104,7 @@ private val HELP_TOPICS = listOf(
+     )
+ )
+ 
+-/** Halaman Bantuan: pertanyaan yang paling sering muncul beserta langkahnya, dibuka dari Pengaturan > Tentang. */
++/** Halaman Bantuan: pertanyaan yang paling sering muncul beserta langkahnya, dibuka dari Pengaturan > Aplikasi. */
+ @Composable
+ fun AmberHelpDialog(onDismiss: () -> Unit) {
+     AmberPage(
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberSpaceCleanup.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberSpaceCleanup.kt
+index e059c3a..ea94123 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberSpaceCleanup.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/dialogs/AmberSpaceCleanup.kt
+@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.withContext
+ 
+ /**
+- * Pengaturan > Tentang > Penyimpanan data > Kelola ruang: memindai folder data, menampilkan ukurannya, dan menghapus
++ * Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang: memindai folder data, menampilkan ukurannya, dan menghapus
+  * sisa yang tidak terpakai per kelompok, dengan konfirmasi. Aturan apa yang boleh dihapus ada di [SpaceCleaner].
+  */
+ @Composable
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+index d1fc1e4..0eb7d86 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/SettingsScreen.kt
+@@ -348,8 +348,8 @@ fun SettingsScreen(
+         }
+     }
+ 
+-    // Kategori aktif: 0 = Game, 1 = Kontrol, 2 = Tampilan, 3 = Tentang, 4 = Rust (urutan di sisi kiri: Game, Rust,
+-    // Kontrol, Tampilan, Tentang). Kategori yang isinya banyak dibagi lagi jadi tab; hanya halaman tab yang aktif yang
++    // Kategori aktif: 0 = Game, 1 = Kontrol, 2 = Tampilan, 3 = Aplikasi, 4 = Rust (urutan di sisi kiri: Game, Rust,
++    // Kontrol, Tampilan, Aplikasi). Kategori yang isinya banyak dibagi lagi jadi tab; hanya halaman tab yang aktif yang
+     // disusun, jadi membuka kategori juga lebih ringan daripada menyusun semua kelompoknya sekaligus.
+     var section by remember { mutableIntStateOf(0) }
+     var gameTab by remember { mutableIntStateOf(0) }
+@@ -367,28 +367,24 @@ fun SettingsScreen(
+         listOf(
+             Icons.Outlined.Speed to "Performa",
+             Icons.Outlined.Layers to "Grafis",
+-            Icons.Outlined.Videocam to "Rekam & Streamer",
+-            Icons.Outlined.Tune to "Lanjutan"
++            Icons.Outlined.Videocam to "Rekam & Streamer"
+         )
+     }
+     val controlTabs = remember {
+         listOf(
+             Icons.Outlined.TouchApp to "Sentuh",
+-            Icons.Outlined.Keyboard to "Keyboard & mouse",
+-            Icons.Outlined.Gamepad to "Controller"
++            Icons.Outlined.Keyboard to "Keyboard & controller"
+         )
+     }
+     val displayTabs = remember {
+         listOf(
+-            Icons.Outlined.Settings to "Umum",
+-            Icons.Outlined.Palette to "Warna & gaya",
++            Icons.Outlined.Palette to "Tema",
+             Icons.Outlined.Image to "Latar & efek"
+         )
+     }
+     val rustTabs = remember {
+         listOf(
+-            Icons.Outlined.Memory to "Umum",
+-            Icons.Outlined.Layers to "Grafis & performa",
++            Icons.Outlined.Layers to "Game & grafis",
+             Icons.Outlined.Tune to "Kontrol & lainnya"
+         )
+     }
+@@ -411,7 +407,7 @@ fun SettingsScreen(
+         Triple(4, "Rust", Icons.Outlined.Memory),
+         Triple(1, "Kontrol", Icons.Outlined.SportsEsports),
+         Triple(2, "Tampilan", Icons.Outlined.Image),
+-        Triple(3, "Tentang", Icons.Outlined.Info)
++        Triple(3, "Aplikasi", Icons.Outlined.Info)
+     )
+     val chipNav = embedded && compactNav
+ 
+@@ -719,6 +715,32 @@ fun SettingsScreen(
+                                     }
+                                 )
+                             }
++
++                            // Pengaturan untuk pengguna mahir: tidak perlu disentuh untuk bermain.
++                            SettingsGroup("Java") {
++                                SettingFrame("Argumen JVM tambahan", "Opsional, untuk pengguna mahir. Salah isi bisa membuat game gagal jalan.") {
++                            Column(
++                                modifier = Modifier
++                                    .fillMaxWidth()
++                                    .padding(vertical = 9.dp)
++                            ) {
++                                SettingRowText(
++                                    title = "Argumen JVM tambahan",
++                                    desc = "Opsional, untuk pengguna mahir. Salah isi bisa membuat game gagal jalan."
++                                )
++                                Spacer(modifier = Modifier.height(8.dp))
++                                NuxTextField(
++                                    value = customJvmArgs,
++                                    onValueChange = {
++                                        customJvmArgs = it
++                                        commitSettings()
++                                    },
++                                    placeholder = "Contoh: -XX:+UseG1GC"
++                                )
++                            }
++                                }
++                            }
++
+                         }
+ 
+                         SettingsPage("Game › Grafis", searching || (section == 0 && gameTab == 1)) {
+@@ -806,6 +828,47 @@ fun SettingsScreen(
+                                     }
+                                 )
+                             }
++
++                            // Plugin native library (format Zalith/FCL) untuk mod yang butuh pustaka native Android,
++                            // mis. Distant Horizons. Dipakai hanya saat game dijalankan; tanpa plugin tidak ada beban.
++                            SettingsGroup("Plugin native library") {
++                            if (nativePlugins.isEmpty()) {
++                                SettingValueRow(
++                                    title = "Belum ada plugin terpasang",
++                                    desc = "Pasang APK plugin native library (format Zalith/FCL) yang dibutuhkan mod, misalnya Distant Horizons, lalu ketuk untuk memindai ulang.",
++                                    value = if (nativeScanBusy) "Memindai..." else "Pindai",
++                                    onClick = { rescanNativePlugins() }
++                                )
++                            } else {
++                                nativePlugins.forEachIndexed { index, plugin ->
++                                    if (index > 0) SettingDivider()
++                                    val range = listOfNotNull(
++                                        plugin.minMcVersion?.let { ">= $it" },
++                                        plugin.maxMcVersion?.let { "<= $it" }
++                                    ).joinToString(" ")
++                                    SettingSwitchRow(
++                                        title = plugin.displayName,
++                                        desc = plugin.packageName + if (range.isNotEmpty()) " · Minecraft $range" else "",
++                                        checked = plugin.packageName !in disabledNativePlugins,
++                                        onCheckedChange = { on ->
++                                            disabledNativePlugins = if (on) {
++                                                disabledNativePlugins - plugin.packageName
++                                            } else {
++                                                (disabledNativePlugins + plugin.packageName).distinct()
++                                            }
++                                            commitSettings()
++                                        }
++                                    )
++                                }
++                                SettingDivider()
++                                SettingValueRow(
++                                    title = "Pindai ulang plugin",
++                                    desc = "Gunakan setelah memasang atau menghapus plugin. Plugin juga dipindai otomatis tiap game dijalankan.",
++                                    value = if (nativeScanBusy) "Memindai..." else "Pindai",
++                                    onClick = { rescanNativePlugins() }
++                                )
++                            }
++                            }
+                         }
+ 
+                         SettingsPage("Game › Rekam & Streamer", searching || (section == 0 && gameTab == 2)) {
+@@ -884,91 +947,21 @@ fun SettingsScreen(
+                             }
+                         }
+ 
+-                        SettingsPage("Game › Lanjutan", searching || (section == 0 && gameTab == 3)) {
+-                            // Pengaturan untuk pengguna mahir: tidak perlu disentuh untuk bermain.
+-                            SettingsGroup("Java") {
+-                                SettingFrame("Argumen JVM tambahan", "Opsional, untuk pengguna mahir. Salah isi bisa membuat game gagal jalan.") {
+-                            Column(
+-                                modifier = Modifier
+-                                    .fillMaxWidth()
+-                                    .padding(vertical = 9.dp)
+-                            ) {
+-                                SettingRowText(
+-                                    title = "Argumen JVM tambahan",
+-                                    desc = "Opsional, untuk pengguna mahir. Salah isi bisa membuat game gagal jalan."
+-                                )
+-                                Spacer(modifier = Modifier.height(8.dp))
+-                                NuxTextField(
+-                                    value = customJvmArgs,
+-                                    onValueChange = {
+-                                        customJvmArgs = it
+-                                        commitSettings()
+-                                    },
+-                                    placeholder = "Contoh: -XX:+UseG1GC"
+-                                )
+-                            }
+-                                }
+-                            }
+-
+-                            // Plugin native library (format Zalith/FCL) untuk mod yang butuh pustaka native Android,
+-                            // mis. Distant Horizons. Dipakai hanya saat game dijalankan; tanpa plugin tidak ada beban.
+-                            SettingsGroup("Plugin native library") {
+-                            if (nativePlugins.isEmpty()) {
+-                                SettingValueRow(
+-                                    title = "Belum ada plugin terpasang",
+-                                    desc = "Pasang APK plugin native library (format Zalith/FCL) yang dibutuhkan mod, misalnya Distant Horizons, lalu ketuk untuk memindai ulang.",
+-                                    value = if (nativeScanBusy) "Memindai..." else "Pindai",
+-                                    onClick = { rescanNativePlugins() }
+-                                )
+-                            } else {
+-                                nativePlugins.forEachIndexed { index, plugin ->
+-                                    if (index > 0) SettingDivider()
+-                                    val range = listOfNotNull(
+-                                        plugin.minMcVersion?.let { ">= $it" },
+-                                        plugin.maxMcVersion?.let { "<= $it" }
+-                                    ).joinToString(" ")
+-                                    SettingSwitchRow(
+-                                        title = plugin.displayName,
+-                                        desc = plugin.packageName + if (range.isNotEmpty()) " · Minecraft $range" else "",
+-                                        checked = plugin.packageName !in disabledNativePlugins,
+-                                        onCheckedChange = { on ->
+-                                            disabledNativePlugins = if (on) {
+-                                                disabledNativePlugins - plugin.packageName
+-                                            } else {
+-                                                (disabledNativePlugins + plugin.packageName).distinct()
+-                                            }
+-                                            commitSettings()
+-                                        }
+-                                    )
+-                                }
+-                                SettingDivider()
+-                                SettingValueRow(
+-                                    title = "Pindai ulang plugin",
+-                                    desc = "Gunakan setelah memasang atau menghapus plugin. Plugin juga dipindai otomatis tiap game dijalankan.",
+-                                    value = if (nativeScanBusy) "Memindai..." else "Pindai",
+-                                    onClick = { rescanNativePlugins() }
+-                                )
+-                            }
+-                            }
+-                        }
+ 
+                         // ===================== RUST =====================
+                         // Pengaturan mesin Rust (Starling). Disimpan di config mesin sendiri, tidak lewat LauncherSettings.
+                         if (searching || section == 4) {
+                             RustSettingsLoader()
+                         }
+-                        SettingsPage("Rust › Umum", searching || (section == 4 && rustTab == 0)) {
++                        SettingsPage("Rust › Game & grafis", searching || (section == 4 && rustTab == 0)) {
+                             SettingsGroup("Mesin Rust") { RustStatusRows() }
+                             SettingsGroup("Permainan") { RustGameRows() }
+                             SettingsGroup("Layar") { RustScreenRows() }
+-                        }
+-
+-                        SettingsPage("Rust › Grafis & performa", searching || (section == 4 && rustTab == 1)) {
+                             SettingsGroup("Grafis") { RustGraphicsRows() }
+                             SettingsGroup("Performa") { RustPerformanceRows() }
+                         }
+ 
+-                        SettingsPage("Rust › Kontrol & lainnya", searching || (section == 4 && rustTab == 2)) {
++                        SettingsPage("Rust › Kontrol & lainnya", searching || (section == 4 && rustTab == 1)) {
+                             SettingsGroup("Kontrol") { RustControlRows() }
+                             SettingsGroup("Diagnostik") { RustDiagnosticRows() }
+                             SettingsGroup("Lirik") { RustLyricsRows() }
+@@ -1309,7 +1302,7 @@ fun SettingsScreen(
+                             }
+                         }
+ 
+-                        SettingsPage("Kontrol › Keyboard & mouse", searching || (section == 1 && controlTab == 1)) {
++                        SettingsPage("Kontrol › Keyboard & controller", searching || (section == 1 && controlTab == 1)) {
+                             SettingsGroup("Mouse dan keyboard") {
+                                 SettingFrame(
+                                     "Langsung bisa dipakai",
+@@ -1385,9 +1378,7 @@ fun SettingsScreen(
+                                     onClick = { showPhysicalMacros = true }
+                                 )
+                             }
+-                        }
+ 
+-                        SettingsPage("Kontrol › Controller", searching || (section == 1 && controlTab == 2)) {
+                             // Tidak ada sakelar: controller langsung bekerja begitu dipakai.
+                             SettingsGroup("Controller") {
+                                 SettingFrame(
+@@ -1422,17 +1413,10 @@ fun SettingsScreen(
+                             }
+                         }
+ 
++
+                         // ===================== TAMPILAN =====================
+-                        SettingsPage("Tampilan › Umum", searching || (section == 2 && displayTab == 0)) {
+-                            SettingsGroup("Bahasa") {
+-                                SettingValueRow(
+-                                    title = "Bahasa",
+-                                    desc = "Bahasa teks di launcher. Berlaku langsung tanpa memulai ulang.",
+-                                    value = languageOptions.firstOrNull { it.first == appLanguage }?.second ?: "",
+-                                    onClick = { showLanguageDialog = true }
+-                                )
+-                            }
+ 
++                        SettingsPage("Tampilan › Tema", searching || (section == 2 && displayTab == 0)) {
+                             SettingsGroup("Tampilan Home") {
+                                 SettingChoiceRow(
+                                     title = "Tampilan Home",
+@@ -1456,63 +1440,6 @@ fun SettingsScreen(
+                                 }
+                             }
+ 
+-                            // Hanya ada di build yang membawa SDK Discord (dibangun dari workflow resmi dengan SDK_TOKEN).
+-                            if (BuildConfig.HAS_DISCORD_SDK) {
+-                                SettingsGroup("Discord") {
+-                                    SettingSwitchRow(
+-                                        title = "Discord Rich Presence saat bermain",
+-                                        desc = "Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.",
+-                                        checked = discordRpc,
+-                                        onCheckedChange = {
+-                                            discordRpc = it
+-                                            commitSettings()
+-                                        }
+-                                    )
+-                                    SettingDivider()
+-                                    SettingSwitchRow(
+-                                        title = "Tampilkan server yang dimainkan",
+-                                        desc = "Saat bermain di server multiplayer (loader Java), profil Discord menampilkan alamat servernya, misalnya Playing on mc.contoh.com. Siapa pun yang bisa melihat profilmu bisa melihat alamat itu. Alamat jaringan lokal tidak pernah ditampilkan. Alamat dibaca dari log game: setelah keluar dari server dengan sengaja, alamatnya bisa bertahan sampai kamu masuk server lain atau membuka dunia singleplayer. Dipakai bersama Discord Rich Presence saat bermain. Berlaku mulai game berikutnya.",
+-                                        checked = discordRpcShowServer,
+-                                        onCheckedChange = {
+-                                            discordRpcShowServer = it
+-                                            commitSettings()
+-                                        }
+-                                    )
+-                                    SettingDivider()
+-                                    SettingSwitchRow(
+-                                        title = "Tampilkan ikon server",
+-                                        desc = "Saat alamat server tampil, gambar besar di profil Discord memakai ikon server itu, dan logo AmberLauncher menjadi gambar kecil. Ikonnya diambil Discord dari layanan pihak ketiga mcsrvstat.us memakai alamat servernya; server tanpa ikon bisa menampilkan gambar bawaan layanan itu. Tidak berlaku untuk server jaringan lokal. Berlaku mulai game berikutnya.",
+-                                        checked = discordRpcServerIcon,
+-                                        onCheckedChange = {
+-                                            discordRpcServerIcon = it
+-                                            commitSettings()
+-                                        }
+-                                    )
+-                                    SettingDivider()
+-                                    SettingSwitchRow(
+-                                        title = "Tampilkan nama instance",
+-                                        desc = "Menampilkan nama instance yang kamu mainkan di profil Discord. Nama instance bisa berisi nama pribadi, jadi bawaannya mati. Berlaku mulai game berikutnya.",
+-                                        checked = discordRpcShowInstance,
+-                                        onCheckedChange = {
+-                                            discordRpcShowInstance = it
+-                                            commitSettings()
+-                                        }
+-                                    )
+-                                    SettingDivider()
+-                                    SettingSwitchRow(
+-                                        title = "Perlihatkan aktivitas di launcher",
+-                                        desc = "Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.",
+-                                        checked = discordRpcLauncher,
+-                                        onCheckedChange = {
+-                                            discordRpcLauncher = it
+-                                            commitSettings()
+-                                        }
+-                                    )
+-                                }
+-                            }
+-                        }
+-
+-                        SettingsPage("Tampilan › Warna & gaya", searching || (section == 2 && displayTab == 1)) {
+                             SettingsGroup("Tema") {
+                                 SettingFrame("Aksen warna", "Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.") {
+                                     Column(
+@@ -1699,7 +1626,7 @@ fun SettingsScreen(
+                             }
+                         }
+ 
+-                        SettingsPage("Tampilan › Latar & efek", searching || (section == 2 && displayTab == 2)) {
++                        SettingsPage("Tampilan › Latar & efek", searching || (section == 2 && displayTab == 1)) {
+                             SettingsGroup("Latar") {
+                                 SettingBackgroundRow(onChange = onChangeBackground)
+                                 SettingDivider()
+@@ -1854,7 +1781,71 @@ fun SettingsScreen(
+                         }
+ 
+                         // ===================== TENTANG =====================
+-                        SettingsPage("Tentang", searching || section == 3) {
++                        SettingsPage("Aplikasi", searching || section == 3) {
++                            SettingsGroup("Bahasa") {
++                                SettingValueRow(
++                                    title = "Bahasa",
++                                    desc = "Bahasa teks di launcher. Berlaku langsung tanpa memulai ulang.",
++                                    value = languageOptions.firstOrNull { it.first == appLanguage }?.second ?: "",
++                                    onClick = { showLanguageDialog = true }
++                                )
++                            }
++
++                            // Hanya ada di build yang membawa SDK Discord (dibangun dari workflow resmi dengan SDK_TOKEN).
++                            if (BuildConfig.HAS_DISCORD_SDK) {
++                                SettingsGroup("Discord") {
++                                    SettingSwitchRow(
++                                        title = "Discord Rich Presence saat bermain",
++                                        desc = "Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.",
++                                        checked = discordRpc,
++                                        onCheckedChange = {
++                                            discordRpc = it
++                                            commitSettings()
++                                        }
++                                    )
++                                    SettingDivider()
++                                    SettingSwitchRow(
++                                        title = "Tampilkan server yang dimainkan",
++                                        desc = "Saat bermain di server multiplayer (loader Java), profil Discord menampilkan alamat servernya, misalnya Playing on mc.contoh.com. Siapa pun yang bisa melihat profilmu bisa melihat alamat itu. Alamat jaringan lokal tidak pernah ditampilkan. Alamat dibaca dari log game: setelah keluar dari server dengan sengaja, alamatnya bisa bertahan sampai kamu masuk server lain atau membuka dunia singleplayer. Dipakai bersama Discord Rich Presence saat bermain. Berlaku mulai game berikutnya.",
++                                        checked = discordRpcShowServer,
++                                        onCheckedChange = {
++                                            discordRpcShowServer = it
++                                            commitSettings()
++                                        }
++                                    )
++                                    SettingDivider()
++                                    SettingSwitchRow(
++                                        title = "Tampilkan ikon server",
++                                        desc = "Saat alamat server tampil, gambar besar di profil Discord memakai ikon server itu, dan logo AmberLauncher menjadi gambar kecil. Ikonnya diambil Discord dari layanan pihak ketiga mcsrvstat.us memakai alamat servernya; server tanpa ikon bisa menampilkan gambar bawaan layanan itu. Tidak berlaku untuk server jaringan lokal. Berlaku mulai game berikutnya.",
++                                        checked = discordRpcServerIcon,
++                                        onCheckedChange = {
++                                            discordRpcServerIcon = it
++                                            commitSettings()
++                                        }
++                                    )
++                                    SettingDivider()
++                                    SettingSwitchRow(
++                                        title = "Tampilkan nama instance",
++                                        desc = "Menampilkan nama instance yang kamu mainkan di profil Discord. Nama instance bisa berisi nama pribadi, jadi bawaannya mati. Berlaku mulai game berikutnya.",
++                                        checked = discordRpcShowInstance,
++                                        onCheckedChange = {
++                                            discordRpcShowInstance = it
++                                            commitSettings()
++                                        }
++                                    )
++                                    SettingDivider()
++                                    SettingSwitchRow(
++                                        title = "Perlihatkan aktivitas di launcher",
++                                        desc = "Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.",
++                                        checked = discordRpcLauncher,
++                                        onCheckedChange = {
++                                            discordRpcLauncher = it
++                                            commitSettings()
++                                        }
++                                    )
++                                }
++                            }
++
+                             if (!searching) {
+                                 SettingsGroup("Pembaruan") {
+                                     UpdateSettingsSection()
+@@ -1866,7 +1857,7 @@ fun SettingsScreen(
+                                     StorageSettingsSection()
+                                 }
+                             }
+-                            SettingsGroup("Aplikasi") {
++                            SettingsGroup("Bantuan & info") {
+                                 SettingActionRow(
+                                     title = "Bantuan",
+                                     desc = "Jawaban untuk masalah yang sering muncul: game tertutup, FPS rendah, unduhan gagal, login, dan lokasi data.",
+diff --git a/changelog/entries/20261231-rapikan-pengaturan.txt b/changelog/entries/20261231-rapikan-pengaturan.txt
+new file mode 100644
+index 0000000..87ff596
+--- /dev/null
++++ b/changelog/entries/20261231-rapikan-pengaturan.txt
+@@ -0,0 +1,4 @@
++[id]
++~ Pengaturan dirapikan: tab lebih sedikit, Bahasa dan Discord pindah ke menu Aplikasi
++[en]
++~ Tidier settings: fewer tabs, Language and Discord moved to the App menu
+# FIN part=1/1 files=28

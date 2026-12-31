@@ -185,7 +185,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
 Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	手机存储空间已满。请释放一些空间（一个版本约需 500 MB）后重试。
 Terjadi masalah yang tidak terduga. Coba lagi.	发生了意外问题。请重试。
 Game langsung tertutup atau tidak mau mulai	游戏立即闪退或无法启动
-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	打开 设置 > 关于 > 游戏日志。最近一次的原因记录在那里；求助时请分享其中的内容。
+Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	打开 设置 > 应用 > 游戏日志。最近一次的原因记录在那里；求助时请分享其中的内容。
 Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	如果提示信息提到缺少文件或库：打开 编辑实例（主页上的铅笔图标），然后点击“验证并修复”。
 Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	在 设置 > 游戏 中调低“游戏内存（RAM）”。向手机申请过多内存可能导致 Android 关闭游戏。
 Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	在 编辑实例 中尝试其他 Java 版本（例如较新的 Minecraft 用 Java 17 或 21，旧版本用 Java 8）。
@@ -209,7 +209,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia 
 Namanya 3-16 karakter: huruf, angka, atau garis bawah.	名称为 3-16 个字符：字母、数字或下划线。
 Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	大多数在线服务器只接受正版账号，所以离线账号通常会被拒绝。
 Di mana dunia dan mod disimpan? Cara mencadangkan	世界和模组存放在哪里？如何备份
-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	在 设置 > 关于 > 数据存储（“数据位置”）中查看位置。
+Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	在 设置 > 应用 > 数据存储（“数据位置”）中查看位置。
 Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	每个实例都有自己的文件夹。在 编辑实例 中点击“打开实例文件夹”即可前往；世界在 saves 文件夹中。
 Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	AmberLauncher 自己的文件夹（Android/data）里的数据会在卸载应用时一并删除，所以请先把重要的世界复制到别处。
 Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	如果你的数据仍在旧的 nuxlauncher 文件夹，数据存储 中的“移动”按钮会把它移到 Android/data，无需“所有文件”访问权限。

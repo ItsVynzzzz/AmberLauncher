@@ -1,4 +1,4 @@
-# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+# Kelola ruang: Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
 Kelola ruang	Pamahalaan ang espasyo
 Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Tingnan kung ano ang pumupuno sa storage at burahin ang mga natirang hindi na ginagamit: lumang Rust engine, natirang download at paghahanda ng laro, mga bersyon at asset na walang instance, at cache. Hindi buburahin ang mga mundo at mod.
 Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Mga data ng app na hindi na ginagamit. Ang iyong mga mundo, mod, account, at setting ay hindi kailanman nasa listahan ng buburahin.

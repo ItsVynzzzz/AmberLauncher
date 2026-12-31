@@ -39,7 +39,7 @@ private val HELP_TOPICS = listOf(
     HelpTopic(
         "Game langsung tertutup atau tidak mau mulai",
         listOf(
-            "Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.",
+            "Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.",
             "Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan \"Verifikasi & perbaiki\".",
             "Turunkan \"Memori game (RAM)\" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.",
             "Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama)."
@@ -88,7 +88,7 @@ private val HELP_TOPICS = listOf(
     HelpTopic(
         "Di mana dunia dan mod disimpan? Cara mencadangkan",
         listOf(
-            "Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data (\"Lokasi data\").",
+            "Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data (\"Lokasi data\").",
             "Setiap instance punya folder sendiri. Tekan \"Buka folder instance\" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.",
             "Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.",
             "Bila datamu masih di folder nuxlauncher yang lama, tombol \"Pindahkan\" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file."
@@ -104,7 +104,7 @@ private val HELP_TOPICS = listOf(
     )
 )
 
-/** Halaman Bantuan: pertanyaan yang paling sering muncul beserta langkahnya, dibuka dari Pengaturan > Tentang. */
+/** Halaman Bantuan: pertanyaan yang paling sering muncul beserta langkahnya, dibuka dari Pengaturan > Aplikasi. */
 @Composable
 fun AmberHelpDialog(onDismiss: () -> Unit) {
     AmberPage(

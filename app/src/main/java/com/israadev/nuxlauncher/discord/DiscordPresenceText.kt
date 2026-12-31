@@ -4,7 +4,7 @@ import java.util.Locale
 
 /**
  * Teks Rich Presence per bahasa. Teks ini tampil di profil Discord ORANG LAIN, jadi mengikuti bahasa pemain
- * (bahasa yang dipilih di Pengaturan > Tampilan, atau bahasa HP bila memilih "Ikuti sistem"), dan jatuh ke bahasa
+ * (bahasa yang dipilih di Pengaturan > Aplikasi, atau bahasa HP bila memilih "Ikuti sistem"), dan jatuh ke bahasa
  * Inggris bila bahasanya belum ada di sini. Nama game, versi, dan loader (Minecraft, Fabric, ...) tidak diterjemahkan.
  *
  * Terjemahan ditulis oleh AI dan belum ditinjau penutur asli: perbaiki langsung di [table] bila ada yang janggal.

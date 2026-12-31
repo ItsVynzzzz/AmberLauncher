@@ -181,7 +181,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
 Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	Bộ nhớ điện thoại đã đầy. Hãy giải phóng dung lượng (khoảng 500 MB cho một phiên bản) rồi thử lại.
 Terjadi masalah yang tidak terduga. Coba lagi.	Đã xảy ra sự cố bất ngờ. Hãy thử lại.
 Game langsung tertutup atau tidak mau mulai	Game tự đóng ngay hoặc không chịu khởi động
-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Mở Cài đặt > Giới thiệu > Nhật ký game. Nguyên nhân gần nhất được ghi ở đó; hãy chia sẻ nội dung này khi nhờ trợ giúp.
+Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Mở Cài đặt > Ứng dụng > Nhật ký game. Nguyên nhân gần nhất được ghi ở đó; hãy chia sẻ nội dung này khi nhờ trợ giúp.
 Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	Nếu thông báo nhắc đến file hoặc thư viện bị thiếu: mở Sửa instance (biểu tượng bút chì ở màn hình chính) rồi nhấn "Xác minh & sửa chữa".
 Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	Giảm "Bộ nhớ game (RAM)" trong Cài đặt > Game. Yêu cầu quá nhiều RAM so với điện thoại có thể khiến Android đóng game.
 Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	Thử phiên bản Java khác trong Sửa instance (ví dụ Java 17 hoặc 21 cho Minecraft mới, Java 8 cho bản cũ).
@@ -205,7 +205,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia 
 Namanya 3-16 karakter: huruf, angka, atau garis bawah.	Tên dài 3-16 ký tự: chữ cái, chữ số hoặc dấu gạch dưới.
 Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	Hầu hết máy chủ online chỉ nhận tài khoản chính thức, nên tài khoản offline thường bị từ chối ở đó.
 Di mana dunia dan mod disimpan? Cara mencadangkan	Thế giới và mod được lưu ở đâu? Cách sao lưu
-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	Xem vị trí trong Cài đặt > Giới thiệu > Lưu trữ dữ liệu ("Vị trí dữ liệu").
+Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	Xem vị trí trong Cài đặt > Ứng dụng > Lưu trữ dữ liệu ("Vị trí dữ liệu").
 Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	Mỗi instance có thư mục riêng. Nhấn "Mở thư mục instance" trong Sửa instance để đến đó; thế giới nằm trong thư mục saves.
 Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Dữ liệu trong thư mục riêng của AmberLauncher (Android/data) sẽ bị xóa cùng ứng dụng khi gỡ cài đặt, nên hãy sao chép các thế giới quan trọng sang nơi khác trước.
 Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	Nếu dữ liệu của bạn vẫn nằm trong thư mục nuxlauncher cũ, nút "Chuyển" trong Lưu trữ dữ liệu sẽ chuyển nó sang Android/data mà không cần quyền truy cập mọi file.

@@ -181,7 +181,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
 Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	พื้นที่เก็บข้อมูลของมือถือเต็ม เคลียร์พื้นที่ (ประมาณ 500 MB ต่อหนึ่งเวอร์ชัน) แล้วลองอีกครั้ง
 Terjadi masalah yang tidak terduga. Coba lagi.	เกิดปัญหาที่ไม่คาดคิด ลองอีกครั้ง
 Game langsung tertutup atau tidak mau mulai	เกมปิดทันทีหรือเริ่มไม่ขึ้น
-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	เปิด การตั้งค่า > เกี่ยวกับ > ล็อกเกม สาเหตุล่าสุดถูกบันทึกไว้ที่นั่น แชร์เนื้อหานั้นเมื่อขอความช่วยเหลือ
+Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	เปิด การตั้งค่า > แอป > ล็อกเกม สาเหตุล่าสุดถูกบันทึกไว้ที่นั่น แชร์เนื้อหานั้นเมื่อขอความช่วยเหลือ
 Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	หากข้อความระบุว่าไฟล์หรือไลบรารีหาย: เปิด แก้ไข instance (ไอคอนดินสอที่หน้าหลัก) แล้วกด "ตรวจสอบและซ่อมแซม"
 Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	ลด "หน่วยความจำเกม (RAM)" ใน การตั้งค่า > เกม การขอ RAM มากเกินไปสำหรับมือถืออาจทำให้ Android ปิดเกม
 Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	ลองใช้ Java เวอร์ชันอื่นใน แก้ไข instance (เช่น Java 17 หรือ 21 สำหรับ Minecraft ใหม่ Java 8 สำหรับรุ่นเก่า)
@@ -205,7 +205,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia 
 Namanya 3-16 karakter: huruf, angka, atau garis bawah.	ชื่อต้องมี 3-16 ตัว เป็นตัวอักษร ตัวเลข หรือขีดล่าง
 Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	เซิร์ฟเวอร์ออนไลน์ส่วนใหญ่รับเฉพาะบัญชีทางการ บัญชีออฟไลน์จึงมักถูกปฏิเสธที่นั่น
 Di mana dunia dan mod disimpan? Cara mencadangkan	โลกและมอดเก็บไว้ที่ไหน วิธีสำรองข้อมูล
-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	ดูตำแหน่งได้ที่ การตั้งค่า > เกี่ยวกับ > ที่เก็บข้อมูล ("ตำแหน่งข้อมูล")
+Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	ดูตำแหน่งได้ที่ การตั้งค่า > แอป > ที่เก็บข้อมูล ("ตำแหน่งข้อมูล")
 Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	แต่ละ instance มีโฟลเดอร์ของตัวเอง กด "เปิดโฟลเดอร์ instance" ใน แก้ไข instance เพื่อไปที่นั่น โลกอยู่ในโฟลเดอร์ saves
 Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	ข้อมูลในโฟลเดอร์ของ AmberLauncher เอง (Android/data) จะถูกลบไปพร้อมแอปเมื่อถอนการติดตั้ง ดังนั้นควรคัดลอกโลกที่สำคัญไปเก็บที่อื่นก่อน
 Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	หากข้อมูลของคุณยังอยู่ในโฟลเดอร์ nuxlauncher เดิม ปุ่ม "ย้าย" ในที่เก็บข้อมูลจะย้ายไปที่ Android/data โดยไม่ต้องใช้สิทธิ์เข้าถึงไฟล์ทั้งหมด

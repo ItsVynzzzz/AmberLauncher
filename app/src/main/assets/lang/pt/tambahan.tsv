@@ -181,7 +181,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
 Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	O armazenamento do celular está cheio. Libere espaço (cerca de 500 MB por versão) e tente novamente.
 Terjadi masalah yang tidak terduga. Coba lagi.	Ocorreu um problema inesperado. Tente novamente.
 Game langsung tertutup atau tidak mau mulai	O jogo fecha na hora ou não inicia
-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Abra Configurações > Sobre > Log do jogo. A última causa fica registrada ali; compartilhe o conteúdo ao pedir ajuda.
+Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Abra Configurações > Aplicativo > Log do jogo. A última causa fica registrada ali; compartilhe o conteúdo ao pedir ajuda.
 Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	Se a mensagem citar um arquivo ou biblioteca ausente: abra Editar instância (o ícone de lápis na tela Início) e toque em "Verificar e reparar".
 Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	Diminua a "Memória do jogo (RAM)" em Configurações > Jogo. Pedir RAM demais para o celular pode fazer o Android fechar o jogo.
 Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	Tente outra versão do Java em Editar instância (por exemplo, Java 17 ou 21 para Minecraft recente, Java 8 para versões antigas).
@@ -205,7 +205,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia 
 Namanya 3-16 karakter: huruf, angka, atau garis bawah.	O nome deve ter de 3 a 16 caracteres: letras, números ou sublinhados.
 Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	A maioria dos servidores online só aceita contas oficiais, então contas offline costumam ser recusadas lá.
 Di mana dunia dan mod disimpan? Cara mencadangkan	Onde ficam os mundos e os mods? Como fazer backup
-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	Veja o local em Configurações > Sobre > Armazenamento de dados ("Local dos dados").
+Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	Veja o local em Configurações > Aplicativo > Armazenamento de dados ("Local dos dados").
 Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	Cada instância tem sua própria pasta. Toque em "Abrir pasta da instância" em Editar instância para ir até ela; os mundos ficam na pasta saves.
 Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Os dados na pasta própria do AmberLauncher (Android/data) são apagados junto com o app se você o desinstalar, então copie antes os mundos importantes para outro lugar.
 Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	Se seus dados ainda estão na pasta antiga nuxlauncher, o botão "Mover" em Armazenamento de dados os leva para Android/data sem precisar de acesso a todos os arquivos.

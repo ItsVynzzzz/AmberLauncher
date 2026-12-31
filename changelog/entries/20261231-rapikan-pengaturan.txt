@@ -1,0 +1,4 @@
+[id]
+~ Pengaturan dirapikan: tab lebih sedikit, Bahasa dan Discord pindah ke menu Aplikasi
+[en]
+~ Tidier settings: fewer tabs, Language and Discord moved to the App menu

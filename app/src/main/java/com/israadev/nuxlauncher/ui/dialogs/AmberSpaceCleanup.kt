@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Pengaturan > Tentang > Penyimpanan data > Kelola ruang: memindai folder data, menampilkan ukurannya, dan menghapus
+ * Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang: memindai folder data, menampilkan ukurannya, dan menghapus
  * sisa yang tidak terpakai per kelompok, dengan konfirmasi. Aturan apa yang boleh dihapus ada di [SpaceCleaner].
  */
 @Composable

@@ -348,8 +348,8 @@ fun SettingsScreen(
         }
     }
 
-    // Kategori aktif: 0 = Game, 1 = Kontrol, 2 = Tampilan, 3 = Tentang, 4 = Rust (urutan di sisi kiri: Game, Rust,
-    // Kontrol, Tampilan, Tentang). Kategori yang isinya banyak dibagi lagi jadi tab; hanya halaman tab yang aktif yang
+    // Kategori aktif: 0 = Game, 1 = Kontrol, 2 = Tampilan, 3 = Aplikasi, 4 = Rust (urutan di sisi kiri: Game, Rust,
+    // Kontrol, Tampilan, Aplikasi). Kategori yang isinya banyak dibagi lagi jadi tab; hanya halaman tab yang aktif yang
     // disusun, jadi membuka kategori juga lebih ringan daripada menyusun semua kelompoknya sekaligus.
     var section by remember { mutableIntStateOf(0) }
     var gameTab by remember { mutableIntStateOf(0) }
@@ -367,28 +367,24 @@ fun SettingsScreen(
         listOf(
             Icons.Outlined.Speed to "Performa",
             Icons.Outlined.Layers to "Grafis",
-            Icons.Outlined.Videocam to "Rekam & Streamer",
-            Icons.Outlined.Tune to "Lanjutan"
+            Icons.Outlined.Videocam to "Rekam & Streamer"
         )
     }
     val controlTabs = remember {
         listOf(
             Icons.Outlined.TouchApp to "Sentuh",
-            Icons.Outlined.Keyboard to "Keyboard & mouse",
-            Icons.Outlined.Gamepad to "Controller"
+            Icons.Outlined.Keyboard to "Keyboard & controller"
         )
     }
     val displayTabs = remember {
         listOf(
-            Icons.Outlined.Settings to "Umum",
-            Icons.Outlined.Palette to "Warna & gaya",
+            Icons.Outlined.Palette to "Tema",
             Icons.Outlined.Image to "Latar & efek"
         )
     }
     val rustTabs = remember {
         listOf(
-            Icons.Outlined.Memory to "Umum",
-            Icons.Outlined.Layers to "Grafis & performa",
+            Icons.Outlined.Layers to "Game & grafis",
             Icons.Outlined.Tune to "Kontrol & lainnya"
         )
     }
@@ -411,7 +407,7 @@ fun SettingsScreen(
         Triple(4, "Rust", Icons.Outlined.Memory),
         Triple(1, "Kontrol", Icons.Outlined.SportsEsports),
         Triple(2, "Tampilan", Icons.Outlined.Image),
-        Triple(3, "Tentang", Icons.Outlined.Info)
+        Triple(3, "Aplikasi", Icons.Outlined.Info)
     )
     val chipNav = embedded && compactNav
 
@@ -719,6 +715,32 @@ fun SettingsScreen(
                                     }
                                 )
                             }
+
+                            // Pengaturan untuk pengguna mahir: tidak perlu disentuh untuk bermain.
+                            SettingsGroup("Java") {
+                                SettingFrame("Argumen JVM tambahan", "Opsional, untuk pengguna mahir. Salah isi bisa membuat game gagal jalan.") {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 9.dp)
+                            ) {
+                                SettingRowText(
+                                    title = "Argumen JVM tambahan",
+                                    desc = "Opsional, untuk pengguna mahir. Salah isi bisa membuat game gagal jalan."
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+                                NuxTextField(
+                                    value = customJvmArgs,
+                                    onValueChange = {
+                                        customJvmArgs = it
+                                        commitSettings()
+                                    },
+                                    placeholder = "Contoh: -XX:+UseG1GC"
+                                )
+                            }
+                                }
+                            }
+
                         }
 
                         SettingsPage("Game › Grafis", searching || (section == 0 && gameTab == 1)) {
@@ -806,6 +828,47 @@ fun SettingsScreen(
                                     }
                                 )
                             }
+
+                            // Plugin native library (format Zalith/FCL) untuk mod yang butuh pustaka native Android,
+                            // mis. Distant Horizons. Dipakai hanya saat game dijalankan; tanpa plugin tidak ada beban.
+                            SettingsGroup("Plugin native library") {
+                            if (nativePlugins.isEmpty()) {
+                                SettingValueRow(
+                                    title = "Belum ada plugin terpasang",
+                                    desc = "Pasang APK plugin native library (format Zalith/FCL) yang dibutuhkan mod, misalnya Distant Horizons, lalu ketuk untuk memindai ulang.",
+                                    value = if (nativeScanBusy) "Memindai..." else "Pindai",
+                                    onClick = { rescanNativePlugins() }
+                                )
+                            } else {
+                                nativePlugins.forEachIndexed { index, plugin ->
+                                    if (index > 0) SettingDivider()
+                                    val range = listOfNotNull(
+                                        plugin.minMcVersion?.let { ">= $it" },
+                                        plugin.maxMcVersion?.let { "<= $it" }
+                                    ).joinToString(" ")
+                                    SettingSwitchRow(
+                                        title = plugin.displayName,
+                                        desc = plugin.packageName + if (range.isNotEmpty()) " · Minecraft $range" else "",
+                                        checked = plugin.packageName !in disabledNativePlugins,
+                                        onCheckedChange = { on ->
+                                            disabledNativePlugins = if (on) {
+                                                disabledNativePlugins - plugin.packageName
+                                            } else {
+                                                (disabledNativePlugins + plugin.packageName).distinct()
+                                            }
+                                            commitSettings()
+                                        }
+                                    )
+                                }
+                                SettingDivider()
+                                SettingValueRow(
+                                    title = "Pindai ulang plugin",
+                                    desc = "Gunakan setelah memasang atau menghapus plugin. Plugin juga dipindai otomatis tiap game dijalankan.",
+                                    value = if (nativeScanBusy) "Memindai..." else "Pindai",
+                                    onClick = { rescanNativePlugins() }
+                                )
+                            }
+                            }
                         }
 
                         SettingsPage("Game › Rekam & Streamer", searching || (section == 0 && gameTab == 2)) {
@@ -884,91 +947,21 @@ fun SettingsScreen(
                             }
                         }
 
-                        SettingsPage("Game › Lanjutan", searching || (section == 0 && gameTab == 3)) {
-                            // Pengaturan untuk pengguna mahir: tidak perlu disentuh untuk bermain.
-                            SettingsGroup("Java") {
-                                SettingFrame("Argumen JVM tambahan", "Opsional, untuk pengguna mahir. Salah isi bisa membuat game gagal jalan.") {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 9.dp)
-                            ) {
-                                SettingRowText(
-                                    title = "Argumen JVM tambahan",
-                                    desc = "Opsional, untuk pengguna mahir. Salah isi bisa membuat game gagal jalan."
-                                )
-                                Spacer(modifier = Modifier.height(8.dp))
-                                NuxTextField(
-                                    value = customJvmArgs,
-                                    onValueChange = {
-                                        customJvmArgs = it
-                                        commitSettings()
-                                    },
-                                    placeholder = "Contoh: -XX:+UseG1GC"
-                                )
-                            }
-                                }
-                            }
-
-                            // Plugin native library (format Zalith/FCL) untuk mod yang butuh pustaka native Android,
-                            // mis. Distant Horizons. Dipakai hanya saat game dijalankan; tanpa plugin tidak ada beban.
-                            SettingsGroup("Plugin native library") {
-                            if (nativePlugins.isEmpty()) {
-                                SettingValueRow(
-                                    title = "Belum ada plugin terpasang",
-                                    desc = "Pasang APK plugin native library (format Zalith/FCL) yang dibutuhkan mod, misalnya Distant Horizons, lalu ketuk untuk memindai ulang.",
-                                    value = if (nativeScanBusy) "Memindai..." else "Pindai",
-                                    onClick = { rescanNativePlugins() }
-                                )
-                            } else {
-                                nativePlugins.forEachIndexed { index, plugin ->
-                                    if (index > 0) SettingDivider()
-                                    val range = listOfNotNull(
-                                        plugin.minMcVersion?.let { ">= $it" },
-                                        plugin.maxMcVersion?.let { "<= $it" }
-                                    ).joinToString(" ")
-                                    SettingSwitchRow(
-                                        title = plugin.displayName,
-                                        desc = plugin.packageName + if (range.isNotEmpty()) " · Minecraft $range" else "",
-                                        checked = plugin.packageName !in disabledNativePlugins,
-                                        onCheckedChange = { on ->
-                                            disabledNativePlugins = if (on) {
-                                                disabledNativePlugins - plugin.packageName
-                                            } else {
-                                                (disabledNativePlugins + plugin.packageName).distinct()
-                                            }
-                                            commitSettings()
-                                        }
-                                    )
-                                }
-                                SettingDivider()
-                                SettingValueRow(
-                                    title = "Pindai ulang plugin",
-                                    desc = "Gunakan setelah memasang atau menghapus plugin. Plugin juga dipindai otomatis tiap game dijalankan.",
-                                    value = if (nativeScanBusy) "Memindai..." else "Pindai",
-                                    onClick = { rescanNativePlugins() }
-                                )
-                            }
-                            }
-                        }
 
                         // ===================== RUST =====================
                         // Pengaturan mesin Rust (Starling). Disimpan di config mesin sendiri, tidak lewat LauncherSettings.
                         if (searching || section == 4) {
                             RustSettingsLoader()
                         }
-                        SettingsPage("Rust › Umum", searching || (section == 4 && rustTab == 0)) {
+                        SettingsPage("Rust › Game & grafis", searching || (section == 4 && rustTab == 0)) {
                             SettingsGroup("Mesin Rust") { RustStatusRows() }
                             SettingsGroup("Permainan") { RustGameRows() }
                             SettingsGroup("Layar") { RustScreenRows() }
-                        }
-
-                        SettingsPage("Rust › Grafis & performa", searching || (section == 4 && rustTab == 1)) {
                             SettingsGroup("Grafis") { RustGraphicsRows() }
                             SettingsGroup("Performa") { RustPerformanceRows() }
                         }
 
-                        SettingsPage("Rust › Kontrol & lainnya", searching || (section == 4 && rustTab == 2)) {
+                        SettingsPage("Rust › Kontrol & lainnya", searching || (section == 4 && rustTab == 1)) {
                             SettingsGroup("Kontrol") { RustControlRows() }
                             SettingsGroup("Diagnostik") { RustDiagnosticRows() }
                             SettingsGroup("Lirik") { RustLyricsRows() }
@@ -1309,7 +1302,7 @@ fun SettingsScreen(
                             }
                         }
 
-                        SettingsPage("Kontrol › Keyboard & mouse", searching || (section == 1 && controlTab == 1)) {
+                        SettingsPage("Kontrol › Keyboard & controller", searching || (section == 1 && controlTab == 1)) {
                             SettingsGroup("Mouse dan keyboard") {
                                 SettingFrame(
                                     "Langsung bisa dipakai",
@@ -1385,9 +1378,7 @@ fun SettingsScreen(
                                     onClick = { showPhysicalMacros = true }
                                 )
                             }
-                        }
 
-                        SettingsPage("Kontrol › Controller", searching || (section == 1 && controlTab == 2)) {
                             // Tidak ada sakelar: controller langsung bekerja begitu dipakai.
                             SettingsGroup("Controller") {
                                 SettingFrame(
@@ -1422,17 +1413,10 @@ fun SettingsScreen(
                             }
                         }
 
-                        // ===================== TAMPILAN =====================
-                        SettingsPage("Tampilan › Umum", searching || (section == 2 && displayTab == 0)) {
-                            SettingsGroup("Bahasa") {
-                                SettingValueRow(
-                                    title = "Bahasa",
-                                    desc = "Bahasa teks di launcher. Berlaku langsung tanpa memulai ulang.",
-                                    value = languageOptions.firstOrNull { it.first == appLanguage }?.second ?: "",
-                                    onClick = { showLanguageDialog = true }
-                                )
-                            }
 
+                        // ===================== TAMPILAN =====================
+
+                        SettingsPage("Tampilan › Tema", searching || (section == 2 && displayTab == 0)) {
                             SettingsGroup("Tampilan Home") {
                                 SettingChoiceRow(
                                     title = "Tampilan Home",
@@ -1456,63 +1440,6 @@ fun SettingsScreen(
                                 }
                             }
 
-                            // Hanya ada di build yang membawa SDK Discord (dibangun dari workflow resmi dengan SDK_TOKEN).
-                            if (BuildConfig.HAS_DISCORD_SDK) {
-                                SettingsGroup("Discord") {
-                                    SettingSwitchRow(
-                                        title = "Discord Rich Presence saat bermain",
-                                        desc = "Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.",
-                                        checked = discordRpc,
-                                        onCheckedChange = {
-                                            discordRpc = it
-                                            commitSettings()
-                                        }
-                                    )
-                                    SettingDivider()
-                                    SettingSwitchRow(
-                                        title = "Tampilkan server yang dimainkan",
-                                        desc = "Saat bermain di server multiplayer (loader Java), profil Discord menampilkan alamat servernya, misalnya Playing on mc.contoh.com. Siapa pun yang bisa melihat profilmu bisa melihat alamat itu. Alamat jaringan lokal tidak pernah ditampilkan. Alamat dibaca dari log game: setelah keluar dari server dengan sengaja, alamatnya bisa bertahan sampai kamu masuk server lain atau membuka dunia singleplayer. Dipakai bersama Discord Rich Presence saat bermain. Berlaku mulai game berikutnya.",
-                                        checked = discordRpcShowServer,
-                                        onCheckedChange = {
-                                            discordRpcShowServer = it
-                                            commitSettings()
-                                        }
-                                    )
-                                    SettingDivider()
-                                    SettingSwitchRow(
-                                        title = "Tampilkan ikon server",
-                                        desc = "Saat alamat server tampil, gambar besar di profil Discord memakai ikon server itu, dan logo AmberLauncher menjadi gambar kecil. Ikonnya diambil Discord dari layanan pihak ketiga mcsrvstat.us memakai alamat servernya; server tanpa ikon bisa menampilkan gambar bawaan layanan itu. Tidak berlaku untuk server jaringan lokal. Berlaku mulai game berikutnya.",
-                                        checked = discordRpcServerIcon,
-                                        onCheckedChange = {
-                                            discordRpcServerIcon = it
-                                            commitSettings()
-                                        }
-                                    )
-                                    SettingDivider()
-                                    SettingSwitchRow(
-                                        title = "Tampilkan nama instance",
-                                        desc = "Menampilkan nama instance yang kamu mainkan di profil Discord. Nama instance bisa berisi nama pribadi, jadi bawaannya mati. Berlaku mulai game berikutnya.",
-                                        checked = discordRpcShowInstance,
-                                        onCheckedChange = {
-                                            discordRpcShowInstance = it
-                                            commitSettings()
-                                        }
-                                    )
-                                    SettingDivider()
-                                    SettingSwitchRow(
-                                        title = "Perlihatkan aktivitas di launcher",
-                                        desc = "Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.",
-                                        checked = discordRpcLauncher,
-                                        onCheckedChange = {
-                                            discordRpcLauncher = it
-                                            commitSettings()
-                                        }
-                                    )
-                                }
-                            }
-                        }
-
-                        SettingsPage("Tampilan › Warna & gaya", searching || (section == 2 && displayTab == 1)) {
                             SettingsGroup("Tema") {
                                 SettingFrame("Aksen warna", "Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.") {
                                     Column(
@@ -1699,7 +1626,7 @@ fun SettingsScreen(
                             }
                         }
 
-                        SettingsPage("Tampilan › Latar & efek", searching || (section == 2 && displayTab == 2)) {
+                        SettingsPage("Tampilan › Latar & efek", searching || (section == 2 && displayTab == 1)) {
                             SettingsGroup("Latar") {
                                 SettingBackgroundRow(onChange = onChangeBackground)
                                 SettingDivider()
@@ -1854,7 +1781,71 @@ fun SettingsScreen(
                         }
 
                         // ===================== TENTANG =====================
-                        SettingsPage("Tentang", searching || section == 3) {
+                        SettingsPage("Aplikasi", searching || section == 3) {
+                            SettingsGroup("Bahasa") {
+                                SettingValueRow(
+                                    title = "Bahasa",
+                                    desc = "Bahasa teks di launcher. Berlaku langsung tanpa memulai ulang.",
+                                    value = languageOptions.firstOrNull { it.first == appLanguage }?.second ?: "",
+                                    onClick = { showLanguageDialog = true }
+                                )
+                            }
+
+                            // Hanya ada di build yang membawa SDK Discord (dibangun dari workflow resmi dengan SDK_TOKEN).
+                            if (BuildConfig.HAS_DISCORD_SDK) {
+                                SettingsGroup("Discord") {
+                                    SettingSwitchRow(
+                                        title = "Discord Rich Presence saat bermain",
+                                        desc = "Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.",
+                                        checked = discordRpc,
+                                        onCheckedChange = {
+                                            discordRpc = it
+                                            commitSettings()
+                                        }
+                                    )
+                                    SettingDivider()
+                                    SettingSwitchRow(
+                                        title = "Tampilkan server yang dimainkan",
+                                        desc = "Saat bermain di server multiplayer (loader Java), profil Discord menampilkan alamat servernya, misalnya Playing on mc.contoh.com. Siapa pun yang bisa melihat profilmu bisa melihat alamat itu. Alamat jaringan lokal tidak pernah ditampilkan. Alamat dibaca dari log game: setelah keluar dari server dengan sengaja, alamatnya bisa bertahan sampai kamu masuk server lain atau membuka dunia singleplayer. Dipakai bersama Discord Rich Presence saat bermain. Berlaku mulai game berikutnya.",
+                                        checked = discordRpcShowServer,
+                                        onCheckedChange = {
+                                            discordRpcShowServer = it
+                                            commitSettings()
+                                        }
+                                    )
+                                    SettingDivider()
+                                    SettingSwitchRow(
+                                        title = "Tampilkan ikon server",
+                                        desc = "Saat alamat server tampil, gambar besar di profil Discord memakai ikon server itu, dan logo AmberLauncher menjadi gambar kecil. Ikonnya diambil Discord dari layanan pihak ketiga mcsrvstat.us memakai alamat servernya; server tanpa ikon bisa menampilkan gambar bawaan layanan itu. Tidak berlaku untuk server jaringan lokal. Berlaku mulai game berikutnya.",
+                                        checked = discordRpcServerIcon,
+                                        onCheckedChange = {
+                                            discordRpcServerIcon = it
+                                            commitSettings()
+                                        }
+                                    )
+                                    SettingDivider()
+                                    SettingSwitchRow(
+                                        title = "Tampilkan nama instance",
+                                        desc = "Menampilkan nama instance yang kamu mainkan di profil Discord. Nama instance bisa berisi nama pribadi, jadi bawaannya mati. Berlaku mulai game berikutnya.",
+                                        checked = discordRpcShowInstance,
+                                        onCheckedChange = {
+                                            discordRpcShowInstance = it
+                                            commitSettings()
+                                        }
+                                    )
+                                    SettingDivider()
+                                    SettingSwitchRow(
+                                        title = "Perlihatkan aktivitas di launcher",
+                                        desc = "Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.",
+                                        checked = discordRpcLauncher,
+                                        onCheckedChange = {
+                                            discordRpcLauncher = it
+                                            commitSettings()
+                                        }
+                                    )
+                                }
+                            }
+
                             if (!searching) {
                                 SettingsGroup("Pembaruan") {
                                     UpdateSettingsSection()
@@ -1866,7 +1857,7 @@ fun SettingsScreen(
                                     StorageSettingsSection()
                                 }
                             }
-                            SettingsGroup("Aplikasi") {
+                            SettingsGroup("Bantuan & info") {
                                 SettingActionRow(
                                     title = "Bantuan",
                                     desc = "Jawaban untuk masalah yang sering muncul: game tertutup, FPS rendah, unduhan gagal, login, dan lokasi data.",

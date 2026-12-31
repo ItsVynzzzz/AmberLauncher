@@ -183,7 +183,7 @@ Koneksi terputus di tengah jalan. Coba lagi; file yang sudah selesai tidak diund
 Penyimpanan HP penuh. Kosongkan ruang (sekitar 500 MB untuk satu versi), lalu coba lagi.	Puno na ang storage ng phone. Maglaan ng espasyo (humigit-kumulang 500 MB para sa isang bersyon), saka subukan ulit.
 Terjadi masalah yang tidak terduga. Coba lagi.	May hindi inaasahang problema. Subukan ulit.
 Game langsung tertutup atau tidak mau mulai	Agad na nagsasara o hindi nagsisimula ang game
-Buka Pengaturan > Tentang > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Buksan ang Mga Setting > Tungkol > Mga log ng game. Nakatala doon ang huling sanhi; ibahagi ito kapag humihingi ng tulong.
+Buka Pengaturan > Aplikasi > Log game. Di sana tercatat sebab terakhir; bagikan isinya bila meminta bantuan.	Buksan ang Mga Setting > App > Mga log ng game. Nakatala doon ang huling sanhi; ibahagi ito kapag humihingi ng tulong.
 Bila pesannya menyebut file atau library hilang: buka Ubah instance (ikon pensil di Beranda) lalu tekan "Verifikasi & perbaiki".	Kung binabanggit ng mensahe ang nawawalang file o library: buksan ang I-edit ang instance (ang icon na lapis sa Home) at pindutin ang "I-verify at ayusin".
 Turunkan "Memori game (RAM)" di Pengaturan > Game. RAM yang diminta terlalu besar untuk HP bisa membuat Android menutup game.	Ibaba ang "Memory ng game (RAM)" sa Mga Setting > Game. Ang paghingi ng sobrang RAM para sa phone mo ay maaaring magpasara ng game sa Android.
 Coba versi Java lain di Ubah instance (mis. Java 17 atau 21 untuk Minecraft baru, Java 8 untuk yang lama).	Subukan ang ibang bersyon ng Java sa I-edit ang instance (halimbawa Java 17 o 21 para sa bagong Minecraft, Java 8 para sa luma).
@@ -207,7 +207,7 @@ Akun offline hanya berupa nama pemain di HP ini, tanpa login. Cocok untuk dunia 
 Namanya 3-16 karakter: huruf, angka, atau garis bawah.	Dapat 3-16 na character ang pangalan: letra, numero, o underscore.
 Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasanya ditolak di sana.	Karamihan ng online server ay opisyal na account lang ang tinatanggap, kaya kadalasang tinatanggihan doon ang mga offline account.
 Di mana dunia dan mod disimpan? Cara mencadangkan	Saan naka-save ang mga mundo at mod? Paano mag-back up
-Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	Tingnan ang lokasyon sa Mga Setting > Tungkol > Storage ng data ("Lokasyon ng data").
+Lihat lokasinya di Pengaturan > Aplikasi > Penyimpanan data ("Lokasi data").	Tingnan ang lokasyon sa Mga Setting > App > Storage ng data ("Lokasyon ng data").
 Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	May sariling folder ang bawat instance. Pindutin ang "Buksan ang folder ng instance" sa I-edit ang instance para pumunta roon; nasa folder na saves ang mga mundo.
 Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Nabubura kasama ng app ang data sa sariling folder ng AmberLauncher (Android/data) kapag ina-uninstall ito, kaya kopyahin muna sa ibang lugar ang mahahalagang mundo.
 Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	Kung nasa lumang folder na nuxlauncher pa ang data mo, inililipat ito ng button na "Ilipat" sa Storage ng data papunta sa Android/data nang hindi kailangan ng access sa lahat ng file.

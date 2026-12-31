@@ -9,7 +9,7 @@ import com.israadev.nuxlauncher.core.settings.SettingsManager
 
 /**
  * Discord Rich Presence saat launcher terbuka dan pemain belum bermain ("Getting ready to play"), di proses utama.
- * Opsional lewat Pengaturan > Tampilan > Discord, dan bawaannya mati.
+ * Opsional lewat Pengaturan > Aplikasi > Discord, dan bawaannya mati.
  *
  * Hanya berjalan selama MainActivity di depan. Begitu layarnya ditinggalkan (mis. game dibuka), presence dihapus
  * dan klien SDK dilepas dengan segera, jadi tidak ada pekerjaan latar yang tersisa saat bermain dan tidak

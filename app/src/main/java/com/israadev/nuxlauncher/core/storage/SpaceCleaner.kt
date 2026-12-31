@@ -6,7 +6,7 @@ import java.io.File
 import java.nio.file.Files
 
 /**
- * Mencari data aplikasi yang tidak lagi dipakai dan menghapusnya atas perintah pemain (Pengaturan > Tentang >
+ * Mencari data aplikasi yang tidak lagi dipakai dan menghapusnya atas perintah pemain (Pengaturan > Aplikasi >
  * Penyimpanan data > Kelola ruang). Tanpa ketergantungan Android, jadi bisa diuji di JVM; yang mengumpulkan folder dan
  * daftar instance ada di [SpaceScanner].
  *

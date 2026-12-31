@@ -1,4 +1,4 @@
-# Kelola ruang: Pengaturan > Tentang > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
+# Kelola ruang: Pengaturan > Aplikasi > Penyimpanan data > Kelola ruang (pembersihan data yang tidak terpakai).
 Kelola ruang	Quản lý dung lượng
 Lihat apa yang memenuhi penyimpanan dan hapus sisa yang tidak terpakai: mesin Rust lama, sisa unduhan dan penyiapan game, versi dan aset tanpa instance, serta cache. Dunia dan mod tidak ikut dihapus.	Xem thứ gì đang chiếm bộ nhớ và xóa phần dư không còn dùng: engine Rust cũ, tệp tải về và tệp chuẩn bị game còn sót, phiên bản và tài nguyên không có instance, cùng bộ nhớ đệm. Thế giới và mod sẽ không bị xóa.
 Data aplikasi yang tidak lagi dipakai. Dunia, mod, akun, dan pengaturanmu tidak pernah ada di daftar hapus.	Dữ liệu ứng dụng không còn dùng. Thế giới, mod, tài khoản và cài đặt của bạn không bao giờ nằm trong danh sách xóa.

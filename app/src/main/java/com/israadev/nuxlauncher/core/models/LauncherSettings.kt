@@ -138,8 +138,10 @@ data class LauncherSettings(
     val bareEngineTest: Boolean = false,
 
     // Paket mod optimasi otomatis (Sodium, Lithium, FerriteCore, ImmediatelyFast, Entity Culling) untuk instance
-    // bermod loader; lihat core/mods/OptimizationPack. Mematikannya menghapus mod yang dipasang paket.
-    val optimizationMods: Boolean = true,
+    // bermod loader; lihat core/mods/OptimizationPack. Mati bawaan: menambah mod tanpa diminta bisa mengganggu.
+    // Mematikannya menghapus mod yang dipasang paket. Nama kolom sengaja baru: nilai "menyala" yang sempat
+    // tersimpan dari versi sebelumnya (optimizationMods) tidak ikut terbawa.
+    val autoOptimizationMods: Boolean = false,
 
     // MobileGlues: launcher memberi folder config sendiri (MG_DIR_PATH) supaya MobileGlues membaca config.json
     // dan cache terjemahan shader menyala. Mati = MobileGlues memakai bawaan paksanya (tanpa cache).

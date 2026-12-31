@@ -237,8 +237,14 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
             val tid = dir.name.toIntOrNull() ?: continue
             val ticks = readCpuTicks(File(dir, "stat"))
             if (ticks < 0L) continue
-            val name = firstLine(File(dir, "comm")) ?: continue
-            out[tid] = name.trimEnd { it.isDigit() || it == '#' || it == '-' || it == ' ' }.ifEmpty { name } to ticks
+            val name = firstLine(File(dir, "comm"))?.trim() ?: continue
+            // "Thread-7" adalah thread tanpa nama: nomornya dipertahankan supaya bisa ditelusuri satu per satu.
+            val label = if (name.startsWith("Thread-")) {
+                name
+            } else {
+                name.trimEnd { it.isDigit() || it == '#' || it == '-' || it == ' ' }.ifEmpty { name }
+            }
+            out[tid] = label to ticks
         }
         return out
     }
@@ -259,7 +265,33 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
                 .take(5)
                 .joinToString(", ") { "${it.first} ${it.second}%" }
             if (text.isNotEmpty()) LoggerBridge.append(LOG_PREFIX + "CPU per thread: " + text)
+            describeUnnamed(before, after, wallMs)
         } catch (_: Throwable) {
+        }
+    }
+
+    /**
+     * Thread tanpa nama yang boros tidak bisa dikenali dari namanya saja. Untuk yang memakai 20% satu inti atau
+     * lebih, dicatat apa yang sedang dikerjakannya bila ia thread Java milik aplikasi; bila bukan, ia milik game
+     * (lihat baris [Profil]) atau pustaka native.
+     */
+    private fun describeUnnamed(before: Map<Int, Pair<String, Long>>, after: Map<Int, Pair<String, Long>>, wallMs: Long) {
+        val heavy = after.entries
+            .filter { it.value.first.startsWith("Thread-") }
+            .map { Triple(it.key, it.value.first, (it.value.second - (before[it.key]?.second ?: 0L)) * 100_000L / (ticksPerSecond * wallMs)) }
+            .filter { it.third >= 20L }
+            .sortedByDescending { it.third }
+            .take(3)
+        if (heavy.isEmpty()) return
+        val stacks = Thread.getAllStackTraces()
+        for ((tid, name, percent) in heavy) {
+            val stack = stacks.entries.firstOrNull { it.key.name == name }?.value
+            val what = if (stack == null || stack.isEmpty()) {
+                "bukan thread Java aplikasi (milik game atau pustaka native)"
+            } else {
+                stack.take(5).joinToString(" < ") { it.className.substringAfterLast('.') + "." + it.methodName }
+            }
+            LoggerBridge.append(LOG_PREFIX + name + " (tid " + tid + ") " + percent + "%: " + what)
         }
     }
 

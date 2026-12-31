@@ -42,6 +42,6 @@ nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;(val thermal 
 nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val bareEngineTest: Boolean = (\w+);;false;;Bila menyala bawaan, semua pemain kehilangan Discord, HUD FPS, dan pemantau kinerja tanpa sadar
 #
 # Paket mod optimasi (core/mods/OptimizationPack.kt) dan jeda pembatas FPS (tambalan GLFW).
-nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val optimizationMods: Boolean = (\w+);;true;;Paket mod optimasi menyala bawaan
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val autoOptimizationMods: Boolean = (\w+);;false;;Paket mod optimasi mati bawaan: menambah mod tanpa diminta bisa mengganggu pengguna
 nilai;;app/src/main/java/com/israadev/nuxlauncher/core/launch/GameLauncher.kt;;(OptimizationPackLauncher\.prepare\(context, instance, gameDir\));;OptimizationPackLauncher.prepare(context, instance, gameDir);;Tanpa baris ini paket mod optimasi tidak pernah dipasang
 nilai;;app/src/main/java/com/israadev/nuxlauncher/core/launch/LwjglManager.kt;;(installedMatchesAsset\(context, "app_runtime/lwjgl/);;installedMatchesAsset(context, "app_runtime/lwjgl/;;Tanpa cek ini HP lama tetap memakai jar GLFW tanpa jeda (CPU 100% di menu)

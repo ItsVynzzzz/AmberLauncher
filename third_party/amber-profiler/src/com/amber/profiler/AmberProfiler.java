@@ -3,6 +3,10 @@ package com.amber.profiler;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.io.PrintStream;
+import java.lang.management.CompilationMXBean;
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadInfo;
+import java.lang.management.ThreadMXBean;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -37,6 +41,8 @@ public final class AmberProfiler implements Runnable {
     private final Map<String, int[]> total = new HashMap<>();
     private final Set<String> seen = new HashSet<>();
     private int samples;
+    private final Map<Long, Long> threadCpu = new HashMap<>();
+    private long jitMillis;
 
     public static void premain(String args) {
         try {
@@ -63,15 +69,70 @@ public final class AmberProfiler implements Runnable {
                     if (render == null) continue;
                     reset();
                     windowStart = System.currentTimeMillis();
+                    threads(null, 1L);
                 }
                 StackTraceElement[] stack = render.getStackTrace();
                 if (stack.length > 0) record(stack, render.getState());
                 if (System.currentTimeMillis() - windowStart >= REPORT_MS) {
-                    report(out, (System.currentTimeMillis() - windowStart) / 1000L);
+                    long wall = System.currentTimeMillis() - windowStart;
+                    report(out, wall / 1000L);
+                    threads(out, wall);
                     reset();
                     windowStart = System.currentTimeMillis();
                 }
             }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * Thread game paling boros CPU selama jendela terakhir beserta yang sedang dikerjakannya, dan lama kompilasi
+     * JIT. Dengan out == null hanya mencatat titik awal. Kegagalan di sini tidak menghentikan cuplikan utama.
+     */
+    private void threads(PrintStream out, long wallMillis) {
+        try {
+            ThreadMXBean mx = ManagementFactory.getThreadMXBean();
+            Map<Long, Long> now = new HashMap<>();
+            List<long[]> used = new ArrayList<>();
+            for (long id : mx.getAllThreadIds()) {
+                long cpu = mx.getThreadCpuTime(id);
+                if (cpu < 0L) continue;
+                now.put(id, cpu);
+                Long before = threadCpu.get(id);
+                long delta = cpu - (before == null ? 0L : before);
+                used.add(new long[] {id, delta / 10_000L / Math.max(1L, wallMillis)});
+            }
+            threadCpu.clear();
+            threadCpu.putAll(now);
+
+            CompilationMXBean jit = ManagementFactory.getCompilationMXBean();
+            long compiled = jit != null && jit.isCompilationTimeMonitoringSupported() ? jit.getTotalCompilationTime() : 0L;
+            long spent = compiled - jitMillis;
+            jitMillis = compiled;
+            if (out == null) return;
+
+            Collections.sort(used, new Comparator<long[]>() {
+                @Override
+                public int compare(long[] a, long[] b) {
+                    return Long.compare(b[1], a[1]);
+                }
+            });
+            StringBuilder sb = new StringBuilder("\u25B7 [Profil] thread game tersibuk:");
+            int shown = 0;
+            for (long[] entry : used) {
+                if (shown == 4 || entry[1] < 5L) break;
+                ThreadInfo info = mx.getThreadInfo(entry[0], 4);
+                if (info == null) continue;
+                sb.append(shown++ == 0 ? " " : ", ").append(info.getThreadName()).append(' ').append(entry[1]).append('%');
+                StackTraceElement[] stack = info.getStackTrace();
+                if (stack.length > 0 && !"Render thread".equals(info.getThreadName())) {
+                    sb.append(" (").append(label(stack[0]));
+                    for (int i = 1; i < stack.length; i++) sb.append(" < ").append(label(stack[i]));
+                    sb.append(')');
+                }
+            }
+            if (spent > 0L) sb.append(" | kompilasi JIT ").append(spent / 1000L).append(" dtk");
+            out.println(sb);
         } catch (Throwable ignored) {
         }
     }

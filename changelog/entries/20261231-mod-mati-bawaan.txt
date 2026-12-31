@@ -1,0 +1,7 @@
+# judul: Mod optimasi otomatis sekarang mati secara bawaan
+[id]
+~ Mod optimasi otomatis mati secara bawaan. Mod yang sempat dipasang otomatis dihapus saat game dibuka berikutnya.
+~ Log game mencatat thread game tersibuk dan isi kerja thread tanpa nama, untuk mencari sisa beban.
+[en]
+~ Automatic optimization mods are now off by default. Mods that were installed automatically are removed on the next launch.
+~ The game log now names the busiest game threads and what unnamed threads are doing, to find remaining load.

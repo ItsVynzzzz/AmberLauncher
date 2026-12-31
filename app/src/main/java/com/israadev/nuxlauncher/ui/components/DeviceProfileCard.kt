@@ -98,9 +98,9 @@ fun DeviceProfileCard() {
             SettingSwitchRow(
                 title = "Mod optimasi otomatis",
                 desc = "Memasang Sodium, Lithium, FerriteCore, ImmediatelyFast, dan Entity Culling dari Modrinth ke instance Fabric, Quilt, NeoForge, atau Forge saat game dibuka. Entity di balik tembok tidak digambar (nama pemain tetap terlihat). Mod yang sudah ada atau kamu matikan tidak disentuh; mematikan saklar ini menghapus mod yang dipasangnya.",
-                checked = settings.optimizationMods,
+                checked = settings.autoOptimizationMods,
                 onCheckedChange = { on ->
-                    SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(optimizationMods = on))
+                    SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(autoOptimizationMods = on))
                 }
             )
             SettingDivider()

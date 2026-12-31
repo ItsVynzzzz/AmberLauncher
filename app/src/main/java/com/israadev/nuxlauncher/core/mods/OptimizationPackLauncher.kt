@@ -66,7 +66,7 @@ object OptimizationPackLauncher {
                 loader = instance.loader,
                 loaderVersion = instance.loaderVersion,
                 rendererId = renderer.id,
-                enabled = settings.optimizationMods
+                enabled = settings.autoOptimizationMods
             )
             OptimizationPack.sync(request, ModrinthCatalog) {
                 Handler(Looper.getMainLooper()).post {

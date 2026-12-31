@@ -285,6 +285,7 @@ fun DashboardScreen() {
                         hasCustomBg = bgFile.exists()
                         hasVideoBg = bgVideoFile.exists()
                         bgVersion++
+                        WallpaperStamp.value++
                         val msg = if (result == BgImportResult.VIDEO) {
                             "Video dipasang sebagai latar. Suara dan ambient diatur di Pengaturan > Tampilan > Latar & efek"
                         } else {
@@ -839,6 +840,7 @@ fun DashboardScreen() {
                     hasCustomBg = false
                     hasVideoBg = false
                     bgVersion++
+                    WallpaperStamp.value++
                     Toast.makeText(context, "Latar belakang dikembalikan ke bawaan", Toast.LENGTH_SHORT).show()
                 },
                 onDismiss = { showBgDialog = false }

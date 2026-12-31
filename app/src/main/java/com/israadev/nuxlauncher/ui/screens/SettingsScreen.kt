@@ -2,30 +2,13 @@ package com.israadev.nuxlauncher.ui.screens
 
 import com.israadev.nuxlauncher.ui.theme.Amber
 import com.israadev.nuxlauncher.ui.theme.AmberUi
-import com.israadev.nuxlauncher.ui.theme.AmberStyle
-import com.israadev.nuxlauncher.ui.theme.AMBER_ACCENTS
-import com.israadev.nuxlauncher.ui.theme.AMBER_QUICK_GRADIENT_IDS
-import com.israadev.nuxlauncher.ui.theme.AMBER_QUICK_SOLID_IDS
-import com.israadev.nuxlauncher.ui.theme.amberAccentFromId
-import com.israadev.nuxlauncher.core.background.HomeVideo
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.ImageBitmap
-import android.graphics.BitmapFactory
-import android.graphics.Bitmap
-import android.media.MediaMetadataRetriever
 import android.net.Uri
-import android.os.Build
 import com.israadev.nuxlauncher.ui.i18n.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import com.israadev.nuxlauncher.ui.components.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,18 +25,12 @@ import com.israadev.nuxlauncher.ui.i18n.Tr
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.israadev.nuxlauncher.R
 import com.israadev.nuxlauncher.GameActivity
-import java.io.File
 import java.io.FileOutputStream
 import com.israadev.nuxlauncher.core.account.AccountManager
 import com.israadev.nuxlauncher.core.controls.ControlLayoutIO
@@ -223,32 +200,6 @@ fun SettingsScreen(
     }
 
     var appLanguage by remember { mutableStateOf(Tr.choice) }
-    var bgAnimate by remember(currentSettings.homeBgAnimate) { mutableStateOf(currentSettings.homeBgAnimate) }
-    var accentId by remember(currentSettings.accentColor) { mutableStateOf(currentSettings.accentColor) }
-    var uiStyleId by remember(currentSettings.uiStyle) { mutableStateOf(currentSettings.uiStyle) }
-    var simpleHue by remember(currentSettings.simpleHue) { mutableIntStateOf(currentSettings.simpleHue) }
-    var simpleTone by remember(currentSettings.simpleTone) { mutableIntStateOf(currentSettings.simpleTone) }
-    var uiTintOn by remember(currentSettings.uiTintOn) { mutableStateOf(currentSettings.uiTintOn) }
-    var outlineOn by remember(currentSettings.outlineOn) { mutableStateOf(currentSettings.outlineOn) }
-    var outlineStrength by remember(currentSettings.outlineStrength) { mutableIntStateOf(currentSettings.outlineStrength) }
-    var outlineFollowAccent by remember(currentSettings.outlineFollowAccent) { mutableStateOf(currentSettings.outlineFollowAccent) }
-    var panelOpacityPct by remember(currentSettings.panelOpacityPct) { mutableIntStateOf(currentSettings.panelOpacityPct) }
-    var bgDim by remember(currentSettings.bgDim) { mutableIntStateOf(currentSettings.bgDim) }
-    var snowOn by remember(currentSettings.snowEnabled) { mutableStateOf(currentSettings.snowEnabled) }
-    var uiAnim by remember(currentSettings.uiAnimations) { mutableStateOf(currentSettings.uiAnimations) }
-    var homeEffect by remember(currentSettings.homeEffect) { mutableStateOf(normalizeHomeEffect(currentSettings.homeEffect)) }
-    var snowAmount by remember(currentSettings.snowAmount) { mutableIntStateOf(currentSettings.snowAmount.coerceIn(10, 100)) }
-    var homeSkinOn by remember(currentSettings.homeSkinPreview) { mutableStateOf(currentSettings.homeSkinPreview) }
-    var homeNametagOn by remember(currentSettings.homeNametag) { mutableStateOf(currentSettings.homeNametag) }
-    var desktopOn by remember(currentSettings.desktopMode) { mutableStateOf(currentSettings.desktopMode) }
-    var panelOn by remember(currentSettings.panelHome) { mutableStateOf(currentSettings.panelHome) }
-    // Dua ukuran terpisah. Nilai sementara selama menggeser; baru disimpan saat jari diangkat, supaya
-    // seluruh layar tidak berubah ukuran di bawah jari yang sedang menggeser penggeser UI.
-    var uiScalePct by remember(currentSettings.uiScalePercent) { mutableIntStateOf(currentSettings.uiScalePercent.coerceIn(70, 130)) }
-    var homeSkinScale by remember(currentSettings.homeSkinScalePercent) { mutableIntStateOf(currentSettings.homeSkinScalePercent.coerceIn(50, 130)) }
-    var bgPauseOnPowerSave by remember(currentSettings.homeBgPauseOnPowerSave) { mutableStateOf(currentSettings.homeBgPauseOnPowerSave) }
-    var bgSound by remember(currentSettings.homeBgSound) { mutableStateOf(currentSettings.homeBgSound) }
-    var bgVolume by remember(currentSettings.homeBgVolume) { mutableIntStateOf(currentSettings.homeBgVolume) }
     var ambientOn by remember(currentSettings.homeAmbientEnabled) { mutableStateOf(currentSettings.homeAmbientEnabled) }
     var ambientIntensity by remember(currentSettings.homeAmbientIntensity) { mutableIntStateOf(currentSettings.homeAmbientIntensity) }
 
@@ -305,32 +256,8 @@ fun SettingsScreen(
             recordMic = recordMic,
             recordWithControls = recordWithControls,
             recordThermalGuard = recordThermalGuard,
-            homeBgAnimate = bgAnimate,
-            homeBgPauseOnPowerSave = bgPauseOnPowerSave,
-            homeBgSound = bgSound,
-            homeBgVolume = bgVolume,
             homeAmbientEnabled = ambientOn,
-            homeAmbientIntensity = ambientIntensity,
-            accentColor = accentId,
-            uiStyle = uiStyleId,
-            simpleHue = simpleHue,
-            simpleTone = simpleTone,
-            uiTintOn = uiTintOn,
-            outlineOn = outlineOn,
-            outlineStrength = outlineStrength,
-            outlineFollowAccent = outlineFollowAccent,
-            panelOpacityPct = panelOpacityPct,
-            bgDim = bgDim,
-            snowEnabled = snowOn,
-            uiAnimations = uiAnim,
-            homeEffect = homeEffect,
-            snowAmount = snowAmount,
-            homeSkinPreview = homeSkinOn,
-            homeNametag = homeNametagOn,
-            desktopMode = desktopOn,
-            panelHome = panelOn,
-            uiScalePercent = uiScalePct,
-            homeSkinScalePercent = homeSkinScale
+            homeAmbientIntensity = ambientIntensity
         )
         SettingsManager.updateSettings(context, updated)
     }
@@ -374,12 +301,6 @@ fun SettingsScreen(
         listOf(
             Icons.Outlined.TouchApp to "Sentuh",
             Icons.Outlined.Keyboard to "Keyboard & controller"
-        )
-    }
-    val displayTabs = remember {
-        listOf(
-            Icons.Outlined.Palette to "Tema",
-            Icons.Outlined.Image to "Latar & efek"
         )
     }
     val rustTabs = remember {
@@ -525,7 +446,7 @@ fun SettingsScreen(
                 val activeTabs = if (searching) null else when (section) {
                     0 -> gameTabs
                     1 -> controlTabs
-                    2 -> displayTabs
+                    2 -> APPEARANCE_TABS
                     4 -> rustTabs
                     else -> null
                 }
@@ -1415,369 +1336,14 @@ fun SettingsScreen(
 
 
                         // ===================== TAMPILAN =====================
-
-                        SettingsPage("Tampilan › Tema", searching || (section == 2 && displayTab == 0)) {
-                            SettingsGroup("Tampilan Home") {
-                                SettingChoiceRow(
-                                    title = "Tampilan Home",
-                                    desc = "Default: tampilan bawaan. Desktop: seperti PC, ikon instance (klik 2x untuk main, klik kanan untuk menu) dan taskbar, cocok untuk mouse atau tablet. Panel: karakter skinmu di kiri dan ubin menu di kanan.",
-                                    options = listOf("default" to "Default", "desktop" to "Desktop", "panel" to "Panel"),
-                                    selected = if (desktopOn) "desktop" else if (panelOn) "panel" else "default",
-                                    onSelect = {
-                                        desktopOn = it == "desktop"
-                                        panelOn = it == "panel"
-                                        commitSettings()
-                                    }
-                                )
-                                if (panelOn && !desktopOn) {
-                                    SettingDivider()
-                                    SettingActionRow(
-                                        title = "Atur tata letak Panel",
-                                        desc = "Geser dan ubah ukuran karakter serta tombol di Home Panel. Bisa dikembalikan ke bawaan kapan saja.",
-                                        actionLabel = "Atur",
-                                        onClick = onEditPanelLayout
-                                    )
-                                }
-                            }
-
-                            SettingsGroup("Tema") {
-                                SettingFrame("Aksen warna", "Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri.") {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(vertical = 10.dp)
-                                    ) {
-                                        SettingRowText(
-                                            title = "Aksen warna",
-                                            desc = "Warna tombol dan penanda terpilih di seluruh launcher. Ketuk + untuk memilih warna sendiri."
-                                        )
-                                        Spacer(modifier = Modifier.height(12.dp))
-                                        AccentSwatchRow(
-                                            accents = AMBER_ACCENTS.filter { it.id in AMBER_QUICK_SOLID_IDS },
-                                            selectedId = accentId,
-                                            gradient = false,
-                                            onPick = { id ->
-                                                accentId = id
-                                                AmberUi.setAccent(id)
-                                                commitSettings()
-                                            }
-                                        )
-                                        Text(
-                                            text = "Gradient halus",
-                                            color = AmberUi.TextDim,
-                                            fontSize = 12.sp,
-                                            modifier = Modifier.padding(top = 4.dp, bottom = 10.dp)
-                                        )
-                                        AccentSwatchRow(
-                                            accents = AMBER_ACCENTS.filter { it.id in AMBER_QUICK_GRADIENT_IDS },
-                                            selectedId = accentId,
-                                            gradient = true,
-                                            onPick = { id ->
-                                                accentId = id
-                                                AmberUi.setAccent(id)
-                                                commitSettings()
-                                            }
-                                        )
-                                        Text(
-                                            text = amberAccentFromId(accentId).label,
-                                            color = AmberUi.TextDim,
-                                            fontSize = 12.sp,
-                                            modifier = Modifier.padding(top = 6.dp)
-                                        )
-                                    }
-                                }
-                                SettingDivider()
-                                SettingChoiceRow(
-                                    title = "Gaya tampilan",
-                                    desc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                                        "Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol."
-                                    } else {
-                                        "Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default."
-                                    },
-                                    options = AmberStyle.entries.map { it.id to it.label },
-                                    selected = AmberStyle.fromId(uiStyleId).id,
-                                    onSelect = {
-                                        uiStyleId = it
-                                        AmberUi.setStyle(it)
-                                        commitSettings()
-                                    }
-                                )
-                                SettingDivider()
-                                SettingFrame("Warna UI", "Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri.") {
-                                    Column(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(vertical = 10.dp)
-                                    ) {
-                                        SettingRowText(
-                                            title = "Warna UI",
-                                            desc = "Warna panel, tepi, dan kartu. Hitam adalah tampilan bawaan; ketuk + untuk memilih warna sendiri."
-                                        )
-                                        Spacer(modifier = Modifier.height(12.dp))
-                                        UiTintSwatchRow(
-                                            presets = UI_TINT_PRESETS,
-                                            tintOn = uiTintOn,
-                                            hue = simpleHue,
-                                            tone = simpleTone,
-                                            onBlack = {
-                                                uiTintOn = false
-                                                AmberUi.setTint(false, simpleHue, simpleTone)
-                                                commitSettings()
-                                            },
-                                            onPick = { h, t ->
-                                                uiTintOn = true
-                                                simpleHue = h
-                                                simpleTone = t
-                                                AmberUi.setTint(true, h, t)
-                                                commitSettings()
-                                            }
-                                        )
-                                        Text(
-                                            text = uiTintLabel(UI_TINT_PRESETS, uiTintOn, simpleHue, simpleTone),
-                                            color = AmberUi.TextDim,
-                                            fontSize = 12.sp,
-                                            modifier = Modifier.padding(top = 6.dp)
-                                        )
-                                    }
-                                }
-                                if (uiTintOn) {
-                                    SettingDivider()
-                                    SettingSliderRow(
-                                        title = "Kepekatan warna",
-                                        desc = "Geser ke kiri untuk abu-abu netral, ke kanan untuk warna yang lebih kuat.",
-                                        valueText = "$simpleTone%",
-                                        value = simpleTone.toFloat(),
-                                        valueRange = 0f..100f,
-                                        steps = 19,
-                                        onValueChange = { simpleTone = it.roundToInt().coerceIn(0, 100) },
-                                        onValueChangeFinished = {
-                                            AmberUi.setTint(uiTintOn, simpleHue, simpleTone)
-                                            commitSettings()
-                                        }
-                                    )
-                                }
-                            }
-
-                            SettingsGroup("Tepi dan panel") {
-                                SettingSwitchRow(
-                                    title = "Tepi panel",
-                                    desc = "Garis tipis di sekeliling panel, kartu, dan tombol. Matikan untuk tampilan yang lebih polos.",
-                                    checked = outlineOn,
-                                    onCheckedChange = {
-                                        outlineOn = it
-                                        AmberUi.setOutline(outlineOn, outlineStrength, outlineFollowAccent)
-                                        commitSettings()
-                                    }
-                                )
-                                if (outlineOn) {
-                                    SettingDivider()
-                                    SettingSliderRow(
-                                        title = "Kekuatan tepi",
-                                        desc = "Seberapa jelas garis tepi terlihat. 100% adalah bawaan.",
-                                        valueText = "$outlineStrength%",
-                                        value = outlineStrength.toFloat(),
-                                        valueRange = 30f..200f,
-                                        steps = 16,
-                                        onValueChange = { outlineStrength = it.roundToInt().coerceIn(30, 200) },
-                                        onValueChangeFinished = {
-                                            AmberUi.setOutline(outlineOn, outlineStrength, outlineFollowAccent)
-                                            commitSettings()
-                                        }
-                                    )
-                                    SettingDivider()
-                                    SettingSwitchRow(
-                                        title = "Tepi ikut warna aksen",
-                                        desc = "Garis tepi memakai warna aksen, bukan putih tipis.",
-                                        checked = outlineFollowAccent,
-                                        onCheckedChange = {
-                                            outlineFollowAccent = it
-                                            AmberUi.setOutline(outlineOn, outlineStrength, outlineFollowAccent)
-                                            commitSettings()
-                                        }
-                                    )
-                                }
-                                SettingDivider()
-                                SettingSliderRow(
-                                    title = "Kepekatan panel",
-                                    desc = "Seberapa pekat latar panel dan kartu. 100% adalah bawaan; turunkan agar wallpaper lebih terlihat.",
-                                    valueText = "$panelOpacityPct%",
-                                    value = panelOpacityPct.toFloat(),
-                                    valueRange = 60f..140f,
-                                    steps = 7,
-                                    onValueChange = { panelOpacityPct = it.roundToInt().coerceIn(60, 140) },
-                                    onValueChangeFinished = {
-                                        AmberUi.setPanelOpacity(panelOpacityPct)
-                                        commitSettings()
-                                    }
-                                )
-                            }
-
-                            SettingsGroup("Ukuran") {
-                                SettingSliderRow(
-                                    title = "Ukuran UI",
-                                    desc = "Perbesar atau perkecil seluruh tampilan launcher (menu, tombol, dan teks). Bawaan 100%. Di layar sempit batas atasnya turun sendiri supaya tombol tidak terpotong.",
-                                    valueText = "$uiScalePct%",
-                                    value = uiScalePct.toFloat(),
-                                    valueRange = 70f..130f,
-                                    steps = 11,
-                                    onValueChange = { uiScalePct = it.roundToInt().coerceIn(70, 130) },
-                                    onValueChangeFinished = { commitSettings() }
-                                )
-                            }
-                        }
-
-                        SettingsPage("Tampilan › Latar & efek", searching || (section == 2 && displayTab == 1)) {
-                            SettingsGroup("Latar") {
-                                SettingBackgroundRow(onChange = onChangeBackground)
-                                SettingDivider()
-                                SettingSliderRow(
-                                    title = "Redupkan latar",
-                                    desc = "Seberapa gelap latar di layar selain Home.",
-                                    valueText = "$bgDim%",
-                                    value = bgDim.toFloat(),
-                                    valueRange = 0f..100f,
-                                    steps = 19,
-                                    onValueChange = {
-                                        bgDim = it.roundToInt().coerceIn(0, 100)
-                                        commitSettings()
-                                    }
-                                )
-                                SettingDivider()
-                            SettingSwitchRow(
-                                title = "Gerakkan GIF dan video",
-                                desc = "Matikan untuk menampilkan gambar diam saja. Paling hemat baterai dan RAM.",
-                                checked = bgAnimate,
-                                onCheckedChange = {
-                                    bgAnimate = it
-                                    commitSettings()
-                                }
+                        if (searching || section == 2) {
+                            AppearanceSettings(
+                                tab = displayTab,
+                                searching = searching,
+                                onEditPanelLayout = onEditPanelLayout,
+                                onChangeBackground = onChangeBackground,
+                                onOpenTheme = { displayTab = 1 }
                             )
-                            SettingDivider()
-                            SettingSwitchRow(
-                                title = "Jeda saat Hemat Baterai",
-                                desc = "GIF dan video berhenti otomatis selama mode Hemat Baterai HP menyala.",
-                                checked = bgPauseOnPowerSave,
-                                onCheckedChange = {
-                                    bgPauseOnPowerSave = it
-                                    commitSettings()
-                                }
-                            )
-                            SettingDivider()
-                            SettingSwitchRow(
-                                title = "Suara video",
-                                desc = "Bawaan mati. Otomatis bisu bila aplikasi lain sedang memutar musik.",
-                                checked = bgSound,
-                                onCheckedChange = {
-                                    bgSound = it
-                                    commitSettings()
-                                }
-                            )
-                            if (bgSound) {
-                                SettingDivider()
-                                SettingSliderRow(
-                                    title = "Volume video",
-                                    valueText = "$bgVolume%",
-                                    value = bgVolume.toFloat(),
-                                    valueRange = 0f..100f,
-                                    steps = 19,
-                                    onValueChange = {
-                                        bgVolume = it.roundToInt().coerceIn(0, 100)
-                                        commitSettings()
-                                    }
-                                )
-                            }
-                            }
-
-                            SettingsGroup("Efek") {
-                                SettingSwitchRow(
-                                    title = "Pratinjau skin di Home",
-                                    desc = "Figur skin diam di kanan Home. Geser kiri-kanan untuk memutarnya. Matikan bila HP terasa berat.",
-                                    checked = homeSkinOn,
-                                    onCheckedChange = {
-                                        homeSkinOn = it
-                                        commitSettings()
-                                    }
-                                )
-                                if (homeSkinOn) {
-                                    SettingDivider()
-                                    SettingSwitchRow(
-                                        title = "Nama pemain di atas skin",
-                                        desc = "Label nama akun aktif di atas kepala karakter di Home, seperti di dalam game. Bawaan nyala.",
-                                        checked = homeNametagOn,
-                                        onCheckedChange = {
-                                            homeNametagOn = it
-                                            commitSettings()
-                                        }
-                                    )
-                                    SettingDivider()
-                                    SettingSliderRow(
-                                        title = "Ukuran skin di Home",
-                                        desc = "Besar figur skin di Home saja, terpisah dari Ukuran UI. Bawaan 100%.",
-                                        valueText = "$homeSkinScale%",
-                                        value = homeSkinScale.toFloat(),
-                                        valueRange = 50f..130f,
-                                        steps = 15,
-                                        onValueChange = { homeSkinScale = it.roundToInt().coerceIn(50, 130) },
-                                        onValueChangeFinished = { commitSettings() }
-                                    )
-                                }
-                                SettingDivider()
-                                SettingSwitchRow(
-                                    title = "Efek di beranda",
-                                    desc = "Partikel yang turun atau melayang di Beranda dan layar lain: salju, sakura, daun, hujan, dan lainnya. Bawaan mati.",
-                                    checked = snowOn,
-                                    onCheckedChange = {
-                                        snowOn = it
-                                        commitSettings()
-                                    }
-                                )
-                                SettingDivider()
-                                SettingSwitchRow(
-                                    title = "Animasi antarmuka",
-                                    desc = "Gerak halus saat pindah layar, membuka dialog, dan menekan tombol. Matiin kalo kamu merasa lag atau patah-patah.",
-                                    checked = uiAnim,
-                                    onCheckedChange = {
-                                        uiAnim = it
-                                        commitSettings()
-                                    }
-                                )
-                                if (snowOn) {
-                                    SettingDivider()
-                                    SettingChoiceRow(
-                                        title = "Jenis efek",
-                                        desc = "Pilih yang cocok dengan wallpaper-mu. Sakura dan daun cocok untuk pemandangan, kunang-kunang dan kilau bintang untuk wallpaper gelap, hujan dan gelembung untuk suasana sejuk.",
-                                        options = HomeEffectChoices,
-                                        selected = homeEffect,
-                                        onSelect = {
-                                            homeEffect = it
-                                            commitSettings()
-                                        }
-                                    )
-                                    if (homeEffect == HOME_EFFECT_SNOW) {
-                                        // Tanpa tombol saklar baru: hiasan Natal ikut efek Salju. Tombol "Putar ulang" hanya untuk
-                                        // melihat lagi sambutan Natal (suara + animasi tema baru).
-                                        SettingDivider()
-                                        SettingActionRow(
-                                            title = "Hiasan Natal",
-                                            desc = "Di bulan Desember, efek Salju dilengkapi salju yang menumpuk di tepi UI, pohon Natal mini, dan rangkaian lampu berkelip.",
-                                            actionLabel = "Putar ulang",
-                                            onClick = { ChristmasWelcomeState.replay() }
-                                        )
-                                    }
-                                    SettingDivider()
-                                    SettingSliderRow(
-                                        title = "Jumlah efek",
-                                        valueText = "$snowAmount%",
-                                        value = snowAmount.toFloat(),
-                                        valueRange = 10f..100f,
-                                        steps = 8,
-                                        onValueChange = {
-                                            snowAmount = it.roundToInt().coerceIn(10, 100)
-                                            commitSettings()
-                                        }
-                                    )
-                                }
-                            }
                         }
 
                         // ===================== TENTANG =====================
@@ -1922,32 +1488,8 @@ fun SettingsScreen(
                         recordMic = reset.recordMic
                         recordWithControls = reset.recordWithControls
                         recordThermalGuard = reset.recordThermalGuard
-                        bgAnimate = reset.homeBgAnimate
-                        bgPauseOnPowerSave = reset.homeBgPauseOnPowerSave
-                        bgSound = reset.homeBgSound
-                        bgVolume = reset.homeBgVolume
                         ambientOn = reset.homeAmbientEnabled
                         ambientIntensity = reset.homeAmbientIntensity
-                        accentId = reset.accentColor
-                        uiStyleId = reset.uiStyle
-                        simpleHue = reset.simpleHue
-                        simpleTone = reset.simpleTone
-                        uiTintOn = reset.uiTintOn
-                        outlineOn = reset.outlineOn
-                        outlineStrength = reset.outlineStrength
-                        outlineFollowAccent = reset.outlineFollowAccent
-                        panelOpacityPct = reset.panelOpacityPct
-                        bgDim = reset.bgDim
-                        snowOn = reset.snowEnabled
-                        uiAnim = reset.uiAnimations
-                        homeEffect = normalizeHomeEffect(reset.homeEffect)
-                        snowAmount = reset.snowAmount
-                        homeSkinOn = reset.homeSkinPreview
-                        homeNametagOn = reset.homeNametag
-                        desktopOn = reset.desktopMode
-                        panelOn = reset.panelHome
-                        uiScalePct = reset.uiScalePercent
-                        homeSkinScale = reset.homeSkinScalePercent
                         AmberUi.applySettings(reset)
                         Toast.makeText(context, "Pengaturan di-reset ke default!", Toast.LENGTH_SHORT).show()
                                     }
@@ -2134,92 +1676,11 @@ private fun SettingsGroup(label: String, content: @Composable ColumnScope.() -> 
  * di mana pengaturan itu berada. Di luar pencarian tidak ada yang dibaca, jadi tidak ada beban tambahan.
  */
 @Composable
-private fun SettingsPage(path: String, show: Boolean, content: @Composable () -> Unit) {
+internal fun SettingsPage(path: String, show: Boolean, content: @Composable () -> Unit) {
     if (!show) return
     if (LocalSettingsFilter.current != null) {
         CompositionLocalProvider(LocalSettingsPath provides path, content = content)
     } else {
         content()
-    }
-}
-
-/** Baris latar: pratinjau kecil latar saat ini, keterangan, dan tombol Ganti latar. */
-@Composable
-private fun SettingBackgroundRow(onChange: () -> Unit) {
-    val context = LocalContext.current
-    val thumbState = produceState<ImageBitmap?>(initialValue = null) {
-        value = withContext(Dispatchers.IO) {
-            runCatching {
-                val video = HomeVideo.file(context)
-                val still = File(context.filesDir, "home_bg")
-                val bmp: Bitmap? = if (video.exists() && video.length() > 0) {
-                    val retriever = MediaMetadataRetriever()
-                    try {
-                        retriever.setDataSource(video.absolutePath)
-                        retriever.getFrameAtTime(0)
-                    } finally {
-                        retriever.release()
-                    }
-                } else if (still.exists() && still.length() > 0) {
-                    BitmapFactory.decodeFile(still.absolutePath, BitmapFactory.Options().apply { inSampleSize = 4 })
-                } else null
-                bmp?.asImageBitmap()
-            }.getOrNull()
-        }
-    }
-    val thumb = thumbState.value
-    val shape = RoundedCornerShape(14.dp)
-    SettingFrame("Latar", "Foto, GIF, atau video") {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .width(132.dp)
-                    .height(80.dp)
-                    .clip(shape)
-                    .border(1.dp, AmberUi.OutlineStrong, shape)
-            ) {
-                if (thumb != null) {
-                    Image(
-                        bitmap = thumb,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                } else {
-                    Image(
-                        painter = painterResource(id = com.israadev.nuxlauncher.R.drawable.mc_hero_bg),
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
-            }
-            Spacer(modifier = Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "Latar",
-                    color = AmberUi.Text,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp
-                )
-                Text(
-                    text = "Foto, GIF, atau video",
-                    color = AmberUi.TextDim,
-                    fontSize = 13.sp
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                AmberPillButton(
-                    text = "Ganti latar",
-                    icon = Icons.Outlined.Image,
-                    filled = false,
-                    onClick = onChange
-                )
-            }
-        }
     }
 }

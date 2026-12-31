@@ -1,0 +1,33 @@
+# judul: Menu Tampilan disusun ulang, dengan pratinjau bergambar
+[id]
++ Gaya Home kini dipilih lewat gambar pratinjau (Default, Desktop, Panel) di atas wallpaper-mu.
+~ Pengaturan > Tampilan punya tiga tab: Home (gaya dan karakter), Tema (ukuran, gaya, warna), Latar & efek.
++ Pratinjau langsung untuk warna, gaya panel, dan wallpaper; jenis efek dipilih lewat ikon.
+[en]
++ Home style is now picked from picture previews (Default, Desktop, Panel) on your own wallpaper.
+~ Settings > Display has three tabs: Home (style and character), Theme (size, style, colors), Background & effects.
++ Live previews for colors, panel style and wallpaper; effect types are picked by icon.
+[es]
++ El estilo de inicio se elige con vistas previas (Default, Desktop, Panel) sobre tu fondo.
+~ Ajustes > Pantalla tiene tres pestañas: Home (estilo y personaje), Tema (tamaño, estilo, colores) y Fondo y efectos.
++ Vistas previas en vivo de colores, paneles y fondo; los efectos se eligen con iconos.
+[fil]
++ Pinipili na ang istilo ng Home gamit ang mga preview (Default, Desktop, Panel) sa sarili mong wallpaper.
+~ Tatlo ang tab sa Settings > Display: Home (istilo at karakter), Tema (laki, istilo, kulay), Background at effect.
++ Live preview para sa kulay, istilo ng panel, at wallpaper; icon ang pagpili ng effect.
+[pt]
++ O estilo da tela inicial agora é escolhido por prévias (Default, Desktop, Panel) sobre o seu papel de parede.
+~ Configurações > Tela tem três abas: Home (estilo e personagem), Tema (tamanho, estilo, cores) e Fundo e efeitos.
++ Prévias ao vivo de cores, painéis e papel de parede; os efeitos são escolhidos por ícones.
+[th]
++ เลือกสไตล์หน้าหลักจากภาพตัวอย่าง (Default, Desktop, Panel) บนวอลเปเปอร์ของคุณ
+~ การตั้งค่า > การแสดงผล มีสามแท็บ: Home (สไตล์และตัวละคร), ธีม (ขนาด สไตล์ สี), พื้นหลังและเอฟเฟกต์
++ ตัวอย่างสดของสี สไตล์แผง และวอลเปเปอร์ เลือกชนิดเอฟเฟกต์ด้วยไอคอน
+[vi]
++ Chọn kiểu màn hình chính bằng hình xem trước (Default, Desktop, Panel) trên hình nền của bạn.
+~ Cài đặt > Hiển thị có ba thẻ: Home (kiểu và nhân vật), Chủ đề (kích thước, kiểu, màu), Hình nền và hiệu ứng.
++ Xem trước trực tiếp màu, kiểu bảng và hình nền; chọn hiệu ứng bằng biểu tượng.
+[zh]
++ 主页风格现在通过在你的壁纸上显示的预览图（Default、Desktop、Panel）来选择。
+~ 设置 > 显示分为三个标签：Home（风格与角色）、主题（大小、风格、颜色）、背景与特效。
++ 颜色、面板风格和壁纸可实时预览；特效类型用图标选择。

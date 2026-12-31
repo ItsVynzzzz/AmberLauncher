@@ -64,7 +64,31 @@ object LwjglManager {
             }
         } catch (_: Exception) {}
         prepareLaunchWrapper(context)
+        prepareProfiler(context)
         return patcher
+    }
+
+    /** Agent pencatat profil thread render (lihat third_party/amber-profiler). Disalin ulang bila isinya berubah. */
+    private fun prepareProfiler(context: Context) {
+        val target = File(context.filesDir, "components/launcher/AmberProfiler.jar")
+        try {
+            val bytes = context.assets.open("components/launcher/AmberProfiler.jar").use { it.readBytes() }
+            if (!target.exists() || !target.readBytes().contentEquals(bytes)) target.writeBytes(bytes)
+        } catch (_: Exception) {}
+    }
+
+    /** True bila isi [installed] sama dengan berkas aset [asset]; aset yang tidak terbaca dianggap cocok. */
+    private fun installedMatchesAsset(context: Context, asset: String, installed: File): Boolean {
+        val expected = try {
+            context.assets.open(asset).bufferedReader().use { it.readText().trim() }
+        } catch (_: Exception) {
+            return true
+        }
+        return try {
+            installed.readText().trim() == expected
+        } catch (_: Exception) {
+            false
+        }
     }
 
     fun prepareLaunchWrapper(context: Context): File? {
@@ -114,10 +138,13 @@ object LwjglManager {
         val marker = File(targetDir, ".extracted")
         // Penanda saja tidak cukup: bila ekstraksi sebelumnya tidak lengkap (atau versi lama aplikasi
         // belum membawa jembatan lwjglx), berkas inti dicek dulu dan ekstraksi diulang bila ada yang hilang.
+        // Berkas "version" berisi sidik jar bawaan: bila aplikasi membawa jar baru (mis. tambalan GLFW),
+        // salinan lama di HP disalin ulang.
         val extractionComplete = marker.exists() &&
             File(targetDir, "lwjgl.jar").exists() &&
             File(targetDir, "lwjgl-lwjglx.jar").exists() &&
-            File(nativesDir, "liblwjgl.so").exists()
+            File(nativesDir, "liblwjgl.so").exists() &&
+            installedMatchesAsset(context, "app_runtime/lwjgl/$lwjglVersion/version", File(targetDir, "version"))
         if (extractionComplete) {
             ensureSharedNatives(context, nativesDir)
             ensureSpirvCross(context, nativesDir)

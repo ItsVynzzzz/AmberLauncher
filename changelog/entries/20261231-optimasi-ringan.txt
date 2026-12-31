@@ -1,0 +1,11 @@
+# judul: Menu tidak lagi memaksa prosesor 100%, ditambah mod optimasi otomatis
+[id]
+! Menu, layar muat, dan batas FPS tidak lagi membuat prosesor bekerja 100%, jadi HP tidak cepat panas.
++ Mod optimasi otomatis untuk Fabric, Quilt, NeoForge, dan Forge: Sodium, Lithium, FerriteCore, ImmediatelyFast, Entity Culling. Saklarnya di Pengaturan > Game > Performa.
+~ Mode Performa: jeda pembersihan memori lebih pendek karena memakai semua inti.
+~ Log game mencatat fungsi terberat, CPU per thread, dan frekuensi prosesor untuk mencari penyebab lag.
+[en]
+! Menus, loading screens and FPS limits no longer keep the processor at 100%, so the phone heats up less.
++ Automatic optimization mods for Fabric, Quilt, NeoForge and Forge: Sodium, Lithium, FerriteCore, ImmediatelyFast, Entity Culling. Switch is in Settings > Game > Performance.
+~ Performance mode: shorter memory cleanup pauses because it now uses all cores.
+~ The game log records the heaviest functions, per-thread CPU and processor frequency to track down lag.

@@ -6,7 +6,8 @@
 # JVM: flag GC dan JIT (lihat DeviceProfile.kt)
 nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:MetaspaceSize=([^"]+)";;256m;;Tanpa ini Serial membekukan game ±1 detik tiap kali metaspace tumbuh ("Full (Metadata GC Threshold)" di log G80)
 nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:SweeperThreshold=([^"]+)";;50;;Bawaan JDK 21 (15%) memicu GC penuh 1 sampai 3 detik tiap beberapa MB kode JIT baru ("Full (CodeCache GC Threshold)" di log A3X)
-nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:NewRatio=(\d+)";;3;;Ukuran generasi muda mode Performa (Serial): jeda GC ringan dan jarang
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:NewRatio=(\d+)";;3;;Ukuran generasi muda mode Performa (Parallel): jeda GC ringan dan jarang
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;"-XX:\+Use(\w+)GC";;Parallel;;Mode Performa memakai GC Parallel; Serial (satu inti) menjeda 267-913 ms di log HP uji
 nilai;;app/src/main/java/com/israadev/nuxlauncher/core/device/DeviceProfile.kt;;G1_MAX_YOUNG_PERCENT = (\d+);;30;;Batas generasi muda G1 pada mode Auto
 terlarang;;app/src/main/java/;;"-XX:ReservedCodeCacheSize;;;;Code cache dikecilkan (48 MB) membuat GC penuh 1 sampai 3 detik terpicu tiap ±7 MB kode baru (log A3X: 8,7 dtk dari 30 dtk habis untuk GC)
 #
@@ -39,3 +40,8 @@ nilai;;app/src/main/java/com/israadev/nuxlauncher/GameActivity.kt;;(val thermal 
 #
 # Uji mesin murni: saklar pembanding FPS dengan dan tanpa sistem tambahan Amber. Harus mati bawaan.
 nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val bareEngineTest: Boolean = (\w+);;false;;Bila menyala bawaan, semua pemain kehilangan Discord, HUD FPS, dan pemantau kinerja tanpa sadar
+#
+# Paket mod optimasi (core/mods/OptimizationPack.kt) dan jeda pembatas FPS (tambalan GLFW).
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/models/LauncherSettings.kt;;val optimizationMods: Boolean = (\w+);;true;;Paket mod optimasi menyala bawaan
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/launch/GameLauncher.kt;;(OptimizationPackLauncher\.prepare\(context, instance, gameDir\));;OptimizationPackLauncher.prepare(context, instance, gameDir);;Tanpa baris ini paket mod optimasi tidak pernah dipasang
+nilai;;app/src/main/java/com/israadev/nuxlauncher/core/launch/LwjglManager.kt;;(installedMatchesAsset\(context, "app_runtime/lwjgl/);;installedMatchesAsset(context, "app_runtime/lwjgl/;;Tanpa cek ini HP lama tetap memakai jar GLFW tanpa jeda (CPU 100% di menu)

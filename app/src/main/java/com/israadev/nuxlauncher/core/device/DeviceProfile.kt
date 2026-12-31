@@ -38,7 +38,7 @@ object DeviceProfiles {
      * Flag JIT dan metaspace untuk Java 21, dipasang di mode Auto dan Performa. Terbukti dari log sesi:
      * di JDK 21 tiap kali kode hasil JIT baru mencapai SweeperThreshold (bawaan 15% dari code cache) JVM memicu GC
      * ("CodeCache GC Threshold"), dan tiap kali metaspace melewati MetaspaceSize (bawaan 21 MB) memicu GC
-     * ("Metadata GC Threshold"). Di GC Serial keduanya menjadi GC PENUH yang membekukan game 1 sampai 3 detik; game
+     * ("Metadata GC Threshold"). Di GC Serial dan Parallel keduanya menjadi GC PENUH yang membekukan game 1 sampai 3 detik; game
      * ber-mod memuat banyak kelas dan kode, jadi ini berulang puluhan kali di awal sesi. Di log Oppo A3X dengan code
      * cache 48 MB (dikecilkan ke sana oleh mode Performa lama), 10 GC penuh dalam 30 detik memakan 8,7 detik.
      *
@@ -97,7 +97,7 @@ object DeviceProfiles {
 
     /**
      * Flag GC JVM, sama di semua HP (RAM kecil maupun besar). Mode "auto" (tampil sebagai Auto): batas
-     * generasi muda G1 (kosong di Java 8). Mode "serial" (tampil sebagai Performa): GC Serial, boleh juga di
+     * generasi muda G1 (kosong di Java 8). Mode "serial" (tampil sebagai Performa): GC Parallel, boleh juga di
      * Java 8. Mode "default" (tampil sebagai Default): tanpa flag GC dari launcher. Selalu kosong bila
      * pengguna sudah memilih GC sendiri lewat argumen JVM kustom (dua GC sekaligus membuat JVM gagal start).
      */
@@ -105,7 +105,7 @@ object DeviceProfiles {
         if (userSelectsCollector(userArgs)) return emptyList()
         return when (normalizeGeneralGcMode(gcMode)) {
             GC_DEFAULT -> emptyList()
-            GC_SERIAL -> serialFlags()
+            GC_SERIAL -> performanceFlags()
             else -> {
                 if (isJava8) return emptyList()
                 listOf(
@@ -117,11 +117,12 @@ object DeviceProfiles {
         }
     }
 
-    private fun serialFlags(): List<String> = listOf(
+    private fun performanceFlags(): List<String> = listOf(
         // Jaring pengaman: flag yang tidak dikenal runtime Java ini diabaikan, tidak membuat game gagal start.
         "-XX:+IgnoreUnrecognizedVMOptions",
-        // Tanpa thread GC latar dan tanpa barrier G1: paling hemat CPU di prosesor lemah.
-        "-XX:+UseSerialGC",
+        // Sama seperti Serial (tanpa thread GC latar dan tanpa barrier G1, paling hemat CPU saat bermain), tetapi
+        // saat membersihkan memori dipakai semua inti. Serial memakai satu inti: di log HP uji jedanya 267-913 ms.
+        "-XX:+UseParallelGC",
         // Generasi muda 25% dari heap: jeda GC pendek dan memori terbatas.
         "-XX:NewRatio=3"
     )

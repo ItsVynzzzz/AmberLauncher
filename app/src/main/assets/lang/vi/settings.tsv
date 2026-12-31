@@ -89,7 +89,7 @@ Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat 
 # Mode Hemat, kunci layar 60 Hz umum, dan GC untuk HP RAM kecil
 Optimasi performa	T\u1ed1i \u01b0u hi\u1ec7u n\u0103ng
 RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	\u0110i\u1ec7n tho\u1ea1i n\u00e0y c\u00f3 {0} MB RAM. Ch\u1ec9nh c\u00e1ch b\u1ed9 d\u1ecdn b\u1ed9 nh\u1edb c\u1ee7a Java ho\u1ea1t \u0111\u1ed9ng \u0111\u1ec3 game m\u01b0\u1ee3t h\u01a1n.
-Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Hi\u1ec7u n\u0103ng: nh\u1eb9 nh\u1ea5t cho b\u1ed9 x\u1eed l\u00fd. Ph\u00f9 h\u1ee3p khi game hay b\u1ecb gi\u1eadt; c\u00e1c qu\u00e3ng d\u1eebng d\u1ecdn b\u1ed9 nh\u1edb c\u00f3 th\u1ec3 d\u00e0i h\u01a1n m\u1ed9t ch\u00fat.
+Performa: paling ringan untuk prosesor saat bermain. Pembersihan memori memakai semua inti supaya jedanya pendek.	Hiệu năng: nhẹ nhất cho bộ xử lý khi chơi. Việc dọn bộ nhớ dùng tất cả nhân nên khựng ngắn hơn.
 Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	M\u1eb7c \u0111\u1ecbnh: kh\u00f4ng c\u00f3 tinh ch\u1ec9nh t\u1eeb launcher; Java d\u00f9ng thi\u1ebft l\u1eadp m\u1eb7c \u0111\u1ecbnh c\u1ee7a n\u00f3.
 Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	T\u1ef1 \u0111\u1ed9ng: launcher ch\u1ecdn thi\u1ebft l\u1eadp c\u00e2n b\u1eb1ng cho \u0111i\u1ec7n tho\u1ea1i n\u00e0y. H\u00e3y th\u1eed m\u1ee5c n\u00e0y tr\u01b0\u1edbc.
 Auto	T\u1ef1 \u0111\u1ed9ng

@@ -87,7 +87,7 @@ Dukungan TouchController	รองรับ TouchController
 Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	ทดลอง หากติดตั้งและเชื่อมต่อ Mod TouchController แล้ว การสัมผัสขณะเล่นจะถูกส่งต่อไปยัง Mod ด้วย ปุ่มและเมาส์เสมือนของตัวเปิดเกมยังคงทำงาน จึงใช้ได้พร้อมกันทั้งสองอย่าง
 Optimasi performa	ปรับแต่งประสิทธิภาพ
 RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	โทรศัพท์เครื่องนี้มี RAM {0} MB ปรับวิธีทำงานของตัวล้างหน่วยความจำ Java เพื่อให้เกมลื่นขึ้น
-Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	ประสิทธิภาพ: เบาที่สุดสำหรับโปรเซสเซอร์ เหมาะเมื่อเกมสะดุดบ่อย การหยุดล้างหน่วยความจำอาจนานขึ้นเล็กน้อย
+Performa: paling ringan untuk prosesor saat bermain. Pembersihan memori memakai semua inti supaya jedanya pendek.	ประสิทธิภาพ: เบาที่สุดต่อโปรเซสเซอร์ขณะเล่น การล้างหน่วยความจำใช้ทุกคอร์ จึงหยุดชั่วครู่สั้นลง
 Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	ค่าเริ่มต้น: ไม่มีการปรับแต่งจากตัวเปิดเกม Java ใช้ค่าเริ่มต้นของตัวเอง
 Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	อัตโนมัติ: ตัวเปิดเกมเลือกการตั้งค่าที่สมดุลสำหรับโทรศัพท์เครื่องนี้ ลองตัวเลือกนี้ก่อน
 Auto	อัตโนมัติ

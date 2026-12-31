@@ -90,7 +90,7 @@ Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat 
 # Mode Hemat, kunci layar 60 Hz umum, dan GC untuk HP RAM kecil
 Optimasi performa	Otimiza\u00e7\u00e3o de desempenho
 RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	Este celular tem {0} MB de RAM. Ajuste como o limpador de mem\u00f3ria do Java funciona para o jogo rodar mais fluido.
-Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Desempenho: o mais leve para o processador. Bom se o jogo trava com frequ\u00eancia; as pausas de limpeza de mem\u00f3ria podem ser um pouco maiores.
+Performa: paling ringan untuk prosesor saat bermain. Pembersihan memori memakai semua inti supaya jedanya pendek.	Desempenho: o mais leve para o processador durante o jogo. A limpeza de memória usa todos os núcleos para que as pausas sejam curtas.
 Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	Padr\u00e3o: sem ajustes do launcher; o Java usa suas configura\u00e7\u00f5es padr\u00e3o.
 Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	Autom\u00e1tico: o launcher escolhe ajustes equilibrados para este celular. Experimente este primeiro.
 Auto	Autom\u00e1tico

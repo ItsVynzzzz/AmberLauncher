@@ -78,7 +78,7 @@ fun DeviceProfileCard() {
                 title = "Mode optimasi",
                 desc = when (gcMode) {
                     DeviceProfiles.GC_SERIAL ->
-                        "Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang."
+                        "Performa: paling ringan untuk prosesor saat bermain. Pembersihan memori memakai semua inti supaya jedanya pendek."
                     DeviceProfiles.GC_DEFAULT ->
                         "Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya."
                     else ->
@@ -92,6 +92,15 @@ fun DeviceProfileCard() {
                 selected = gcMode,
                 onSelect = { modeId ->
                     SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(generalGcMode = modeId))
+                }
+            )
+            SettingDivider()
+            SettingSwitchRow(
+                title = "Mod optimasi otomatis",
+                desc = "Memasang Sodium, Lithium, FerriteCore, ImmediatelyFast, dan Entity Culling dari Modrinth ke instance Fabric, Quilt, NeoForge, atau Forge saat game dibuka. Entity di balik tembok tidak digambar (nama pemain tetap terlihat). Mod yang sudah ada atau kamu matikan tidak disentuh; mematikan saklar ini menghapus mod yang dipasangnya.",
+                checked = settings.optimizationMods,
+                onCheckedChange = { on ->
+                    SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(optimizationMods = on))
                 }
             )
             SettingDivider()

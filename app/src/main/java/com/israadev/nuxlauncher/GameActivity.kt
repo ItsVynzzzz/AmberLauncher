@@ -124,6 +124,7 @@ import com.israadev.nuxlauncher.ui.components.NuxButton
 import com.israadev.nuxlauncher.ui.components.NuxCard
 import com.israadev.nuxlauncher.core.device.DeviceProfiles
 import com.israadev.nuxlauncher.core.device.PhysicalMouseChecker
+import com.israadev.nuxlauncher.core.mods.OptimizationPack
 import com.israadev.nuxlauncher.core.perf.GamePerfMonitor
 import com.israadev.nuxlauncher.core.runtime.JnaNatives
 import com.israadev.nuxlauncher.ui.control.GameControlsLayer
@@ -162,6 +163,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         const val EXTRA_USERNAME = "extra_username"
         const val EXTRA_UUID = "extra_uuid"
         const val EXTRA_GAME_DIR = "extra_game_dir"
+        const val EXTRA_OPTIMIZATION_NOTES = "extra_optimization_notes"
         const val EXTRA_ASSETS_DIR = "extra_assets_dir"
         const val EXTRA_ASSET_INDEX = "extra_asset_index"
         const val EXTRA_MAIN_CLASS = "extra_main_class"
@@ -222,6 +224,8 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
     @Volatile private var touchBridge: TouchControllerBridge? = null
 
     private var isManualExit = false
+    /** True setelah game sampai ke menu: paket mod optimasi (bila ada) terbukti bisa dipakai. */
+    @Volatile private var optimizationVerified = false
     private var sessionStartTime = System.currentTimeMillis()
     private var gameLogArchived = false
 
@@ -335,6 +339,12 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
         // Cek apakah game keluar bersih secara normal atas instruksi user (klik quit game / pause exit)
         val isNormalExit = isManualExit || (exitCode == 0 && !isSignal)
+        // Gagal sebelum sampai ke menu: peluncuran berikutnya melepas mod paket optimasi.
+        if (isNormalExit) {
+            OptimizationPack.markLaunchSucceeded(File(gameDirPath))
+        } else if (!optimizationVerified) {
+            OptimizationPack.markLaunchFailed(File(gameDirPath))
+        }
 
         if (!isNormalExit) {
             // Ini adalah CRASH (JVM Exit code != 0, fatal signal, OOM, atau exception)
@@ -912,6 +922,14 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         } catch (_: Throwable) {}
 
         LoggerBridge.setListener { text ->
+            // Tetap dicek saat uji mesin murni: tanpa ini paket optimasi dianggap selalu gagal.
+            if (text != null && !optimizationVerified &&
+                (text.contains("Sound engine started") || text.contains("OpenAL initialized"))
+            ) {
+                optimizationVerified = true
+                val dir = File(gameDirPath)
+                Thread { OptimizationPack.markLaunchSucceeded(dir) }.start()
+            }
             // Uji mesin murni: baris log tetap dibaca (supaya pipa keluaran game tidak penuh) tetapi tidak diproses.
             if (text != null && !bareEngine) {
                 // Discord: baca server dari log (langsung kembali bila fitur mati atau build tanpa SDK)
@@ -2004,6 +2022,12 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                     LoggerBridge.append("▷ Enabled MioLibPatcher bytecode agent")
                 }
 
+                // Profil thread render: hanya mencatat ke log fungsi mana yang makan waktu frame (tiap 30 detik).
+                val profilerJar = File(filesDir, "components/launcher/AmberProfiler.jar")
+                if (!bareEngine && profilerJar.exists()) {
+                    jvmArgs.add("-javaagent:${profilerJar.absolutePath}")
+                }
+
                 // Enable authlib-injector if using Ely.by or custom auth server
                 if (!authlibInjectorPath.isNullOrBlank() && !authlibUrl.isNullOrBlank()) {
                     val authlibJar = File(authlibInjectorPath!!)
@@ -2105,6 +2129,10 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                 if (bareEngine) {
                     LoggerBridge.append("▷ [Uji] Mesin murni: pemantau kinerja, Discord, penyesuaian suhu, salinan log, dan HUD FPS dimatikan")
                 }
+                intent.getStringArrayListExtra(EXTRA_OPTIMIZATION_NOTES)?.forEach {
+                    LoggerBridge.append("▷ [Optimasi] $it")
+                }
+                OptimizationPack.markLaunchStarted(gameDir)
                 val exitCode = try {
                     VMLauncher.launchJVM(jvmArgs.toTypedArray())
                 } finally {

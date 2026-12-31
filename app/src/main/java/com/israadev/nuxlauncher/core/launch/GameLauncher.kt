@@ -446,6 +446,8 @@ object GameLauncher {
             }
         }
 
+        // Sebelum daftar mod dibaca, supaya mod paket optimasi ikut tercatat di laporan.
+        val optimizationNotes = com.israadev.nuxlauncher.core.mods.OptimizationPackLauncher.prepare(context, instance, gameDir)
         val installedMods = com.israadev.nuxlauncher.core.crash.CrashManager.getInstalledMods(gameDir.absolutePath)
 
         if (missingLibs.isNotEmpty()) {
@@ -485,6 +487,7 @@ object GameLauncher {
                 putExtra(GameActivity.EXTRA_AUTHLIB_URL, authlibUrl)
             }
             putExtra(GameActivity.EXTRA_GAME_DIR, gameDir.absolutePath)
+            putStringArrayListExtra(GameActivity.EXTRA_OPTIMIZATION_NOTES, optimizationNotes)
             putExtra(GameActivity.EXTRA_ASSETS_DIR, assetsDir.absolutePath)
             putExtra(GameActivity.EXTRA_ASSET_INDEX, assetIndexId)
             putExtra(GameActivity.EXTRA_MAIN_CLASS, mainClass)

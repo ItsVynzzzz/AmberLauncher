@@ -87,7 +87,7 @@ Dukungan TouchController	TouchController 支持
 Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat bermain juga diteruskan ke mod. Tombol dan mouse virtual launcher tetap aktif, jadi keduanya bisa dipakai bersamaan.	实验性功能。如果已安装并连接 TouchController 模组，游玩时的触摸操作也会传递给该模组。启动器的屏幕按键和虚拟鼠标仍保持启用，因此两者可以同时使用。
 Optimasi performa	性能优化
 RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	此手机的内存为 {0} MB。可调整 Java 内存清理器的工作方式，让游戏更流畅。
-Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	性能：对处理器最轻量。游戏经常卡顿时很适合；内存清理的停顿可能略长一些。
+Performa: paling ringan untuk prosesor saat bermain. Pembersihan memori memakai semua inti supaya jedanya pendek.	性能：游戏时对处理器负担最小。内存清理使用所有核心，停顿更短。
 Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	默认：启动器不做任何调整，Java 使用自己的默认设置。
 Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	自动：启动器会为此手机选择均衡的设置。建议先试这个。
 Auto	自动

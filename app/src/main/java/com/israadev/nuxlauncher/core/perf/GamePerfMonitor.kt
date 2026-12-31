@@ -45,7 +45,8 @@ private const val LOG_PREFIX = "\u25B7 [Kinerja] "
  *
  * Satu baris laporan berisi: pemakaian CPU thread render, berapa lama thread itu menunggu giliran
  * CPU (tanda CPU berebut dengan thread lain), pemakaian CPU seluruh proses, ringkasan jeda GC dari
- * log GC JVM, RAM proses, dan suhu HP (Android 10 ke atas; HP yang terlalu panas menurunkan
+ * log GC JVM, RAM proses, inti dan frekuensi prosesor tempat thread render berjalan, thread paling
+ * boros CPU, dan suhu HP (Android 10 ke atas; HP yang terlalu panas menurunkan
  * kecepatan prosesornya sendiri). Untuk jeda GC terlama, laporan juga menyebut penyebabnya (mis. "Full
  * (System.gc())" atau "Young (Normal) (G1 Evacuation Pause)") dan berapa jeda yang 100 ms ke atas. Dengan
  * angka ini penyebab FPS tidak stabil bisa dibaca dari log hasil uji di HP, bukan ditebak.
@@ -118,6 +119,34 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
         }
     }
 
+    /** Inti yang dipakai thread render dan frekuensinya, dicuplik selama satu jendela laporan. */
+    private class CoreStats {
+        val cores = java.util.TreeSet<Int>()
+        var curKhz = 0L
+        var maxKhz = 0L
+        var count = 0
+
+        fun sample(tid: Int) {
+            val cpu = readProcessor(File("/proc/self/task/$tid/stat"))
+            if (cpu < 0) return
+            val dir = "/sys/devices/system/cpu/cpu$cpu/cpufreq"
+            val cur = firstLine(File("$dir/scaling_cur_freq"))?.trim()?.toLongOrNull() ?: return
+            val max = firstLine(File("$dir/cpuinfo_max_freq"))?.trim()?.toLongOrNull() ?: return
+            cores.add(cpu)
+            curKhz += cur
+            maxKhz += max
+            count++
+        }
+
+        fun label(): String? {
+            if (count == 0 || maxKhz <= 0L) return null
+            return "inti render " + cores.joinToString(",") { "cpu$it" } + " di " +
+                ghz(curKhz / count) + "/" + ghz(maxKhz / count) + " GHz (" + (curKhz * 100L / maxKhz) + "%)"
+        }
+
+        private fun ghz(khz: Long): String = "${khz / 1_000_000L}.${(khz % 1_000_000L) / 100_000L}"
+    }
+
     /** FPS yang dihitung mesin game; 0 bila belum terbaca. Hanya membaca, tidak mengubah apa pun. */
     private fun readFps(): Int = try {
         CallbackBridge.getCurrentFps()
@@ -138,20 +167,26 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
                     "mode kinerja stabil Android: ${sustainedSupportLabel()}"
             )
             var prev = takeSample(tid)
+            var prevThreads = threadTicks()
             while (running) {
                 // Satu jendela laporan: tidur per FPS_SAMPLE_MS sambil membaca FPS, total tetap REPORT_INTERVAL_MS.
                 val fps = FpsStats()
+                val core = CoreStats()
                 val windowEnd = SystemClock.elapsedRealtime() + REPORT_INTERVAL_MS
                 while (running) {
                     val left = windowEnd - SystemClock.elapsedRealtime()
                     if (left <= 0L) break
                     Thread.sleep(minOf(FPS_SAMPLE_MS, left))
                     fps.add(readFps())
+                    core.sample(tid)
                 }
                 if (!running) break
                 val now = takeSample(tid)
                 if (now.renderTicks < 0L) break
-                report(prev, now, fps)
+                report(prev, now, fps, core)
+                val threads = threadTicks()
+                reportThreads(prevThreads, threads, now.timeMs - prev.timeMs)
+                prevThreads = threads
                 prev = now
             }
         } catch (_: InterruptedException) {
@@ -194,7 +229,41 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
         )
     }
 
-    private fun report(prev: Sample, now: Sample, fps: FpsStats) {
+    /** tid -> (nama thread tanpa nomor urut, tick CPU) untuk semua thread proses game. */
+    private fun threadTicks(): Map<Int, Pair<String, Long>> {
+        val out = HashMap<Int, Pair<String, Long>>()
+        val dirs = File("/proc/self/task").listFiles() ?: return out
+        for (dir in dirs) {
+            val tid = dir.name.toIntOrNull() ?: continue
+            val ticks = readCpuTicks(File(dir, "stat"))
+            if (ticks < 0L) continue
+            val name = firstLine(File(dir, "comm")) ?: continue
+            out[tid] = name.trimEnd { it.isDigit() || it == '#' || it == '-' || it == ' ' }.ifEmpty { name } to ticks
+        }
+        return out
+    }
+
+    /** Lima kelompok thread paling boros CPU selama jendela laporan (100% = satu inti penuh). */
+    private fun reportThreads(before: Map<Int, Pair<String, Long>>, after: Map<Int, Pair<String, Long>>, wallMs: Long) {
+        try {
+            if (wallMs <= 0L) return
+            val byName = HashMap<String, Long>()
+            for ((tid, value) in after) {
+                val old = before[tid]?.second ?: 0L
+                byName[value.first] = (byName[value.first] ?: 0L) + maxOf(0L, value.second - old)
+            }
+            val text = byName.entries
+                .map { it.key to it.value * 100_000L / (ticksPerSecond * wallMs) }
+                .filter { it.second >= 3L }
+                .sortedByDescending { it.second }
+                .take(5)
+                .joinToString(", ") { "${it.first} ${it.second}%" }
+            if (text.isNotEmpty()) LoggerBridge.append(LOG_PREFIX + "CPU per thread: " + text)
+        } catch (_: Throwable) {
+        }
+    }
+
+    private fun report(prev: Sample, now: Sample, fps: FpsStats, core: CoreStats) {
         try {
             val wallMs = now.timeMs - prev.timeMs
             if (wallMs <= 0L) return
@@ -212,6 +281,8 @@ class GamePerfMonitor(context: Context, private val gcLogFile: File?) {
             if (fps.count > 0) {
                 sb.append(" | FPS: rata-rata ").append(fps.sum / fps.count).append(", terendah ").append(fps.min)
             }
+
+            core.label()?.let { sb.append(" | ").append(it) }
 
             val gc = drainGcLog()
             if (gc != null) {
@@ -347,6 +418,18 @@ private fun readCpuTicks(statFile: File): Long {
         fields[11].toLong() + fields[12].toLong()
     } catch (_: Throwable) {
         -1L
+    }
+}
+
+/** Nomor inti terakhir yang dipakai satu thread (kolom 39 di berkas stat), atau -1 bila gagal dibaca. */
+private fun readProcessor(statFile: File): Int {
+    return try {
+        val line = firstLine(statFile) ?: return -1
+        val close = line.lastIndexOf(')')
+        if (close < 0) return -1
+        line.substring(close + 2).split(' ').getOrNull(36)?.toIntOrNull() ?: -1
+    } catch (_: Throwable) {
+        -1
     }
 }
 

@@ -90,7 +90,7 @@ Eksperimental. Bila mod TouchController terpasang dan tersambung, sentuhan saat 
 # Mode Hemat, kunci layar 60 Hz umum, dan GC untuk HP RAM kecil
 Optimasi performa	Performance tuning
 RAM HP ini {0} MB. Atur cara kerja pembersih memori Java supaya game lebih lancar.	This phone has {0} MB of RAM. Adjust how Java's memory cleaner works so the game runs smoother.
-Performa: paling ringan untuk prosesor. Cocok bila game sering tersendat; jeda pembersihan memori bisa sedikit lebih panjang.	Performance: lightest on the processor. Good if the game often stutters; memory-cleaning pauses may be slightly longer.
+Performa: paling ringan untuk prosesor saat bermain. Pembersihan memori memakai semua inti supaya jedanya pendek.	Performance: lightest on the processor while playing. Memory cleanup uses all cores so its pauses are short.
 Default: tanpa penyetelan dari launcher, Java memakai pengaturan bawaannya.	Default: no tuning from the launcher; Java uses its own defaults.
 Auto: launcher memilihkan setelan yang seimbang untuk HP ini. Coba ini dulu.	Auto: the launcher picks balanced settings for this phone. Try this first.
 Berlaku saat game dijalankan berikutnya. Untuk membandingkan, lihat baris [Kinerja] di log game.	Applies the next time the game starts. To compare, look at the [Kinerja] lines in the game log.

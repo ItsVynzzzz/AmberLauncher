@@ -137,6 +137,10 @@ data class LauncherSettings(
     // salinan log ke layar, HUD FPS) untuk membandingkan FPS dengan dan tanpa sistem itu. Harus mati bawaan.
     val bareEngineTest: Boolean = false,
 
+    // Paket mod optimasi otomatis (Sodium, Lithium, FerriteCore, ImmediatelyFast, Entity Culling) untuk instance
+    // bermod loader; lihat core/mods/OptimizationPack. Mematikannya menghapus mod yang dipasang paket.
+    val optimizationMods: Boolean = true,
+
     // MobileGlues: launcher memberi folder config sendiri (MG_DIR_PATH) supaya MobileGlues membaca config.json
     // dan cache terjemahan shader menyala. Mati = MobileGlues memakai bawaan paksanya (tanpa cache).
     val mobileGluesConfig: Boolean = true,

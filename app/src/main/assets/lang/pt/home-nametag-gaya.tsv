@@ -1,0 +1,43 @@
+# Gaya label nama pemain di Home: ukuran, latar, dan huruf
+Label nama pemain	R\u00f3tulo do nome do jogador
+Ukuran dan latar di belakang nama	Tamanho e fundo atr\u00e1s do nome
+Huruf label nama	Fonte do r\u00f3tulo do nome
+Jenis, ketebalan, miring, bayangan, dan warna	Tipo, espessura, it\u00e1lico, sombra e cor
+Ukuran label nama	Tamanho do r\u00f3tulo do nome
+Ikut ukuran karakter, jadi pas di layar kecil maupun monitor besar. Bawaan 100%.	Acompanha o tamanho do personagem, ent\u00e3o cabe em telas pequenas e em monitores grandes. Padr\u00e3o 100%.
+Gaya latar	Estilo do fundo
+Bentuk latar di belakang nama. Semuanya gambar sederhana tanpa blur, jadi tetap ringan.	A forma atr\u00e1s do nome. S\u00e3o desenhos simples, sem desfoque, ent\u00e3o continuam leves.
+Kepekatan latar	Opacidade do fundo
+Seberapa pekat latar label. 100% = bawaan gaya yang dipilih.	Qu\u00e3o s\u00f3lido \u00e9 o fundo do r\u00f3tulo. 100% = o padr\u00e3o do estilo escolhido.
+Jenis huruf	Tipo de fonte
+Memakai huruf bawaan Android, jadi ukuran aplikasi tidak bertambah. Rupanya bisa sedikit beda di tiap HP.	Usa as fontes nativas do Android, ent\u00e3o o app n\u00e3o aumenta de tamanho. Pode ficar um pouco diferente em cada celular.
+Ketebalan huruf	Espessura da fonte
+Huruf miring	It\u00e1lico
+Bayangan huruf	Sombra do texto
+Bayangan di belakang huruf supaya nama tetap jelas di latar yang ramai. Tegas = gaya huruf di dalam game.	Uma sombra atr\u00e1s das letras para o nome continuar leg\u00edvel em fundos movimentados. Forte = o visual do texto dentro do jogo.
+Jarak antar huruf	Espa\u00e7amento entre letras
+Warna huruf	Cor do texto
+Otomatis = putih, atau gelap bila latar Aksen terlalu terang untuk huruf putih.	Autom\u00e1tico = branco, ou escuro quando o fundo Destaque \u00e9 claro demais para letras brancas.
+Atur ulang gaya label	Redefinir o estilo do r\u00f3tulo
+Kembalikan ukuran, latar, dan huruf label ke bawaan. Saklar nama pemain tidak berubah.	Restaura o tamanho, o fundo e a fonte do r\u00f3tulo para o padr\u00e3o. A chave do nome do jogador n\u00e3o muda.
+Standar	Padr\u00e3o
+Ringkas	Condensada
+Serif	Serifada
+Mono	Mono
+Tulisan tangan	Manuscrita
+Tipis	Fina
+Tebal	Negrito
+Sangat tebal	Extranegrito
+Lembut	Suave
+Tegas	Forte
+Rapat	Justo
+Renggang	Espa\u00e7ado
+Emas	Ouro
+Langit	C\u00e9u
+Mint	Menta
+Mawar	Rosa
+Garis	Linha
+Piksel	Pixel
+Neon	Neon
+Gradien	Degrad\u00ea
+Tanpa latar	Sem fundo

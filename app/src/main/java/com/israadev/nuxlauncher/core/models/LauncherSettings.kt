@@ -206,6 +206,18 @@ data class LauncherSettings(
     val homeSkinPreview: Boolean = true,
     // Label nama pemain di atas kepala figur skin di Home (hanya tampil bila homeSkinPreview menyala).
     val homeNametag: Boolean = true,
+    // Gaya label nama pemain (lihat NametagStyle). Ukuran 50 - 200 (%), kepekatan latar 0 - 200 (% dari bawaan gaya).
+    // Huruf: homeNametagFont standar|ringkas|serif|mono|tulisan, ketebalan 300 - 900, bayangan 0 - 3, jarak huruf 0 - 2.
+    // Latar: homeNametagBg kaca|game|pil|aksen|garis|piksel|neon|gradien|polos. Nilai yang tidak dikenal jatuh ke bawaan.
+    val homeNametagScalePercent: Int = 100,
+    val homeNametagFont: String = "standar",
+    val homeNametagWeight: Int = 500,
+    val homeNametagItalic: Boolean = false,
+    val homeNametagShadow: Int = 0,
+    val homeNametagSpacing: Int = 1,
+    val homeNametagColor: String = "auto",
+    val homeNametagBg: String = "kaca",
+    val homeNametagBgAlphaPercent: Int = 100,
 
     // Penyesuaian ukuran, dua pengaturan terpisah. 100 = ukuran bawaan (tidak mengubah apa pun).
     // uiScalePercent: seluruh UI launcher (70 - 130). homeSkinScalePercent: hanya figur skin di Home (50 - 130).

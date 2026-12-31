@@ -58,7 +58,6 @@ import android.graphics.Bitmap
 import com.israadev.nuxlauncher.core.skin.SkinUtils
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -671,7 +670,9 @@ internal fun AccountSkinPreview(
     // Pengali ukuran figur (1 = muat pas di ruangnya). Kaki tetap di tempat; figur tumbuh ke atas dan samping.
     scale: Float = 1f,
     // Nama pemain di atas kepala (null = tanpa label). Figur disisakan ruang di atas supaya labelnya tidak keluar area.
-    nametag: String? = null
+    nametag: String? = null,
+    // Gaya label dari pengguna (ukuran, huruf, latar); label selalu sebanding dengan ukuran figur.
+    nametagStyle: NametagStyle = NametagStyle()
 ) {
     val textures = rememberSkinTextures(account, forHome)
     val skin = textures.skin
@@ -699,7 +700,8 @@ internal fun AccountSkinPreview(
         }
     } else {
         val tagName = nametag?.takeIf { it.isNotBlank() }
-        val reserve = if (tagName != null) with(LocalDensity.current) { NAMETAG_RESERVE_DP.dp.toPx() } else 0f
+        // Ruang di atas kepala dalam unit figur (piksel skin), bukan dp: ikut membesar bersama figur
+        val tagUnits = if (tagName != null) NAMETAG_RESERVE_UNITS * nametagStyle.scale else 0f
         Box(modifier = modifier) {
             Canvas(
                 modifier = Modifier
@@ -709,26 +711,28 @@ internal fun AccountSkinPreview(
                         detectHorizontalDragGestures { _, dragX -> angle += dragX * 0.012f }
                     }
             ) {
-                drawSkin3D(skin, cape, slim, angle, scale, reserve)
+                drawSkin3D(skin, cape, slim, angle, scale, tagUnits)
             }
             if (tagName != null) {
                 NametagAboveHead(
                     name = tagName,
+                    style = nametagStyle,
                     inset = 6.dp,
-                    headTop = { w, h -> skinHatTop(w, h, scale, reserve) }
+                    anchor = { w, h -> skinAnchor(w, h, scale, tagUnits) }
                 )
             }
         }
     }
 }
 
-/** Sumbu y puncak topi figur di kanvas [w] x [h]; rumus yang sama dengan [drawSkin3D]. */
-private fun skinHatTop(w: Float, h: Float, scale: Float, reserve: Float): Float {
-    val fitUnit = minOf(w / 17.2f, (h - reserve) / 33.2f)
-    if (fitUnit <= 0f) return 0f
+/** Puncak topi dan unit figur di kanvas [w] x [h]; rumus yang sama dengan [drawSkin3D]. */
+private fun skinAnchor(w: Float, h: Float, scale: Float, tagUnits: Float): FigureAnchor {
+    val fitUnit = minOf(w / 17.2f, h / (33.2f + tagUnits))
+    if (fitUnit <= 0f) return FigureAnchor(0f, 0f)
     val unit = fitUnit * scale.coerceIn(0.2f, 3f)
-    val oy = (h + reserve - 32f * fitUnit) / 2f + 32f * fitUnit - 32f * unit
-    return oy - 0.5f * unit
+    val reserveTop = tagUnits * fitUnit
+    val oy = (h + reserveTop - 32f * fitUnit) / 2f + 32f * fitUnit - 32f * unit
+    return FigureAnchor(oy - 0.5f * unit, unit)
 }
 
 /**
@@ -767,14 +771,15 @@ private fun skinShade(facing: Float): ColorFilter {
  */
 private fun DrawScope.drawSkin3D(
     img: ImageBitmap, cape: ImageBitmap?, slim: Boolean, angle: Float, scale: Float = 1f,
-    // Ruang di atas (px) yang dikosongkan untuk nametag; 0 = figur memakai seluruh tinggi seperti biasa
-    reserveTop: Float = 0f
+    // Ruang di atas kepala untuk nametag, dalam unit figur (piksel skin); 0 = figur memakai seluruh tinggi seperti biasa
+    tagUnits: Float = 0f
 ) {
     val legacy = img.height < 64
     val armW = if (slim) 3 else 4
     // Ruang tambahan untuk lapisan luar yang menggembung (topi 0,5 di atas kepala) dan lengan yang berputar
-    val fitUnit = minOf(size.width / 17.2f, (size.height - reserveTop) / 33.2f)
+    val fitUnit = minOf(size.width / 17.2f, size.height / (33.2f + tagUnits))
     if (fitUnit <= 0f) return
+    val reserveTop = tagUnits * fitUnit
     val unit = fitUnit * scale.coerceIn(0.2f, 3f)
     val ox = size.width / 2f
     // Garis tanah ditentukan ukuran yang muat pas; pada skala 1 dan tanpa ruang sisa hasilnya sama persis dengan sebelumnya

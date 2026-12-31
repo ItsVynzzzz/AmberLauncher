@@ -147,7 +147,7 @@ internal fun AppearanceSettings(
 
 /** Satu kelompok: lambang berwarna aksen, judul, satu baris penjelasan, lalu kartunya. */
 @Composable
-private fun AppearanceGroup(
+internal fun AppearanceGroup(
     icon: ImageVector,
     title: String,
     hint: String,
@@ -270,6 +270,11 @@ private fun HomePage(
                 )
             }
         }
+    }
+
+    // Gaya label nama pemain: hanya bila label benar-benar tampil (karakter tampil dan nama menyala)
+    if (searching || (selected != "desktop" && s.homeSkinPreview && s.homeNametag)) {
+        NametagStyleGroups(s, searching, update)
     }
 
     // Penunjuk jalan untuk yang mencari ukuran launcher di sini.

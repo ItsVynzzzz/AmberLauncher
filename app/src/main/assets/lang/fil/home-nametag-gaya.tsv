@@ -1,0 +1,43 @@
+# Gaya label nama pemain di Home: ukuran, latar, dan huruf
+Label nama pemain	Label ng pangalan ng manlalaro
+Ukuran dan latar di belakang nama	Laki at background sa likod ng pangalan
+Huruf label nama	Font ng name label
+Jenis, ketebalan, miring, bayangan, dan warna	Uri, kapal, italic, anino, at kulay
+Ukuran label nama	Laki ng name label
+Ikut ukuran karakter, jadi pas di layar kecil maupun monitor besar. Bawaan 100%.	Sumusunod sa laki ng karakter, kaya kasya sa maliit na screen at malaking monitor. Default 100%.
+Gaya latar	Estilo ng background
+Bentuk latar di belakang nama. Semuanya gambar sederhana tanpa blur, jadi tetap ringan.	Ang hugis sa likod ng pangalan. Lahat ay simpleng drawing na walang blur, kaya magaan pa rin.
+Kepekatan latar	Opacity ng background
+Seberapa pekat latar label. 100% = bawaan gaya yang dipilih.	Gaano katingkad ang background ng label. 100% = default ng napiling estilo.
+Jenis huruf	Uri ng font
+Memakai huruf bawaan Android, jadi ukuran aplikasi tidak bertambah. Rupanya bisa sedikit beda di tiap HP.	Gumagamit ng built-in na font ng Android, kaya hindi lumalaki ang app. Maaaring bahagyang magkaiba ang itsura sa bawat telepono.
+Ketebalan huruf	Kapal ng letra
+Huruf miring	Italic
+Bayangan huruf	Anino ng letra
+Bayangan di belakang huruf supaya nama tetap jelas di latar yang ramai. Tegas = gaya huruf di dalam game.	Anino sa likod ng mga letra para manatiling malinaw ang pangalan sa abalang background. Matigas = itsura ng teksto sa loob ng laro.
+Jarak antar huruf	Espasyo ng mga letra
+Warna huruf	Kulay ng letra
+Otomatis = putih, atau gelap bila latar Aksen terlalu terang untuk huruf putih.	Auto = puti, o madilim kapag masyadong maliwanag ang Accent na background para sa puting letra.
+Atur ulang gaya label	I-reset ang estilo ng label
+Kembalikan ukuran, latar, dan huruf label ke bawaan. Saklar nama pemain tidak berubah.	Ibabalik sa default ang laki, background, at font ng label. Hindi nagbabago ang switch ng pangalan ng manlalaro.
+Standar	Standard
+Ringkas	Condensed
+Serif	Serif
+Mono	Mono
+Tulisan tangan	Sulat-kamay
+Tipis	Manipis
+Tebal	Makapal
+Sangat tebal	Sobrang kapal
+Lembut	Malambot
+Tegas	Matigas
+Rapat	Siksik
+Renggang	Maluwag
+Emas	Ginto
+Langit	Langit
+Mint	Mint
+Mawar	Rosas
+Garis	Linya
+Piksel	Pixel
+Neon	Neon
+Gradien	Gradient
+Tanpa latar	Walang background

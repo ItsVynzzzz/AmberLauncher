@@ -155,6 +155,8 @@ import com.israadev.nuxlauncher.ui.components.AmbientGlow
 import com.israadev.nuxlauncher.ui.components.AmbientSampler
 import com.israadev.nuxlauncher.ui.components.AmbientState
 import com.israadev.nuxlauncher.ui.components.HomeInfo
+import com.israadev.nuxlauncher.ui.components.NametagStyle
+import com.israadev.nuxlauncher.ui.components.nametagStyleOf
 import com.israadev.nuxlauncher.ui.components.HomeVideoLayer
 import com.israadev.nuxlauncher.core.seasonal.ChristmasSeason
 import com.israadev.nuxlauncher.ui.components.ChristmasGarlandLayer
@@ -649,6 +651,8 @@ fun DashboardScreen() {
                             val info = NuxRendererRegistry.findRendererById(effectiveRenderer)
                             HomeInfo.rendererLabel(info.id, info.displayName)
                         }
+                        // Gaya label nama pemain: dihitung ulang hanya saat setelannya berubah
+                        val nametagStyle = remember(launcherSettings) { nametagStyleOf(launcherSettings) }
                         if (launcherSettings.panelHome) {
                             PanelHome(
                                 instance = selectedInstance,
@@ -656,6 +660,7 @@ fun DashboardScreen() {
                                 account = currentAccount,
                                 showSkin = launcherSettings.homeSkinPreview,
                                 showNametag = launcherSettings.homeNametag,
+                                nametagStyle = nametagStyle,
                                 skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
                                 rendererLabel = rendererLabel,
                                 onOpenAbout = { showAboutDialog = true },
@@ -695,6 +700,7 @@ fun DashboardScreen() {
                                 account = currentAccount,
                                 showSkin = launcherSettings.homeSkinPreview,
                                 showNametag = launcherSettings.homeNametag,
+                                nametagStyle = nametagStyle,
                                 skinScale = launcherSettings.homeSkinScalePercent.coerceIn(50, 130) / 100f,
                                 rendererLabel = rendererLabel,
                                 onOpenAbout = { showAboutDialog = true },
@@ -1029,6 +1035,7 @@ private fun HomeScene(
     account: UserAccount?,
     showSkin: Boolean,
     showNametag: Boolean,
+    nametagStyle: NametagStyle,
     skinScale: Float,
     rendererLabel: String,
     onOpenAbout: () -> Unit,
@@ -1097,6 +1104,7 @@ private fun HomeScene(
                 forHome = true,
                 scale = skinScale,
                 nametag = if (showNametag) account.username else null,
+                nametagStyle = nametagStyle,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(

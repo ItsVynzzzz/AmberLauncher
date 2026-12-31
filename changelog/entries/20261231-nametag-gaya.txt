@@ -1,0 +1,33 @@
+# judul: Label nama pemain bisa diatur sesukamu
+[id]
++ Label nama pemain di Home kini bisa diatur: ukuran, 8 gaya latar ditambah pilihan tanpa latar, jenis huruf, ketebalan, huruf miring, bayangan, jarak antar huruf, dan warna huruf, lengkap dengan pratinjau langsung.
+~ Pengaturannya ada di Pengaturan > Tampilan > Home, tepat di bawah Karakter di Home. Semua gaya digambar sederhana tanpa blur, jadi tetap ringan.
+! Label nama tidak lagi tampak kecil di layar besar atau monitor eksternal; ukurannya kini sebanding dengan karakter.
+[en]
++ The player name label on Home is now customizable: size, 8 background styles plus a no-background option, typeface, weight, italic, shadow, letter spacing, and text color, with a live preview.
+~ You can find it in Settings > Display > Home, right below Character on Home. Every style is a simple drawing with no blur, so it stays light.
+! The name label no longer looks tiny on large screens or external monitors; its size now follows the character.
+[es]
++ La etiqueta del nombre del jugador en Home ahora es personalizable: tamaño, 8 estilos de fondo más la opción sin fondo, tipo de letra, grosor, cursiva, sombra, espaciado y color, con vista previa en vivo.
+~ Está en Ajustes > Pantalla > Home, justo debajo de Personaje en Home. Todos los estilos son dibujos simples sin desenfoque, así que siguen siendo ligeros.
+! La etiqueta de nombre ya no se ve diminuta en pantallas grandes ni en monitores externos; su tamaño ahora sigue al del personaje.
+[fil]
++ Maaari nang i-customize ang name label ng manlalaro sa Home: laki, 8 estilo ng background at opsyong walang background, uri ng font, kapal, italic, anino, espasyo ng letra, at kulay ng teksto, may live preview.
+~ Makikita ito sa Mga Setting > Display > Home, sa ilalim mismo ng Karakter sa Home. Simpleng drawing lang ang bawat estilo at walang blur, kaya magaan pa rin.
+! Hindi na mukhang napakaliit ang name label sa malalaking screen o external monitor; sumusunod na ang laki nito sa karakter.
+[pt]
++ O rótulo do nome do jogador na Home agora é personalizável: tamanho, 8 estilos de fundo mais a opção sem fundo, tipo de fonte, espessura, itálico, sombra, espaçamento e cor, com pré-visualização ao vivo.
+~ Fica em Configurações > Tela > Home, logo abaixo de Personagem na Home. Todos os estilos são desenhos simples, sem desfoque, então continuam leves.
+! O rótulo de nome não aparece mais minúsculo em telas grandes ou monitores externos; o tamanho agora acompanha o personagem.
+[th]
++ ตอนนี้ปรับแต่งป้ายชื่อผู้เล่นในหน้า Home ได้แล้ว: ขนาด สไตล์พื้นหลัง 8 แบบและตัวเลือกไม่มีพื้นหลัง ชนิดตัวอักษร ความหนา ตัวเอียง เงา ระยะห่างตัวอักษร และสีตัวอักษร พร้อมตัวอย่างสด
+~ อยู่ที่ การตั้งค่า > การแสดงผล > Home ใต้หัวข้อตัวละครใน Home ทุกสไตล์เป็นภาพวาดเรียบง่ายไม่มีเบลอ จึงยังเบาเครื่อง
+! ป้ายชื่อไม่เล็กจิ๋วบนจอใหญ่หรือจอมอนิเตอร์ภายนอกอีกต่อไป ขนาดจะเปลี่ยนตามตัวละคร
+[vi]
++ Nhãn tên người chơi ở Home giờ có thể tùy chỉnh: kích thước, 8 kiểu nền cùng tùy chọn không nền, kiểu chữ, độ đậm, chữ nghiêng, bóng, khoảng cách chữ và màu chữ, có xem trước trực tiếp.
+~ Nằm ở Cài đặt > Hiển thị > Home, ngay dưới Nhân vật ở Home. Mọi kiểu đều là hình vẽ đơn giản, không làm mờ, nên vẫn nhẹ máy.
+! Nhãn tên không còn nhỏ xíu trên màn hình lớn hoặc màn hình ngoài; kích thước giờ theo nhân vật.
+[zh]
++ 现在可以自定义主页的玩家名称标签：大小、8 种背景样式加无背景选项、字体、粗细、斜体、阴影、字间距和文字颜色，并带实时预览。
+~ 位置在 设置 > 显示 > 主页，就在“主页角色”下方。所有样式都是简单绘制、没有模糊，所以依然轻量。
+! 名称标签在大屏幕或外接显示器上不再显得很小；大小现在跟随角色。

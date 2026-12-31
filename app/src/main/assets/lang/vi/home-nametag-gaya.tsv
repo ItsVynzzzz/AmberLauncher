@@ -1,0 +1,43 @@
+# Gaya label nama pemain di Home: ukuran, latar, dan huruf
+Label nama pemain	Nh\u00e3n t\u00ean ng\u01b0\u1eddi ch\u01a1i
+Ukuran dan latar di belakang nama	K\u00edch th\u01b0\u1edbc v\u00e0 n\u1ec1n ph\u00eda sau t\u00ean
+Huruf label nama	Ch\u1eef tr\u00ean nh\u00e3n t\u00ean
+Jenis, ketebalan, miring, bayangan, dan warna	Ki\u1ec3u ch\u1eef, \u0111\u1ed9 \u0111\u1eadm, ch\u1eef nghi\u00eang, b\u00f3ng v\u00e0 m\u00e0u
+Ukuran label nama	K\u00edch th\u01b0\u1edbc nh\u00e3n t\u00ean
+Ikut ukuran karakter, jadi pas di layar kecil maupun monitor besar. Bawaan 100%.	Theo k\u00edch th\u01b0\u1edbc nh\u00e2n v\u1eadt n\u00ean v\u1eeba c\u1ea3 m\u00e0n h\u00ecnh nh\u1ecf l\u1eabn m\u00e0n h\u00ecnh l\u1edbn. M\u1eb7c \u0111\u1ecbnh 100%.
+Gaya latar	Ki\u1ec3u n\u1ec1n
+Bentuk latar di belakang nama. Semuanya gambar sederhana tanpa blur, jadi tetap ringan.	H\u00ecnh d\u1ea1ng ph\u00eda sau t\u00ean. T\u1ea5t c\u1ea3 l\u00e0 h\u00ecnh v\u1ebd \u0111\u01a1n gi\u1ea3n, kh\u00f4ng l\u00e0m m\u1edd, n\u00ean v\u1eabn nh\u1eb9 m\u00e1y.
+Kepekatan latar	\u0110\u1ed9 \u0111\u1eadm c\u1ee7a n\u1ec1n
+Seberapa pekat latar label. 100% = bawaan gaya yang dipilih.	\u0110\u1ed9 \u0111\u1eb7c c\u1ee7a n\u1ec1n nh\u00e3n. 100% = m\u1eb7c \u0111\u1ecbnh c\u1ee7a ki\u1ec3u \u0111\u00e3 ch\u1ecdn.
+Jenis huruf	Ki\u1ec3u ch\u1eef
+Memakai huruf bawaan Android, jadi ukuran aplikasi tidak bertambah. Rupanya bisa sedikit beda di tiap HP.	D\u00f9ng ph\u00f4ng ch\u1eef c\u00f3 s\u1eb5n c\u1ee7a Android n\u00ean \u1ee9ng d\u1ee5ng kh\u00f4ng n\u1eb7ng th\u00eam. C\u00f3 th\u1ec3 h\u01a1i kh\u00e1c nhau gi\u1eefa c\u00e1c \u0111i\u1ec7n tho\u1ea1i.
+Ketebalan huruf	\u0110\u1ed9 \u0111\u1eadm ch\u1eef
+Huruf miring	Ch\u1eef nghi\u00eang
+Bayangan huruf	B\u00f3ng ch\u1eef
+Bayangan di belakang huruf supaya nama tetap jelas di latar yang ramai. Tegas = gaya huruf di dalam game.	B\u00f3ng ph\u00eda sau ch\u1eef \u0111\u1ec3 t\u00ean v\u1eabn r\u00f5 tr\u00ean n\u1ec1n r\u1ed1i m\u1eaft. C\u1ee9ng = ki\u1ec3u ch\u1eef trong game.
+Jarak antar huruf	Kho\u1ea3ng c\u00e1ch ch\u1eef
+Warna huruf	M\u00e0u ch\u1eef
+Otomatis = putih, atau gelap bila latar Aksen terlalu terang untuk huruf putih.	T\u1ef1 \u0111\u1ed9ng = tr\u1eafng, ho\u1eb7c t\u1ed1i khi n\u1ec1n M\u00e0u nh\u1ea5n qu\u00e1 s\u00e1ng cho ch\u1eef tr\u1eafng.
+Atur ulang gaya label	\u0110\u1eb7t l\u1ea1i ki\u1ec3u nh\u00e3n
+Kembalikan ukuran, latar, dan huruf label ke bawaan. Saklar nama pemain tidak berubah.	\u0110\u01b0a k\u00edch th\u01b0\u1edbc, n\u1ec1n v\u00e0 ch\u1eef c\u1ee7a nh\u00e3n v\u1ec1 m\u1eb7c \u0111\u1ecbnh. C\u00f4ng t\u1eafc t\u00ean ng\u01b0\u1eddi ch\u01a1i kh\u00f4ng \u0111\u1ed5i.
+Standar	Chu\u1ea9n
+Ringkas	H\u1eb9p
+Serif	C\u00f3 ch\u00e2n
+Mono	\u0110\u01a1n c\u00e1ch
+Tulisan tangan	Vi\u1ebft tay
+Tipis	M\u1ea3nh
+Tebal	\u0110\u1eadm
+Sangat tebal	R\u1ea5t \u0111\u1eadm
+Lembut	M\u1ec1m
+Tegas	C\u1ee9ng
+Rapat	S\u00e1t
+Renggang	Th\u01b0a
+Emas	V\u00e0ng
+Langit	Xanh tr\u1eddi
+Mint	B\u1ea1c h\u00e0
+Mawar	H\u1ed3ng
+Garis	\u0110\u01b0\u1eddng k\u1ebb
+Piksel	Pixel
+Neon	Neon
+Gradien	Chuy\u1ec3n s\u1eafc
+Tanpa latar	Kh\u00f4ng n\u1ec1n

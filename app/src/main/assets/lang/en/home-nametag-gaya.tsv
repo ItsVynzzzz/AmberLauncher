@@ -1,0 +1,43 @@
+# Gaya label nama pemain di Home: ukuran, latar, dan huruf
+Label nama pemain	Player name label
+Ukuran dan latar di belakang nama	Size and background behind the name
+Huruf label nama	Name label font
+Jenis, ketebalan, miring, bayangan, dan warna	Typeface, weight, italic, shadow, and color
+Ukuran label nama	Name label size
+Ikut ukuran karakter, jadi pas di layar kecil maupun monitor besar. Bawaan 100%.	Follows the character's size, so it fits small screens and big monitors alike. Default 100%.
+Gaya latar	Background style
+Bentuk latar di belakang nama. Semuanya gambar sederhana tanpa blur, jadi tetap ringan.	The shape behind the name. All are simple drawings with no blur, so they stay light.
+Kepekatan latar	Background opacity
+Seberapa pekat latar label. 100% = bawaan gaya yang dipilih.	How solid the label background is. 100% = the chosen style's default.
+Jenis huruf	Typeface
+Memakai huruf bawaan Android, jadi ukuran aplikasi tidak bertambah. Rupanya bisa sedikit beda di tiap HP.	Uses Android's built-in fonts, so the app size does not grow. It may look slightly different on each phone.
+Ketebalan huruf	Font weight
+Huruf miring	Italic
+Bayangan huruf	Text shadow
+Bayangan di belakang huruf supaya nama tetap jelas di latar yang ramai. Tegas = gaya huruf di dalam game.	A shadow behind the letters so the name stays readable on busy backgrounds. Hard = the in-game text look.
+Jarak antar huruf	Letter spacing
+Warna huruf	Text color
+Otomatis = putih, atau gelap bila latar Aksen terlalu terang untuk huruf putih.	Auto = white, or dark when the Accent background is too light for white text.
+Atur ulang gaya label	Reset label style
+Kembalikan ukuran, latar, dan huruf label ke bawaan. Saklar nama pemain tidak berubah.	Restore the label's size, background, and font to default. The player name switch is not changed.
+Standar	Standard
+Ringkas	Condensed
+Serif	Serif
+Mono	Mono
+Tulisan tangan	Handwriting
+Tipis	Thin
+Tebal	Bold
+Sangat tebal	Extra bold
+Lembut	Soft
+Tegas	Hard
+Rapat	Tight
+Renggang	Wide
+Emas	Gold
+Langit	Sky
+Mint	Mint
+Mawar	Rose
+Garis	Line
+Piksel	Pixel
+Neon	Neon
+Gradien	Gradient
+Tanpa latar	No background

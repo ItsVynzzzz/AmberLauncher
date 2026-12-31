@@ -88,6 +88,7 @@ import com.israadev.nuxlauncher.core.panel.PanelPlacement
 import com.israadev.nuxlauncher.core.panel.PanelRect
 import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.components.HomeInfo
+import com.israadev.nuxlauncher.ui.components.NametagStyle
 import com.israadev.nuxlauncher.ui.components.amberEnter
 import com.israadev.nuxlauncher.ui.components.amberPress
 import com.israadev.nuxlauncher.ui.components.clickable
@@ -130,6 +131,7 @@ internal fun PanelHome(
     account: UserAccount?,
     showSkin: Boolean,
     showNametag: Boolean,
+    nametagStyle: NametagStyle,
     skinScale: Float,
     rendererLabel: String,
     onOpenAbout: () -> Unit,
@@ -312,7 +314,8 @@ internal fun PanelHome(
                 cheering = launching,
                 instanceKey = instance?.id,
                 modifier = Modifier.panelPlace(rectOf(PanelItem.CHARACTER)).graphicsLayer { alpha = opacity },
-                nametag = if (showNametag) account.username else null
+                nametag = if (showNametag) account.username else null,
+                nametagStyle = nametagStyle
             )
         }
 

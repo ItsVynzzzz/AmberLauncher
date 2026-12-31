@@ -1,0 +1,43 @@
+# Gaya label nama pemain di Home: ukuran, latar, dan huruf
+Label nama pemain	Etiqueta del nombre del jugador
+Ukuran dan latar di belakang nama	Tama\u00f1o y fondo detr\u00e1s del nombre
+Huruf label nama	Letra de la etiqueta del nombre
+Jenis, ketebalan, miring, bayangan, dan warna	Tipo, grosor, cursiva, sombra y color
+Ukuran label nama	Tama\u00f1o de la etiqueta
+Ikut ukuran karakter, jadi pas di layar kecil maupun monitor besar. Bawaan 100%.	Sigue el tama\u00f1o del personaje, as\u00ed encaja tanto en pantallas peque\u00f1as como en monitores grandes. Predeterminado 100%.
+Gaya latar	Estilo del fondo
+Bentuk latar di belakang nama. Semuanya gambar sederhana tanpa blur, jadi tetap ringan.	La forma detr\u00e1s del nombre. Son dibujos simples sin desenfoque, as\u00ed que siguen siendo ligeros.
+Kepekatan latar	Opacidad del fondo
+Seberapa pekat latar label. 100% = bawaan gaya yang dipilih.	Qu\u00e9 tan s\u00f3lido es el fondo de la etiqueta. 100% = el valor predeterminado del estilo elegido.
+Jenis huruf	Tipo de letra
+Memakai huruf bawaan Android, jadi ukuran aplikasi tidak bertambah. Rupanya bisa sedikit beda di tiap HP.	Usa las fuentes integradas de Android, as\u00ed que la app no crece de tama\u00f1o. Puede verse un poco distinto en cada tel\u00e9fono.
+Ketebalan huruf	Grosor de la letra
+Huruf miring	Cursiva
+Bayangan huruf	Sombra de la letra
+Bayangan di belakang huruf supaya nama tetap jelas di latar yang ramai. Tegas = gaya huruf di dalam game.	Una sombra detr\u00e1s de las letras para que el nombre se lea bien sobre fondos cargados. Marcada = el aspecto del texto dentro del juego.
+Jarak antar huruf	Espaciado entre letras
+Warna huruf	Color de la letra
+Otomatis = putih, atau gelap bila latar Aksen terlalu terang untuk huruf putih.	Autom\u00e1tico = blanco, u oscuro cuando el fondo Acento es demasiado claro para letras blancas.
+Atur ulang gaya label	Restablecer el estilo de la etiqueta
+Kembalikan ukuran, latar, dan huruf label ke bawaan. Saklar nama pemain tidak berubah.	Devuelve el tama\u00f1o, el fondo y la letra de la etiqueta a los valores predeterminados. El interruptor del nombre no cambia.
+Standar	Est\u00e1ndar
+Ringkas	Condensada
+Serif	Serif
+Mono	Mono
+Tulisan tangan	Manuscrita
+Tipis	Fina
+Tebal	Negrita
+Sangat tebal	Extranegrita
+Lembut	Suave
+Tegas	Marcada
+Rapat	Junto
+Renggang	Amplio
+Emas	Oro
+Langit	Cielo
+Mint	Menta
+Mawar	Rosa
+Garis	L\u00ednea
+Piksel	P\u00edxel
+Neon	Ne\u00f3n
+Gradien	Degradado
+Tanpa latar	Sin fondo

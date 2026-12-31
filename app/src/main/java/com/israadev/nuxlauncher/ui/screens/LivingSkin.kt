@@ -34,7 +34,6 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.israadev.nuxlauncher.core.models.UserAccount
@@ -44,8 +43,10 @@ import com.israadev.nuxlauncher.core.skin.SkinQuad
 import com.israadev.nuxlauncher.core.skin.SkinRig
 import com.israadev.nuxlauncher.core.skin.SkinTouch
 import com.israadev.nuxlauncher.ui.components.LocalAmberMotion
-import com.israadev.nuxlauncher.ui.components.NAMETAG_RESERVE_DP
+import com.israadev.nuxlauncher.ui.components.FigureAnchor
+import com.israadev.nuxlauncher.ui.components.NAMETAG_RESERVE_UNITS
 import com.israadev.nuxlauncher.ui.components.NametagAboveHead
+import com.israadev.nuxlauncher.ui.components.NametagStyle
 import com.israadev.nuxlauncher.ui.components.rememberIsResumed
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -55,11 +56,11 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /** Letak figur di kanvas: piksel layar per piksel skin, tengah, garis tanah, dan tinggi kepala. */
-private class Stage(width: Float, height: Float, reserveTop: Float = 0f) {
-    // [reserveTop] = ruang di atas (px) yang dikosongkan untuk nametag; 0 = figur memakai seluruh tinggi
-    val unit = minOf(width / 17.2f, (height - reserveTop) / 33.2f)
+private class Stage(width: Float, height: Float, tagUnits: Float = 0f) {
+    // [tagUnits] = ruang di atas kepala untuk nametag, dalam unit figur (piksel skin); 0 = figur memakai seluruh tinggi
+    val unit = minOf(width / 17.2f, height / (33.2f + tagUnits))
     val centerX = width / 2f
-    val ground = (height + reserveTop + 32f * unit) / 2f
+    val ground = (height + tagUnits * unit + 32f * unit) / 2f
     val headY = ground - 28f * unit
     /** Puncak topi (topi menggembung 0,5 piksel di atas kepala). */
     val hatTop = ground - 32.5f * unit
@@ -80,7 +81,8 @@ internal fun LivingSkin(
     cheering: Boolean,
     instanceKey: String?,
     modifier: Modifier = Modifier,
-    nametag: String? = null
+    nametag: String? = null,
+    nametagStyle: NametagStyle = NametagStyle()
 ) {
     val textures = rememberSkinTextures(account, forHome = true)
     val skin = textures.skin
@@ -99,9 +101,9 @@ internal fun LivingSkin(
     var canvasSize by remember { mutableStateOf(IntSize.Zero) }
     var shownInstance by remember(actor) { mutableStateOf(instanceKey) }
     val tagName = nametag?.takeIf { it.isNotBlank() }
-    val reservePx = if (tagName != null) with(LocalDensity.current) { NAMETAG_RESERVE_DP.dp.toPx() } else 0f
+    val tagUnitsNow = if (tagName != null) NAMETAG_RESERVE_UNITS * nametagStyle.scale else 0f
     // Dibaca di dalam lambda sentuhan dan gambar, jadi menyalakan atau mematikan label langsung berlaku
-    val reserve = rememberUpdatedState(reservePx)
+    val tagUnits = rememberUpdatedState(tagUnitsNow)
 
     LaunchedEffect(actor, motion, resumed) {
         if (!resumed) return@LaunchedEffect
@@ -145,7 +147,7 @@ internal fun LivingSkin(
     }
     LaunchedEffect(actor) {
         snapshotFlow { finger.value }.collect { point ->
-            val stage = Stage(canvasSize.width.toFloat(), canvasSize.height.toFloat(), reserve.value)
+            val stage = Stage(canvasSize.width.toFloat(), canvasSize.height.toFloat(), tagUnits.value)
             if (point != null && stage.unit > 0f) {
                 actor.lookAt(
                     (point.x - position.x - stage.centerX) / stage.unit,
@@ -173,7 +175,7 @@ internal fun LivingSkin(
                 }
                 .pointerInput(actor) {
                     detectTapGestures(onTap = { at ->
-                        val stage = Stage(size.width.toFloat(), size.height.toFloat(), reserve.value)
+                        val stage = Stage(size.width.toFloat(), size.height.toFloat(), tagUnits.value)
                         val x = (at.x - stage.centerX) / stage.unit
                         val y = (stage.ground - at.y) / stage.unit
                         // Ketukan di ruang kosong sekitar figur diabaikan
@@ -199,7 +201,7 @@ internal fun LivingSkin(
         ) {
             // Membaca penghitung frame di sini membuat kanvas digambar ulang tiap frame
             if (frame.intValue < 0) return@Canvas
-            val stage = Stage(size.width, size.height, reserve.value)
+            val stage = Stage(size.width, size.height, tagUnits.value)
             if (stage.unit <= 0f) return@Canvas
             val pose = actor.pose
 
@@ -218,8 +220,12 @@ internal fun LivingSkin(
         if (tagName != null) {
             NametagAboveHead(
                 name = tagName,
+                style = nametagStyle,
                 inset = 6.dp,
-                headTop = { w, h -> Stage(w, h, reserve.value).hatTop }
+                anchor = { w, h ->
+                    val stage = Stage(w, h, tagUnits.value)
+                    FigureAnchor(stage.hatTop, stage.unit)
+                }
             )
         }
     }

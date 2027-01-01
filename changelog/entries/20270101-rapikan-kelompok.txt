@@ -1,0 +1,4 @@
+[id]
+~ Menu Game, Rust, Kontrol, dan Aplikasi kini berkelompok dengan ikon dan penjelasan seperti menu Tampilan
+[en]
+~ Game, Rust, Controls, and App menus now use icon groups with short descriptions, like the Appearance menu

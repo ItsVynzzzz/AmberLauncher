@@ -1,5 +1,37 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import androidx.compose.material.icons.outlined.AspectRatio
+import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.CenterFocusStrong
+import androidx.compose.material.icons.outlined.Code
+import androidx.compose.material.icons.outlined.Dashboard
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.outlined.Forum
+import androidx.compose.material.icons.outlined.Gamepad
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Keyboard
+import androidx.compose.material.icons.outlined.Language
+import androidx.compose.material.icons.outlined.Layers
+import androidx.compose.material.icons.outlined.LiveTv
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.outlined.Mouse
+import androidx.compose.material.icons.outlined.MusicNote
+import androidx.compose.material.icons.outlined.NearMe
+import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material.icons.outlined.PhoneAndroid
+import androidx.compose.material.icons.outlined.RadioButtonChecked
+import androidx.compose.material.icons.outlined.ScreenRotation
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material.icons.outlined.SportsEsports
+import androidx.compose.material.icons.outlined.Storage
+import androidx.compose.material.icons.outlined.SystemUpdate
+import androidx.compose.material.icons.outlined.Timeline
+import androidx.compose.material.icons.outlined.TouchApp
+import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.outlined.Videocam
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.israadev.nuxlauncher.ui.theme.Amber
 import com.israadev.nuxlauncher.ui.theme.AmberUi
 import android.net.Uri
@@ -611,7 +643,9 @@ fun SettingsScreen(
                                         }
                                     )
                                 }
-                                SettingDivider()
+                            }
+
+                            SettingsGroup("Tampilan game") {
                                 SettingSwitchRow(
                                     title = "Optimasi otomatis options.txt",
                                     desc = "Mematikan awan dan bayangan secara otomatis supaya FPS lebih tinggi.",
@@ -1044,7 +1078,9 @@ fun SettingsScreen(
                                     commitSettings()
                                 }
                             )
-                            SettingDivider()
+                            }
+
+                            SettingsGroup("Tombol layar") {
                             SettingSwitchRow(
                                 title = "Getar saat tombol ditekan",
                                 desc = "HP bergetar singkat setiap kali tombol di layar ditekan. Mati secara bawaan; saat mati tidak ada beban tambahan di dalam game.",
@@ -1100,7 +1136,7 @@ fun SettingsScreen(
                             TypingPreviewSettingRow()
                             }
 
-                            SettingsGroup("Kamera dan kursor") {
+                            SettingsGroup("Kamera") {
                             SettingSliderRow(
                                 title = "Sensitivitas kamera",
                                 desc = "Kecepatan memutar pandangan di dalam game.",
@@ -1133,7 +1169,9 @@ fun SettingsScreen(
                                     commitSettings()
                                 }
                             )
-                            SettingDivider()
+                            }
+
+                            SettingsGroup("Kursor di menu") {
                             SettingChoiceRow(
                                 title = "Mode mouse di menu",
                                 desc = if (mouseMode == "CLICK") {
@@ -1685,15 +1723,48 @@ private const val CONTROLLER_INPUT_DESC =
         "Tombol layar tersembunyi sendiri saat controller dipakai. " +
         "Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod."
 
-/** Satu kelompok pengaturan: judul kecil + kartu panjang. Saat mencari, baris tampil sendiri-sendiri. */
+/** Lambang dan penjelasan tiap kelompok, gayanya sama dengan menu Tampilan. */
+private val GROUP_STYLE: Map<String, Pair<ImageVector, String>> = mapOf(
+    "Memori" to (Icons.Outlined.Memory to "Jatah RAM untuk game"),
+    "Resolusi dan FPS" to (Icons.Outlined.AspectRatio to "Ketajaman gambar dan layar"),
+    "Tampilan game" to (Icons.Outlined.Speed to "Optimasi dan info di layar"),
+    "Java" to (Icons.Outlined.Code to "Untuk pengguna mahir"),
+    "Renderer" to (Icons.Outlined.Layers to "Cara game digambar"),
+    "Vulkan dan Zink" to (Icons.Outlined.Tune to "Driver grafis lanjutan"),
+    "Plugin native library" to (Icons.Outlined.Extension to "Tambahan untuk mod tertentu"),
+    "Perekaman layar" to (Icons.Outlined.Videocam to "Kualitas dan suara rekaman"),
+    "Mode streamer" to (Icons.Outlined.LiveTv to "Sembunyikan info saat siaran"),
+    "Mesin Rust" to (Icons.Outlined.Settings to "Status mesin dan versi game"),
+    "Permainan" to (Icons.Outlined.SportsEsports to "Server dan setelan ulang"),
+    "Layar" to (Icons.Outlined.PhoneAndroid to "Arah dan rasio layar"),
+    "Grafis" to (Icons.Outlined.Palette to "Renderer dan detail gambar"),
+    "Performa" to (Icons.Outlined.Bolt to "Kelancaran mesin Rust"),
+    "Kontrol" to (Icons.Outlined.Gamepad to "Tombol dan perangkat input"),
+    "Diagnostik" to (Icons.Outlined.Timeline to "Rekam dan bagikan laporan"),
+    "Lirik" to (Icons.Outlined.MusicNote to "Deteksi lagu yang diputar"),
+    "Tata letak kontrol" to (Icons.Outlined.Dashboard to "Susun dan bagikan tombol layar"),
+    "Kontrol sentuh" to (Icons.Outlined.TouchApp to "Cara jarimu mengendalikan game"),
+    "Tombol layar" to (Icons.Outlined.RadioButtonChecked to "Getar dan transparansi tombol"),
+    "Kamera" to (Icons.Outlined.CenterFocusStrong to "Gerak pandangan"),
+    "Kursor di menu" to (Icons.Outlined.NearMe to "Kursor saat membuka menu game"),
+    "Gyro" to (Icons.Outlined.ScreenRotation to "Gerakkan HP untuk melihat"),
+    "Mouse dan keyboard" to (Icons.Outlined.Keyboard to "Sambungkan lalu pakai"),
+    "Penunjuk kursor" to (Icons.Outlined.Mouse to "Bentuk kursor"),
+    "Mouse fisik" to (Icons.Outlined.Mouse to "Kecepatan mouse"),
+    "Makro" to (Icons.Outlined.Bolt to "Satu tekan, banyak aksi"),
+    "Controller" to (Icons.Outlined.SportsEsports to "Gamepad dan pemetaan tombol"),
+    "Bahasa" to (Icons.Outlined.Language to "Bahasa teks launcher"),
+    "Discord" to (Icons.Outlined.Forum to "Status bermain di profilmu"),
+    "Pembaruan" to (Icons.Outlined.SystemUpdate to "Versi dan channel update"),
+    "Log game" to (Icons.Outlined.Description to "Catatan saat game bermasalah"),
+    "Penyimpanan data" to (Icons.Outlined.Storage to "Lokasi dan ruang data"),
+    "Bantuan & info" to (Icons.Outlined.Info to "Bantuan, lisensi, dan reset")
+)
+
 @Composable
 private fun SettingsGroup(label: String, content: @Composable ColumnScope.() -> Unit) {
-    if (LocalSettingsFilter.current != null) {
-        Column(content = content)
-    } else {
-        AmberSectionLabel(label)
-        AmberCard(content = content)
-    }
+    val (icon, hint) = GROUP_STYLE.getValue(label)
+    AppearanceGroup(icon, label, hint, content)
 }
 
 /**

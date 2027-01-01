@@ -1,0 +1,130 @@
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/core/panel/PanelLayout.kt b/app/src/main/java/com/israadev/nuxlauncher/core/panel/PanelLayout.kt
+index c334e17..72ccac9 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/core/panel/PanelLayout.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/core/panel/PanelLayout.kt
+@@ -26,7 +26,9 @@ data class PanelPlacement(
+     val shape: String = "",
+     val content: String = "",
+     val color: String = "",
+-    val label: String = ""
++    val label: String = "",
++    /** Kemiringan per tombol (derajat); null = ikut bawaan. */
++    val angle: Float? = null
+ ) {
+     val moved get() = x >= 0f && y >= 0f
+ 
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelButtons.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelButtons.kt
+index b38d5b3..b7caeba 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelButtons.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelButtons.kt
+@@ -3,6 +3,8 @@ package com.israadev.nuxlauncher.ui.screens
+ import androidx.compose.foundation.background
+ import androidx.compose.foundation.border
+ import androidx.compose.foundation.layout.Arrangement
++import androidx.compose.foundation.layout.Box
++import androidx.compose.foundation.layout.offset
+ import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.fillMaxSize
+ import androidx.compose.foundation.layout.padding
+@@ -101,6 +103,7 @@ internal fun PanelButton(
+     val ink = if (custom != null) panelInk(look.color) else AmberUi.Text
+     val background = when {
+         custom != null -> Modifier.background(custom, shape)
++            .border(1.5.dp, androidx.compose.ui.graphics.lerp(custom, Color.White, 0.25f), shape)
+         look.style == "accent" -> Modifier.background(AmberUi.AccentBrush, shape).border(1.5.dp, AmberUi.AccentEdge, shape)
+         look.style == "dark" -> Modifier.background(NuxColors.Ink.copy(alpha = 0.88f), shape)
+         look.style == "clear" -> Modifier
+@@ -108,7 +111,7 @@ internal fun PanelButton(
+     }
+     // Nama buatan pengguna ditampilkan apa adanya; nama bawaan ikut bahasa launcher
+     val text = look.label.ifEmpty { Tr.t(label) }
+-    Row(
++    androidx.compose.foundation.layout.BoxWithConstraints(
+         modifier = Modifier
+             .fillMaxSize()
+             .alpha(if (enabled) 1f else 0.55f)
+@@ -116,10 +119,20 @@ internal fun PanelButton(
+             .clip(shape)
+             .then(background)
+             .clickable(enabled = enabled) { onClick() }
+-            .padding(horizontal = 6.dp),
+-        horizontalArrangement = Arrangement.Center,
+-        verticalAlignment = Alignment.CenterVertically
+     ) {
++        // Tombol tinggi memakai susunan yang sama dengan kartu asli
++        if (content == "both" && maxHeight >= 60.dp) {
++            Icon(icon, null, tint = ink.copy(alpha = 0.13f),
++                modifier = Modifier.align(Alignment.CenterEnd).offset(x = 6.dp).size(58.dp))
++            androidx.compose.material3.Text(text, color = ink, fontWeight = FontWeight.SemiBold,
++                fontSize = 21.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
++                modifier = Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 17.dp, end = 8.dp))
++            Box(Modifier.align(Alignment.BottomStart).padding(start = 16.dp, bottom = 12.dp)
++                .size(26.dp, 3.dp).background(ink.copy(alpha = 0.7f), CircleShape))
++        } else Row(
++            modifier = Modifier.align(Alignment.Center).padding(horizontal = 6.dp),
++            verticalAlignment = Alignment.CenterVertically
++        ) {
+         if (content != "text") {
+             Icon(icon, text, tint = ink, modifier = Modifier.size(21.dp))
+         }
+@@ -134,5 +147,6 @@ internal fun PanelButton(
+                 modifier = Modifier.padding(start = if (content == "text") 0.dp else 8.dp)
+             )
+         }
++        }
+     }
+ }
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelEditor.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelEditor.kt
+index fd32604..a509440 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelEditor.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelEditor.kt
+@@ -317,6 +317,11 @@ private fun Properties(
+         onChange { it.copy(scale = PanelLayout.step(scale, steps, item.minScale, item.maxScale)) }
+     }
+     if (item.canStretch) {
++        Choices(
++            "Miring", look.angle?.toString() ?: "",
++            listOf("" to "Bawaan", "-20.0" to "Kiri jauh", "-11.0" to "Kiri", "0.0" to "Lurus",
++                "11.0" to "Kanan", "20.0" to "Kanan jauh")
++        ) { key -> onChange { it.copy(angle = key.toFloatOrNull()) } }
+         val wide = PanelLayout.wideOf(layout, item)
+         val tall = PanelLayout.tallOf(layout, item)
+         Stepper("Lebar", wide) { steps ->
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
+index 3a9b4f3..8051d23 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/screens/PanelHome.kt
+@@ -343,10 +343,12 @@ internal fun PanelHome(
+                     .graphicsLayer {
+                         alpha = opacity
+                         compositingStrategy = CompositingStrategy.ModulateAlpha
+-                        if (tilted && tilt) {
+-                            rotationY = PANEL_TILT_DEG
++                        val angle = item?.let { look(it).angle }
++                            ?: if (tilt && (tilted || item?.isAdded == true)) PANEL_TILT_DEG else 0f
++                        if (angle != 0f) {
++                            rotationY = angle
+                             cameraDistance = 10f * density * contentScale
+-                            transformOrigin = TransformOrigin(
++                            transformOrigin = if (!tilted) TransformOrigin.Center else TransformOrigin(
+                                 (pivotX - default.left) / default.width,
+                                 (pivotY - default.top) / default.height
+                             )
+diff --git a/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt b/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt
+index 11af038..92a38bc 100644
+--- a/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt
++++ b/app/src/main/java/com/israadev/nuxlauncher/ui/theme/AmberUi.kt
+@@ -283,11 +283,11 @@ object AmberUi {
+     val ModrinthGreen = Color(0xFF2FDC7A)
+ 
+     /** Kaca gelap untuk tombol/pil di atas foto latar yang terang (Home). */
+-    val HomeGlass: Color get() = panelAlpha(if (tintOn) tint.homeGlass else Color(0xD11B1720))
++    val HomeGlass: Color get() = panelAlpha(if (tintOn) tint.homeGlass else Color(0xFF000000))
+     val HomeGlassEdge: Color get() = outlineOf(if (tintOn) tint.homeGlassEdge else Color(0x3DFFFFFF))
+ 
+     /** Kartu menu akun cepat di Home. */
+-    val MenuCard: Color get() = panelAlpha(if (tintOn) tint.menuCard else Color(0xF2121217))
++    val MenuCard: Color get() = panelAlpha(if (tintOn) tint.menuCard else Color(0xF2000000))
+ 
+     /** Merah untuk aksi hapus. */
+     val Danger = Color(0xFFE5575A)

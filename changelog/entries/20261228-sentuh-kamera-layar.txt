@@ -1,0 +1,7 @@
+# judul: Kamera sentuh lebih konsisten di layar yang sangat responsif
+[id]
+~ Sensitivitas kamera kini disamakan antar layar: gesekan yang sama menggerakkan kamera sama jauh di layar HD+ maupun FHD+. Bisa dimatikan di Pengaturan.
+~ Kamera tidak lagi bergetar sendiri saat jari diam, dan tidak meloncat saat jari lain menekan tombol pukul atau lompat. Bisa dimatikan di Pengaturan.
+[en]
+~ Camera sensitivity is now matched across screens: the same swipe turns the camera the same amount on HD+ and FHD+ displays. You can turn it off in Settings.
+~ The camera no longer jitters while your finger rests, and no longer jumps when another finger presses attack or jump. You can turn it off in Settings.

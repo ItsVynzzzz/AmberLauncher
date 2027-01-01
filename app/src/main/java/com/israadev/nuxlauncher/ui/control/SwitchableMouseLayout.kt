@@ -10,9 +10,12 @@ import androidx.compose.ui.input.pointer.*
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.unit.dp
+import com.israadev.nuxlauncher.core.controls.LookJitterFilter
 import com.israadev.nuxlauncher.core.controls.TouchForwarder
 import com.israadev.nuxlauncher.core.controls.TouchSink
 import com.israadev.nuxlauncher.core.device.PhysicalMouseChecker
+import com.israadev.nuxlauncher.core.settings.SettingsManager
 import com.israadev.nuxlauncher.ui.components.FocusableBox
 import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
 import com.movtery.zalithlauncher.bridge.CURSOR_DISABLED
@@ -236,10 +239,29 @@ fun SwitchableMouseLayout(
                     // digulir dengan jari, karena game hanya mengenal roda mouse dan tombol kiri yang ditahan.
                     var scrollAccum = 0f
                     val scrollStepPx = viewConfiguration.touchSlop * 3f
+                    // Penyaring gerak kamera: meredam getaran jari yang diam dan loncatan saat jari lain menekan
+                    // tombol (lihat LookJitterFilter). Batasnya setengah dp, jadi sama di layar mana pun.
+                    val lookFilter = LookJitterFilter()
+                    val lookBandPx = 0.5.dp.toPx()
+                    fun emitLook(d: Offset, nowMs: Long) {
+                        val on = SettingsManager.settings.value.lookJitterFilter
+                        if (lookFilter.accept(d.x, d.y, nowMs, lookBandPx, on)) {
+                            currentOnCapturedMove(Offset(lookFilter.outX, lookFilter.outY))
+                        }
+                    }
 
                     awaitPointerEventScope {
                         while (true) {
                             val event = awaitPointerEvent()
+
+                            // Jumlah jari yang menempel: saat berubah (jari lain menekan tombol), bidang sentuh jari
+                            // kamera ikut bergeser sedikit dan kamera bisa meloncat; penyaring menahannya sekejap.
+                            var pressedNow = 0
+                            val allChanges = event.changes
+                            for (pi in allChanges.indices) {
+                                if (allChanges[pi].pressed) pressedNow++
+                            }
+                            if (allChanges.isNotEmpty()) lookFilter.onPointers(pressedNow, allChanges[0].uptimeMillis)
 
                             // Mod TouchController (lihat touchSink di atas).
                             val sink = currentTouchSink
@@ -353,6 +375,7 @@ fun SwitchableMouseLayout(
                                     isDragging = false
                                     longPressTriggered = false
                                     scrollAccum = 0f
+                                    lookFilter.reset()
 
                                     val capturedNow = currentCursorMode == CURSOR_DISABLED
                                     hotbarSlot = if (capturedNow) {
@@ -444,7 +467,7 @@ fun SwitchableMouseLayout(
                                             // dijumlah, supaya jari yang cuma gemetar tidak mengalahkan jari yang
                                             // membidik dan kamera tidak jadi dua kali lebih cepat.
                                             if (delta.getDistanceSquared() >= lookDelta.getDistanceSquared()) {
-                                                currentOnCapturedMove(delta)
+                                                emitLook(delta, moveChange.uptimeMillis)
                                                 lookDelta = Offset.Zero
                                             }
                                         }
@@ -538,7 +561,7 @@ fun SwitchableMouseLayout(
 
                             // Jari pertama diam atau geraknya lebih kecil: kamera mengikuti jari cadangan.
                             if (lookDelta != Offset.Zero) {
-                                currentOnCapturedMove(lookDelta)
+                                emitLook(lookDelta, event.changes[0].uptimeMillis)
                             }
 
                             // Jari hotbar tambahan: tidak menggerakkan kamera. Bila diangkat tanpa bergeser, slotnya dipilih.

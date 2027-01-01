@@ -102,6 +102,7 @@ import com.israadev.nuxlauncher.core.renderer.MobileGluesConfig
 import com.israadev.nuxlauncher.core.renderer.ElfDeps
 import com.israadev.nuxlauncher.core.controls.DexClassScanner
 import com.israadev.nuxlauncher.core.controls.GyroLook
+import com.israadev.nuxlauncher.core.controls.LookTuning
 import com.israadev.nuxlauncher.core.controls.GuiScaleReader
 import com.israadev.nuxlauncher.core.controls.TouchControllerBridge
 import com.israadev.nuxlauncher.core.controls.TouchControllerSupport
@@ -2557,7 +2558,9 @@ fun GameScreen(
                 CallbackBridge.putMouseEvent(LwjglGlfwKeycode.GLFW_MOUSE_BUTTON_LEFT, false)
             },
             onCapturedMove = { delta ->
-                val sens = launcherSettings.captureSensitivity / 100f
+                // Geseran diukur menurut ukuran layar (dp), bukan piksel mentah, supaya sama di layar HD+ dan FHD+.
+                val sens = launcherSettings.captureSensitivity / 100f *
+                    LookTuning.factor(launcherSettings.lookDensityNormalize)
                 CallbackBridge.sendCursorDelta(delta.x * sens, delta.y * sens)
             }
         )

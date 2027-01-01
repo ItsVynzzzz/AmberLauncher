@@ -58,6 +58,7 @@ import com.israadev.nuxlauncher.core.controls.ControlLayers
 import com.israadev.nuxlauncher.core.controls.ControlLimits
 import com.israadev.nuxlauncher.core.controls.ControlLook
 import com.israadev.nuxlauncher.core.controls.JoystickLogic
+import com.israadev.nuxlauncher.core.controls.LookTuning
 import com.israadev.nuxlauncher.core.controls.MacroIO
 import com.israadev.nuxlauncher.core.controls.MacroRegistry
 import com.israadev.nuxlauncher.core.controls.MacroRunner
@@ -973,7 +974,9 @@ fun CustomVirtualButton(
                                 looking = true
                             }
                             if (looking && ZLBridgeStates.cursorMode.value == CURSOR_DISABLED) {
-                                val sens = SettingsManager.settings.value.captureSensitivity / 100f
+                                val st = SettingsManager.settings.value
+                                val sens = st.captureSensitivity / 100f *
+                                    LookTuning.factor(st.lookDensityNormalize)
                                 CallbackBridge.sendCursorDelta(delta.x * sens, delta.y * sens)
                             }
                         }

@@ -22,3 +22,7 @@ Keluar game	Exit game
 Kursor ke tengah saat buka menu	Center cursor when a menu opens
 Kursor mulai dari tengah layar saat menu atau inventory game terbuka.	The cursor starts at the center of the screen when a game menu or inventory opens.
 Saat menu atau inventory game terbuka, kursor mulai dari tengah layar. Berlaku untuk kursor virtual dan mouse fisik (bukan kursor sistem Android).	When a game menu or inventory opens, the cursor starts at the center of the screen. Works for the virtual cursor and a physical mouse (not the Android system cursor).
+Samakan sensitivitas antar layar	Match sensitivity across screens
+Gesekan jari yang sama menggerakkan kamera sama jauh di layar HD+ maupun FHD+. Matikan bila ingin sensitivitas mentah seperti sebelumnya.	The same finger swipe turns the camera the same amount on HD+ and FHD+ screens. Turn off for the old raw sensitivity.
+Redam getaran jari	Damp finger jitter
+Menahan kamera yang bergerak sendiri saat jari diam di layar yang sangat responsif, dan saat jari lain menekan tombol pukul atau lompat.	Holds back camera drift when your finger rests on a very responsive screen, and when another finger presses attack or jump.

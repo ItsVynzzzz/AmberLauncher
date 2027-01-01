@@ -20,6 +20,11 @@ data class LauncherSettings(
     val mouseControlMode: String = "SLIDE", // "SLIDE" (Trackpad) or "CLICK" (Direct Touch)
     val cursorSensitivity: Int = 100, // 50% - 300%
     val captureSensitivity: Int = 125, // 50% - 300% (Camera look speed)
+    // Sensitivitas kamera disamakan antar layar: gesekan yang sama menggerakkan kamera sama jauh di layar HD+ maupun
+    // FHD+ (lihat LookTuning). Bawaan nyala.
+    val lookDensityNormalize: Boolean = true,
+    // Meredam getaran jari yang diam dan loncatan kamera saat jari lain menekan tombol (lihat LookJitterFilter). Bawaan nyala.
+    val lookJitterFilter: Boolean = true,
     // Pukul/hancurkan lewat ketukan atau tahan di layar kosong saat bermain. Bawaan mati supaya
     // menggeser kamera tidak ikut memukul; pukul lewat tombol kontrol tetap bekerja.
     val touchAttackEnabled: Boolean = false,

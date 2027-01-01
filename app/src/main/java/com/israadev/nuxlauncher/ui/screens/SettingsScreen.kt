@@ -139,6 +139,8 @@ fun SettingsScreen(
     var mouseMode by remember(currentSettings.mouseControlMode) { mutableStateOf(currentSettings.mouseControlMode) }
     var cursorSensitivity by remember(currentSettings.cursorSensitivity) { mutableIntStateOf(currentSettings.cursorSensitivity) }
     var captureSensitivity by remember(currentSettings.captureSensitivity) { mutableIntStateOf(currentSettings.captureSensitivity) }
+    var lookDensityNormalize by remember(currentSettings.lookDensityNormalize) { mutableStateOf(currentSettings.lookDensityNormalize) }
+    var lookJitterFilter by remember(currentSettings.lookJitterFilter) { mutableStateOf(currentSettings.lookJitterFilter) }
     var touchAttack by remember(currentSettings.touchAttackEnabled) { mutableStateOf(currentSettings.touchAttackEnabled) }
     var hotbarTouch by remember(currentSettings.hotbarTouchEnabled) { mutableStateOf(currentSettings.hotbarTouchEnabled) }
     var buttonLookDrag by remember(currentSettings.buttonLookDrag) { mutableStateOf(currentSettings.buttonLookDrag) }
@@ -217,6 +219,8 @@ fun SettingsScreen(
             mouseControlMode = mouseMode,
             cursorSensitivity = cursorSensitivity,
             captureSensitivity = captureSensitivity,
+            lookDensityNormalize = lookDensityNormalize,
+            lookJitterFilter = lookJitterFilter,
             touchAttackEnabled = touchAttack,
             hotbarTouchEnabled = hotbarTouch,
             buttonLookDrag = buttonLookDrag,
@@ -1110,6 +1114,26 @@ fun SettingsScreen(
                                 }
                             )
                             SettingDivider()
+                            SettingSwitchRow(
+                                title = "Samakan sensitivitas antar layar",
+                                desc = "Gesekan jari yang sama menggerakkan kamera sama jauh di layar HD+ maupun FHD+. Matikan bila ingin sensitivitas mentah seperti sebelumnya.",
+                                checked = lookDensityNormalize,
+                                onCheckedChange = {
+                                    lookDensityNormalize = it
+                                    commitSettings()
+                                }
+                            )
+                            SettingDivider()
+                            SettingSwitchRow(
+                                title = "Redam getaran jari",
+                                desc = "Menahan kamera yang bergerak sendiri saat jari diam di layar yang sangat responsif, dan saat jari lain menekan tombol pukul atau lompat.",
+                                checked = lookJitterFilter,
+                                onCheckedChange = {
+                                    lookJitterFilter = it
+                                    commitSettings()
+                                }
+                            )
+                            SettingDivider()
                             SettingChoiceRow(
                                 title = "Mode mouse di menu",
                                 desc = if (mouseMode == "CLICK") {
@@ -1455,6 +1479,8 @@ fun SettingsScreen(
                         mouseMode = reset.mouseControlMode
                         cursorSensitivity = reset.cursorSensitivity
                         captureSensitivity = reset.captureSensitivity
+                        lookDensityNormalize = reset.lookDensityNormalize
+                        lookJitterFilter = reset.lookJitterFilter
                         touchAttack = reset.touchAttackEnabled
                         hotbarTouch = reset.hotbarTouchEnabled
                         buttonLookDrag = reset.buttonLookDrag

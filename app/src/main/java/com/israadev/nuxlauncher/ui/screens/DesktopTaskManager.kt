@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import android.content.Context
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -393,7 +394,7 @@ private fun StatChip(label: String, value: String, fraction: Float, color: Color
         modifier = modifier
             .clip(shape)
             .background(AmberUi.SurfaceRaised, shape)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
             .padding(horizontal = 10.dp, vertical = 8.dp)
     ) {
         Text(text = label, color = AmberUi.TextDim, fontSize = 11.5.sp, maxLines = 1)
@@ -653,7 +654,7 @@ private fun GraphCard(
         modifier = modifier
             .clip(shape)
             .background(AmberUi.SurfaceRaised, shape)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
             .padding(horizontal = 10.dp, vertical = 9.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -680,7 +681,7 @@ private fun InfoCell(label: String, value: String, modifier: Modifier = Modifier
         modifier = modifier
             .clip(shape)
             .background(AmberUi.SurfaceRaised, shape)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
             .padding(horizontal = 10.dp, vertical = 8.dp)
     ) {
         Text(text = label, color = AmberUi.TextDim, fontSize = 11.5.sp, maxLines = 1)

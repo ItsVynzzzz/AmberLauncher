@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import android.content.Context
 import android.os.Build
 import androidx.compose.animation.core.Animatable
@@ -88,6 +89,7 @@ private fun resetTheme(context: Context) {
     AmberUi.setStyle(d.uiStyle)
     AmberUi.setTint(d.uiTintOn, d.simpleHue, d.simpleTone)
     AmberUi.setOutline(d.outlineOn, d.outlineStrength, d.outlineFollowAccent)
+    AmberUi.setOutlineLook(d.outlineStyle, d.outlineWidthPct, d.outlineColor)
     AmberUi.setPanelOpacity(d.panelOpacityPct)
     saveTheme(context) {
         copy(
@@ -99,7 +101,13 @@ private fun resetTheme(context: Context) {
             outlineOn = d.outlineOn,
             outlineStrength = d.outlineStrength,
             outlineFollowAccent = d.outlineFollowAccent,
-            panelOpacityPct = d.panelOpacityPct
+            panelOpacityPct = d.panelOpacityPct,
+            outlineStyle = d.outlineStyle,
+            outlineWidthPct = d.outlineWidthPct,
+            outlineColor = d.outlineColor,
+            uiFont = d.uiFont,
+            uiTextScalePct = d.uiTextScalePct,
+            clockDotFont = d.clockDotFont
         )
     }
 }
@@ -299,6 +307,11 @@ private fun ThemeTab(s: LauncherSettings, context: Context) {
         saveTheme(context) { copy(outlineOn = on) }
     }
     if (s.outlineOn) {
+        ThemeLabel("Gaya tepi", top = 4.dp)
+        OutlineStyleRow(s.outlineStyle) { style ->
+            AmberUi.setOutlineLook(style.id, s.outlineWidthPct, s.outlineColor)
+            saveTheme(context) { copy(outlineStyle = style.id) }
+        }
         ThemeSlider(
             title = "Kekuatan tepi",
             valueText = "$strength%",
@@ -328,6 +341,8 @@ private fun ThemeTab(s: LauncherSettings, context: Context) {
             saveTheme(context) { copy(panelOpacityPct = opacity) }
         }
     )
+    ThemeLabel("Font")
+    FontChoiceRow(s) { change -> SettingsManager.updateSettings(context, change(SettingsManager.settings.value)) }
 }
 
 @Composable
@@ -388,7 +403,7 @@ private fun ResetPill(label: String, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .clip(shape)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
             .clickable { onClick() }
             .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -418,7 +433,7 @@ private fun ThemeChip(label: String, selected: Boolean, modifier: Modifier = Mod
                 } else {
                     Modifier
                         .background(AmberUi.GhostFill, shape)
-                        .border(1.dp, AmberUi.Outline, shape)
+                        .amberOutline(shape)
                 }
             )
             .clickable { onClick() }

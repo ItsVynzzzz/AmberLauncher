@@ -1,5 +1,7 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import android.content.Context
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -506,6 +508,7 @@ fun CreateInstanceScreen(
                         onValueChange = { instanceName = it.take(48) },
                         singleLine = true,
                         textStyle = TextStyle(
+                    fontFamily = AmberFonts.family,
                             color = AmberUi.Text,
                             fontSize = 14.sp,
                             fontWeight = FontWeight.Medium
@@ -738,7 +741,7 @@ private fun CiNavPill(onBack: () -> Unit) {
                 .height(40.dp)
                 .clip(CircleShape)
                 .background(AmberUi.SurfaceRaised, CircleShape)
-                .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                .amberOutline(CircleShape, strong = true)
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1036,7 +1039,7 @@ private fun CiVersionCard(
                     .size(52.dp)
                     .clip(iconShape)
                     .background(if (selected) AmberUi.AccentBrush else SolidColor(AmberUi.SurfaceRaised), iconShape)
-                    .border(1.dp, AmberUi.Outline, iconShape),
+                    .amberOutline(iconShape),
                 contentAlignment = Alignment.Center
             ) {
                 if (hasLoaderGlyph(loaderId)) {

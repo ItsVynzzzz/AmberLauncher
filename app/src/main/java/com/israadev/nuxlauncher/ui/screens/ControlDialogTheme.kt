@@ -1,5 +1,7 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.withFont
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -89,7 +91,7 @@ internal val ControlDialogTypography = Typography(
 /** Membungkus isi dengan tema dialog kontrol (warna M3, huruf, dan warna isi bawaan). */
 @Composable
 internal fun ControlDialogTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = ControlDialogScheme, typography = ControlDialogTypography) {
+    MaterialTheme(colorScheme = ControlDialogScheme, typography = ControlDialogTypography.withFont(AmberFonts.family)) {
         CompositionLocalProvider(LocalContentColor provides ControlDialogScheme.onSurface) {
             content()
         }
@@ -127,7 +129,7 @@ internal fun ControlChoiceChip(
             }
             Text(
                 text = label,
-                style = ControlDialogTypography.labelLarge,
+                style = ControlDialogTypography.labelLarge.copy(fontFamily = AmberFonts.family),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )

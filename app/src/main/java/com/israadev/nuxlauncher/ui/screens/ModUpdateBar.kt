@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -251,7 +252,7 @@ internal fun ModUpdateBar(
             .heightIn(min = 40.dp)
             .clip(shape)
             .background(AmberUi.SurfaceRaised, shape)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
             .padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically

@@ -1,5 +1,7 @@
 package com.israadev.nuxlauncher.ui.components
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import com.israadev.nuxlauncher.ui.components.clickable
@@ -225,7 +227,7 @@ private fun AmberPageBar(
                         .height(40.dp)
                         .clip(CircleShape)
                         .background(AmberUi.SurfaceRaised, CircleShape)
-                        .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                        .amberOutline(CircleShape, strong = true)
                         .padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -331,6 +333,7 @@ fun AmberField(
                 value = value,
                 onValueChange = onValueChange,
                 textStyle = TextStyle(
+                    fontFamily = AmberFonts.family,
                     color = AmberUi.Text,
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium

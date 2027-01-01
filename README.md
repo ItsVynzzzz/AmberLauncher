@@ -139,6 +139,7 @@ AmberLauncher adalah turunan (fork) dari NUX Launcher, yang berbasis Zalith Laun
 | [OkHttp dan Okio](https://github.com/square/okhttp) | Square | Apache-2.0 |
 | [sora-editor](https://github.com/Rosemoe/sora-editor) | Rosemoe | LGPL-2.1 |
 | [skinview3d](https://github.com/bs-community/skinview3d) | Kent Rasmussen dan kontributor | MIT |
+| Font Plus Jakarta Sans, Outfit, Space Grotesk, Chakra Petch, Nunito, Pixelify Sans, Doto | Para pembuat masing-masing font | SIL OFL 1.1 |
 
 **Terima kasih**
 

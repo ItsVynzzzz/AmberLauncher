@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import com.israadev.nuxlauncher.ui.components.clickable
@@ -144,7 +145,7 @@ internal fun ModDetailDialog(
                 .fillMaxHeight(0.94f)
                 .clip(PopupShape)
                 .background(PopupFill, PopupShape)
-                .border(1.dp, AmberUi.OutlineStrong, PopupShape)
+                .amberOutline(PopupShape, strong = true)
                 // Ketukan di dalam kartu tidak ikut menutup pop up
                 .pointerInput(Unit) { detectTapGestures { } }
         ) {
@@ -298,7 +299,7 @@ private fun ModIconBox(hit: ModrinthSearchHit, size: Dp, radius: Dp) {
         contentDescription = hit.title,
         modifier = Modifier
             .size(size)
-            .border(1.dp, AmberUi.OutlineStrong, shape),
+            .amberOutline(shape, strong = true),
         fallbackInitials = hit.title.take(2).uppercase(),
         shape = shape,
         maxSidePx = 256
@@ -645,7 +646,7 @@ private fun ScreenshotThumb(shot: ModrinthGalleryItem, onClick: () -> Unit) {
             .height(96.dp)
             .aspectRatio(16f / 9f)
             .clip(shape)
-            .border(1.dp, AmberUi.OutlineStrong, shape)
+            .amberOutline(shape, strong = true)
             .clickable { onClick() }
     ) {
         NuxNetworkImage(
@@ -680,7 +681,7 @@ private fun LoaderChip(text: String) {
     Box(
         modifier = Modifier
             .height(26.dp)
-            .border(1.dp, AmberUi.Outline, CircleShape)
+            .amberOutline(CircleShape)
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -828,7 +829,7 @@ internal fun ModGalleryViewer(
                 .widthIn(max = 280.dp)
                 .clip(CircleShape)
                 .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-                .border(1.dp, AmberUi.Outline, CircleShape)
+                .amberOutline(CircleShape)
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -859,7 +860,7 @@ internal fun ModGalleryViewer(
                 .size(40.dp)
                 .clip(CircleShape)
                 .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-                .border(1.dp, AmberUi.Outline, CircleShape)
+                .amberOutline(CircleShape)
                 .clickable { onClose() },
             contentAlignment = Alignment.Center
         ) {
@@ -906,7 +907,7 @@ private fun GalleryArrow(
             .alpha(if (enabled) 1f else 0.3f)
             .clip(CircleShape)
             .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-            .border(1.dp, AmberUi.Outline, CircleShape)
+            .amberOutline(CircleShape)
             .clickable(enabled = enabled) { onClick() },
         contentAlignment = Alignment.Center
     ) {

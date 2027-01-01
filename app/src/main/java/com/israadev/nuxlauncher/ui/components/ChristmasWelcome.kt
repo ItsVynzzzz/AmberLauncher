@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.components
 
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -480,7 +481,7 @@ private fun GreetingLockup(modifier: Modifier, time: () -> Float) {
                         color = lerp(Color(0xFFFFF1C9), Gold, if (total > 1) i / (total - 1f) else 0f),
                         fontSize = sp.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        style = TextStyle(shadow = Shadow(color = Color(0xCCFFB347), offset = Offset.Zero, blurRadius = 24f))
+                        style = TextStyle(fontFamily = AmberFonts.family, shadow = Shadow(color = Color(0xCCFFB347), offset = Offset.Zero, blurRadius = 24f))
                     )
                 }
             }

@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -189,7 +190,7 @@ private fun NametagPreview(name: String, style: NametagStyle) {
             .height(92.dp)
             .clip(shape)
             .background(Brush.verticalGradient(listOf(Color(0xFF273444), Color(0xFF0B0F14))), shape)
-            .border(1.dp, AmberUi.OutlineStrong, shape),
+            .amberOutline(shape, strong = true),
         contentAlignment = Alignment.Center
     ) {
         val sc = style.scale.coerceIn(0.5f, 2f)

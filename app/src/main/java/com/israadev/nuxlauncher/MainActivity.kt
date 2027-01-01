@@ -106,6 +106,7 @@ class MainActivity : ComponentActivity() {
         // Terapkan warna aksen dan gaya tampilan tersimpan sebelum layar pertama digambar
         SettingsManager.settings.value.let {
             com.israadev.nuxlauncher.ui.theme.AmberUi.applySettings(it)
+            com.israadev.nuxlauncher.ui.theme.AmberFonts.apply(this, it)
         }
         com.israadev.nuxlauncher.core.device.PhysicalMouseChecker.initChecker(this)
         com.israadev.nuxlauncher.core.controls.ControlLayoutManager.init(this)
@@ -131,7 +132,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             AmberLanguageHost {
                 NuxResponsiveTheme {
-                    MaterialTheme {
+                    com.israadev.nuxlauncher.ui.theme.AmberFontTheme {
                         com.israadev.nuxlauncher.ui.components.GamepadFocusProvider {
                         // Penunjuk mouse fisik (gambar, ukuran, hotspot dari Pengaturan > Penunjuk kursor).
                         com.israadev.nuxlauncher.ui.components.LauncherPointerHost {

@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.dialogs
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import android.net.Uri
 import com.israadev.nuxlauncher.ui.i18n.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -326,7 +327,7 @@ fun NuxWardrobeDialog(
             modifier = vpModifier
                 .clip(vpShape)
                 .background(AmberUi.SurfaceRaised, vpShape)
-                .border(1.dp, AmberUi.OutlineStrong, vpShape)
+                .amberOutline(vpShape, strong = true)
         ) {
             AndroidView(
                 factory = { ctx ->
@@ -360,7 +361,7 @@ fun NuxWardrobeDialog(
                         .widthIn(max = 150.dp)
                         .clip(CircleShape)
                         .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-                        .border(1.dp, AmberUi.Outline, CircleShape)
+                        .amberOutline(CircleShape)
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
                     Text(
@@ -398,7 +399,7 @@ fun NuxWardrobeDialog(
                     .padding(10.dp)
                     .clip(CircleShape)
                     .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-                    .border(1.dp, AmberUi.Outline, CircleShape)
+                    .amberOutline(CircleShape)
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {

@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.streamer
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -50,7 +51,7 @@ fun StreamerSidePanel(
             .fractionWidthCapped(PANEL_WIDTH_FRACTION, PANEL_MAX_WIDTH_DP.dp)
             .clip(shape)
             .background(AmberUi.MenuCard)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
             // Menelan ketukan di area kosong supaya tidak menutup menu.
             .pointerInput(Unit) { detectTapGestures { } }
             .windowInsetsPadding(

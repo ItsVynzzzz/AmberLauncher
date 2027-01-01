@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import android.graphics.BitmapFactory
 import android.os.Build
 import androidx.compose.foundation.Canvas
@@ -139,6 +140,7 @@ internal fun AppearanceSettings(
     SettingsPage("Tampilan › Tema", searching || tab == 1) {
         SizeGroup(settings, ::update)
         StylePage(settings, searching, ::update)
+        FontGroup(settings, ::update)
     }
     SettingsPage("Tampilan › Latar & efek", searching || tab == 2) {
         BackgroundPage(settings, ::update, onChangeBackground)
@@ -733,6 +735,8 @@ private fun StylePage(
         )
         if (s.outlineOn) {
             SettingDivider()
+            OutlineLookSettings(s, update)
+            SettingDivider()
             var strength by remember(s.outlineStrength) { mutableIntStateOf(s.outlineStrength) }
             SettingSliderRow(
                 title = "Kekuatan tepi",
@@ -816,7 +820,7 @@ private fun ThemePreview() {
                     .height(36.dp)
                     .clip(CircleShape)
                     .background(AmberUi.GhostFill, CircleShape)
-                    .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                    .amberOutline(CircleShape, strong = true)
                     .padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -1018,7 +1022,7 @@ private fun WallpaperPreview(dimPercent: Int, onChange: () -> Unit) {
                     .width(previewWidth)
                     .aspectRatio(16f / 9f)
                     .clip(shape)
-                    .border(1.dp, AmberUi.OutlineStrong, shape)
+                    .amberOutline(shape, strong = true)
             ) {
                 WallpaperImage(thumb, Modifier.fillMaxSize())
                 Box(modifier = Modifier.fillMaxSize().background(amberScrimBrush(dimPercent / 100f)))

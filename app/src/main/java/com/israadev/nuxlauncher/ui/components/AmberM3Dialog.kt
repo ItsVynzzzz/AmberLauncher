@@ -1,5 +1,7 @@
 package com.israadev.nuxlauncher.ui.components
 
+import com.israadev.nuxlauncher.ui.theme.withFont
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -112,7 +114,7 @@ fun AmberM3Dialog(
     ) {
         GamepadWindowHook()
         NuxReadable(scale = if (LocalNuxScaled.current) 1f else 0.9f) {
-            MaterialTheme(colorScheme = ControlDialogScheme, typography = AmberDialogTypography) {
+            MaterialTheme(colorScheme = ControlDialogScheme, typography = AmberDialogTypography.withFont(AmberFonts.family)) {
                 CompositionLocalProvider(
                     LocalContentColor provides ControlDialogScheme.onSurface,
                     LocalAmberM3Dialog provides true

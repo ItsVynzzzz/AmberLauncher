@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import kotlin.math.abs
 import kotlin.math.sin
 import kotlin.math.cos
@@ -301,7 +302,7 @@ private fun AccountListCard(
                 if (isCurrent) {
                     Modifier
                         .background(AmberUi.SurfaceRaised, shape)
-                        .border(1.5.dp, AmberUi.OutlineStrong, shape)
+                        .amberOutline(shape, strong = true, width = 1.5.dp)
                 } else {
                     Modifier.amberGlass(shape)
                 }
@@ -1131,7 +1132,7 @@ internal fun AddAccountModal(
                                 .size(48.dp)
                                 .clip(CircleShape)
                                 .background(AmberUi.SurfaceRaised, CircleShape)
-                                .border(1.dp, AmberUi.Outline, CircleShape),
+                                .amberOutline(CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             // Pratinjau hanya untuk nama yang valid, supaya tiap ketikan tidak memicu unduhan gambar.

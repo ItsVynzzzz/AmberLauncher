@@ -715,6 +715,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         // harus diterapkan di sini juga, kalau tidak sidebar dan layar loading selalu memakai aksen bawaan.
         SettingsManager.settings.value.let {
             com.israadev.nuxlauncher.ui.theme.AmberUi.applySettings(it)
+            com.israadev.nuxlauncher.ui.theme.AmberFonts.apply(this, it)
         }
         ControlLayoutManager.init(this)
         // Makro mouse/keyboard fisik (Pengaturan > Kontrol), dibaca ulang tiap game dibuka.
@@ -799,6 +800,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
         val composeView = ComposeView(this).apply {
             setContent {
+              com.israadev.nuxlauncher.ui.theme.AmberFontLocal {
               GamepadFocusProvider {
                 GameScreen(
                     instanceName = instanceName,
@@ -833,6 +835,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                         terminateGameProcess()
                     }
                 )
+              }
               }
             }
         }

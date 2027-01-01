@@ -1,5 +1,7 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -1636,7 +1638,7 @@ private fun Taskbar(
             .then(
                 when {
                     liquidBar -> Modifier.amberGlass(shape, AmberGlassKind.Home)
-                    floating -> Modifier.background(AmberUi.HomeGlass, shape).border(1.dp, edge, shape)
+                    floating -> Modifier.background(AmberUi.HomeGlass, shape).amberOutline(shape, base = edge)
                     else -> Modifier
                         .background(AmberUi.HomeGlass)
                         .drawBehind { drawLine(edge, Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }
@@ -1953,7 +1955,8 @@ private fun ClockFlyout(modifier: Modifier = Modifier) {
             text = remember(now) { timeText(context, now) },
             color = AmberUi.Text,
             fontSize = 34.sp,
-            fontWeight = FontWeight.Light,
+            fontFamily = AmberFonts.clockFamily,
+            fontWeight = if (AmberFonts.clockFamily == null) FontWeight.Light else FontWeight.Bold,
             maxLines = 1
         )
         Spacer(Modifier.height(2.dp))

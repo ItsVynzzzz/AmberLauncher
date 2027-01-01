@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -152,7 +153,7 @@ internal fun WindowFrame(
                 } else {
                     Modifier
                         .background(AmberUi.MenuCard, shape)
-                        .border(1.dp, AmberUi.Outline, shape)
+                        .amberOutline(shape)
                 }
             )
             .blockPointer(),

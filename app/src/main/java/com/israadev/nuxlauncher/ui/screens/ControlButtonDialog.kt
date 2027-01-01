@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
@@ -1069,7 +1070,7 @@ private fun CommandMacro(button: CustomControlButton, onUpdate: ButtonUpdate) {
     BasicTextField(
         value = button.macroCommand,
         onValueChange = { command -> onUpdate { it.copy(macroCommand = command) } },
-        textStyle = TextStyle(color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
+        textStyle = TextStyle(fontFamily = AmberFonts.family, color = Color.White, fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
         cursorBrush = SolidColor(AccentText),
         modifier = Modifier
             .fillMaxWidth()

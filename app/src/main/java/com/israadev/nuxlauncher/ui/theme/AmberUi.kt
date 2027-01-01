@@ -179,6 +179,17 @@ object AmberUi {
 
     private var outlineFollowAccent by mutableStateOf(false)
 
+    var outlineStyle by mutableStateOf(OutlineStyle.LINE)
+        private set
+
+    /** Pengali tebal tepi, 1f = 1 dp. */
+    var outlineWidth by mutableStateOf(1f)
+        private set
+
+    /** Warna tepi pilihan sendiri; null = otomatis (putih, Warna UI, atau aksen). */
+    var outlineTint by mutableStateOf<Color?>(null)
+        private set
+
     /** Kepekatan panel dan kartu, 1f = bawaan. */
     private var panelOpacity by mutableStateOf(1f)
 
@@ -217,6 +228,13 @@ object AmberUi {
         outlineFollowAccent = followAccent
     }
 
+    /** Gaya, tebal (50 - 300, 100 = bawaan), dan warna tepi ("RRGGBB", kosong = otomatis). */
+    fun setOutlineLook(styleId: String, widthPct: Int, colorHex: String) {
+        outlineStyle = OutlineStyle.fromId(styleId)
+        outlineWidth = widthPct.coerceIn(50, 300) / 100f
+        outlineTint = colorOfHex(colorHex)
+    }
+
     /** Kepekatan panel dan kartu, 60 - 140 (100 = bawaan). */
     fun setPanelOpacity(pct: Int) {
         panelOpacity = pct.coerceIn(60, 140) / 100f
@@ -228,6 +246,7 @@ object AmberUi {
         setStyle(s.uiStyle)
         setTint(s.uiTintOn, s.simpleHue, s.simpleTone)
         setOutline(s.outlineOn, s.outlineStrength, s.outlineFollowAccent)
+        setOutlineLook(s.outlineStyle, s.outlineWidthPct, s.outlineColor)
         setPanelOpacity(s.panelOpacityPct)
         applyDim(s.bgDim / 100f)
     }
@@ -239,6 +258,7 @@ object AmberUi {
     val AccentEdge: Color get() = accentPreset.edge
     val AccentSoft: Color get() = accentPreset.soft
     val AccentDeep: Color get() = accentPreset.deep
+    val AccentEnd: Color get() = accentPreset.end ?: accentPreset.base
 
     // Permukaan: tetap sama di Default dan Liquid Glass, ikut Warna UI bila dinyalakan.
     val Surface: Color get() = panelAlpha(if (tintOn) tint.surface else Color(0x85000000))
@@ -291,8 +311,9 @@ object AmberUi {
     private fun outlineOf(base: Color): Color {
         if (!outlineOn) return Color.Transparent
         val alpha = (base.alpha * outlineStrength).coerceIn(0f, 1f)
-        return if (outlineFollowAccent) {
-            accentPreset.soft.copy(alpha = (alpha * 1.8f).coerceAtMost(1f))
+        val tint = outlineTint ?: if (outlineFollowAccent) accentPreset.soft else null
+        return if (tint != null) {
+            tint.copy(alpha = (alpha * 1.8f).coerceAtMost(1f))
         } else {
             base.copy(alpha = alpha)
         }

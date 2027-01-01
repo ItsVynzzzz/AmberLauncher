@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import androidx.compose.ui.res.painterResource
 import com.israadev.nuxlauncher.ui.theme.amberGlass
 import android.Manifest
@@ -1720,7 +1721,7 @@ private fun ModsSourceChip(
                 if (selected) {
                     Modifier
                         .background(AmberUi.SurfaceRaised, CircleShape)
-                        .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                        .amberOutline(CircleShape, strong = true)
                 } else {
                     Modifier
                 }
@@ -1835,7 +1836,7 @@ private fun ModsTagChip(text: String) {
     Box(
         modifier = Modifier
             .height(22.dp)
-            .border(1.dp, AmberUi.Outline, CircleShape)
+            .amberOutline(CircleShape)
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -1858,7 +1859,7 @@ private fun RustNotice(type: String, horizon: Boolean, starling: Boolean = false
             .padding(bottom = 10.dp)
             .clip(shape)
             .background(AmberUi.Surface, shape)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
             .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
         Text(
@@ -2014,7 +2015,7 @@ private fun InstalledItemRow(
             .fillMaxWidth()
             .clip(shape)
             .background(if (item.isEnabled) AmberUi.Surface else AmberUi.Surface.copy(alpha = 0.3f), shape)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
             .padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -2129,7 +2130,7 @@ private fun ModrinthHitRow(
             contentDescription = hit.title,
             modifier = Modifier
                 .size(52.dp)
-                .border(1.dp, AmberUi.Outline, iconShape),
+                .amberOutline(iconShape),
             fallbackInitials = hit.title.take(2).uppercase(),
             shape = iconShape,
             maxSidePx = 192

@@ -1,0 +1,23 @@
+# Gaya tepi dan font
+Garis tipis	Thin line
+Gradasi	Gradient
+Ganda	Double
+Putus-putus	Dashed
+Gaya tepi	Outline style
+Bentuk garis tepi panel, widget, dan tombol.	The shape of the outline around panels, widgets, and buttons.
+Tebal tepi	Outline width
+100% setebal garis bawaan.	100% is the default line width.
+Warna tepi	Outline color
+Otomatis mengikuti Warna UI atau aksen.	Automatic follows the UI color or accent.
+Huruf	Fonts
+Font, ukuran huruf, dan angka jam	Font, text size, and clock digits
+Huruf seluruh launcher. Aksara yang tidak ada di font pilihan memakai font HP.	The font for the whole launcher. Characters missing from it use the phone font.
+Bawaan HP	Phone default
+Font sendiri	Own font
+Pakai font sendiri	Use your own font
+Pilih berkas .ttf atau .otf dari HP. Pastikan lisensinya mengizinkan kamu memakainya.	Pick a .ttf or .otf file from your phone. Make sure its license lets you use it.
+Font tidak bisa dipakai. Pilih berkas .ttf atau .otf.	This font cannot be used. Pick a .ttf or .otf file.
+Ukuran huruf	Text size
+Hanya teks yang membesar atau mengecil. Berguna untuk font yang terlihat terlalu besar.	Only text grows or shrinks. Useful for fonts that look too large.
+Jam bergaya titik	Dot-matrix clock
+Jam di widget Desktop memakai angka titik-titik (font Doto).	The Desktop clock widget uses dotted digits (Doto font).

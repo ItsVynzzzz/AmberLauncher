@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.dialogs
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import android.os.Build
 import android.os.SystemClock
 import android.view.WindowManager
@@ -264,7 +265,7 @@ fun GameMenuSheet(
                     .clip(panelShape)
                     // Opak: tidak ikut slider transparansi panel, dan tidak perlu memadukan warna dengan game.
                     .background(c.surface)
-                    .border(1.dp, AmberUi.Outline, panelShape)
+                    .amberOutline(panelShape)
                     // Menelan ketukan di area kosong supaya tidak menutup menu.
                     // Hanya menghindari poni layar; bar sistem sudah disembunyikan (ImmersiveWindowHook),
                     // jadi menu menempel penuh ke tepi tanpa mengalah.
@@ -722,7 +723,7 @@ private fun RightPanelHandle(onShow: () -> Unit) {
                 .size(width = 20.dp, height = 60.dp)
                 .clip(shape)
                 .background(c.surface)
-                .border(1.dp, AmberUi.Outline, shape),
+                .amberOutline(shape),
             contentAlignment = Alignment.Center
         ) {
             AmberIcon(

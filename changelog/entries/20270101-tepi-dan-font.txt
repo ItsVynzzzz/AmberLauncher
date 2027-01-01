@@ -1,0 +1,9 @@
+# judul: Gaya tepi bisa dipilih dan font launcher bisa diganti
+[id]
++ Gaya tepi baru: Kaca, Gradasi, Neon, Ganda, dan Putus-putus, dengan tebal dan warna yang bisa diatur.
++ Font launcher bisa diganti, termasuk font .ttf atau .otf milikmu sendiri.
++ Ukuran huruf bisa diatur, dan jam widget Desktop bisa bergaya titik.
+[en]
++ New outline styles: Glass, Gradient, Neon, Double, and Dashed, with adjustable width and color.
++ Change the launcher font, including your own .ttf or .otf file.
++ Adjust text size, and give the Desktop clock widget a dot-matrix look.

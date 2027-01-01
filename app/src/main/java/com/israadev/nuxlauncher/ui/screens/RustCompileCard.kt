@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -58,7 +59,7 @@ fun RustCompileCard(refreshKey: Any?, onChanged: () -> Unit) {
             .padding(bottom = 10.dp)
             .clip(shape)
             .background(AmberUi.Surface, shape)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
             .padding(horizontal = 14.dp, vertical = 12.dp)
     ) {
         Text(

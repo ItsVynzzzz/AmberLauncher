@@ -1,5 +1,7 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import androidx.compose.ui.text.font.FontFamily
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import android.app.ActivityManager
 import android.content.Context
 import android.view.KeyEvent
@@ -311,7 +313,8 @@ private fun WText(
     shadow: Shadow?,
     modifier: Modifier = Modifier,
     align: TextAlign = TextAlign.Center,
-    maxLines: Int = 1
+    maxLines: Int = 1,
+    family: FontFamily? = null
 ) {
     RawText(
         text = text,
@@ -319,6 +322,7 @@ private fun WText(
         color = Color.White.copy(alpha = alpha),
         fontSize = size,
         fontWeight = weight,
+        fontFamily = family,
         letterSpacing = spacing,
         textAlign = align,
         maxLines = maxLines,
@@ -385,7 +389,9 @@ private fun ClockWidget(shadow: Shadow?) {
         Modifier.padding(horizontal = 26.dp, vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        WText(time, 40.sp, FontWeight.Light, 0.97f, 1.sp, shadow)
+        val dots = AmberFonts.clockFamily
+        val weight = if (dots == null) FontWeight.Light else FontWeight.Bold
+        WText(time, 40.sp, weight, 0.97f, 1.sp, shadow, family = dots)
         val subGap = if (isLatin(sub)) 2f else 0f
         WText(sub, 11.sp, FontWeight.Medium, 0.85f, subGap.sp, shadow, Modifier.padding(start = subGap.dp))
     }

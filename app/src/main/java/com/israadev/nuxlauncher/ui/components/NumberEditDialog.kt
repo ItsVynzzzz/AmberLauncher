@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.components
 
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
@@ -114,6 +115,7 @@ fun NumberEditDialog(
                     field = if (clean == input.text) input else TextFieldValue(clean, TextRange(clean.length))
                 },
                 textStyle = TextStyle(
+                    fontFamily = AmberFonts.family,
                     color = AmberUi.Text,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Medium

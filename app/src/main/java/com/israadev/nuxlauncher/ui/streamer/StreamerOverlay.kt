@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.streamer
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import android.graphics.Bitmap
 import android.graphics.Color as AColor
 import android.os.SystemClock
@@ -635,7 +636,7 @@ private fun PanelThumb(name: String) {
             .size(40.dp)
             .clip(shape)
             .background(AmberUi.SurfaceRaised)
-            .border(1.dp, AmberUi.Outline, shape),
+            .amberOutline(shape),
         contentAlignment = Alignment.Center
     ) {
         if (bmp != null) {

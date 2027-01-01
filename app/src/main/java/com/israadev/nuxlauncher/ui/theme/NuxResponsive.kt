@@ -105,7 +105,8 @@ fun NuxResponsiveTheme(
     // CARD, BUTTON, and DIALOG in the application.
     val responsiveDensity = Density(
         density = systemDensity.density * scaleFactor,
-        fontScale = clampedSystemFontScale
+        fontScale = clampedSystemFontScale *
+            (SettingsManager.settings.collectAsState().value.uiTextScalePct.coerceIn(85, 120) / 100f)
     )
 
     CompositionLocalProvider(

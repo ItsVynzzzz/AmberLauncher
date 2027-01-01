@@ -196,6 +196,16 @@ data class LauncherSettings(
     val outlineStrength: Int = 100,
     val outlineFollowAccent: Boolean = false,
     val panelOpacityPct: Int = 100,
+    // Gaya tepi (line, glass, gradient, glow, double, dashed), tebal 50 - 300, dan warna "RRGGBB" (kosong = otomatis).
+    val outlineStyle: String = "line",
+    val outlineWidthPct: Int = 100,
+    val outlineColor: String = "",
+    // Huruf: id di AMBER_FONTS atau "custom" (berkas di filesDir/fonts), ukuran 85 - 120, dan jam bergaya titik.
+    val uiFont: String = "system",
+    val uiCustomFont: String = "",
+    val uiCustomFontName: String = "",
+    val uiTextScalePct: Int = 100,
+    val clockDotFont: Boolean = false,
 
     // Efek salju (suasana Natal): bawaan mati. Di Beranda lebat; di layar lain lebih sedikit dan redup
     // seperti di dalam ruangan. Bisa dinyalakan di Pengaturan > Tampilan.

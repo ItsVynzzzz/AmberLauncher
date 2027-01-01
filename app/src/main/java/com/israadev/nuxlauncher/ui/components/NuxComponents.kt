@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.components
 
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import com.israadev.nuxlauncher.ui.components.clickable
@@ -205,6 +206,7 @@ fun NuxTextField(
 ) {
     val shape = RoundedCornerShape((14.dp).resp())
     val resolvedTextStyle = textStyle ?: TextStyle(
+                    fontFamily = AmberFonts.family,
         color = NuxColors.DarkGray,
         fontSize = (14.sp).resp(),
         fontWeight = FontWeight.SemiBold

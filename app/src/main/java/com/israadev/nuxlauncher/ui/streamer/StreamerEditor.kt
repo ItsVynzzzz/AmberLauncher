@@ -1,5 +1,7 @@
 package com.israadev.nuxlauncher.ui.streamer
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
+import com.israadev.nuxlauncher.ui.theme.AmberFonts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -269,7 +271,7 @@ private fun TopBar(canAdd: Boolean, onAdd: (String) -> Unit, onDone: () -> Unit)
                 .align(Alignment.TopCenter)
                 .clip(BarShape)
                 .background(AmberUi.MenuCard)
-                .border(1.dp, AmberUi.Outline, BarShape)
+                .amberOutline(BarShape)
                 .padding(4.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -500,7 +502,7 @@ private fun Inspector(
             .fractionWidthCapped(0.30f, INSPECTOR_MAX_WIDTH_DP.dp)
             .clip(shape)
             .background(AmberUi.MenuCard)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
             // Menelan ketukan di area kosong panel supaya pilihan tidak terlepas.
             .pointerInput(Unit) { detectTapGestures { } }
             .imePadding()
@@ -533,7 +535,7 @@ private fun Inspector(
             RoundIconButton(onClick = onClose) { AmberIcon("close", 12.dp, AmberUi.Text) }
         }
 
-        val fieldStyle = TextStyle(color = AmberUi.Text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        val fieldStyle = TextStyle(fontFamily = AmberFonts.family, color = AmberUi.Text, fontSize = 13.sp, fontWeight = FontWeight.Medium)
         when (item.type) {
             StreamerLogic.TYPE_TEXT -> NuxTextField(
                 value = item.text,

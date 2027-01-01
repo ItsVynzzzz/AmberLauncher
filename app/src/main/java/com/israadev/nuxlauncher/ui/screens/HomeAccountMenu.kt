@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import com.israadev.nuxlauncher.ui.theme.amberOutline
 import com.israadev.nuxlauncher.ui.theme.amberGlass
 import com.israadev.nuxlauncher.ui.theme.AmberStyle
 import com.israadev.nuxlauncher.ui.theme.AmberGlassKind
@@ -159,7 +160,7 @@ private fun Modifier.glassOrCard(shape: androidx.compose.ui.graphics.Shape): Mod
     } else {
         this
             .background(AmberUi.MenuCard, shape)
-            .border(1.dp, AmberUi.Outline, shape)
+            .amberOutline(shape)
     }
 
 internal fun homeAccountTypeLabel(type: String): String = when (type) {
